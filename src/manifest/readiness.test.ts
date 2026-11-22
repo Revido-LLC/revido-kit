@@ -52,7 +52,7 @@ describe("manifest readiness", () => {
     expect(Buffer.byteLength(published)).toBeLessThan(MANIFEST_BYTE_BUDGET);
     expect(JSON.parse(published)).toEqual(manifest);
     const button = manifest.components.find((component) => component.name === "Button")!;
-    expect(Object.keys(button.props.properties!).length).toBeLessThan(15);
+    expect(Object.keys(button.props.properties!).length).toBeLessThan(16);
     expect(button.inherits?.count).toBeGreaterThan(100);
     expect(button.unsupported.length).toBeLessThan(10);
   });

@@ -1,7 +1,394 @@
 {
-  "kitVersion": "0.10.3",
+  "kitVersion": "0.13.1",
   "schemaVersion": 1,
   "components": {
+    "AddressFields": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2 code."
+              },
+              "street": {
+                "type": "string",
+                "description": "The street name where the house number has its own field (NL, BE, DE …); the whole street line (`\"221B Baker Street\"`) elsewhere."
+              },
+              "houseNumber": {
+                "type": "string",
+                "description": "House number, only where it has its own field."
+              },
+              "houseNumberAddition": {
+                "type": "string",
+                "description": "House number addition (`\"A\"`, `\"bis\"`, `\"bus 3\"`), only in NL and BE."
+              },
+              "addressLine2": {
+                "type": "string",
+                "description": "Second address line: apartment, suite, building."
+              },
+              "addressLine3": {
+                "type": "string",
+                "description": "Third address line, where the app asks for one (`addressLines: 3`)."
+              },
+              "dependentLocality": {
+                "type": "string",
+                "description": "District or neighbourhood below the city, where the country uses one (IE townland, KR district …)."
+              },
+              "city": {
+                "type": "string",
+                "description": "City, post town or suburb."
+              },
+              "state": {
+                "type": "string",
+                "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\nwhere the country has no list (or with `stateList: false`)."
+              },
+              "postalCode": {
+                "type": "string",
+                "description": "Postal code, ZIP code, PIN code or Eircode."
+              },
+              "sortingCode": {
+                "type": "string",
+                "description": "Sorting code (e.g. a CEDEX code in FR)."
+              }
+            },
+            "required": [
+              "country"
+            ],
+            "additionalProperties": false,
+            "description": "The address (controlled). `country` decides the layout."
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "addressLine2": {
+                "type": "string"
+              },
+              "addressLine3": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "dependentLocality": {
+                "type": "string"
+              },
+              "houseNumber": {
+                "type": "string"
+              },
+              "houseNumberAddition": {
+                "type": "string"
+              },
+              "postalCode": {
+                "type": "string"
+              },
+              "sortingCode": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "street": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
+          },
+          "errorMessage": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restrict the country list to these codes, in this order. Defaults to every country, by localized name."
+          },
+          "preferredCountries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Countries pinned above the rest of the list, in this order."
+          },
+          "houseNumber": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "separate",
+              "inline"
+            ],
+            "description": "`auto` (default): a separate house number field in NL, BE, DE … (`HOUSE_NUMBER_COUNTRIES`); `separate` / `inline` force it.",
+            "default": "auto"
+          },
+          "addressLines": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`."
+          },
+          "addressLine2": {
+            "type": "boolean",
+            "description": "Shorthand for `addressLines`: `true` is 2, `false` is 1."
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "addressLine2": {
+                "$ref": "#/definitions/shared1"
+              },
+              "addressLine3": {
+                "$ref": "#/definitions/shared1"
+              },
+              "city": {
+                "$ref": "#/definitions/shared1"
+              },
+              "dependentLocality": {
+                "$ref": "#/definitions/shared1"
+              },
+              "houseNumber": {
+                "$ref": "#/definitions/shared1"
+              },
+              "houseNumberAddition": {
+                "$ref": "#/definitions/shared1"
+              },
+              "postalCode": {
+                "$ref": "#/definitions/shared1"
+              },
+              "sortingCode": {
+                "$ref": "#/definitions/shared1"
+              },
+              "state": {
+                "$ref": "#/definitions/shared1"
+              },
+              "street": {
+                "$ref": "#/definitions/shared1"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`."
+          },
+          "optionalFields": {
+            "type": "string",
+            "enum": [
+              "show",
+              "hide"
+            ],
+            "description": "`hide` leaves out every field that isn't required (addition, second line, district …).",
+            "default": "show"
+          },
+          "stateValue": {
+            "type": "string",
+            "enum": [
+              "key",
+              "isoCode",
+              "name"
+            ],
+            "description": "What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`."
+          },
+          "stateList": {
+            "type": "boolean",
+            "description": "`false` shows a free-text state field instead of the country's list, without the list check.",
+            "default": true
+          },
+          "countryPosition": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end",
+              "none"
+            ],
+            "description": "Where the country picker goes; `none` hides it and the app sets `value.country`.",
+            "default": "start"
+          },
+          "leading": {
+            "x-kit": "node",
+            "description": "Content above every field, inside the group (e.g. recipient name and company)."
+          },
+          "trailing": {
+            "x-kit": "node",
+            "description": "Content below every field, inside the group (e.g. a phone field or delivery note)."
+          },
+          "before": {
+            "type": "object",
+            "properties": {
+              "addressLine2": {
+                "x-kit": "node"
+              },
+              "addressLine3": {
+                "x-kit": "node"
+              },
+              "city": {
+                "x-kit": "node"
+              },
+              "country": {
+                "x-kit": "node"
+              },
+              "dependentLocality": {
+                "x-kit": "node"
+              },
+              "houseNumber": {
+                "x-kit": "node"
+              },
+              "houseNumberAddition": {
+                "x-kit": "node"
+              },
+              "postalCode": {
+                "x-kit": "node"
+              },
+              "sortingCode": {
+                "x-kit": "node"
+              },
+              "state": {
+                "x-kit": "node"
+              },
+              "street": {
+                "x-kit": "node"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Content in its own row before the row holding a field, e.g. `{ street: <Notice … /> }`. Dropped while the field isn't shown."
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "addressLine2": {
+                "x-kit": "node"
+              },
+              "addressLine3": {
+                "x-kit": "node"
+              },
+              "city": {
+                "x-kit": "node"
+              },
+              "country": {
+                "x-kit": "node"
+              },
+              "dependentLocality": {
+                "x-kit": "node"
+              },
+              "houseNumber": {
+                "x-kit": "node"
+              },
+              "houseNumberAddition": {
+                "x-kit": "node"
+              },
+              "postalCode": {
+                "x-kit": "node"
+              },
+              "sortingCode": {
+                "x-kit": "node"
+              },
+              "state": {
+                "x-kit": "node"
+              },
+              "street": {
+                "x-kit": "node"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Content in its own row after the row holding a field. Dropped while the field isn't shown."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Disables every control."
+          },
+          "isReadOnly": {
+            "type": "boolean",
+            "description": "Shows the address without allowing edits."
+          },
+          "name": {
+            "type": "string",
+            "description": "Form field name prefix: inputs are named `<name>.country`, `<name>.postalCode` …; the country submits its code."
+          },
+          "autoCompleteSection": {
+            "type": "string",
+            "description": "Autofill section, e.g. `\"shipping\"` or `\"billing\"`, prefixed to each field's `autocomplete` token."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+            "default": "md"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "subtle",
+              "ghost"
+            ],
+            "description": "Visual treatment for every control; choose the variant that matches its context and emphasis.",
+            "default": "default"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {
+          "^aria-(label)$": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "definitions": {
+          "shared2": {
+            "type": "number",
+            "description": "Most characters the field takes (trimmed), e.g. a carrier's label limit. Longer values fail with `tooLong`."
+          },
+          "shared3": {
+            "type": "boolean",
+            "description": "Overrides whether the country requires the field."
+          },
+          "shared4": {
+            "type": "boolean",
+            "description": "`true` leaves the field out even where the country has it; `false` keeps an optional field that\n`optionalFields: \"hide\"` would drop. It never adds a field the country's form doesn't have."
+          },
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "maxLength": {
+                "$ref": "#/definitions/shared2"
+              },
+              "required": {
+                "$ref": "#/definitions/shared3"
+              },
+              "hidden": {
+                "$ref": "#/definitions/shared4"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [
+        "leading",
+        "trailing"
+      ],
+      "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.",
+      "events": [
+        "onChange"
+      ]
+    },
     "AlertDialog": {
       "props": {
         "type": "object",
@@ -1536,7 +1923,12 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses.",
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
+            "default": false
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
             "default": false
           },
           "disabledReason": {
@@ -1593,7 +1985,7 @@
       "slots": [
         "default"
       ],
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
       "events": [
         "onPress",
         "onPressStart",
@@ -4493,7 +4885,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -6565,7 +6961,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -12360,8 +12760,12 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses.",
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
             "default": false
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -13149,7 +13553,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -14000,7 +14408,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -17444,7 +17856,7 @@
       "slots": [
         "default"
       ],
-      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.",
+      "description": "Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.",
       "events": [
         "onOpenChange",
         "onExitComplete",
@@ -17531,7 +17943,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -22224,7 +22640,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -23699,7 +24119,11 @@
           },
           "loading": {
             "type": "boolean",
-            "description": "Shows a spinner, keeps the width, and blocks presses."
+            "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
           },
           "disabledReason": {
             "type": "string",
@@ -30113,7 +30537,7 @@
       "id": "alert-dialog/destructive",
       "description": "Danger confirm, Cancel focused, never closes on backdrop click.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30148,7 +30572,7 @@
       "id": "alert-dialog/hold-to-confirm",
       "description": "confirmMode=\"hold\": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30184,7 +30608,7 @@
       "id": "alert-dialog/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30203,7 +30627,7 @@
       "id": "amount/signs-and-tones",
       "description": "Shows signs and tones with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30222,7 +30646,7 @@
       "id": "amount/money-percent-and-units",
       "description": "Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30244,7 +30668,7 @@
       "id": "amount/missing-value",
       "description": "Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30261,7 +30685,7 @@
       "id": "attachment-card/pdf-link",
       "description": "A type tile, middle-truncated name, and size form one accessible download link.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30284,7 +30708,7 @@
       "id": "attachment-card/markdown-file",
       "description": "The card keeps the extension visible and reads the file kind before its size.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30307,7 +30731,7 @@
       "id": "attachment-card/unlinked-file",
       "description": "A sent file without a URL remains focusable text.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30329,7 +30753,7 @@
       "id": "avatar/sizes-and-shapes#md",
       "description": "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30347,7 +30771,7 @@
       "id": "avatar/sizes-and-shapes#lg",
       "description": "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30366,7 +30790,7 @@
       "id": "avatar/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30397,7 +30821,7 @@
       "id": "avatar/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30426,7 +30850,7 @@
       "id": "avatar-fallback/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30455,7 +30879,7 @@
       "id": "avatar-group/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30486,7 +30910,7 @@
       "id": "avatar-image/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30515,7 +30939,7 @@
       "id": "badge/tones-variants#success",
       "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30533,7 +30957,7 @@
       "id": "badge/tones-variants#outline",
       "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30552,7 +30976,7 @@
       "id": "badge/tones-variants#dot",
       "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30571,7 +30995,7 @@
       "id": "badge/sizes#sm",
       "description": "md (24px) by default; sm (20px) in dense tables.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30589,7 +31013,7 @@
       "id": "badge/sizes#soft",
       "description": "md (24px) by default; sm (20px) in dense tables.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30606,7 +31030,7 @@
       "id": "badge/in-a-row",
       "description": "A proposal row: title, client and a state badge.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30625,7 +31049,7 @@
       "id": "bar-chart/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30652,7 +31076,7 @@
       "id": "breadcrumbs/short-trail",
       "description": "Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested pages (client → project → task).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30681,7 +31105,7 @@
       "id": "button/variants#xs",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30699,7 +31123,7 @@
       "id": "button/variants#sm",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30717,7 +31141,7 @@
       "id": "button/variants#primary",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30734,7 +31158,7 @@
       "id": "button/variants#lg",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30752,7 +31176,7 @@
       "id": "button/variants#secondary",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30770,7 +31194,7 @@
       "id": "button/variants#outline",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30788,7 +31212,7 @@
       "id": "button/variants#ghost",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30806,7 +31230,7 @@
       "id": "button/variants#quiet",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30824,7 +31248,7 @@
       "id": "button/variants#danger",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30842,7 +31266,7 @@
       "id": "button/variants#link",
       "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30860,7 +31284,7 @@
       "id": "button/sizes#sm",
       "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30878,7 +31302,7 @@
       "id": "button/sizes#primary",
       "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30895,7 +31319,7 @@
       "id": "button/sizes#lg",
       "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30913,7 +31337,7 @@
       "id": "button/states#primary",
       "description": "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30931,7 +31355,7 @@
       "id": "button/states#primary-2",
       "description": "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30949,7 +31373,7 @@
       "id": "button/states#primary-3",
       "description": "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30967,7 +31391,7 @@
       "id": "button/disabled-with-a-reason",
       "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -30986,7 +31410,7 @@
       "id": "calendar/static-anatomy-1",
       "description": "A literal starting point; bind selection and validation in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31003,7 +31427,7 @@
       "id": "callout/tones",
       "description": "Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31022,7 +31446,7 @@
       "id": "callout/without-title-compact",
       "description": "Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31041,7 +31465,7 @@
       "id": "card/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31068,7 +31492,7 @@
       "id": "card/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31153,7 +31577,7 @@
       "id": "card/content-only",
       "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31178,7 +31602,7 @@
       "id": "card/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31231,7 +31655,7 @@
       "id": "card/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31288,7 +31712,7 @@
       "id": "card-action/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31341,7 +31765,7 @@
       "id": "card-content/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31426,7 +31850,7 @@
       "id": "card-content/content-only",
       "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31451,7 +31875,7 @@
       "id": "card-content/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31504,7 +31928,7 @@
       "id": "card-content/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31561,7 +31985,7 @@
       "id": "card-description/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31604,7 +32028,7 @@
       "id": "card-description/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31689,7 +32113,7 @@
       "id": "card-description/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31746,7 +32170,7 @@
       "id": "card-footer/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31831,7 +32255,7 @@
       "id": "card-header/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31858,7 +32282,7 @@
       "id": "card-header/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31943,7 +32367,7 @@
       "id": "card-header/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -31996,7 +32420,7 @@
       "id": "card-header/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32053,7 +32477,7 @@
       "id": "card-title/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32096,7 +32520,7 @@
       "id": "card-title/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32181,7 +32605,7 @@
       "id": "card-title/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32234,7 +32658,7 @@
       "id": "card-title/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32291,7 +32715,7 @@
       "id": "chat-bubble/bubble-states",
       "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32325,7 +32749,7 @@
       "id": "chat-bubble/mixed-thread-nederlands",
       "description": "Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32359,7 +32783,7 @@
       "id": "chat-reply-preview/reply-and-media",
       "description": "Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32378,7 +32802,7 @@
       "id": "chat-thread/bubble-states",
       "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32412,7 +32836,7 @@
       "id": "checkbox/states#unchecked",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32429,7 +32853,7 @@
       "id": "checkbox/states#checked",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32447,7 +32871,7 @@
       "id": "checkbox/states#indeterminate",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32465,7 +32889,7 @@
       "id": "checkbox/states#disabled",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32483,7 +32907,7 @@
       "id": "checkbox/with-description",
       "description": "Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32501,7 +32925,7 @@
       "id": "checkbox/group",
       "description": "One labelled set; `value` is the array of checked values.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32548,7 +32972,7 @@
       "id": "checkbox/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32586,7 +33010,7 @@
       "id": "checkbox-group/group",
       "description": "One labelled set; `value` is the array of checked values.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32633,7 +33057,7 @@
       "id": "checkbox-group/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32671,7 +33095,7 @@
       "id": "checkbox-indicator/static-anatomy",
       "description": "A literal starting point; bind selection and validation in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32689,7 +33113,7 @@
       "id": "checklist/literal-requirements",
       "description": "Render requirement states from JSON data; use href for an editing destination.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32718,7 +33142,7 @@
       "id": "checklist-progress/literal-progress",
       "description": "Pass done and total counts from getChecklistSummary(items) to show readiness progress.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32736,7 +33160,7 @@
       "id": "color-picker/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32754,7 +33178,7 @@
       "id": "combo-box/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32781,7 +33205,7 @@
       "id": "command/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32844,7 +33268,7 @@
       "id": "command-dialog/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32883,7 +33307,7 @@
       "id": "command-empty/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -32946,7 +33370,7 @@
       "id": "command-group/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33009,7 +33433,7 @@
       "id": "command-input/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33072,7 +33496,7 @@
       "id": "command-input/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33111,7 +33535,7 @@
       "id": "command-item/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33174,7 +33598,7 @@
       "id": "command-item/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33213,7 +33637,7 @@
       "id": "command-list/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33276,7 +33700,7 @@
       "id": "command-list/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33315,7 +33739,7 @@
       "id": "command-loading/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33378,7 +33802,7 @@
       "id": "command-separator/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33441,7 +33865,7 @@
       "id": "comment-visibility-badge/comment-visibility#comment-visibility-badge",
       "description": "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33458,7 +33882,7 @@
       "id": "comment-visibility-badge/comment-visibility#comment-visibility-badge-2",
       "description": "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33476,7 +33900,7 @@
       "id": "context-menu/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33506,7 +33930,7 @@
       "id": "context-meter/room-to-work",
       "description": "Primary arc with a visible track; P6 hides the text below the warning threshold.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33527,7 +33951,7 @@
       "id": "context-meter/approaching-limit",
       "description": "Warning begins at 80 percent.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33547,7 +33971,7 @@
       "id": "context-meter/nearly-full",
       "description": "Danger begins at 95 percent.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33567,7 +33991,7 @@
       "id": "context-meter/estimating",
       "description": "Unknown usage while the app calculates it.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33584,9 +34008,9 @@
     },
     {
       "id": "conversation/with-an-outline",
-      "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
+      "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33640,7 +34064,7 @@
       "id": "conversation/side-panel",
       "description": "Full-width messages and compact spacing inside a narrow panel.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33678,7 +34102,7 @@
       "id": "conversation-empty/without-suggestions",
       "description": "Use a short greeting when prompts would repeat nearby actions.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33696,7 +34120,7 @@
       "id": "count-chip/tones#count-chip",
       "description": "Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33713,7 +34137,7 @@
       "id": "data-table/literal-rows-and-columns",
       "description": "JSON-safe accessor keys and scalar rows; use a helper for application renderers.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33753,7 +34177,7 @@
       "id": "date-picker/compact-and-invalid#compact",
       "description": "Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33771,7 +34195,7 @@
       "id": "date-range-picker/static-anatomy",
       "description": "A literal starting point; bind selection and validation in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33788,7 +34212,7 @@
       "id": "date-range-picker/ghost-rail-values#ghost-2",
       "description": "Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33807,7 +34231,7 @@
       "id": "dialog/sizes",
       "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33840,7 +34264,7 @@
       "id": "dialog/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33913,7 +34337,7 @@
       "id": "dialog-body/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33986,7 +34410,7 @@
       "id": "dialog-close/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34059,7 +34483,7 @@
       "id": "dialog-description/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34132,7 +34556,7 @@
       "id": "dialog-footer/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34205,7 +34629,7 @@
       "id": "dialog-header/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34278,7 +34702,7 @@
       "id": "dialog-title/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34351,7 +34775,7 @@
       "id": "dialog-trigger/sizes",
       "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34384,7 +34808,7 @@
       "id": "dialog-trigger/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34457,7 +34881,7 @@
       "id": "disclosure/literal-content",
       "description": "A portable section with a literal count; bind creation actions in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34476,7 +34900,7 @@
       "id": "display-options/dutch-localization",
       "description": "Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34524,7 +34948,7 @@
       "id": "display-options/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34556,7 +34980,7 @@
       "id": "draft-status/dutch",
       "description": "Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34591,7 +35015,7 @@
       "id": "editable-title/record-drawer/literal-title",
       "description": "A title value; bind changes in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34608,7 +35032,7 @@
       "id": "editor/portable-description",
       "description": "A literal Markdown seed composes without application callbacks or reference sources.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34626,7 +35050,7 @@
       "id": "editor-composer/portable-composer",
       "description": "Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34644,7 +35068,7 @@
       "id": "editor-read-only/portable-read-only-document",
       "description": "Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34677,7 +35101,7 @@
       "id": "empty-state/literal-icon",
       "description": "A registered icon name and literal text compose without application callbacks.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34696,7 +35120,7 @@
       "id": "field-description/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34713,7 +35137,7 @@
       "id": "field-error/static-anatomy",
       "description": "A literal starting point; bind selection and validation in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34730,7 +35154,7 @@
       "id": "field-label/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34747,7 +35171,7 @@
       "id": "file-drop-zone/disabled",
       "description": "Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34765,7 +35189,7 @@
       "id": "filter-bar/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34794,7 +35218,7 @@
       "id": "filter-button/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34823,7 +35247,7 @@
       "id": "filter-chips/literal-anatomy-3",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34852,7 +35276,7 @@
       "id": "grouped-bar-chart/orientations",
       "description": "Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34890,7 +35314,7 @@
       "id": "hold-to-confirm-button/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34908,7 +35332,7 @@
       "id": "icon/named-glyphs#inbox",
       "description": "Registered Lucide kebab names compose from JSON without importing components.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34926,7 +35350,7 @@
       "id": "icon/named-glyphs",
       "description": "Registered Lucide kebab names compose from JSON without importing components.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34944,7 +35368,7 @@
       "id": "icon-tile/named-glyphs#primary",
       "description": "Registered Lucide kebab names compose from JSON without importing components.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34963,7 +35387,7 @@
       "id": "inline-add-row/full-form-only",
       "description": "Shows full form only with InlineAddRow. Use it to create several child records using only their names.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34980,7 +35404,7 @@
       "id": "inline-rich-text/link-and-bold",
       "description": "Short record links stay together and bold adds emphasis.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34997,7 +35421,7 @@
       "id": "inline-rich-text/kept-literal",
       "description": "Unsupported Markdown and HTML-like text remain ordinary text.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35014,7 +35438,7 @@
       "id": "inline-status/tones",
       "description": "Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35032,7 +35456,7 @@
       "id": "input/states#input",
       "description": "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35049,7 +35473,7 @@
       "id": "input/states#input-2",
       "description": "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35066,7 +35490,7 @@
       "id": "kanban-board/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35119,7 +35543,7 @@
       "id": "kanban-card/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35171,7 +35595,7 @@
       "id": "kanban-card-footer/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35223,7 +35647,7 @@
       "id": "kanban-card-header/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35275,7 +35699,7 @@
       "id": "kanban-card-menu-button/literal-anatomy-3",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35292,7 +35716,7 @@
       "id": "kanban-card-tag/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35344,7 +35768,7 @@
       "id": "kanban-card-tags/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35396,7 +35820,7 @@
       "id": "kanban-card-title/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35448,7 +35872,7 @@
       "id": "kanban-column/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35501,7 +35925,7 @@
       "id": "kanban-empty-state/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35554,7 +35978,7 @@
       "id": "kbd/single-keys#j",
       "description": "Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35571,7 +35995,7 @@
       "id": "kbd/single-keys#k",
       "description": "Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35588,7 +36012,7 @@
       "id": "kbd-group/shortcuts",
       "description": "`mod` is ⌘ on mac and Ctrl elsewhere.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35605,7 +36029,7 @@
       "id": "kbd-group/in-a-menu-item#kbd-group",
       "description": "Shows in a menu item with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35622,7 +36046,7 @@
       "id": "kit-provider/application-root",
       "description": "Wraps a Kit action in the shared context; use this at the application root before rendering Kit components.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35646,7 +36070,7 @@
       "id": "label/tone-and-size#default-label",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35663,7 +36087,7 @@
       "id": "label/tone-and-size#muted",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35681,7 +36105,7 @@
       "id": "label/tone-and-size#md",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35699,7 +36123,7 @@
       "id": "label/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35716,7 +36140,7 @@
       "id": "launcher-button/title-only",
       "description": "Without a hint line or mark the launcher keeps its height and insets the text from the start.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35735,7 +36159,7 @@
       "id": "link/variants#default",
       "description": "Shows variants with Link. Use it for navigation inside text, tables and metadata.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35753,7 +36177,7 @@
       "id": "link/variants#subtle",
       "description": "Shows variants with Link. Use it for navigation inside text, tables and metadata.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35772,7 +36196,7 @@
       "id": "link/external",
       "description": "Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35790,7 +36214,7 @@
       "id": "list-row/icon-beside-first-line",
       "description": "A two-line row keeps its leading icon beside the title.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35822,7 +36246,7 @@
       "id": "list-row/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35849,7 +36273,7 @@
       "id": "list-row-group/grouped#in-progress",
       "description": "Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35867,7 +36291,7 @@
       "id": "list-view/icon-beside-first-line",
       "description": "A two-line row keeps its leading icon beside the title.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35899,7 +36323,7 @@
       "id": "list-view/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35926,7 +36350,7 @@
       "id": "menu/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36014,7 +36438,7 @@
       "id": "menu-item/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36102,7 +36526,7 @@
       "id": "menu-item/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36132,7 +36556,7 @@
       "id": "menu-section/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36220,7 +36644,7 @@
       "id": "menu-separator/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36308,7 +36732,7 @@
       "id": "menu-trigger/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36394,9 +36818,9 @@
     },
     {
       "id": "message/conversation/with-an-outline",
-      "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
+      "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36450,7 +36874,7 @@
       "id": "meter/threshold-with-a-percentage-scale",
       "description": "Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36475,7 +36899,7 @@
       "id": "meter/single-and-stacked#upload",
       "description": "Shows single and stacked with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36494,7 +36918,7 @@
       "id": "meter/single-and-stacked#features",
       "description": "Shows single and stacked with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36534,7 +36958,7 @@
       "id": "meter/with-legend#delivery",
       "description": "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36563,7 +36987,7 @@
       "id": "meter/target-and-markers",
       "description": "Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36611,7 +37035,7 @@
       "id": "meter/over-target",
       "description": "Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36644,7 +37068,7 @@
       "id": "meter/sizes#sm",
       "description": "Shows sizes with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36663,7 +37087,7 @@
       "id": "meter/sizes#md",
       "description": "Shows sizes with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36682,7 +37106,7 @@
       "id": "meter/empty",
       "description": "Shows empty with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36702,7 +37126,7 @@
       "id": "meter/overflow-guard",
       "description": "Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36721,7 +37145,7 @@
       "id": "multi-combo-box/tones-and-selections",
       "description": "Shows tones and selections with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36753,7 +37177,7 @@
       "id": "notice/tones",
       "description": "Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36771,7 +37195,7 @@
       "id": "notice/review-action",
       "description": "Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36793,7 +37217,7 @@
       "id": "number-field/compact",
       "description": "Shows compact with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36811,7 +37235,7 @@
       "id": "one-time-code-field/sizes",
       "description": "Square boxes per size.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36830,7 +37254,7 @@
       "id": "one-time-code-field/states",
       "description": "Disabled and invalid.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36849,7 +37273,7 @@
       "id": "option-item-content/literal-anatomy#projects",
       "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36871,7 +37295,7 @@
       "id": "option-item-content/literal-anatomy#in-progress",
       "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36892,7 +37316,7 @@
       "id": "option-leading-content/literal-anatomy#option-leading-content",
       "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36912,7 +37336,7 @@
       "id": "overlay-host/inside-a-foreign-modal",
       "description": "Hosts a Kit control's portals within a foreign modal; use it when that modal confines focus and pointer events to its content.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36936,7 +37360,7 @@
       "id": "page/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37005,7 +37429,7 @@
       "id": "page-bar/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37074,7 +37498,7 @@
       "id": "page-content/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37143,7 +37567,7 @@
       "id": "page-count/literal-anatomy-3",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37161,7 +37585,7 @@
       "id": "page-header/page/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37230,7 +37654,7 @@
       "id": "page-inset/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37299,7 +37723,7 @@
       "id": "page-provider/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37368,7 +37792,7 @@
       "id": "page-summary/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37437,7 +37861,7 @@
       "id": "page-title/literal-anatomy-2",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37455,7 +37879,7 @@
       "id": "pagination/compact",
       "description": "Shows compact with Pagination. Use it for finite result sets in tables and lists.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37475,7 +37899,7 @@
       "id": "peek/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37536,7 +37960,7 @@
       "id": "peek-body/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37597,7 +38021,7 @@
       "id": "peek-close/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37658,7 +38082,7 @@
       "id": "peek-description/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37719,7 +38143,7 @@
       "id": "peek-footer/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37780,7 +38204,7 @@
       "id": "peek-header/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37841,7 +38265,7 @@
       "id": "peek-title/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37902,7 +38326,7 @@
       "id": "phone-field/dutch-default-foreign-numbers-welcome",
       "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37927,7 +38351,7 @@
       "id": "phone-field/restricted-countries-and-sizes",
       "description": "`countries` limits and orders the list (a pasted number from another country is invalid); sizes follow the shared control scale.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37950,7 +38374,7 @@
       "id": "popover/placements",
       "description": "Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37969,7 +38393,7 @@
       "id": "popover/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38000,7 +38424,7 @@
       "id": "popover-trigger/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38031,7 +38455,7 @@
       "id": "priority-icon/literal-anatomy#priority-icon",
       "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38048,7 +38472,7 @@
       "id": "progress-pill/tones#progress-pill",
       "description": "Compares the semantic tones of ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38066,7 +38490,7 @@
       "id": "progress-pill/tones#success",
       "description": "Compares the semantic tones of ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38085,7 +38509,7 @@
       "id": "progress-pill/zero-and-complete#progress-pill",
       "description": "Shows zero and complete with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38102,7 +38526,7 @@
       "id": "progress-pill/zero-and-complete#progress-pill-2",
       "description": "Shows zero and complete with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38119,7 +38543,7 @@
       "id": "progress-pill/descriptive-value-tooltip#progress-pill",
       "description": "Shows descriptive value tooltip with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38137,7 +38561,7 @@
       "id": "progress-pill/descriptive-value-tooltip#progress-pill-2",
       "description": "Shows descriptive value tooltip with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38156,7 +38580,7 @@
       "id": "project-card/project-metrics",
       "description": "Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38178,7 +38602,7 @@
       "id": "property-field/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38204,7 +38628,7 @@
       "id": "property-grid/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38238,7 +38662,7 @@
       "id": "property-number/literal-anatomy",
       "description": "Bind a localized number property in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38257,7 +38681,7 @@
       "id": "property-select/option/literal-anatomy#status",
       "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38285,7 +38709,7 @@
       "id": "property-toggle/literal-anatomy",
       "description": "Bind an immediate boolean property in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38303,7 +38727,7 @@
       "id": "property-value/no-value-yet",
       "description": "Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38320,7 +38744,7 @@
       "id": "property-value/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38337,7 +38761,7 @@
       "id": "radio/basic",
       "description": "Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38382,7 +38806,7 @@
       "id": "radio/with-descriptions",
       "description": "Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38401,7 +38825,7 @@
       "id": "radio/horizontal",
       "description": "Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38446,7 +38870,7 @@
       "id": "radio-group/basic",
       "description": "Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38491,7 +38915,7 @@
       "id": "radio-group/with-descriptions",
       "description": "Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38529,7 +38953,7 @@
       "id": "radio-group/horizontal",
       "description": "Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38548,7 +38972,7 @@
       "id": "radio-group/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38584,7 +39008,7 @@
       "id": "radio-group-item/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38620,7 +39044,7 @@
       "id": "range-calendar/static-anatomy-2",
       "description": "A literal starting point; bind selection and validation in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38637,7 +39061,7 @@
       "id": "record-chip/every-record-type",
       "description": "Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38656,7 +39080,7 @@
       "id": "record-chip/light-and-dark",
       "description": "Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38674,7 +39098,7 @@
       "id": "record-comment-stream/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38735,7 +39159,7 @@
       "id": "record-decision-bar/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38796,7 +39220,7 @@
       "id": "record-drawer/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38857,7 +39281,7 @@
       "id": "record-footer/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38918,7 +39342,7 @@
       "id": "record-property-bar-end/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38979,7 +39403,7 @@
       "id": "record-section/record-drawer/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39040,7 +39464,7 @@
       "id": "resizable-group/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39076,7 +39500,7 @@
       "id": "resizable-handle/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39112,7 +39536,7 @@
       "id": "resizable-panel/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39148,7 +39572,7 @@
       "id": "search-field/toolbar-filter",
       "description": "Shows toolbar filter with SearchField. Use it for filtering a list or table in place.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39168,7 +39592,7 @@
       "id": "search-field/sizes",
       "description": "Shows sizes with SearchField. Use it for filtering a list or table in place.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39186,7 +39610,7 @@
       "id": "search-field/with-label",
       "description": "Shows with label with SearchField. Use it for filtering a list or table in place.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39204,7 +39628,7 @@
       "id": "segmented-control/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39232,7 +39656,7 @@
       "id": "select/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39277,7 +39701,7 @@
       "id": "select-item/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39322,7 +39746,7 @@
       "id": "select-section/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39367,7 +39791,7 @@
       "id": "separator/horizontal",
       "description": "Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39382,7 +39806,7 @@
       "id": "separator/vertical-in-a-toolbar",
       "description": "Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39399,7 +39823,7 @@
       "id": "sheet/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39486,7 +39910,7 @@
       "id": "sheet/sides",
       "description": "Right is the default; bottom suits mobile-first flows.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39520,7 +39944,7 @@
       "id": "sheet/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39600,7 +40024,7 @@
       "id": "sheet-body/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39687,7 +40111,7 @@
       "id": "sheet-body/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39767,7 +40191,7 @@
       "id": "sheet-close/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39854,7 +40278,7 @@
       "id": "sheet-close/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39934,7 +40358,7 @@
       "id": "sheet-description/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40021,7 +40445,7 @@
       "id": "sheet-description/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40101,7 +40525,7 @@
       "id": "sheet-footer/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40188,7 +40612,7 @@
       "id": "sheet-footer/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40268,7 +40692,7 @@
       "id": "sheet-header/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40355,7 +40779,7 @@
       "id": "sheet-header/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40435,7 +40859,7 @@
       "id": "sheet-title/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40522,7 +40946,7 @@
       "id": "sheet-title/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40602,7 +41026,7 @@
       "id": "sidebar/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40685,7 +41109,7 @@
       "id": "sidebar-content/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40768,7 +41192,7 @@
       "id": "sidebar-footer/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40851,7 +41275,7 @@
       "id": "sidebar-group/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40934,7 +41358,7 @@
       "id": "sidebar-header/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41017,7 +41441,7 @@
       "id": "sidebar-item/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41100,7 +41524,7 @@
       "id": "sidebar-provider/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41183,7 +41607,7 @@
       "id": "sidebar-section/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41266,7 +41690,7 @@
       "id": "sidebar-toggle/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41349,7 +41773,7 @@
       "id": "sidebar-trigger/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41432,7 +41856,7 @@
       "id": "skeleton/card",
       "description": "Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41449,7 +41873,7 @@
       "id": "skeleton/table-rows",
       "description": "A shared header and four cells per row. DataTable loading retains the real column geometry.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41468,7 +41892,7 @@
       "id": "skeleton/stat",
       "description": "Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41485,7 +41909,7 @@
       "id": "slider/single-value",
       "description": "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41505,7 +41929,7 @@
       "id": "slider/disabled",
       "description": "Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41524,7 +41948,7 @@
       "id": "slot/single-interactive-child",
       "description": "Merges wrapper props into one Button; use it for asChild composition while preserving the button's keyboard behavior.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41548,7 +41972,7 @@
       "id": "sort-menu/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41578,7 +42002,7 @@
       "id": "spinner/sizes#sm",
       "description": "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41595,7 +42019,7 @@
       "id": "spinner/sizes#spinner",
       "description": "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41610,7 +42034,7 @@
       "id": "spinner/sizes#lg",
       "description": "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41627,7 +42051,7 @@
       "id": "split-button/feedback-and-disabled-states#save-2",
       "description": "Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41646,7 +42070,7 @@
       "id": "split-button/feedback-and-disabled-states#save-3",
       "description": "Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41665,7 +42089,7 @@
       "id": "split-button/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41693,7 +42117,7 @@
       "id": "stacked-bar-chart/orientations",
       "description": "Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41731,7 +42155,7 @@
       "id": "stat-card/metrics-row#pipeline",
       "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41750,7 +42174,7 @@
       "id": "stat-card/metrics-row#won-mtd",
       "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41770,7 +42194,7 @@
       "id": "stat-group/property-rail-rows",
       "description": "Muted labels and values share the drawer's property track; null values use the empty tone.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41797,7 +42221,7 @@
       "id": "stat-group/tracking-strip",
       "description": "Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41828,7 +42252,7 @@
       "id": "stat-group/tracking-rail-states",
       "description": "A local fixture for pointer and keyboard checks; edits only affect this example.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41859,7 +42283,7 @@
       "id": "stat-group/narrow-rail",
       "description": "Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41889,7 +42313,7 @@
       "id": "stat-group/drawer-summary",
       "description": "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41923,7 +42347,7 @@
       "id": "status-icon/icon-only",
       "description": "In tight spots (a kanban card corner), give the icon a `label` so it is announced.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41941,7 +42365,7 @@
       "id": "status-label/workflow-positions#in-progress",
       "description": "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41961,7 +42385,7 @@
       "id": "status-label/workflow-positions#pr-open",
       "description": "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41981,7 +42405,7 @@
       "id": "status-label/workflow-positions#final-review",
       "description": "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42001,7 +42425,7 @@
       "id": "status-label/categories#in-progress",
       "description": "One glyph per category; colours come from tokens unless the workflow defines its own.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42019,7 +42443,7 @@
       "id": "status-label/categories#done",
       "description": "One glyph per category; colours come from tokens unless the workflow defines its own.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42037,7 +42461,7 @@
       "id": "submenu-trigger/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42125,7 +42549,7 @@
       "id": "switch/states#off",
       "description": "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42142,7 +42566,7 @@
       "id": "switch/states#on",
       "description": "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42160,7 +42584,7 @@
       "id": "switch/states#disabled",
       "description": "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42178,7 +42602,7 @@
       "id": "switch/settings-row#record-external-calls",
       "description": "Label on the left, switch on the right; the switch carries an aria-label.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42196,7 +42620,7 @@
       "id": "tab/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42308,7 +42732,7 @@
       "id": "tab/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42368,7 +42792,7 @@
       "id": "table/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42427,7 +42851,7 @@
       "id": "table-body/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42486,7 +42910,7 @@
       "id": "table-cell/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42545,7 +42969,7 @@
       "id": "table-head/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42604,7 +43028,7 @@
       "id": "table-header/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42663,7 +43087,7 @@
       "id": "table-row/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42722,7 +43146,7 @@
       "id": "tab-list/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42834,7 +43258,7 @@
       "id": "tab-list/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42894,7 +43318,7 @@
       "id": "tab-panel/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43006,7 +43430,7 @@
       "id": "tab-panel/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43066,7 +43490,7 @@
       "id": "tabs/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43178,7 +43602,7 @@
       "id": "tabs/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43238,7 +43662,7 @@
       "id": "textarea/states#textarea",
       "description": "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43255,7 +43679,7 @@
       "id": "textarea/states#textarea-2",
       "description": "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43272,7 +43696,7 @@
       "id": "text-field/text-field#project-name",
       "description": "Label, description and validation in one component — the default for new forms.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43290,7 +43714,7 @@
       "id": "text-field/text-field#email",
       "description": "Label, description and validation in one component — the default for new forms.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43310,7 +43734,7 @@
       "id": "timeline/literal-history",
       "description": "Pass dated event objects directly; now defaults to the current time.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43338,7 +43762,7 @@
       "id": "timeline-item/literal-event",
       "description": "Use as=div when embedding an event outside a list.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43361,7 +43785,7 @@
       "id": "toaster/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43376,7 +43800,7 @@
       "id": "toolbar/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43416,7 +43840,7 @@
       "id": "toolbar-separator/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43456,7 +43880,7 @@
       "id": "tooltip/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43482,7 +43906,7 @@
       "id": "top-progress-bar/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43499,7 +43923,7 @@
       "id": "typing-indicator/waiting-for-a-reply",
       "description": "The default mark lines up with assistant messages in the transcript.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43514,7 +43938,7 @@
       "id": "typing-indicator/without-the-mark",
       "description": "Omit the leading mark when the surrounding layout already identifies the assistant.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43531,7 +43955,7 @@
       "id": "typing-indicator/custom-label",
       "description": "Translate the status text for the UI locale.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43548,7 +43972,7 @@
       "id": "typing-indicator/rev-working-and-reduced-motion",
       "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43566,7 +43990,7 @@
       "id": "typing-indicator/inline-reply-in-a-comment",
       "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43585,7 +44009,7 @@
       "id": "view-toolbar/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43611,7 +44035,7 @@
       "id": "work-item-kanban-card/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43664,7 +44088,7 @@
       "id": "work-steps/thinking",
       "description": "Before the first step, the status line shows a short waiting label.",
       "spec": {
-        "kitVersion": "0.10.3",
+        "kitVersion": "0.13.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {

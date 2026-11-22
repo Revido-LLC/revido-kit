@@ -37,7 +37,7 @@ The `/design` hub and MCP resolve their data from the installed package:
 `/examples`, `/registry.json`, `/docs.json`, `/r.json`, `/manifest.json`,
 `/tokens.json`, `/llms.txt`, and `/docs/<component>.md`. The ERP drawer fixture
 uses `/examples/record-drawer`. Server tools use
-`/editor/codec`, `/compose/validate-spec`, `/compose/adapters`, `/phone` and
+`/editor/codec`, `/compose/validate-spec`, `/compose/adapters`, `/phone`, `/address` and
 `/agent/validate-command` without loading React UI.
 
 ## Setup
@@ -394,3 +394,11 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 `PhoneField` pairs a searchable dialling code picker (`+31`, with the country name in the list) with a national number input that formats as you type (`06 12345678` in NL). Its value is E.164 (`+31612345678`) or `""`; pasting `+44 20 7946 0958` or `0031 6 …` switches the country. `defaultCountry` (default `NL`), `countries` and `preferredCountries` shape the list, and the field shows an error after it is left or its form is submitted when the number isn't a real number for its country. Error texts and the picker's name come from the message catalog (`Country code: {country} (+{code})`, `Enter a phone number.`, `Enter a valid phone number.`) or `errorMessage`.
 
 Validate on the server with the same rules, without React: `import { isValidPhoneNumber, parsePhoneNumber } from "@revido-llc/kit/phone"`. Both use `libphonenumber-js` full metadata, which rejects unallocated ranges rather than only checking length (about 56 kB gzip, loaded only when PhoneField or `/phone` is imported).
+
+## Addresses
+
+`AddressFields` is a postal address form that follows the selected country: which fields show, their rows and order, which are required, their labels (`ZIP code`, `Eircode`, `State`, `Prefecture` …), the postcode pattern with a real example as placeholder, a state/province list where the country has one (US, CA, IT, ES, AU …), and a separate house number (plus an addition in NL and BE) where that is the norm (`HOUSE_NUMBER_COUNTRIES`: NL, BE, LU, DE, AT, CH, DK, PL, CZ, SK). Elsewhere the number is part of the street line. It is controlled: `value` is a plain `AddressValue` (`country`, `street`, `houseNumber`, `houseNumberAddition`, `addressLine2`, `dependentLocality`, `city`, `state`, `postalCode`, `sortingCode`) and `onChange` reports the next value with `isValid` and the issues. `errors` shows per-field server messages; built-in errors appear after a field is left or its form is submitted. Labels and errors are catalog messages; `addressMessagesNl` is the Dutch catalog.
+
+Apps shape it without restyling: `addressLines` (1–3 street lines; `addressLine2` stays a shorthand), `fields` (per-field `maxLength`, `required` and `hidden`, e.g. a carrier's 35-character label limit, failing validation with `tooLong`), `optionalFields="hide"`, `stateValue` (store a listed state as its `key`, `isoCode` or `name`), `stateList={false}` (free-text state), `countryPosition` (`start`, `end` or `none`) and `leading` / `trailing` / `before` / `after` for app fields around and between the address rows.
+
+Use the same rules without React: `import { addressFormatFor, validateAddress, validatePostcode, formatAddressLines, normalizeAddress } from "@revido-llc/kit/address"`. Pass the same options (`addressLines`, `fields`, `stateValue` …) so the server checks exactly what the form checked; `normalizeAddress` trims and rewrites the state before saving. The layout and rules come from a trimmed snapshot of Google's Address Data Service (libaddressinput metadata, the data behind Chrome and Android address forms; CC BY 4.0, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), bundled offline (about 26 kB gzip, loaded only when AddressFields or `/address` is imported). `pnpm build:address-data` refreshes it.

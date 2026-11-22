@@ -4,6 +4,12 @@
   "homepage": "/design",
   "items": [
     {
+      "name": "address-fields",
+      "type": "registry:ui",
+      "title": "AddressFields",
+      "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata."
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
@@ -97,7 +103,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
     },
     {
       "name": "calendar",
@@ -925,7 +931,7 @@
       "name": "peek",
       "type": "registry:ui",
       "title": "Peek",
-      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset."
+      "description": "Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset."
     },
     {
       "name": "peek-body",

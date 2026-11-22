@@ -2,6 +2,14 @@
 
 Runtime export gaps: none.
 
+## AddressFields
+
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange.details.format.postalCodePattern` — RegExp is a runtime object, not a JSON object.
+- `onChange.details.format.subdivisions[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
 ## AlertDialog
 
 - `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.

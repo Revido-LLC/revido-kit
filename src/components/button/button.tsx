@@ -89,8 +89,16 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
   asChild?: boolean;
   /** Navigate on press through the Kit router (client-side in Next via NextKitProvider). */
   href?: string;
-  /** Shows a spinner, keeps the width, and blocks presses. */
+  /** Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. */
   loading?: boolean;
+  /**
+   * An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label,
+   * and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.
+   * Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name.
+   * With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;
+   * no effect with `asChild`.
+   */
+  pending?: boolean;
   /**
    * With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this
    * reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a
@@ -136,6 +144,7 @@ export function Button({
   asChild = false,
   href,
   loading = false,
+  pending = false,
   disabled,
   disabledReason,
   onPress,
@@ -151,12 +160,18 @@ export function Button({
   const reasonId = useId();
   // Loading wins: a pending button is natively disabled and never explains itself.
   const explainsDisabled = Boolean(disabled && disabledReason && !loading && !asChild);
+  // Pending only applies to a live button: loading and disabled already block it natively.
+  const isPending = Boolean(pending && !isDisabled && !asChild);
+  // Presses are swallowed by the Kit, not by the browser, so the button stays focusable.
+  const blocksPress = explainsDisabled || isPending;
   const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
     buttonVariants({ variant, size }),
     // Hover must reach the tooltip, so the reasoned button re-enables pointer events, but keeps its resting look.
     explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
-    explainsDisabled && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
+    // A pending button keeps its resting hover look and reads as working (progress cursor); it shares the one disabled opacity.
+    isPending && "aria-disabled:pointer-events-auto aria-disabled:cursor-progress",
+    blocksPress && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
     className,
   );
   const { buttonProps, isPressed } = useButton(
@@ -167,13 +182,13 @@ export function Button({
       elementType: "button",
       isDisabled,
       // A reasoned button is blocked by React Aria (no presses, no pressed state) but not natively disabled.
-      onPress: explainsDisabled ? undefined : onPress,
-      onPressStart: explainsDisabled ? undefined : onPressStart,
-      onPressEnd: explainsDisabled ? undefined : onPressEnd,
+      onPress: blocksPress ? undefined : onPress,
+      onPressStart: blocksPress ? undefined : onPressStart,
+      onPressEnd: blocksPress ? undefined : onPressEnd,
       // React Aria types the target as any focusable element; here it is always this <button>.
-      onClick: explainsDisabled ? undefined : (onClick as AriaButtonOptions<"button">["onClick"]),
-      // Never submits a form while explaining why it can't.
-      type: explainsDisabled ? "button" : (props.type ?? "button"),
+      onClick: blocksPress ? undefined : (onClick as AriaButtonOptions<"button">["onClick"]),
+      // Never submits a form while explaining why it can't, or while an action is in flight.
+      type: blocksPress ? "button" : (props.type ?? "button"),
     },
     objectRef,
   );
@@ -186,7 +201,7 @@ export function Button({
     );
   }
 
-  if (href && !explainsDisabled) {
+  if (href && !blocksPress) {
     return (
       <AriaLink
         href={href}
@@ -209,7 +224,8 @@ export function Button({
       data-variant={variant ?? "primary"}
       data-size={size ?? "md"}
       data-pressed={isPressed || undefined}
-      aria-busy={loading || undefined}
+      aria-busy={loading || isPending ? true : props["aria-busy"]}
+      aria-disabled={isPending ? true : props["aria-disabled"]}
       {...(explainsDisabled
         ? {
             disabled: undefined,
@@ -219,6 +235,7 @@ export function Button({
         : null)}
       className={classes}
     >
+      {isPending ? <Spinner size="sm" label="" /> : null}
       {loading ? (
         <>
           <Spinner size="sm" label="" className={

@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
   type ContextType,
@@ -18,6 +19,9 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { ModalPortalContext } from "../../lib/overlay";
 import { springs } from "../../motion";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { getTabbables } from "../../lib/tabbable";
+import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
   DialogBody,
   DialogClose,
@@ -30,6 +34,9 @@ import {
 } from "../dialog/dialog";
 const MIN_WIDTH_PX = 320;
 const MAX_WIDTH_RATIO = 0.9;
+const RESIZE_STEP_PX = 24;
+/** A Peek this close to the viewport width (px) counts as full width, and is modal. */
+const FULL_WIDTH_TOLERANCE_PX = 2;
 const WIDTHS = {
   default: "--peek-width-default",
   sm: "--record-drawer-width-sm",
@@ -114,9 +121,16 @@ const PEEK_INTERACTIVE_TARGETS =
   'a,button,input,textarea,select,[contenteditable="true"],[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="combobox"],[role="textbox"],[role="row"],[role="option"],[role="menuitem"],[role="tab"]';
 
 /**
- * Non-modal record peek: springs in from the right, the page stays usable,
- * drag (or ←/→ on the handle) resizes it, width is remembered in a cookie,
- * Enter expands to full width when focus is inside.
+ * Record peek: springs in from the right beside the page, drag (or ←/→ on the
+ * handle) resizes it, width is remembered in a cookie, Enter expands to full
+ * width when focus is inside.
+ *
+ * Focus containment: page controls that sit under the Peek are made `inert`, so
+ * Tab never lands on something you cannot see. A partial-width Peek leaves the
+ * visible rest of the page usable (Tab from its last control returns to the
+ * opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,
+ * the rest of the app is `inert`, and Tab wraps inside it. Escape and the close
+ * button return focus to the opener.
  *
  * Floats inset from the viewport like the dashboard content panel (`--shell-inset`
  * / `--peek-inset`), with card radius and shadow — not flush full-bleed.
@@ -149,6 +163,13 @@ export function Peek({
   }, []);
   const [mounted, setMounted] = useState(false);
   const [width, setWidth] = useState<number | null>(null);
+  const [measuredWidth, setMeasuredWidth] = useState(0);
+  const [fullWidth, setFullWidth] = useState(false);
+  const panelId = useId();
+  const openerRef = useRef<HTMLElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  /** Children of `<body>` when the peek opened: the page. Anything added later is an overlay above it. */
+  const pageRootsRef = useRef<ReadonlySet<Element>>(new Set());
   const [uncontrolledExpanded, setUncontrolledExpanded] = useState(defaultExpanded);
   const expanded = expandedProp ?? uncontrolledExpanded;
   const setExpanded = useCallback(
@@ -173,6 +194,126 @@ export function Peek({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [state]);
+
+  // Remember what had focus before the peek took it, to give it back on close.
+  useEffect(() => {
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as HTMLElement;
+      if (target !== document.body && !panelRef.current?.contains(target)) lastFocusedRef.current = target;
+    };
+    document.addEventListener("focusin", onFocusIn);
+    return () => document.removeEventListener("focusin", onFocusIn);
+  }, []);
+  useIsomorphicLayoutEffect(() => {
+    if (!state.isOpen) return;
+    const active = document.activeElement as HTMLElement | null;
+    openerRef.current = active && active !== document.body ? active : lastFocusedRef.current;
+    pageRootsRef.current = new Set(Array.from(document.body.children).filter((child) => child !== panelRef.current));
+  }, [state.isOpen]);
+  // Is the peek as wide as the viewport? Then it is modal.
+  useIsomorphicLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!state.isOpen || !panel) return;
+    const measure = () => {
+      setMeasuredWidth(panel.offsetWidth);
+      setFullWidth(panel.offsetWidth >= window.innerWidth - FULL_WIDTH_TOLERANCE_PX);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      setFullWidth(false);
+    };
+  }, [state.isOpen, portalHost]);
+
+  // Keep focus off controls the peek covers. Full width: the whole app is inert.
+  useEffect(() => {
+    const panel = portalHost as HTMLElement | null;
+    if (!state.isOpen || !panel) return;
+    const made = new Set<Element>();
+    const dialog = panel.querySelector('[role="dialog"]');
+    if (fullWidth) dialog?.setAttribute("aria-modal", "true");
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      if (fullWidth) inertEverythingElse(panel, made, pageRootsRef.current);
+      else inertCoveredControls(panel, made, pageRootsRef.current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    apply();
+    const observer = new MutationObserver(schedule);
+    if (!fullWidth) observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule, true);
+      dialog?.removeAttribute("aria-modal");
+      releaseInert(made);
+    };
+  }, [state.isOpen, portalHost, fullWidth, measuredWidth]);
+
+  // Declared after the containment effect on purpose: on close its cleanup runs
+  // second, once the page is no longer inert, so the opener can take focus back.
+  useEffect(() => {
+    if (!state.isOpen) return;
+    return () => {
+      const opener = openerRef.current;
+      const active = document.activeElement;
+      const focusIsLost = !active || active === document.body || panelRef.current?.contains(active);
+      if (opener?.isConnected && focusIsLost) opener.focus();
+    };
+  }, [state.isOpen]);
+
+  // Tab never leaves the peek for BODY or a covered control: wrap, or hand focus to the page.
+  useEffect(() => {
+    if (!state.isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const target = event.target as HTMLElement;
+      const inside = panel.contains(target);
+      const dialog = panel.querySelector<HTMLElement>('[role="dialog"]');
+      const inPeek = getTabbables(panel);
+      if (!inPeek.length) return;
+      const firstInPeek = inPeek[0]!;
+      const lastInPeek = inPeek[inPeek.length - 1]!;
+      const go = (element: HTMLElement) => {
+        event.preventDefault();
+        element.focus();
+      };
+      // A dialog, menu or toast above the peek owns focus: never wrap Tab out of it.
+      if (isOverlayAbovePeek(target, panel, pageRootsRef.current)) return;
+      if (!inside) {
+        if (fullWidth) return;
+        const page = reachablePageControls(panel, pageRootsRef.current);
+        if (event.shiftKey && (target === document.body || target === page[0])) go(lastInPeek);
+        else if (!event.shiftKey && target === page[page.length - 1]) go(firstInPeek);
+        return;
+      }
+      if (event.shiftKey && (target === firstInPeek || target === dialog)) {
+        if (fullWidth) return go(lastInPeek);
+        const page = reachablePageControls(panel, pageRootsRef.current);
+        return go(page[page.length - 1] ?? lastInPeek);
+      }
+      if (!event.shiftKey && target === lastInPeek) {
+        if (fullWidth) return go(firstInPeek);
+        const opener = openerRef.current;
+        const openerReachable = opener?.isConnected && !opener.closest("[inert]") && opener.getClientRects().length > 0;
+        go(openerReachable ? opener! : (reachablePageControls(panel, pageRootsRef.current)[0] ?? firstInPeek));
+      }
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [state.isOpen, fullWidth]);
 
   // Enter expands/collapses when focus is inside the peek (not in a field).
   useEffect(() => {
@@ -215,6 +356,7 @@ export function Peek({
   };
 
   // Same spring for enter and exit so close mirrors open (slide from/to the right).
+  const maxWidthPx = Math.max(MIN_WIDTH_PX, Math.floor((typeof window === "undefined" ? 0 : window.innerWidth) * MAX_WIDTH_RATIO));
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
   const style = {
     top: PEEK_INSET,
@@ -237,6 +379,7 @@ export function Peek({
             <m.div
               ref={setPanelRef}
               key="peek"
+              id={panelId}
               data-slot="peek"
               data-expanded={expanded || undefined}
               data-inset=""
@@ -254,11 +397,15 @@ export function Peek({
               exit={{ x: "100%" }}
               transition={transition}
             >
-              {!expanded ? (
+              {!expanded && !fullWidth ? (
                 <div
                   role="separator"
                   aria-orientation="vertical"
                   aria-label={t("Resize peek")}
+                  aria-controls={panelId}
+                  aria-valuemin={MIN_WIDTH_PX}
+                  aria-valuemax={maxWidthPx}
+                  aria-valuenow={Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, Math.round(measuredWidth || width || MIN_WIDTH_PX)))}
                   data-slot="peek-resize"
                   tabIndex={0}
                   className={cn(
@@ -271,21 +418,13 @@ export function Peek({
                   )}
                   onPointerDown={onResizePointerDown}
                   onKeyDown={(event) => {
-                    if (event.key === "ArrowLeft") {
-                      event.preventDefault();
-                      setWidth((w) => {
-                        const next = Math.min(window.innerWidth * MAX_WIDTH_RATIO, (w ?? panelRef.current?.getBoundingClientRect().width ?? MIN_WIDTH_PX) + 24);
-                        writeCookieWidth(widthCookie, next);
-                        return next;
-                      });
-                    } else if (event.key === "ArrowRight") {
-                      event.preventDefault();
-                      setWidth((w) => {
-                        const next = Math.max(MIN_WIDTH_PX, (w ?? panelRef.current?.getBoundingClientRect().width ?? MIN_WIDTH_PX) - 24);
-                        writeCookieWidth(widthCookie, next);
-                        return next;
-                      });
-                    }
+                    const direction = event.key === "ArrowLeft" ? 1 : event.key === "ArrowRight" ? -1 : 0;
+                    if (!direction) return;
+                    event.preventDefault();
+                    const current = width ?? (panelRef.current?.getBoundingClientRect().width || MIN_WIDTH_PX);
+                    const next = Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, current + direction * RESIZE_STEP_PX));
+                    setWidth(next);
+                    writeCookieWidth(widthCookie, next);
                   }}
                 />
               ) : null}

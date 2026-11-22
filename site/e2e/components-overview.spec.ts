@@ -8,7 +8,7 @@ test.describe('components overview',()=>{
   await page.goto('/components');
   await expect(page.getByRole('heading',{level:1,name:'Components'})).toBeVisible();
   await expect(page.locator('.components-main h2')).toHaveText(['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays']);
-  await expect(cards(page)).toHaveCount(264);
+  await expect(cards(page)).toHaveCount(265);
   await expect(page.locator('.components-main a[href="/components/button"]')).toContainText('examples');
  });
 
@@ -20,7 +20,7 @@ test.describe('components overview',()=>{
   expect(first).toBeLessThanOrEqual(30);
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
   await expect.poll(()=>ready(page).count(),{timeout:15000}).toBeGreaterThan(first);
-  await expect(cards(page)).toHaveCount(264);
+  await expect(cards(page)).toHaveCount(265);
  });
 
  test('thumbnails never take over the page while scrolling through every card',async({page})=>{

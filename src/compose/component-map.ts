@@ -75,6 +75,7 @@ import { ModelPicker } from "../components/model-picker/model-picker";
 import { NumberField } from "../components/number-field/number-field";
 import { OneTimeCodeField } from "../components/one-time-code-field/one-time-code-field";
 import { PhoneField } from "../components/phone-field/phone-field";
+import { AddressFields } from "../components/address-fields/address-fields";
 import { ProjectCard } from "../components/project-card/project-card";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
 import { PageBar } from "../components/page/page-bar";
@@ -161,7 +162,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
-  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, OptionItemContent, OptionLeadingContent, Page,
+  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, AddressFields, OptionItemContent, OptionLeadingContent, Page,
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,

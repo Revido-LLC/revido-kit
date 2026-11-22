@@ -23,7 +23,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 ### Actions
 
-- [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
+- [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 - [ChatMessageActions](/design/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [HoldToConfirmButton](/design/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
 fill that grows across the button while you hold.
@@ -35,6 +35,7 @@ fill that grows across the button while you hold.
 
 ### Forms
 
+- [AddressFields](/design/components/address-fields.md) [beta]: Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.
 - [Calendar](/design/components/calendar.md): Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.
 - [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
 - [CheckboxGroup](/design/components/checkbox-group.md): A labelled set of checkboxes whose selected `value`s are one string array.
@@ -210,7 +211,7 @@ trigger (a Kit `Button` or any React Aria pressable).
 - [MenuTrigger](/design/components/menu-trigger.md): Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,
 Space or ArrowDown.
 - [OverlayHost](/design/components/overlay-host.md): Portal boundary that keeps Kit overlays inside a foreign modal's content.
-- [Peek](/design/components/peek.md): Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
+- [Peek](/design/components/peek.md): Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.
 - [PeekBody](/design/components/peek-body.md): PeekBody is a part of Peek.
 - [PeekClose](/design/components/peek-close.md): PeekClose is a part of Peek.
 - [PeekDescription](/design/components/peek-description.md): PeekDescription is a part of Peek.

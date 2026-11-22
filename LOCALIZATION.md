@@ -75,6 +75,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | conversation/conversation-outline | `Your questions` |
 | message/message-group | `Copy answer` |
 | phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
+| address-fields/address-fields | `Address`; `Country`; field labels `Street`; `Street address`; `House number`; `Addition`; `Apartment, suite, etc.`; `Address line 3`; `City`; `District`; `Post town`; `Suburb`; `Neighbourhood`; `Townland`; `Village / township`; `Area`; `County`; `Department`; `Do/Si`; `Emirate`; `Island`; `Oblast`; `Parish`; `Prefecture`; `Province`; `State`; `Postal code`; `ZIP code`; `PIN code`; `Eircode`; `Sorting code`; errors `{label} is required.`; `Use a format like {example}.`; `Choose an option from the list.`; `Use at most {maxLength} characters.` (Dutch catalog: `addressMessagesNl`) |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |

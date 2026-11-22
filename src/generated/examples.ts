@@ -2,6 +2,7 @@
 // Static import map of every Kit examples file; the /design hub renders it live (HMR).
 import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
+import * as addressFieldsExamples from "../components/address-fields/address-fields.examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
 import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
@@ -142,6 +143,7 @@ export interface KitExamplesModule {
 
 /** slug → examples module, sorted by component name. */
 export const kitExamples: Record<string, KitExamplesModule> = {
+  "address-fields": addressFieldsExamples,
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
   "attachment-card": attachmentCardExamples,

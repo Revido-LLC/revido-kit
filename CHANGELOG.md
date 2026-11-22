@@ -1,5 +1,43 @@
 # @revido-llc/kit
 
+## 0.13.1
+
+### Patch Changes
+
+- d55d50d: Fix Peek focus containment making overlays above it unusable. With a part-width Peek open, a Dialog, AlertDialog, popover, menu, listbox, tooltip or toast opened from inside it (usually portaled to `<body>`, outside the Peek) had its controls made `inert` because their centre lay under the Peek, so confirmations could not be clicked.
+
+  Containment now never makes inert, and never wraps Tab out of, anything in an overlay layered above the Peek: Kit and React Aria overlay markers (`role="dialog"`/`"alertdialog"`, `aria-modal`, `data-react-aria-top-layer`, Kit dialog/sheet overlays, floating Kit layers, tooltips, toasts) and any root added to `<body>` after the Peek opened. While such an overlay is open, focus belongs to it and Peek's Tab wrapping does not act; when it closes, focus returns to the control in the Peek that opened it.
+
+## 0.13.0
+
+### Minor Changes
+
+- 6403447: `Button` gains `pending` for an in-flight action that must keep keyboard focus. It sets `aria-busy="true"` and `aria-disabled="true"` without the `disabled` attribute, ignores click, Enter and Space (and never submits a form or navigates an `href`), shows a decorative spinner before the label, and lets you replace the label while it runs (for example "Checking outcome…"). `loading` still disables natively and keeps its width; it and `disabled` win over `pending`. A passed `aria-busy` is no longer overwritten when `loading` is off. Use `pending` when the person just pressed the button from the keyboard, `loading` when the whole screen is blocked.
+
+  `ConversationOutline` lines were 1.40:1 (light) and 1.47:1 (dark) at rest against the page surface. They now use the new `border-graphic` colour token for meaning-bearing graphics with no text (outline ticks, markers): 3.84:1 light and 3.22:1 dark on the page surface, at least 3:1 on the canvas surface too, and a contrast test guards both. The current line stays stronger (5.04:1 light, 3.73:1 dark, and wider). `--border-graphic` / `bg-border-graphic` / `border-border-graphic` are available to apps.
+
+- a4fddca: Peek now contains focus. Tab and Shift+Tab no longer reach page controls hidden under it, at any width, and Escape or the close button return focus to the element that opened it.
+
+  - **Partial-width Peek (the default).** Page controls whose centre lies under the Peek become `inert` (and are released as soon as the Peek, the viewport or the page scroll moves them out from under it). The visible rest of the page stays usable, so Peek keeps its "look at a record beside the list" job. Tab from the Peek's last control goes to the opener (else the first reachable page control); Shift+Tab from its first control goes to the last reachable page control; Tab and Shift+Tab at the edges of the page wrap into the Peek, so focus never falls to BODY.
+  - **Full-width Peek (width within 2 px of the viewport, e.g. 375 px phones or `expanded` without a shell inset).** Modal: `aria-modal="true"`, every other child of `<body>` is `inert`, and Tab/Shift+Tab wrap between the first and last control.
+  - **Why this approach for partial width.** We considered making every Peek modal, and reflowing the page. A modal Peek would break the non-modal contract that list-plus-record screens rely on, and Kit cannot reflow an application's layout. Making only the covered region inert keeps that contract and still removes the keyboard trap, and the same rule (inert what is under the Peek) covers every width in between.
+  - **Resize handle.** It is removed from the tab order (not rendered) when the Peek is full width. When present it is the Peek's first tab stop and now exposes `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-controls` next to `role="separator"` / `aria-orientation`; Left/Right arrows still resize.
+  - Page controls added while a partial Peek is open are re-checked; new children of `<body>` added while a full-width Peek is open are not made inert (portal your own overlay inside the Peek).
+
+  No prop changes. Adds the internal `getTabbables` helper and an end-to-end focus suite (`e2e/peek-focus.spec.ts`).
+
+## 0.12.0
+
+### Minor Changes
+
+- aac015b: `AddressFields` is customizable for any app, without restyling. New props (all optional; 0.11.0 props behave as before): `addressLines` (1, 2 or 3 street lines, with a new `addressLine3` value field and `Address line 3` label; `addressLine2` stays a shorthand), `fields` (per-field rules: `maxLength` sets the input limit and fails validation with the new `tooLong` issue carrying `maxLength`, `required` overrides the country, `hidden` drops a field), `optionalFields="hide"`, `stateValue` (`key` default, `isoCode` or `name` stored in `value.state`), `stateList={false}` (free-text state, no list check), `countryPosition` (`start`, `end`, `none` with a hidden form input) and `leading` / `trailing` / `before` / `after` slots for app content around and between the rows. The same options are on `AddressFormatOptions`, so `addressFormatFor`, `validateAddress`, `changeAddressCountry` and `formatAddressLines` in `@revido-llc/kit/address` follow one shared table on the server. New helpers `normalizeAddress` and `subdivisionValue`; new types `AddressFieldRule`, `AddressFieldRules`, `AddressStateValue`, `AddressFieldsInserts`. New catalog messages `Address line 3` and `Use at most {maxLength} characters.` (Dutch in `addressMessagesNl`). `AddressFormat` gains `stateValue`; `AddressFieldSpec` gains `maxLength`; `AddressIssue.reason` gains `tooLong`.
+
+## 0.11.0
+
+### Minor Changes
+
+- 62e78c6: Add `AddressFields`: a postal address form that follows the selected country (fields, rows and order, required parts, labels, postcode pattern with a real example as placeholder, a state/province list where the country has one, and a separate house number and addition in NL, BE, DE …). Controlled `value`/`onChange` with a plain `AddressValue`, per-field `errors`, built-in errors after blur or submit, `countries`/`preferredCountries`, `houseNumber`, `addressLine2`, `name`, `autoCompleteSection`, `size` and `variant`. Labels and errors are catalog messages; `addressMessagesNl` is the Dutch catalog. Add the server-safe `@revido-llc/kit/address` entry (`addressFormatFor`, `validatePostcode`, `validateAddress`, `normalizePostcode`, `findSubdivision`, `changeAddressCountry`, `formatAddressLines`, `getAddressCountries`, `isAddressCountry`), also exported from the package root. The data is a trimmed, offline snapshot of Google's address metadata (CC BY 4.0, attributed in THIRD_PARTY_NOTICES.md); no new dependency.
+
 ## 0.10.3
 
 ### Patch Changes

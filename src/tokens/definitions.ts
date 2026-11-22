@@ -150,6 +150,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("border", "color.border.default", ink(9), white(8), "Default hairline: dividers, card and input borders."),
     color("border-subtle", "color.border.subtle", ink(6), white(5.5), "Quiet separators inside a surface."),
     color("border-strong", "color.border.strong", ink(15), white(14), "Emphasised borders: hovered inputs, split views."),
+    color("border-graphic", "color.border.graphic", n(500), n(600),
+      "Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border."),
     color("input", "color.input.default", ink(15), white(12), "Form control border."),
     color("ring", "color.ring.default", a(500), a(400),
       "Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`."),

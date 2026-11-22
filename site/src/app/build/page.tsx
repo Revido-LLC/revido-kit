@@ -1,8 +1,8 @@
 'use client';
 
-import {useState} from 'react';
-import {ArrowRight, LayoutDashboard, Sparkles, SwatchBook, WandSparkles} from 'lucide-react';
-import {Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, InlineStatus, Label, Link, Textarea} from '@revido-llc/kit';
+import {Fragment, useRef, useState} from 'react';
+import {ArrowUp, LayoutDashboard, MessageSquare, SwatchBook} from 'lucide-react';
+import {Badge, Button, Card, CardDescription, CardHeader, CardTitle, Conversation, Icon, InlineStatus, Label, Link, Message, Textarea, TypingIndicator} from '@revido-llc/kit';
 import {StudioSlot, useStudio} from '../../features/studio/provider';
 import {BrandGuideDialog} from '../../features/brand/brand-guide';
 import styles from './workspace.module.css';
@@ -14,55 +14,105 @@ const examples = [
 ];
 
 export default function Build() {
-  const {mounted, generationAvailable, prompt, setPrompt, submit, error, brand, setBrand} = useStudio();
-  const [noted, setNoted] = useState(false);
-  const [brandOpen,setBrandOpen]=useState(false);
-  return <main className={styles.workspace}>
-    <div className={styles.heading}>
-      <div>
-        <div className={styles.kicker}><Icon as={Sparkles} size="sm" tone="primary" /> REVIDO KIT BUILDER <Badge variant="soft" tone="primary">Preview</Badge></div>
-        <h1>From an idea to a page.</h1>
-        <p>Describe what you need. Build on a foundation of real Kit components.</p>
-      </div>
-      <Link href="/components" className={styles.explore}>Explore components <Icon as={ArrowRight} size="sm" /></Link>
-    </div>
+  const {mounted, generationAvailable, prompt, setPrompt, submit, submitting, turns, error, brand, setBrand} = useStudio();
+  const [brandOpen, setBrandOpen] = useState(false);
+  const composer = useRef<HTMLTextAreaElement>(null);
 
-    <div className={styles.layout}>
-      <aside aria-label="Page instructions" className={styles.sidebar}>
-        <Card className={styles.composer}>
-          <CardHeader>
-            <div className={styles.sectionEyebrow}><Icon as={WandSparkles} size="sm" tone="primary" /> YOUR PROMPT</div>
-            <CardTitle>What are you building?</CardTitle>
-            <CardDescription>Start with a page, then refine it with follow-up instructions.</CardDescription>
-          </CardHeader>
-          <CardContent className={styles.form}>
-            <Label htmlFor="build-prompt">What page do you want to build?</Label>
-            <Textarea id="build-prompt" value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="A dashboard to track projects, deadlines and tasks…" rows={6} />
-            <div className={styles.actionRow}><Button variant="outline" size="sm" onPress={() => setBrandOpen(true)} title="Brand guide"><Icon as={SwatchBook} size="sm" />{brand?.name ?? 'Brand guide'}</Button><Button onPress={generationAvailable ? submit : () => setNoted(true)}>Generate a page <Icon as={ArrowRight} size="sm" /></Button></div>
-            {error && <InlineStatus tone="danger" role="alert">{error}</InlineStatus>}
-            <BrandGuideDialog isOpen={brandOpen} onOpenChange={setBrandOpen} value={brand} onChange={setBrand} />
-            {!generationAvailable && !error && <InlineStatus tone="info" role="status">{noted ? <>Still connecting. In the meantime, <Link href="/examples">explore the curated examples</Link>.</> : 'Page generation is being connected.'}</InlineStatus>}
-          </CardContent>
+  function fillComposer(value: string) {
+    setPrompt(value);
+    composer.current?.focus();
+  }
+
+  const placeholder = turns.some(turn => turn.reply && !turn.reply.failed)
+    ? 'Describe what you want to change…'
+    : 'A dashboard to track projects, deadlines, and tasks…';
+
+  return (
+    <main className={styles.workspace}>
+      <header className={styles.heading}>
+        <h1>Page builder</h1>
+        <Link href="/docs">Quickstart</Link>
+      </header>
+
+      <div className={styles.layout}>
+        <Card className={styles.chat} padding="none" role="region" aria-label="Builder chat">
+          <div className={styles.toolbar}>
+            <h2><Icon as={MessageSquare} size="sm" /> Chat</h2>
+            <Button
+              aria-label={brand ? `Brand guide for ${brand.name}` : 'Brand guide'}
+              variant="ghost"
+              size="sm"
+              onPress={() => setBrandOpen(true)}
+            >
+              <Icon as={SwatchBook} size="sm" /> Brand guide
+            </Button>
+          </div>
+          <Conversation width="full" density="compact" aria-label="Builder conversation" isBusy={submitting} scrollClassName={styles.log}
+            footer={
+              <form className={styles.form} onSubmit={event => {event.preventDefault(); submit();}}>
+                {error && <InlineStatus tone="danger" role="alert">{error}</InlineStatus>}
+                {!generationAvailable && !error && <InlineStatus tone="info" role="status">Page generation is being connected.</InlineStatus>}
+                <Label htmlFor="build-prompt" className="sr-only">What page do you want to build?</Label>
+                <Textarea
+                  id="build-prompt"
+                  ref={composer}
+                  value={prompt}
+                  onChange={event => setPrompt(event.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                      event.preventDefault();
+                      submit();
+                    }
+                  }}
+                  placeholder={placeholder}
+                  rows={2}
+                />
+                <div className={styles.composerActions}>
+                  <p>3 generation or edit attempts per session each UTC day.</p>
+                  <Button type="submit" size="sm" disabled={!generationAvailable || (!submitting && !prompt.trim())} pending={submitting}>
+                    Send <Icon as={ArrowUp} size="sm" />
+                  </Button>
+                </div>
+              </form>
+            }
+          >
+            {turns.length === 0 && <div className={styles.welcome}>
+              <Message from="assistant" author="Revido Builder" identity="inline">
+                Describe a page to get started. Once it’s ready, tell me what you’d like to change.
+              </Message>
+              <div className={styles.suggestions}>
+                {examples.map(example => <Button key={example.label} variant="outline" size="sm" onPress={() => fillComposer(example.prompt)}>{example.label}</Button>)}
+              </div>
+            </div>}
+            {turns.map(turn => <Fragment key={turn.id}>
+              <Message from="user" className={styles.message}>{turn.prompt}</Message>
+              {turn.reply && <Message from="assistant" author="Revido Builder" identity="inline"
+                actions={turn.reply.failed && !prompt && !submitting
+                  ? <Button size="xs" variant="ghost" onPress={() => fillComposer(turn.prompt)}>Edit and retry</Button>
+                  : undefined}
+              >{turn.reply.text}</Message>}
+            </Fragment>)}
+            {submitting && <TypingIndicator label="Updating your preview" />}
+          </Conversation>
+          <BrandGuideDialog isOpen={brandOpen} onOpenChange={setBrandOpen} value={brand} onChange={setBrand} />
         </Card>
 
-        <div className={styles.suggestions}>
-          <div className={styles.suggestionsTitle}>Need a starting point?</div>
-          <p>Try one of these ideas and make it your own.</p>
-          <div className={styles.exampleList}>{examples.map(example => <Button key={example.label} variant="outline" size="sm" onPress={() => setPrompt(example.prompt)}>{example.label} <Icon as={ArrowRight} size="xs" /></Button>)}</div>
-        </div>
-        <p className={styles.allowance}>Early preview · Up to three generation or edit attempts per session each UTC day. Generated pages use sample data.</p>
-      </aside>
-
-      <section className={styles.canvas} aria-label="Page preview">
-        <div className={styles.canvasToolbar}>
-          <div className={styles.canvasTitle}><Icon as={LayoutDashboard} size="sm" tone="secondary" /><span>Page preview</span><Badge variant="soft" tone="neutral">Sample data</Badge></div>
-          <span className={styles.previewHint}>Built with Revido Kit</span>
-        </div>
-        <div className={styles.canvasBody}>
-          <StudioSlot mode="workspace" />
-          {!mounted && <Card className={styles.empty}><CardHeader><CardTitle>{error ? 'Preview unavailable' : 'Ready when you are'}</CardTitle><CardDescription>{error ? 'The preview could not connect. Try refreshing the page.' : 'The builder is connecting. In the meantime, explore what you can build with the Kit.'}</CardDescription></CardHeader><CardContent><Button variant="outline" href="/components">Explore components <Icon as={ArrowRight} size="sm" /></Button></CardContent></Card>}
-        </div>
-      </section>
-    </div>
-  </main>;
+        <Card className={styles.preview} padding="none" role="region" aria-label="Page preview">
+          <div className={styles.toolbar}>
+            <h2><Icon as={LayoutDashboard} size="sm" /> Page preview</h2>
+            <Badge variant="soft" tone="neutral">Sample data</Badge>
+          </div>
+          <div className={styles.canvas}>
+            <StudioSlot mode="workspace" />
+            {!mounted && <Card className={styles.empty} padding="sm">
+              <CardHeader>
+                <CardTitle>{error ? 'Preview unavailable' : 'Your page will appear here'}</CardTitle>
+                <CardDescription>{error ? 'Refresh the page to reconnect.' : 'Send a message to start building.'}</CardDescription>
+              </CardHeader>
+            </Card>}
+          </div>
+        </Card>
+      </div>
+    </main>
+  );
 }

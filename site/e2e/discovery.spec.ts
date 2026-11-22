@@ -25,7 +25,8 @@ test('mobile navigation exposes component, example and documentation links', asy
 
 test('documentation explains setup and prototype scope honestly', async ({ page }) => {
   await page.goto('/docs');
-  await expect(page.getByText('Install the exact version this site documents', {exact:false})).toBeVisible();
+  await expect(page.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido-llc/kit');
+  await expect(page.getByRole('link', { name: 'public starter template' })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
   await expect(page.getByText(`npm install --save-exact @revido-llc/kit@${kitPackage.version}`, {exact:false})).toBeVisible();
   await expect(page.getByText('@revido-llc/kit/css', {exact:false}).first()).toBeVisible();
   await expect(page.getByText('KitProvider', {exact:false}).first()).toBeVisible();

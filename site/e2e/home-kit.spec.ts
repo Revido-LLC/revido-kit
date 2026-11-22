@@ -1,24 +1,41 @@
 import {test, expect} from '@playwright/test';
 
-test('example tabs are not actionable before hydration', async ({browser}) => {
-  const context = await browser.newContext({javaScriptEnabled:false});
+test('the workspace renders the example before hydration', async ({browser}) => {
+  const context = await browser.newContext({javaScriptEnabled: false});
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('tab',{name:'Tasks'})).toBeDisabled();
+  await expect(page.getByRole('heading', {name: 'Website refresh', level: 1})).toBeVisible();
+  await expect(page.getByRole('grid', {name: 'Project tasks'})).toBeVisible();
   await context.close();
 });
 
-test('home showcases interactive Kit components and keeps prompt actions local', async ({page})=>{
-  let composeRequests=0;
-  page.on('request',request=>{if(request.url().includes('/api/compose')) composeRequests++;});
+test('edits a task in a Kit Sheet and filters the Tasks view', async ({page}) => {
   await page.goto('/');
-  await expect(page.getByRole('grid',{name:'Project tasks'})).toBeVisible();
-  await expect(page.getByText('Tasks completed')).toBeVisible();
-  await page.getByRole('tab',{name:'Tasks'}).click();
-  await expect(page.getByRole('tabpanel',{name:'Tasks'}).getByRole('grid',{name:'Project tasks'})).toBeVisible();
-  await page.getByRole('radio',{name:'Mobile preview'}).click();
-  await expect(page.locator('.app-preview')).toHaveClass(/preview-mobile/);
-  await page.getByRole('button',{name:/Client portal/}).click();
+  const grid = page.getByRole('grid', {name: 'Project tasks'});
+  const task = grid.getByRole('row', {name: 'Build the homepage sections', exact: true});
+  await expect(task).toHaveCSS('cursor', 'pointer');
+  await task.getByRole('rowheader').click();
+  const drawer = page.getByRole('dialog', {name: 'Edit task'});
+  await expect(drawer.getByRole('textbox', {name: 'Task name'})).toHaveValue('Build the homepage sections');
+  await drawer.getByRole('textbox', {name: 'Task name'}).fill('Build the new homepage');
+  await drawer.getByRole('button', {name: /Status/}).click();
+  await page.getByRole('option', {name: 'Done', exact: true}).click();
+  await drawer.getByRole('button', {name: 'Save changes'}).click();
+  await expect(drawer).toBeHidden();
+  await expect(grid.getByRole('row', {name: /Build the new homepage/})).toContainText('Done');
+  await expect(page.getByText('2 / 6')).toBeVisible();
+
+  const sidebar = page.getByRole('complementary', {name: 'Project workspace'});
+  await sidebar.getByRole('button', {name: 'Tasks', exact: true}).click();
+  await page.getByRole('searchbox', {name: 'Search project tasks'}).fill('Morgan Kim');
+  await expect(grid.getByRole('rowheader')).toHaveCount(2);
+});
+
+test('prompt presets stay local', async ({page}) => {
+  let composeRequests = 0;
+  page.on('request', request => {if (request.url().includes('/api/compose')) composeRequests++;});
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Client portal', exact: true}).click();
   await expect(page.getByLabel('What page do you want to build?')).toHaveValue('Create a client portal');
   expect(composeRequests).toBe(0);
 });
@@ -28,12 +45,17 @@ test('home Kit preview fits the mobile viewport', async ({page})=>{
   await page.goto('/');
   await expect(page.getByRole('grid',{name:'Project tasks'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  await page.getByRole('button', {name: 'Open project navigation'}).click();
+  const navigation = page.getByRole('dialog', {name: 'Project workspace'});
+  await navigation.getByRole('button', {name: 'Tasks', exact: true}).click();
+  await expect(navigation).toBeHidden();
+  await expect(page.getByRole('searchbox', {name: 'Search project tasks'})).toBeVisible();
 });
 
 test('the Kit preview follows light and dark themes', async ({page})=>{
   await page.emulateMedia({colorScheme:'light'});
   await page.goto('/');
-  const preview=page.locator('.app-preview');
+  const preview=page.getByRole('region', {name: 'Website refresh project'});
   const light=await preview.evaluate(element=>getComputedStyle(element).backgroundColor);
   await page.getByRole('button',{name:'Toggle theme'}).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
@@ -78,11 +100,11 @@ test('composer controls retain Kit form and action styling', async ({page})=>{
   await expect(button).toBeEnabled();
 });
 
-test('the curated example uses Kit navigation instead of hand-rolled rows', async ({page})=>{
+test('the workspace uses the Kit sidebar, page bar, and page content', async ({page}) => {
   await page.goto('/');
-  const sidebar=page.locator('.app-preview [data-slot="sidebar"]');
-  await expect(sidebar).toBeVisible();
-  await expect(sidebar.getByRole('button',{name:'Projects'})).toHaveAttribute('data-active','true');
-  // No hand-built active-state divs remain in the preview chrome.
-  await expect(page.locator('.app-preview .side-item')).toHaveCount(0);
+  const workspace = page.getByRole('region', {name: 'Website refresh project'});
+  await expect(workspace.locator('[data-slot="sidebar"]')).toBeVisible();
+  await expect(workspace.locator('[data-slot="page-bar"]')).toBeVisible();
+  await expect(workspace.locator('[data-slot="page-content"]')).toBeVisible();
+  await expect(workspace.getByRole('button', {name: 'Overview'})).toHaveAttribute('data-active', 'true');
 });

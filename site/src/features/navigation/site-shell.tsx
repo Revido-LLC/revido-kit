@@ -19,7 +19,7 @@ export function SiteShell({children}:{children:React.ReactNode}) {
   const pathname=usePathname();
   const navLinks=links.map(({href,label})=><Link variant="subtle" key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
   return <div className="site" data-theme={theme}>
-    <header className="nav">
+    <header className="nav" aria-label="Revido Kit">
       <Link variant="subtle" className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" /><span>Revido <b>Kit</b></span></Link>
       <nav aria-label="Main navigation">{navLinks}</nav>
       <div className="nav-end">

@@ -30,7 +30,8 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    // Retry boundedly; never enable generation without both ready signals.
    for(let attempt=0;attempt<3&&!abort.signal.aborted;attempt++){
     try{
-     const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',{signal:abort.signal}),fetch('/api/health',{signal:abort.signal})]);
+     const options={signal:abort.signal,headers:{'X-Revido-Studio-Kit':kitPackage.version}};
+     const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',options),fetch('/api/health',options)]);
      if(manifestResponse.status===404&&healthResponse.status===404){
       // No studio in this environment (local dev, or a deployment without
       // the Worker). That is the designed "being connected" state — the

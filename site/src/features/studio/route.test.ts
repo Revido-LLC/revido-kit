@@ -10,6 +10,34 @@ describe('routeRequest',()=>{
   const request=new Request(`https://staging.kit.revido.co${path}`,{headers});await routeRequest(request,env);
   expect(fetch).toHaveBeenCalledOnce();const forwarded=fetch.mock.calls[0]![0];expect(forwarded.headers.has('Cloudflare-Workers-Version-Overrides')).toBe(false);expect(forwarded.headers.get('X-Request-Context')).toBe('preserved');
  });
+ const legacyWorker='123e4567-e89b-12d3-a456-426614174000';
+ const currentWorker='223e4567-e89b-12d3-a456-426614174001';
+ const versions={'0.10.3':legacyWorker,'0.13.1':currentWorker};
+ const routing=(defaultKit:string)=>JSON.stringify({defaultKit,legacyKit:'0.10.3',versions});
+ const override='Cloudflare-Workers-Version-Overrides';
+ it.each(['/api/studio-manifest','/api/health','/api/compose','/api/share'])('keeps matching Studio clients working through cutover on %s',async path=>{
+  for(const defaultKit of ['0.10.3','0.13.1']){
+   const {env,fetch}=setup();
+   const legacy=new Headers({'CF-Connecting-IP':ip,'Sec-Fetch-Site':'same-origin'});
+   const browser=new Headers(legacy);
+   browser.set('X-Revido-Studio-Kit','0.13.1');
+   browser.set(override,'attacker="00000000-0000-0000-0000-000000000000"');
+   for(const headers of [legacy,browser,new Headers({'CF-Connecting-IP':ip})]){
+    const response=await routeRequest(new Request(`https://kit.revido.co${path}`,{headers}),{...env,STUDIO_ROUTE_VERSIONS:routing(defaultKit)});
+    expect(response.status).toBe(200);
+   }
+   expect(fetch.mock.calls.map(([request])=>request.headers.get(override))).toEqual(
+    [legacyWorker,currentWorker,versions[defaultKit as keyof typeof versions]].map(id=>`revido-kit-builder-production="${id}"`));
+   expect(fetch.mock.calls[1]![0].headers.has('X-Revido-Studio-Kit')).toBe(false);
+  }
+ });
+ it('rejects unconfigured protocol versions and malformed deployment configuration',async()=>{
+  const {env,fetch}=setup();
+  const request=()=>new Request('https://kit.revido.co/api/studio-manifest',{headers:{'X-Revido-Studio-Kit':'0.14.0'}});
+  expect((await routeRequest(request(),{...env,STUDIO_ROUTE_VERSIONS:routing('0.13.1')})).status).toBe(409);
+  expect((await routeRequest(request(),{...env,STUDIO_ROUTE_VERSIONS:routing('0.14.0')})).status).toBe(503);
+  expect(fetch).not.toHaveBeenCalled();
+ });
  it('uses the trusted IP first and forwards it instead of a forged internal header',async()=>{const {env,ipLimit,aggregate}=setup();const request=new Request('https://staging.kit.revido.co/api/compose',{headers:{'CF-Connecting-IP':ip,'X-Revido-Trusted-Client-IP':'203.0.113.1'}});expect(await (await routeRequest(request,env)).text()).toBe(ip);expect(ipLimit).toHaveBeenCalledWith({key:`compose:${ip}`});expect(aggregate).toHaveBeenCalledWith({key:'compose'});expect(ipLimit.mock.invocationCallOrder[0]).toBeLessThan(aggregate.mock.invocationCallOrder[0]!) });
  it.each(['/api/compose','/api/health'])('fails closed for %s when any limiter is missing or fails',async path=>{const {env,fetch}=setup();expect((await routeRequest(req(path),{ASSETS:env.ASSETS,BUILDER:env.BUILDER})).status).toBe(503);for(const fail of ['COMPOSE_IP_LIMIT','COMPOSE_INGRESS_LIMIT','HEALTH_IP_LIMIT','HEALTH_INGRESS_LIMIT'] as const){if(path==='/api/compose'&&!fail.startsWith('COMPOSE'))continue;if(path==='/api/health'&&!fail.startsWith('HEALTH'))continue;expect((await routeRequest(req(path),{...env,[fail]:{limit:vi.fn().mockRejectedValue(Error('failed'))}})).status).toBe(503)}expect(fetch).not.toHaveBeenCalled()});
  it.each([null,'not-an-ip','999.1.1.1','1.2.3.04','[::1]','1.2.3.4, 5.6.7.8'])('rejects a missing or invalid trusted IP',async value=>{const {env,fetch,ipLimit,aggregate}=setup();expect((await routeRequest(req('/api/compose',value),env)).status).toBe(503);expect(fetch).not.toHaveBeenCalled();expect(ipLimit).not.toHaveBeenCalled();expect(aggregate).not.toHaveBeenCalled()});

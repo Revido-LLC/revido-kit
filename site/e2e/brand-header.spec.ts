@@ -35,7 +35,8 @@ test('the wordmark has no underline and retains its keyboard focus ring', async 
 
 test('site presets persist across routes, reach Spotlight, and reset on a phone', async ({page}) => {
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
-  await page.goto('/');
+  // Exercise a built site so a dev-server compile cannot stall client navigation.
+  await page.goto('http://localhost:3188/');
   const header = page.getByRole('banner',{name:'Revido Kit'});
   const initial = await accent(header);
   const paper = await header.evaluate(element => getComputedStyle(element).backgroundColor);

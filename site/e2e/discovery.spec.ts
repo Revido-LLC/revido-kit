@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import kitPackage from '@revido-llc/kit/package.json' with { type: 'json' };
 
 test('searches components with an accessible empty state', async ({ page }) => {
   await page.goto('/components');
@@ -27,7 +26,8 @@ test('documentation explains setup and prototype scope honestly', async ({ page 
   await page.goto('/docs');
   await expect(page.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido-llc/kit');
   await expect(page.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
-  await expect(page.getByText(`npm install --save-exact @revido-llc/kit@${kitPackage.version}`, {exact:false})).toBeVisible();
+  await expect(page.getByText('npm install --save-exact @revido-llc/kit@0.13.1', {exact:true})).toBeVisible();
+  await expect(page.getByText(/the local catalog may show upcoming APIs/i)).toBeVisible();
   await expect(page.getByText('@revido-llc/kit/css', {exact:false}).first()).toBeVisible();
   await expect(page.getByText('KitProvider', {exact:false}).first()).toBeVisible();
   await expect(page.getByText(/synthetic/i)).toBeVisible();

@@ -129,12 +129,12 @@ they use. Moving npm's `latest` tag requires no site or builder deploy.
 Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido-llc/kit@0.13.1
-pnpm add -E @revido-llc/kit@0.13.1
+npm install --save-exact @revido-llc/kit@0.14.0
+pnpm add -E @revido-llc/kit@0.14.0
 ```
 
 The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)
-pins this version and runs `pnpm check` in CI. It is a reviewed source snapshot
+has its own exact Kit pin and runs `pnpm check` in CI. It is a reviewed source snapshot
 of the private starter, with its own Git history.
 
 Existing consumers using GitHub Packages should keep their current pins until a

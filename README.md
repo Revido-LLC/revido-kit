@@ -5,13 +5,13 @@ Revido Kit is available on the [public npm registry](https://www.npmjs.com/packa
 
 ## Install
 
-Version 0.13.1 is verified in clean Vite and Next.js apps. Install it from npm without registry credentials.
+Install version 0.14.0 from npm without registry credentials.
 
 ```bash
-npm install --save-exact @revido-llc/kit@0.13.1
-pnpm add -E @revido-llc/kit@0.13.1
-yarn add --exact @revido-llc/kit@0.13.1
-bun add --exact @revido-llc/kit@0.13.1
+npm install --save-exact @revido-llc/kit@0.14.0
+pnpm add -E @revido-llc/kit@0.14.0
+yarn add --exact @revido-llc/kit@0.14.0
+bun add --exact @revido-llc/kit@0.14.0
 ```
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).

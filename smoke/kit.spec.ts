@@ -51,10 +51,14 @@ test("default icons match action labels while explicit semantic tones keep their
       page.getByTestId("icon-text-link"),
     ];
     for (const action of actions) {
-      const labelColor = await action.evaluate(el => getComputedStyle(el).color);
-      const icon = action.locator('[data-slot="icon"]');
-      await expect(icon).toHaveCSS("color", labelColor);
-      await expect(icon).toHaveCSS("fill", labelColor);
+      // Links can transition their label color when the theme changes. Read
+      // the label and its icon in the same frame so the comparison follows it.
+      await expect.poll(() => action.evaluate(el => {
+        const labelColor = getComputedStyle(el).color;
+        const icon = el.querySelector('[data-slot="icon"]')!;
+        const {color, fill} = getComputedStyle(icon);
+        return {colorMatches: color === labelColor, fillMatches: fill === labelColor};
+      })).toEqual({colorMatches: true, fillMatches: true});
     }
     const explicit = page.getByTestId("icon-explicit-tone");
     const labelColor = await explicit.evaluate(el => getComputedStyle(el).color);

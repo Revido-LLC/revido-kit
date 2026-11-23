@@ -38,11 +38,15 @@ section open, so nested pages stay one click away.
 | `isActive` | `boolean` |  | Highlights the header (e.g. the current page is inside the section). |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the sidebar section; use it to synchronize controlled state. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Rev current, pinned, disabled and empty
 
 Shows SidebarSection in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.

@@ -34,6 +34,12 @@ function resolveStudioRoute(request:Request, path:string, settings:string):{work
 /** Forwards only studio/API paths; the private binding cannot be addressed by browsers. */
 export async function routeRequest(request: Request, env: SiteEnv): Promise<Response> {
   const path = new URL(request.url).pathname;
+  if (path === '/api/country') {
+    const headers = {'Cache-Control': 'private, no-store'};
+    if (request.method !== 'GET') return new Response(null, {status:405, headers:{...headers, Allow:'GET'}});
+    const country = (request as Request & {cf?: {country?: string}}).cf?.country;
+    return Response.json({country: country && country !== 'XX' && /^[A-Z]{2}$/.test(country) ? country : null}, {headers});
+  }
   if (path.startsWith('/api/') || path.startsWith('/studio-assets/')) {
     if (!env.BUILDER) return new Response('Studio unavailable', {status:503, headers:{'Cache-Control':'no-store'}});
     // First bound each client, then apply a coarse per-location cap. Raw IPs

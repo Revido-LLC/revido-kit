@@ -43,6 +43,8 @@ that need action (inline error or `AlertDialog`) or persistent state
 
 Mount <Toaster /> once in the root layout.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 toast("Link copied");
 toast.success("Proposal sent", { description: "Acme will get an email." });
@@ -53,6 +55,8 @@ toast.error("Couldn't save");
 
 Prefer undo over a confirm dialog for reversible actions.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ```
@@ -60,6 +64,8 @@ toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toaster />

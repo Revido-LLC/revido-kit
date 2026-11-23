@@ -41,11 +41,15 @@ One result. `onSelect` runs on click or Enter; `keywords` widen matching.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Command](/design/components/command.md) for the complete composition.
+
 ## Examples
 
 ### Inline
 
 Shows CommandItem in the Command pattern. Use it when composing that part of Command.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Command label="Commands">
@@ -145,7 +149,8 @@ Shows CommandItem in the Command pattern. Use it when composing that part of Com
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

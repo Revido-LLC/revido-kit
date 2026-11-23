@@ -63,6 +63,8 @@ function boundaryViolations(file: string, source: string): string[] {
   const violations: string[] = [];
   for (const { pattern, why } of FORBIDDEN) {
     if (file.startsWith("next/") && why.startsWith("Next.js")) continue;
+    // Recipes are public consumer files compiled against the packed entry points.
+    if (file.endsWith(".recipe.tsx") && why.startsWith("itself")) continue;
     if (pattern.test(source)) violations.push(`${file} imports ${why}`);
   }
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);

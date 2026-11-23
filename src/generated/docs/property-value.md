@@ -41,6 +41,8 @@ PropertyNumber when the viewer can change the value.
 
 Shows plain facts and property icon with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { Clock } from "lucide-react";
 import { Icon, PropertyValue } from "@revido-llc/kit";
@@ -55,6 +57,8 @@ export default function Example() {
 ### Every value visual
 
 Shows every value visual with PropertyValue. Use it for computed values and facts in a record rail.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { Clock } from "lucide-react";
@@ -75,6 +79,8 @@ export default function Example() {
 
 Shows leading precedence with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { Clock } from "lucide-react";
 import { Icon, PropertyValue } from "@revido-llc/kit";
@@ -87,6 +93,8 @@ export default function Example() {
 
 Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { PropertyValue } from "@revido-llc/kit";
 const actual: number | null = null;
@@ -98,6 +106,8 @@ export default function Example() {
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyValue } from "@revido-llc/kit";
@@ -182,7 +192,8 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

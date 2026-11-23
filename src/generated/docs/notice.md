@@ -41,6 +41,8 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Notice tone="warning">Review discrepancy</Notice>
 ```
@@ -49,6 +51,8 @@ Compares the semantic tones of Notice. Use it for short persistent exceptions or
 
 Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Notice actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:cancel}}>Sending in 5 seconds</Notice>
 ```
@@ -56,6 +60,8 @@ Shows separate inline action with Notice. Use it for short persistent exceptions
 ### Review action
 
 Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Notice tone="warning" action={{ label: "Review", onPress: openReview }}>Review discrepancy</Notice>

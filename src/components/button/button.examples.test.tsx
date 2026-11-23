@@ -20,7 +20,7 @@ describe("Button examples", () => {
     const matrix = screen.getByRole("table", { name: "Button variants and sizes" });
     expect(within(matrix).getAllByRole("cell")).toHaveLength(28);
     for (const variant of ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"]) {
-      const row = within(matrix).getByRole("rowheader", { name: variant }).parentElement!;
+      const row = within(matrix).getByRole("rowheader", { name: new RegExp(`^${variant}$`, "i") }).parentElement!;
       const buttons = within(row).getAllByRole("button");
       expect(buttons).toHaveLength(4);
       for (const [index, size] of ["xs", "sm", "md", "lg"].entries()) {
@@ -28,6 +28,7 @@ describe("Button examples", () => {
         expect(buttons[index]).toHaveAttribute("data-size", size);
       }
     }
+    expect(within(matrix).getAllByRole("button", { name: "Delete" })).toHaveLength(4);
   });
 
   it("retains every icon variant and size in the accessible matrix", () => {
@@ -42,10 +43,8 @@ describe("Button examples", () => {
   it("keeps text sizes and action states in labelled comparisons", () => {
     render(examples.find((example) => example.name === "Sizes")!.render());
     const sizes = screen.getByRole("table", { name: "Button sizes" });
-    for (const size of ["xs", "sm", "md", "lg"]) {
-      const row = within(sizes).getByRole("rowheader", { name: size }).parentElement!;
-      expect(within(row).getByRole("button")).toHaveAttribute("data-size", size);
-    }
+    expect(within(sizes).getAllByRole("button").map(button => button.getAttribute("data-size"))).toEqual(["xs", "sm", "md", "lg"]);
+    expect(within(sizes).getByRole("columnheader", { name: "LG · 40 px" })).toBeInTheDocument();
     render(examples.find((example) => example.name === "States")!.render());
     const states = screen.getByRole("table", { name: "Button states" });
     expect(within(states).getAllByRole("cell")).toHaveLength(3);

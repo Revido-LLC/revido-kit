@@ -22,7 +22,7 @@ import {
   type FieldChromeProps,
 } from "../field/field";
 
-/** Classes for the 16px box, computed from React Aria's render state. */
+/** Classes for the 18px box, computed from React Aria's render state. */
 export function checkboxBoxClassName({
   isSelected,
   isIndeterminate,
@@ -33,12 +33,12 @@ export function checkboxBoxClassName({
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
   const filled = isSelected || isIndeterminate;
   return cn(
-    "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px]",
+    "inline-flex size-(--size-step-4-5) shrink-0 items-center justify-center rounded-control border",
     "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
     filled
       ? "border-primary bg-primary text-primary-foreground shadow-none"
       : cn(
-          "border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
+          "border-foreground-tertiary bg-background-control",
           isHovered && "border-primary/70 bg-background-hover",
         ),
     isFocusVisible && "ring-3 ring-ring/35",
@@ -52,8 +52,8 @@ export function CheckboxIndicator({
   isSelected,
   isIndeterminate,
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate">) {
-  if (isIndeterminate) return <Minus aria-hidden className="size-(--size-step-2-5)" strokeWidth={2.5} />;
-  if (isSelected) return <Check aria-hidden className="size-(--size-step-2-5)" strokeWidth={2.5} />;
+  if (isIndeterminate) return <Minus aria-hidden className="size-(--size-step-3)" strokeWidth={2.5} />;
+  if (isSelected) return <Check aria-hidden className="size-(--size-step-3)" strokeWidth={2.5} />;
   return null;
 }
 
@@ -88,7 +88,7 @@ export interface CheckboxProps
 }
 
 /**
- * A checkbox: 16px box, 4px radius, a quiet resting border and a light check.
+ * A checkbox: 18px box with a clear resting border and a light check.
  * Cobalt fill when checked (or a dash when indeterminate), soft focus halo.
  * Pass `children` for a clickable label.
  *

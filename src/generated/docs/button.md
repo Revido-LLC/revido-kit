@@ -8,7 +8,7 @@
 - Live docs: /design/components/button
 
 The action primitive: pill-shaped, 32px by default, cobalt `primary`,
-soft-tint `danger`.
+soft-tint `danger`. A default-tone Icon follows the label color.
 
 Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
@@ -59,6 +59,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `pending` | `boolean` | `false` | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
+| `shape` | `"pill" \| "control"` | `"pill"` | Pill by default. Use control to align shape with form and toolbar controls. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
 | `children` | `ReactNode` |  |  |
@@ -68,7 +69,9 @@ props merged in. That keeps it usable both inside React Aria triggers
 
 ### Variants
 
-Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+Compare all seven variants across the four text-button sizes.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Button size="xs">Save</Button>
@@ -85,7 +88,9 @@ Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tin
 
 ### Sizes
 
-md (32px) is the default; sm (28px) for toolbars and dense tables.
+Use MD by default and SM for toolbars and dense tables.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Button size="sm">Filter</Button>
@@ -97,6 +102,8 @@ md (32px) is the default; sm (28px) for toolbars and dense tables.
 
 Icon before the label for creation and file actions; 16px, stroke follows the text colour.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Button><Plus /> New task</Button>
 <Button variant="secondary"><ListFilter /> Filter</Button>
@@ -107,6 +114,8 @@ Icon before the label for creation and file actions; 16px, stroke follows the te
 
 After the label for menus (chevron), next steps (arrow) and external destinations.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Button variant="secondary">Status <ChevronDown /></Button>
 <Button>Continue <ArrowRight /></Button>
@@ -114,7 +123,9 @@ After the label for menus (chevron), next steps (arrow) and external destination
 
 ### Icon only
 
-Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.
+Square sizes matching each text size (24, 28, 32, and 40 px). Always pass aria-label and add a Tooltip.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Button variant="ghost" size="icon" aria-label="More actions"><MoreHorizontal /></Button>
@@ -124,6 +135,8 @@ Square sizes matching each text size (24/28/32/36). Always pass aria-label; add 
 ### Hold to confirm
 
 HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode="hold".
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
@@ -136,6 +149,8 @@ HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, 
 
 `aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
@@ -147,6 +162,8 @@ const [open, setOpen] = useState(false);
 
 Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Button loading>Saving</Button>
 <Button disabled>Disabled</Button>
@@ -156,6 +173,8 @@ Compares the available states of Button. Use it for the main action of a view or
 ### Disabled with a reason
 
 `disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Button disabled disabledReason="You can send another reminder in 5 hours.">
@@ -167,6 +186,8 @@ Compares the available states of Button. Use it for the main action of a view or
 
 `pending` marks an in-flight action while keeping the button focusable: `aria-busy` and `aria-disabled` are set, `disabled` is not, and click, Enter and Space are ignored. Focus stays on the button the person pressed, so a keyboard user does not lose their place. Replace the label while it is set. Use `loading` instead when the whole screen is blocked.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Button pending={checking} onPress={check}>
   {checking ? "Checking outcome…" : "Check outcome"}
@@ -176,6 +197,8 @@ Compares the available states of Button. Use it for the main action of a view or
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <HoldToConfirmButton variant="danger">Delete draft</HoldToConfirmButton>
@@ -190,6 +213,7 @@ Static component anatomy; bind events in the consuming app.
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
@@ -255,6 +279,22 @@ Static component anatomy; bind events in the consuming app.
       ],
       "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
       "default": "md"
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pill",
+            "control"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+      "default": "pill"
     },
     "asChild": {
       "type": "boolean",
@@ -357,19 +397,19 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
-- `button/variants#xs` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#sm` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#primary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#lg` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#secondary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#outline` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#ghost` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#quiet` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#danger` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/variants#link` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
-- `button/sizes#sm` — md (32px) is the default; sm (28px) for toolbars and dense tables.
-- `button/sizes#primary` — md (32px) is the default; sm (28px) for toolbars and dense tables.
-- `button/sizes#lg` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/variants#xs` — Compare all seven variants across the four text-button sizes.
+- `button/variants#sm` — Compare all seven variants across the four text-button sizes.
+- `button/variants#primary` — Compare all seven variants across the four text-button sizes.
+- `button/variants#lg` — Compare all seven variants across the four text-button sizes.
+- `button/variants#secondary` — Compare all seven variants across the four text-button sizes.
+- `button/variants#outline` — Compare all seven variants across the four text-button sizes.
+- `button/variants#ghost` — Compare all seven variants across the four text-button sizes.
+- `button/variants#quiet` — Compare all seven variants across the four text-button sizes.
+- `button/variants#danger` — Compare all seven variants across the four text-button sizes.
+- `button/variants#link` — Compare all seven variants across the four text-button sizes.
+- `button/sizes#sm` — Use MD by default and SM for toolbars and dense tables.
+- `button/sizes#primary` — Use MD by default and SM for toolbars and dense tables.
+- `button/sizes#lg` — Use MD by default and SM for toolbars and dense tables.
 - `button/states#primary` — Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
 - `button/states#primary-2` — Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
 - `button/states#primary-3` — Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).

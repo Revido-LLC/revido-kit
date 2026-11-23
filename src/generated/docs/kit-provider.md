@@ -42,6 +42,8 @@ Also provides motion for the Kit's animated components (see `motion`).
 
 Wraps a Kit action in the shared context; use this at the application root before rendering Kit components.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KitProvider><Button>Save</Button></KitProvider>
 ```

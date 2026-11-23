@@ -1,6 +1,8 @@
 "use client";
 
 import { Input, TextField } from "react-aria-components";
+import InvoiceReference from "./field-description.recipe";
+import InvalidReference from "./field-error.recipe";
 import { defineExamples } from "../../lib/examples";
 import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "./field";
 
@@ -19,6 +21,7 @@ export const { meta, examples } = defineExamples(
     whenNotToUse: ["Section titles or headings — use a heading.", "Standalone captions — use text-foreground-tertiary text."],
     tokens: ["foreground-secondary", "foreground-tertiary", "destructive", "input", "radius-control", "size-control"],
     subcomponents: ["FieldDescription", "FieldError"],
+    subcomponentPreviews: {FieldDescription: "Help text", FieldError: "Field anatomy"},
     related: ["Label", "TextField", "Select", "NumberField"],
     preview: () => (
       <TextField className="flex w-full items-center gap-3" defaultValue="INV-26">
@@ -47,18 +50,21 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
+      name: "Help text",
+      description: "Connect a visible instruction to its field so it is announced when the input receives focus.",
+      recipeFile: "field-description.recipe.tsx",
+      render: () => <InvoiceReference />,
+      code: `<TextField className={fieldStyles.root}>
+  <FieldLabel>Invoice reference</FieldLabel>
+  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
+  <FieldDescription>Shown on the PDF.</FieldDescription>
+</TextField>`,
+    },
+    {
       name: "Field anatomy",
       description: "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
-      render: () => (
-        <TextField className={fieldStyles.root + " w-(--size-step-72)"} defaultValue="INV-" isInvalid>
-          <FieldLabel>Invoice reference</FieldLabel>
-          <div className={fieldControlVariants()}>
-            <Input className={fieldInputClassName} />
-          </div>
-          <FieldDescription>Shown on the PDF.</FieldDescription>
-          <FieldError>Enter a full reference.</FieldError>
-        </TextField>
-      ),
+      recipeFile: "field-error.recipe.tsx",
+      render: () => <InvalidReference />,
       code: `<TextField className={fieldStyles.root} isInvalid>
   <FieldLabel>Invoice reference</FieldLabel>
   <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>

@@ -31,7 +31,7 @@ describe('buildAgentPrompt',()=>{
  it('keeps a very long example from blowing up the prompt and points at the full page',()=>{
   const long=buildAgentPrompt({...button,exampleCode:'<Row />\n'.repeat(5000)});
   expect(long.length).toBeLessThan(8000);
-  expect(long).toContain('the full example is on the Markdown page');
+  expect(long).toContain('The full runnable example is on the Markdown page');
  });
  it('uses the given base URL and survives awkward characters in names',()=>{
   const odd=buildAgentPrompt({...button,name:'A "quoted" <Name> & more ünïcode',baseUrl:'https://example.test'});

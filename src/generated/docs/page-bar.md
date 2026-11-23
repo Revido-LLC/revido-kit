@@ -1,7 +1,7 @@
 # PageBar
 
 > The app shell's compact top bar: breadcrumb trail ending in the page title (the
-page's only h1), the page's count, the page's actions (from `PageHeader`, on
+page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
 `md` up, where the sidebar shows) and app-wide controls on the right.
 
 - Status: **stable**
@@ -10,7 +10,7 @@ page's only h1), the page's count, the page's actions (from `PageHeader`, on
 - Live docs: /design/components/page-bar
 
 The app shell's compact top bar: breadcrumb trail ending in the page title (the
-page's only h1), the page's count, the page's actions (from `PageHeader`, on
+page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
 `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
 collapses to a back link to the parent and the title.
 The title keeps its full text on hover and keyboard focus when truncated.
@@ -38,14 +38,19 @@ has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-b
 |---|---|---|---|
 | `crumbs` (required) | `BreadcrumbItem[]` |  | Where the page sits: ancestors first, the current page last. Usually built from the route. The last item is the fallback title; a `PageHeader` title replaces it (e.g. a record's name instead of "Details"). |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
+
+See [Page](/design/components/page.md) for the complete composition.
 
 ## Examples
 
 ### List page
 
 Shows PageBar in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // app shell, once
@@ -133,6 +138,19 @@ Shows PageBar in the Page pattern. Use it when composing that part of Page.
     "trailing": {
       "x-kit": "node",
       "description": "After the page actions: app-wide controls (search, notifications, account)."
+    },
+    "headingLevel": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+      "default": 1
     },
     "className": {
       "type": "string",

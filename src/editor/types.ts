@@ -33,6 +33,8 @@ export interface ReferenceSource<T = unknown> {
   canOpen?: (nextChar: string) => boolean;
   renderItem?(item: ReferenceItem<T>): ReactNode;
   renderChip?: (item: ReferenceAttrs) => ReactNode;
+  /** Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label. */
+  renderPreview?: (item: ReferenceAttrs) => ReactNode;
   href?: (item: ReferenceAttrs) => string | undefined;
   toMarkdown?: (item: ReferenceAttrs) => string;
 }

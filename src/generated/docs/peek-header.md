@@ -29,11 +29,15 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Peek](/design/components/peek.md) for the complete composition.
+
 ## Examples
 
 ### Resizable peek
 
 Shows PeekHeader in the Peek pattern. Use it when composing that part of Peek.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">

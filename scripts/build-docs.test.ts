@@ -45,7 +45,8 @@ describe("canvas preview coverage", () => {
   it("publishes preview availability without serializing render functions", () => {
     const registry = JSON.parse(files["registry.json"]!);
     for (const component of registry.components.filter((entry: { source: string }) => entry.source.startsWith("src/components/"))) {
-      expect(component.hasPreview, component.component).toBe(true);
+      expect(component.hasPreview, component.component).toBe(!component.composedWith);
+      if (component.composedWith) expect(files[`examples/${component.slug}.ts`]).toContain("subcomponentExamples");
       expect(component.preview).toBeUndefined();
     }
     expect(files["examples.ts"]).toContain('preview?: () => ReactNode');

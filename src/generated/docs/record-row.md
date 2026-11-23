@@ -38,6 +38,8 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 
 Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordRow summary={summary} density="compact" onOpen={openRecord} />
 ```
@@ -45,6 +47,8 @@ Shows compact rows and card with RecordRow. Use it to show mixed record summarie
 ### Preview body
 
 Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>
@@ -54,6 +58,8 @@ Shows preview body with RecordRow. Use it to show mixed record summaries in a Re
 
 Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordRow summary={longMeeting} />
 ```
@@ -62,6 +68,8 @@ Shows long meeting title and metric with RecordRow. Use it to show mixed record 
 
 Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordList refs={refs} results={results} />
 ```
@@ -69,6 +77,8 @@ Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev
 ### Unavailable contact
 
 Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordRow summary={contactWithoutHref} />
@@ -218,7 +228,8 @@ Shows unavailable contact with RecordRow. Use it to show mixed record summaries 
                     "trash-2",
                     "user",
                     "users",
-                    "x"
+                    "x",
+                    "revido-assistant"
                   ]
                 }
               },

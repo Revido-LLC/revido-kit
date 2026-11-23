@@ -44,6 +44,8 @@ scrolling; drag/drop sensors and mutations belong to the consuming app.
 
 Shows workflow board with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Page bleed fill>
   <KanbanBoard aria-label="Project delivery">
@@ -58,6 +60,8 @@ Shows workflow board with KanbanBoard. Use it for workflow boards with a status 
 
 Shows card states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>
   <KanbanCardTitle>Client portal</KanbanCardTitle>
@@ -67,6 +71,8 @@ Shows card states with KanbanBoard. Use it for workflow boards with a status lan
 ### Drop and empty states
 
 Shows drop and empty states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanColumn name="Doing" count={0} statusIcon="in-progress" setNodeRef={setNodeRef} isOver={isOver}>
@@ -78,6 +84,8 @@ Shows drop and empty states with KanbanBoard. Use it for workflow boards with a 
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KanbanBoard aria-label="Delivery"><KanbanColumn name="Todo" count={1}><WorkItemKanbanCard title="Draft proposal" /></KanbanColumn><KanbanColumn name="Done" count={0}><KanbanEmptyState message="No completed items" /></KanbanColumn></KanbanBoard>
 ```
@@ -86,6 +94,8 @@ Static component anatomy; bind events in the consuming app.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
 ```
@@ -93,6 +103,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal anatomy 3
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanCardMenuButton label="Card actions" />

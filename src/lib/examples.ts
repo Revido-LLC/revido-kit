@@ -62,6 +62,10 @@ export interface ExamplesMeta<C extends Controls = Controls> {
    * They count as covered by the coverage test; `related` does not.
    */
   subcomponents?: string[];
+  /** Named live examples for child component detail pages. Keys use the exported component name. */
+  subcomponentPreviews?: Readonly<Record<string, string>>;
+  /** Parent composition when a public child has no dedicated preview. */
+  composedWith?: string;
   /** For status "deprecated": what to use instead. */
   replacement?: string;
   /** Live controls for the playground; `playground` receives their values. */
@@ -85,8 +89,10 @@ export interface Example {
   description?: string;
   /** Rendered live in the hub (real component, real tokens). */
   render: () => ReactNode;
-  /** Copyable snippet shown under the example. Keep it minimal and idiomatic. */
+  /** Usage fragment and manifest input. Keep it minimal and idiomatic. */
   code: string;
+  /** Adjacent complete TSX module rendered by this example and copied verbatim into docs. */
+  recipeFile?: string;
 }
 
 /** Identity helper that keeps control types inferred. */
@@ -94,5 +100,26 @@ export function defineExamples<C extends Controls>(meta: ExamplesMeta<C>, exampl
   if (meta.preview !== undefined && typeof meta.preview !== "function") {
     throw new TypeError(`${meta.component} preview must be a render function`);
   }
+  for (const [component, name] of Object.entries(meta.subcomponentPreviews ?? {})) {
+    if (!meta.subcomponents?.includes(component) || examples.filter(example => example.name === name).length !== 1) {
+      throw new TypeError(`${meta.component} must provide exactly one ${name} example for ${component}`);
+    }
+  }
   return { meta, examples };
+}
+
+/** Give child exports their own identity and only their designated live example. */
+export function subcomponentExamples<C extends Controls>(meta: ExamplesMeta<C>, examples: readonly Example[], component: string) {
+  const name = meta.subcomponentPreviews?.[component];
+  const example = examples.find(item => item.name === name);
+  const { controls: _controls, playground: _playground, playgroundCode: _code, ...parent } = meta;
+  return {
+    meta: {
+      ...parent,
+      component,
+      preview: example?.render,
+      composedWith: example ? undefined : meta.component,
+    },
+    examples: example ? [example] : [],
+  };
 }

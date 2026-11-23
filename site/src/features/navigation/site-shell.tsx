@@ -1,42 +1,57 @@
 'use client';
 
 import {useState} from 'react';
-import {Button, Icon, Link, Popover, PopoverTrigger} from '@revido-llc/kit';
-import {ArrowUpRight, Menu, Moon, Sun} from 'lucide-react';
+import {Button, Icon, Link, PageInset, Popover, PopoverTrigger} from '@revido-llc/kit';
+import {ArrowDown, ArrowUpRight, Menu, Moon, Sun} from 'lucide-react';
 import {usePathname} from 'next/navigation';
 import {useStudio} from '../studio/provider';
+import type {SearchComponent} from '../catalog/search';
+import {SpotlightSearch} from './spotlight-search';
+import {SiteAppearance} from './site-appearance';
 import {RevidoMark} from '../brand/revido-mark';
 
 const links = [
   {href: '/components', label: 'Components'},
   {href: '/examples', label: 'Examples'},
-  {href: '/docs', label: 'Docs'},
+  {href: '/docs', label: 'Quickstart'},
 ] as const;
 
-export function SiteShell({children}:{children:React.ReactNode}) {
+export function SiteShell({children,searchIndex}:{children:React.ReactNode;searchIndex:readonly SearchComponent[]}) {
   const {theme,toggleTheme}=useStudio();
   const [menuOpen,setMenuOpen]=useState(false);
   const pathname=usePathname();
-  const navLinks=links.map(({href,label})=><Link variant="subtle" key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
-  return <div className="site" data-theme={theme}>
+  const buildingHere=pathname==='/';
+  const catalog=pathname==='/components'||pathname.startsWith('/components/');
+  function openBuilder() {
+    setMenuOpen(false);
+  }
+  const navLinks=links.map(({href,label})=><Link variant="subtle" underline={false} key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
+  return <div className="site" data-theme={theme} data-catalog={catalog||undefined}>
+    <div className="site-skip"><Button variant="outline" shape="control" asChild><a href="#main-content">Skip to content</a></Button></div>
     <header className="nav" aria-label="Revido Kit">
-      <Link variant="subtle" className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" /><span>Revido <b>Kit</b></span></Link>
-      <nav aria-label="Main navigation">{navLinks}</nav>
-      <div className="nav-end">
-        <PopoverTrigger isOpen={menuOpen} onOpenChange={setMenuOpen}>
-          <Button variant="ghost" size="icon" className="mobile-menu-toggle" aria-label="Open navigation"><Icon as={Menu} /></Button>
-          <Popover aria-label="Site menu" size="sm" placement="bottom end">
-            <nav aria-label="Mobile navigation" className="mobile-navigation">
-              {navLinks}
-              <Link variant="subtle" href="/build" onPress={()=>setMenuOpen(false)}>Start building</Link>
-            </nav>
-          </Popover>
-        </PopoverTrigger>
-        <Button variant="ghost" size="icon" className="theme-toggle" onPress={toggleTheme} aria-label="Toggle theme"><Icon as={theme==='light'?Moon:Sun} /></Button>
-        <Button variant="outline" className="nav-action" href="/build" aria-current={pathname==='/build'?'page':undefined} onPress={()=>setMenuOpen(false)}>Start building <Icon as={ArrowUpRight} size="sm" /></Button>
-      </div>
+      <PageInset className="nav-inner">
+        <Link variant="subtle" underline={false} className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" /><span>Revido <b>Kit</b></span></Link>
+        <div className="nav-content">
+          <nav aria-label="Main navigation">{navLinks}</nav>
+          <div className="nav-end">
+            <SpotlightSearch components={searchIndex} />
+            <PopoverTrigger isOpen={menuOpen} onOpenChange={setMenuOpen}>
+              <Button variant="ghost" size="icon" className="mobile-menu-toggle" aria-label="Open navigation"><Icon as={Menu} /></Button>
+              <Popover aria-label="Site menu" size="sm" placement="bottom end">
+                <nav aria-label="Mobile navigation" className="mobile-navigation">
+                  {navLinks}
+                  <Link variant="subtle" href={buildingHere ? '#builder' : '/build'} onPress={openBuilder}>Start building</Link>
+                </nav>
+              </Popover>
+            </PopoverTrigger>
+            <SiteAppearance />
+            <Button variant="ghost" size="icon" className="theme-toggle" onPress={toggleTheme} aria-label="Toggle theme"><Icon as={theme==='light'?Moon:Sun} /></Button>
+            <Button variant="outline" shape="control" className="nav-action" href={buildingHere?'#builder':'/build'} aria-label="Start building" aria-current={pathname==='/build'?'page':undefined} onPress={openBuilder}><span>Start building</span><Icon as={buildingHere?ArrowDown:ArrowUpRight} size="sm" /></Button>
+          </div>
+        </div>
+      </PageInset>
     </header>
     {children}
-    <footer><Link variant="subtle" href="/" className="brand"><RevidoMark size={20} className="brand-mark" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></footer>
+    <footer className="site-footer"><PageInset className="site-footer-inner"><Link variant="subtle" underline={false} href="/" className="brand"><RevidoMark size={20} className="brand-mark" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></PageInset></footer>
   </div>;
 }

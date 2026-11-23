@@ -58,6 +58,8 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 
 Danger confirm, Cancel focused, never closes on backdrop click.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DialogTrigger>
   <Button variant="danger">Delete project</Button>
@@ -75,6 +77,8 @@ Danger confirm, Cancel focused, never closes on backdrop click.
 
 confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AlertDialog
   danger
@@ -91,6 +95,8 @@ confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/En
 
 Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AlertDialog
   title="Send proposal to Acme?"
@@ -104,6 +110,8 @@ Return a promise from onConfirm: the button shows a spinner and the dialog close
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AlertDialog title="Delete draft?" description="This draft will be removed." danger />
 ```
@@ -111,6 +119,8 @@ Static component anatomy; bind events in the consuming app.
 ### App-owned persistence
 
 Both actions and Escape are disabled while saving. A handled failure stays open; the app closes only after persistence succeeds.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AlertDialog isOpen={open} onOpenChange={setOpen} isPending={pending} closeOnConfirm={false}

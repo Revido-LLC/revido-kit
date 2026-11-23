@@ -52,6 +52,8 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 
 A registered icon name and literal text compose without application callbacks.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />
 ```
@@ -60,6 +62,8 @@ A registered icon name and literal text compose without application callbacks.
 
 RecordSection owns disclosure and chooses the compact body automatically; the empty state starts hidden.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordSection title="Bugs" count={0} addAction={{ label: "Add bug", onPress: addBug }}>{null}</RecordSection>
 ```
@@ -67,6 +71,8 @@ RecordSection owns disclosure and chooses the compact body automatically; the em
 ### With action
 
 Icon + title + one sentence + primary action.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EmptyState
@@ -82,6 +88,8 @@ Icon + title + one sentence + primary action.
 
 Main section: centered icon tile, sentence-case title and secondary sm action with tight padding.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <EmptyState icon={Inbox} title="No attachments yet" density="compact" actionLabel="Add attachment" actionVariant="secondary" onAction={addAttachment} />
 ```
@@ -89,6 +97,8 @@ Main section: centered icon tile, sentence-case title and secondary sm action wi
 ### Expanded empty rail
 
 Rail section: one muted line without the icon tile or a duplicate add action.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EmptyState
@@ -154,7 +164,8 @@ Rail section: one muted line without the icon tile or a duplicate add action.
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "title": {

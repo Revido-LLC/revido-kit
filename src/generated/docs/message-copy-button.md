@@ -36,11 +36,15 @@ application can supply the exact text to copy; do not use it for an unfinished r
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Message](/design/components/message.md) for the complete composition.
+
 ## Examples
 
 ### MessageCopyButton part
 
 Shows MessageCopyButton in the Message pattern. Use it when composing that part of Message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MessageCopyButton text="The assistant answer" />

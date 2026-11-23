@@ -27,11 +27,15 @@ The Kit priority glyph family: increasing bars, an urgent alert, and no priority
 |---|---|---|---|
 | `level` (required) | `"none" \| "low" \| "medium" \| "high" \| "urgent"` |  | Priority level shown by priority icon; set it from the item priority. |
 
+See [Option](/design/components/option.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows PriorityIcon in the Option pattern. Use it when composing that part of Option.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />

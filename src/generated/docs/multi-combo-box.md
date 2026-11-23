@@ -75,6 +75,8 @@ label/empty-state props still take precedence. The complete catalog is in
 
 Shows tones and selections with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MultiComboBox label="Disciplines" items={[{ id: "design", label: "Design", tone: "primary" }, { id: "engineering", label: "Engineering", tone: "success" }]} defaultSelectedKeys={["design"]} />
 ```
@@ -83,6 +85,8 @@ Shows tones and selections with MultiComboBox. Use it to pick several tags, peop
 
 Shows loading and retry with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MultiComboBox label="People" items={people} isLoading={pending} loadError={error} onRetry={reload} />
 ```
@@ -90,6 +94,8 @@ Shows loading and retry with MultiComboBox. Use it to pick several tags, people 
 ### Linked records
 
 Shows linked records with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MultiComboBox label="Project teams" items={selectedTeams} selectedKeys={teamIds} onSelectionChange={setTeamIds} loadOptions={searchTeams} onCreate={openTeamDrawer} />

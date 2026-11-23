@@ -54,6 +54,8 @@ Don't nest cards, and don't use one just to add a border around a list
 
 Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Card className="w-full max-w-sm">
   <CardHeader>
@@ -99,6 +101,8 @@ Header (title, description, action), content and footer. The parts own the paddi
 
 Hover strengthens the border; put the link or button inside.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Card variant="interactive">
   <CardHeader className="pb-6">…</CardHeader>
@@ -109,6 +113,8 @@ Hover strengthens the border; put the link or button inside.
 
 `padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Card padding="md">
   <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
@@ -118,6 +124,8 @@ Hover strengthens the border; put the link or button inside.
 ### Settings section
 
 Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card>
@@ -140,6 +148,8 @@ Header, form body and a footer action row. Footer actions sit 24px below the bod
 
 CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Card>
   <CardContent className="pt-6">…</CardContent>
@@ -150,6 +160,8 @@ CardContent has no top padding by design (header owns the top edge). Without Car
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>
 ```
@@ -157,6 +169,8 @@ Static component anatomy; bind events in the consuming app.
 ### Stored brand preview
 
 Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card accent={{ color: moduleColor, width: 3 }}>

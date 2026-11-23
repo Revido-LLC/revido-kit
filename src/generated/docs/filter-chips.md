@@ -36,11 +36,15 @@ plus **Clear filters**. Renders nothing when no filter applies.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 
+See [FilterBar](/design/components/filter-bar.md) for the complete composition.
+
 ## Examples
 
 ### View toolbar (filter · sort · display · reset)
 
 Shows FilterChips in the FilterBar pattern. Use it when composing that part of FilterBar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
@@ -167,7 +171,8 @@ Shows FilterChips in the FilterBar pattern. Use it when composing that part of F
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         },
                         "tone": {

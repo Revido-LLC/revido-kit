@@ -32,11 +32,15 @@ A hairline between groups of items.
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows MenuSeparator in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">

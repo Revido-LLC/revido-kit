@@ -39,6 +39,8 @@ Use a regular form layout for long data-entry forms.
 
 Shows tracking grid with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -60,6 +62,8 @@ export default function TrackingProperties() {
 
 Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -80,6 +84,8 @@ export default function TrackingProperties() {
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";

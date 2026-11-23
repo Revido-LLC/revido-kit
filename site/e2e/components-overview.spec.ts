@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
+import registry from '@revido-llc/kit/registry.json' with {type:'json'};
 
 const cards=(page:Page)=>page.locator('.components-main a[href^="/components/"]');
 const ready=(page:Page)=>page.locator('[data-thumbnail="ready"]');
@@ -8,7 +9,7 @@ test.describe('components overview',()=>{
   await page.goto('/components');
   await expect(page.getByRole('heading',{level:1,name:'Components'})).toBeVisible();
   await expect(page.locator('.components-main h2')).toHaveText(['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays']);
-  await expect(cards(page)).toHaveCount(265);
+  await expect(cards(page)).toHaveCount(registry.components.length);
   await expect(page.locator('.components-main a[href="/components/button"]')).toContainText('examples');
  });
 
@@ -20,7 +21,7 @@ test.describe('components overview',()=>{
   expect(first).toBeLessThanOrEqual(30);
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
   await expect.poll(()=>ready(page).count(),{timeout:15000}).toBeGreaterThan(first);
-  await expect(cards(page)).toHaveCount(265);
+  await expect(cards(page)).toHaveCount(registry.components.length);
  });
 
  test('thumbnails never take over the page while scrolling through every card',async({page})=>{
@@ -50,6 +51,38 @@ test.describe('components overview',()=>{
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight/2));
   await page.waitForTimeout(500);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ });
+
+ test('centers the LauncherButton even when its natural width exceeds the thumbnail',async({page})=>{
+  await page.setViewportSize({width:1130,height:960});
+  await page.goto('/components');
+  const card=page.locator('.components-card').filter({has:page.getByRole('link',{name:/^LauncherButton/})});
+  const thumbnail=card.locator('[data-thumbnail]');
+  const launcher=thumbnail.locator('[data-slot="launcher-button"]');
+  await expect(launcher).toBeVisible();
+  for (const width of [1130,375]) {
+   await page.setViewportSize({width,height:960});
+   const frame=(await thumbnail.boundingBox())!;
+   const button=(await launcher.boundingBox())!;
+   expect(button.x+button.width/2).toBeCloseTo(frame.x+frame.width/2,0);
+   expect(Math.abs(button.y+button.height/2-(frame.y+frame.height/2))).toBeLessThanOrEqual(1);
+   expect(button.x).toBeGreaterThan(frame.x);
+   expect(button.x+button.width).toBeLessThan(frame.x+frame.width);
+  }
+ });
+
+ test('scales a tall address form to fit in its thumbnail',async({page})=>{
+  await page.goto('/components');
+  const card=page.locator('.components-card').filter({has:page.getByRole('link',{name:/^AddressFields/})});
+  await card.scrollIntoViewIfNeeded();
+  const thumbnail=card.locator('[data-thumbnail]');
+  const address=thumbnail.locator('[data-slot="address-fields"]');
+  await expect(address).toBeVisible();
+  await expect.poll(async()=>{
+   const frame=(await thumbnail.boundingBox())!;
+   const form=(await address.boundingBox())!;
+   return form.y>=frame.y && form.y+form.height<=frame.y+frame.height;
+  }).toBe(true);
  });
 
  test('a card opens its component',async({page})=>{

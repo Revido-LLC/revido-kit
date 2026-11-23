@@ -34,11 +34,15 @@ Space or ArrowDown. Use `isOpen`/`onOpenChange` to control it.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows MenuTrigger in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">

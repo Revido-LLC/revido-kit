@@ -36,6 +36,7 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `onSearchText` | `((text: string) => void)` |  | Type-to-search while focused. The consumer opens its palette with this initial text. |
 | `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
+| `shape` | `"pill" \| "control"` |  | Pill by default. Use control to align shape with form and toolbar controls. |
 | `shortcut` | `string` |  | Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
@@ -46,6 +47,8 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 ### Shell search
 
 Shows shell search with CommandTrigger. Use it for global navigation or command search.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CommandTrigger label="Search and commands" shortcut="⌘ K" onPress={open} onSearchText={openWithText} />
@@ -113,6 +116,21 @@ Shows shell search with CommandTrigger. Use it for global navigation or command 
         }
       ],
       "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pill",
+            "control"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pill by default. Use control to align shape with form and toolbar controls."
     },
     "asChild": {
       "type": "boolean",

@@ -1,5 +1,4 @@
 import {expect,test,type Page} from '@playwright/test';
-import kitPackage from '@revido-llc/kit/package.json' with {type:'json'};
 
 const open=async(page:Page,slug='button')=>{
  await page.goto(`/components/${slug}`);
@@ -23,14 +22,14 @@ test.describe('use a component with your AI agent',()=>{
  });
 
  test('copy prompt puts a self-contained prompt on the clipboard',async({page})=>{
-  await open(page);
+  await open(page,'field-description');
   await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
   await expect(page.getByText('Prompt copied')).toBeVisible();
   const text=await clipboard(page);
-  expect(text).toContain(`npm install --save-exact @revido-llc/kit@${kitPackage.version}`);
-  expect(text).toContain('import { Button');
+  expect(text).toContain('This catalog is a development preview. Use your installed Kit version');
+  expect(text).toContain('import { FieldDescription');
   expect(text).toContain('```tsx');
-  expect(text).toContain('https://kit.revido.co/components/button.md');
+  expect(text).toContain('https://kit.revido.co/components/field-description.md');
   expect(text).toContain('https://kit.revido.co/llms.txt');
  });
 
@@ -91,7 +90,7 @@ test.describe('use a component with your AI agent',()=>{
   await open(page);
   await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
   await expect(page.getByText(/blocked copying/)).toBeVisible();
-  await expect(page.getByRole('textbox',{name:'Text to copy'})).toHaveValue(/npm install --save-exact @revido-llc\/kit@/);
+  await expect(page.getByRole('textbox',{name:'Text to copy'})).toHaveValue(/Use the Revido Kit "Button" component/);
  });
 
  test('every component page has the menu',async({page})=>{

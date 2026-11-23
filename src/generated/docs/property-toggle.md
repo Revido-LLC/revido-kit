@@ -47,6 +47,8 @@ Use Checkbox for form submission and Switch for standalone settings.
 
 Shows off and on with icons with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -64,6 +66,8 @@ export default function Example() {
 ### Text only
 
 Shows text only with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -83,6 +87,8 @@ export default function Example() {
 
 Shows disabled with reason with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -101,6 +107,8 @@ export default function Example() {
 
 Shows labelled property rail with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -117,6 +125,8 @@ export default function Example() {
 ### Literal anatomy
 
 Bind an immediate boolean property in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";

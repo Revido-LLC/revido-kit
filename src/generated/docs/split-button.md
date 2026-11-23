@@ -63,6 +63,8 @@ and Select for choosing a form value.
 
 The same primary, secondary, outline and ghost intents and 24/28/32/36px heights as Button.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SplitButton label="Save" onPress={save} successLabel="Saved">
   <MenuItem onAction={saveAndClose}>Save and close</MenuItem>
@@ -75,6 +77,8 @@ The same primary, secondary, outline and ghost intents and 24/28/32/36px heights
 ### Feedback and disabled states
 
 Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SplitButton label="Save" onPress={save} successLabel="Saved">
@@ -89,6 +93,8 @@ Press Save to try pending and success feedback. Errors restore the action label 
 
 The docs-page pattern: copy the page as Markdown, with viewing it and handing it to an AI agent as options.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SplitButton label="Copy page" icon={<Copy />} successLabel="Copied" menuLabel="More page actions" onPress={copyMarkdown}>
   <MenuItem id="copy-markdown" leading={{ kind: "icon", icon: <Copy /> }} description="Copy the full page to your clipboard.">Copy as Markdown</MenuItem>
@@ -100,6 +106,8 @@ The docs-page pattern: copy the page as Markdown, with viewing it and handing it
 ### Save and create a deal
 
 Keep the frequent action on the left; put alternate save paths and creation methods in the menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SplitButton label="Save" icon={<Save />} onPress={save} onAction={saveOption} successLabel="Saved">
@@ -115,6 +123,8 @@ Keep the frequent action on the left; put alternate save paths and creation meth
 ### Export and merge
 
 Format choices and merge strategies use ordinary menu items, sections and separators.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SplitButton label="Export" icon={<Download />} variant="outline" onPress={exportCSV} onAction={exportOption}>
@@ -134,6 +144,8 @@ Format choices and merge strategies use ordinary menu items, sections and separa
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SplitButton label="Save" href="/drafts"><MenuItem id="view">View drafts</MenuItem></SplitButton>

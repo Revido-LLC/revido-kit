@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Badge, Breadcrumbs, Icon, Link} from '@revido-llc/kit';
+import {Badge, Breadcrumbs, Icon, Link, PageHeader} from '@revido-llc/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {categoryLabel, type BrowseComponent} from './browse';
 
@@ -12,14 +12,14 @@ export function ComponentHeader({component, prev, next, actions}: {component: Br
         {label: categoryLabel(component.category), href: `/components#category-${component.category}`},
         {label: component.component},
       ]} />
-      <div className="component-header-row">
-        <div className="component-header-title">
-          <h1>{component.component}</h1>
-          <Badge tone={component.status === 'stable' ? 'success' : 'warning'}>{component.status}</Badge>
-        </div>
+      <PageHeader
+        className="component-header-title"
+        title={component.component}
+        description={component.description}
+        accessory={<Badge tone={component.status === 'stable' ? 'success' : 'warning'}>{component.status}</Badge>}
+      >
         {actions}
-      </div>
-      <p>{component.description}</p>
+      </PageHeader>
       {(prev || next) && (
         <nav aria-label="Previous and next component" className="component-header-nav">
           {prev && <Link variant="subtle" href={`/components/${prev.slug}`} aria-label={`Previous: ${prev.component}`}><Icon as={ArrowLeft} size="sm" /> {prev.component}</Link>}

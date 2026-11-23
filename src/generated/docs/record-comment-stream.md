@@ -37,11 +37,15 @@ One chronological conversation after the record body: quiet interleaved events, 
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 | `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
@@ -205,7 +209,8 @@ Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing tha
                           "trash-2",
                           "user",
                           "users",
-                          "x"
+                          "x",
+                          "revido-assistant"
                         ]
                       }
                     },

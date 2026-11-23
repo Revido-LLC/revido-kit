@@ -43,6 +43,8 @@ surfaces do that.
 
 Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Separator />
 ```
@@ -50,6 +52,8 @@ Shows horizontal with Separator. Use it for between sections inside a card, pane
 ### Vertical in a toolbar
 
 Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Separator orientation="vertical" />

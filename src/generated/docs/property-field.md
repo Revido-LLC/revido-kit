@@ -45,6 +45,8 @@ Use FieldLabel for conventional form labels and headings for whole sections.
 
 Shows stacked label and property icon with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -64,6 +66,8 @@ export default function Example() {
 ### Compact row and adornment
 
 Shows compact row and adornment with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -85,6 +89,8 @@ export default function Example() {
 
 The label's user icon and the selected person's avatar have different roles.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -103,6 +109,8 @@ export default function Example() {
 
 Labels share one bounded column while longer values wrap with their complete text available.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";
 export default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }
@@ -111,6 +119,8 @@ export default function Example() { return <RecordSection title="Tracking" place
 ### Spanning and explicit control association
 
 Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
@@ -126,6 +136,8 @@ export default function Example() {
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyField, Input } from "@revido-llc/kit";

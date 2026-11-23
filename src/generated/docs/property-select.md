@@ -75,6 +75,8 @@ and tooltip; open options keep their usual labels and selection behavior.
 
 Every workflow category, including blocked. The selected chip and list share their status glyph. API spelling for Canceled is cancelled.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -112,6 +114,8 @@ export default function Example() {
 
 No priority, low, medium, high and urgent use the shared priority glyph family.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -147,6 +151,8 @@ export default function Example() {
 
 People use circular avatars, optional src images and initials fallback. Unassigned clears to null with a neutral minus.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -179,6 +185,8 @@ export default function Example() {
 ### Labels with colour swatches
 
 Multiple token-coloured labels; the first swatch and label stay visible with +2 overflow. Keep picking until Escape or outside click.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -214,6 +222,8 @@ export default function Example() {
 
 Use leading kind icon with Lucide glyphs and semantic tones. Danger is the red intent.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -248,6 +258,8 @@ export default function Example() {
 
 Company avatars use rounded squares via shape company, with optional src and a name fallback.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -279,6 +291,8 @@ export default function Example() {
 ### Due date with plain text values
 
 Calendar is the empty property's icon. Selected predefined date text has no option leading. Use DatePicker for calendar input.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -313,6 +327,8 @@ export default function Example() {
 
 With no value and allowNone off, show the property icon plus placeholder. Pick a person to replace it with their avatar.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -345,6 +361,8 @@ export default function Example() {
 ### Disabled with reason
 
 A disabled property remains focusable; hover or focus reveals the tooltip and accessible explanation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -382,6 +400,8 @@ export default function Example() {
 ### Searchable people
 
 Search is always enabled for people, including small lists. Names and aliases filter while avatars remain visible.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -432,6 +452,8 @@ export default function Example() {
 ### Rail field layout
 
 Each row has a fixed wrapping label column and a value chip aligned to the left. Use label icons throughout a group or omit them throughout.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -551,6 +573,8 @@ export default function RecordProperties() {
 
 Status, priority, assignee, multiple labels and due date compose the property bar used in RecordDrawer.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
@@ -653,6 +677,8 @@ export default function RecordProperties() {
 
 A controlled property value; bind persistence in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { useState } from "react";
 import { PropertySelect } from "@revido-llc/kit";
@@ -665,6 +691,8 @@ export default function PropertyAnatomy() {
 ### Grouped people with roles
 
 Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -683,6 +711,8 @@ export default function Example() {
 ### Compact icon controls
 
 Always-visible status, priority and person controls in a work row. Closed triggers omit labels and chevrons; open pickers retain their full option content.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -988,7 +1018,8 @@ export default function CompactControls() {
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "shared9": {

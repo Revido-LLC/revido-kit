@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EditableTitle } from "./editable-title";
@@ -6,6 +7,28 @@ import { EditableTitle } from "./editable-title";
 afterEach(cleanup);
 
 describe("EditableTitle", () => {
+  it("keeps a centered title centered in both display and edit mode", () => {
+    render(<EditableTitle align="center" value="Alpha" onChange={() => {}} />);
+    const title = screen.getByRole("button", {name: "Edit Alpha"});
+    expect(title).toHaveClass("text-center");
+    fireEvent.click(title);
+    expect(screen.getByRole("textbox")).toHaveClass("text-center");
+  });
+  it.each(["change", "blur"] as const)("restores the title and trigger focus on Escape in %s mode", commitMode => {
+    const changed = vi.fn();
+    function Title() {
+      const [value, setValue] = useState("Alpha");
+      return <EditableTitle value={value} commitMode={commitMode} onChange={next => { setValue(next); changed(next); }} />;
+    }
+    render(<Title />);
+    fireEvent.click(screen.getByRole("button", {name: "Edit Alpha"}));
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, {target: {value: "Draft"}});
+    fireEvent.keyDown(input, {key: "Escape"});
+    expect(screen.getByRole("button", {name: "Edit Alpha"})).toHaveFocus();
+    expect(changed.mock.calls.map(([name]) => name)).toEqual(commitMode === "change" ? ["Draft", "Alpha"] : []);
+  });
+
   it("keeps the title type scale consistent before and during editing", () => {
     render(<EditableTitle mode="clickToEdit" value="Alpha" onChange={() => {}} />);
     const restingTitle = screen.getByRole("button", { name: "Edit Alpha" });

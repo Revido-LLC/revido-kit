@@ -32,11 +32,15 @@ One visibility treatment for comments and replies. Only authors receive the opti
 | `isDisabled` | `boolean` |  | Disable interaction with the comment visibility badge; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Comment visibility
 
 Shows CommentVisibilityBadge in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CommentVisibilityBadge isInternal />

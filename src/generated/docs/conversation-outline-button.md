@@ -32,11 +32,15 @@ before the panel's other actions; use the page overflow submenu on a page.
 | `scrollContainer` (required) | `RefObject<HTMLElement \| null>` |  | Scrolling log containing the question targets. |
 | `label` | `string` | `"Your questions"` | Accessible control name. |
 
+See [Conversation](/design/components/conversation.md) for the complete composition.
+
 ## Examples
 
 ### ConversationOutlineButton part
 
 Shows ConversationOutlineButton in the Conversation pattern. Use it when composing that part of Conversation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ConversationOutlineButton items={questions} scrollContainer={scrollRef} />

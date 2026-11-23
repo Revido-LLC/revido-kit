@@ -74,6 +74,8 @@ Replaces the ERP's FormattedNumberInput.
 
 Formats and parses in the user's locale; the value stays a plain number.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <NumberField label="Amount" value={amount} onChange={setAmount}
   formatOptions={{ style: "currency", currency: "EUR" }} />
@@ -83,6 +85,8 @@ Formats and parses in the user's locale; the value stays a plain number.
 
 Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <NumberField label="Seats" showStepper minValue={1} maxValue={50} />
 ```
@@ -91,6 +95,8 @@ Shows quantity with stepper with NumberField. Use it for money (`formatOptions={
 
 Shows percentage and validation with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <NumberField label="Discount" formatOptions={{ style: "percent" }} />
 ```
@@ -98,6 +104,8 @@ Shows percentage and validation with NumberField. Use it for money (`formatOptio
 ### Compact
 
 Shows compact with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <NumberField aria-label="Estimate" size="compact" />

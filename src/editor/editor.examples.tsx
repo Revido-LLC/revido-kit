@@ -23,6 +23,10 @@ import {
   type ReferenceSource,
 } from "./index";
 
+import DeliveryBrief from "./editor.recipe";
+import ProjectComment from "./editor-composer.recipe";
+import DeliveryDecision from "./editor-read-only.recipe";
+
 const people: ReferenceItem[] = [
   { id: "ana", label: "Ana Torres", description: "Design lead" },
   { id: "marco", label: "Marco Silva", description: "Engineer" },
@@ -269,6 +273,8 @@ const editorExamples = defineExamples(
     description:
       "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs.",
     subcomponents: ["EditorComposer", "EditorReadOnly", "EditorProvider"],
+    subcomponentPreviews: {EditorComposer: "Composer with mentions", EditorProvider: "Per-project setup", EditorReadOnly: "Read-only with identity links and anchors"},
+    preview: () => <DeliveryBrief />,
     whenToUse: [
       "Record descriptions, documents, and comment composers.",
       "Use profile=email for email formatting/alignment, profile=whatsapp for WhatsApp-supported formatting, or profile=whatsapp-markup-literal to preserve typed markup. Custom profiles accept allowedMarks/allowedNodes and inputRules; inputRules on Editor overrides the profile.",
@@ -325,6 +331,13 @@ const editorExamples = defineExamples(
       `import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst sources: ReferenceSource[] = [usersSource, docsSource, issuesSource, projectsSource];\n<Editor aria-label="Description" sources={sources} variant="${variant}"${readOnly ? " readOnly" : ""} onUploadImage={uploadImage} onUploadVideo={uploadVideo} />`,
   },
   [
+    {
+      name: "Delivery brief",
+      description: "Edit a Markdown document with task items and a formatting menu.",
+      recipeFile: "editor.recipe.tsx",
+      render: () => <DeliveryBrief />,
+      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Delivery brief" defaultMarkdown="Review the delivery plan." />',
+    },
     {
       name: "Descriptions and documents",
       description: "Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers.",
@@ -468,14 +481,9 @@ const editorExamples = defineExamples(
     {
       name: "Read-only with identity links and anchors",
       description: "Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.",
-      render: () => (
-        <EditorReadOnly
-          markdown={"## Decision\n\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]]."}
-          sources={allSources}
-          commentAnchors={{ anchors: [{ id: "comment-1", from: 12, to: 13 }] }}
-        />
-      ),
-      code: 'import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>',
+      recipeFile: "editor-read-only.recipe.tsx",
+      render: () => <DeliveryDecision />,
+      code: 'import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";\nconst sources = [{\n  id: "user", label: "People", search: async () => [],\n  renderPreview: ({ label }) => <strong>{label}</strong>,\n}];\n<EditorProvider sources={sources}>\n  <EditorReadOnly markdown="@[Ana Torres](user:ana) approved the brief." />\n</EditorProvider>',
     },
     {
       name: "Email reply with fixed toolbar",
@@ -494,6 +502,13 @@ const editorExamples = defineExamples(
       description: "A literal Markdown seed composes without application callbacks or reference sources.",
       render: () => <Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />,
       code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />',
+    },
+    {
+      name: "Composer with mentions",
+      description: "Type a comment and use @ to mention people or link records. Send runs a local example action.",
+      recipeFile: "editor-composer.recipe.tsx",
+      render: () => <ProjectComment />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Project comment" sources={projectSources} submitShortcut="mod-enter" onSubmit={send} sendAction={{ onPress: send }} />',
     },
     {
       name: "Portable composer",

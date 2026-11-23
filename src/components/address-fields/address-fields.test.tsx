@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
@@ -28,6 +28,36 @@ const textbox = (name: string | RegExp) => screen.getByRole("textbox", { name })
 const labels = () => [...document.querySelectorAll("[data-slot=address-fields-row] :is([data-slot=label], [data-slot=field-label])")].map((label) => label.textContent);
 
 describe("AddressFields", () => {
+  it("applies a valid host suggestion once and lets the person choose a different country", () => {
+    const onChange = vi.fn();
+    const view = render(<Controlled initial={{ country: "" }} countries={["NL", "FR"]} onChange={onChange} />);
+    view.rerender(<Controlled initial={{ country: "" }} countries={["NL", "FR"]} suggestedCountry="nl" onChange={onChange} />);
+    const country = screen.getByRole("combobox", {name: "Country"});
+    expect(country).toHaveValue("Netherlands");
+    expect(onChange).toHaveBeenCalledTimes(1);
+    act(() => country.focus());
+    fireEvent.keyDown(country, {key: "ArrowDown"});
+    fireEvent.click(screen.getByRole("option", {name: "France"}));
+    expect(country).toHaveValue("France");
+    expect(onChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("ignores suggestions outside the allowed countries or arriving after focus", () => {
+    const onChange = vi.fn();
+    const view = render(<Controlled initial={{ country: "" }} countries={["NL"]} suggestedCountry="FR" onChange={onChange} />);
+    const country = screen.getByRole("combobox", {name: "Country"});
+    expect(country).toHaveValue("");
+    act(() => country.focus());
+    view.rerender(<Controlled initial={{ country: "" }} countries={["NL"]} suggestedCountry="NL" onChange={onChange} />);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps an existing address when a host suggestion differs", () => {
+    const onChange = vi.fn();
+    render(<Controlled initial={{ country: "GB", city: "London" }} suggestedCountry="NL" onChange={onChange} />);
+    expect(screen.getByRole("combobox", {name: "Country"})).toHaveValue("United Kingdom");
+    expect(onChange).not.toHaveBeenCalled();
+  });
   it("renders the NL layout: country, street + house number + addition, postcode + city", () => {
     render(<AddressFields value={{ country: "NL" }} />);
     const group = screen.getByRole("group", { name: "Address" });
@@ -115,7 +145,8 @@ describe("AddressFields", () => {
   it("restricts and pins countries", () => {
     render(<AddressFields value={{ country: "NL" }} countries={["NL", "BE", "DE"]} preferredCountries={["DE"]} />);
     fireEvent.keyDown(screen.getByRole("combobox", { name: "Country" }), { key: "ArrowDown" });
-    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["Germany", "Netherlands", "Belgium"]);
+    expect(screen.getAllByRole("option").map(option => option.querySelector("[data-slot=option-label]")?.textContent)).toEqual(["Germany", "Netherlands", "Belgium"]);
+    expect(within(screen.getByRole("option", {name:"Germany"})).getByText("🇩🇪")).toBeTruthy();
   });
 
   it("can force the house number into the street line", () => {
@@ -194,7 +225,7 @@ describe("AddressFields", () => {
 
   it("translates labels and errors through the Kit catalog (Dutch ships with the Kit)", () => {
     render(
-      <KitProvider locale="nl-NL" messages={addressMessagesNl}>
+      <KitProvider locale="nl-NL" messages={addressMessagesNl} motion={false}>
         <Controlled initial={{ country: "NL" }} />
       </KitProvider>,
     );

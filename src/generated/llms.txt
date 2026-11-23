@@ -8,6 +8,12 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.
 
+## Verify the UI
+
+- Start with the working example for the installed Kit version. Use state and change handlers for controlled inputs, and verify the control changes what the person sees.
+- Give the surrounding container ownership of its padding and the component ownership of its internal appearance. Check the rendered screen at desktop and phone widths in both themes.
+- Run the project checks and exercise the main interaction in a browser. Verify visible help and validation, keyboard access, and popover fit where the flow uses them.
+
 ## Foundations
 
 - [Colors](/design/foundations/colors): Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark.
@@ -37,7 +43,7 @@ fill that grows across the button while you hold.
 
 - [AddressFields](/design/components/address-fields.md) [beta]: Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.
 - [Calendar](/design/components/calendar.md): Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.
-- [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
+- [Checkbox](/design/components/checkbox.md): 18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.
 - [CheckboxGroup](/design/components/checkbox-group.md): A labelled set of checkboxes whose selected `value`s are one string array.
 - [CheckboxIndicator](/design/components/checkbox-indicator.md): Check / dash glyph for a checkbox box — used by DataTable selection slots.
 - [ColorPicker](/design/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
@@ -130,7 +136,7 @@ property slots.
 - [MessageCopyButton](/design/components/message-copy-button.md) [beta]: A quiet copy action for an assistant message's actions row.
 - [MessageEditButton](/design/components/message-edit-button.md) [beta]: A quiet edit action for a user message's actions row.
 - [MessageGroup](/design/components/message-group.md) [beta]: One assistant answer group with a whole-turn Copy action and model label.
-- [MessageMark](/design/components/message-mark.md) [beta]: MessageMark is a part of Message.
+- [MessageMark](/design/components/message-mark.md) [beta]: A quiet assistant mark for Message and TypingIndicator.
 - [MessagePreview](/design/components/message-preview.md) [beta]: A prepared message with editable prose and always-visible supporting content.
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
@@ -297,9 +303,10 @@ plus **Clear filters**.
 - [KanbanColumn](/design/components/kanban-column.md): A status lane with a labelled header and independently scrolling body.
 - [KanbanEmptyState](/design/components/kanban-empty-state.md): Empty lane hint or creation action; drop feedback takes precedence over the action.
 - [KitProvider](/design/components/kit-provider.md): Root context for Kit messages, locale, navigation, icons and motion.
+- [KitThemeScope](/design/components/kit-theme-scope.md) [beta]: Apply one Kit theme to a region and the overlays it opens.
 - [Page](/design/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [PageBar](/design/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
-page's only h1), the page's count, the page's actions (from `PageHeader`, on
+page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
 `md` up, where the sidebar shows) and app-wide controls on the right.
 - [PageContent](/design/components/page-content.md): The scrolling, padded area under the `PageBar` that holds every route's
 `<Page>` — one inset (16px, 24px from md) for the whole app.

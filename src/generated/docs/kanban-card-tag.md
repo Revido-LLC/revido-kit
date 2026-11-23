@@ -31,11 +31,15 @@ An outline tag chip ("Bug", "Portal").
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy 2
 
 Shows KanbanCardTag in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>

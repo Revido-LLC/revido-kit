@@ -35,11 +35,15 @@ renders nothing — for record pages whose body shows its own record heading
 | `ancestors` | `{ label: string; href?: string; }[]` |  | Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). |
 | `count` | `number` |  | Numeric total shown by page title; provide it when users need the size of the associated set. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy 2
 
 Shows PageTitle in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageTitle title="Drafts" count={1} />

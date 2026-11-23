@@ -42,6 +42,8 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 Shows Textarea with its default props. Use it for notes, descriptions and comments — free text longer than one line.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Label htmlFor="notes">Notes</Label>
 <Textarea id="notes" placeholder="Add a note…" />
@@ -50,6 +52,8 @@ Shows Textarea with its default props. Use it for notes, descriptions and commen
 ### States
 
 Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Textarea aria-invalid />

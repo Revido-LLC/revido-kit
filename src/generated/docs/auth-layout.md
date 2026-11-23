@@ -45,6 +45,8 @@ authentication in the app. Use Page inside an authenticated app shell.
 
 Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AuthLayout title="Welcome back" eyebrow="Sign in" description="Continue to your workspace." header={<Brand />} footer={<PrivacyLinks />}>
   <SignInCard />
@@ -54,6 +56,8 @@ Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspac
 ### Multiple setup panels
 
 The content column owns the gap even when chooser and error panels appear conditionally. Product authentication and workspace data stay in the app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AuthLayout title="Choose your workspace" description="Open an existing workspace or create a new one.">

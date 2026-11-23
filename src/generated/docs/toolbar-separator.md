@@ -30,11 +30,15 @@ A thin divider between groups of toolbar controls (orientation follows the toolb
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Toolbar](/design/components/toolbar.md) for the complete composition.
+
 ## Examples
 
 ### View toolbar (filter · sort · display · reset)
 
 Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">

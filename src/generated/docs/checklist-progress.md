@@ -29,11 +29,15 @@ Slim segmented progress for an existing header; use with getChecklistSummary(ite
 | `done` (required) | `number` |  | Number of required items already complete; use it to show progress toward readiness. |
 | `total` (required) | `number` |  | Total required items; use it with done to show the completion ratio. |
 
+See [Callout](/design/components/callout.md) for the complete composition.
+
 ## Examples
 
 ### Transition requirements · collapsed
 
 Shows ChecklistProgress in the Callout pattern. Use it when composing that part of Callout.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={false} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>

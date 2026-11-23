@@ -31,11 +31,15 @@ Never use it as a direct child of a Page — the page already has the padding.
 | `children` (required) | `ReactNode` |  | Content rendered inside the page inset; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy 1
 
 Shows PageInset in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>

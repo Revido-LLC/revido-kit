@@ -48,6 +48,8 @@ label/empty-state props still take precedence. The complete catalog is in
 
 Shows file types with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FileDropZone label="CSV import" accept={[".csv"]} multiple={false} onFiles={importFiles} />
 ```
@@ -56,6 +58,8 @@ Shows file types with FileDropZone. Use it to collect attachments or import file
 
 Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FileDropZone label="Attachments" isDisabled onFiles={uploadFiles} />
 ```
@@ -63,6 +67,8 @@ Shows disabled with FileDropZone. Use it to collect attachments or import files 
 ### Proposal attachments
 
 Shows proposal attachments with FileDropZone. Use it to collect attachments or import files before application-owned upload.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />

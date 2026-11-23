@@ -96,8 +96,52 @@ function stageFixture(name: "next" | "vite", tgz: string) {
   for (const [name, version] of Object.entries(kit.peerDependencies)) {
     if (name.startsWith("@tiptap/")) fixture.dependencies[name] = version;
   }
+  for (const peer of ["@internationalized/date", "react-aria-components"]) {
+    fixture.dependencies[peer] = kit.dependencies[peer];
+  }
   writeFileSync(pkgPath, JSON.stringify(fixture, null, 2) + "\n");
   return dir;
+}
+
+/** Compile the exact source copied from the installed registry and component docs. */
+function stageRecipes(dir: string, sourceDir: string) {
+  const dirPath = join(dir, sourceDir, "kit-recipes");
+  mkdirSync(dirPath, { recursive: true });
+  const installed = join(dir, "node_modules/@revido-llc/kit/dist/generated");
+  const registry = JSON.parse(readFileSync(join(installed, "registry.json"), "utf8")) as {
+    components: { slug: string; examples: { recipe?: string }[] }[];
+  };
+  let count = 0;
+  const copied = new Map<string, string>();
+  for (const { slug, examples } of registry.components) {
+    const markdown = readFileSync(join(installed, "docs", `${slug}.md`), "utf8");
+    for (const [index, example] of examples.entries()) {
+      if (example.recipe === undefined) continue;
+      if (!markdown.includes(example.recipe)) throw new Error(`Recipe differs from published Markdown: ${slug}`);
+      writeFileSync(join(dirPath, `${slug}-${index}.tsx`), example.recipe + "\n");
+      if (!copied.has(slug)) copied.set(slug, `${slug}-${index}`);
+      count++;
+    }
+  }
+  if (count === 0) throw new Error("The packed Kit declares no runnable recipes");
+  const demoPath = join(dir, sourceDir, "demo.tsx");
+  let demo = readFileSync(demoPath, "utf8");
+  const recipes = [
+    ["field-description", "FieldDescriptionRecipe", "fieldDescriptionExample"],
+    ["date-range-picker", "DateRangeRecipe", "rangeExample"],
+    ["editor-read-only", "ReadOnlyRecipe", "readOnlyExample"],
+    ["checkbox-group", "CheckboxGroupRecipe"],
+    ["kit-theme-scope", "ThemeScopeRecipe"],
+  ] as const;
+  for (const [slug, name, alias] of recipes) {
+    const file = copied.get(slug);
+    if (!file) throw new Error(`The packed Kit is missing the ${slug} recipe`);
+    demo = demo.replace('"use client";', `"use client";\nimport ${name} from "./kit-recipes/${file}";`);
+    if (alias) demo = demo.replace(`{${alias}.preview?.()}`, `<${name} />`);
+    else demo = demo.replace('<section aria-label="Packaged component examples" className="grid min-w-0 gap-4">', `$&\n          <${name} />`);
+  }
+  writeFileSync(demoPath, demo);
+  console.log(`[kit smoke] staged ${count} exact recipes in ${sourceDir}`);
 }
 
 function nodeChecks(nextDir: string, viteDir: string) {
@@ -205,9 +249,11 @@ function main() {
   const nextDir = stageFixture("next", tgz);
   const viteDir = stageFixture("vite", tgz);
   run("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile", "--config.auto-install-peers=false"], { cwd: nextDir });
+  stageRecipes(nextDir, "app");
   run("pnpm", ["build"], { cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
   checkLint(nextDir);
   run("npm", ["install", "--no-audit", "--no-fund"], { cwd: viteDir });
+  stageRecipes(viteDir, "src");
   run("npm", ["run", "build"], { cwd: viteDir });
 
   nodeChecks(nextDir, viteDir);

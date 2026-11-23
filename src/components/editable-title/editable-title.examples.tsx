@@ -2,16 +2,8 @@
 
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import PreviewTitle from "./editable-title.recipe";
 import { EditableTitle } from "./editable-title";
-
-function ClickToEditDemo() {
-  const [value, setValue] = useState("Ship linear-grade peek");
-  return (
-    <div className="w-(--size-step-80)">
-      <EditableTitle mode="clickToEdit" value={value} onChange={setValue} placeholder="Task name…" />
-    </div>
-  );
-}
 
 function AlwaysInputDemo() {
   const [value, setValue] = useState("");
@@ -29,12 +21,6 @@ function CompactHeaderDemo() {
       <EditableTitle mode="input" size="compact" maxRows={2} truncate value={value} onChange={setValue} aria-label="Record name" />
     </div>
   );
-}
-
-function PreviewTitle() {
-  const [value, setValue] = useState("Acme rollout");
-  // eslint-disable-next-line revido-kit/no-kit-restyle -- the gallery thumbnail needs a smaller title; EditableTitle has no size prop
-  return <EditableTitle value={value} onChange={setValue} placeholder="Project name" className="text-lg" />;
 }
 
 export const { meta, examples } = defineExamples(
@@ -80,7 +66,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Click to edit",
       description: "Shows click to edit with EditableTitle. Use it for record names in peek / sheet headers.",
-      render: () => <ClickToEditDemo />,
+      recipeFile: "editable-title.recipe.tsx",
+      render: () => <PreviewTitle />,
       code: `<EditableTitle mode="clickToEdit" value={name} onChange={setName} />`,
     },
     {

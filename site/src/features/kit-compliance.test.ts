@@ -45,7 +45,9 @@ function scanLineContent(file: string, lineNumber: number, line: string, violati
     violations.push({file, line: lineNumber, message: "imports Link from 'next/link' — import { Link } from '@revido-llc/kit' so navigation goes through KitProvider."});
   }
   const element = rawElementHint.exec(line);
-  if (element) {
+  // Skip navigation uses native fragment focus before the Kit router hydrates.
+  const nativeSkipLink = file === 'features/navigation/site-shell.tsx' && line.includes('<a href="#main-content">Skip to content</a>');
+  if (element && !nativeSkipLink) {
     violations.push({file, line: lineNumber, message: `renders raw <${element[1]}> — use ${rawElementFix[element[1]]!}.`});
   }
   const glyph = glyphIcons.exec(line);

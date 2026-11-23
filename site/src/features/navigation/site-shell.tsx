@@ -27,7 +27,7 @@ export function SiteShell({children,searchIndex}:{children:React.ReactNode;searc
   }
   const navLinks=links.map(({href,label})=><Link variant="subtle" underline={false} key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
   return <div className="site" data-theme={theme} data-catalog={catalog||undefined}>
-    <div className="site-skip"><Button variant="outline" shape="control" href="#main-content" onPress={() => document.getElementById('main-content')?.focus({preventScroll: true})}>Skip to content</Button></div>
+    <div className="site-skip"><Button variant="outline" shape="control" asChild><a href="#main-content">Skip to content</a></Button></div>
     <header className="nav" aria-label="Revido Kit">
       <PageInset className="nav-inner">
         <Link variant="subtle" underline={false} className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" /><span>Revido <b>Kit</b></span></Link>

@@ -53,6 +53,20 @@ test('keyboard users can skip to the main content on every public route', async 
   }
 });
 
+test('the skip link focuses the quickstart before scripts load', async ({browser}) => {
+  const page = await browser.newPage({javaScriptEnabled:false});
+  try {
+    await page.goto('http://localhost:3188/docs');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link',{name:'Skip to content'});
+    await expect(skip).toBeFocused();
+    await skip.press('Enter');
+    await expect(page.locator('main#main-content')).toBeFocused();
+  } finally {
+    await page.close();
+  }
+});
+
 test('quickstart puts the versioned install command up front and copies it',async({page,context})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/docs');

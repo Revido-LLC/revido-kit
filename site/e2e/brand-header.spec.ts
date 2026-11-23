@@ -53,7 +53,9 @@ test('site presets persist across routes, reach Spotlight, and reset on a phone'
   await page.setViewportSize({width:320,height:650});
   await page.evaluate(() => {document.documentElement.dir = 'rtl';});
   const styleButton = header.getByRole('button',{name:'Customize site theme'});
-  await styleButton.click();
+  await styleButton.focus();
+  await expect(styleButton).toBeFocused();
+  await styleButton.press('Enter');
   const appearance = page.getByRole('dialog',{name:'Site appearance'});
   await expect(appearance.getByRole('button',{name:'Grove',exact:true})).toHaveAttribute('aria-pressed','true');
   await appearance.getByRole('button',{name:'Ember',exact:true}).click();
@@ -61,6 +63,7 @@ test('site presets persist across routes, reach Spotlight, and reset on a phone'
   await appearance.getByRole('button',{name:'Dark mode'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.keyboard.press('Escape');
+  await expect(appearance).toBeHidden();
   await expect(styleButton).toBeFocused();
   await header.getByRole('button',{name:'Search site'}).click();
   const search = page.getByRole('dialog',{name:'Search site'});

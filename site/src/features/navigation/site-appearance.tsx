@@ -18,7 +18,8 @@ export function SiteAppearance() {
       <Button variant="ghost" size="icon" className="appearance-toggle" aria-label="Customize site theme">
         <Icon as={SwatchBook} />
       </Button>
-      <Popover aria-label="Site appearance" size="md" placement="bottom end" className="site-appearance">
+      {/* Theme changes can cancel an exit animation before it releases focus. */}
+      {open && <Popover aria-label="Site appearance" size="md" placement="bottom end">
         <div className="site-appearance-content">
           <div>
             <h2>Site appearance</h2>
@@ -47,7 +48,7 @@ export function SiteAppearance() {
             <Button variant="ghost" size="sm" disabled={!brand} onPress={() => setBrand(null)}>Reset style</Button>
           </div>
         </div>
-      </Popover>
+      </Popover>}
     </PopoverTrigger>
     <BrandGuideDialog isOpen={adjusting} onOpenChange={setAdjusting} value={brand} onChange={setBrand} />
   </>;

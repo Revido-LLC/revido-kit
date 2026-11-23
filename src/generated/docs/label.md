@@ -52,6 +52,8 @@ Not for headings or section titles; use text styles for those.
 
 `isRequired` appends a destructive `*`. It is visual only: also set `isRequired` on the control for `aria-required` and validation. TextField, Select and the other Kit fields show the marker automatically.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Label htmlFor="email" isRequired>Email</Label>
 <Input id="email" type="email" required />
@@ -64,6 +66,8 @@ Not for headings or section titles; use text styles for those.
 
 `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Label>Default label</Label>
 <Label tone="muted">Muted label</Label>
@@ -74,6 +78,8 @@ Not for headings or section titles; use text styles for those.
 
 Bare Input + Label pair, linked with `htmlFor`/`id`.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Label htmlFor="email">Email</Label>
 <Input id="email" type="email" />
@@ -82,6 +88,8 @@ Bare Input + Label pair, linked with `htmlFor`/`id`.
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Label>Name</Label>

@@ -32,11 +32,15 @@ Colour is never the only cue: the text carries the meaning.
 | `progress` | `number` |  | Filled fraction (0–1) within an active category. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [StatusIcon](/design/components/status-icon.md) for the complete composition.
+
 ## Examples
 
 ### With property slots
 
 Shows StatusLabel in the StatusIcon pattern. Use it when composing that part of StatusIcon.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Tasks" items={tasks} selectionMode="single">

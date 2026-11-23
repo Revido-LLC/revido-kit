@@ -29,11 +29,15 @@ Inline property-bar group for progress or a compact summary, immediately after t
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the record property bar end; provide it when composing its body or slots. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>

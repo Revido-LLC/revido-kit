@@ -36,11 +36,15 @@ Supplies Kit record surfaces with app-owned loading and actions, and hosts one r
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Return true after the host opens an editable same-project issue; call back to restore this peek. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Used when a workspace's editable drawer hands its place to a read-only record. |
 
+See [RecordRow](/design/components/record-row.md) for the complete composition.
+
 ## Examples
 
 ### RecordProvider part
 
 Shows RecordProvider in the RecordRow pattern. Use it when composing that part of RecordRow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>

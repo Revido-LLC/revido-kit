@@ -1,6 +1,6 @@
 export type SearchComponent = { slug: string; component: string; category: string; description: string };
-const normalize = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
-export function searchComponents<T extends SearchComponent>(query: string, components: T[]): T[] {
+const normalize = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[-_\s]+/g, ' ').trim();
+export function searchComponents<T extends SearchComponent>(query: string, components: readonly T[]): readonly T[] {
   const term = normalize(query);
   if (!term) return components;
   return components.flatMap(item => {

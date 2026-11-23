@@ -59,6 +59,8 @@ PINs that must stay hidden, or variable-length references (use TextField).
 
 Square boxes per size.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <OneTimeCodeField aria-label="Code" size="lg" groupSize={3} />
 ```
@@ -67,6 +69,8 @@ Square boxes per size.
 
 Disabled and invalid.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <OneTimeCodeField label="Code" isInvalid errorMessage="That code didn't work." />
 ```
@@ -74,6 +78,8 @@ Disabled and invalid.
 ### Two-factor sign-in
 
 Auto-submits on complete; 123456 verifies.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OneTimeCodeField label="Authentication code" groupSize={3} name="code"

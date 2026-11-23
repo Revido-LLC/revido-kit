@@ -5,13 +5,13 @@ Revido Kit is available on the [public npm registry](https://www.npmjs.com/packa
 
 ## Install
 
-Version 0.13.1 is verified in clean Vite and Next.js apps. Install it from npm without registry credentials.
+Install version 0.14.0 from npm without registry credentials.
 
 ```bash
-npm install --save-exact @revido-llc/kit@0.13.1
-pnpm add -E @revido-llc/kit@0.13.1
-yarn add --exact @revido-llc/kit@0.13.1
-bun add --exact @revido-llc/kit@0.13.1
+npm install --save-exact @revido-llc/kit@0.14.0
+pnpm add -E @revido-llc/kit@0.14.0
+yarn add --exact @revido-llc/kit@0.14.0
+bun add --exact @revido-llc/kit@0.14.0
 ```
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).
@@ -343,6 +343,24 @@ such as `--brand-500` and Tailwind utilities such as `bg-brand-500`. Semantic
 tokens reference scale steps separately for light and dark mode. Components
 must use semantic tokens; raw scale steps are reserved for charts and
 illustrations. Tests enforce the WCAG AA contrast matrix for any brand.
+
+Use a theme snapshot when a preview, embedded app, or downloadable project
+needs to keep its theme across portalled overlays:
+
+```tsx
+import { KitThemeScope } from "@revido-llc/kit";
+import { createKitThemeSnapshot, createTheme } from "@revido-llc/kit/tokens";
+
+const theme = createKitThemeSnapshot(
+  createTheme({ name: "acme", colors: { brand: "#16A34A" } }),
+  "dark",
+);
+
+<KitThemeScope theme={theme}><Workspace /></KitThemeScope>
+```
+
+Serialize the snapshot with the project and load it into the same scope in the
+downloaded app.
 
 ## Utilities
 

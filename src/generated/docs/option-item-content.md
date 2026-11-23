@@ -45,11 +45,15 @@ Custom lists can use textSlots for React Aria or ordinary spans otherwise.
 | `tone` | `"default" \| "danger"` | `"default"` | Semantic colour treatment for the command item; choose it to convey status or action intent. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in command item; use it for metadata or a secondary control. |
 
+See [Option](/design/components/option.md) for the complete composition.
+
 ## Examples
 
 ### Compact values
 
 Shows OptionItemContent in the Option pattern. Use it when composing that part of Option.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OptionItemContent label="In progress" leading={statusOption("active", "In progress", "in-progress").leading} presentation="value" />
@@ -138,7 +142,8 @@ Shows OptionItemContent in the Option pattern. Use it when composing that part o
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

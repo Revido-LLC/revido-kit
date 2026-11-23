@@ -34,11 +34,15 @@ Prefer this over `Button variant="link"` inside metric cards.
 | `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
+See [StatCard](/design/components/stat-card.md) for the complete composition.
+
 ## Examples
 
 ### Aligned footer actions
 
 Shows StatCardAction in the StatCard pattern. Use it when composing that part of StatCard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatCard

@@ -49,6 +49,8 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 
 Shows suffix and bounds with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -68,6 +70,8 @@ export default function Example() {
 ### Decimal comma
 
 Shows decimal comma with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -89,6 +93,8 @@ export default function Example() {
 
 Clear the input to return null. A zero estimate stays visible.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -108,6 +114,8 @@ export default function Example() {
 ### Property icon in the label
 
 Shows property icon in the label with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 "use client";
@@ -131,6 +139,8 @@ export default function Example() {
 
 Shows disabled with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -150,6 +160,8 @@ export default function Example() {
 ### Literal anatomy
 
 Bind a localized number property in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";

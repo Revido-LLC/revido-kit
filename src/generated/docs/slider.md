@@ -58,6 +58,8 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Slider label="Confidence" showValue value={value} onChange={setValue} />
 ```
@@ -65,6 +67,8 @@ Shows single value with Slider. Use it for approximate values where position mat
 ### Range
 
 Pass an array for one thumb per entry.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Slider label="Budget" defaultValue={[2000, 8000]} max={10000} step={500}
@@ -74,6 +78,8 @@ Pass an array for one thumb per entry.
 ### Disabled
 
 Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Slider aria-label="Level" defaultValue={30} isDisabled />

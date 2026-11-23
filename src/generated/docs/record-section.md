@@ -60,6 +60,8 @@ it while an inline draft is open. Use headerActions for independent controls.
 
 Shows list with count and add with RecordSection. Use it for record child lists: always pass count, including zero, and use addAction for creation.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordSection title="Tasks" count={tasks.length} addAction={{ label: "Add task", onPress: addTask }}>{taskList}</RecordSection>
 ```
@@ -67,6 +69,8 @@ Shows list with count and add with RecordSection. Use it for record child lists:
 ### Collapsed empty default
 
 Shows collapsed empty default with RecordSection. Use it for record child lists: always pass count, including zero, and use addAction for creation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordSection title="Tasks" count={0} emptyIcon={ListChecks} emptyState="No tasks yet" addAction={{ label: "Add task", onPress: addTask }}>{null}</RecordSection>
@@ -76,6 +80,8 @@ Shows collapsed empty default with RecordSection. Use it for record child lists:
 
 Main placement stacks a centered compact icon, title and secondary action.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordSection title="Tasks" count={0} defaultExpanded addAction={{ label: "Add task", onPress: addTask }}>{null}</RecordSection>
 ```
@@ -84,6 +90,8 @@ Main placement stacks a centered compact icon, title and secondary action.
 
 Rail placement keeps one muted line and only the header add action.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordSection placement="rail" title="Tasks" count={0} defaultExpanded addAction={{ label: "Add task", onPress: addTask }}>{null}</RecordSection>
 ```
@@ -91,6 +99,8 @@ Rail placement keeps one muted line and only the header add action.
 ### Disabled creation with reason
 
 Shows disabled creation with reason with RecordSection. Use it for record child lists: always pass count, including zero, and use addAction for creation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordSection title="Evidence" count={0} addAction={{ label: "Add evidence", onPress: addEvidence, isDisabled: !canAdd, disabledReason: "Only QA can add evidence." }}>{null}</RecordSection>

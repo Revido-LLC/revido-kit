@@ -30,11 +30,15 @@ Action row pinned to the bottom. Same as `DialogFooter`, with a top border.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Sheet](/design/components/sheet.md) for the complete composition.
+
 ## Examples
 
 ### Decision phone sheet
 
 Shows SheetFooter in the Sheet pattern. Use it when composing that part of Sheet.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>

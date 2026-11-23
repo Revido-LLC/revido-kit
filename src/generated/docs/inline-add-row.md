@@ -49,6 +49,8 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 
 Shows create repeatedly with InlineAddRow. Use it to create several child records using only their names.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />
 ```
@@ -57,6 +59,8 @@ Shows create repeatedly with InlineAddRow. Use it to create several child record
 
 Shows failed draft with InlineAddRow. Use it to create several child records using only their names.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <InlineAddRow label="Add task" onCreate={createTask} />
 ```
@@ -64,6 +68,8 @@ Shows failed draft with InlineAddRow. Use it to create several child records usi
 ### Full form only
 
 Shows full form only with InlineAddRow. Use it to create several child records using only their names.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />

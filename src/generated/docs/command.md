@@ -47,6 +47,8 @@ palette. Not for choosing a form value (use ComboBox) or short action lists
 
 A "jump to" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Command label="Commands">
   <CommandInput placeholder="Type a command or search…" />
@@ -70,6 +72,8 @@ A "jump to" picker in the page. Groups, keywords, shortcut hints and the empty s
 
 Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const [open, setOpen] = useState(false);
 useShortcut("mod+k", () => setOpen((o) => !o));
@@ -92,6 +96,8 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 `shouldFilter={false}` when results come from a server or a custom ranking: control the input with `value` / `onValueChange` and render only the matches. `CommandLoading` covers the wait; `CommandEmpty` still shows when nothing is rendered.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Command label="Search" shouldFilter={false}>
   <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
@@ -109,6 +115,8 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
 ```
@@ -116,6 +124,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal anatomy 2
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>

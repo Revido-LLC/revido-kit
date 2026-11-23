@@ -56,6 +56,8 @@
 
 Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels />
 ```
@@ -63,6 +65,8 @@ Shows threshold with a percentage scale with Meter. Use it for known progress ag
 ### Single and stacked
 
 Shows single and stacked with Meter. Use it for known progress against a positive maximum.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Meter label="Upload" value={65} valueText="13 of 20 files" />
@@ -77,6 +81,8 @@ Shows single and stacked with Meter. Use it for known progress against a positiv
 
 A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Meter label="Delivery" value={4} max={10} segments={[{ id: "done", label: "Deployed", value: 4, tone: "success" }]} showLegend details="Verified delivery" />
 // euros is a formatter in the Kit locale; create it inside your component:
@@ -88,6 +94,8 @@ A legend with token swatches under the track. valueFormat (here euros) formats e
 ### Target and markers
 
 Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Meter label="Monthly goal" value={92} target={{ value: 110, label: "Target" }}
@@ -101,6 +109,8 @@ Progress toward a goal line with ticks beyond it. Without max, the scale extends
 
 Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Meter label="Monthly goal" value={138} target={{ value: 110, label: "Target" }}
   markers={[{ value: 130, label: "Milestone 1" }, { value: 150, label: "Milestone 2" }]} showMarkLabels />
@@ -109,6 +119,8 @@ Values may pass the target; the summary can exceed 100%. An explicit max still r
 ### Sizes
 
 Shows sizes with Meter. Use it for known progress against a positive maximum.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Meter label="Small" value={40} size="sm" />
@@ -119,6 +131,8 @@ Shows sizes with Meter. Use it for known progress against a positive maximum.
 
 Shows empty with Meter. Use it for known progress against a positive maximum.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Meter label="Upload" value={0} max={20} valueText="0 of 20 files" />
 ```
@@ -126,6 +140,8 @@ Shows empty with Meter. Use it for known progress against a positive maximum.
 ### Overflow guard
 
 Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Meter label="Complete" value={100} max={100} />

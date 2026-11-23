@@ -1,9 +1,9 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {Button, Icon, InlineStatus, Menu, MenuItem, MenuSeparator, MenuTrigger, Textarea} from '@revido-llc/kit';
-import {Copy, ExternalLink, FileText, Sparkles} from 'lucide-react';
-import kitPackage from '@revido-llc/kit/package.json';
+import {Copy, ExternalLink, FileText} from 'lucide-react';
 import {agentLinks, buildAgentPrompt} from './agent-prompt';
+import {AssistantMark} from '../brand/assistant-mark';
 
 export interface AgentMenuProps {
   slug: string;
@@ -41,7 +41,7 @@ export function AgentMenu({slug, name, description, importLine, example}: AgentM
       announce('danger', 'Your browser blocked copying. The text is below, ready to select.', true);
     }
   };
-  const copyPrompt = () => copy(buildAgentPrompt({name, slug, description, importLine, version: kitPackage.version, exampleName: example?.name, exampleCode: example?.code}), 'Prompt copied. Paste it into your AI agent.');
+  const copyPrompt = () => copy(buildAgentPrompt({name, slug, description, importLine, version: process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION, exampleName: example?.name, exampleCode: example?.code}), 'Prompt copied. Paste it into your AI agent.');
   const copyMarkdown = async () => {
     const markdown = fetch(`/components/${slug}.md`).then(response => {
       if (!response.ok) throw new Error(String(response.status));
@@ -66,9 +66,9 @@ export function AgentMenu({slug, name, description, importLine, example}: AgentM
   return (
     <div className="agent-menu">
       <MenuTrigger>
-        <Button variant="outline" size="sm"><Icon as={Sparkles} size="sm" /> Use with AI</Button>
+        <Button variant="outline" shape="control" size="sm"><AssistantMark size="md" /> Use with AI</Button>
         <Menu aria-label="Use with your AI agent" placement="bottom end">
-          <MenuItem onAction={copyPrompt} leading={{kind: 'icon', icon: <Copy />}} description="Works in Claude Code, Cursor, Codex, Lovable">Copy prompt for your AI agent</MenuItem>
+          <MenuItem onAction={copyPrompt} leading={{kind: 'icon', icon: <Copy />}} description="Works in Codex, Claude Code, and Cursor">Copy prompt for your AI agent</MenuItem>
           <MenuItem onAction={copyMarkdown} leading={{kind: 'icon', icon: <FileText />}}>Copy page as Markdown</MenuItem>
           <MenuItem href={links.markdownUrl.replace(/^https:\/\/kit\.revido\.co/, '')} target="_blank" leading={{kind: 'icon', icon: <FileText />}}>View as Markdown</MenuItem>
           <MenuSeparator />

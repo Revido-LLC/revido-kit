@@ -1,4 +1,5 @@
 import { Bell, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleHelp, Clipboard, FileText, Flag, FolderKanban, FolderOpen, Inbox, Info, Mail, MessageSquare, Minus, OctagonAlert, Pencil, Plus, Search, Settings, Sparkles, Trash2, User, Users, X, type LucideIcon } from "lucide-react";
+import { RevidoAssistantIcon } from "./assistant-icon";
 
 /** Explicit Lucide kebab names accepted in JSON; avoids importing Lucide's full dynamic registry. */
 export const iconRegistry = {
@@ -8,6 +9,7 @@ export const iconRegistry = {
   "folder-open": FolderOpen, inbox: Inbox, info: Info, mail: Mail, "message-square": MessageSquare,
   minus: Minus, "octagon-alert": OctagonAlert, pencil: Pencil, plus: Plus, search: Search,
   settings: Settings, sparkles: Sparkles, "trash-2": Trash2, user: User, users: Users, x: X,
+  "revido-assistant": RevidoAssistantIcon,
 } satisfies Record<string, LucideIcon>;
 
 /** JSON-safe glyph names. Use `as` for application-specific Lucide components. */

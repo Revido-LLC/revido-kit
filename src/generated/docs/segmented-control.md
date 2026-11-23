@@ -48,6 +48,8 @@ between choices; Space and Enter select the focused choice.
 
 Shows view switcher with SegmentedControl. Use it for switching Board and List views of one collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SegmentedControl aria-label="Project view" value={view} onChange={setView} options={[{ value: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } }, { value: "list", label: "List", leading: { kind: "icon", icon: <List /> } }]} />
 ```
@@ -55,6 +57,8 @@ Shows view switcher with SegmentedControl. Use it for switching Board and List v
 ### Sizes
 
 Shows sizes with SegmentedControl. Use it for switching Board and List views of one collection.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SegmentedControl aria-label="View" size="sm" value={view} onChange={setView} options={viewOptions} />
@@ -64,6 +68,8 @@ Shows sizes with SegmentedControl. Use it for switching Board and List views of 
 
 Shows icon only with SegmentedControl. Use it for switching Board and List views of one collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SegmentedControl aria-label="Project view" iconOnly value={view} onChange={setView} options={viewOptions} />
 ```
@@ -71,6 +77,8 @@ Shows icon only with SegmentedControl. Use it for switching Board and List views
 ### Compact on small screens
 
 Labels hide below sm (icons stay; the label is still the accessible name) — for view switches in a ViewToolbar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SegmentedControl aria-label="Project view" hideLabelsBelow="sm" value={view} onChange={setView} options={viewOptions} />
@@ -80,6 +88,8 @@ Labels hide below sm (icons stay; the label is still the accessible name) — fo
 
 Shows text only with SegmentedControl. Use it for switching Board and List views of one collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
 ```
@@ -87,6 +97,8 @@ Shows text only with SegmentedControl. Use it for switching Board and List views
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SegmentedControl aria-label="Layout" value="list" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />
@@ -177,7 +189,8 @@ Static component anatomy; bind events in the consuming app.
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {

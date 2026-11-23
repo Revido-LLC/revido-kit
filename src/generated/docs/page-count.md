@@ -28,11 +28,15 @@ A list page's item count after its title — the same badge on every page.
 | `count` (required) | `number` |  | Numeric total shown by page count; provide it when users need the size of the associated set. |
 | `title` (required) | `string` |  | Visible title of the page count; provide it when the item needs a named heading. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy 3
 
 Shows PageCount in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageCount title="Drafts" count={1} />

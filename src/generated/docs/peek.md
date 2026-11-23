@@ -63,6 +63,8 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 
 Shows resizable peek with Peek. Use it for space-to-peek on a list row (details beside the list).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
   <PeekHeader>
@@ -77,6 +79,8 @@ Shows resizable peek with Peek. Use it for space-to-peek on a list row (details 
 
 At full viewport width the peek is a modal dialog: the rest of the app is inert and Tab wraps inside it.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Peek isOpen={open} onOpenChange={setOpen} defaultExpanded aria-label="Task peek">…</Peek>
 ```
@@ -84,6 +88,8 @@ At full viewport width the peek is a modal dialog: the rest of the app is inert 
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>

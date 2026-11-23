@@ -31,11 +31,15 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Expanded
 
 Shows SidebarGroup in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [active, setActive] = useState("home");

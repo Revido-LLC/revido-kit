@@ -15,6 +15,7 @@ This is a display primitive with no keyboard interaction.
 ## When to use
 
 - Icon beside text, in a labelled action, or as a standalone labelled image.
+- Use `name="revido-assistant"` for the Revido assistant and let the default tone follow a Button or Link label.
 - IconTile for empty states, settings rows, notifications and entity markers.
 
 ## When not to use
@@ -34,7 +35,7 @@ This is a display primitive with no keyboard interaction.
 | `label` | `string` |  | Accessible name for a standalone image. Omit beside visible text. |
 | `name` | `"bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "folder-kanban" \| …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
-| `tone` | `"danger" \| "default" \| "info" \| "primary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `"default"` | Semantic text colour; default uses foreground. |
+| `tone` | `"inherit" \| "danger" \| "default" \| "info" \| "primary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `"default"` | Semantic text color. The default follows Button and Link labels inside those actions. Use `inherit` elsewhere to match surrounding text. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
@@ -43,14 +44,18 @@ This is a display primitive with no keyboard interaction.
 
 12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Icon as={Inbox} />
-<Icon as={Sparkles} size="xl" tone="primary" label="AI assistance" />
+<Icon name="revido-assistant" size="xl" tone="primary" label="AI assistance" />
 ```
 
 ### Tile shapes × variants
 
 Soft tints, outlined markers and solid fills, with square or circular containers.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <IconTile as={Inbox} tone="primary" />
@@ -61,6 +66,8 @@ Soft tints, outlined markers and solid fills, with square or circular containers
 
 24 / 32 / 40px containers use 12 / 16 / 20px glyphs by default.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <IconTile as={Inbox} size="sm" />
 <IconTile as={Inbox} size="lg" />
@@ -70,6 +77,8 @@ Soft tints, outlined markers and solid fills, with square or circular containers
 
 Registered Lucide kebab names compose from JSON without importing components.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Icon name="inbox" label="Inbox" />
 <IconTile name="folder-open" tone="primary" label="Projects" />
@@ -78,6 +87,8 @@ Registered Lucide kebab names compose from JSON without importing components.
 ### In context
 
 An empty inbox, a settings row and a notification keep their meaning in nearby text.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <IconTile as={Settings} tone="primary" />
@@ -152,7 +163,8 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "size": {
@@ -170,6 +182,7 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
     "tone": {
       "type": "string",
       "enum": [
+        "inherit",
         "danger",
         "default",
         "info",
@@ -179,7 +192,7 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
         "tertiary",
         "warning"
       ],
-      "description": "Semantic text colour; default uses foreground.",
+      "description": "Semantic text color. The default follows Button and Link labels inside those actions. Use `inherit` elsewhere to match surrounding text.",
       "default": "default"
     },
     "label": {
@@ -213,6 +226,7 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
 
 ## Candidates
 
+- `icon/sizes-tones#xl` — 12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.
 - `icon/named-glyphs#inbox` — Registered Lucide kebab names compose from JSON without importing components.
 - `icon/named-glyphs` — Registered Lucide kebab names compose from JSON without importing components.
 

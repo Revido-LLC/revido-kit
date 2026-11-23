@@ -34,11 +34,15 @@ application can replace the message, for example to resend it with changes.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Message](/design/components/message.md) for the complete composition.
+
 ## Examples
 
 ### User message being edited
 
 Shows MessageEditButton in the Message pattern. Use it when composing that part of Message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Message from="user" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label="Edit message" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: "Save and resend" }} footer={{ left: <Button variant="ghost" size="sm" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>

@@ -50,6 +50,8 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 
 Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />
 ```
@@ -57,6 +59,8 @@ Shows message actions with ChatMessageActions. Use it to place in ChatBubble.act
 ### Disabled actions
 
 Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatMessageActions onReply={reply} replyDisabled replyDisabledReason="Conversation is archived" />
@@ -162,7 +166,8 @@ Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.ac
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {

@@ -35,11 +35,15 @@ halo. Must be a direct child of the group.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ResizableGroup](/design/components/resizable-group.md) for the complete composition.
+
 ## Examples
 
 ### List + peek
 
 Shows ResizableHandle in the ResizableGroup pattern. Use it when composing that part of ResizableGroup.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ResizableGroup

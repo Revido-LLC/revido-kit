@@ -72,6 +72,8 @@ navigation lists (use links).
 
 Leading icons, trailing shortcuts, destructive last and separated.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MenuTrigger>
   <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
@@ -91,6 +93,8 @@ Leading icons, trailing shortcuts, destructive last and separated.
 
 Use `leading` for shared option icons. Rich children also stay on one line and keep text truncation.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MenuItem leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
 <MenuItem leading={{ kind: "icon", icon: <Copy /> }}>Copy link</MenuItem>
@@ -99,6 +103,8 @@ Use `leading` for shared option icons. Rich children also stay on one line and k
 ### Selection
 
 Single selection uses a trailing check; multiple selection uses a leading checkbox, per section.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Menu aria-label="Display options">
@@ -112,6 +118,8 @@ Single selection uses a trailing check; multiple selection uses a leading checkb
 
 Right-click the card. Mirror these actions in a visible menu.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const menu = useContextMenu();
 <div {...menu.triggerProps}>…</div>
@@ -124,6 +132,8 @@ const menu = useContextMenu();
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>
 ```
@@ -131,6 +141,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal anatomy 2
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ContextMenu position={{ x: 0, y: 0 }}><MenuItem id="open">Open</MenuItem></ContextMenu>

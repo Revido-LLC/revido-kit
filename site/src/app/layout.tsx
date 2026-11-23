@@ -2,16 +2,23 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import {NextKitProvider} from '@revido-llc/kit/next';
 import {revidoFont} from '@revido-llc/kit/next/font';
+import localFont from 'next/font/local';
 import {StudioProvider} from '../features/studio/provider';
 import {SiteShell} from '../features/navigation/site-shell';
-const title='Revido Kit — Build something beautiful';
-const description='Free React components and an AI page composer.';
+import registry from '@revido-llc/kit/registry.json';
+
+const searchIndex = registry.components.map(({slug, component, category, description}) => ({slug, component, category, description}));
+const title='Revido Kit — Make it look like you';
+const description='React components, themes, and a builder you can chat with.';
+const displayFont = localFont({src:'../features/home/fonts/bricolage-grotesque-latin.woff2',weight:'400 800',variable:'--font-landing-display',display:'swap'});
+const dmSans = localFont({src:'../features/brand/fonts/dm-sans.ttf',weight:'100 1000',variable:'--font-dm-sans',display:'swap',preload:false});
+const instrumentSerif = localFont({src:'../features/brand/fonts/instrument-serif.ttf',weight:'400',variable:'--font-instrument-serif',display:'swap',preload:false});
 export const metadata: Metadata = {metadataBase:new URL('https://kit.revido.co'),title,description,openGraph:{type:'website',siteName:'Revido Kit',title,description,url:'/'},twitter:{card:'summary_large_image',title,description}};
 // Browser chrome colour: the Kit's --background in each theme (gray-25 / gray-950, resolved to sRGB).
-export const viewport: Viewport = {themeColor:[{media:'(prefers-color-scheme: light)',color:'#fdfcfa'},{media:'(prefers-color-scheme: dark)',color:'#100e0c'}]};
+export const viewport: Viewport = {interactiveWidget:'resizes-content',themeColor:[{media:'(prefers-color-scheme: light)',color:'#fdfcfa'},{media:'(prefers-color-scheme: dark)',color:'#100e0c'}]};
 // Browser extensions can add attributes to <html> before React hydrates.
 // Suppression is limited to the root: descendants still report mismatches.
 // The inline theme script runs before first paint so a saved dark theme
 // never flashes light while React hydrates (mirrors StudioProvider's effect).
 const themeInit = `try{var t=localStorage.getItem('revido-kit-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var e=document.documentElement;e.dataset.theme=t;e.classList.toggle('dark',t==='dark')}catch(x){}`;
-export default function RootLayout({children}:{children: React.ReactNode}) {return <html lang="en" className={revidoFont.variable} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{__html:themeInit}} /><NextKitProvider><StudioProvider><SiteShell>{children}</SiteShell></StudioProvider></NextKitProvider></body></html>}
+export default function RootLayout({children}:{children: React.ReactNode}) {return <html lang="en" className={`${revidoFont.variable} ${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{__html:themeInit}} /><NextKitProvider><StudioProvider><SiteShell searchIndex={searchIndex}>{children}</SiteShell></StudioProvider></NextKitProvider></body></html>}

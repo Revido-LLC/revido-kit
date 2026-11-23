@@ -40,6 +40,8 @@ Numbered source marker with a read-only preview and a source-open action.
 
 Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={openSource} />
 ```

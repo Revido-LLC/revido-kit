@@ -82,12 +82,17 @@ the **same Kit version**. The site follows this repository's version through
 `kitVersion` in `/api/studio-manifest`. In production the site accepts the Studio
 only when the two are equal (`parseStudioManifest`, strict outside `next dev`), so a
 mismatch shows "The builder could not connect" in the composer while the static
-pages keep working.
+pages keep working. Verified public site builds also check the builder's Kit
+docs hash to catch different artifacts that claim the same version.
 
 1. Verify the published npm release. In the builder, bump the exact pin, run
    `scripts/update-catalog-hash.ts` and `scripts/build-export-runtime.ts`, and
-   merge the checked change to `staging`. Build the site export from the reviewed
-   site revision for the same Kit version.
+   merge the checked change to `staging`. From the reviewed Kit revision, run
+   `pnpm --filter @revido-kit/site build:public`. This verifies the public
+   npm tarball integrity and matches the manifest, registry, and docs against
+   the checkout. The docs bind to the Kit source used in the demos. The build
+   stops if they differ. Use this export for production. A normal build is a
+   preview and its AI prompts identify it as such.
 2. Record both active Cloudflare deployments and Worker version IDs. Upload the
    reviewed builder candidate and its immutable Studio asset. Preserve the active
    production bindings and generation controls. The builder's current production
@@ -102,7 +107,8 @@ pages keep working.
    client mapping for browsers that predate the version header.
 4. Send `X-Revido-Studio-Kit: <candidate>` to `/api/studio-manifest` and
    `/api/health`. Verify the version, Studio module integrity, and
-   `generationEnabled: true`. Complete a real generation through the candidate
+   `generationEnabled: true`. Compare the manifest's `kitDocsHash` to
+   `docsHash` in the candidate site's `out/kit-release.json`. Complete a real generation through the candidate
    before switching the site. Keep the older static chunks available to tabs
    that already loaded the previous site.
 5. Deploy the new site export with the new `defaultKit`, keeping the routing map.
@@ -123,12 +129,12 @@ they use. Moving npm's `latest` tag requires no site or builder deploy.
 Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido-llc/kit@0.13.1
-pnpm add -E @revido-llc/kit@0.13.1
+npm install --save-exact @revido-llc/kit@0.14.0
+pnpm add -E @revido-llc/kit@0.14.0
 ```
 
 The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)
-pins this version and runs `pnpm check` in CI. It is a reviewed source snapshot
+has its own exact Kit pin and runs `pnpm check` in CI. It is a reviewed source snapshot
 of the private starter, with its own Git history.
 
 Existing consumers using GitHub Packages should keep their current pins until a

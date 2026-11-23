@@ -61,6 +61,8 @@ export interface AddressFieldsProps {
   "aria-label"?: string;
   /** The address (controlled). `country` decides the layout. */
   value: AddressValue;
+  /** Optional country from the host app. Applied once to an empty address before the person starts editing. */
+  suggestedCountry?: AddressCountry;
   /** Called with the next address on every edit, plus whether it is valid for its country. */
   onChange?: (value: AddressValue, details: AddressFieldsChangeDetails) => void;
   /**
@@ -141,6 +143,7 @@ export function AddressFields({
   className,
   "aria-label": ariaLabel,
   value,
+  suggestedCountry,
   onChange,
   errors,
   errorMessage,
@@ -175,6 +178,7 @@ export function AddressFields({
   const issues = useMemo(() => validateAddress(value, options), [value, options]);
   // Like other Kit fields, errors appear when the person leaves a field or submits the form, never mid-typing.
   const [touched, setTouched] = useState<ReadonlySet<AddressFieldsField> | "all">(() => new Set());
+  const countrySuggestionHandled = useRef(false);
   const touch = (field: AddressFieldsField) => setTouched((current) => current === "all" || current.has(field) ? current : new Set(current).add(field));
 
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -190,6 +194,20 @@ export function AddressFields({
     form.addEventListener("submit", onSubmit, true);
     return () => form.removeEventListener("submit", onSubmit, true);
   }, []);
+
+  useEffect(() => {
+    if (countrySuggestionHandled.current || !onChange || isDisabled || isReadOnly) return;
+    if (Object.values(value).some(part => typeof part === "string" && part.trim())) {
+      countrySuggestionHandled.current = true;
+      return;
+    }
+    const country = suggestedCountry?.trim().toUpperCase();
+    if (!country || !isAddressCountry(country) || (countries && !countries.some(option => option.toUpperCase() === country))) return;
+    countrySuggestionHandled.current = true;
+    const next = changeAddressCountry(value, country, options);
+    const nextIssues = validateAddress(next, options);
+    onChange(next, { isValid: nextIssues.length === 0, issues: nextIssues, format: addressFormatFor(country, options) });
+  }, [countries, isDisabled, isReadOnly, onChange, options, suggestedCountry, value]);
 
   const emit = (next: AddressValue) => {
     const nextIssues = validateAddress(next, options);
@@ -228,7 +246,12 @@ export function AddressFields({
   }, [locale]);
   const countryItems = useMemo(() => {
     const listed = (countries ?? getAddressCountries()).map((code) => code.toUpperCase()).filter(isAddressCountry);
-    const option = (code: string): Option => ({ id: code, label: countryNames?.of(code) ?? code, keywords: [code] });
+    const option = (code: string): Option => ({
+      id: code,
+      label: countryNames?.of(code) ?? code,
+      keywords: [code],
+      leading: {kind: "icon", icon: <span>{String.fromCodePoint(...Array.from(code, letter => 0x1f1e6 + letter.charCodeAt(0) - 65))}</span>},
+    });
     const preferred = (preferredCountries ?? []).map((code) => code.toUpperCase()).filter((code, index, list) => listed.includes(code) && list.indexOf(code) === index);
     const pinned = new Set(preferred);
     const rest = listed.filter((code) => !pinned.has(code)).map(option);
@@ -299,6 +322,7 @@ export function AddressFields({
       {before?.country}
       <ComboBox
         label={countryLabel}
+        menuTrigger="focus"
         items={countryItems}
         selectedKey={isAddressCountry(value.country) ? format.country : null}
         onSelectionChange={handleCountry}
@@ -324,6 +348,7 @@ export function AddressFields({
       aria-label={ariaLabel ?? t("Address")}
       data-slot="address-fields"
       data-country={format.country}
+      onFocusCapture={() => { countrySuggestionHandled.current = true; }}
       className={cn("@container flex min-w-0 flex-col gap-3", className)}
     >
       {leading}

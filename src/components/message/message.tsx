@@ -1,7 +1,7 @@
 "use client";
 
-import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon, type LucideProps } from "lucide-react";
-import { Fragment, forwardRef, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
+import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon } from "lucide-react";
+import { Fragment, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { useLocale, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
@@ -95,7 +95,7 @@ export interface MessageEditButtonProps extends Omit<HTMLAttributes<HTMLSpanElem
 export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
   /** Ref to the mark root. */
   ref?: Ref<HTMLSpanElement>;
-  /** Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles. */
+  /** Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles. */
   icon?: LucideIcon | IconName;
   /** `brand` uses the Kit's primary tint for an assistant with a product identity. @default "neutral" */
   tone?: "neutral" | "brand";
@@ -139,15 +139,8 @@ function MessageMeta({ time, actions, align = "start", author, origin, model, to
  * A quiet assistant mark for Message and TypingIndicator. Use it when no
  * custom avatar is needed; omit it when the author already has a visual mark.
  */
-const RevIcon = forwardRef<SVGSVGElement, LucideProps>(function RevIcon({ size = 24, color = "currentColor", ...props }, ref) {
-  return <svg ref={ref} {...props} data-rev-icon="" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={color} stroke="none" aria-hidden>
-    <path d="M10.5 5.5Q11.4 12.6 18.5 13.5Q11.4 14.4 10.5 21.5Q9.6 14.4 2.5 13.5Q9.6 12.6 10.5 5.5Z" />
-    <path d="M18.5 1.5Q18.95 4.55 22 5Q18.95 5.45 18.5 8.5Q18.05 5.45 15 5Q18.05 4.55 18.5 1.5Z" />
-  </svg>;
-}) as LucideIcon;
-
 export function MessageMark({ icon, tone = "neutral", busy = false, inline = false, className, ref, ...props }: MessageMarkProps) {
-  icon ??= tone === "brand" ? RevIcon : Sparkles;
+  icon ??= tone === "brand" ? iconRegistry["revido-assistant"] : Sparkles;
   const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   return (
     <span ref={ref} aria-hidden data-slot="message-mark" data-tone={tone} data-busy={busy || undefined} className={cn("relative flex shrink-0 items-center justify-center rounded-pill", inline ? "size-(--size-step-5)" : "size-(--size-step-7)", tone === "brand" ? "bg-primary-subtle text-primary-text" : "bg-secondary text-secondary-foreground", className)} {...props}>

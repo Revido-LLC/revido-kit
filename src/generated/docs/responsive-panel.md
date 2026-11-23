@@ -40,6 +40,8 @@ Responsive presentation and focus containment, without owning data or save polic
 
 Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ResponsivePanel label="Message editor" active={open} onDismiss={close}>…</ResponsivePanel>
 ```

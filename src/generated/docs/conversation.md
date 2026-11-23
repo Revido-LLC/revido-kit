@@ -50,6 +50,8 @@ arrives at the end; use ConversationEmpty before the first message exists.
 
 A full reply: finished work steps, prose, a table with linked records, and quiet actions.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Conversation>
   <Message from="user" sentAt={sentAt}>Prepare a cited owner brief.</Message>
@@ -65,6 +67,8 @@ A full reply: finished work steps, prose, a table with linked records, and quiet
 
 The log is busy; the running work steps report what the assistant is doing.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Conversation isBusy>
   <Message from="user">Which deals need me this week?</Message>
@@ -78,6 +82,8 @@ The log is busy; the running work steps report what the assistant is doing.
 
 The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Conversation outline={[{ targetId: "scope", label: "What changed?" }, { targetId: "next", label: "What next?" }]}>
   <Message id="scope" from="user">What changed?</Message>
@@ -90,6 +96,8 @@ The lines stay at the top end of the conversation and reveal the user's question
 
 Full-width messages and compact spacing inside a narrow panel.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Conversation width="full" density="compact">
   <Message from="user">Any blockers?</Message>
@@ -100,6 +108,8 @@ Full-width messages and compact spacing inside a narrow panel.
 ### Scrolled up
 
 Scroll the log upward to reveal the jump button, then return to the latest message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div className="flex h-(--size-step-64) flex-col"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>

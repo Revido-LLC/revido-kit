@@ -9,6 +9,7 @@
       "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.",
       "docs": "A postal address form that follows the selected country: which fields show, their order and\nrows, which are required, their labels (ZIP code, Eircode, State, Prefecture …), the postcode\npattern with a real example as placeholder, a state/province list where the country has one,\nand a separate house number where that is the norm (NL, BE, DE …). Layout and rules come from\nGoogle's address metadata (the data behind Chrome and Android address forms), bundled offline.\nValidate on the server with `validateAddress` from `@revido-llc/kit/address`.\n\nUse for any postal address a person enters: delivery, pickup, invoice. Not for a single free-text\nlocation (TextField) or for showing a stored address (`formatAddressLines`).",
       "whenToUse": [
+        "Pass `suggestedCountry` when your application has a country estimate. Start with an empty `country` and handle `onChange` so the person can select a different country.",
         "Any postal address a person enters: delivery, pickup, invoice, warehouse.",
         "Apps that ship abroad: NL gets street + house number + addition, the US gets one street line, City, State and ZIP code."
       ],
@@ -298,6 +299,13 @@
           "type": "AddressStateValue",
           "required": false,
           "description": "What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`.",
+          "source": "kit"
+        },
+        {
+          "name": "suggestedCountry",
+          "type": "string",
+          "required": false,
+          "description": "Optional country from the host app. Applied once to an empty address before the person starts editing.",
           "source": "kit"
         },
         {
@@ -1004,7 +1012,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/attachment/attachment.examples.tsx",
       "examples": [
         {
@@ -1102,7 +1110,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "AttachmentChip"
     },
     {
       "slug": "attachment-preview",
@@ -1623,7 +1632,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/avatar/avatar.examples.tsx",
       "examples": [
         {
@@ -1653,7 +1662,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Avatar"
     },
     {
       "slug": "avatar-group",
@@ -1689,7 +1699,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/avatar/avatar.examples.tsx",
       "examples": [
         {
@@ -1735,7 +1745,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Avatar"
     },
     {
       "slug": "avatar-image",
@@ -1771,7 +1782,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/avatar/avatar.examples.tsx",
       "examples": [
         {
@@ -1801,7 +1812,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Avatar"
     },
     {
       "slug": "badge",
@@ -2298,7 +2310,7 @@
       "category": "actions",
       "status": "stable",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
-      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`. A default-tone Icon follows the label color.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -2321,6 +2333,7 @@
         "destructive-subtle",
         "ring",
         "radius-pill",
+        "radius-control",
         "size-control"
       ],
       "related": [
@@ -2355,6 +2368,14 @@
             "lg"
           ],
           "default": "md"
+        },
+        "shape": {
+          "type": "select",
+          "options": [
+            "pill",
+            "control"
+          ],
+          "default": "pill"
         },
         "label": {
           "type": "text",
@@ -2391,12 +2412,12 @@
       "examples": [
         {
           "name": "Variants",
-          "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+          "description": "Compare all seven variants across the four text-button sizes.",
           "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
         },
         {
           "name": "Sizes",
-          "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
+          "description": "Use MD by default and SM for toolbars and dense tables.",
           "code": "<Button size=\"sm\">Filter</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Create project</Button>"
         },
         {
@@ -2411,7 +2432,7 @@
         },
         {
           "name": "Icon only",
-          "description": "Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.",
+          "description": "Square sizes matching each text size (24, 28, 32, and 40 px). Always pass aria-label and add a Tooltip.",
           "code": "<Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><MoreHorizontal /></Button>\n<Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>"
         },
         {
@@ -2503,6 +2524,14 @@
           "required": false,
           "default": "false",
           "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "default": "\"pill\"",
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
           "source": "kit"
         },
         {
@@ -3163,7 +3192,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/card/card.examples.tsx",
       "examples": [
         {
@@ -3186,7 +3215,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Card"
     },
     {
       "slug": "card-content",
@@ -3224,7 +3254,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/card/card.examples.tsx",
       "examples": [
         {
@@ -3247,7 +3277,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Card"
     },
     {
       "slug": "card-description",
@@ -3285,7 +3316,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/card/card.examples.tsx",
       "examples": [
         {
@@ -3308,7 +3339,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Card"
     },
     {
       "slug": "card-footer",
@@ -3346,7 +3378,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/card/card.examples.tsx",
       "examples": [
         {
@@ -3369,7 +3401,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Card"
     },
     {
       "slug": "card-header",
@@ -3407,7 +3440,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/card/card.examples.tsx",
       "examples": [
         {
@@ -3437,7 +3470,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Card"
     },
     {
       "slug": "card-title",
@@ -3475,7 +3509,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/card/card.examples.tsx",
       "examples": [
         {
@@ -3498,7 +3532,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Card"
     },
     {
       "slug": "chat-bubble",
@@ -3550,7 +3585,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/chat/chat.examples.tsx",
       "examples": [
         {
@@ -3762,7 +3797,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ChatThread"
     },
     {
       "slug": "chat-composer-shell",
@@ -3814,7 +3850,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/chat/chat.examples.tsx",
       "examples": [
         {
@@ -3859,7 +3895,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ChatThread"
     },
     {
       "slug": "chat-day-separator",
@@ -3911,7 +3948,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/chat/chat.examples.tsx",
       "examples": [
         {
@@ -3934,7 +3971,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ChatThread"
     },
     {
       "slug": "chat-message-actions",
@@ -4126,7 +4164,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/chat/chat.examples.tsx",
       "examples": [
         {
@@ -4185,7 +4223,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ChatThread"
     },
     {
       "slug": "chat-reaction-picker",
@@ -4615,7 +4654,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/chat/chat.examples.tsx",
       "examples": [
         {
@@ -4638,7 +4677,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ChatThread"
     },
     {
       "slug": "chat-thread",
@@ -4830,7 +4870,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/chat/chat.examples.tsx",
       "examples": [
         {
@@ -4860,15 +4900,16 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ChatThread"
     },
     {
       "slug": "checkbox",
       "component": "Checkbox",
       "category": "forms",
       "status": "stable",
-      "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.",
-      "docs": "A checkbox: 16px box, 4px radius, a quiet resting border and a light check.\nCobalt fill when checked (or a dash when indeterminate), soft focus halo.\nPass `children` for a clickable label.\n\nUse for independent on/off choices in forms and multi-select in lists or\ntables. Not for settings that apply immediately (use Switch) or for picking\none of several options (use RadioGroup or Select). Group related boxes in a\nCheckboxGroup.\n\nAccepts the Radix props the ERP used (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,\nand exposes `data-state=\"checked|unchecked|indeterminate\"` on the root.",
+      "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
+      "docs": "A checkbox: 18px box with a clear resting border and a light check.\nCobalt fill when checked (or a dash when indeterminate), soft focus halo.\nPass `children` for a clickable label.\n\nUse for independent on/off choices in forms and multi-select in lists or\ntables. Not for settings that apply immediately (use Switch) or for picking\none of several options (use RadioGroup or Select). Group related boxes in a\nCheckboxGroup.\n\nAccepts the Radix props the ERP used (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,\nand exposes `data-state=\"checked|unchecked|indeterminate\"` on the root.",
       "whenToUse": [
         "Independent yes/no answers in a form that is submitted later.",
         "Selecting rows in a list or table (with indeterminate for “select all”).",
@@ -4885,10 +4926,10 @@
       "tokens": [
         "primary",
         "primary-foreground",
-        "border-strong",
-        "background",
+        "foreground-tertiary",
+        "background-control",
         "ring",
-        "radius-sm"
+        "radius-control"
       ],
       "related": [
         "Switch",
@@ -4935,7 +4976,8 @@
         {
           "name": "Group",
           "description": "One labelled set; `value` is the array of checked values.",
-          "code": "<CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}>\n  <Checkbox value=\"email\">Email</Checkbox>\n  <Checkbox value=\"slack\">Slack</Checkbox>\n</CheckboxGroup>"
+          "code": "<CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}>\n  <Checkbox value=\"email\">Email</Checkbox>\n  <Checkbox value=\"slack\">Slack</Checkbox>\n</CheckboxGroup>",
+          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido-llc/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
         },
         {
           "name": "Select all rows",
@@ -5150,10 +5192,10 @@
       "tokens": [
         "primary",
         "primary-foreground",
-        "border-strong",
-        "background",
+        "foreground-tertiary",
+        "background-control",
         "ring",
-        "radius-sm"
+        "radius-control"
       ],
       "related": [
         "Switch",
@@ -5167,8 +5209,9 @@
       "examples": [
         {
           "name": "Group",
-          "description": "Shows CheckboxGroup in the Checkbox pattern. Use it when composing that part of Checkbox.",
-          "code": "<CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}>\n  <Checkbox value=\"email\">Email</Checkbox>\n  <Checkbox value=\"slack\">Slack</Checkbox>\n</CheckboxGroup>"
+          "description": "One labelled set; `value` is the array of checked values.",
+          "code": "<CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}>\n  <Checkbox value=\"email\">Email</Checkbox>\n  <Checkbox value=\"slack\">Slack</Checkbox>\n</CheckboxGroup>",
+          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido-llc/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
         }
       ],
       "props": [
@@ -5327,10 +5370,10 @@
       "tokens": [
         "primary",
         "primary-foreground",
-        "border-strong",
-        "background",
+        "foreground-tertiary",
+        "background-control",
         "ring",
-        "radius-sm"
+        "radius-control"
       ],
       "related": [
         "Switch",
@@ -5344,7 +5387,7 @@
       "examples": [
         {
           "name": "Static anatomy",
-          "description": "Shows CheckboxIndicator in the Checkbox pattern. Use it when composing that part of Checkbox.",
+          "description": "A literal starting point; bind selection and validation in the consuming app.",
           "code": "<CheckboxIndicator isSelected isIndeterminate={false} />"
         }
       ],
@@ -5406,7 +5449,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/callout/callout.examples.tsx",
       "examples": [
         {
@@ -5474,7 +5517,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Callout"
     },
     {
       "slug": "checklist-progress",
@@ -5517,7 +5561,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/callout/callout.examples.tsx",
       "examples": [
         {
@@ -5541,7 +5585,8 @@
           "description": "Total required items; use it with done to show the completion ratio.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Callout"
     },
     {
       "slug": "citation-marker",
@@ -6178,7 +6223,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6230,7 +6275,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-empty",
@@ -6272,7 +6318,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6295,7 +6341,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-group",
@@ -6337,7 +6384,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6360,7 +6407,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-input",
@@ -6402,7 +6450,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6425,7 +6473,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-item",
@@ -6467,7 +6516,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6554,7 +6603,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-list",
@@ -6596,7 +6646,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6619,7 +6669,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-loading",
@@ -6661,7 +6712,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6691,7 +6742,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-separator",
@@ -6733,7 +6785,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/command/command.examples.tsx",
       "examples": [
         {
@@ -6756,7 +6808,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Command"
     },
     {
       "slug": "command-trigger",
@@ -6867,6 +6920,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "shortcut",
           "type": "string",
           "required": false,
@@ -6944,7 +7004,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/record-drawer/record-drawer.examples.tsx",
       "examples": [
         {
@@ -6983,7 +7043,8 @@
           "description": "Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordDrawer"
     },
     {
       "slug": "context-menu",
@@ -7029,7 +7090,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/menu/menu.examples.tsx",
       "examples": [
         {
@@ -7166,7 +7227,8 @@
           "description": "Whether keyboard navigation is circular.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Menu"
     },
     {
       "slug": "context-meter",
@@ -7673,7 +7735,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/conversation/conversation.examples.tsx",
       "examples": [
         {
@@ -7712,7 +7774,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Conversation"
     },
     {
       "slug": "conversation-outline-button",
@@ -7756,7 +7819,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/conversation/conversation.examples.tsx",
       "examples": [
         {
@@ -7788,7 +7851,8 @@
           "description": "Accessible control name.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Conversation"
     },
     {
       "slug": "conversation-outline-menu",
@@ -7832,7 +7896,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/conversation/conversation.examples.tsx",
       "examples": [
         {
@@ -7864,7 +7928,8 @@
           "description": "Accessible control name.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Conversation"
     },
     {
       "slug": "count-chip",
@@ -8004,7 +8069,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/pagination/pagination.examples.tsx",
       "examples": [
         {
@@ -8084,7 +8149,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Pagination"
     },
     {
       "slug": "data-grid",
@@ -8814,6 +8880,12 @@
           "code": "<DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} />"
         },
         {
+          "name": "Range display formats",
+          "description": "Switch between numeric, month-first, and day-first display while keeping the selected period.",
+          "code": "<DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} displayFormat=\"day-month\" />",
+          "recipe": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido-llc/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
+        },
+        {
           "name": "Compact and invalid",
           "description": "Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).",
           "code": "<DatePicker aria-label=\"Start\" size=\"compact\" />\n<DatePicker label=\"Deadline\" minValue={start} errorMessage=\"Pick a date after the start.\" />"
@@ -9057,9 +9129,10 @@
       "source": "src/components/date-picker/date-picker.examples.tsx",
       "examples": [
         {
-          "name": "Range",
-          "description": "Shows DateRangePicker in the DatePicker pattern. Use it when composing that part of DatePicker.",
-          "code": "<DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} />"
+          "name": "Range display formats",
+          "description": "Switch between numeric, month-first, and day-first display while keeping the selected period.",
+          "code": "<DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} displayFormat=\"day-month\" />",
+          "recipe": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido-llc/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
         }
       ],
       "props": [
@@ -9433,7 +9506,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9456,7 +9529,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "dialog-close",
@@ -9498,7 +9572,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9565,6 +9639,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
@@ -9592,7 +9673,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "dialog-description",
@@ -9634,7 +9716,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9657,7 +9739,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "dialog-footer",
@@ -9699,7 +9782,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9722,7 +9805,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "dialog-header",
@@ -9764,7 +9848,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9787,7 +9871,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "dialog-title",
@@ -9829,7 +9914,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9868,7 +9953,8 @@
           "required": false,
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "dialog-trigger",
@@ -9910,7 +9996,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
@@ -9926,7 +10012,8 @@
           "required": true,
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Dialog"
     },
     {
       "slug": "disclosure",
@@ -10384,7 +10471,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Inline record title — always-on input or click-to-edit for peek headers.",
-      "docs": "Inline record title editor for peek headers and create forms.\n\n`mode=\"input\"` keeps the field always editable (create / expanded).\n`mode=\"clickToEdit\"` shows the title as text until clicked (compact peek).\nEnter commits (blurs); Escape cancels edit mode in click-to-edit.",
+      "docs": "Inline record title editor for peek headers and create forms.\n\n`mode=\"input\"` keeps the field always editable (create / expanded).\n`mode=\"clickToEdit\"` shows the title as text until clicked (compact peek).\nEnter commits and restores trigger focus. Escape restores the starting\ntitle and trigger focus. Use commitMode=\"blur\" to keep drafts local until\ncommitted. The default reports each change, including an Escape rollback.",
       "whenToUse": [
         "Record names in peek / sheet headers.",
         "Long names in one-row headers — use compact input with truncate and maxRows.",
@@ -10426,7 +10513,8 @@
         {
           "name": "Click to edit",
           "description": "Shows click to edit with EditableTitle. Use it for record names in peek / sheet headers.",
-          "code": "<EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />"
+          "code": "<EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />",
+          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido-llc/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
         },
         {
           "name": "Always input",
@@ -10455,6 +10543,14 @@
           "source": "kit"
         },
         {
+          "name": "align",
+          "type": "\"center\" | \"end\" | \"start\"",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Keep this alignment in both the displayed title and the editable field.",
+          "source": "kit"
+        },
+        {
           "name": "aria-label",
           "type": "string",
           "required": false,
@@ -10473,6 +10569,14 @@
           "type": "string",
           "required": false,
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "commitMode",
+          "type": "\"change\" | \"blur\"",
+          "required": false,
+          "default": "\"change\"",
+          "description": "In click-to-edit, emit changes on Enter or blur instead of on each keystroke.",
           "source": "kit"
         },
         {
@@ -10642,10 +10746,17 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "playgroundLayout": "fill",
       "source": "src/editor/editor.examples.tsx",
       "examples": [
+        {
+          "name": "Delivery brief",
+          "description": "Edit a Markdown document with task items and a formatting menu.",
+          "code": "import { Editor } from \"@revido-llc/kit/editor\";\n<Editor aria-label=\"Delivery brief\" defaultMarkdown=\"Review the delivery plan.\" />",
+          "layout": "fill",
+          "recipe": "\"use client\";\n\nimport { Editor, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst people: ReferenceSource = {\n  id: \"user\",\n  label: \"People\",\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\n};\n\nexport default function DeliveryBrief() {\n  return <div className=\"w-full max-w-(--size-step-160)\">\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\n    } />\n  </div>;\n}"
+        },
         {
           "name": "Descriptions and documents",
           "description": "Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers.",
@@ -10733,8 +10844,9 @@
         {
           "name": "Read-only with identity links and anchors",
           "description": "Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.",
-          "code": "import { EditorProvider, EditorReadOnly } from \"@revido-llc/kit/editor\";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>",
-          "layout": "fill"
+          "code": "import { EditorProvider, EditorReadOnly } from \"@revido-llc/kit/editor\";\nconst sources = [{\n  id: \"user\", label: \"People\", search: async () => [],\n  renderPreview: ({ label }) => <strong>{label}</strong>,\n}];\n<EditorProvider sources={sources}>\n  <EditorReadOnly markdown=\"@[Ana Torres](user:ana) approved the brief.\" />\n</EditorProvider>",
+          "layout": "fill",
+          "recipe": "\"use client\";\n\nimport { EditorReadOnly, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst sources: ReferenceSource[] = [\n  {\n    id: \"user\",\n    label: \"People\",\n    search: async () => [{ id: \"ana\", label: \"Ana Torres\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Design lead</span>\n    </div>,\n  },\n  {\n    id: \"doc\",\n    label: \"Docs\",\n    search: async () => [{ id: \"spec\", label: \"Delivery spec\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Website launch</span>\n    </div>,\n  },\n];\n\nexport default function DeliveryDecision() {\n  return <EditorReadOnly\n    markdown={\"## Decision\\n\\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]].\"}\n    sources={sources} commentAnchors={{ anchors: [{ id: \"comment-1\", from: 12, to: 13 }] }}\n  />;\n}"
         },
         {
           "name": "Email reply with fixed toolbar",
@@ -10753,6 +10865,13 @@
           "description": "A literal Markdown seed composes without application callbacks or reference sources.",
           "code": "import { Editor } from \"@revido-llc/kit/editor\";\n<Editor aria-label=\"Portable description\" defaultMarkdown=\"Write the delivery plan here.\" />",
           "layout": "fill"
+        },
+        {
+          "name": "Composer with mentions",
+          "description": "Type a comment and use @ to mention people or link records. Send runs a local example action.",
+          "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer aria-label=\"Project comment\" sources={projectSources} submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />",
+          "layout": "fill",
+          "recipe": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { EditorComposer, type EditorHandle, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst people = [{ id: \"ana\", label: \"Ana Torres\" }, { id: \"marco\", label: \"Marco Silva\" }];\nconst sources: ReferenceSource[] = [{\n  id: \"user\",\n  label: \"People\",\n  search: async (query, { signal }) => {\n    signal.throwIfAborted();\n    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));\n  },\n}];\n\nexport default function ProjectComment() {\n  const editor = useRef<EditorHandle>(null);\n  const [sent, setSent] = useState(\"\");\n  const send = () => setSent(editor.current?.getText().trim() ?? \"\");\n  return (\n    <div className=\"flex w-full max-w-(--size-step-160) flex-col gap-3\">\n      <EditorComposer ref={editor} aria-label=\"Project comment\"\n        placeholder=\"Write a comment. Type @ to mention someone.\" sources={sources}\n        submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />\n      {sent && <p role=\"status\" className=\"text-body text-foreground-secondary\">Sent in this demo. {sent}</p>}\n    </div>\n  );\n}"
         },
         {
           "name": "Portable composer",
@@ -11055,14 +11174,15 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": false,
+      "hasPreview": true,
       "playgroundLayout": "fill",
       "source": "src/editor/editor.examples.tsx",
       "examples": [
         {
-          "name": "New Rev chat with composer",
-          "description": "Shows EditorComposer in the Editor pattern. Use it when composing that part of Editor.",
-          "code": "<Conversation footer={<EditorComposer aria-label=\"Ask Rev\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>"
+          "name": "Composer with mentions",
+          "description": "Type a comment and use @ to mention people or link records. Send runs a local example action.",
+          "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer aria-label=\"Project comment\" sources={projectSources} submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />",
+          "recipe": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { EditorComposer, type EditorHandle, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst people = [{ id: \"ana\", label: \"Ana Torres\" }, { id: \"marco\", label: \"Marco Silva\" }];\nconst sources: ReferenceSource[] = [{\n  id: \"user\",\n  label: \"People\",\n  search: async (query, { signal }) => {\n    signal.throwIfAborted();\n    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));\n  },\n}];\n\nexport default function ProjectComment() {\n  const editor = useRef<EditorHandle>(null);\n  const [sent, setSent] = useState(\"\");\n  const send = () => setSent(editor.current?.getText().trim() ?? \"\");\n  return (\n    <div className=\"flex w-full max-w-(--size-step-160) flex-col gap-3\">\n      <EditorComposer ref={editor} aria-label=\"Project comment\"\n        placeholder=\"Write a comment. Type @ to mention someone.\" sources={sources}\n        submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />\n      {sent && <p role=\"status\" className=\"text-body text-foreground-secondary\">Sent in this demo. {sent}</p>}\n    </div>\n  );\n}"
         }
       ],
       "props": [
@@ -11473,13 +11593,13 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": false,
+      "hasPreview": true,
       "playgroundLayout": "fill",
       "source": "src/editor/editor.examples.tsx",
       "examples": [
         {
           "name": "Per-project setup",
-          "description": "Shows EditorProvider in the Editor pattern. Use it when composing that part of Editor.",
+          "description": "Share one registry across a project's document and comment editors. Dedicated # and [[ triggers search Issues and Docs; @ searches People and Projects.",
           "code": "import { Editor, EditorComposer, EditorProvider } from \"@revido-llc/kit/editor\";\nconst projectSources = [\n  usersSource,\n  { ...docsSource, trigger: \"[[\" },\n  { ...issuesSource, trigger: \"#\" },\n  projectsSource,\n];\n<EditorProvider sources={projectSources}>\n  <Editor aria-label=\"Project document\" value={document} />\n  <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n</EditorProvider>"
         }
       ],
@@ -11582,14 +11702,15 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": false,
+      "hasPreview": true,
       "playgroundLayout": "fill",
       "source": "src/editor/editor.examples.tsx",
       "examples": [
         {
           "name": "Read-only with identity links and anchors",
-          "description": "Shows EditorReadOnly in the Editor pattern. Use it when composing that part of Editor.",
-          "code": "import { EditorProvider, EditorReadOnly } from \"@revido-llc/kit/editor\";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>"
+          "description": "Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.",
+          "code": "import { EditorProvider, EditorReadOnly } from \"@revido-llc/kit/editor\";\nconst sources = [{\n  id: \"user\", label: \"People\", search: async () => [],\n  renderPreview: ({ label }) => <strong>{label}</strong>,\n}];\n<EditorProvider sources={sources}>\n  <EditorReadOnly markdown=\"@[Ana Torres](user:ana) approved the brief.\" />\n</EditorProvider>",
+          "recipe": "\"use client\";\n\nimport { EditorReadOnly, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst sources: ReferenceSource[] = [\n  {\n    id: \"user\",\n    label: \"People\",\n    search: async () => [{ id: \"ana\", label: \"Ana Torres\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Design lead</span>\n    </div>,\n  },\n  {\n    id: \"doc\",\n    label: \"Docs\",\n    search: async () => [{ id: \"spec\", label: \"Delivery spec\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Website launch</span>\n    </div>,\n  },\n];\n\nexport default function DeliveryDecision() {\n  return <EditorReadOnly\n    markdown={\"## Decision\\n\\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]].\"}\n    sources={sources} commentAnchors={{ anchors: [{ id: \"comment-1\", from: 12, to: 13 }] }}\n  />;\n}"
         }
       ],
       "props": [
@@ -11839,9 +11960,10 @@
       "source": "src/components/field/field.examples.tsx",
       "examples": [
         {
-          "name": "Field anatomy",
-          "description": "Shows FieldDescription in the FieldLabel pattern. Use it when composing that part of FieldLabel.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>"
+          "name": "Help text",
+          "description": "Connect a visible instruction to its field so it is announced when the input receives focus.",
+          "code": "<TextField className={fieldStyles.root}>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n</TextField>",
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido-llc/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
         }
       ],
       "props": [
@@ -11915,8 +12037,9 @@
       "examples": [
         {
           "name": "Field anatomy",
-          "description": "Shows FieldError in the FieldLabel pattern. Use it when composing that part of FieldLabel.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>"
+          "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
+          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido-llc/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         }
       ],
       "props": [
@@ -12011,9 +12134,16 @@
       "source": "src/components/field/field.examples.tsx",
       "examples": [
         {
+          "name": "Help text",
+          "description": "Connect a visible instruction to its field so it is announced when the input receives focus.",
+          "code": "<TextField className={fieldStyles.root}>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n</TextField>",
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido-llc/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+        },
+        {
           "name": "Field anatomy",
           "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>"
+          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido-llc/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         },
         {
           "name": "Compact control",
@@ -12471,7 +12601,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/filter-bar/filter-bar.examples.tsx",
       "examples": [
         {
@@ -12524,7 +12654,8 @@
           "description": "Accessible name for the filter button; provide it when the control needs a clear label.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "FilterBar"
     },
     {
       "slug": "filter-chips",
@@ -12566,7 +12697,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/filter-bar/filter-bar.examples.tsx",
       "examples": [
         {
@@ -12612,7 +12743,8 @@
           "description": "Disable every trigger, chip and open picker while a query/mutation is pending.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "FilterBar"
     },
     {
       "slug": "grouped-bar-chart",
@@ -12784,6 +12916,7 @@
         "destructive-subtle",
         "ring",
         "radius-pill",
+        "radius-control",
         "size-control"
       ],
       "related": [
@@ -12795,7 +12928,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/button/button.examples.tsx",
       "examples": [
         {
@@ -12857,6 +12990,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
@@ -12877,7 +13017,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Button"
     },
     {
       "slug": "hover-card",
@@ -12989,6 +13130,7 @@
       "docs": "A Lucide glyph with optical sizing, semantic colour and accessible naming.\nUse beside labels or in a labelled Button. For a tinted entity marker use\nIconTile. A label exposes role=\"img\"; otherwise the glyph is decorative.\nThis is a display primitive with no keyboard interaction.",
       "whenToUse": [
         "Icon beside text, in a labelled action, or as a standalone labelled image.",
+        "Use `name=\"revido-assistant\"` for the Revido assistant and let the default tone follow a Button or Link label.",
         "IconTile for empty states, settings rows, notifications and entity markers."
       ],
       "whenNotToUse": [
@@ -13095,7 +13237,7 @@
         {
           "name": "Sizes × tones",
           "description": "12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.",
-          "code": "<Icon as={Inbox} />\n<Icon as={Sparkles} size=\"xl\" tone=\"primary\" label=\"AI assistance\" />"
+          "code": "<Icon as={Inbox} />\n<Icon name=\"revido-assistant\" size=\"xl\" tone=\"primary\" label=\"AI assistance\" />"
         },
         {
           "name": "Tile shapes × variants",
@@ -13150,10 +13292,10 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"default\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\"",
+          "type": "\"inherit\" | \"danger\" | \"default\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\"",
           "required": false,
           "default": "\"default\"",
-          "description": "Semantic text colour; default uses foreground.",
+          "description": "Semantic text color. The default follows Button and Link labels inside those actions. Use `inherit` elsewhere to match surrounding text.",
           "source": "kit"
         },
         {
@@ -13175,6 +13317,7 @@
       "whenToUse": [
         "Use IconTile when composing Icon.",
         "Icon beside text, in a labelled action, or as a standalone labelled image.",
+        "Use `name=\"revido-assistant\"` for the Revido assistant and let the default tone follow a Button or Link label.",
         "IconTile for empty states, settings rows, notifications and entity markers."
       ],
       "whenNotToUse": [
@@ -13209,7 +13352,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/icon/icon.examples.tsx",
       "examples": [
         {
@@ -13293,7 +13436,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Icon"
     },
     {
       "slug": "inline-add-row",
@@ -13871,7 +14015,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -13950,7 +14094,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-card-footer",
@@ -13991,7 +14136,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14014,7 +14159,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-card-header",
@@ -14055,7 +14201,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14093,7 +14239,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-card-menu-button",
@@ -14134,7 +14281,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14208,6 +14355,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": false,
@@ -14220,7 +14374,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-card-tag",
@@ -14261,7 +14416,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14291,7 +14446,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-card-tags",
@@ -14332,7 +14488,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14355,7 +14511,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-card-title",
@@ -14396,7 +14553,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14419,7 +14576,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-column",
@@ -14460,7 +14618,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14563,7 +14721,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kanban-empty-state",
@@ -14604,7 +14763,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -14643,7 +14802,8 @@
           "description": "Handle action from the kanban empty state; provide it when the application needs to respond to that interaction.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "kbd",
@@ -14748,7 +14908,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kbd/kbd.examples.tsx",
       "examples": [
         {
@@ -14778,7 +14938,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Kbd"
     },
     {
       "slug": "kit-provider",
@@ -14856,6 +15017,65 @@
           "type": "((href: string) => string)",
           "required": false,
           "description": "Turns router hrefs into real hrefs (e.g. a basePath).",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "kit-theme-scope",
+      "component": "KitThemeScope",
+      "category": "layout",
+      "status": "beta",
+      "description": "Apply one Kit theme to a region and the overlays it opens.",
+      "docs": "Scope a theme to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.",
+      "whenToUse": [
+        "Show a themed preview or embed a differently themed app in an existing page."
+      ],
+      "whenNotToUse": [
+        "For an app-wide theme, set theme variables and mode on the document."
+      ],
+      "keyboard": [
+        "The scope adds no focus stop. Each overlay keeps its own keyboard behavior."
+      ],
+      "tokens": [],
+      "related": [
+        "KitProvider",
+        "OverlayHost",
+        "Sheet"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/providers/kit-theme-scope.examples.tsx",
+      "examples": [
+        {
+          "name": "Themed drawer",
+          "description": "The drawer keeps the preview’s accent and color mode while it is open.",
+          "code": "<KitThemeScope theme={theme}>{children}</KitThemeScope>",
+          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from \"@revido-llc/kit\";\nimport { createKitThemeSnapshot, createTheme } from \"@revido-llc/kit/tokens\";\n\nconst theme = createKitThemeSnapshot(createTheme({ name: \"forest\", colors: { brand: \"#136F53\" } }), \"dark\");\n\nexport default function ThemedDrawer() {\n  const [open, setOpen] = useState(false);\n  return (\n    <KitThemeScope theme={theme} className=\"rounded-card bg-background p-4 text-foreground\">\n      <Button onPress={() => setOpen(true)}>Open themed drawer</Button>\n      <Sheet isOpen={open} onOpenChange={setOpen}>\n        <SheetHeader><SheetTitle>Delivery details</SheetTitle></SheetHeader>\n        <SheetBody>Controls in the drawer use the same theme as its trigger.</SheetBody>\n      </Sheet>\n    </KitThemeScope>\n  );\n}"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Contents that use the scoped theme, including controls that open overlays.",
+          "source": "kit"
+        },
+        {
+          "name": "theme",
+          "type": "KitThemeSnapshot",
+          "required": true,
+          "description": "Portable theme variables and display mode for this region.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ]
@@ -15227,6 +15447,14 @@
           "source": "kit"
         },
         {
+          "name": "underline",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Show the animated underline. Set to false for wordmarks and labelled navigation.",
+          "source": "kit"
+        },
+        {
           "name": "variant",
           "type": "\"default\" | \"subtle\"",
           "required": false,
@@ -15358,7 +15586,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
@@ -15522,7 +15750,8 @@
           "description": "The object value that this item represents. When using dynamic collections, this is set\nautomatically.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "ListView"
     },
     {
       "slug": "list-row-button",
@@ -15669,6 +15898,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
@@ -15750,7 +15986,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
@@ -15787,7 +16023,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ListView"
     },
     {
       "slug": "list-view",
@@ -16328,7 +16565,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/menu/menu.examples.tsx",
       "examples": [
         {
@@ -16493,7 +16730,8 @@
           "description": "The object value that this item represents. When using dynamic collections, this is set\nautomatically.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Menu"
     },
     {
       "slug": "menu-section",
@@ -16539,7 +16777,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/menu/menu.examples.tsx",
       "examples": [
         {
@@ -16627,7 +16865,8 @@
           "description": "The object value that this section represents. When using dynamic collections, this is set\nautomatically.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Menu"
     },
     {
       "slug": "menu-separator",
@@ -16673,7 +16912,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/menu/menu.examples.tsx",
       "examples": [
         {
@@ -16690,7 +16929,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Menu"
     },
     {
       "slug": "menu-trigger",
@@ -16736,7 +16976,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/menu/menu.examples.tsx",
       "examples": [
         {
@@ -16752,7 +16992,8 @@
           "required": true,
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Menu"
     },
     {
       "slug": "message",
@@ -17124,7 +17365,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
@@ -17185,7 +17426,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Message"
     },
     {
       "slug": "message-edit-button",
@@ -17234,7 +17476,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
@@ -17279,7 +17521,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Message"
     },
     {
       "slug": "message-group",
@@ -17328,7 +17571,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
@@ -17418,14 +17661,16 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Message"
     },
     {
       "slug": "message-mark",
       "component": "MessageMark",
       "category": "data-display",
       "status": "beta",
-      "description": "MessageMark is a part of Message.",
+      "description": "A quiet assistant mark for Message and TypingIndicator.",
+      "docs": "A quiet assistant mark for Message and TypingIndicator. Use it when no\ncustom avatar is needed; omit it when the author already has a visual mark.",
       "whenToUse": [
         "Use MessageMark when composing Message.",
         "Show a user turn or assistant reply in a conversation transcript.",
@@ -17466,7 +17711,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
@@ -17488,7 +17733,7 @@
           "name": "icon",
           "type": "LucideIcon | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" | \"fold…",
           "required": false,
-          "description": "Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles.",
+          "description": "Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles.",
           "source": "kit"
         },
         {
@@ -17520,7 +17765,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Message"
     },
     {
       "slug": "message-preview",
@@ -17977,8 +18223,9 @@
       "examples": [
         {
           "name": "Model choices",
-          "description": "Eight models across four vendors with search.",
-          "code": "<ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel=\"sonnet\" />"
+          "description": "Eight models across four vendors with search. The surrounding card owns the inset.",
+          "code": "<Card padding=\"sm\">\n  <ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel=\"sonnet\" />\n</Card>",
+          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Card, ModelPicker, type ModelOption } from \"@revido-llc/kit\";\n\nexport const models: ModelOption[] = [\n  { id: \"sonnet\", label: \"Claude Sonnet 5 (2026-11)\", shortLabel: \"Claude Sonnet 5\", vendor: \"Anthropic\", description: \"Balanced speed and depth\", contextLength: 200000, pricing: { inputPerMillion: 3, outputPerMillion: 15 } },\n  { id: \"opus\", label: \"Claude Opus\", vendor: \"Anthropic\", contextLength: 200000, pricing: { inputPerMillion: 15, outputPerMillion: 75 } },\n  { id: \"gpt\", label: \"GPT\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 8 } },\n  { id: \"gpt-mini\", label: \"GPT mini\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .8 } },\n  { id: \"gemini\", label: \"Gemini Pro\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: 2, outputPerMillion: 10 } },\n  { id: \"flash\", label: \"Gemini Flash\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: .3, outputPerMillion: 1 } },\n  { id: \"mistral\", label: \"Mistral Large\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 6 } },\n  { id: \"small\", label: \"Mistral Small\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .6 } },\n];\n\nexport function Choice({ initial = \"sonnet\", size = \"sm\" }: { initial?: string; size?: \"sm\" | \"md\" }) {\n  const [value, setValue] = useState(initial);\n  return <ModelPicker models={models} value={value} onChange={setValue} defaultModel=\"sonnet\" size={size} />;\n}\n\n\nexport default function ModelChoice() {\n  return <Card padding=\"sm\"><Choice /></Card>;\n}"
         },
         {
           "name": "Medium trigger",
@@ -19314,7 +19561,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/option/option.examples.tsx",
       "examples": [
         {
@@ -19449,7 +19696,8 @@
           "description": "Content placed after the main label in command item; use it for metadata or a secondary control.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Option"
     },
     {
       "slug": "option-leading-content",
@@ -19494,7 +19742,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/option/option.examples.tsx",
       "examples": [
         {
@@ -19519,7 +19767,8 @@
           "description": "Content placed before the main label in option leading content; use it for an icon, avatar or other identifier.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Option"
     },
     {
       "slug": "overlay-host",
@@ -19695,8 +19944,8 @@
       "component": "PageBar",
       "category": "layout",
       "status": "stable",
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.",
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -19727,7 +19976,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -19752,6 +20001,14 @@
           "source": "kit"
         },
         {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "1",
+          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+          "source": "kit"
+        },
+        {
           "name": "leading",
           "type": "ReactNode",
           "required": false,
@@ -19765,7 +20022,8 @@
           "description": "After the page actions: app-wide controls (search, notifications, account).",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-content",
@@ -19804,7 +20062,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -19828,7 +20086,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-count",
@@ -19867,7 +20126,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -19891,7 +20150,8 @@
           "description": "Visible title of the page count; provide it when the item needs a named heading.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-edge",
@@ -19930,7 +20190,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -19954,7 +20214,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-header",
@@ -20171,7 +20432,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -20195,7 +20456,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-provider",
@@ -20234,7 +20496,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -20251,7 +20513,8 @@
           "description": "Content rendered inside the page provider; provide it when composing its body or slots.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-summary",
@@ -20290,7 +20553,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -20314,7 +20577,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "page-title",
@@ -20353,7 +20617,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/page/page.examples.tsx",
       "examples": [
         {
@@ -20399,7 +20663,8 @@
           "description": "Numeric total shown by page title; provide it when users need the size of the associated set.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Page"
     },
     {
       "slug": "pagination",
@@ -20783,7 +21048,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/peek/peek.examples.tsx",
       "examples": [
         {
@@ -20806,7 +21071,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Peek"
     },
     {
       "slug": "peek-close",
@@ -20846,7 +21112,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/peek/peek.examples.tsx",
       "examples": [
         {
@@ -20913,6 +21179,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
@@ -20939,7 +21212,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Peek"
     },
     {
       "slug": "peek-description",
@@ -20979,7 +21253,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/peek/peek.examples.tsx",
       "examples": [
         {
@@ -21002,7 +21276,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Peek"
     },
     {
       "slug": "peek-footer",
@@ -21042,7 +21317,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/peek/peek.examples.tsx",
       "examples": [
         {
@@ -21065,7 +21340,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Peek"
     },
     {
       "slug": "peek-header",
@@ -21105,7 +21381,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/peek/peek.examples.tsx",
       "examples": [
         {
@@ -21128,7 +21404,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Peek"
     },
     {
       "slug": "peek-title",
@@ -21168,7 +21445,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/peek/peek.examples.tsx",
       "examples": [
         {
@@ -21207,7 +21484,8 @@
           "required": false,
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Peek"
     },
     {
       "slug": "phone-field",
@@ -21786,7 +22064,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/popover/popover.examples.tsx",
       "examples": [
         {
@@ -21802,7 +22080,8 @@
           "required": true,
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Popover"
     },
     {
       "slug": "priority-icon",
@@ -21847,7 +22126,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/option/option.examples.tsx",
       "examples": [
         {
@@ -21864,7 +22143,8 @@
           "description": "Priority level shown by priority icon; set it from the item priority.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Option"
     },
     {
       "slug": "progress-pill",
@@ -23487,7 +23767,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/radio-group/radio-group.examples.tsx",
       "examples": [
         {
@@ -23567,7 +23847,8 @@
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "RadioGroup"
     },
     {
       "slug": "radio-group",
@@ -23836,7 +24117,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/radio-group/radio-group.examples.tsx",
       "examples": [
         {
@@ -23916,7 +24197,8 @@
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "RadioGroup"
     },
     {
       "slug": "range-calendar",
@@ -23960,7 +24242,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/calendar/calendar.examples.tsx",
       "examples": [
         {
@@ -24050,7 +24332,8 @@
           "description": "The current value (controlled).",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Calendar"
     },
     {
       "slug": "record-card",
@@ -24087,7 +24370,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/records/records.examples.tsx",
       "examples": [
         {
@@ -24126,7 +24409,8 @@
           "description": "Handle open from the record card; provide it when the application needs to respond to that interaction.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordRow"
     },
     {
       "slug": "record-chip",
@@ -24294,7 +24578,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/record-drawer/record-drawer.examples.tsx",
       "examples": [
         {
@@ -24372,7 +24656,8 @@
           "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordDrawer"
     },
     {
       "slug": "record-decision-bar",
@@ -24422,7 +24707,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/record-drawer/record-drawer.examples.tsx",
       "examples": [
         {
@@ -24468,7 +24753,8 @@
           "description": "Semantic colour treatment for the record decision bar; choose it to convey status or action intent.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordDrawer"
     },
     {
       "slug": "record-drawer",
@@ -24812,7 +25098,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/record-drawer/record-drawer.examples.tsx",
       "examples": [
         {
@@ -24850,7 +25136,8 @@
           "description": "Content placed before the main label in record footer; use it for an icon, avatar or other identifier.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordDrawer"
     },
     {
       "slug": "record-list",
@@ -24887,7 +25174,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/records/records.examples.tsx",
       "examples": [
         {
@@ -24940,7 +25227,8 @@
           "description": "Preloaded results in the same order as refs. When omitted, RecordProvider loads them.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordRow"
     },
     {
       "slug": "record-peek",
@@ -24977,7 +25265,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/records/records.examples.tsx",
       "examples": [
         {
@@ -25036,7 +25324,8 @@
           "description": "Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordRow"
     },
     {
       "slug": "record-preview",
@@ -25215,7 +25504,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/record-drawer/record-drawer.examples.tsx",
       "examples": [
         {
@@ -25232,7 +25521,8 @@
           "description": "Content rendered inside the record property bar end; provide it when composing its body or slots.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordDrawer"
     },
     {
       "slug": "record-provider",
@@ -25269,7 +25559,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/records/records.examples.tsx",
       "examples": [
         {
@@ -25336,7 +25626,8 @@
           "description": "Used when a workspace's editable drawer hands its place to a read-only record.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "RecordRow"
     },
     {
       "slug": "record-row",
@@ -25724,7 +26015,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/resizable/resizable.examples.tsx",
       "examples": [
         {
@@ -25747,7 +26038,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ResizableGroup"
     },
     {
       "slug": "resizable-panel",
@@ -25783,7 +26075,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/resizable/resizable.examples.tsx",
       "examples": [
         {
@@ -25806,7 +26098,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ResizableGroup"
     },
     {
       "slug": "responsive-panel",
@@ -26078,7 +26371,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/review-row/review-row.examples.tsx",
       "examples": [
         {
@@ -26145,6 +26438,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
@@ -26171,7 +26471,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ReviewRow"
     },
     {
       "slug": "review-values",
@@ -26203,7 +26504,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/review-row/review-row.examples.tsx",
       "examples": [
         {
@@ -26233,7 +26534,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "ReviewRow"
     },
     {
       "slug": "search-field",
@@ -26978,7 +27280,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/select/select.examples.tsx",
       "examples": [
         {
@@ -27142,7 +27444,8 @@
           "description": "The object value that this item represents. When using dynamic collections, this is set\nautomatically.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Select"
     },
     {
       "slug": "select-section",
@@ -27186,7 +27489,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/select/select.examples.tsx",
       "examples": [
         {
@@ -27224,7 +27527,8 @@
           "description": "Small heading above the group.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Select"
     },
     {
       "slug": "separator",
@@ -27546,7 +27850,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
         {
@@ -27570,7 +27874,8 @@
           "source": "dom"
         }
       ],
-      "docs": "Scrollable content area. Same as `DialogBody`."
+      "docs": "Scrollable content area. Same as `DialogBody`.",
+      "composedWith": "Sheet"
     },
     {
       "slug": "sheet-close",
@@ -27612,7 +27917,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
         {
@@ -27679,6 +27984,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "\"pill\" | \"control\"",
+          "required": false,
+          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
@@ -27706,7 +28018,8 @@
           "source": "dom"
         }
       ],
-      "docs": "Closes the sheet. Same as `DialogClose`."
+      "docs": "Closes the sheet. Same as `DialogClose`.",
+      "composedWith": "Sheet"
     },
     {
       "slug": "sheet-description",
@@ -27748,7 +28061,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
         {
@@ -27772,7 +28085,8 @@
           "source": "dom"
         }
       ],
-      "docs": "Supporting text, wired to `aria-describedby`. Same as `DialogDescription`."
+      "docs": "Supporting text, wired to `aria-describedby`. Same as `DialogDescription`.",
+      "composedWith": "Sheet"
     },
     {
       "slug": "sheet-footer",
@@ -27814,7 +28128,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
         {
@@ -27838,7 +28152,8 @@
           "source": "dom"
         }
       ],
-      "docs": "Action row pinned to the bottom. Same as `DialogFooter`, with a top border."
+      "docs": "Action row pinned to the bottom. Same as `DialogFooter`, with a top border.",
+      "composedWith": "Sheet"
     },
     {
       "slug": "sheet-header",
@@ -27880,7 +28195,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
         {
@@ -27904,7 +28219,8 @@
           "source": "dom"
         }
       ],
-      "docs": "Title + description block of a Sheet. Same as `DialogHeader`."
+      "docs": "Title + description block of a Sheet. Same as `DialogHeader`.",
+      "composedWith": "Sheet"
     },
     {
       "slug": "sheet-title",
@@ -27946,7 +28262,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
         {
@@ -27986,7 +28302,8 @@
           "source": "dom"
         }
       ],
-      "docs": "The sheet's accessible name. Same as `DialogTitle`."
+      "docs": "The sheet's accessible name. Same as `DialogTitle`.",
+      "composedWith": "Sheet"
     },
     {
       "slug": "sidebar",
@@ -28133,7 +28450,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28156,7 +28473,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-footer",
@@ -28198,7 +28516,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28221,7 +28539,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-group",
@@ -28263,7 +28582,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28293,7 +28612,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-header",
@@ -28335,7 +28655,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28358,7 +28678,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-item",
@@ -28400,7 +28721,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28523,7 +28844,8 @@
           "description": "Text for the trailing control in the sidebar item; customize it for the surrounding action.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-provider",
@@ -28565,7 +28887,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28626,7 +28948,8 @@
           "description": "Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-section",
@@ -28668,7 +28991,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28735,7 +29058,8 @@
           "description": "Receive expanded changes from the sidebar section; use it to synchronize controlled state.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-toggle",
@@ -28777,7 +29101,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28794,7 +29118,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-trigger",
@@ -28836,7 +29161,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
@@ -28860,7 +29185,8 @@
           "description": "Accessible name for the sidebar trigger; provide it when the control needs a clear label.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "skeleton",
@@ -29942,7 +30268,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/stat-card/stat-card.examples.tsx",
       "examples": [
         {
@@ -29994,7 +30320,8 @@
           "description": "In-app press handler (filter, switch tab, open a related list).",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "StatCard"
     },
     {
       "slug": "stat-group",
@@ -30273,7 +30600,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/status-icon/status-icon.examples.tsx",
       "examples": [
         {
@@ -30318,7 +30645,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "StatusIcon"
     },
     {
       "slug": "submenu-trigger",
@@ -30364,7 +30692,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/menu/menu.examples.tsx",
       "examples": [
         {
@@ -30389,7 +30717,8 @@
           "description": "The delay time in milliseconds for the submenu to appear after hovering over the trigger.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Menu"
     },
     {
       "slug": "switch",
@@ -30667,7 +30996,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/tabs/tabs.examples.tsx",
       "examples": [
         {
@@ -30775,7 +31104,8 @@
           "description": "The target window for the link. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Tabs"
     },
     {
       "slug": "table",
@@ -30868,7 +31198,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
@@ -30891,7 +31221,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Table"
     },
     {
       "slug": "table-cell",
@@ -30923,7 +31254,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
@@ -30946,7 +31277,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Table"
     },
     {
       "slug": "table-footer",
@@ -30978,7 +31310,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
@@ -31001,7 +31333,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Table"
     },
     {
       "slug": "table-head",
@@ -31033,7 +31366,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
@@ -31056,7 +31389,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Table"
     },
     {
       "slug": "table-header",
@@ -31088,7 +31422,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
@@ -31111,7 +31445,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Table"
     },
     {
       "slug": "table-row",
@@ -31143,7 +31478,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
@@ -31166,7 +31501,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "Table"
     },
     {
       "slug": "tab-list",
@@ -31214,7 +31550,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/tabs/tabs.examples.tsx",
       "examples": [
         {
@@ -31266,7 +31602,8 @@
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Tabs"
     },
     {
       "slug": "tab-panel",
@@ -31314,7 +31651,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/tabs/tabs.examples.tsx",
       "examples": [
         {
@@ -31353,7 +31690,8 @@
           "description": "Whether to mount the tab panel in the DOM even when it is not currently selected. Inactive tab\npanels are inert and cannot be interacted with. They must be styled appropriately so this is\nclear to the user visually.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Tabs"
     },
     {
       "slug": "tabs",
@@ -31623,7 +31961,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/input/input.examples.tsx",
       "examples": [
         {
@@ -31856,7 +32194,8 @@
           "description": "The current value (controlled).",
           "source": "react-aria"
         }
-      ]
+      ],
+      "composedWith": "Input"
     },
     {
       "slug": "tier-stepper",
@@ -32184,7 +32523,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/timeline/timeline.examples.tsx",
       "examples": [
         {
@@ -32250,7 +32589,8 @@
           "throws": "RangeError for an unknown zone: there is no silent fallback.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Timeline"
     },
     {
       "slug": "toaster",
@@ -32501,7 +32841,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/toolbar/toolbar.examples.tsx",
       "examples": [
         {
@@ -32518,7 +32858,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "composedWith": "Toolbar"
     },
     {
       "slug": "tooltip",
@@ -33024,7 +33365,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/kanban/kanban.examples.tsx",
       "examples": [
         {
@@ -33160,7 +33501,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "KanbanBoard"
     },
     {
       "slug": "work-item-list",
@@ -33202,7 +33544,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": true,
+      "hasPreview": false,
       "source": "src/components/work-item/work-item.examples.tsx",
       "examples": [
         {
@@ -33233,7 +33575,8 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "composedWith": "WorkItemRow"
     },
     {
       "slug": "work-item-row",

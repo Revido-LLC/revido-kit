@@ -35,11 +35,15 @@ selectable collections and DataTable for sortable, multi-column data.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [WorkItemRow](/design/components/work-item-row.md) for the complete composition.
+
 ## Examples
 
 ### Densities
 
 Shows WorkItemList in the WorkItemRow pattern. Use it when composing that part of WorkItemRow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <WorkItemList aria-label="Tasks" compact>

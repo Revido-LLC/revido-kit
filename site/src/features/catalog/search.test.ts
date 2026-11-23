@@ -15,6 +15,9 @@ describe('searchComponents', () => {
     expect(searchComponents('cafe', components).map(item => item.slug)).toEqual(['cafe']);
     expect(searchComponents('does not exist', components)).toEqual([]);
   });
+  it('matches a component slug typed with spaces', () => {
+    expect(searchComponents('badge group', components).map(item => item.slug)).toEqual(['badge-group']);
+  });
   it('returns all components in the original order for a blank query', () => {
     expect(searchComponents('  ', components)).toEqual(components);
   });

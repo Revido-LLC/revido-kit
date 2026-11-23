@@ -91,8 +91,8 @@ export function ModelPicker({ models, value, onChange, defaultModel, loading = f
       <Button variant={variant === "ghost" ? "ghost" : "outline"} size={size === "compact" ? "sm" : size} disabled={disabled} aria-label={triggerLabel(selected?.label ?? selectLabel)} className={cn(controlVariants({ size, variant }), "min-w-0", size === "sm" || size === "compact" ? "max-w-(--size-step-48) gap-0.5 px-1.5 text-xs text-foreground-tertiary hover:text-foreground" : "max-w-full gap-1 px-2 text-foreground-secondary")}>
         <span className="min-w-0 truncate">{selected?.shortLabel ?? selected?.label ?? selectLabel}</span><ChevronDown aria-hidden className="shrink-0" />
       </Button>
-      <Popover aria-label={listLabel} size="md" className="p-1.5">
-        <div onKeyDownCapture={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>
+      <Popover aria-label={listLabel} size="md">
+        <div className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>
         {models.length > 6 && !loading ? <SearchField autoFocus aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={setQuery} size="compact" className="" /> : null}
         {loading ? <div role="status" aria-label={loadingLabel} className="flex flex-col gap-2 p-2"><span className="sr-only">{loadingLabel}</span><Skeleton className="h-(--size-step-8) w-full" /><Skeleton className="h-(--size-step-8) w-full" /><Skeleton className="h-(--size-step-8) w-full" /></div> : shown.length ? <ListBox aria-label={listLabel} selectionMode="single" selectedKeys={[value]} onSelectionChange={(keys) => { if (keys !== "all") { const id = [...keys][0]; if (id != null) { onChange(String(id)); setOpen(false); } } }} className="max-h-(--size-step-80) overflow-auto outline-none">
           {vendors.map((vendor) => <ListBoxSection key={vendor}>

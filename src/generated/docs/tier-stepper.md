@@ -45,6 +45,8 @@ An ordered, labelled tier control with a single keyboard stop.
 
 Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}
   minReason="Tiny is the smallest size." maxReason="Huge is the largest size."

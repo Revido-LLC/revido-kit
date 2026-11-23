@@ -13,6 +13,11 @@ const ICON_POSITIONS = ["none", "leading", "trailing", "only"] as const;
 /** Text size → the square icon-only size of the same height. */
 const ICON_SIZE = { xs: "icon-xs", sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 const ICON_SIZES = Object.values(ICON_SIZE);
+const ACTION_LABELS = {
+  primary: "Save", secondary: "Cancel", outline: "Export", ghost: "More",
+  quiet: "Edit", danger: "Delete", link: "Learn more",
+} as const;
+const SIZE_LABELS = { xs: "XS · 24 px", sm: "SM · 28 px", md: "MD · 32 px", lg: "LG · 40 px" } as const;
 
 function PressedToggleDemo() {
   const [open, setOpen] = useState(true);
@@ -58,7 +63,7 @@ export const { meta, examples } = defineExamples(
       "Destructive actions without confirmation — pair danger with a confirm dialog.",
     ],
     keyboard: ["Enter / Space — activate (or toggle, with aria-pressed)", "Tab — move focus (soft cobalt halo)"],
-    tokens: ["primary", "primary-hover", "secondary", "background-hover", "destructive-subtle", "ring", "radius-pill", "size-control"],
+    tokens: ["primary", "primary-hover", "secondary", "background-hover", "destructive-subtle", "ring", "radius-pill", "radius-control", "size-control"],
     related: ["Link", "Menu", "Dialog", "AlertDialog"],
     subcomponents: ["HoldToConfirmButton"],
     preview: () => (
@@ -72,18 +77,20 @@ export const { meta, examples } = defineExamples(
     controls: {
       variant: { type: "select", options: VARIANTS, default: "primary" },
       size: { type: "select", options: SIZES, default: "md" },
+      shape: { type: "select", options: ["pill", "control"], default: "pill" },
       label: { type: "text", default: "Save changes" },
       icon: { type: "select", options: ICON_POSITIONS, default: "none", description: "Icon position (Plus)" },
       loading: { type: "boolean", default: false },
       pending: { type: "boolean", default: false, description: "In flight but still focusable (aria-busy + aria-disabled, no disabled attribute)" },
       disabled: { type: "boolean", default: false },
     },
-    playground: ({ variant, size, label, icon, loading, pending, disabled }) => {
+    playground: ({ variant, size, shape, label, icon, loading, pending, disabled }) => {
       const iconOnly = icon === "only";
       return (
         <Button
           variant={variant as Variant}
           size={iconOnly ? ICON_SIZE[size as Size] : (size as Size)}
+          shape={shape === "control" ? "control" : "pill"}
           aria-label={iconOnly ? label : undefined}
           loading={loading}
           pending={pending}
@@ -95,10 +102,11 @@ export const { meta, examples } = defineExamples(
         </Button>
       );
     },
-    playgroundCode: ({ variant, size, label, icon, loading, pending, disabled }) => {
+    playgroundCode: ({ variant, size, shape, label, icon, loading, pending, disabled }) => {
       const iconOnly = icon === "only";
       const attrs = [
         variant !== "primary" && `variant="${variant}"`,
+        shape === "control" && 'shape="control"',
         iconOnly ? `size="${ICON_SIZE[size as Size]}"` : size !== "md" && `size="${size}"`,
         iconOnly && `aria-label=${JSON.stringify(label)}`,
         loading && "loading",
@@ -119,10 +127,11 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Variants",
-      description: "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      description: "Compare all seven variants across the four text-button sizes.",
       render: () => (
-        <ExampleMatrix label="Button variants and sizes" rows={VARIANTS} columns={SIZES}
-          renderCell={(variant, size) => <Button variant={variant} size={size}>{variant[0]!.toUpperCase() + variant.slice(1)}</Button>} />
+        <ExampleMatrix label="Button variants and sizes" rowHeading="Variant" rows={VARIANTS} columns={SIZES}
+          rowLabel={(variant) => variant[0]!.toUpperCase() + variant.slice(1)} columnLabel={(size) => size.toUpperCase()}
+          renderCell={(variant, size) => <Button variant={variant} size={size}>{ACTION_LABELS[variant]}</Button>} />
       ),
       code: `<Button size="xs">Save</Button>
 <Button size="sm">Save</Button>
@@ -137,10 +146,10 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Sizes",
-      description: "md (32px) is the default; sm (28px) for toolbars and dense tables.",
+      description: "Use MD by default and SM for toolbars and dense tables.",
       render: () => (
-        <ExampleMatrix label="Button sizes" rows={SIZES} columns={["Action"] as const}
-          renderCell={(size) => <Button size={size}>Save</Button>} />
+        <ExampleMatrix label="Button sizes" rowHeading="Action" rows={["Primary"] as const} columns={SIZES}
+          columnLabel={(size) => SIZE_LABELS[size]} renderCell={(_, size) => <Button size={size}>Save</Button>} />
       ),
       code: `<Button size="sm">Filter</Button>
 <Button>Save</Button>
@@ -193,7 +202,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Icon only",
-      description: "Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.",
+      description: "Square sizes matching each text size (24, 28, 32, and 40 px). Always pass aria-label and add a Tooltip.",
       render: () => (
         <ExampleMatrix label="Icon button variants and sizes" rows={["ghost", "outline", "secondary", "primary"] as const} columns={ICON_SIZES}
           renderCell={(variant, size) => <Button variant={variant} size={size} aria-label={`More (${variant}, ${size})`}><MoreHorizontal /></Button>} />

@@ -32,11 +32,15 @@ Single-record answer with up to three summary fields. Boards should keep KanbanC
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record card; use compact in dense lists and default or comfortable where space allows. |
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Handle open from the record card; provide it when the application needs to respond to that interaction. |
 
+See [RecordRow](/design/components/record-row.md) for the complete composition.
+
 ## Examples
 
 ### RecordCard part
 
 Shows RecordCard in the RecordRow pattern. Use it when composing that part of RecordRow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordCard summary={recordSummary} />
@@ -186,7 +190,8 @@ Shows RecordCard in the RecordRow pattern. Use it when composing that part of Re
                     "trash-2",
                     "user",
                     "users",
-                    "x"
+                    "x",
+                    "revido-assistant"
                   ]
                 }
               },

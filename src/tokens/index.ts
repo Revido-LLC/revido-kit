@@ -15,3 +15,4 @@ export { hexToOklch } from "./color";
 export { NEUTRAL_STEPS, ACCENT_STEPS, SCALE_STEPS, neutral, accent, scale, scaleEntries, oklch } from "./ramp";
 export type { ScaleName } from "./ramp";
 export type { ThemeInput, MainColor, TokenDef, TokenType, Mode } from "./types";
+export { createKitThemeSnapshot, type KitThemeSnapshot } from "./theme-snapshot";

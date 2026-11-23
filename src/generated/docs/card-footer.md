@@ -30,11 +30,15 @@ Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Card](/design/components/card.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows CardFooter in the Card pattern. Use it when composing that part of Card.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">

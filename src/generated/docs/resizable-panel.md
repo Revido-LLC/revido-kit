@@ -32,11 +32,15 @@ it) and sizes like `defaultSize="30%"`, `minSize="240px"`, `maxSize="50%"`.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ResizableGroup](/design/components/resizable-group.md) for the complete composition.
+
 ## Examples
 
 ### List + peek
 
 Shows ResizablePanel in the ResizableGroup pattern. Use it when composing that part of ResizableGroup.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ResizableGroup

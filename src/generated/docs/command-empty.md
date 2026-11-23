@@ -32,11 +32,15 @@ Shown when nothing matches the search.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Command](/design/components/command.md) for the complete composition.
+
 ## Examples
 
 ### Inline
 
 Shows CommandEmpty in the Command pattern. Use it when composing that part of Command.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Command label="Commands">

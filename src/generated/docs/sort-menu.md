@@ -47,6 +47,8 @@ table (the table owns that).
 
 A quiet “Sort” on the default order; “Priority ↓” in cobalt once changed.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
 ```
@@ -54,6 +56,8 @@ A quiet “Sort” on the default order; “Priority ↓” in cobalt once chang
 ### In the view toolbar
 
 Change the order and watch the list and the button follow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
@@ -65,6 +69,8 @@ Change the order and watch the list and the button follow.
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SortMenu options={[{ id: "name", label: "Name" }]} value={{ field: "name", direction: "asc" }} defaultValue={{ field: "name", direction: "asc" }} />
@@ -152,7 +158,8 @@ Static component anatomy; bind events in the consuming app.
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {

@@ -33,11 +33,15 @@ The current viewer's decision: one primary, one secondary and a concise reason.
 | `secondary` | `RecordCta` |  | Secondary action in record decision bar; provide it when an alternative next step is available. |
 | `tone` | `"info" \| "warning"` | `"info"` | Semantic colour treatment for the record decision bar; choose it to convey status or action intent. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Decision with checklist
 
 Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />

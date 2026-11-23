@@ -50,6 +50,8 @@ navigation — use Tabs or a list.
 
 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const [active, setActive] = useState("home");
 <SidebarGroup label="Workspace">
@@ -62,6 +64,8 @@ const [active, setActive] = useState("home");
 
 48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
   <SidebarColumn><Sidebar aria-label="Main">…</Sidebar></SidebarColumn>
@@ -71,6 +75,8 @@ const [active, setActive] = useState("home");
 ### Mobile
 
 Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider>
@@ -89,6 +95,8 @@ Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
 
 Use asChild to render your router's link (e.g. Next's Link for prefetching) with item styles.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 // Link = your router's link component (Next, React Router, …)
 <SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
@@ -100,6 +108,8 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 
 A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
 <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
@@ -108,6 +118,8 @@ A current chat, readable Pinned badge, disabled row with reason, View more and a
 ### Rev empty recents
 
 The empty state appears only when there are no saved chats.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>

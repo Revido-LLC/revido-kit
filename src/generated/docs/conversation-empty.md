@@ -45,6 +45,8 @@ any messages exist; use EmptyState for an empty list or search result.
 
 A greeting with three starter prompts for a new thread.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ConversationEmpty title="What can I help you move forward?" description="Ask about projects, clients, meetings or documents." suggestions={[{ label: "Summarize my projects" }, { label: "Find a client" }, { label: "Prepare for a meeting" }]} onSuggestion={handleSuggestion} />
 ```
@@ -52,6 +54,8 @@ A greeting with three starter prompts for a new thread.
 ### Centered in a panel
 
 A centered greeting suits a compact conversation panel.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ConversationEmpty align="center" title="Ask a question" description="Start with a project or client." suggestions={[{ label: "Summarize my projects" }]} onSuggestion={handleSuggestion} />
@@ -61,6 +65,8 @@ A centered greeting suits a compact conversation panel.
 
 Use a short greeting when prompts would repeat nearby actions.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ConversationEmpty title="Start a conversation" description="Ask about the work on your desk." />
 ```
@@ -68,6 +74,8 @@ Use a short greeting when prompts would repeat nearby actions.
 ### New Rev chat with composer
 
 The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
@@ -203,6 +211,7 @@ The empty greeting occupies the same readable Conversation column as its footer 
         "octagon-alert",
         "pencil",
         "plus",
+        "revido-assistant",
         "search",
         "settings",
         "sparkles",
@@ -261,6 +270,7 @@ The empty greeting occupies the same readable Conversation column as its footer 
                 "octagon-alert",
                 "pencil",
                 "plus",
+                "revido-assistant",
                 "search",
                 "settings",
                 "sparkles",

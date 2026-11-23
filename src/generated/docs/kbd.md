@@ -39,6 +39,8 @@ KbdGroup with `shortcut="mod+k"` (platform-aware). Not for code — use
 
 `mod` is ⌘ on mac and Ctrl elsewhere.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KbdGroup shortcut="mod+k" />
 ```
@@ -47,6 +49,8 @@ KbdGroup with `shortcut="mod+k"` (platform-aware). Not for code — use
 
 Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Kbd>J</Kbd> <Kbd>K</Kbd>
 ```
@@ -54,6 +58,8 @@ Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command
 ### In a menu item
 
 Shows in a menu item with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span>Search</span>

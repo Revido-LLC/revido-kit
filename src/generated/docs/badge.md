@@ -44,6 +44,8 @@ state with colour alone — the label must carry the meaning.
 
 Soft is the default; outline for quieter rows; dot keeps the label neutral.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Badge tone="success">Paid</Badge>
 <Badge tone="warning" variant="outline">Due soon</Badge>
@@ -54,6 +56,8 @@ Soft is the default; outline for quieter rows; dot keeps the label neutral.
 
 md (24px) by default; sm (20px) in dense tables.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Badge size="sm">Beta</Badge>
 <Badge>Beta</Badge>
@@ -62,6 +66,8 @@ md (24px) by default; sm (20px) in dense tables.
 ### With icon
 
 Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Badge tone="success"><Check aria-hidden />Approved</Badge>
@@ -73,6 +79,8 @@ Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px 
 
 Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
   <Bell aria-hidden />
@@ -83,6 +91,8 @@ Soft fills are opaque, so the bell cannot show through an overlapping count. The
 ### In a row
 
 A proposal row: title, client and a state badge.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Badge size="sm" tone="info">Sent</Badge>

@@ -54,15 +54,43 @@ offers several models; a fixed model needs only a text label.
 
 ### Model choices
 
-Eight models across four vendors with search.
+Eight models across four vendors with search. The surrounding card owns the inset.
+
+Runnable example
 
 ```tsx
-<ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel="sonnet" />
+"use client";
+
+import { useState } from "react";
+import { Card, ModelPicker, type ModelOption } from "@revido-llc/kit";
+
+export const models: ModelOption[] = [
+  { id: "sonnet", label: "Claude Sonnet 5 (2026-11)", shortLabel: "Claude Sonnet 5", vendor: "Anthropic", description: "Balanced speed and depth", contextLength: 200000, pricing: { inputPerMillion: 3, outputPerMillion: 15 } },
+  { id: "opus", label: "Claude Opus", vendor: "Anthropic", contextLength: 200000, pricing: { inputPerMillion: 15, outputPerMillion: 75 } },
+  { id: "gpt", label: "GPT", vendor: "OpenAI", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 8 } },
+  { id: "gpt-mini", label: "GPT mini", vendor: "OpenAI", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .8 } },
+  { id: "gemini", label: "Gemini Pro", vendor: "Google", contextLength: 1000000, pricing: { inputPerMillion: 2, outputPerMillion: 10 } },
+  { id: "flash", label: "Gemini Flash", vendor: "Google", contextLength: 1000000, pricing: { inputPerMillion: .3, outputPerMillion: 1 } },
+  { id: "mistral", label: "Mistral Large", vendor: "Mistral", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 6 } },
+  { id: "small", label: "Mistral Small", vendor: "Mistral", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .6 } },
+];
+
+export function Choice({ initial = "sonnet", size = "sm" }: { initial?: string; size?: "sm" | "md" }) {
+  const [value, setValue] = useState(initial);
+  return <ModelPicker models={models} value={value} onChange={setValue} defaultModel="sonnet" size={size} />;
+}
+
+
+export default function ModelChoice() {
+  return <Card padding="sm"><Choice /></Card>;
+}
 ```
 
 ### Medium trigger
 
 The earlier 32px trigger remains available for roomier toolbars.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ModelPicker models={models} value={modelId} onChange={setModelId} size="md" />
@@ -72,6 +100,8 @@ The earlier 32px trigger remains available for roomier toolbars.
 
 The selected model appears in the quiet trigger.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ModelPicker models={models} value="gemini" onChange={setModelId} />
 ```
@@ -80,6 +110,8 @@ The selected model appears in the quiet trigger.
 
 A skeleton holds the menu while choices arrive.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ModelPicker models={models} value={modelId} onChange={setModelId} loading />
 ```
@@ -87,6 +119,8 @@ A skeleton holds the menu while choices arrive.
 ### Short name in composer
 
 P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the server catalog shortLabel, the menu and accessible name keep the full label; the context label appears from warning.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EditorComposer footer={{ left: <ModelPicker models={modelsFromServer} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label={remaining} showLabel="from-warning" tooltipText={usageText} /> }} />
@@ -296,7 +330,7 @@ P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the 
 
 ## Candidates
 
-- `model-picker/model-choices` — Eight models across four vendors with search. (documented: Prop models is not a literal or binding.)
+- `model-picker/model-choices` — Eight models across four vendors with search. The surrounding card owns the inset. (documented: Prop models is not a literal or binding.)
 
 ## Unsupported props
 

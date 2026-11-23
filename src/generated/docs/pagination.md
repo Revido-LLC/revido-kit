@@ -55,6 +55,8 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 
 Shows numbered pages with Pagination. Use it for finite result sets in tables and lists.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel="tasks" />
 ```
@@ -62,6 +64,8 @@ Shows numbered pages with Pagination. Use it for finite result sets in tables an
 ### Compact
 
 Shows compact with Pagination. Use it for finite result sets in tables and lists.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Pagination total={50} defaultPage={2} compact itemLabel="tasks" />
@@ -71,6 +75,8 @@ Shows compact with Pagination. Use it for finite result sets in tables and lists
 
 Shows selection with Pagination. Use it for finite result sets in tables and lists.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Pagination total={50} selectedCount={selected.length} onClearSelection={() => setSelected([])} />
 ```
@@ -78,6 +84,8 @@ Shows selection with Pagination. Use it for finite result sets in tables and lis
 ### One URL update
 
 Use the atomic callback when page and pageSize share URL state; preserve other query parameters.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Pagination total={total} page={page} pageSize={pageSize} pageSizeOptions={[10, 25, 50]}
@@ -92,6 +100,8 @@ Use the atomic callback when page and pageSize share URL state; preserve other q
 ### Cursor windows
 
 Only the application knows cursor availability; no page count is inferred. Pending disables both controls.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel="Previous gaps" nextLabel="Next gaps" />

@@ -39,6 +39,8 @@
 
 Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested pages (client → project → task).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Breadcrumbs
   items={[
@@ -53,6 +55,8 @@ Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested p
 
 More than 4 items: first, …, and the last two.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Breadcrumbs items={trail} maxItems={4} />
 ```
@@ -60,6 +64,8 @@ More than 4 items: first, …, and the last two.
 ### In-place parent record
 
 Open a parent in the current drawer through onAction, without changing the route.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Breadcrumbs items={[

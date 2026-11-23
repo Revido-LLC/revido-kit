@@ -39,6 +39,8 @@ Renders React nodes only and never interprets input as HTML.
 
 Short record links stay together and bold adds emphasis.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <InlineRichText>{"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**"}</InlineRichText>
 ```
@@ -46,6 +48,8 @@ Short record links stay together and bold adds emphasis.
 ### Kept literal
 
 Unsupported Markdown and HTML-like text remain ordinary text.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <InlineRichText>{"~25–28% complete · 1. Core · <b>html</b>"}</InlineRichText>
@@ -55,6 +59,8 @@ Unsupported Markdown and HTML-like text remain ordinary text.
 
 Resolve a URL to a local path for Kit router navigation.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 // Map only your own origin; a model or a user wrote this text.
 <InlineRichText resolveHref={(url) => { const target = new URL(url); return target.origin === APP_ORIGIN ? target.pathname + target.search + target.hash : undefined; }}>{"[D-1](https://x.test/dash/deals/D-1)"}</InlineRichText>
@@ -63,6 +69,8 @@ Resolve a URL to a local path for Kit router navigation.
 ### In a table cell
 
 A column cell renderer can turn written values into safe React nodes.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 type Task = { id: string; project: string; status: string };

@@ -46,11 +46,15 @@ the accessible name. Navigating closes a peeking sidebar.
 | `trailing` | `ReactNode` |  | Non-interactive trailing visual. Give it a label when it conveys information. |
 | `trailingLabel` | `string` |  | Text for the trailing control in the sidebar item; customize it for the surrounding action. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Expanded
 
 Shows SidebarItem in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [active, setActive] = useState("home");

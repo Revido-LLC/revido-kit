@@ -31,11 +31,15 @@ one (a layout's header under a page's header). Wrap the app shell once.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the page provider; provide it when composing its body or slots. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### List page
 
 Shows PageProvider in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // app shell, once

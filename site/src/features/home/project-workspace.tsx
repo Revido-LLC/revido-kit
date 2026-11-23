@@ -87,6 +87,7 @@ export function ProjectWorkspace() {
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-card bg-background md:border md:border-border-subtle">
             <PageProvider>
               <PageBar
+                headingLevel={3}
                 crumbs={[{label: 'Examples', href: '/examples'}, {label: view === 'overview' ? 'Website refresh' : 'Tasks'}]}
                 leading={<SidebarTrigger label="Open project navigation" />}
                 trailing={<Avatar name="Alex Lee" size="sm" />}
@@ -111,7 +112,7 @@ export function ProjectWorkspace() {
                   )}
                   <div className="flex min-w-0 flex-col gap-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="text-sm font-semibold">Project tasks</h2>
+                      <h4 className="text-sm font-semibold">Project tasks</h4>
                       {view === 'tasks' && <SearchField aria-label="Search project tasks" placeholder="Search tasks or owners" value={search} onChange={setSearch} />}
                     </div>
                     <DataTable

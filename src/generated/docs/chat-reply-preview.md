@@ -43,6 +43,8 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
 
 Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ChatComposerShell top={<ChatReplyPreview sender="Jan" text="The welcome screen preview" media="image" onCancel={cancelReply} />} editor={editor} />
 ```
@@ -50,6 +52,8 @@ Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShel
 ### Dutch reply and editing
 
 Shows dutch reply and editing with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatReplyPreview variant="edit" text={draft} onCancel={cancelEditing} />

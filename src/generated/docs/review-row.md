@@ -38,6 +38,8 @@ Review a prepared action beside its source. Container width, not device width, d
 
 Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ReviewRow context={source} summary={preparedContent} review={explicitAction} />
 ```

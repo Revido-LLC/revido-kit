@@ -44,6 +44,8 @@ For two+ series on the same categories, use `GroupedBarChart`.
 
 Shows orientations with BarChart. Use it to compare categories in workflow order or values over a short sequence.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <BarChart data={[{ label: "Sprint 1", value: 28 }, { label: "Sprint 2", value: 36 }]} highlight="Sprint 2" title="Sprint velocity" />
 ```
@@ -51,6 +53,8 @@ Shows orientations with BarChart. Use it to compare categories in workflow order
 ### Projects by status
 
 Shows projects by status with BarChart. Use it to compare categories in workflow order or values over a short sequence.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <BarChart data={[{ label: "Planning", value: 3 }, { label: "In progress", value: 8 }, { label: "Complete", value: 2 }]} orientation="horizontal" highlight="In progress" title="Projects by status" />
@@ -60,6 +64,8 @@ Shows projects by status with BarChart. Use it to compare categories in workflow
 
 Shows zero values and formatting with BarChart. Use it to compare categories in workflow order or values over a short sequence.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <BarChart data={[{ label: "Sprint 1", value: 0 }, { label: "Sprint 2", value: 24 }]} valueFormat={(value) => `${value} SP`} title="Story points delivered" />
 ```
@@ -68,6 +74,8 @@ Shows zero values and formatting with BarChart. Use it to compare categories in 
 
 Shows no measurements with BarChart. Use it to compare categories in workflow order or values over a short sequence.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <BarChart data={[]} title="Projects by status" />
 ```
@@ -75,6 +83,8 @@ Shows no measurements with BarChart. Use it to compare categories in workflow or
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <BarChart aria-label="Work by stage" data={[{ label: "Planned", value: 12 }, { label: "Complete", value: 8 }]} />

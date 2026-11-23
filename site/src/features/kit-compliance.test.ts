@@ -45,7 +45,9 @@ function scanLineContent(file: string, lineNumber: number, line: string, violati
     violations.push({file, line: lineNumber, message: "imports Link from 'next/link' — import { Link } from '@revido-llc/kit' so navigation goes through KitProvider."});
   }
   const element = rawElementHint.exec(line);
-  if (element) {
+  // Skip navigation uses native fragment focus before the Kit router hydrates.
+  const nativeSkipLink = file === 'features/navigation/site-shell.tsx' && line.includes('<a href="#main-content">Skip to content</a>');
+  if (element && !nativeSkipLink) {
     violations.push({file, line: lineNumber, message: `renders raw <${element[1]}> — use ${rawElementFix[element[1]]!}.`});
   }
   const glyph = glyphIcons.exec(line);
@@ -176,6 +178,16 @@ describe('site is built with the kit', () => {
   it('never hardcodes colours; styles use Kit tokens', () => {
     const violations = scanStyles();
     expect(violations.map(({file, line, message}) => `${file}:${line} ${message}`), 'Hardcoded colours found').toEqual([]);
+  });
+
+  it('uses present Kit size tokens for layout', () => {
+    const tokens = readFileSync(new URL('../../../src/generated/tokens.css', import.meta.url), 'utf8');
+    const known = new Set([...tokens.matchAll(/(--size-step-\d+(?:-\d+)?)\s*:/g)].map(match => match[1]));
+    const unknown = collectFiles(SRC, /\.(css|tsx)$/).flatMap(path =>
+      [...new Set(readFileSync(path, 'utf8').match(/--size-step-\d+(?:-\d+)?/g))]
+        .filter(token => !known.has(token))
+        .map(token => `${relative(SRC, path)} uses ${token}`));
+    expect(unknown).toEqual([]);
   });
 
   it('never restyles Kit components through CSS or inputClassName', () => {

@@ -36,22 +36,60 @@ Standalone, pass `htmlFor`. Not for headings or section titles.
 
 ## Examples
 
+### Help text
+
+Connect a visible instruction to its field so it is announced when the input receives focus.
+
+Runnable example
+
+```tsx
+"use client";
+
+import { Input, TextField } from "react-aria-components";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido-llc/kit";
+
+export default function InvoiceReference() {
+  return (
+  <TextField className={fieldStyles.root + " w-full max-w-(--size-step-72)"} defaultValue="INV-26">
+    <FieldLabel>Invoice reference</FieldLabel>
+    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
+    <FieldDescription>Shown on the PDF.</FieldDescription>
+  </TextField>
+  );
+}
+```
+
 ### Field anatomy
 
 Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.
 
+Runnable example
+
 ```tsx
-<TextField className={fieldStyles.root} isInvalid>
-  <FieldLabel>Invoice reference</FieldLabel>
-  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-  <FieldDescription>Shown on the PDF.</FieldDescription>
-  <FieldError>Enter a full reference.</FieldError>
-</TextField>
+"use client";
+
+import { Input, TextField } from "react-aria-components";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido-llc/kit";
+
+export default function InvalidReference() {
+  return (
+  <TextField className={fieldStyles.root + " w-(--size-step-72)"} defaultValue="INV-" isInvalid>
+    <FieldLabel>Invoice reference</FieldLabel>
+    <div className={fieldControlVariants()}>
+      <Input className={fieldInputClassName} />
+    </div>
+    <FieldDescription>Shown on the PDF.</FieldDescription>
+    <FieldError>Enter a full reference.</FieldError>
+  </TextField>
+  );
+}
 ```
 
 ### Compact control
 
 28px frame for filters and table cells.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div className={fieldControlVariants({ size: "compact" })}>…</div>
@@ -61,6 +99,8 @@ Label, control, description, error — wired with aria-labelledby/-describedby b
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FieldLabel>Name</FieldLabel>
 ```
@@ -69,6 +109,8 @@ Static component anatomy; bind events in the consuming app.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FieldDescription>Use a short descriptive name.</FieldDescription>
 ```
@@ -76,6 +118,8 @@ Static component anatomy; bind events in the consuming app.
 ### Static anatomy
 
 A literal starting point; bind selection and validation in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <FieldError>Choose a value.</FieldError>

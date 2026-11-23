@@ -36,14 +36,19 @@ The "⋯" button (or another icon via `children`). Pass `onClick` (it never bubb
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
+| `shape` | `"pill" \| "control"` |  | Pill by default. Use control to align shape with form and toolbar controls. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
 
 ## Examples
 
 ### Literal anatomy 3
 
 Shows KanbanCardMenuButton in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanCardMenuButton label="Card actions" />
@@ -79,6 +84,21 @@ Shows KanbanCardMenuButton in the KanbanBoard pattern. Use it when composing tha
 {
   "type": "object",
   "properties": {
+    "shape": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pill",
+            "control"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pill by default. Use control to align shape with form and toolbar controls."
+    },
     "asChild": {
       "type": "boolean",
       "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."

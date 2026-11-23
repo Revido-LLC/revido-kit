@@ -46,6 +46,8 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
 
 Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MessagePreview text="Prepared reply" supporting="Service: € 208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
 ```
@@ -53,6 +55,8 @@ Shows compact and comfortable with MessagePreview. Use it for review a prepared 
 ### Pending and failure
 
 Shows pending and failure with MessagePreview. Use it for review a prepared reply before an explicit action.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MessagePreview text="" heading={<span role="status">Writing…</span>} />

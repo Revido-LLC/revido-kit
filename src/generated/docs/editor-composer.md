@@ -84,12 +84,41 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 
 ## Examples
 
-### New Rev chat with composer
+### Composer with mentions
 
-Shows EditorComposer in the Editor pattern. Use it when composing that part of Editor.
+Type a comment and use @ to mention people or link records. Send runs a local example action.
+
+Runnable example
 
 ```tsx
-<Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
+"use client";
+
+import { useRef, useState } from "react";
+import { EditorComposer, type EditorHandle, type ReferenceSource } from "@revido-llc/kit/editor";
+
+const people = [{ id: "ana", label: "Ana Torres" }, { id: "marco", label: "Marco Silva" }];
+const sources: ReferenceSource[] = [{
+  id: "user",
+  label: "People",
+  search: async (query, { signal }) => {
+    signal.throwIfAborted();
+    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));
+  },
+}];
+
+export default function ProjectComment() {
+  const editor = useRef<EditorHandle>(null);
+  const [sent, setSent] = useState("");
+  const send = () => setSent(editor.current?.getText().trim() ?? "");
+  return (
+    <div className="flex w-full max-w-(--size-step-160) flex-col gap-3">
+      <EditorComposer ref={editor} aria-label="Project comment"
+        placeholder="Write a comment. Type @ to mention someone." sources={sources}
+        submitShortcut="mod-enter" onSubmit={send} sendAction={{ onPress: send }} />
+      {sent && <p role="status" className="text-body text-foreground-secondary">Sent in this demo. {sent}</p>}
+    </div>
+  );
+}
 ```
 
 ## Tokens
@@ -444,6 +473,10 @@ Shows EditorComposer in the Editor pattern. Use it when composing that part of E
           },
           "renderChip": {
             "$ref": "#/definitions/shared3"
+          },
+          "renderPreview": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
             "$ref": "#/definitions/shared3"
@@ -1656,6 +1689,7 @@ Shows EditorComposer in the Editor pattern. Use it when composing that part of E
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.

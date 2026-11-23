@@ -39,6 +39,8 @@ page and panel loading uses Skeleton (layout-shaped placeholders) instead.
 
 sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Spinner size="sm" />
 <Spinner />
@@ -49,6 +51,8 @@ sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels 
 
 Button owns its spinner: `loading` keeps the width and blocks presses.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Button loading>Saving</Button>
 ```
@@ -56,6 +60,8 @@ Button owns its spinner: `loading` keeps the width and blocks presses.
 ### Inline with a label
 
 When visible text explains the wait, pass `label=""` so screen readers do not hear it twice.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span className="inline-flex items-center gap-1.5">

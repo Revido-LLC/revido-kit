@@ -5,7 +5,7 @@ import { useId, type ButtonHTMLAttributes, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlHeight, controlIconSize } from "../../lib/control-styles";
+import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
@@ -16,11 +16,12 @@ import { Tooltip } from "../tooltip/tooltip";
  */
 export const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
+    "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium",
     "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    actionIconColor,
     "cursor-pointer select-none",
     // Coarse pointers get a 44px hit area through an invisible pseudo-element centred on the button.
     // position-exception: invisible touch-target pseudo-element; the button's own `relative` is its containing block
@@ -49,14 +50,16 @@ export const buttonVariants = cva(
         icon: "size-control-height-md",
         "icon-lg": "size-control-height-lg",
       },
+      /** Pill by default. Use control to align shape with form and toolbar controls. */
+      shape: { pill: "rounded-pill", control: "rounded-control" },
     },
     compoundVariants: [
-      { variant: "link", className: "h-auto px-0" },
+      { variant: "link", className: "h-auto px-0 rounded-none" },
       // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
       { variant: "primary", className: "aria-pressed:bg-primary-hover" },
       { variant: ["secondary", "outline", "ghost", "quiet"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
     ],
-    defaultVariants: { variant: "primary", size: "md" },
+    defaultVariants: { variant: "primary", size: "md", shape: "pill" },
   },
 );
 
@@ -115,7 +118,7 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
 
 /**
  * The action primitive: pill-shaped, 32px by default, cobalt `primary`,
- * soft-tint `danger`.
+ * soft-tint `danger`. A default-tone Icon follows the label color.
  *
  * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
  * toggle; the pressed state is styled and announced. Don't pair it with
@@ -141,6 +144,7 @@ export function Button({
   className,
   variant,
   size,
+  shape,
   asChild = false,
   href,
   loading = false,
@@ -166,7 +170,7 @@ export function Button({
   const blocksPress = explainsDisabled || isPending;
   const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
-    buttonVariants({ variant, size }),
+    buttonVariants({ variant, size, shape }),
     // Hover must reach the tooltip, so the reasoned button re-enables pointer events, but keeps its resting look.
     explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
     // A pending button keeps its resting hover look and reads as working (progress cursor); it shares the one disabled opacity.

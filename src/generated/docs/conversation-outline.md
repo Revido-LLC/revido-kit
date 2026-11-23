@@ -33,11 +33,15 @@ scrolling log; omit it when there are fewer than two user messages.
 | `aria-label` | `string` | `"Your messages"` | Accessible name. Pass a translation for non-English UIs. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Conversation](/design/components/conversation.md) for the complete composition.
+
 ## Examples
 
 ### ConversationOutline part
 
 Shows ConversationOutline in the Conversation pattern. Use it when composing that part of Conversation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ConversationOutline items={questions} scrollContainer={scrollRef} />

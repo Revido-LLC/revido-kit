@@ -47,6 +47,8 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 
 Shows signs and tones with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Amount value={-1.5} signDisplay="exceptZero" tone="sign" />
 ```
@@ -54,6 +56,8 @@ Shows signs and tones with Amount. Use it for money and quantities in tables, st
 ### Money, percent and units
 
 Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} />  // $482.50
@@ -63,6 +67,8 @@ Shows money, percent and units with Amount. Use it for money and quantities in t
 
 Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
 <DataTable aria-label="Payments" data={rows} columns={columns} columnAlign={{ value: "end" }} />
@@ -71,6 +77,8 @@ Shows in a stat and a table cell with Amount. Use it for money and quantities in
 ### Missing value
 
 Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Amount value={null} />

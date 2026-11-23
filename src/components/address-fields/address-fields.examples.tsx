@@ -40,13 +40,14 @@ function ControlledAddress({ initial }: { initial: AddressValue }) {
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <AddressFields className="w-(--size-step-80)" value={{ country: "NL", street: "Damrak", houseNumber: "1", postalCode: "1012 LG", city: "Amsterdam" }} />,
+    preview: () => <ControlledAddress initial={{ country: "NL", street: "Damrak", houseNumber: "1", postalCode: "1012 LG", city: "Amsterdam" }} />,
     component: "AddressFields",
     category: "forms",
     status: "beta",
     description:
       "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.",
     whenToUse: [
+      "Pass `suggestedCountry` when your application has a country estimate. Start with an empty `country` and handle `onChange` so the person can select a different country.",
       "Any postal address a person enters: delivery, pickup, invoice, warehouse.",
       "Apps that ship abroad: NL gets street + house number + addition, the US gets one street line, City, State and ZIP code.",
     ],

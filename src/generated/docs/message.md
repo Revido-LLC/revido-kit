@@ -62,6 +62,8 @@ use TypingIndicator before the assistant has begun a reply.
 
 The user text stays in its bubble; sent file cards follow below it.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Message from="user" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>
 ```
@@ -69,6 +71,8 @@ The user text stays in its bubble; sent file cards follow below it.
 ### File-only turn
 
 A file-only user turn shows cards and floating time without an empty bubble.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Message from="user" sentAt={message.sentAt} attachments={message.attachments}>{null}</Message>
@@ -78,6 +82,8 @@ A file-only user turn shows cards and floating time without an empty bubble.
 
 A reply without its visible identity reveals time, copy and retry together beneath the text.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
 ```
@@ -85,6 +91,8 @@ A reply without its visible identity reveals time, copy and retry together benea
 ### User message being edited
 
 An edit action under the user's own message swaps the bubble for a prefilled composer; Cancel restores it and Save and resend replaces the message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Message from="user" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label="Edit message" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: "Save and resend" }} footer={{ left: <Button variant="ghost" size="sm" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>
@@ -94,6 +102,8 @@ An edit action under the user's own message swaps the bubble for a prefilled com
 
 A preview URL turns an image attachment into a rounded thumbnail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Message from="user" attachments={[{ id: "image", name: "sketch.svg", type: "image/svg+xml", size: 2048, previewUrl: file.previewUrl }]}><p>What is in this sketch?</p></Message>
 ```
@@ -101,6 +111,8 @@ A preview URL turns an image attachment into a rounded thumbnail.
 ### Continued and stopped
 
 A continuation keeps its column while a cancelled reply explains the saved partial text.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Message from="assistant" continued status="cancelled" sentAt={reply.sentAt}><p>{reply.partialText}</p></Message>
@@ -110,6 +122,8 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 
 Copy answer joins the three messages in reading order; hover, focus, or tap a message for its own Copy and model. A model notice closes the first group before the next mark.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
 ```
@@ -117,6 +131,8 @@ Copy answer joins the three messages in reading order; hover, focus, or tap a me
 ### Inherited inline identity and raised question
 
 The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, tap a message to toggle its actions.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>
@@ -126,6 +142,8 @@ The compact mark and From Slack remain visible in a panel, including on continue
 
 A model notice splits one uninterrupted answer into two copyable groups with their own model labels.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MessageGroup model="DeepSeek Flash">{firstPart}</MessageGroup><MessageGroup modelNotice="Now answering with Claude Sonnet 5" model="Claude Sonnet 5">{nextPart}</MessageGroup>
 ```
@@ -133,6 +151,8 @@ A model notice splits one uninterrupted answer into two copyable groups with the
 ### User and assistant in both themes
 
 Hover, focus, or tap either message to reveal its floating time and actions.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Message from="user" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from="assistant" sentAt={sentAt} copyText={reply.text} model="Claude Sonnet 5">{reply.text}</Message>

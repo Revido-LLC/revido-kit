@@ -147,8 +147,8 @@ test('public publication is an explicit protected OIDC job using an exact artifa
 test('release validates the exact packed tarball that it uploads', () => {
   const release = read('.github/workflows/release.yml');
   const pack = release.indexOf('pnpm pack --pack-destination');
-  const smoke = release.indexOf('pnpm smoke --no-browser --tarball');
+  const smoke = release.indexOf('pnpm smoke --tarball');
   const upload = release.indexOf('actions/upload-artifact@v4');
   assert.ok(pack >= 0 && smoke > pack && upload > smoke);
-  assert.match(release, /pnpm smoke --no-browser --tarball "\$ARTIFACT_PATH"/);
+  assert.match(release, /pnpm smoke --tarball "\$ARTIFACT_PATH"/);
 });

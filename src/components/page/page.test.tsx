@@ -111,6 +111,16 @@ describe("PageBar", () => {
     expect(within(screen.getByRole("banner")).getByRole("heading", { level: 1, name: "Deals" })).toBeInTheDocument();
   });
 
+  it("uses the surrounding heading hierarchy when the shell is embedded", () => {
+    render(<main><h1>Examples</h1><PageProvider>
+      <PageBar headingLevel={3} crumbs={[{ label: "Deals" }]} />
+      <PageHeader title="Project overview" />
+    </PageProvider></main>);
+    expect(screen.getByRole("heading", { level: 3, name: "Project overview" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+  });
+
   it("lets a PageHeader replace the route's ancestors with real names", () => {
     render(
       <Shell crumbs={[{ label: "Docs", href: "/docs" }, { label: "Folders", href: "/docs/folders" }, { label: "eng-runbooks" }]}>

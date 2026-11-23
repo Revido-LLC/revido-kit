@@ -66,6 +66,8 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 
 A portable section with a literal count; bind creation actions in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>
 ```
@@ -73,6 +75,8 @@ A portable section with a literal count; bind creation actions in the consuming 
 ### List with count and add
 
 Shows list with count and add with Disclosure. Use it for child lists: pass count including zero and addAction for creation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Disclosure title="Tasks" count={tasks.length} addAction={{ label: "Add task", onPress: addTask, shortcut: "T" }}>
@@ -84,6 +88,8 @@ Shows list with count and add with Disclosure. Use it for child lists: pass coun
 
 Shows collapsed empty default with Disclosure. Use it for child lists: pass count including zero and addAction for creation.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Disclosure title="Dependencies" count={0} emptyIcon={Link2} emptyState="No dependencies yet" addAction={{ label: "Add dependency", onPress: openDependencyPicker }}>{null}</Disclosure>
 ```
@@ -91,6 +97,8 @@ Shows collapsed empty default with Disclosure. Use it for child lists: pass coun
 ### Disabled add with reason
 
 Shows disabled add with reason with Disclosure. Use it for child lists: pass count including zero and addAction for creation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Disclosure title="Evidence" count={evidence.length} addAction={{ label: "Add evidence", onPress: addEvidence, isDisabled: !canAdd, disabledReason: "Only QA can add evidence." }}>{evidenceList}</Disclosure>
@@ -100,6 +108,8 @@ Shows disabled add with reason with Disclosure. Use it for child lists: pass cou
 
 Default density stacks the compact icon, title and secondary action.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Disclosure title="Bugs" count={0} defaultExpanded addAction={{ label: "Add bug", onPress: addBug }}>{null}</Disclosure>
 ```
@@ -108,6 +118,8 @@ Default density stacks the compact icon, title and secondary action.
 
 Compact density keeps the rail's muted inline message.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Disclosure title="Links" count={0} defaultExpanded density="compact" addAction={{ label: "Add link", onPress: addLink }}>{null}</Disclosure>
 ```
@@ -115,6 +127,8 @@ Compact density keeps the rail's muted inline message.
 ### Flush in padded content
 
 inset="none" leaves the inline padding to the container: the chevron, the panel and a nested Disclosure all start at the same edge instead of indenting at every level. Vertical rhythm is unchanged.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div className="p-4">
@@ -128,6 +142,8 @@ inset="none" leaves the inline padding to the container: the chevron, the panel 
 ### With description
 
 One quiet line under the title, clamped to two lines. It starts at the title text, stays visible while collapsed and is announced as the trigger's description; the chevron stays on the title's first line when the title wraps.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Disclosure title="Approvals" count={2} description="Who signed off, and when.">

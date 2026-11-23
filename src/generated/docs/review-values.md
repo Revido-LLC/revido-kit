@@ -29,11 +29,15 @@ Consumer-formatted values. No arithmetic, parsing, currencies or approval logic 
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ReviewRow](/design/components/review-row.md) for the complete composition.
+
 ## Examples
 
 ### ReviewValues part
 
 Shows ReviewValues in the ReviewRow pattern. Use it when composing that part of ReviewRow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ReviewValues items={[{ label: "Status", value: "Ready" }]} />

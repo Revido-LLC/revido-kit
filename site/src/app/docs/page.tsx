@@ -1,17 +1,30 @@
-import {Card, Icon, Link, Prose} from '@revido-llc/kit';
-import kitPackage from '@revido-llc/kit/package.json';
-import {ArrowLeft, ArrowUpRight} from 'lucide-react';
+import {Button, Card, Icon, Link, MessageCopyButton, PageInset, Prose} from '@revido-llc/kit';
+import {ArrowUpRight} from 'lucide-react';
 export default function Docs() {
-  return <main className="document">
-    <Link href="/" className="document-back"><Icon as={ArrowLeft} size="sm" /> Revido Kit</Link>
-    <div className="document-head"><span>GETTING STARTED</span><h1>Make it yours.</h1><p>Revido Kit brings together React components, design tokens, and themes.</p></div>
-    <Card className="doc-panel" padding="lg">
+  const verifiedVersion = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION;
+  const installVersion = verifiedVersion || '0.13.1';
+  const command = `npm install --save-exact @revido-llc/kit@${installVersion}`;
+  return <main id="main-content" tabIndex={-1} className="document">
+    <div className="document-hero">
+      <PageInset className="document-head">
+        <h1>Quickstart</h1>
+        <p>Install Kit in your React app, or start with a working Next.js project.</p>
+        <div className="install-command">
+          <pre><code>{command}</code></pre>
+          <MessageCopyButton text={command} label="Copy install command" />
+        </div>
+        <div className="document-actions">
+          <Button href="https://github.com/Revido-LLC/revido-kit-starter-public" variant="outline" shape="control">Get the Next.js starter <Icon as={ArrowUpRight} size="sm" /></Button>
+          <Button href="#coding-agents" variant="ghost" shape="control">Guide for coding agents</Button>
+        </div>
+      </PageInset>
+    </div>
+    <PageInset className="document-body">
+    <Card padding="lg">
       <Prose>
       <h2>Before you start</h2>
-      <p>Revido Kit is available on the <Link href="https://www.npmjs.com/package/@revido-llc/kit">public npm registry</Link> without registry credentials. Install the exact version used by this site&apos;s component demos:</p>
-      <pre><code>{`npm install --save-exact @revido-llc/kit@${kitPackage.version}`}</code></pre>
+      <p>Revido Kit is available on the <Link href="https://www.npmjs.com/package/@revido-llc/kit">public npm registry</Link> without registry credentials. {verifiedVersion ? 'This guide installs the version used by the component demos.' : 'This guide installs the public release. The local catalog may show upcoming APIs.'}</p>
       <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
-      <p>Starting a Next.js app? The <Link href="https://github.com/Revido-LLC/revido-kit-starter-public">public starter template</Link> includes a projects table, an edit drawer, and a repo-local guide for coding agents.</p>
       <h2>1. Add styles</h2>
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>
       <pre><code>{`@import "tailwindcss";\n@import "@revido-llc/kit/css";`}</code></pre>
@@ -30,7 +43,7 @@ export default function Docs() {
       <pre><code>{`import { Button } from "@revido-llc/kit";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</code></pre>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
       <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>
-      <h2>Use the Kit with AI agents</h2>
+      <h2 id="coding-agents">Use the Kit with AI agents</h2>
       <p>Every component page has a <strong>Use with AI</strong> menu: copy a ready-made prompt for Claude Code, Cursor, Codex or Lovable, copy the page as Markdown, or open it in Claude, ChatGPT or Cursor. Agents can also read the Kit directly:</p>
       <ul>
         <li><Link href="/llms.txt">llms.txt</Link>: the Kit-wide styling rules and an index of every component.</li>
@@ -38,9 +51,11 @@ export default function Docs() {
         <li>In an existing project, open <code>dist/generated/llms.txt</code> and <code>dist/generated/docs/</code> inside the installed Kit package to find guidance for its exact version.</li>
       </ul>
       <h2>Compose a page</h2>
-      <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data.</p>
-      <Link href="/">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
+      <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data. Run these commands in the downloaded project.</p>
+      <pre><code>{'npm install\nnpm run dev'}</code></pre>
+      <Link href="/#builder">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
       </Prose>
     </Card>
+    </PageInset>
   </main>;
 }

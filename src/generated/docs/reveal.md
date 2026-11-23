@@ -36,6 +36,8 @@ A CSS-only entrance. Server-rendered content becomes visible without hydration.
 
 Use the CSS class when no wrapper component is needed.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <p className="animate-enter">Ready to read</p>
 ```
@@ -43,6 +45,8 @@ Use the CSS class when no wrapper component is needed.
 ### Staggered cards
 
 The stagger variable sets a small delay between CSS entrances.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div className="animate-enter-stagger"><Reveal>First</Reveal><Reveal>Second</Reveal></div>

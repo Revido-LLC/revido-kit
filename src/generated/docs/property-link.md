@@ -48,6 +48,8 @@ navigation without editing and TextField for conventional forms.
 
 Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PropertyField label="Preview link"><PropertyLink label="Preview link" value={url} onChange={setUrl} /></PropertyField>
 ```
@@ -56,6 +58,8 @@ Shows url value with PropertyLink. Use it to preview, branch/PR and evidence row
 
 Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PropertyLink label="Preview link" value="" onChange={setUrl} isDisabled />
 ```
@@ -63,6 +67,8 @@ Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evi
 ### Branch reference
 
 Shows branch reference with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PropertyLink label="Branch/PR link" value={branch} onChange={setBranch} />

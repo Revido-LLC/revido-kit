@@ -163,7 +163,7 @@ export function Dialog({
       <Modal
         ref={setPortalHost}
         className={cn(
-          "pointer-events-auto relative z-modal flex max-h-full w-full outline-none",
+          "pointer-events-auto relative z-modal flex max-h-full w-full justify-center outline-none",
           SIZES[size],
           "animate-in fade-in-0 zoom-in-95",
           "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
@@ -178,7 +178,7 @@ export function Dialog({
             data-slot="dialog"
             data-size={size}
             className={cn(
-              "relative flex min-h-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
+              "relative flex min-h-0 w-full min-w-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
               `pointer-events-auto ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
               className,
             )}

@@ -64,13 +64,18 @@ export function Command({ className, ...props }: CommandProps) {
 export type CommandInputProps = ComponentProps<typeof Cmdk.Input>;
 
 /** The search field (36px row with a search icon). Autofocuses inside `CommandDialog`. */
-export function CommandInput({ className, autoFocus, ...props }: CommandInputProps) {
+export function CommandInput({ className, autoFocus, ref, ...props }: CommandInputProps) {
   const inDialog = useContext(InDialogContext);
+  const shouldFocus = autoFocus ?? inDialog;
+  const focusInput = useCallback((input: HTMLInputElement | null) => {
+    if (shouldFocus) input?.focus({ preventScroll: true });
+  }, [shouldFocus]);
+  const inputRef = useMemo(() => mergeRefs(ref, focusInput), [ref, focusInput]);
   return (
     <div data-slot="command-input" className="flex h-row shrink-0 items-center gap-2 border-b border-border-subtle px-3">
       <Search aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary" />
       <Cmdk.Input
-        autoFocus={autoFocus ?? inDialog}
+        ref={inputRef}
         className={cn(
           "h-full min-w-0 flex-1 appearance-none border-0! bg-transparent text-body text-foreground shadow-none! ring-0 outline-none!",
           "placeholder:text-foreground-tertiary disabled:opacity-50",

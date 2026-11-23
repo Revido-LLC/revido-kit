@@ -225,7 +225,7 @@ function MonthPicker({ onDone }: { onDone: () => void }) {
   return (
     <CalendarMonthPicker format="short">
       {({ items, value, onChange, "aria-label": label }) => (
-        <div role="group" aria-label={label} data-slot="calendar-months" className="grid size-full max-w-(--size-step-72) grid-cols-3 content-center gap-1">
+        <div role="group" aria-label={label} data-slot="calendar-months" className="grid w-full max-w-(--size-step-72) grid-cols-3 content-center gap-1">
           {items.map((item) => (
             <AriaButton
               key={item.id}
@@ -254,7 +254,7 @@ function YearPicker({ onDone }: { onDone: () => void }) {
   return (
     <CalendarYearPicker visibleYears={YEARS_PER_PAGE}>
       {({ items, value, onChange, "aria-label": label }) => (
-        <div role="group" aria-label={label} data-slot="calendar-years" className="grid size-full max-w-(--size-step-72) grid-cols-4 content-center gap-1">
+        <div role="group" aria-label={label} data-slot="calendar-years" className="grid w-full max-w-(--size-step-72) grid-cols-4 content-center gap-1">
           {items.map((item) => (
             <AriaButton
               key={item.id}
@@ -551,26 +551,19 @@ function CalendarBody({
       {presets?.length ? <Presets presets={presets} /> : null}
       <div className="flex min-w-0 flex-col gap-3">
         <CalendarHeader view={view} setView={setView} />
-        {/* The pickers overlay the (hidden) day grid, so the calendar keeps its size. */}
-        <div className="relative">
-          <m.div animate={controls} initial={false} className={cn("flex gap-4", view !== "day" && "invisible")}>
+        <div className="min-w-(--size-step-64)">
+          <m.div animate={controls} initial={false} className={cn("gap-4", view === "day" ? "flex" : "hidden")}>
             {Array.from({ length: visibleMonths }, (_, offset) => (
               <MonthGrid key={offset} offset={offset} ctx={ctx} label={visibleMonths > 1} />
             ))}
           </m.div>
           {view === "month" ? (
-            <div className={
-              // position-exception: date markers and pickers overlay their calendar cells
-              "absolute inset-0 flex justify-center"
-            }>
+            <div className="flex justify-center">
               <MonthPicker onDone={() => setView("day")} />
             </div>
           ) : null}
           {view === "year" ? (
-            <div className={
-              // position-exception: date markers and pickers overlay their calendar cells
-              "absolute inset-0 flex justify-center"
-            }>
+            <div className="flex justify-center">
               <YearPicker onDone={() => setView("month")} />
             </div>
           ) : null}

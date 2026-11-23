@@ -41,6 +41,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
 | `selected` | `boolean` |  | Whether list row button represents the current selection; set it from selection state. |
+| `shape` | `"pill" \| "control"` |  | Pill by default. Use control to align shape with form and toolbar controls. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
 | `supporting` | `ReactNode` |  | Supporting text in list row button; provide it when the primary label needs a second line. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in list row button; use it for metadata or a secondary control. |
@@ -53,6 +54,8 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 ### Message and document
 
 Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListRowButton title="Customer enquiry" description={excerpt} meta={time} onPress={open} />
@@ -122,6 +125,21 @@ Shows message and document with ListRowButton. Use it to open a message, documen
         }
       ],
       "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pill",
+            "control"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pill by default. Use control to align shape with form and toolbar controls."
     },
     "asChild": {
       "type": "boolean",

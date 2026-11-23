@@ -3,6 +3,7 @@
 import { useKitMessages } from "../providers/kit-messages";
 import { Fragment, createElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { Checkbox } from "../components/checkbox/checkbox";
 import { Link } from "../components/link/link";
 import { fromMarkdown } from "./codec/from-markdown";
 import { dropUnsafePresentation, safeTextStyle } from "./codec/text-style";
@@ -172,13 +173,9 @@ export function EditorReadOnly({
       case "taskItem":
         content = (
           <li data-type="taskItem" data-checked={Boolean(a.checked)}>
-            <span
-              role="checkbox"
-              aria-checked={Boolean(a.checked)}
-              aria-label={a.checked ? t("Completed") : t("Incomplete")}
-              className="flex h-[1lh] shrink-0 items-center text-foreground-tertiary"
-            >
-              {a.checked ? "☑" : "☐"}
+            <span className="flex h-[1lh] shrink-0 items-center">
+              <Checkbox isSelected={Boolean(a.checked)} isReadOnly
+                aria-label={a.checked ? t("Completed") : t("Incomplete")} />
             </span>
             <div>{children}</div>
           </li>

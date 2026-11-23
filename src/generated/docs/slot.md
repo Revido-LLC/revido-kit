@@ -32,6 +32,8 @@
 
 Merges wrapper props into one Button; use it for asChild composition while preserving the button's keyboard behavior.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Slot><Button>Open</Button></Slot>
 ```

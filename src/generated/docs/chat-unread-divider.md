@@ -31,11 +31,15 @@ Unread boundary. Count is a snapshot from the consumer's read cursor, independen
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+
 ## Examples
 
 ### ChatUnreadDivider part
 
 Shows ChatUnreadDivider in the ChatThread pattern. Use it when composing that part of ChatThread.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>

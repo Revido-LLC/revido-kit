@@ -13,9 +13,11 @@
  *
  * New `src/components/<name>/<name>.examples.tsx` files are discovered automatically.
  */
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { isValidElement } from "react";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
 import { classNameDescription } from "./class-name-doc";
@@ -52,6 +54,7 @@ export interface RegistryExample {
   description?: string;
   code: string;
   layout?: "center" | "fill";
+  recipe?: string;
 }
 
 export interface RegistryComponent {
@@ -76,6 +79,7 @@ export interface RegistryComponent {
   controls: Record<string, Control>;
   hasPlayground: boolean;
   hasPreview?: boolean;
+  composedWith?: string;
   playgroundLayout?: "center" | "fill";
   /** Examples file, relative to packages/kit. */
   source: string;
@@ -139,6 +143,14 @@ export async function loadExamples(includeEditor = false): Promise<LoadedExample
     const rel = relative(root, file);
     if (!mod.meta || !Array.isArray(mod.examples)) {
       throw new Error(`${rel} must export \`meta\` and \`examples\` (use defineExamples).`);
+    }
+    for (const example of mod.examples) {
+      if (!example.recipeFile) continue;
+      const recipe = await import(pathToFileURL(recipePath(file, example.recipeFile)).href);
+      const rendered = example.render();
+      if (!isValidElement(rendered) || rendered.type !== recipe.default) {
+        throw new Error(`${rel}: ${example.name} must render the default export from ${example.recipeFile}`);
+      }
     }
     loaded.push({ file, meta: mod.meta, examples: mod.examples });
   }
@@ -468,6 +480,29 @@ function codeCell(text: string): string {
   return text.includes("`") ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``;
 }
 
+function recipePath(file: string, recipeFile: string): string {
+  if (!/^[a-z][a-z0-9-]*\.recipe\.tsx$/.test(recipeFile)) throw new Error(`Invalid recipe file in ${file}: ${recipeFile}`);
+  return join(dirname(file), recipeFile);
+}
+
+function readRecipe(file: string, recipeFile?: string): string | undefined {
+  if (!recipeFile) return;
+  const recipe = readFileSync(recipePath(file, recipeFile), "utf8").trim();
+  const source = ts.createSourceFile(recipeFile, recipe, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  if (!source.statements.some(statement => ts.canHaveModifiers(statement)
+      && ts.getModifiers(statement)?.some(modifier => modifier.kind === ts.SyntaxKind.DefaultKeyword))) {
+    throw new Error(`Recipe must export a default component: ${recipeFile}`);
+  }
+  for (const statement of source.statements) {
+    if ((ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement))
+      && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
+      && !/^(?:@revido-llc\/kit(?:\/|$)|react$|react-aria-components$|@internationalized\/date$)/.test(statement.moduleSpecifier.text)) {
+      throw new Error(`Recipe must use public package imports: ${recipeFile}`);
+    }
+  }
+  return recipe;
+}
+
 function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
   c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
   const lines: string[] = [];
@@ -494,12 +529,13 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     }
     lines.push("");
   }
+  if (c.composedWith) lines.push(`See [${c.composedWith}](${HUB}/components/${toSlug(c.composedWith)}.md) for the complete composition.`, "");
   if (c.examples.length) {
     lines.push("## Examples", "");
     for (const e of c.examples) {
       lines.push(`### ${e.name}`, "");
       if (e.description) lines.push(e.description, "");
-      lines.push("```tsx", e.code.trim(), "```", "");
+      lines.push(e.recipe ? "Runnable example" : "Usage fragment · Supply the application values shown below.", "", "```tsx", e.recipe ?? e.code.trim(), "```", "");
     }
   }
   if (c.tokens.length) {
@@ -544,6 +580,12 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.',
     "",
+    "## Verify the UI",
+    "",
+    "- Start with the working example for the installed Kit version. Use state and change handlers for controlled inputs, and verify the control changes what the person sees.",
+    "- Give the surrounding container ownership of its padding and the component ownership of its internal appearance. Check the rendered screen at desktop and phone widths in both themes.",
+    "- Run the project checks and exercise the main interaction in a browser. Verify visible help and validation, keyboard access, and popover fit where the flow uses them.",
+    "",
     "## Foundations",
     "",
     ...FOUNDATIONS.map(([name, slug, desc]) => `- [${name}](${HUB}/foundations/${slug}): ${desc}`),
@@ -576,7 +618,7 @@ function renderExamplesModule(loaded: LoadedExamples[]): string {
     const rel = `../${relative(SRC, file).replace(/\\/g, "/").replace(/\.tsx$/, "")}`;
     const id = `${toSlug(meta.component).replace(/-(\w)/g, (_, ch: string) => ch.toUpperCase())}Examples`;
     return [meta.component, ...(meta.subcomponents ?? []).filter((name) => /^[A-Z]/.test(name) && !ownPages.has(name))]
-      .map((name) => ({ slug: toSlug(name), id, rel }));
+      .map((name) => ({ slug: toSlug(name), component: name, id, rel, child: name !== meta.component }));
   });
   const imports = [...new Map(entries.map((entry) => [entry.id, entry])).values()];
   return [
@@ -584,6 +626,7 @@ function renderExamplesModule(loaded: LoadedExamples[]): string {
     "// Static import map of every Kit examples file; the /design hub renders it live (HMR).",
     'import type { ReactNode } from "react";',
     'import type { Example, ExamplesMeta } from "../lib/examples";',
+    'import { subcomponentExamples } from "../lib/examples";',
     ...imports.map((e) => `import * as ${e.id} from "${e.rel}";`),
     "",
     "/** An examples module with its control types erased (call `playground` with the control values). */",
@@ -599,10 +642,26 @@ function renderExamplesModule(loaded: LoadedExamples[]): string {
     "",
     "/** slug → examples module, sorted by component name. */",
     "export const kitExamples: Record<string, KitExamplesModule> = {",
-    ...entries.map((e) => `  ${JSON.stringify(e.slug)}: ${e.id},`),
+    ...entries.map((e) => `  ${JSON.stringify(e.slug)}: ${e.child ? `subcomponentExamples(${e.id}.meta, ${e.id}.examples, ${JSON.stringify(e.component)})` : e.id},`),
     "};",
     "",
   ].join("\n");
+}
+
+/** Bind the generated docs to the implementation used in their live previews. */
+function publicSourceHash(): string {
+  const hash = createHash("sha256");
+  function add(directory: string) {
+    const entries = readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    for (const entry of entries) {
+      if (entry.name.startsWith(".") || ["generated", "__fixtures__"].includes(entry.name) || entry.name.includes(".test.")) continue;
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) add(path);
+      else if (entry.isFile()) hash.update(relative(root, path).replaceAll("\\", "/")).update("\0").update(readFileSync(path)).update("\0");
+    }
+  }
+  for (const directory of [SRC, join(root, "fonts"), join(root, "eslint")]) add(directory);
+  return hash.digest("hex");
 }
 
 /** Renders every generated docs file: path (relative to src/generated) → content. */
@@ -639,18 +698,20 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         hasPreview: typeof meta.preview === "function",
         playgroundLayout: meta.playgroundLayout,
         source,
-        examples: examples.map((e) => ({ name: e.name, description: e.description, code: e.code.trim(), layout: e.layout })),
+        examples: examples.map((e) => ({ name: e.name, description: e.description, code: e.code.trim(), layout: e.layout, recipe: readRecipe(file, e.recipeFile) })),
         props: info?.props ?? [],
       }),
     ) as RegistryComponent;
   });
   const byName = new Map(roots.map((entry) => [entry.component, entry]));
+  const childPreviews = new Map(loaded.map(({ meta }) => [meta.component, meta.subcomponentPreviews]));
   const childEntries: RegistryComponent[] = roots.flatMap((parent) => parent.subcomponents
     .filter((name) => /^[A-Z]/.test(name) && name !== parent.component && !byName.has(name))
     .map((name) => {
       const info = types.get(name);
       const sourceExamples = roots.flatMap((entry) => entry.examples).filter((example) => new RegExp(`<${name}(?:[\\s/>])`).test(example.code));
-      const chosen = sourceExamples[0];
+      const namedPreview = childPreviews.get(parent.component)?.[name];
+      const chosen = parent.examples.find(example => example.name === namedPreview) ?? sourceExamples[0];
       const description = info?.docs?.split(/\n\s*\n|(?<=\.)\s/)[0]?.trim() || `${name} is a part of ${parent.component}.`;
       return {
         ...parent,
@@ -664,11 +725,13 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         subcomponents: [],
         controls: {},
         hasPlayground: false,
-        hasPreview: parent.hasPreview,
+        hasPreview: Boolean(namedPreview),
+        composedWith: namedPreview ? undefined : parent.component,
         examples: [{
           name: chosen?.name ?? `${name} part`,
-          description: `Shows ${name} in the ${parent.component} pattern. Use it when composing that part of ${parent.component}.`,
+          description: namedPreview && chosen?.description ? chosen.description : `Shows ${name} in the ${parent.component} pattern. Use it when composing that part of ${parent.component}.`,
           code: chosen?.code ?? PART_EXAMPLES[name] ?? `<${name} />`,
+          recipe: namedPreview ? chosen?.recipe : undefined,
         }],
         props: info?.props ?? [],
       };
@@ -724,7 +787,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
+            content: c.examples.find(item => item.recipe)?.recipe ?? `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
               .split("\n")
               .map((line) => `    ${line}`)
               .join("\n")}\n  );\n}\n`,
@@ -773,7 +836,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     "registry.json": `${JSON.stringify(registry, null, 2)}\n`,
     "llms.txt": llms,
     "examples.ts": renderExamplesModule(loaded),
-    "docs/index.json": `${JSON.stringify({ llms, components: markdown }, null, 2)}\n`,
+    "docs/index.json": `${JSON.stringify({ llms, components: markdown, sourceHash: publicSourceHash() }, null, 2)}\n`,
     "r.json": `${JSON.stringify(rBundle, null, 2)}\n`,
     "r/index.json": `${JSON.stringify(shadcnIndex, null, 2)}\n`,
   };
@@ -785,7 +848,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   }
   for (const child of childEntries) {
     const path = child.source.replace(/^src\//, "").replace(/\.tsx$/, "");
-    files[`examples/${child.slug}.ts`] = `// GENERATED by build-docs.ts — do not edit.\nexport { meta, examples } from "../../${path}";\n`;
+    files[`examples/${child.slug}.ts`] = `// GENERATED by build-docs.ts — do not edit.\nimport { meta as parent, examples as parentExamples } from "../../${path}";\nimport { subcomponentExamples } from "../../lib/examples";\n\nexport const { meta, examples } = subcomponentExamples(parent, parentExamples, ${JSON.stringify(child.component)});\n`;
   }
   for (const [slug, md] of Object.entries(markdown)) files[`docs/${slug}.md`] = md;
   for (const [slug, json] of Object.entries(shadcnItems)) files[`r/${slug}.json`] = json;

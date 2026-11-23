@@ -42,15 +42,20 @@ impossible there. Not for routine actions (use `Button`) or undoable ones.
 | `holdHint` | `string` |  | Screen-reader instruction, linked with `aria-describedby`. Default: "Press and hold for 1.2 seconds to confirm." Translate it when you localise. |
 | `loading` | `boolean` | `false` | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
 | `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
+| `shape` | `"pill" \| "control"` |  | Pill by default. Use control to align shape with form and toolbar controls. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+See [Button](/design/components/button.md) for the complete composition.
 
 ## Examples
 
 ### Hold to confirm
 
 Shows HoldToConfirmButton in the Button pattern. Use it when composing that part of Button.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
@@ -68,6 +73,7 @@ Shows HoldToConfirmButton in the Button pattern. Use it when composing that part
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
@@ -131,6 +137,21 @@ Shows HoldToConfirmButton in the Button pattern. Use it when composing that part
         }
       ],
       "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pill",
+            "control"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pill by default. Use control to align shape with form and toolbar controls."
     },
     "loading": {
       "type": "boolean",

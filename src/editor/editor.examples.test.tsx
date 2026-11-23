@@ -104,14 +104,15 @@ describe("Editor examples", () => {
     for (const example of examples)
       expect(example, example.name).toHaveProperty("layout", "fill");
   });
-  it("demonstrates real document headings, tables and checked tasks", () => {
-    render(examples[0]!.render());
+  it("demonstrates real document headings, tables and checked tasks", async () => {
+    render(exampleNamed("Descriptions and documents").render());
     expect(
       screen.getByRole("heading", { name: "Delivery plan" })
     ).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
-    expect(screen.getAllByRole("checkbox")[0]).toBeChecked();
-    expect(screen.getAllByRole("checkbox")[0]?.closest("li")).toHaveAttribute(
+    const task = await screen.findByRole("checkbox", { name: /Agree on scope/ });
+    expect(task).toBeChecked();
+    expect(task.closest("li")).toHaveAttribute(
       "data-type",
       "taskItem"
     );

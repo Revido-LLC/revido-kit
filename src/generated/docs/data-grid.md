@@ -72,6 +72,8 @@ label/empty-state props still take precedence. The complete catalog is in
 
 Shows all column kinds with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DataGrid aria-label="Projects" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />
 ```
@@ -79,6 +81,8 @@ Shows all column kinds with DataGrid. Use it for spreadsheet-style bulk editing 
 ### Read only and loading
 
 Shows read only and loading with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DataGrid aria-label="Projects" data={rows} columns={columns} isReadOnly readOnlyReason="This view is locked" onCellCommit={saveCell} />
@@ -88,6 +92,8 @@ Shows read only and loading with DataGrid. Use it for spreadsheet-style bulk edi
 
 Edit a cell. The first save is rejected; Retry succeeds and retains the attempted value.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DataGrid aria-label="Projects" data={rows} columns={columns} onCellCommit={saveCell} />
 ```
@@ -95,6 +101,8 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
 ### Ten thousand records
 
 Shows ten thousand records with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DataGrid aria-label="Projects" data={tenThousandRows} columns={columns} height={360} virtualize onCellCommit={saveCell} />

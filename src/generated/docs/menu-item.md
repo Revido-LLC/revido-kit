@@ -55,11 +55,15 @@ or trailing check (single) when the menu has a `selectionMode`.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `T` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">
@@ -173,7 +177,8 @@ Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

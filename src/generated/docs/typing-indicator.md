@@ -40,6 +40,8 @@ use WorkSteps once the assistant reports what it is doing.
 
 The default mark lines up with assistant messages in the transcript.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <TypingIndicator />
 ```
@@ -47,6 +49,8 @@ The default mark lines up with assistant messages in the transcript.
 ### Without the mark
 
 Omit the leading mark when the surrounding layout already identifies the assistant.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <TypingIndicator avatar={null} />
@@ -56,6 +60,8 @@ Omit the leading mark when the surrounding layout already identifies the assista
 
 Translate the status text for the UI locale.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <TypingIndicator label="Assistent antwoordt" />
 ```
@@ -64,6 +70,8 @@ Translate the status text for the UI locale.
 
 The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <TypingIndicator busy label="Rev is responding" />
 ```
@@ -71,6 +79,8 @@ The brand ring breathes while Rev waits; the same ring is static when the visito
 ### Inline reply in a comment
 
 A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <TypingIndicator variant="inline" busy label="Rev is replying…" />

@@ -140,10 +140,12 @@ export function ComboBox({
   const match = filter === "startsWith" ? startsWith : contains;
   const [query, setQuery] = useState(defaultInputValue ?? "");
   const [showAll, setShowAll] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const hasKeywords = options.some((option) => option.keywords?.length || option.meta);
   // React Aria's defaultFilter only receives text, so aliases on two records
   // with the same label need filtering by the data object's identity instead.
-  const filteredItems = showAll ? items : items.reduce<SelectItems>((result, entry) => {
+  // Outside the list, React Aria still needs every item to resolve a controlled selection and its text.
+  const filteredItems = !isOpen || showAll ? items : items.reduce<SelectItems>((result, entry) => {
     const matches = (option: SelectOption) => optionMatches(option, inputValue ?? query, match);
     if ("items" in entry) {
       const children = entry.items.filter(matches);
@@ -167,6 +169,7 @@ export function ComboBox({
         onInputChange?.(value);
       }}
       onOpenChange={(open, trigger) => {
+        setIsOpen(open);
         setShowAll(open && (trigger === "manual" || (trigger === "focus" && props.menuTrigger === "focus")));
         onOpenChange?.(open, trigger);
       }}

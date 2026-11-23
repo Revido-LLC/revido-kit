@@ -46,13 +46,42 @@ Read-only canonical JSON, with Markdown fallback for records awaiting backfill. 
 
 ### Read-only with identity links and anchors
 
-Shows EditorReadOnly in the Editor pattern. Use it when composing that part of Editor.
+Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.
+
+Runnable example
 
 ```tsx
-import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";
-<EditorProvider sources={projectSources}>
-  <EditorReadOnly value={record.description_json} markdown={record.description} />
-</EditorProvider>
+"use client";
+
+import { EditorReadOnly, type ReferenceSource } from "@revido-llc/kit/editor";
+
+const sources: ReferenceSource[] = [
+  {
+    id: "user",
+    label: "People",
+    search: async () => [{ id: "ana", label: "Ana Torres" }],
+    renderPreview: ({ label }) => <div className="flex flex-col gap-1">
+      <strong className="text-body">{label}</strong>
+      <span className="text-body text-foreground-secondary">Design lead</span>
+    </div>,
+  },
+  {
+    id: "doc",
+    label: "Docs",
+    search: async () => [{ id: "spec", label: "Delivery spec" }],
+    renderPreview: ({ label }) => <div className="flex flex-col gap-1">
+      <strong className="text-body">{label}</strong>
+      <span className="text-body text-foreground-secondary">Website launch</span>
+    </div>,
+  },
+];
+
+export default function DeliveryDecision() {
+  return <EditorReadOnly
+    markdown={"## Decision\n\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]]."}
+    sources={sources} commentAnchors={{ anchors: [{ id: "comment-1", from: 12, to: 13 }] }}
+  />;
+}
 ```
 
 ## Tokens
@@ -204,6 +233,10 @@ import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";
           },
           "renderChip": {
             "$ref": "#/definitions/shared3"
+          },
+          "renderPreview": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
             "$ref": "#/definitions/shared3"
@@ -877,6 +910,7 @@ import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.

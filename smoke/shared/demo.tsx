@@ -7,6 +7,9 @@
 import { useState } from "react";
 import { Bell } from "lucide-react";
 import { kitExamples } from "@revido-llc/kit/examples";
+import { meta as fieldDescriptionExample } from "@revido-llc/kit/examples/field-description";
+import { meta as rangeExample } from "@revido-llc/kit/examples/date-range-picker";
+import { meta as readOnlyExample } from "@revido-llc/kit/examples/editor-read-only";
 import registry from "@revido-llc/kit/registry.json";
 import docs from "@revido-llc/kit/docs.json";
 import recipe from "@revido-llc/kit/r.json";
@@ -15,7 +18,10 @@ import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compos
 import {
   Badge,
   BADGE_TONES,
-  Button, CommandTrigger, MessagePreview, Notice, SegmentedControl, ListRowButton, ChatBubble, ResponsivePanel,
+  AddressFields,
+  EditableTitle,
+  Icon,
+  Button, CommandTrigger, Link, MessagePreview, Notice, SegmentedControl, ListRowButton, ChatBubble, ResponsivePanel,
   DialogTrigger,
   FilterBar,
   Menu,
@@ -33,6 +39,7 @@ import {
   SidebarProvider,
   SidebarToggle,
   type FilterValue,
+  type AddressValue,
 } from "@revido-llc/kit";
 
 const FIELDS = [
@@ -68,6 +75,8 @@ export function Demo() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [picked, setPicked] = useState("nothing");
   const [filters, setFilters] = useState<FilterValue>({});
+  const [address, setAddress] = useState<AddressValue>({country: ""});
+  const [title, setTitle] = useState("Delivery plan");
   if (!kitExamples.button || !registry.components.length || !docs.components.button || !recipe) throw new Error("Missing published hub subpaths");
   return (
     <div className="flex gap-6 p-6">
@@ -144,6 +153,17 @@ export function Demo() {
         <div data-testid="subtle-scroll" className="h-8 overflow-y-auto scrollbar-subtle" />
         <div data-testid="probe-primary" style={{ width: 8, height: 8, background: "var(--primary)" }} />
         <div data-testid="probe-background" style={{ width: 8, height: 8, background: "var(--background)" }} />
+        <section aria-label="Packaged component examples" className="grid min-w-0 gap-4">
+          <Button shape="control" data-testid="control-shape"><Icon name="revido-assistant" /> Ask the assistant</Button>
+          <Button href="/kit-icon-link"><Icon name="revido-assistant" /> Open assistant</Button>
+          <Link href="/kit-icon-link" data-testid="icon-text-link"><Icon name="revido-assistant" /> Assistant docs</Link>
+          <Button data-testid="icon-explicit-tone"><Icon name="revido-assistant" tone="success" /> Mark ready</Button>
+          <AddressFields value={address} onChange={setAddress} suggestedCountry="NL" countries={["NL", "FR"]} />
+          <EditableTitle value={title} onChange={setTitle} align="center" />
+          {fieldDescriptionExample.preview?.()}
+          {rangeExample.preview?.()}
+          {readOnlyExample.preview?.()}
+        </section>
       </div>
     </div>
   );

@@ -44,6 +44,8 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 
 Compares the semantic tones of ProgressPill. Use it for known completion at the end of a record's property bar.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ProgressPill value={42} detail="5 of 12 features done" />
 <ProgressPill value={100} tone="success" detail="All 12 features done" />
@@ -53,6 +55,8 @@ Compares the semantic tones of ProgressPill. Use it for known completion at the 
 
 Shows zero and complete with ProgressPill. Use it for known completion at the end of a record's property bar.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ProgressPill value={0} />
 <ProgressPill value={100} />
@@ -61,6 +65,8 @@ Shows zero and complete with ProgressPill. Use it for known completion at the en
 ### Descriptive value tooltip
 
 Shows descriptive value tooltip with ProgressPill. Use it for known completion at the end of a record's property bar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ProgressPill value={42} valueText="42% of planned SP" />

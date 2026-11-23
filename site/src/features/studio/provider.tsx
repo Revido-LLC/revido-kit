@@ -1,12 +1,14 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import {themeVariables, type KitThemeSnapshot} from '@revido-llc/kit/tokens';
 import kitPackage from '@revido-llc/kit/package.json';
 import { parseStudioManifest } from './contract';
 import { loadStudio, unloadStudio, type StudioController } from './load-studio';
 import {useRouter} from 'next/navigation';
 import {composeErrorMessage} from './errors';
-import {brandPromptSuffix, loadBrandGuide, saveBrandGuide, type BrandGuide} from '../brand/brand-guide';
-import {studioStarters, type StudioSeed} from './starters';
+import {brandPromptSuffix, loadBrandGuide, saveBrandGuide, themeFromGuide, type BrandGuide} from '../brand/brand-model';
+import {findTypeface} from '../brand/typefaces';
+import {quickProjectEdits, studioStarters, type StudioSeed} from './starters';
 type Mode='embedded'|'workspace'|'share';
 type ChatTurn = {
   id: number;
@@ -27,6 +29,7 @@ type StudioContextValue = {
   setPrompt: (value: string) => void;
   submit: () => boolean;
   attach: (slot: HTMLElement, mode: Mode, initialSeed?: StudioSeed) => void;
+  setPreviewTheme: (theme: KitThemeSnapshot) => void;
   park: (slot: HTMLElement) => void;
   brand: BrandGuide | null;
   setBrand: (brand: BrandGuide | null) => void;
@@ -34,6 +37,11 @@ type StudioContextValue = {
 const Context=createContext<StudioContextValue|null>(null);
 export function StudioProvider({children}:{children:React.ReactNode}){
  const router=useRouter();const parking=useRef<HTMLDivElement>(null);const host=useRef<HTMLDivElement|null>(null);const currentSlot=useRef<HTMLElement|null>(null);const controller=useRef<StudioController|null>(null);const draft=useRef('');const activeMode=useRef<Mode>('embedded');
+ const previewTheme=useRef<KitThemeSnapshot>(undefined);
+ const setPreviewTheme=useCallback((value:KitThemeSnapshot)=>{
+  previewTheme.current=value;
+  controller.current?.setTheme?.(value);
+ },[]);
  const [theme,setTheme]=useState<'light'|'dark'>('light');
  const toggleTheme=useCallback(()=>setTheme(previous=>{const next=previous==='light'?'dark':'light';try{localStorage.setItem('revido-kit-theme',next)}catch{}return next}),[]);
  useEffect(()=>{const query=matchMedia('(prefers-color-scheme: dark)');const update=()=>{let saved:string|null=null;try{saved=localStorage.getItem('revido-kit-theme')}catch{}setTheme(saved==='dark'||saved==='light'?saved:query.matches?'dark':'light')};update();query.addEventListener('change',update);return ()=>query.removeEventListener('change',update)},[]);
@@ -48,6 +56,19 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  const nextTurn = useRef(0);
  useEffect(()=>{const saved=loadBrandGuide();brandRef.current=saved;setBrandState(saved)},[]);
  const setBrand=useCallback((next:BrandGuide|null)=>{brandRef.current=next;setBrandState(next);saveBrandGuide(next)},[]);
+ useEffect(() => {
+   if (!brand) return;
+   // Body-level portals and the site share the same token cascade.
+   const {style} = document.documentElement;
+   const variables = Object.entries(themeVariables(themeFromGuide(brand), theme));
+   const heading = findTypeface(brand.fontHeading);
+   if (heading) variables.push(['--site-brand-heading', heading.family]);
+   const previous = variables.map(([name]) => [name, style.getPropertyValue(name), style.getPropertyPriority(name)] as const);
+   for (const [name, value] of variables) style.setProperty(name, value);
+   return () => {
+     for (const [name, value, priority] of previous) style.setProperty(name, value, priority);
+   };
+ }, [brand, theme]);
  const setPrompt=useCallback((value:string)=>{draft.current=value;setPromptState(value);controller.current?.setPrompt(value);try{sessionStorage.setItem('revido-kit-draft',JSON.stringify({prompt:value,expiresAt:Date.now()+300000}))}catch{/* Browsing works without storage. */}},[]);
  const applyStarter = useCallback((active: StudioController, seed?: StudioSeed) => {
    const supported = seed && supportedSeeds.current.includes(seed) ? seed : undefined;
@@ -87,7 +108,8 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    if (!active || inFlight.current !== null || !message) return false;
    const snapshot = active.snapshot();
    if (snapshot.phase === 'unavailable') return false;
-   const instruction = [message, brandPromptSuffix(brandRef.current)].filter(Boolean).join('\n\n');
+   const usesLocalStarterEdit = starter === 'projects' && quickProjectEdits.some(edit => edit.prompt === message);
+   const instruction = [message, usesLocalStarterEdit ? '' : brandPromptSuffix(brandRef.current)].filter(Boolean).join('\n\n');
    if (Array.from(instruction).length > 2000) {
      setError('Use at most 2,000 characters, including the brand guide.');
      return false;
@@ -125,7 +147,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
 
    void run(active);
    return true;
- }, [setPrompt]);
+ }, [setPrompt, starter]);
  useEffect(()=>{
   try{const stored=JSON.parse(sessionStorage.getItem('revido-kit-draft')??'null') as {prompt?:unknown;expiresAt?:unknown}|null;if(stored&&typeof stored.prompt==='string'&&typeof stored.expiresAt==='number'&&stored.expiresAt>Date.now()){draft.current=stored.prompt;setPromptState(stored.prompt)}}catch{/* Storage is optional. */}
   const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;
@@ -151,7 +173,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
      const health:unknown=await healthResponse.json();
      // Local dev runs against the live builder, which may lag the repo kit;
      // development allows that kitVersion drift. Production stays strict.
-     const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version,{allowKitVersionDrift:process.env.NODE_ENV==='development'});
+     const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version,{allowKitVersionDrift:process.env.NODE_ENV==='development',expectedDocsHash:process.env.NEXT_PUBLIC_KIT_DOCS_HASH});
      if(abort.signal.aborted)return;
      const active=await loadStudio(container,manifest,{mode:'embedded',seedId:'projects',prompt:draft.current});
      if(abort.signal.aborted){unloadStudio(container);return}
@@ -167,6 +189,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
      if(activeMode.current!=='share'&&choice&&(choice.explicit||choice.seed)){
       if(!applyStarter(active,choice.seed)&&choice.explicit&&choice.seed&&!draft.current)setPrompt(studioStarters[choice.seed].prompt);
      }
+     if(previewTheme.current)active.setTheme?.(previewTheme.current);
      active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(healthReady);return;
     }catch{
      if(abort.signal.aborted)return;
@@ -177,12 +200,13 @@ export function StudioProvider({children}:{children:React.ReactNode}){
   }
   void init();return ()=>{abort.abort();container.removeEventListener('revido:fork',fork);if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
  },[applyStarter,router,setPrompt]);
- return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand}}>{children}<div ref={parking} hidden/></Context.Provider>;
+ return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand,setPreviewTheme}}>{children}<div ref={parking} hidden/></Context.Provider>;
 }
 export function useStudio(){const value=useContext(Context);if(!value)throw new Error('StudioProvider is required');return value}
-export function StudioSlot({mode,initialSeed}:{mode:Mode;initialSeed?:StudioSeed}){
+export function StudioSlot({mode,initialSeed,previewTheme}:{mode:Mode;initialSeed?:StudioSeed;previewTheme?:KitThemeSnapshot}){
  const ref=useRef<HTMLDivElement>(null);
- const {mounted,attach,park}=useStudio();
+ const {mounted,attach,park,setPreviewTheme}=useStudio();
+ useEffect(()=>{if(previewTheme)setPreviewTheme(previewTheme)},[previewTheme,setPreviewTheme]);
  useEffect(()=>{
   const slot=ref.current;
   if(!slot)return;

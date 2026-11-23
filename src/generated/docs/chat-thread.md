@@ -54,6 +54,8 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 Delivery states, accessible retry, unsupported content and unavailable media.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
   <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
@@ -63,6 +65,8 @@ Delivery states, accessible retry, unsupported content and unavailable media.
 ### Mixed thread · English
 
 Realistic local interactions: load history, follow a quote, toggle a reaction, retry, open an attachment and send a draft. Scroll up to see yesterday and incoming image groups.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>
@@ -77,6 +81,8 @@ Realistic local interactions: load history, follow a quote, toggle a reaction, r
 
 Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KitProvider locale="nl-NL" messages={{ "This message was deleted": "Dit bericht is verwijderd", "Retry sending message": "Bericht opnieuw verzenden" }}>
   <ChatBubble messageId="m1" sender="Jan" time="17:57" direction="in" deleted />
@@ -86,6 +92,8 @@ Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explici
 ### Voice and video slots
 
 App-owned players, thumbnails and transcripts fit the same message surface; no network or media session is owned by the Kit.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatBubble messageId="voice" sender="Jan" time="18:01" direction="in" attachments={[{ id: "v1", kind: "audio", label: "Voice note", children: <audio controls src={authorizedUrl} /> }]} />

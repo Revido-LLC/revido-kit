@@ -37,11 +37,15 @@ row below a toolbar), or use `FilterBar` for both inline.
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 | `label` | `string` |  | Accessible name for the filter button; provide it when the control needs a clear label. |
 
+See [FilterBar](/design/components/filter-bar.md) for the complete composition.
+
 ## Examples
 
 ### View toolbar (filter · sort · display · reset)
 
 Shows FilterButton in the FilterBar pattern. Use it when composing that part of FilterBar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
@@ -168,7 +172,8 @@ Shows FilterButton in the FilterBar pattern. Use it when composing that part of 
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         },
                         "tone": {

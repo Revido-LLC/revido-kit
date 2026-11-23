@@ -50,6 +50,8 @@ switching views (use `SegmentedControl`) or a list page's search + filter row
 
 Filter, sort and display controls with active chips and Reset view.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Toolbar aria-label="View controls">
   <FilterButton … />
@@ -62,6 +64,8 @@ Filter, sort and display controls with active chips and Reset view.
 ### Filter bar
 
 Shows filter bar with Toolbar. Use it to filter / sort / display bars above lists.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="Tasks controls" className="flex-wrap">
@@ -85,6 +89,8 @@ Shows filter bar with Toolbar. Use it to filter / sort / display bars above list
 
 Independent formatting toggles announce their state with aria-pressed.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Toolbar aria-label="Editor formatting">
   <Button variant="ghost" aria-pressed={bold} onPress={() => setBold(!bold)}><Bold /> Bold</Button>
@@ -96,6 +102,8 @@ Independent formatting toggles announce their state with aria-pressed.
 ### Gantt zoom
 
 Arrow to a zoom choice, then Enter or Space to select it. Today restores the current week in this demo.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="Timeline zoom">
@@ -109,6 +117,8 @@ Arrow to a zoom choice, then Enter or Space to select it. Today restores the cur
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>

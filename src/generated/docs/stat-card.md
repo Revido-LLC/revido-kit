@@ -45,6 +45,8 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 
 Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatCard label="Pipeline" value="$128k" detail="12 open" />
 <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
@@ -53,6 +55,8 @@ Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI s
 ### Aligned footer actions
 
 Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatCard

@@ -31,11 +31,15 @@ pass `isOpen`/`onOpenChange` to control it.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
+See [Dialog](/design/components/dialog.md) for the complete composition.
+
 ## Examples
 
 ### Destructive
 
 Shows DialogTrigger in the Dialog pattern. Use it when composing that part of Dialog.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>

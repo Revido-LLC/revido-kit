@@ -53,11 +53,15 @@ stop propagation so they don't activate the row.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+See [ListView](/design/components/list-view.md) for the complete composition.
+
 ## Examples
 
 ### Icon beside first line
 
 Shows ListRow in the ListView pattern. Use it when composing that part of ListView.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
@@ -146,7 +150,8 @@ Shows ListRow in the ListView pattern. Use it when composing that part of ListVi
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

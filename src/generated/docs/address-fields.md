@@ -19,6 +19,7 @@ location (TextField) or for showing a stored address (`formatAddressLines`).
 
 ## When to use
 
+- Pass `suggestedCountry` when your application has a country estimate. Start with an empty `country` and handle `onChange` so the person can select a different country.
 - Any postal address a person enters: delivery, pickup, invoice, warehouse.
 - Apps that ship abroad: NL gets street + house number + addition, the US gets one street line, City, State and ZIP code.
 
@@ -62,6 +63,7 @@ location (TextField) or for showing a stored address (`formatAddressLines`).
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. |
 | `stateList` | `boolean` | `true` | `false` shows a free-text state field instead of the country's list, without the list check. |
 | `stateValue` | `AddressStateValue` |  | What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`. |
+| `suggestedCountry` | `string` |  | Optional country from the host app. Applied once to an empty address before the person starts editing. |
 | `trailing` | `ReactNode` |  | Content below every field, inside the group (e.g. a phone field or delivery note). |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for every control; choose the variant that matches its context and emphasis. |
 
@@ -71,6 +73,8 @@ location (TextField) or for showing a stored address (`formatAddressLines`).
 
 The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AddressFields value={{ country: "US" }} onChange={setAddress} />
 ```
@@ -78,6 +82,8 @@ The same component in four countries: NL splits house number and addition off th
 ### Controlled value
 
 The form state holds plain fields (`street`, `houseNumber`, `postalCode` …); `onChange` also says whether the address is valid for its country. Switching country keeps what still applies.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [address, setAddress] = useState<AddressValue>({ country: "NL" });
@@ -88,6 +94,8 @@ const [address, setAddress] = useState<AddressValue>({ country: "NL" });
 ### App rules and slots
 
 Three street lines with a carrier's character limits (the same `fields` table validates on the server), the country picker last, and app fields placed before and after the address with `leading`, `after` and `trailing`.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const CARRIER_LIMITS: AddressFieldRules = { street: { maxLength: 35 }, addressLine2: { maxLength: 35 }, addressLine3: { maxLength: 35 }, city: { maxLength: 30 } };
@@ -101,6 +109,8 @@ const CARRIER_LIMITS: AddressFieldRules = { street: { maxLength: 35 }, addressLi
 
 Built-in errors appear after a field is left or the form is submitted; `errors` shows server messages at once.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AddressFields value={address} onChange={setAddress}
   errors={{ postalCode: serverErrors.postalCode }} />
@@ -109,6 +119,8 @@ Built-in errors appear after a field is left or the form is submitted; `errors` 
 ### Dutch labels
 
 Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catalog. Country names follow the locale.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KitProvider locale="nl-NL" messages={{ ...addressMessagesNl, ...appMessages }}>
@@ -203,6 +215,10 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
       ],
       "additionalProperties": false,
       "description": "The address (controlled). `country` decides the layout."
+    },
+    "suggestedCountry": {
+      "type": "string",
+      "description": "Optional country from the host app. Applied once to an empty address before the person starts editing."
     },
     "errors": {
       "type": "object",

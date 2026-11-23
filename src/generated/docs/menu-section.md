@@ -42,11 +42,15 @@ Groups related items under an optional heading. Selection can be set per section
 | `shouldCloseOnSelect` | `boolean` |  | Whether the menu should close when the menu item is selected. |
 | `value` | `T` |  | The object value that this section represents. When using dynamic collections, this is set automatically. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Selection
 
 Shows MenuSection in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Menu aria-label="Display options">

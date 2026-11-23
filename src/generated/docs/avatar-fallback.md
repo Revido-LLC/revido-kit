@@ -29,11 +29,15 @@ Initials (or an icon) shown while the image loads, or when there is none.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Avatar](/design/components/avatar.md) for the complete composition.
+
 ## Examples
 
 ### Image with fallback
 
 Shows AvatarFallback in the Avatar pattern. Use it when composing that part of Avatar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />

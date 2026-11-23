@@ -1,1 +1,1 @@
-Revido Kit: build something beautiful with real React components. kit.revido.co
+Revido Kit. Make it look like you. React components, themes, and a builder you can chat with. kit.revido.co

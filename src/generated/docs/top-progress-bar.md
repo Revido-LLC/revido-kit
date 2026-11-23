@@ -44,6 +44,8 @@ button work (use Button `loading`).
 
 The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <div className="fixed inset-x-0 top-0 z-toast"><TopProgressBar active={isNavigating} /></div>
 // Next.js root layout:
@@ -53,6 +55,8 @@ The bar runs along the top of this preview (in an app it pins to the top of the 
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <TopProgressBar active={false} />

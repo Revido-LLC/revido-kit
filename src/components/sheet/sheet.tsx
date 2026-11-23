@@ -12,6 +12,7 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
+import { useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import {
   Dialog as AriaDialog,
   Modal,
@@ -260,7 +261,7 @@ function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
 }
 
 /**
- * Non-modal shell: portals to <body>, exposes the state to `SheetClose`,
+ * Non-modal shell: uses the active portal host, exposes the state to `SheetClose`,
  * closes on Escape from inside, and (opt-in) on a pointer-down outside.
  */
 function NonModalSheet({
@@ -277,6 +278,7 @@ function NonModalSheet({
   const ref = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const { isOpen, close } = state;
+  const { getContainer } = useUNSAFE_PortalContext();
 
   useEffect(() => setMounted(true), []);
 
@@ -305,7 +307,7 @@ function NonModalSheet({
   if (!mounted) return null;
   return createPortal(
     <OverlayTriggerStateContext.Provider value={state}>{children(ref)}</OverlayTriggerStateContext.Provider>,
-    document.body,
+    getContainer?.() ?? document.body,
   );
 }
 

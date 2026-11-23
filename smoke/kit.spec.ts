@@ -42,6 +42,69 @@ test("Kit tokens and Tailwind utilities apply", async ({ page }) => {
   expect(height).toBe(32); // h-control from the Kit theme
 });
 
+test("default icons match action labels while explicit semantic tones keep their color", async ({page}) => {
+  for (const theme of ["light", "dark"] as const) {
+    await page.locator("html").evaluate((el, dark) => el.classList.toggle("dark", dark), theme === "dark");
+    const actions = [
+      page.getByTestId("control-shape"),
+      page.getByRole("link", {name: "Open assistant"}),
+      page.getByTestId("icon-text-link"),
+    ];
+    for (const action of actions) {
+      const labelColor = await action.evaluate(el => getComputedStyle(el).color);
+      const icon = action.locator('[data-slot="icon"]');
+      await expect(icon).toHaveCSS("color", labelColor);
+      await expect(icon).toHaveCSS("fill", labelColor);
+    }
+    const explicit = page.getByTestId("icon-explicit-tone");
+    const labelColor = await explicit.evaluate(el => getComputedStyle(el).color);
+    await expect(explicit.locator('[data-slot="icon"]')).not.toHaveCSS("color", labelColor);
+  }
+});
+
+test("the packed Kit exposes working component examples and shared controls", async ({ page }) => {
+  const demo = page.getByRole("region", {name: "Packaged component examples"});
+  const action = demo.getByTestId("control-shape");
+  await expect(action).toHaveCSS("border-radius", "6px");
+  await expect(action.locator("[data-rev-icon]")).toBeVisible();
+  const country = demo.getByRole("combobox", {name: "Country"});
+  await expect(country).toHaveValue("Netherlands");
+  await country.scrollIntoViewIfNeeded();
+  await country.focus();
+  const france = page.getByRole("option", {name: "France"});
+  await expect(france).toContainText("🇫🇷");
+  await country.fill("France");
+  await country.press("ArrowDown");
+  await country.press("Enter");
+  await expect(country).toHaveValue("France");
+  await expect(demo.locator("[data-slot=address-fields]")).toHaveAttribute("data-country", "FR");
+  await expect(demo.getByRole("textbox", {name: "Invoice reference"})).toHaveAccessibleDescription("Shown on the PDF.");
+  await expect(demo.locator("[data-slot=date-range-picker]").getByRole("spinbutton")).toHaveCount(6);
+  await demo.getByRole("radio", {name: "Month first"}).click();
+  await expect(demo.locator("[data-slot=date-display]")).toHaveText(/Oct.*1.*Oct.*31/);
+  await demo.getByRole("button", {name: "Edit Delivery plan"}).click();
+  await expect(demo.getByRole("textbox", {name: "Name…"})).toHaveCSS("text-align", "center");
+  await page.keyboard.press("Enter");
+  await demo.getByRole("button", {name: "Ana Torres"}).click();
+  await expect(page.getByRole("dialog", {name: "Ana Torres"})).toContainText("Design lead");
+});
+
+test("copied checkbox and theme recipes work in a fresh consumer", async ({ page }) => {
+  const demo = page.getByRole("region", { name: "Packaged component examples" });
+  const group = demo.getByRole("group", {name: "Notify me by"});
+  await group.getByText("Slack", {exact: true}).click();
+  await expect(demo.getByText("Selected channels: email, slack")).toBeVisible();
+  const trigger = demo.getByRole("button", {name: "Open themed drawer"});
+  const theme = await trigger.evaluate(button => getComputedStyle(button).getPropertyValue("--primary").trim());
+  await trigger.click();
+  const dialog = page.getByRole("dialog", {name: "Delivery details"});
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate(el => getComputedStyle(el).getPropertyValue("--primary").trim())).toBe(theme);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test("a pending Button stays focusable and ignores presses", async ({ page }) => {
   const pending = page.getByTestId("pending-button");
   await expect(pending).toHaveAttribute("aria-busy", "true");

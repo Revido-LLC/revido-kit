@@ -31,11 +31,15 @@ count badge next to the title) and not for KPIs that need a card.
 | `items` (required) | `PageSummaryItem[]` |  | Items rendered by the page summary; provide them when configuring its content. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### List page
 
 Shows PageSummary in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // app shell, once

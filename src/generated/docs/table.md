@@ -34,6 +34,8 @@ Plain semantic table using the same header and row surfaces as DataTable.
 
 Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>
 ```

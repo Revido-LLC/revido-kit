@@ -42,6 +42,8 @@ descriptions and documents, and a Dialog for comfortable expanded editing.
 
 Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { PropertyField, PropertyEditor } from "@revido-llc/kit";
 import { Editor } from "@revido-llc/kit/editor";
@@ -51,6 +53,8 @@ import { Editor } from "@revido-llc/kit/editor";
 ### Read-only preview
 
 Shows read-only preview with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} readOnly /></PropertyEditor>

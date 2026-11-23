@@ -64,6 +64,8 @@ label/empty-state props still take precedence. The complete catalog is in
 
 Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KitProvider locale="nl-NL" messages={{
   "Display options": "Weergaveopties",
@@ -79,6 +81,8 @@ Translate the popover name, customised trigger and panel copy as well as the vis
 ### Layout, grouping, ordering and options
 
 One Display control for a list page: Board / List across the top, then Grouping, Ordering (with direction), Properties and Options.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DisplayOptions
@@ -97,6 +101,8 @@ One Display control for a list page: Board / List across the top, then Grouping,
 
 The dot and cobalt tint say the view no longer matches its defaults.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
@@ -105,6 +111,8 @@ The dot and cobalt tint say the view no longer matches its defaults.
 
 Group by assignee, hide properties, show empty groups — the list follows.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
@@ -112,6 +120,8 @@ Group by assignee, hide properties, show empty groups — the list follows.
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} />
@@ -351,7 +361,8 @@ Static component anatomy; bind events in the consuming app.
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "shared10": {

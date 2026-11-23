@@ -48,6 +48,8 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 Shows markers and tones with Timeline. Use it for status changes, audit logs and activity dialogs.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Timeline items={events} />
 ```
@@ -55,6 +57,8 @@ Shows markers and tones with Timeline. Use it for status changes, audit logs and
 ### Collapsed history
 
 Shows collapsed history with Timeline. Use it for status changes, audit logs and activity dialogs.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Timeline items={events} limit={1} />
@@ -64,6 +68,8 @@ Shows collapsed history with Timeline. Use it for status changes, audit logs and
 
 One end-aligned value per row; day groups and times in an explicit zone.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
 ```
@@ -71,6 +77,8 @@ One end-aligned value per row; day groups and times in an explicit zone.
 ### Literal history
 
 Pass dated event objects directly; now defaults to the current time.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />
@@ -80,6 +88,8 @@ Pass dated event objects directly; now defaults to the current time.
 
 Use as=div when embedding an event outside a list.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
 ```
@@ -87,6 +97,8 @@ Use as=div when embedding an event outside a list.
 ### Dutch labels (nl-NL)
 
 Day titles and times follow the Kit locale (KitProvider locale). The strings the Kit cannot translate for you are props: pass each in your language.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Timeline items={events} limit={1}
@@ -233,7 +245,8 @@ Day titles and times follow the Kit locale (KitProvider locale). The strings the
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   }
                 },

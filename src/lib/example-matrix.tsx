@@ -4,6 +4,7 @@ interface ExampleMatrixProps<R, C> {
   label: string;
   rows: readonly R[];
   columns: readonly C[];
+  rowHeading?: string;
   rowLabel?: (row: R) => ReactNode;
   columnLabel?: (column: C) => ReactNode;
   renderCell: (row: R, column: C) => ReactNode;
@@ -15,20 +16,20 @@ interface ExampleMatrixProps<R, C> {
  * Use a compact preview instead of this helper on the canvas.
  */
 export function ExampleMatrix<R, C>({
-  label, rows, columns, rowLabel = (row) => String(row), columnLabel = (column) => String(column), renderCell,
+  label, rows, columns, rowHeading, rowLabel = (row) => String(row), columnLabel = (column) => String(column), renderCell,
 }: ExampleMatrixProps<R, C>) {
   return (
-    <div data-slot="example-matrix" className="min-w-0 overflow-x-auto scrollbar-subtle">
+    <div data-slot="example-matrix" className="min-w-0 overflow-x-auto rounded-card border border-border-subtle bg-background-raised scrollbar-subtle">
       <div role="table" aria-label={label} className="grid w-max min-w-full"
         style={{ gridTemplateColumns: `max-content repeat(${columns.length}, minmax(max-content, 1fr))` }}>
         <div role="row" className="contents">
-          <div role="columnheader" className="sticky start-0 z-raised bg-background-raised px-3 py-2" />
-          {columns.map((column, index) => <div key={index} role="columnheader" className="px-3 py-2 text-center text-2xs whitespace-nowrap text-foreground-tertiary">{columnLabel(column)}</div>)}
+          <div role="columnheader" className="sticky start-0 z-raised bg-background-sunken px-3 py-2 text-xs font-medium whitespace-nowrap text-foreground-secondary">{rowHeading}</div>
+          {columns.map((column, index) => <div key={index} role="columnheader" className="bg-background-sunken px-3 py-2 text-center text-xs font-medium whitespace-nowrap text-foreground-secondary">{columnLabel(column)}</div>)}
         </div>
         {rows.map((row, index) => (
           <div key={index} role="row" className="contents">
-            <div role="rowheader" className="sticky start-0 z-raised flex items-center bg-background-raised px-3 py-2 text-2xs whitespace-nowrap text-foreground-tertiary">{rowLabel(row)}</div>
-            {columns.map((column, columnIndex) => <div key={columnIndex} role="cell" className="flex items-center justify-center px-3 py-2">{renderCell(row, column)}</div>)}
+            <div role="rowheader" className="sticky start-0 z-raised flex items-center border-bs border-border-subtle bg-background-raised px-3 py-2 text-xs font-medium whitespace-nowrap text-foreground-secondary">{rowLabel(row)}</div>
+            {columns.map((column, columnIndex) => <div key={columnIndex} role="cell" className="flex items-center justify-center border-bs border-border-subtle px-3 py-2">{renderCell(row, column)}</div>)}
           </div>
         ))}
       </div>

@@ -7,6 +7,14 @@ import type { ReferenceSource } from "./types";
 afterEach(cleanup);
 const user: ReferenceSource = { id: "user", label: "People", search: async () => [] };
 describe("ReferenceChip", () => {
+  it("opens the read-only preview and keeps the safe record destination available", async () => {
+    render(<ReferenceChip attrs={{ type: "user", id: "u1", label: "Ana" }} sources={[{
+      ...user, href: () => "/people/u1", renderPreview: () => <span>Project lead</span>,
+    }]} />);
+    fireEvent.click(screen.getByRole("button", {name: "Ana"}));
+    expect(await screen.findByRole("dialog", {name: "Ana"})).toHaveTextContent("Project lead");
+    expect(screen.getByRole("link", {name: "Open"})).toHaveAttribute("href", "/people/u1");
+  });
   it("renders a project-specific chip and safe read-only link", () => {
     render(<ReferenceChip attrs={{ type: "user", id: "u1", label: "Ana" }} sources={[{ ...user, renderChip: (attrs) => <strong>{attrs.label} · Designer</strong>, href: (attrs) => `/people/${attrs.id}` }]} />);
     expect(screen.getByRole("link", { name: "Ana · Designer" })).toHaveAttribute("href", "/people/u1");

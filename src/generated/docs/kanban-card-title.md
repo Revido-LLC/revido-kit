@@ -30,11 +30,15 @@ Card title: body text, clamped to two lines.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+
 ## Examples
 
 ### Card states
 
 Shows KanbanCardTitle in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>

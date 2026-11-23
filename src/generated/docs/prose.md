@@ -41,6 +41,8 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 
 Document scale for headings, links, inline code, lists and quotations.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Prose><h1>Release notes</h1><p>Read the <a href="https://example.com/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
 ```
@@ -48,6 +50,8 @@ Document scale for headings, links, inline code, lists and quotations.
 ### Conversation reply
 
 A final answer starts with a lead, then a heading, list and framed five-column module table in the conversation body.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
@@ -57,6 +61,8 @@ A final answer starts with a lead, then a heading, list and framed five-column m
 
 Limit long assistant paragraphs on wide pages while adjacent cards and tables can fill the message width.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Prose density="compact" measure="readable"><h2>Review summary</h2><p>{summary}</p></Prose>
 ```
@@ -65,6 +71,8 @@ Limit long assistant paragraphs on wide pages while adjacent cards and tables ca
 
 Use DOM HTML props only with content sanitised before it reaches Prose.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Prose dangerouslySetInnerHTML={{ __html: sanitisedHtml }} />
 ```
@@ -72,6 +80,8 @@ Use DOM HTML props only with content sanitised before it reaches Prose.
 ### Wide six-column reply table
 
 A six-column table wraps cells inside the body frame; the page itself does not gain horizontal scroll.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Prose density="compact" measure="full"><p>Six signals for the current module review:</p><table>{rows}</table></Prose>

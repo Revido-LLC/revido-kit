@@ -68,6 +68,8 @@ searchable lists (ComboBox), and not for actions (Menu).
 
 Shows status with glyphs and sections with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const statuses = [{ id: "open", title: "Open", items: [
   statusOption("todo", "Not started", "todo"),
@@ -80,6 +82,8 @@ const statuses = [{ id: "open", title: "Open", items: [
 
 Shows icons and descriptions with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Select label="Visibility" items={[{ id: "me", label: "Only me", leading: { kind: "icon", icon: <User /> }, description: "Private draft" }]} />
 ```
@@ -88,6 +92,8 @@ Shows icons and descriptions with Select. Use it to choose among more than five 
 
 Shows compact, placeholder and error with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
 ```
@@ -95,6 +101,8 @@ Shows compact, placeholder and error with Select. Use it to choose among more th
 ### Hand-written sections
 
 Shows hand-written sections with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Select label="Assignee">
@@ -105,6 +113,8 @@ Shows hand-written sections with Select. Use it to choose among more than five o
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Select label="Status" defaultSelectedKey="todo"><SelectSection title="Workflow"><SelectItem id="todo">Todo</SelectItem><SelectItem id="done">Done</SelectItem></SelectSection></Select>
@@ -394,7 +404,8 @@ Static component anatomy; bind events in the consuming app.
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "shared8": {

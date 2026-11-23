@@ -32,11 +32,15 @@ wrapper. Kanban boards break out on their own; use PageInset inside for a readab
 | `children` (required) | `ReactNode` |  | Content rendered inside the page edge; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### Full-bleed board
 
 Shows PageEdge in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageContent>

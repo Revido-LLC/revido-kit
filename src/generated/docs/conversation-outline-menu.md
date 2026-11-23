@@ -33,11 +33,15 @@ omit it when the transcript has fewer than two user questions.
 | `scrollContainer` (required) | `RefObject<HTMLElement \| null>` |  | Scrolling log containing the question targets. |
 | `label` | `string` | `"Your questions"` | Accessible control name. |
 
+See [Conversation](/design/components/conversation.md) for the complete composition.
+
 ## Examples
 
 ### Your questions last in the single menu
 
 Shows ConversationOutlineMenu in the Conversation pattern. Use it when composing that part of Conversation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />

@@ -22,8 +22,13 @@ test('workspace examples populate the prompt and stay usable on mobile',async({p
   await page.route('**/api/studio-manifest',route=>route.fulfill({status:503,body:''}));
   await page.goto('/build');
   await page.getByRole('button',{name:/Client portal/}).click();
-  await expect(page.getByRole('textbox',{name:'What page do you want to build?'})).toHaveValue(/client portal/i);
+  const draft=page.getByRole('textbox',{name:'What page do you want to build?'});
+  await expect(draft).toHaveValue(/client portal/i);
+  const views=page.getByRole('radiogroup',{name:'Workspace view'});
+  await views.getByRole('radio',{name:'Preview'}).click();
   await expect(page.getByRole('region',{name:'Page preview'})).toBeVisible();
+  await views.getByRole('radio',{name:'Chat'}).click();
+  await expect(draft).toHaveValue(/client portal/i);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 
@@ -88,6 +93,9 @@ test('edits the homepage starter in place, preserves it on failure, and opens a 
 
   await expect(preview.getByText('Website launch', {exact: true})).toBeVisible();
   await input.fill(request);
+  await input.press('Shift+Enter');
+  await expect(input).toHaveValue(request+'\n');
+  expect(requests).toHaveLength(0);
   await button.click();
   await expect(log.getByText('I updated the preview.', {exact: false})).toBeVisible();
   await expect(page).toHaveURL(/\/$/);

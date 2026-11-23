@@ -225,7 +225,7 @@
         "name": "checkbox",
         "type": "registry:ui",
         "title": "Checkbox",
-        "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values."
+        "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection."
       },
       {
         "name": "checkbox-group",
@@ -696,6 +696,12 @@
         "description": "Root context for Kit messages, locale, navigation, icons and motion."
       },
       {
+        "name": "kit-theme-scope",
+        "type": "registry:ui",
+        "title": "KitThemeScope",
+        "description": "Apply one Kit theme to a region and the overlays it opens."
+      },
+      {
         "name": "label",
         "type": "registry:ui",
         "title": "Label",
@@ -795,7 +801,7 @@
         "name": "message-mark",
         "type": "registry:ui",
         "title": "MessageMark",
-        "description": "MessageMark is a part of Message."
+        "description": "A quiet assistant mark for Message and TypingIndicator."
       },
       {
         "name": "message-preview",
@@ -873,7 +879,7 @@
         "name": "page-bar",
         "type": "registry:ui",
         "title": "PageBar",
-        "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+        "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
       },
       {
         "name": "page-content",
@@ -2622,7 +2628,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.",
+      "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -2634,7 +2640,7 @@
         {
           "path": "components/checkbox.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/checkbox\nimport { Checkbox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Checkbox>Unchecked</Checkbox>\n    <Checkbox defaultSelected>Checked</Checkbox>\n    <Checkbox isIndeterminate>Indeterminate</Checkbox>\n    <Checkbox isDisabled>Disabled</Checkbox>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido-llc/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -2661,7 +2667,7 @@
         {
           "path": "components/checkbox-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/checkbox-group\nimport { CheckboxGroup, Checkbox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}>\n      <Checkbox value=\"email\">Email</Checkbox>\n      <Checkbox value=\"slack\">Slack</Checkbox>\n    </CheckboxGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido-llc/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -3495,7 +3501,7 @@
         {
           "path": "components/date-picker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/date-picker\nimport { DatePicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    // Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.\n    const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;\n    <DatePicker label=\"Introduction at\" value={value} granularity=\"minute\" hourCycle={24}\n      onChange={(next) => persistLocalDateTime(next?.toString() ?? null)} />\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido-llc/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
         }
       ],
       "meta": {
@@ -3522,7 +3528,7 @@
         {
           "path": "components/date-range-picker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/date-range-picker\nimport { DateRangePicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} />\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido-llc/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
         }
       ],
       "meta": {
@@ -3865,7 +3871,7 @@
         {
           "path": "components/editable-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editable-title\nimport { EditableTitle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido-llc/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
         }
       ],
       "meta": {
@@ -3897,7 +3903,7 @@
         {
           "path": "components/editor.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor\nimport { Editor } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    <Editor aria-label=\"Description\" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { Editor, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst people: ReferenceSource = {\n  id: \"user\",\n  label: \"People\",\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\n};\n\nexport default function DeliveryBrief() {\n  return <div className=\"w-full max-w-(--size-step-160)\">\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\n    } />\n  </div>;\n}"
         }
       ],
       "meta": {
@@ -3929,7 +3935,7 @@
         {
           "path": "components/editor-composer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor-composer\nimport { EditorComposer } from \"@revido-llc/kit/editor\";\nimport { Conversation, ConversationEmpty } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Conversation footer={<EditorComposer aria-label=\"Ask Rev\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { EditorComposer, type EditorHandle, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst people = [{ id: \"ana\", label: \"Ana Torres\" }, { id: \"marco\", label: \"Marco Silva\" }];\nconst sources: ReferenceSource[] = [{\n  id: \"user\",\n  label: \"People\",\n  search: async (query, { signal }) => {\n    signal.throwIfAborted();\n    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));\n  },\n}];\n\nexport default function ProjectComment() {\n  const editor = useRef<EditorHandle>(null);\n  const [sent, setSent] = useState(\"\");\n  const send = () => setSent(editor.current?.getText().trim() ?? \"\");\n  return (\n    <div className=\"flex w-full max-w-(--size-step-160) flex-col gap-3\">\n      <EditorComposer ref={editor} aria-label=\"Project comment\"\n        placeholder=\"Write a comment. Type @ to mention someone.\" sources={sources}\n        submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />\n      {sent && <p role=\"status\" className=\"text-body text-foreground-secondary\">Sent in this demo. {sent}</p>}\n    </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -3993,7 +3999,7 @@
         {
           "path": "components/editor-read-only.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor-read-only\nimport { EditorReadOnly, EditorProvider } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    <EditorProvider sources={projectSources}>\n      <EditorReadOnly value={record.description_json} markdown={record.description} />\n    </EditorProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { EditorReadOnly, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst sources: ReferenceSource[] = [\n  {\n    id: \"user\",\n    label: \"People\",\n    search: async () => [{ id: \"ana\", label: \"Ana Torres\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Design lead</span>\n    </div>,\n  },\n  {\n    id: \"doc\",\n    label: \"Docs\",\n    search: async () => [{ id: \"spec\", label: \"Delivery spec\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Website launch</span>\n    </div>,\n  },\n];\n\nexport default function DeliveryDecision() {\n  return <EditorReadOnly\n    markdown={\"## Decision\\n\\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]].\"}\n    sources={sources} commentAnchors={{ anchors: [{ id: \"comment-1\", from: 12, to: 13 }] }}\n  />;\n}"
         }
       ],
       "meta": {
@@ -4050,7 +4056,7 @@
         {
           "path": "components/field-description.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/field-description\nimport { FieldDescription, TextField, FieldLabel, Input, FieldError } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField className={fieldStyles.root} isInvalid>\n      <FieldLabel>Invoice reference</FieldLabel>\n      <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n      <FieldDescription>Shown on the PDF.</FieldDescription>\n      <FieldError>Enter a full reference.</FieldError>\n    </TextField>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido-llc/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
         }
       ],
       "meta": {
@@ -4079,7 +4085,7 @@
         {
           "path": "components/field-error.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/field-error\nimport { FieldError, TextField, FieldLabel, Input, FieldDescription } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField className={fieldStyles.root} isInvalid>\n      <FieldLabel>Invoice reference</FieldLabel>\n      <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n      <FieldDescription>Shown on the PDF.</FieldDescription>\n      <FieldError>Enter a full reference.</FieldError>\n    </TextField>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido-llc/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         }
       ],
       "meta": {
@@ -4108,7 +4114,7 @@
         {
           "path": "components/field-label.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/field-label\nimport { FieldLabel, TextField, Input, FieldDescription, FieldError } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField className={fieldStyles.root} isInvalid>\n      <FieldLabel>Invoice reference</FieldLabel>\n      <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n      <FieldDescription>Shown on the PDF.</FieldDescription>\n      <FieldError>Enter a full reference.</FieldError>\n    </TextField>\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido-llc/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
         }
       ],
       "meta": {
@@ -4362,7 +4368,7 @@
         {
           "path": "components/icon.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/icon\nimport { Icon } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Icon as={Inbox} />\n    <Icon as={Sparkles} size=\"xl\" tone=\"primary\" label=\"AI assistance\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/icon\nimport { Icon } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Icon as={Inbox} />\n    <Icon name=\"revido-assistant\" size=\"xl\" tone=\"primary\" label=\"AI assistance\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4885,6 +4891,34 @@
         "import": "import { KitProvider } from \"@revido-llc/kit\";"
       }
     },
+    "kit-theme-scope": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kit-theme-scope",
+      "type": "registry:ui",
+      "title": "KitThemeScope",
+      "description": "Apply one Kit theme to a region and the overlays it opens.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "kit-provider",
+        "overlay-host",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "components/kit-theme-scope.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from \"@revido-llc/kit\";\nimport { createKitThemeSnapshot, createTheme } from \"@revido-llc/kit/tokens\";\n\nconst theme = createKitThemeSnapshot(createTheme({ name: \"forest\", colors: { brand: \"#136F53\" } }), \"dark\");\n\nexport default function ThemedDrawer() {\n  const [open, setOpen] = useState(false);\n  return (\n    <KitThemeScope theme={theme} className=\"rounded-card bg-background p-4 text-foreground\">\n      <Button onPress={() => setOpen(true)}>Open themed drawer</Button>\n      <Sheet isOpen={open} onOpenChange={setOpen}>\n        <SheetHeader><SheetTitle>Delivery details</SheetTitle></SheetHeader>\n        <SheetBody>Controls in the drawer use the same theme as its trigger.</SheetBody>\n      </Sheet>\n    </KitThemeScope>\n  );\n}"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/kit-theme-scope",
+        "import": "import { KitThemeScope } from \"@revido-llc/kit\";"
+      }
+    },
     "label": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "label",
@@ -5353,7 +5387,7 @@
       "name": "message-mark",
       "type": "registry:ui",
       "title": "MessageMark",
-      "description": "MessageMark is a part of Message.",
+      "description": "A quiet assistant mark for Message and TypingIndicator.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -5452,7 +5486,7 @@
         {
           "path": "components/model-picker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/model-picker\nimport { ModelPicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel=\"sonnet\" />\n  );\n}\n"
+          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Card, ModelPicker, type ModelOption } from \"@revido-llc/kit\";\n\nexport const models: ModelOption[] = [\n  { id: \"sonnet\", label: \"Claude Sonnet 5 (2026-11)\", shortLabel: \"Claude Sonnet 5\", vendor: \"Anthropic\", description: \"Balanced speed and depth\", contextLength: 200000, pricing: { inputPerMillion: 3, outputPerMillion: 15 } },\n  { id: \"opus\", label: \"Claude Opus\", vendor: \"Anthropic\", contextLength: 200000, pricing: { inputPerMillion: 15, outputPerMillion: 75 } },\n  { id: \"gpt\", label: \"GPT\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 8 } },\n  { id: \"gpt-mini\", label: \"GPT mini\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .8 } },\n  { id: \"gemini\", label: \"Gemini Pro\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: 2, outputPerMillion: 10 } },\n  { id: \"flash\", label: \"Gemini Flash\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: .3, outputPerMillion: 1 } },\n  { id: \"mistral\", label: \"Mistral Large\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 6 } },\n  { id: \"small\", label: \"Mistral Small\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .6 } },\n];\n\nexport function Choice({ initial = \"sonnet\", size = \"sm\" }: { initial?: string; size?: \"sm\" | \"md\" }) {\n  const [value, setValue] = useState(initial);\n  return <ModelPicker models={models} value={value} onChange={setValue} defaultModel=\"sonnet\" size={size} />;\n}\n\n\nexport default function ModelChoice() {\n  return <Card padding=\"sm\"><Choice /></Card>;\n}"
         }
       ],
       "meta": {
@@ -5731,7 +5765,7 @@
       "name": "page-bar",
       "type": "registry:ui",
       "title": "PageBar",
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
       "dependencies": [
         "@revido-llc/kit"
       ],

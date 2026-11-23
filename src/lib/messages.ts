@@ -120,6 +120,8 @@ export const kitMessageKeys = [
   "Comment stream",
   "Comments",
   "Completed",
+  "Task item checkbox for {task}",
+  "Untitled task",
   "Confirm",
   "Context menu",
   "Copy link",

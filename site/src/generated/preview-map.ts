@@ -115,6 +115,7 @@ export const previewMap = {
   "kbd": () => import('@revido-llc/kit/examples/kbd'),
   "kbd-group": () => import('@revido-llc/kit/examples/kbd-group'),
   "kit-provider": () => import('@revido-llc/kit/examples/kit-provider'),
+  "kit-theme-scope": () => import('@revido-llc/kit/examples/kit-theme-scope'),
   "label": () => import('@revido-llc/kit/examples/label'),
   "launcher-button": () => import('@revido-llc/kit/examples/launcher-button'),
   "link": () => import('@revido-llc/kit/examples/link'),

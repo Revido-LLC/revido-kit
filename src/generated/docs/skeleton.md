@@ -45,6 +45,8 @@ empty results — show the empty/error state instead.
 
 Match the row height (36px) and the avatar/title layout of the real list.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <div role="status" aria-label="Loading tasks">
   <Skeleton variant="list" rows={3} />
@@ -55,6 +57,8 @@ Match the row height (36px) and the avatar/title layout of the real list.
 
 Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Skeleton variant="card" />
 ```
@@ -63,6 +67,8 @@ Shows card with Skeleton. Use it for page, panel and list loading — shape it l
 
 A shared header and four cells per row. DataTable loading retains the real column geometry.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Skeleton variant="table" rows={3} columns={4} />
 ```
@@ -70,6 +76,8 @@ A shared header and four cells per row. DataTable loading retains the real colum
 ### Stat
 
 Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Skeleton variant="stat" />

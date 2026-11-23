@@ -36,11 +36,15 @@ shell once; `Sidebar`, `SidebarToggle` and the content offset read it.
 | `onCollapsedChange` | `((collapsed: boolean) => void)` |  | Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction. |
 | `onMobileOpenChange` | `((open: boolean) => void)` |  | Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Page header with sidebar
 
 Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>

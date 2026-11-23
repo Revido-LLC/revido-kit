@@ -34,11 +34,15 @@ wrap static groups outside selection.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ListView](/design/components/list-view.md) for the complete composition.
+
 ## Examples
 
 ### Grouped
 
 Shows ListRowGroup in the ListView pattern. Use it when composing that part of ListView.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListRowGroup label="In progress" count={3} />

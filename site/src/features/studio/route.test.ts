@@ -5,6 +5,16 @@ const ip='192.0.2.1';
 const req=(path:string,clientIp:string|null=ip)=>new Request(`https://staging.kit.revido.co${path}`,{headers:clientIp?{'CF-Connecting-IP':clientIp}:undefined});
 const setup=()=>{const fetch=vi.fn(async(request:Request)=>new Response(request.headers.get('X-Revido-Trusted-Client-IP')??'ok'));const ipLimit=vi.fn().mockResolvedValue({success:true});const aggregate=vi.fn().mockResolvedValue({success:true});const env={ASSETS:{fetch},BUILDER:{fetch},COMPOSE_IP_LIMIT:{limit:ipLimit},HEALTH_IP_LIMIT:{limit:ipLimit},COMPOSE_INGRESS_LIMIT:{limit:aggregate},HEALTH_INGRESS_LIMIT:{limit:aggregate}};return {fetch,ipLimit,aggregate,env}};
 describe('routeRequest',()=>{
+ it('returns only the coarse edge country, without forwarding or caching',async()=>{
+  const {env,fetch}=setup();
+  const request=Object.assign(req('/api/country'),{cf:{country:'NL',city:'Amsterdam'}});
+  const response=await routeRequest(request,env);
+  expect(await response.json()).toEqual({country:'NL'});
+  expect(response.headers.get('cache-control')).toBe('private, no-store');
+  expect(await (await routeRequest(Object.assign(req('/api/country'),{cf:{country:'XX'}}),env)).json()).toEqual({country:null});
+  expect(await (await routeRequest(req('/api/country'),env)).json()).toEqual({country:null});
+  expect(fetch).not.toHaveBeenCalled();
+ });
  it.each(['/api/compose','/api/health','/studio-assets/releases/abc/studio.js'])('removes untrusted Worker version overrides before forwarding %s',async path=>{
   const {env,fetch}=setup();const headers=new Headers({'CF-Connecting-IP':ip,'X-Request-Context':'preserved'});headers.append('cLoUdFlArE-WoRkErS-vErSiOn-OvErRiDeS','revido-kit-builder-production="123e4567-e89b-12d3-a456-426614174000"');headers.append('CLOUDFLARE-WORKERS-VERSION-OVERRIDES','other-worker="223e4567-e89b-12d3-a456-426614174000"');
   const request=new Request(`https://staging.kit.revido.co${path}`,{headers});await routeRequest(request,env);

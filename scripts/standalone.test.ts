@@ -26,7 +26,7 @@ describe('standalone distribution', () => {
     expect(workflow).toContain('workflow_dispatch:');
     expect(workflow).not.toContain('push:');
     expect(workflow).toContain('environment: npm-public-release');
-    expect(workflow).toContain('pnpm smoke --no-browser');
+    expect(workflow).toContain('pnpm smoke');
     expect(workflow).toContain('actions/download-artifact@v4');
     expect(workflow).toContain('--access public');
   });

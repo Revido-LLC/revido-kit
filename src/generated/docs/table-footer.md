@@ -26,11 +26,15 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Table](/design/components/table.md) for the complete composition.
+
 ## Examples
 
 ### TableFooter part
 
 Shows TableFooter in the Table pattern. Use it when composing that part of Table.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>

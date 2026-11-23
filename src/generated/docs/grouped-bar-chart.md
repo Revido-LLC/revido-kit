@@ -48,6 +48,8 @@ tooltip, accessible label and data table keep the real (negative) figure.
 
 Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <GroupedBarChart
   data={[{ label: "Oct", values: { revenue: 35000, profit: 11800 } }]}
@@ -62,6 +64,8 @@ Shows orientations with GroupedBarChart. Use it to compare two related measures 
 ### Billing months
 
 Shows billing months with GroupedBarChart. Use it to compare two related measures across the same categories.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <GroupedBarChart
@@ -79,6 +83,8 @@ Shows billing months with GroupedBarChart. Use it to compare two related measure
 
 Shows no measurements with GroupedBarChart. Use it to compare two related measures across the same categories.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <GroupedBarChart data={[{ label: "Jul", values: { revenue: 0, profit: 0 } }]} series={series} />
 ```
@@ -86,6 +92,8 @@ Shows no measurements with GroupedBarChart. Use it to compare two related measur
 ### Literal anatomy
 
 Static component anatomy; bind onCategoryPress in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <GroupedBarChart aria-label="Revenue and profit by month" data={months} series={series} />

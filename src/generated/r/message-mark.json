@@ -3,7 +3,7 @@
   "name": "message-mark",
   "type": "registry:ui",
   "title": "MessageMark",
-  "description": "MessageMark is a part of Message.",
+  "description": "A quiet assistant mark for Message and TypingIndicator.",
   "dependencies": [
     "@revido-llc/kit"
   ],

@@ -29,11 +29,15 @@ Opens a `Popover` placed after its trigger. Same component as
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
+See [Popover](/design/components/popover.md) for the complete composition.
+
 ## Examples
 
 ### Quick reactions
 
 Shows PopoverTrigger in the Popover pattern. Use it when composing that part of Popover.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>

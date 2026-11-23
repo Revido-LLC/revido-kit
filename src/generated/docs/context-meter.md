@@ -41,6 +41,8 @@ model picker; larger progress summaries should use Meter.
 
 Primary arc with a visible track; P6 hides the text below the warning threshold.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ContextMeter value={12} label="21k left" showLabel="from-warning" accessibleLabel="Context used" tooltipText="3k used of 24k" />
 ```
@@ -48,6 +50,8 @@ Primary arc with a visible track; P6 hides the text below the warning threshold.
 ### Approaching limit
 
 Warning begins at 80 percent.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ContextMeter value={80} label="5k left" accessibleLabel="Context used" tooltipText="19.2k used of 24k" />
@@ -57,6 +61,8 @@ Warning begins at 80 percent.
 
 Danger begins at 95 percent.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ContextMeter value={96} label="1k left" accessibleLabel="Context used" tooltipText="23k used of 24k" />
 ```
@@ -64,6 +70,8 @@ Danger begins at 95 percent.
 ### Estimating
 
 Unknown usage while the app calculates it.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ContextMeter value={null} loading tooltipText="" />

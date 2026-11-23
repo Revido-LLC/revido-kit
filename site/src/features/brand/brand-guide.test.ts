@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_GUIDE, brandPromptSuffix, sanitizeBrandGuide, themeFromGuide } from './brand-guide';
+import { DEFAULT_GUIDE, brandPromptSuffix, sanitizeBrandGuide, themeFromGuide } from './brand-model';
 
 describe('sanitizeBrandGuide', () => {
   it('drops the guide when it is completely default', () => {
@@ -35,6 +35,14 @@ describe('themeFromGuide', () => {
     expect(theme.density).toBe('compact');
     expect(theme.font.sans).toBe('"Geist", system-ui, sans-serif');
     expect(theme.font.features).toBe('normal');
+  });
+
+  it('preserves separate typefaces and uses the selected body family and features', () => {
+    const guide = sanitizeBrandGuide({ fontHeading: 'instrument-serif', fontSans: 'dm-sans' })!;
+    expect(guide).toMatchObject({fontHeading:'instrument-serif',fontSans:'dm-sans'});
+    expect(themeFromGuide(guide).font).toMatchObject({sans:'var(--font-dm-sans), system-ui, sans-serif',features:'normal'});
+    expect(brandPromptSuffix(guide)).toContain('heading font Instrument Serif; body font DM Sans');
+    expect(sanitizeBrandGuide({fontHeading:'arbitrary'})).toBeNull();
   });
 });
 

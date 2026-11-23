@@ -33,11 +33,15 @@ A titled group of SelectItems.
 | `id` | `Key` |  | Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key. |
 | `title` | `ReactNode` |  | Small heading above the group. |
 
+See [Select](/design/components/select.md) for the complete composition.
+
 ## Examples
 
 ### Hand-written sections
 
 Shows SelectSection in the Select pattern. Use it when composing that part of Select.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Select label="Assignee">

@@ -32,11 +32,15 @@ Empty lane hint or creation action; drop feedback takes precedence over the acti
 | `isOver` | `boolean` | `false` | Controls whether the kanban empty state over is shown or enabled; set it when that state applies. |
 | `onAction` | `(() => void)` |  | Handle action from the kanban empty state; provide it when the application needs to respond to that interaction. |
 
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+
 ## Examples
 
 ### Drop and empty states
 
 Shows KanbanEmptyState in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanColumn name="Doing" count={0} statusIcon="in-progress" setNodeRef={setNodeRef} isOver={isOver}>

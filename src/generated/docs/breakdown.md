@@ -46,6 +46,8 @@ properties and StatGroup for unrelated metrics.
 
 Shows operators and result with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Breakdown aria-label="Calculation" lines={[{ id: "a", label: "Delivered", value: <Amount value={92} /> }, { id: "b", label: "Goal", operator: "minus", value: <Amount value={110} /> }]} result={{ id: "r", label: "Balance", value: <Amount value={-18} signDisplay="exceptZero" tone="sign" /> }} />
 ```
@@ -53,6 +55,8 @@ Shows operators and result with Breakdown. Use it for totals that people must be
 ### Multiplication chain with subtotals
 
 Shows multiplication chain with subtotals with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Breakdown aria-label="Payment" subtotalAfter={["rate"]} lines={lines} result={result} />
@@ -62,6 +66,8 @@ Shows multiplication chain with subtotals with Breakdown. Use it for totals that
 
 Shows nested and muted lines with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Breakdown aria-label="Working days" lines={[{ id: "off", label: "Days off", operator: "minus", level: 1, value: <Amount value={2} /> }, { id: "room", label: "Cap room", muted: true, value: <Amount value={60} unit="pts" /> }]} />
 ```
@@ -69,6 +75,8 @@ Shows nested and muted lines with Breakdown. Use it for totals that people must 
 ### Compact
 
 Shows compact with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Breakdown aria-label="Order total" density="compact" lines={lines} result={result} />

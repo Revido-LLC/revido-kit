@@ -58,6 +58,8 @@ header: h1 + count on the left, actions on the right.
 
 Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect default title stacking and the far-right ⋯.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom="lg" secondaryActions={[{ label: "Sources", onPress: openSources }]} overflowActions={[{ label: "Export", onPress: exportChat }]} />
 ```
@@ -65,6 +67,8 @@ Saved, saving, not saved yet and save failed with Retry. Resize the preview to 3
 ### Audience states
 
 Only you, Slack transcript and Shared project keep the audience visible at every width; project scope follows the badge.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />
@@ -74,6 +78,8 @@ Only you, Slack transcript and Shared project keep the audience visible at every
 
 At a 375-wide viewport, the Projects accessory stacks under its title and the ⋯ follows Notifications; other routes keep their own search and account controls.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PageBar crumbs={[{ label: "Projects", href: "/dash/projects" }, { label: project.name }]} trailing={<AppControls />} /><PageHeader title={project.name} accessory={<ProjectBadge />} overflowActions={projectActions} />
 ```
@@ -81,6 +87,8 @@ At a 375-wide viewport, the Projects accessory stacks under its title and the �
 ### Your questions last in the single menu
 
 The question list follows the page actions in ⋯. On phones it replaces the menu content with a Back row; on desktop it opens beside the menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />
@@ -90,6 +98,8 @@ The question list follows the page actions in ⋯. On phones it replaces the men
 
 A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
@@ -97,6 +107,8 @@ A combined navigation and header scene for checking keyboard order on the page a
 ### Rev page focus order
 
 A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
@@ -106,6 +118,8 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 
 The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
 ```
@@ -113,6 +127,8 @@ The title truncates beside the badge in one row at 320px; focus or hover the tit
 ### Inline accessory at 375px
 
 The same title and badge stay on one row at 375px.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>

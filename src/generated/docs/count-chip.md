@@ -42,6 +42,8 @@ Not for status labels (use Badge) or metrics (use StatCard).
 
 Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <CountChip count={12} />
 <CountChip count={unread} tone="attention" />
@@ -50,6 +52,8 @@ Compares the semantic tones of CountChip. Use it for counts beside a label (tabs
 ### Icon overlay
 
 Shows icon overlay with CountChip. Use it for counts beside a label (tabs, nav, section headers).
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span className="relative"><Icon as={Inbox} /><CountChip count={unread} tone="attention" overlay /></span>

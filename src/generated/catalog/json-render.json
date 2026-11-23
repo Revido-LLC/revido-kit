@@ -64,6 +64,10 @@
             "additionalProperties": false,
             "description": "The address (controlled). `country` decides the layout."
           },
+          "suggestedCountry": {
+            "type": "string",
+            "description": "Optional country from the host app. Applied once to an empty address before the person starts editing."
+          },
           "errors": {
             "type": "object",
             "properties": {
@@ -1912,6 +1916,22 @@
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
             "default": "md"
           },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+            "default": "pill"
+          },
           "asChild": {
             "type": "boolean",
             "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
@@ -2896,7 +2916,8 @@
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         },
                         "tone": {
@@ -3478,7 +3499,7 @@
         "description",
         "default"
       ],
-      "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.",
+      "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
       "events": [
         "onChange",
         "onCheckedChange"
@@ -4078,7 +4099,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "shared8": {
@@ -4571,7 +4593,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -4874,6 +4897,21 @@
               }
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
           },
           "asChild": {
             "type": "boolean",
@@ -5354,6 +5392,7 @@
               "octagon-alert",
               "pencil",
               "plus",
+              "revido-assistant",
               "search",
               "settings",
               "sparkles",
@@ -6951,6 +6990,21 @@
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
           },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          },
           "asChild": {
             "type": "boolean",
             "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
@@ -7477,7 +7531,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "shared10": {
@@ -7809,6 +7864,16 @@
             "description": "Always-visible input, or click-to-edit (shows a button until activated).",
             "default": "clickToEdit"
           },
+          "align": {
+            "type": "string",
+            "enum": [
+              "center",
+              "end",
+              "start"
+            ],
+            "description": "Keep this alignment in both the displayed title and the editable field.",
+            "default": "start"
+          },
           "size": {
             "type": "string",
             "enum": [
@@ -7844,6 +7909,15 @@
           "value": {
             "type": "string",
             "description": "Controlled value displayed by the editable title; provide it when the application owns the current value."
+          },
+          "commitMode": {
+            "type": "string",
+            "enum": [
+              "change",
+              "blur"
+            ],
+            "description": "In click-to-edit, emit changes on Enter or blur instead of on each keystroke.",
+            "default": "change"
           },
           "placeholder": {
             "type": "string",
@@ -8010,6 +8084,10 @@
                 },
                 "renderChip": {
                   "$ref": "#/definitions/shared3"
+                },
+                "renderPreview": {
+                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
                 },
                 "href": {
                   "$ref": "#/definitions/shared3"
@@ -9333,6 +9411,10 @@
                 "renderChip": {
                   "$ref": "#/definitions/shared3"
                 },
+                "renderPreview": {
+                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
+                },
                 "href": {
                   "$ref": "#/definitions/shared3"
                 },
@@ -10382,6 +10464,10 @@
                 "renderChip": {
                   "$ref": "#/definitions/shared1"
                 },
+                "renderPreview": {
+                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
+                },
                 "href": {
                   "$ref": "#/definitions/shared1"
                 },
@@ -10536,6 +10622,10 @@
                 },
                 "renderChip": {
                   "$ref": "#/definitions/shared3"
+                },
+                "renderPreview": {
+                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
                 },
                 "href": {
                   "$ref": "#/definitions/shared3"
@@ -11232,7 +11322,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "title": {
@@ -11609,7 +11700,8 @@
                                   "trash-2",
                                   "user",
                                   "users",
-                                  "x"
+                                  "x",
+                                  "revido-assistant"
                                 ]
                               },
                               "tone": {
@@ -11974,7 +12066,8 @@
                                   "trash-2",
                                   "user",
                                   "users",
-                                  "x"
+                                  "x",
+                                  "revido-assistant"
                                 ]
                               },
                               "tone": {
@@ -12339,7 +12432,8 @@
                                   "trash-2",
                                   "user",
                                   "users",
-                                  "x"
+                                  "x",
+                                  "revido-assistant"
                                 ]
                               },
                               "tone": {
@@ -12758,6 +12852,21 @@
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
           },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          },
           "loading": {
             "type": "boolean",
             "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
@@ -12919,7 +13028,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "size": {
@@ -12937,6 +13047,7 @@
           "tone": {
             "type": "string",
             "enum": [
+              "inherit",
               "danger",
               "default",
               "info",
@@ -12946,7 +13057,7 @@
               "tertiary",
               "warning"
             ],
-            "description": "Semantic text colour; default uses foreground.",
+            "description": "Semantic text color. The default follows Button and Link labels inside those actions. Use `inherit` elsewhere to match surrounding text.",
             "default": "default"
           },
           "label": {
@@ -13013,7 +13124,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "size": {
@@ -13543,6 +13655,21 @@
       "props": {
         "type": "object",
         "properties": {
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          },
           "asChild": {
             "type": "boolean",
             "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
@@ -13961,6 +14088,57 @@
       "description": "Root context for Kit messages, locale, navigation, icons and motion.",
       "events": []
     },
+    "KitThemeScope": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              },
+              "variables": {
+                "x-kit-unsupported": "Record<`--${string}`, string> has no expressible JSON fields."
+              }
+            },
+            "required": [
+              "version",
+              "mode",
+              "variables"
+            ],
+            "additionalProperties": false,
+            "description": "Portable theme variables and display mode for this region."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Contents that use the scoped theme, including controls that open overlays."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "theme",
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Apply one Kit theme to a region and the overlays it opens.",
+      "events": []
+    },
     "Label": {
       "props": {
         "type": "object",
@@ -14092,6 +14270,11 @@
             "description": "`default` cobalt text; `subtle` secondary text for dense UI and metadata.",
             "default": "default"
           },
+          "underline": {
+            "type": "boolean",
+            "description": "Show the animated underline. Set to false for wordmarks and labelled navigation.",
+            "default": true
+          },
           "external": {
             "type": "boolean",
             "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\nDefaults to true for absolute `http(s)://` hrefs."
@@ -14183,7 +14366,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -14397,6 +14581,21 @@
               }
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
           },
           "asChild": {
             "type": "boolean",
@@ -14804,7 +15003,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -15527,6 +15727,7 @@
                   "octagon-alert",
                   "pencil",
                   "plus",
+                  "revido-assistant",
                   "search",
                   "settings",
                   "sparkles",
@@ -15540,7 +15741,7 @@
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
               }
             ],
-            "description": "Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles."
+            "description": "Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles."
           },
           "tone": {
             "type": "string",
@@ -15578,7 +15779,7 @@
       "slots": [
         "default"
       ],
-      "description": "MessageMark is a part of Message.",
+      "description": "A quiet assistant mark for Message and TypingIndicator.",
       "events": []
     },
     "MessagePreview": {
@@ -16608,7 +16809,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -16826,7 +17028,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -17079,7 +17282,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -17324,6 +17528,19 @@
             "x-kit": "node",
             "description": "After the page actions: app-wide controls (search, notifications, account)."
           },
+          "headingLevel": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+            "default": 1
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -17338,7 +17555,7 @@
         "leading",
         "trailing"
       ],
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
       "events": []
     },
     "PageContent": {
@@ -17932,6 +18149,21 @@
               }
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
           },
           "asChild": {
             "type": "boolean",
@@ -19028,7 +19260,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "shared9": {
@@ -19411,7 +19644,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -20035,7 +20269,8 @@
                           "trash-2",
                           "user",
                           "users",
-                          "x"
+                          "x",
+                          "revido-assistant"
                         ]
                       }
                     },
@@ -20325,7 +20560,8 @@
                                 "trash-2",
                                 "user",
                                 "users",
-                                "x"
+                                "x",
+                                "revido-assistant"
                               ]
                             }
                           },
@@ -21064,7 +21300,8 @@
                                     "trash-2",
                                     "user",
                                     "users",
-                                    "x"
+                                    "x",
+                                    "revido-assistant"
                                   ]
                                 }
                               },
@@ -21342,7 +21579,8 @@
                               "trash-2",
                               "user",
                               "users",
-                              "x"
+                              "x",
+                              "revido-assistant"
                             ]
                           }
                         },
@@ -21575,7 +21813,8 @@
                           "trash-2",
                           "user",
                           "users",
-                          "x"
+                          "x",
+                          "revido-assistant"
                         ]
                       }
                     },
@@ -21938,7 +22177,8 @@
                           "trash-2",
                           "user",
                           "users",
-                          "x"
+                          "x",
+                          "revido-assistant"
                         ]
                       }
                     },
@@ -22630,6 +22870,21 @@
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
           },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          },
           "asChild": {
             "type": "boolean",
             "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
@@ -22915,7 +23170,8 @@
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         },
                         "tone": {
@@ -23392,7 +23648,8 @@
               "trash-2",
               "user",
               "users",
-              "x"
+              "x",
+              "revido-assistant"
             ]
           },
           "shared8": {
@@ -23696,7 +23953,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -24108,6 +24366,21 @@
               }
             ],
             "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pill",
+                  "control"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pill by default. Use control to align shape with form and toolbar controls."
           },
           "asChild": {
             "type": "boolean",
@@ -24837,7 +25110,8 @@
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         },
                         "tone": {
@@ -25784,7 +26058,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -26199,7 +26474,8 @@
                                 "trash-2",
                                 "user",
                                 "users",
-                                "x"
+                                "x",
+                                "revido-assistant"
                               ]
                             },
                             "tone": {
@@ -26905,7 +27181,8 @@
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         }
                       },
@@ -27128,7 +27405,8 @@
                           "trash-2",
                           "user",
                           "users",
-                          "x"
+                          "x",
+                          "revido-assistant"
                         ]
                       }
                     },
@@ -27771,7 +28049,8 @@
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {
@@ -31103,7 +31382,7 @@
     },
     {
       "id": "button/variants#xs",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31121,7 +31400,7 @@
     },
     {
       "id": "button/variants#sm",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31139,7 +31418,7 @@
     },
     {
       "id": "button/variants#primary",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31156,7 +31435,7 @@
     },
     {
       "id": "button/variants#lg",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31174,7 +31453,7 @@
     },
     {
       "id": "button/variants#secondary",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31192,7 +31471,7 @@
     },
     {
       "id": "button/variants#outline",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31210,7 +31489,7 @@
     },
     {
       "id": "button/variants#ghost",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31228,7 +31507,7 @@
     },
     {
       "id": "button/variants#quiet",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31246,7 +31525,7 @@
     },
     {
       "id": "button/variants#danger",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31264,7 +31543,7 @@
     },
     {
       "id": "button/variants#link",
-      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31282,7 +31561,7 @@
     },
     {
       "id": "button/sizes#sm",
-      "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
+      "description": "Use MD by default and SM for toolbars and dense tables.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31300,7 +31579,7 @@
     },
     {
       "id": "button/sizes#primary",
-      "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
+      "description": "Use MD by default and SM for toolbars and dense tables.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -31317,7 +31596,7 @@
     },
     {
       "id": "button/sizes#lg",
-      "description": "md (32px) is the default; sm (28px) for toolbars and dense tables.",
+      "description": "Use MD by default and SM for toolbars and dense tables.",
       "spec": {
         "kitVersion": "0.13.1",
         "schemaVersion": 1,
@@ -32922,53 +33201,6 @@
       }
     },
     {
-      "id": "checkbox/group",
-      "description": "One labelled set; `value` is the array of checked values.",
-      "spec": {
-        "kitVersion": "0.13.1",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "CheckboxGroup",
-            "props": {
-              "label": "Notify me by",
-              "defaultValue": [
-                "email"
-              ],
-              "description": "You can change this later."
-            },
-            "children": [
-              "element-1",
-              "element-2",
-              "element-3"
-            ]
-          },
-          "element-1": {
-            "type": "Checkbox",
-            "props": {
-              "value": "email",
-              "children": "Email"
-            }
-          },
-          "element-2": {
-            "type": "Checkbox",
-            "props": {
-              "value": "slack",
-              "children": "Slack"
-            }
-          },
-          "element-3": {
-            "type": "Checkbox",
-            "props": {
-              "value": "push",
-              "children": "Push"
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "checkbox/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
@@ -33001,53 +33233,6 @@
             "props": {
               "value": "comments",
               "children": "Comments"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "checkbox-group/group",
-      "description": "One labelled set; `value` is the array of checked values.",
-      "spec": {
-        "kitVersion": "0.13.1",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "CheckboxGroup",
-            "props": {
-              "label": "Notify me by",
-              "defaultValue": [
-                "email"
-              ],
-              "description": "You can change this later."
-            },
-            "children": [
-              "element-1",
-              "element-2",
-              "element-3"
-            ]
-          },
-          "element-1": {
-            "type": "Checkbox",
-            "props": {
-              "value": "email",
-              "children": "Email"
-            }
-          },
-          "element-2": {
-            "type": "Checkbox",
-            "props": {
-              "value": "slack",
-              "children": "Slack"
-            }
-          },
-          "element-3": {
-            "type": "Checkbox",
-            "props": {
-              "value": "push",
-              "children": "Push"
             }
           }
         }
@@ -35029,6 +35214,24 @@
       }
     },
     {
+      "id": "editor/delivery-brief",
+      "description": "Edit a Markdown document with task items and a formatting menu.",
+      "spec": {
+        "kitVersion": "0.13.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Editor",
+            "props": {
+              "aria-label": "Delivery brief",
+              "defaultMarkdown": "Review the delivery plan."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "editor/portable-description",
       "description": "A literal Markdown seed composes without application callbacks or reference sources.",
       "spec": {
@@ -35323,6 +35526,26 @@
             "props": {
               "variant": "danger",
               "children": "Delete draft"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "icon/sizes-tones#xl",
+      "description": "12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.",
+      "spec": {
+        "kitVersion": "0.13.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Icon",
+            "props": {
+              "name": "revido-assistant",
+              "size": "xl",
+              "tone": "primary",
+              "label": "AI assistance"
             }
           }
         }

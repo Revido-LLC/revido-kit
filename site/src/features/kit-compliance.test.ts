@@ -178,6 +178,16 @@ describe('site is built with the kit', () => {
     expect(violations.map(({file, line, message}) => `${file}:${line} ${message}`), 'Hardcoded colours found').toEqual([]);
   });
 
+  it('uses present Kit size tokens for layout', () => {
+    const tokens = readFileSync(new URL('../../../src/generated/tokens.css', import.meta.url), 'utf8');
+    const known = new Set([...tokens.matchAll(/(--size-step-\d+(?:-\d+)?)\s*:/g)].map(match => match[1]));
+    const unknown = collectFiles(SRC, /\.(css|tsx)$/).flatMap(path =>
+      [...new Set(readFileSync(path, 'utf8').match(/--size-step-\d+(?:-\d+)?/g))]
+        .filter(token => !known.has(token))
+        .map(token => `${relative(SRC, path)} uses ${token}`));
+    expect(unknown).toEqual([]);
+  });
+
   it('never restyles Kit components through CSS or inputClassName', () => {
     const violations = scanInvisibleRestyle();
     expect(violations.map(({file, line, message}) => `${file}:${line} ${message}`), 'Invisible Kit restyle found').toEqual([]);

@@ -40,6 +40,8 @@ content element. Kit Dialogs/Sheets don't need it.
 
 Hosts a Kit control's portals within a foreign modal; use it when that modal confines focus and pointer events to its content.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <OverlayHost><Button>Open menu</Button></OverlayHost>
 ```

@@ -18,7 +18,8 @@ const SIZES: Record<IconSize, { pixels: number; stroke: number; className: strin
   xl: { pixels: 24, stroke: 1.75, className: "size-(--size-step-6)" },
 };
 
-const TONES: Record<IconTone, string> = {
+const TONES: Record<IconTone | "inherit", string> = {
+  inherit: "text-inherit",
   default: "text-foreground",
   secondary: "text-foreground-secondary",
   tertiary: "text-foreground-tertiary",
@@ -36,8 +37,8 @@ export interface IconProps extends Omit<LucideProps, "size" | "strokeWidth" | "c
   name?: IconName;
   /** Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. */
   size?: IconSize;
-  /** Semantic text colour; default uses foreground. */
-  tone?: IconTone;
+  /** Semantic text color. The default follows Button and Link labels inside those actions. Use `inherit` elsewhere to match surrounding text. */
+  tone?: IconTone | "inherit";
   /** Accessible name for a standalone image. Omit beside visible text. */
   label?: string;
 }

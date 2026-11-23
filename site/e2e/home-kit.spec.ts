@@ -4,6 +4,7 @@ test('the workspace renders the example before hydration', async ({browser}) => 
   const context = await browser.newContext({javaScriptEnabled: false});
   const page = await context.newPage();
   await page.goto('/');
+  await expect(page.getByRole('heading', {name: 'Build a React page by chatting'})).toBeVisible();
   await expect(page.getByRole('heading', {name: 'Website refresh', level: 1})).toBeVisible();
   await expect(page.getByRole('grid', {name: 'Project tasks'})).toBeVisible();
   await context.close();
@@ -35,8 +36,11 @@ test('prompt presets stay local', async ({page}) => {
   let composeRequests = 0;
   page.on('request', request => {if (request.url().includes('/api/compose')) composeRequests++;});
   await page.goto('/');
-  await page.getByRole('button', {name: 'Client portal', exact: true}).click();
-  await expect(page.getByLabel('What page do you want to build?')).toHaveValue('Create a client portal');
+  await page.getByRole('button',{name:'Start building'}).click();
+  await expect(page.getByLabel('What page do you want to build?')).toBeFocused();
+  await expect(page).toHaveURL(/\/$/);
+  await page.getByRole('button', {name: 'Add a details drawer', exact: true}).click();
+  await expect(page.getByLabel('What page do you want to build?')).toHaveValue(/project details drawer/);
   expect(composeRequests).toBe(0);
 });
 
@@ -89,15 +93,13 @@ test('Kit table keeps its semantic surface and readable headers in both themes',
 
 test('composer controls retain Kit form and action styling', async ({page})=>{
   await page.goto('/');
-  // The composer is a single input box: chrome lives on the card, the field itself is borderless.
-  const composer=page.locator('.composer');
-  await expect(composer).toHaveCSS('border-top-width','1px');
   const prompt=page.getByLabel('What page do you want to build?');
-  await expect(prompt).toHaveCSS('border-top-width','0px');
+  await expect(prompt).toBeVisible();
+  await expect(prompt).toHaveAttribute('data-slot','textarea');
   await expect(page.getByRole('button',{name:'Brand guide'})).toBeVisible();
-  const button=page.getByRole('button',{name:'Generate a page'});
+  const button=page.getByRole('button',{name:'Send'});
   await expect(button).toHaveCSS('border-radius','9999px');
-  await expect(button).toBeEnabled();
+  await expect(button).toBeDisabled();
 });
 
 test('the workspace uses the Kit sidebar, page bar, and page content', async ({page}) => {

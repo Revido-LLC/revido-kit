@@ -6,6 +6,7 @@ import { loadStudio, unloadStudio, type StudioController } from './load-studio';
 import {useRouter} from 'next/navigation';
 import {composeErrorMessage} from './errors';
 import {brandPromptSuffix, loadBrandGuide, saveBrandGuide, type BrandGuide} from '../brand/brand-guide';
+import {studioStarters, type StudioSeed} from './starters';
 type Mode='embedded'|'workspace'|'share';
 type ChatTurn = {
   id: number;
@@ -21,10 +22,12 @@ type StudioContextValue = {
   error: string;
   turns: readonly ChatTurn[];
   submitting: boolean;
+  starter: StudioSeed | undefined;
+  startFresh: (seed?: StudioSeed) => void;
   setPrompt: (value: string) => void;
   submit: () => boolean;
-  attach: (slot: HTMLElement, mode: Mode) => void;
-  park: () => void;
+  attach: (slot: HTMLElement, mode: Mode, initialSeed?: StudioSeed) => void;
+  park: (slot: HTMLElement) => void;
   brand: BrandGuide | null;
   setBrand: (brand: BrandGuide | null) => void;
 };
@@ -38,17 +41,50 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  const [mounted,setMounted]=useState(false);const [generationAvailable,setGenerationAvailable]=useState(false);const [prompt,setPromptState]=useState('');const [error,setError]=useState('');const [brand,setBrandState]=useState<BrandGuide|null>(null);const brandRef=useRef<BrandGuide|null>(null);
  const [turns, setTurns] = useState<ChatTurn[]>([]);
  const [submitting, setSubmitting] = useState(false);
- const inFlight = useRef(false);
+ const [starter, setStarter] = useState<StudioSeed>();
+ const draftChoice = useRef<{seed?: StudioSeed; explicit: boolean} | null>(null);
+ const supportedSeeds = useRef<readonly string[]>([]);
+ const inFlight = useRef<number | null>(null);
  const nextTurn = useRef(0);
  useEffect(()=>{const saved=loadBrandGuide();brandRef.current=saved;setBrandState(saved)},[]);
  const setBrand=useCallback((next:BrandGuide|null)=>{brandRef.current=next;setBrandState(next);saveBrandGuide(next)},[]);
  const setPrompt=useCallback((value:string)=>{draft.current=value;setPromptState(value);controller.current?.setPrompt(value);try{sessionStorage.setItem('revido-kit-draft',JSON.stringify({prompt:value,expiresAt:Date.now()+300000}))}catch{/* Browsing works without storage. */}},[]);
- const attach=useCallback((slot:HTMLElement,mode:Mode)=>{activeMode.current=mode;controller.current?.setMode(mode);currentSlot.current=slot;if(host.current&&host.current.parentElement!==slot)slot.append(host.current)},[]);
- const park=useCallback(()=>{currentSlot.current=null;if(host.current&&parking.current)parking.current.append(host.current)},[]);
+ const applyStarter = useCallback((active: StudioController, seed?: StudioSeed) => {
+   const supported = seed && supportedSeeds.current.includes(seed) ? seed : undefined;
+   active.reset?.(supported);
+   setStarter(active.reset ? supported : undefined);
+   return active.reset && (seed === undefined || supported === seed);
+ }, []);
+ const startFresh = useCallback((seed?: StudioSeed) => {
+   const active = controller.current;
+   if (active && !active.reset && (active.snapshot().selectedVersionId != null || inFlight.current !== null)) {
+     setError('Refresh the page to start a new chat.');
+     return;
+   }
+   inFlight.current=null;
+   setSubmitting(false);
+   setTurns([]);
+   setError('');
+   draftChoice.current={seed, explicit:true};
+   setPrompt('');
+   if (active && !applyStarter(active, seed) && seed) setPrompt(studioStarters[seed].prompt);
+ }, [applyStarter, setPrompt]);
+ const attach=useCallback((slot:HTMLElement,mode:Mode,initialSeed?:StudioSeed)=>{
+   activeMode.current=mode;
+   const active=controller.current;
+   active?.setMode(mode);
+   if(mode!=='share'&&!draftChoice.current){
+     draftChoice.current={seed:initialSeed,explicit:false};
+     if(active&&initialSeed){applyStarter(active,initialSeed);active.setPrompt(draft.current);}
+   }
+   currentSlot.current=slot;
+   if(host.current&&host.current.parentElement!==slot)slot.append(host.current);
+ },[applyStarter]);
+ const park=useCallback((slot:HTMLElement)=>{if(currentSlot.current!==slot)return;currentSlot.current=null;if(host.current&&parking.current)parking.current.append(host.current)},[]);
  const submit = useCallback(() => {
    const active = controller.current;
    const message = draft.current.trim();
-   if (!active || inFlight.current || !message) return false;
+   if (!active || inFlight.current !== null || !message) return false;
    const snapshot = active.snapshot();
    if (snapshot.phase === 'unavailable') return false;
    const instruction = [message, brandPromptSuffix(brandRef.current)].filter(Boolean).join('\n\n');
@@ -58,8 +94,8 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    }
 
    const id = nextTurn.current++;
-   const isEdit = snapshot.selectedVersionId !== null;
-   inFlight.current = true;
+   const isEdit = snapshot.selectedVersionId != null;
+   inFlight.current = id;
    setSubmitting(true);
    setError('');
    setTurns(current => [...current, {id, prompt: message}]);
@@ -79,10 +115,11 @@ export function StudioProvider({children}:{children:React.ReactNode}){
          failed: true,
          text: [composeErrorMessage(error), isEdit ? 'Your previous preview is still available.' : ''].filter(Boolean).join(' '),
        };
-     } finally {
-       inFlight.current = false;
-       setSubmitting(false);
      }
+     if (inFlight.current !== id) return;
+     inFlight.current = null;
+     setSubmitting(false);
+     if (!reply.failed) setStarter(undefined);
      setTurns(current => current.map(turn => turn.id === id ? {...turn, reply} : turn));
    }
 
@@ -91,7 +128,12 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  }, [setPrompt]);
  useEffect(()=>{
   try{const stored=JSON.parse(sessionStorage.getItem('revido-kit-draft')??'null') as {prompt?:unknown;expiresAt?:unknown}|null;if(stored&&typeof stored.prompt==='string'&&typeof stored.expiresAt==='number'&&stored.expiresAt>Date.now()){draft.current=stored.prompt;setPromptState(stored.prompt)}}catch{/* Storage is optional. */}
-  const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;const fork=()=>router.push('/build');container.addEventListener('revido:fork',fork);
+  const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;
+  const fork=()=>{
+   draftChoice.current={explicit:true};inFlight.current=null;setTurns([]);setStarter(undefined);setSubmitting(false);setError('');setPrompt('');
+   router.push('/build');
+  };
+  container.addEventListener('revido:fork',fork);
   async function init(){
    // Startup may race a local Worker restart or a briefly unavailable asset.
    // Retry boundedly; never enable generation without both ready signals.
@@ -120,7 +162,12 @@ export function StudioProvider({children}:{children:React.ReactNode}){
       unloadStudio(container);
       throw new Error('Studio unavailable');
      }
-     owned=active;controller.current=active;active.setMode(activeMode.current);active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(healthReady);return;
+     owned=active;controller.current=active;supportedSeeds.current=manifest.seedIds;active.setMode(activeMode.current);
+     const choice=draftChoice.current;
+     if(activeMode.current!=='share'&&choice&&(choice.explicit||choice.seed)){
+      if(!applyStarter(active,choice.seed)&&choice.explicit&&choice.seed&&!draft.current)setPrompt(studioStarters[choice.seed].prompt);
+     }
+     active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(healthReady);return;
     }catch{
      if(abort.signal.aborted)return;
      if(attempt===2){setError('The builder could not connect. Refresh the page to try again.');return}
@@ -129,8 +176,18 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    }
   }
   void init();return ()=>{abort.abort();container.removeEventListener('revido:fork',fork);if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
- },[router]);
- return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,setPrompt,submit,attach,park,brand,setBrand}}>{children}<div ref={parking} hidden/></Context.Provider>;
+ },[applyStarter,router,setPrompt]);
+ return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand}}>{children}<div ref={parking} hidden/></Context.Provider>;
 }
 export function useStudio(){const value=useContext(Context);if(!value)throw new Error('StudioProvider is required');return value}
-export function StudioSlot({mode}:{mode:Mode}){const ref=useRef<HTMLDivElement>(null);const {mounted,attach,park}=useStudio();useEffect(()=>{if(ref.current)attach(ref.current,mode);return park},[attach,park,mode]);return <div ref={ref} hidden={!mounted} data-studio-mode={mode}/>}
+export function StudioSlot({mode,initialSeed}:{mode:Mode;initialSeed?:StudioSeed}){
+ const ref=useRef<HTMLDivElement>(null);
+ const {mounted,attach,park}=useStudio();
+ useEffect(()=>{
+  const slot=ref.current;
+  if(!slot)return;
+  attach(slot,mode,initialSeed);
+  return ()=>park(slot);
+ },[attach,park,mode,initialSeed]);
+ return <div ref={ref} hidden={!mounted} data-studio-mode={mode}/>;
+}

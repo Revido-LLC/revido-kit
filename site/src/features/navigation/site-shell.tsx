@@ -17,6 +17,11 @@ export function SiteShell({children}:{children:React.ReactNode}) {
   const {theme,toggleTheme}=useStudio();
   const [menuOpen,setMenuOpen]=useState(false);
   const pathname=usePathname();
+  const buildingHere=pathname==='/';
+  function openBuilder() {
+    setMenuOpen(false);
+    if(buildingHere)requestAnimationFrame(()=>document.getElementById('build-prompt')?.focus());
+  }
   const navLinks=links.map(({href,label})=><Link variant="subtle" key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
   return <div className="site" data-theme={theme}>
     <header className="nav" aria-label="Revido Kit">
@@ -28,12 +33,14 @@ export function SiteShell({children}:{children:React.ReactNode}) {
           <Popover aria-label="Site menu" size="sm" placement="bottom end">
             <nav aria-label="Mobile navigation" className="mobile-navigation">
               {navLinks}
-              <Link variant="subtle" href="/build" onPress={()=>setMenuOpen(false)}>Start building</Link>
+              {buildingHere
+                ? <Button variant="ghost" onPress={openBuilder}>Start building</Button>
+                : <Link variant="subtle" href="/build" onPress={openBuilder}>Start building</Link>}
             </nav>
           </Popover>
         </PopoverTrigger>
         <Button variant="ghost" size="icon" className="theme-toggle" onPress={toggleTheme} aria-label="Toggle theme"><Icon as={theme==='light'?Moon:Sun} /></Button>
-        <Button variant="outline" className="nav-action" href="/build" aria-current={pathname==='/build'?'page':undefined} onPress={()=>setMenuOpen(false)}>Start building <Icon as={ArrowUpRight} size="sm" /></Button>
+        <Button variant="outline" className="nav-action" data-home={buildingHere||undefined} href={buildingHere?undefined:'/build'} aria-current={pathname==='/build'?'page':undefined} onPress={openBuilder}>Start building <Icon as={ArrowUpRight} size="sm" /></Button>
       </div>
     </header>
     {children}

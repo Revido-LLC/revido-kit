@@ -27,12 +27,17 @@ test('workspace examples populate the prompt and stay usable on mobile',async({p
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 
-test('sends follow-up edits to the same preview and keeps it when an edit fails', async ({page}) => {
+test('edits the homepage starter in place, preserves it on failure, and opens a fresh example', async ({page}) => {
   const code = `customElements.define('revido-studio', class extends HTMLElement {
     async mount() {
       const preview = this;
       let prompt = '', selectedVersionId = null, phase = 'idle';
       return { setMode(){}, setPrompt(value){prompt=value}, snapshot(){return {prompt,selectedVersionId,phase}},
+        reset(seed) {
+          selectedVersionId = seed ?? null;
+          phase = 'idle';
+          preview.textContent = seed === 'projects' ? 'Website launch' : seed === 'billing' ? 'Billing overview' : '';
+        },
         async submit() {
           const request = prompt;
           const previous = selectedVersionId;
@@ -60,7 +65,7 @@ test('sends follow-up edits to the same preview and keeps it when an edit fails'
     studioBuildId: buildId,
     modulePath: `/studio-assets/releases/${buildId}/entry.js`,
     integrity: 'sha256-' + createHash('sha256').update(code).digest('base64'),
-    seedIds: ['projects'],
+    seedIds: ['projects', 'billing'],
     componentSlugs: ['badge'],
   }}));
   await page.route('**/api/health', route => route.fulfill({json: {generationEnabled: true}}));
@@ -72,7 +77,7 @@ test('sends follow-up edits to the same preview and keeps it when an edit fails'
     return route.fulfill({json: {title, version: String(requests.length)}});
   });
 
-  await page.goto('/build');
+  await page.goto('/');
   const input = page.getByRole('textbox', {name: 'What page do you want to build?'});
   const log = page.getByRole('log', {name: 'Builder conversation'});
   const preview = page.getByRole('region', {name: 'Page preview'});
@@ -81,15 +86,17 @@ test('sends follow-up edits to the same preview and keeps it when an edit fails'
   const edit = 'Rename it to Launch tracking';
   const fail = 'Make another change';
 
+  await expect(preview.getByText('Website launch', {exact: true})).toBeVisible();
   await input.fill(request);
   await button.click();
-  await expect(log.getByText('Your page is ready.', {exact: false})).toBeVisible();
+  await expect(log.getByText('I updated the preview.', {exact: false})).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
   await expect(preview.getByText('Launch board', {exact: true})).toBeVisible();
   await expect(input).toHaveValue('');
 
   await input.fill(edit);
   await input.press('Enter');
-  await expect(log.getByText('I updated the preview.', {exact: false})).toBeVisible();
+  await expect(log.getByText('I updated the preview.', {exact: false})).toHaveCount(2);
   await expect(preview.getByText('Launch tracking', {exact: true})).toBeVisible();
 
   await input.fill(fail);
@@ -99,8 +106,15 @@ test('sends follow-up edits to the same preview and keeps it when an edit fails'
   await expect(log.getByText(edit, {exact: true})).toBeAttached();
   await expect(preview.getByText('Launch tracking', {exact: true})).toBeVisible();
   expect(requests).toEqual([
-    {request, previous: null},
+    {request, previous: 'projects'},
     {request: edit, previous: '1'},
     {request: fail, previous: '2'},
   ]);
+  await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('link', {name: 'Examples'}).click();
+  await page.getByRole('button', {name: 'Start with Billing overview'}).click();
+  await expect(page).toHaveURL(/\/build$/);
+  await expect(preview.getByText('Billing overview', {exact: true})).toBeVisible();
+  await expect(preview.getByText('Launch tracking', {exact: true})).toHaveCount(0);
+  await expect(log.getByText(edit, {exact: true})).toHaveCount(0);
+  await expect(input).toHaveValue('');
 });

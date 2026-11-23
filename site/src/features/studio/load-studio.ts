@@ -1,6 +1,6 @@
 import type {StudioManifest} from './contract';
 export interface StudioMountOptions {mode:'embedded'|'workspace'|'share';seedId?:string;prompt?:string}
-export interface StudioController {setMode(mode:StudioMountOptions['mode']):void;selectSeed(id:string):void;setPrompt(value:string):void;submit():Promise<void>;playRecording(id:string):void;inspect(elementId:string|null):void;snapshot():{prompt:string;selectedVersionId:string|null;phase:string};destroy():void}
+export interface StudioController {setMode(mode:StudioMountOptions['mode']):void;selectSeed(id:string):void;reset?(seedId?:string):void;setPrompt(value:string):void;submit():Promise<void>;playRecording(id:string):void;inspect(elementId:string|null):void;snapshot():{prompt:string;selectedVersionId:string|null;phase:string};destroy():void}
 type StudioElement = HTMLElement & {mount(options:StudioMountOptions):Promise<StudioController>};
 const mounts = new WeakMap<HTMLElement,Promise<StudioController>>();
 let moduleLoad: Promise<void>|undefined;

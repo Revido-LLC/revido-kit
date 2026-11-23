@@ -38,8 +38,8 @@ export default function Docs() {
         <li>In an existing project, open <code>dist/generated/llms.txt</code> and <code>dist/generated/docs/</code> inside the installed Kit package to find guidance for its exact version.</li>
       </ul>
       <h2>Compose a page</h2>
-      <p>The page composer uses Kit components and synthetic sample data. The preview is a front-end starting point; connecting it to a production backend is separate work.</p>
-      <Link href="/build">Explore the composer <Icon as={ArrowUpRight} size="sm" /></Link>
+      <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data.</p>
+      <Link href="/">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
       </Prose>
     </Card>
   </main>;

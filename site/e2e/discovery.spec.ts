@@ -43,17 +43,13 @@ test('documentation tells AI agents where to read the Kit', async ({ page }) => 
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });
-  // Kit inputs show focus with a ring rather than an outline. Enter the field
-  // with the keyboard and verify the rendered indicator, not a CSS recipe.
-  const box = page.locator('.composer');
-  const idle = await box.evaluate(el => getComputedStyle(el).boxShadow);
+  const idle = await prompt.evaluate(el => getComputedStyle(el).boxShadow);
   await page.keyboard.press('Tab');
   for (let i = 0; i < 20 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   await expect(prompt).toBeFocused();
-  // The visible focus indicator lives on the composer box (focus-within), not the borderless field.
-  const focused = await box.evaluate(el => getComputedStyle(el).boxShadow);
+  const focused = await prompt.evaluate(el => getComputedStyle(el).boxShadow);
   expect(focused).not.toBe(idle);
 });
 

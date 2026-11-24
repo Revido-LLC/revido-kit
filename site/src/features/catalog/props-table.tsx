@@ -1,6 +1,6 @@
 'use client';
 
-import {DataTable} from '@revido-llc/kit';
+import {DataTable} from '@revido/kit';
 
 export type ComponentPropRow = {id:string; name:string; type:string; defaultValue:string; description:string};
 

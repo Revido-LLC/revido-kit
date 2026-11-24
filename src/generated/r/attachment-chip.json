@@ -5,7 +5,7 @@
   "title": "AttachmentChip",
   "description": "Compact draft chips and sent file cards with type and size.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "attachment-list",
@@ -18,13 +18,13 @@
     {
       "path": "components/attachment-chip.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-chip\nimport { AttachmentChip } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/attachment-chip\nimport { AttachmentChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/attachment-chip",
-    "import": "import { AttachmentChip } from \"@revido-llc/kit\";"
+    "import": "import { AttachmentChip } from \"@revido/kit\";"
   }
 }

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyToggle } from "@revido-llc/kit";`
+- Import: `import { PropertyToggle } from "@revido/kit";`
 - Live docs: /design/components/property-toggle
 
 A bordered 28px pressed-pill toggle for an immediate record property such as Billable.
@@ -53,7 +53,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Receipt } from "lucide-react";
-import { Icon, PropertyToggle } from "@revido-llc/kit";
+import { Icon, PropertyToggle } from "@revido/kit";
 
 export default function Example() {
   const [billable, setBillable] = useState(false);
@@ -73,7 +73,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Receipt } from "lucide-react";
-import { Icon, PropertyToggle } from "@revido-llc/kit";
+import { Icon, PropertyToggle } from "@revido/kit";
 
 export default function Example() {
   const [billable, setBillable] = useState(false);
@@ -93,7 +93,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Receipt } from "lucide-react";
-import { Icon, PropertyToggle } from "@revido-llc/kit";
+import { Icon, PropertyToggle } from "@revido/kit";
 
 export default function Example() {
   const [billable, setBillable] = useState(true);
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Receipt } from "lucide-react";
-import { Icon, PropertyField, PropertyToggle } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyToggle } from "@revido/kit";
 export default function Example() {
   const [billable, setBillable] = useState(true);
   return <PropertyField label="Billing" layout="row">
@@ -130,7 +130,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
-import { PropertyToggle } from "@revido-llc/kit";
+import { PropertyToggle } from "@revido/kit";
 export default function PropertyAnatomy() {
   const [selected, setSelected] = useState(false);
   return <PropertyToggle label="Archived" isSelected={selected} onChange={setSelected} />;
@@ -153,8 +153,8 @@ export default function PropertyAnatomy() {
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`
 

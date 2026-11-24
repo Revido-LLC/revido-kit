@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Input, TextField } from "@revido-llc/kit";`
+- Import: `import { Input, TextField } from "@revido/kit";`
 - Live docs: /design/components/input
 
 Single-line text input: a native `<input>` with every input prop and `ref`,
@@ -116,8 +116,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

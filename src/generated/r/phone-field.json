@@ -5,7 +5,7 @@
   "title": "PhoneField",
   "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "text-field",
@@ -16,13 +16,13 @@
     {
       "path": "components/phone-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/phone-field\nimport { PhoneField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/phone-field\nimport { PhoneField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/phone-field",
-    "import": "import { PhoneField } from \"@revido-llc/kit\";"
+    "import": "import { PhoneField } from \"@revido/kit\";"
   }
 }

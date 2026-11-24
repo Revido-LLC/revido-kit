@@ -1,11 +1,11 @@
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import {renderAgentDocs,type AgentDocsSource} from './agent-docs';
 
 const require=createRequire(import.meta.url);
-const readKit=(path:string)=>readFileSync(require.resolve(`@revido-llc/kit/${path}`),'utf8');
+const readKit=(path:string)=>readFileSync(require.resolve(`@revido/kit/${path}`),'utf8');
 const slugs=registry.components.map(item=>item.slug);
 const real:AgentDocsSource={slugs,readComponent:slug=>readKit(`docs/${slug}.md`),readLlms:()=>readKit('llms.txt')};
 const out=renderAgentDocs(real);

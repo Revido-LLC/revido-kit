@@ -1,4 +1,4 @@
-import { kitEslint } from "@revido-llc/kit/eslint";
+import { kitEslint } from "@revido/kit/eslint";
 
 export default [
   {

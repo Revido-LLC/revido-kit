@@ -5,7 +5,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageSummary } from "@revido-llc/kit";`
+- Import: `import { PageSummary } from "@revido/kit";`
 - Live docs: /design/components/page-summary
 
 A list page's metrics in one quiet line under the `ViewToolbar` —
@@ -81,8 +81,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

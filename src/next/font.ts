@@ -6,10 +6,10 @@ import localFont from "next/font/local";
  * size-adjusted fallback metrics so text doesn't jump when it loads. Sets
  * `--font-inter`, which the Kit's `--font-sans` reads.
  *
- *   import { revidoFont } from "@revido-llc/kit/next/font";
+ *   import { revidoFont } from "@revido/kit/next/font";
  *   <html className={revidoFont.variable}>
  *
- * Its own entry on purpose — NOT re-exported from `@revido-llc/kit/next`, which is
+ * Its own entry on purpose — NOT re-exported from `@revido/kit/next`, which is
  * a "use client" module: there a server layout would receive a client
  * reference instead of the font object, and `.variable` would be undefined.
  * Works from node_modules without `transpilePackages` (Next applies the font

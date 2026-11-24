@@ -235,7 +235,7 @@ describe("address helpers (server-safe module)", () => {
     for (const file of graph) expect(sourceOf(file), file).not.toMatch(DIRECTIVE);
   });
 
-  it("are published as @revido-llc/kit/address and re-exported from the package root", () => {
+  it("are published as @revido/kit/address and re-exported from the package root", () => {
     expect(pkg.exports["./address"]).toBe("./src/components/address-fields/address-format.ts");
     expect(pkg.publishConfig.exports["./address"]).toEqual({
       types: "./dist/components/address-fields/address-format.d.ts",

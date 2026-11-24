@@ -17,7 +17,7 @@ Scorecards land in `evals/kit/results/<date>.md`.
 ## Run
 
 ```bash
-pnpm --filter @revido-llc/kit eval
+pnpm --filter @revido/kit eval
 # or: pnpm exec tsx evals/kit/run.ts --agent=claude --tasks=5
 ```
 

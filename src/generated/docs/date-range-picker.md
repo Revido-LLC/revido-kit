@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { DateRangePicker } from "@revido-llc/kit";`
+- Import: `import { DateRangePicker } from "@revido/kit";`
 - Live docs: /design/components/date-range-picker
 
 Start and end date segments in one field with a range-calendar popover.
@@ -69,7 +69,7 @@ Runnable example
 import { parseDate } from "@internationalized/date";
 import { useState } from "react";
 import { I18nProvider } from "react-aria-components";
-import { DateRangePicker, SegmentedControl } from "@revido-llc/kit";
+import { DateRangePicker, SegmentedControl } from "@revido/kit";
 
 const PERIOD = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
 const RANGE_FORMATS = [
@@ -107,8 +107,8 @@ export default function RangeFormats() {
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`
 

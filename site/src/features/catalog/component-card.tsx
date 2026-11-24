@@ -1,4 +1,4 @@
-import {Card, Link} from '@revido-llc/kit';
+import {Card, Link} from '@revido/kit';
 import {exampleLabel, type BrowseComponent} from './browse';
 import {ComponentThumbnail} from './component-thumbnail';
 

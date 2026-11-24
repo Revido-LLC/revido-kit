@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyField } from "@revido-llc/kit";`
+- Import: `import { PropertyField } from "@revido/kit";`
 - Live docs: /design/components/property-field
 
 Quiet sentence-case label and a record property control, stacked or in a row.
@@ -51,7 +51,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -73,7 +73,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -95,7 +95,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertyField, PropertySelect, personOption } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertySelect, personOption } from "@revido/kit";
 const people = [personOption({ id: "ana", name: "Ana Costa" })];
 export default function Example() {
   const [assignee, setAssignee] = useState<string | null>("ana");
@@ -112,7 +112,7 @@ Labels share one bounded column while longer values wrap with their complete tex
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";
+import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido/kit";
 export default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }
 ```
 
@@ -123,7 +123,7 @@ Shows spanning and explicit control association with PropertyField. Use it for l
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
+import { Input, PropertyField, PropertyGrid } from "@revido/kit";
 export default function Example() {
   return <PropertyGrid columns={2}>
     <PropertyField label="Reference" htmlFor="reference" span={2} labelAdornment={<span>Optional</span>}>
@@ -140,7 +140,7 @@ Static component anatomy; bind events in the consuming app.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-import { PropertyField, Input } from "@revido-llc/kit";
+import { PropertyField, Input } from "@revido/kit";
 export default function PropertyAnatomy() { return <PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>; }
 ```
 
@@ -158,8 +158,8 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`, `labelAdornment`
 

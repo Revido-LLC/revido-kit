@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Disclosure } from "@revido-llc/kit";`
+- Import: `import { Disclosure } from "@revido/kit";`
 - Live docs: /design/components/disclosure
 
 A collapsible record section with a count and independent header actions.
@@ -169,8 +169,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `actions`, `headerActions`, `emptyState`, `description`, `children`
 

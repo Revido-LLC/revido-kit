@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { EditorProvider } from "@revido-llc/kit/editor";`
+- Import: `import { EditorProvider } from "@revido/kit/editor";`
 - Live docs: /design/components/editor-provider
 
 Configure reference search, chip rendering and navigation once for an app or project.
@@ -48,7 +48,7 @@ Share one registry across a project's document and comment editors. Dedicated # 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-import { Editor, EditorComposer, EditorProvider } from "@revido-llc/kit/editor";
+import { Editor, EditorComposer, EditorProvider } from "@revido/kit/editor";
 const projectSources = [
   usersSource,
   { ...docsSource, trigger: "[[" },
@@ -92,8 +92,8 @@ const projectSources = [
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit/editor`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/editor`
 
 - Slots: `children`
 

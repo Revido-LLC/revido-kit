@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {Icon, KitProvider, Link} from '@revido-llc/kit';
+import {Icon, KitProvider, Link} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import {loadPreview} from './load-preview';
 import {revDraftSlugs} from './rev-draft-slugs';

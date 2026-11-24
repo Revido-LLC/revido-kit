@@ -5,7 +5,7 @@
   "title": "KanbanCard",
   "description": "Shared lane-card surface; app links, press handlers and drag sensors stay with the board.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "page",
@@ -17,13 +17,13 @@
     {
       "path": "components/kanban-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kanban-card\nimport { KanbanCard, KanbanCardTitle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>\n      <KanbanCardTitle>Client portal</KanbanCardTitle>\n    </KanbanCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kanban-card\nimport { KanbanCard, KanbanCardTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>\n      <KanbanCardTitle>Client portal</KanbanCardTitle>\n    </KanbanCard>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
     "docs": "/design/components/kanban-card",
-    "import": "import { KanbanCard } from \"@revido-llc/kit\";"
+    "import": "import { KanbanCard } from \"@revido/kit\";"
   }
 }

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { ChecklistProgress } from "@revido-llc/kit";`
+- Import: `import { ChecklistProgress } from "@revido/kit";`
 - Live docs: /design/components/checklist-progress
 
 Slim segmented progress for an existing header; use with getChecklistSummary(items).
@@ -65,8 +65,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

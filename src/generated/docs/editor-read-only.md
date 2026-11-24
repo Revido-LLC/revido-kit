@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { EditorReadOnly } from "@revido-llc/kit/editor";`
+- Import: `import { EditorReadOnly } from "@revido/kit/editor";`
 - Live docs: /design/components/editor-read-only
 
 Read-only canonical JSON, with Markdown fallback for records awaiting backfill. No editor engine or DOM is needed.
@@ -53,7 +53,7 @@ Runnable example
 ```tsx
 "use client";
 
-import { EditorReadOnly, type ReferenceSource } from "@revido-llc/kit/editor";
+import { EditorReadOnly, type ReferenceSource } from "@revido/kit/editor";
 
 const sources: ReferenceSource[] = [
   {
@@ -115,8 +115,8 @@ export default function DeliveryDecision() {
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit/editor`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/editor`
 
 ### Props schema
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Toaster, toast } from "@revido-llc/kit";`
+- Import: `import { Toaster, toast } from "@revido/kit";`
 - Live docs: /design/components/toaster
 
 Mount once near the app root; then call `toast("Saved")`,
@@ -86,8 +86,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

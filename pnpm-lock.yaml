@@ -188,7 +188,7 @@ importers:
 
   playground:
     dependencies:
-      '@revido-llc/kit':
+      '@revido/kit':
         specifier: workspace:*
         version: link:..
       lucide-react:
@@ -228,7 +228,7 @@ importers:
 
   site:
     dependencies:
-      '@revido-llc/kit':
+      '@revido/kit':
         specifier: workspace:*
         version: link:..
       lucide-react:

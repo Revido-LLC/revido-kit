@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from "@revido-llc/kit";
-import { createKitThemeSnapshot, createTheme } from "@revido-llc/kit/tokens";
+import { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from "@revido/kit";
+import { createKitThemeSnapshot, createTheme } from "@revido/kit/tokens";
 
 const theme = createKitThemeSnapshot(createTheme({ name: "forest", colors: { brand: "#136F53" } }), "dark");
 

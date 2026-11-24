@@ -7,7 +7,7 @@ import { Icon } from "../icon/icon";
 import type { OptionLeading } from "../option/option";
 import { PropertyValue } from "./property-value";
 
-const VALUE_IMPORT = 'import { Icon, PropertyValue } from "@revido-llc/kit";';
+const VALUE_IMPORT = 'import { Icon, PropertyValue } from "@revido/kit";';
 
 const KINDS = ["plain", "icon", "status", "priority", "avatar", "company", "color"] as const;
 const VISUALS: Record<(typeof KINDS)[number], { label: string; leading?: OptionLeading; code?: string }> = {
@@ -21,7 +21,7 @@ const VISUALS: Record<(typeof KINDS)[number], { label: string; leading?: OptionL
 };
 function valueCode(kind: string, value: string): string {
   const visual = VISUALS[kind as (typeof KINDS)[number]];
-  return `import { Clock } from "lucide-react";\nimport { Icon, PropertyValue } from "@revido-llc/kit";\n\nexport default function Example() {\n  return <PropertyValue${visual.code ? ` leading={${visual.code}}` : ""}>{${JSON.stringify(value)}}</PropertyValue>;\n}`;
+  return `import { Clock } from "lucide-react";\nimport { Icon, PropertyValue } from "@revido/kit";\n\nexport default function Example() {\n  return <PropertyValue${visual.code ? ` leading={${visual.code}}` : ""}>{${JSON.stringify(value)}}</PropertyValue>;\n}`;
 }
 
 export const { meta, examples } = defineExamples(
@@ -69,12 +69,12 @@ export default function Example() {
   return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>;
 }` },
     { name: "No value yet",
-    description: "Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <PropertyValue>—</PropertyValue>, code: `import { PropertyValue } from "@revido-llc/kit";
+    description: "Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <PropertyValue>—</PropertyValue>, code: `import { PropertyValue } from "@revido/kit";
 const actual: number | null = null;
 export default function Example() {
   return <PropertyValue>{actual ?? "—"}</PropertyValue>;
 }` },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyValue>Ada</PropertyValue>), code: "import { PropertyValue } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }" },
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyValue>Ada</PropertyValue>), code: "import { PropertyValue } from \"@revido/kit\";\nexport default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }" },
   ],
 );

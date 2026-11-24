@@ -5,7 +5,7 @@
   "title": "OverlayHost",
   "description": "Portal boundary that keeps Kit overlays inside a foreign modal's content.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "dialog",
@@ -16,13 +16,13 @@
     {
       "path": "components/overlay-host.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/overlay-host\nimport { OverlayHost, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <OverlayHost><Button>Open menu</Button></OverlayHost>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/overlay-host\nimport { OverlayHost, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OverlayHost><Button>Open menu</Button></OverlayHost>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/overlay-host",
-    "import": "import { OverlayHost } from \"@revido-llc/kit\";"
+    "import": "import { OverlayHost } from \"@revido/kit\";"
   }
 }

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatCardAction } from "@revido-llc/kit";`
+- Import: `import { StatCardAction } from "@revido/kit";`
 - Live docs: /design/components/stat-card-action
 
 Compact ghost button for a StatCard footer. Uses the same pill chrome as
@@ -72,8 +72,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

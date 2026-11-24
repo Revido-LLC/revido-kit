@@ -5,7 +5,7 @@ KitProvider and NextKitProvider accept a typed, partial `messages: KitMessages` 
 `kitMessageKeys` lists every supported source message. Keys are complete English messages (including punctuation and spaces), not translated fragments. A value is either a string with named placeholders or a function receiving string/number values; functions can use Intl.PluralRules. Interpolation is plain text and never evaluates markup or recursively expands replacement values. Keep placeholders in translated strings.
 
 ```tsx
-import { KitProvider, type KitMessages } from "@revido-llc/kit";
+import { KitProvider, type KitMessages } from "@revido/kit";
 
 const nl = {
   "Display options": "Weergaveopties",

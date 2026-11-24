@@ -5,7 +5,7 @@ fill that grows across the button while you hold.
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { HoldToConfirmButton } from "@revido-llc/kit";`
+- Import: `import { HoldToConfirmButton } from "@revido/kit";`
 - Live docs: /design/components/hold-to-confirm-button
 
 A button that only fires `onConfirm` after being pressed and held, with a
@@ -86,8 +86,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

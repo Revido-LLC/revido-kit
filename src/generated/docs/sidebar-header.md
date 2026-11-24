@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarHeader } from "@revido-llc/kit";`
+- Import: `import { SidebarHeader } from "@revido/kit";`
 - Live docs: /design/components/sidebar-header
 
 Top row (header height): logo, workspace switcher, `SidebarToggle`. Centred in the rail.
@@ -65,8 +65,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

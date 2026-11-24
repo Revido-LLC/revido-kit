@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { MessagePreview } from "@revido-llc/kit";`
+- Import: `import { MessagePreview } from "@revido/kit";`
 - Live docs: /design/components/message-preview
 
 Prepared message presentation. Consumers own provenance, pricing, drafts and every action.
@@ -76,8 +76,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `heading`, `supporting`, `details`, `actions`, `notice`, `children`
 

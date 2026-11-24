@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { ListRowButton } from "@revido-llc/kit";`
+- Import: `import { ListRowButton } from "@revido/kit";`
 - Live docs: /design/components/list-row-button
 
 An accessible list row opener with consistent wrapping and optional metadata. Separate actions belong beside it.
@@ -74,8 +74,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `description`, `meta`, `leading`, `trailing`, `supporting`
 

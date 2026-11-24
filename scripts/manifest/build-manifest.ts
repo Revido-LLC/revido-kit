@@ -227,7 +227,7 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
       const stateKeys = ["value", "selectedKey", "selectedKeys", "isOpen", "open", "isExpanded", "isSelected"].filter((key) => props.properties?.[key] && props.properties[key]!["x-kit-codec"] !== "richDoc");
       entries.push({
         name, slug: slug(name), status: entry.status === "stable" ? "stable" : "beta", category: entry.category,
-        import: entry.importPath ?? "@revido-llc/kit", description: name === entry.component ? entry.description : types.get(name)?.docs?.split(/\n\s*\n|(?<=\.)\s/)[0] ?? `${name} is a part of ${entry.component}.`,
+        import: entry.importPath ?? "@revido/kit", description: name === entry.component ? entry.description : types.get(name)?.docs?.split(/\n\s*\n|(?<=\.)\s/)[0] ?? `${name} is a part of ${entry.component}.`,
         whenToUse: name === entry.component ? entry.whenToUse : [`Use ${name} in ${entry.component}.`],
         whenNotToUse: name === entry.component ? entry.whenNotToUse : [`Use ${entry.component} for the full pattern.`],
         props: compactSchema(props),

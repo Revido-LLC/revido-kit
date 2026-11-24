@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { AlertDialog } from "@revido-llc/kit";`
+- Import: `import { AlertDialog } from "@revido/kit";`
 - Live docs: /design/components/alert-dialog
 
 Confirmation dialog (`role="alertdialog"`) for decisions that need an
@@ -148,8 +148,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `description`, `children`, `confirmLabel`, `cancelLabel`
 

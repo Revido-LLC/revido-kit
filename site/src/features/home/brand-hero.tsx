@@ -1,8 +1,8 @@
 'use client';
 
 import {useMemo, useState, type CSSProperties, type FormEvent} from 'react';
-import {Avatar, Badge, Button, Icon, Input, Label} from '@revido-llc/kit';
-import {themeVariables} from '@revido-llc/kit/tokens';
+import {Avatar, Badge, Button, Icon, Input, Label} from '@revido/kit';
+import {themeVariables} from '@revido/kit/tokens';
 import {ArrowDown, ArrowRight, ArrowUp, SlidersHorizontal} from 'lucide-react';
 import {AssistantMark} from '../brand/assistant-mark';
 import {brandDirections, defaultBrandDirection, guideForDirection, guideFromDescription, matchingBrandDirection} from '../brand/brand-directions';

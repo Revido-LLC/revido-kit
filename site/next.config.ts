@@ -22,7 +22,7 @@ const config: NextConfig = {
     NEXT_PUBLIC_KIT_DOCS_HASH: proof?.docsHash ?? '',
   },
   output: 'export',
-  transpilePackages: ['@revido-llc/kit'],
+  transpilePackages: ['@revido/kit'],
   images: { unoptimized: true },
   devIndicators: false,
   allowedDevOrigins: ['127.0.0.1'],

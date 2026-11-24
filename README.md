@@ -1,17 +1,19 @@
 # Revido Kit
 
 Accessible React components, design tokens, and light and dark themes.
-Revido Kit is available on the [public npm registry](https://www.npmjs.com/package/@revido-llc/kit) under the MIT license.
+Revido Kit is available on the [public npm registry](https://www.npmjs.com/package/@revido/kit) under the MIT license.
 
 ## Install
 
-Install version 0.14.0 from npm without registry credentials.
+Existing projects can still use the versions they pinned under `@revido-llc/kit`. To move to the new scope, update your dependency, imports, and stylesheet paths together.
+
+Install version 0.14.1 from npm without registry credentials.
 
 ```bash
-npm install --save-exact @revido-llc/kit@0.14.0
-pnpm add -E @revido-llc/kit@0.14.0
-yarn add --exact @revido-llc/kit@0.14.0
-bun add --exact @revido-llc/kit@0.14.0
+npm install --save-exact @revido/kit@0.14.1
+pnpm add -E @revido/kit@0.14.1
+yarn add --exact @revido/kit@0.14.1
+bun add --exact @revido/kit@0.14.1
 ```
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).
@@ -45,11 +47,11 @@ uses `/examples/record-drawer`. Server tools use
 
 ```css
 @import "tailwindcss";
-@import "@revido-llc/kit/css";             /* tokens (light + .dark), theme, plugins, class scanning */
-@import "@revido-llc/kit/css/fonts.css";   /* only outside Next.js — see Fonts */
+@import "@revido/kit/css";             /* tokens (light + .dark), theme, plugins, class scanning */
+@import "@revido/kit/css/fonts.css";   /* only outside Next.js — see Fonts */
 ```
 
-`@revido-llc/kit/css` brings the React Aria Tailwind variants, the animation
+`@revido/kit/css` brings the React Aria Tailwind variants, the animation
 utilities and `@source` for the Kit's own files — nothing else to configure.
 Dark mode: put `class="dark"` on `<html>`.
 
@@ -57,11 +59,11 @@ Dark mode: put `class="dark"` on `<html>`.
 
 ```tsx
 // Next.js (App Router)
-import { NextKitProvider } from "@revido-llc/kit/next";
+import { NextKitProvider } from "@revido/kit/next";
 <NextKitProvider>{children}</NextKitProvider>
 
 // Anything else
-import { KitProvider } from "@revido-llc/kit";
+import { KitProvider } from "@revido/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
 
@@ -70,7 +72,7 @@ Kit-owned copy separately with `messages`; use existing `label`, `emptyState`,
 `cancelLabel`, and similar props for app-owned labels and content:
 
 ```tsx
-import { KitProvider, type KitMessages } from "@revido-llc/kit";
+import { KitProvider, type KitMessages } from "@revido/kit";
 
 const messages = {
   "Display options": "Weergaveopties",
@@ -86,7 +88,7 @@ const messages = {
 defaults. Nested `KitProvider messages={...} motion={false}` merges overrides for a subtree.
 Message values are strings with `{name}` placeholders or functions for plural
 rules. See [LOCALIZATION.md](./LOCALIZATION.md) for every component/key and the
-existing override props, also shipped as `@revido-llc/kit/docs/localization.md`.
+existing override props, also shipped as `@revido/kit/docs/localization.md`.
 
 The provider also sets up motion: `LazyMotion` (features load after the first
 paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
@@ -136,7 +138,7 @@ pnpm add -D eslint eslint-plugin-better-tailwindcss
 
 ```js
 // eslint.config.mjs
-import { kitEslint } from "@revido-llc/kit/eslint";
+import { kitEslint } from "@revido/kit/eslint";
 export default [...kitEslint({ tailwindEntry: "src/app/globals.css", allowRawScales: ["src/charts/**"] })];
 ```
 
@@ -157,7 +159,7 @@ Options:
 
 ## For coding agents
 
-Start with `@revido-llc/kit/llms.txt` and `@revido-llc/kit/docs/<component>.md`
+Start with `@revido/kit/llms.txt` and `@revido/kit/docs/<component>.md`
 (resolved through the installed package), or the matching component Markdown at `/design`.
 When the Revido MCP gateway is connected, use `search_kit`,
 `get_kit_component`, `get_kit_tokens`, and `validate_kit_snippet` to look up
@@ -212,10 +214,10 @@ and fixed screen edges only, with a `// direction-exception: <reason>` comment.
 
 ## Compose pages from a manifest
 
-`@revido-llc/kit/compose` is optional. The core entry never imports it; ordinary
+`@revido/kit/compose` is optional. The core entry never imports it; ordinary
 specs load neither the agent runtime nor TipTap. To render editor specs, install
 the Kit's optional editor peers and register `editorComponentMap` from
-`@revido-llc/kit/compose/editor`. Its fixed lazy entries load the editor engine
+`@revido/kit/compose/editor`. Its fixed lazy entries load the editor engine
 only when an editor node renders; ordinary `/compose` consumers do not need those peers.
 Apps can extend the manifest
 and pass an explicit `components` map to register their own React components.
@@ -224,8 +226,8 @@ The map replaces the defaults; import `componentMap` from `/compose` and pass
 For editor specs, use `components={{ ...componentMap, ...editorComponentMap }}`.
 
 ```tsx
-import { manifest } from "@revido-llc/kit/manifest";
-import { KitRenderer, validateSpec } from "@revido-llc/kit/compose";
+import { manifest } from "@revido/kit/manifest";
+import { KitRenderer, validateSpec } from "@revido/kit/compose";
 
 const spec = {
   kitVersion: manifest.kitVersion, schemaVersion: 1 as const, root: "badge",
@@ -254,7 +256,7 @@ applies, including proposal defaults and the destructive-action approval floor.
 The renderer alone performs no writes and installs no agent runtime.
 
 ```ts
-import { composePage } from "@revido-llc/kit/compose";
+import { composePage } from "@revido/kit/compose";
 
 const result = await composePage({
   manifest, candidates: manifest.components.flatMap((component) => component.candidates),
@@ -290,7 +292,7 @@ ERP product screens do not use composition.
 
 | Family | Used for | Where it comes from |
 |---|---|---|
-| **Inter 4.1** (variable 100–900 + italic) | All UI text | Shipped in `@revido-llc/kit/fonts` (upstream rsms/inter, SIL OFL 1.1) |
+| **Inter 4.1** (variable 100–900 + italic) | All UI text | Shipped in `@revido/kit/fonts` (upstream rsms/inter, SIL OFL 1.1) |
 | **System monospace** | Code blocks only | SF Mono / Menlo / Consolas — nothing to load |
 
 The Revido look uses two Inter features, `cv11` (single-storey a) and `ss01`
@@ -301,7 +303,7 @@ and Fontsource builds of Inter **drop** these — use the files in the Kit.
 
 ```tsx
 // app/layout.tsx
-import { revidoFont } from "@revido-llc/kit/next/font";
+import { revidoFont } from "@revido/kit/next/font";
 
 export default function RootLayout({ children }) {
   return <html className={revidoFont.variable}>…</html>;
@@ -309,16 +311,16 @@ export default function RootLayout({ children }) {
 ```
 
 Skip `fonts.css` on Next.js. `revidoFont` lives in its own entry on purpose:
-`@revido-llc/kit/next` is a `"use client"` module, and re-exported from there a
+`@revido/kit/next` is a `"use client"` module, and re-exported from there a
 server layout would get a client reference with no `.variable`.
 
-**Vite, Remix, Astro, …** — `@import "@revido-llc/kit/css/fonts.css"` registers
+**Vite, Remix, Astro, …** — `@import "@revido/kit/css/fonts.css"` registers
 `"Inter Variable"` with `@font-face`; the bundler copies the woff2 files.
 
 **A client's own typeface** — load it your usual way, then theme the Kit:
 
 ```ts
-import { createTheme } from "@revido-llc/kit/tokens";
+import { createTheme } from "@revido/kit/tokens";
 
 createTheme({
   name: "acme",
@@ -348,8 +350,8 @@ Use a theme snapshot when a preview, embedded app, or downloadable project
 needs to keep its theme across portalled overlays:
 
 ```tsx
-import { KitThemeScope } from "@revido-llc/kit";
-import { createKitThemeSnapshot, createTheme } from "@revido-llc/kit/tokens";
+import { KitThemeScope } from "@revido/kit";
+import { createKitThemeSnapshot, createTheme } from "@revido/kit/tokens";
 
 const theme = createKitThemeSnapshot(
   createTheme({ name: "acme", colors: { brand: "#16A34A" } }),
@@ -364,7 +366,7 @@ downloaded app.
 
 ## Utilities
 
-`@revido-llc/kit/css` adds two Tailwind classes:
+`@revido/kit/css` adds two Tailwind classes:
 
 | Class | Use for |
 |---|---|
@@ -373,7 +375,7 @@ downloaded app.
 
 ## Developing the Kit
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido-llc/kit dev`
+See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido/kit dev`
 regenerates token CSS on save; `build` regenerates tokens and docs;
 `build:package` builds `dist/` (what `pnpm pack` ships) and `smoke` proves the
 packed tarball in fresh Next.js and Vite apps.
@@ -410,7 +412,7 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 
 `PhoneField` pairs a searchable dialling code picker (`+31`, with the country name in the list) with a national number input that formats as you type (`06 12345678` in NL). Its value is E.164 (`+31612345678`) or `""`; pasting `+44 20 7946 0958` or `0031 6 …` switches the country. `defaultCountry` (default `NL`), `countries` and `preferredCountries` shape the list, and the field shows an error after it is left or its form is submitted when the number isn't a real number for its country. Error texts and the picker's name come from the message catalog (`Country code: {country} (+{code})`, `Enter a phone number.`, `Enter a valid phone number.`) or `errorMessage`.
 
-Validate on the server with the same rules, without React: `import { isValidPhoneNumber, parsePhoneNumber } from "@revido-llc/kit/phone"`. Both use `libphonenumber-js` full metadata, which rejects unallocated ranges rather than only checking length (about 56 kB gzip, loaded only when PhoneField or `/phone` is imported).
+Validate on the server with the same rules, without React: `import { isValidPhoneNumber, parsePhoneNumber } from "@revido/kit/phone"`. Both use `libphonenumber-js` full metadata, which rejects unallocated ranges rather than only checking length (about 56 kB gzip, loaded only when PhoneField or `/phone` is imported).
 
 ## Addresses
 
@@ -418,4 +420,4 @@ Validate on the server with the same rules, without React: `import { isValidPhon
 
 Apps shape it without restyling: `addressLines` (1–3 street lines; `addressLine2` stays a shorthand), `fields` (per-field `maxLength`, `required` and `hidden`, e.g. a carrier's 35-character label limit, failing validation with `tooLong`), `optionalFields="hide"`, `stateValue` (store a listed state as its `key`, `isoCode` or `name`), `stateList={false}` (free-text state), `countryPosition` (`start`, `end` or `none`) and `leading` / `trailing` / `before` / `after` for app fields around and between the address rows.
 
-Use the same rules without React: `import { addressFormatFor, validateAddress, validatePostcode, formatAddressLines, normalizeAddress } from "@revido-llc/kit/address"`. Pass the same options (`addressLines`, `fields`, `stateValue` …) so the server checks exactly what the form checked; `normalizeAddress` trims and rewrites the state before saving. The layout and rules come from a trimmed snapshot of Google's Address Data Service (libaddressinput metadata, the data behind Chrome and Android address forms; CC BY 4.0, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), bundled offline (about 26 kB gzip, loaded only when AddressFields or `/address` is imported). `pnpm build:address-data` refreshes it.
+Use the same rules without React: `import { addressFormatFor, validateAddress, validatePostcode, formatAddressLines, normalizeAddress } from "@revido/kit/address"`. Pass the same options (`addressLines`, `fields`, `stateValue` …) so the server checks exactly what the form checked; `normalizeAddress` trims and rewrites the state before saving. The layout and rules come from a trimmed snapshot of Google's Address Data Service (libaddressinput metadata, the data behind Chrome and Android address forms; CC BY 4.0, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), bundled offline (about 26 kB gzip, loaded only when AddressFields or `/address` is imported). `pnpm build:address-data` refreshes it.

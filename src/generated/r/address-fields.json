@@ -5,7 +5,7 @@
   "title": "AddressFields",
   "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "text-field",
@@ -17,13 +17,13 @@
     {
       "path": "components/address-fields.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/address-fields\nimport { AddressFields } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/address-fields\nimport { AddressFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/address-fields",
-    "import": "import { AddressFields } from \"@revido-llc/kit\";"
+    "import": "import { AddressFields } from \"@revido/kit\";"
   }
 }

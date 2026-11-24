@@ -28,10 +28,10 @@ export function buildAgentPrompt(input: AgentPromptInput): string {
     '',
     'Setup (skip anything already done):',
     input.version
-      ? `1. npm install --save-exact @revido-llc/kit@${input.version}   (React 19, Tailwind CSS v4, lucide-react and motion are peer dependencies)`
+      ? `1. npm install --save-exact @revido/kit@${input.version}   (React 19, Tailwind CSS v4, lucide-react and motion are peer dependencies)`
       : '1. This catalog is a development preview. Use your installed Kit version and verify API availability against its docs, or use a local Kit build from this preview.',
-    '2. In the global stylesheet: @import "tailwindcss"; then @import "@revido-llc/kit/css";',
-    '3. Wrap the app in <KitProvider> from "@revido-llc/kit" (Next.js App Router: <NextKitProvider> from "@revido-llc/kit/next").',
+    '2. In the global stylesheet: @import "tailwindcss"; then @import "@revido/kit/css";',
+    '3. Wrap the app in <KitProvider> from "@revido/kit" (Next.js App Router: <NextKitProvider> from "@revido/kit/next").',
     '',
     ...(code?.includes('from "@internationalized/date"') ? ['Install @internationalized/date as a direct dependency.', ''] : []),
     ...(code?.includes('from "react-aria-components"') ? ['Install react-aria-components as a direct dependency at the version your Kit uses.', ''] : []),

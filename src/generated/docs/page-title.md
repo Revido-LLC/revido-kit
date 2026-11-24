@@ -6,7 +6,7 @@ renders nothing — for record pages whose body shows its own record heading
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageTitle } from "@revido-llc/kit";`
+- Import: `import { PageTitle } from "@revido/kit";`
 - Live docs: /design/components/page-title
 
 Names the page in the `PageBar` (title, count, accessory, ancestors) and
@@ -65,8 +65,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `accessory`
 

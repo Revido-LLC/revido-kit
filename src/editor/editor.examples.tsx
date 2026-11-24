@@ -281,7 +281,7 @@ const editorExamples = defineExamples(
       "Profiles govern initial/controlled content, menus, shortcuts, rules and paste. A pasted fragment with unsupported content degrades entirely to plain text; text style and alignment the profile does not allow are stripped instead, keeping the rest of the paste. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.",
       "Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).",
       "Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.",
-      "Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.",
+      "Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.",
       "Call fromHtml inside try/catch: it throws a RangeError for input over 1,000,000 characters, nesting deeper than 100 elements, or HTML whose document would fail validateRichDoc (over 100,000 nodes or 1,000,000 bytes of JSON). Links beyond 200 keep their text. It is a small subset reader, not a browser parser: do not use it as a server-side gate for untrusted HTML; validate with validateRichDoc.",
       "Text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. Without a profile the full schema applies and text style is kept; profile=email keeps it and adds font, size, text colour and highlight toolbar controls; WhatsApp and custom profiles that do not list textStyle strip pasted styles and keep the rest of the paste. Paste follows the browser and TipTap (span styles and <font> attributes, nested spans merged); fromHtml reads the styles of inline elements. Safe values are normalized (named colours to hex, sizes clamped to 8–72 px/pt, unsafe font names left out); validateRichDoc accepts only canonical values. safeTextColor, safeFontSize, safeFontFamily and FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS come from /editor/codec; setTextStyle sets or clears (null) values.",
       "WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.",
@@ -290,7 +290,7 @@ const editorExamples = defineExamples(
       "Paste, drop or pick inline images with onUploadImage; paste YouTube, Vimeo or Loom URLs on their own line, or use /video and onUploadVideo.",
       "Upload callbacks receive file and { onProgress } and return { src, displaySrc?, alt?, width?, height? } or null. src is a durable token-free path; displaySrc is a session-only preview.",
       "Private media uses resolveMediaSrc on EditorProvider, Editor or EditorReadOnly; JSON and Markdown keep the storage path. MCP consumers resolve paths through their own storage.",
-      "Import from @revido-llc/kit/editor and install its optional TipTap 3.30.5 peers.",
+      "Import from @revido/kit/editor and install its optional TipTap 3.30.5 peers.",
     ],
     whenNotToUse: [
       "Single-line names (TextField or EditableTitle).",
@@ -328,7 +328,7 @@ const editorExamples = defineExamples(
       <PlaygroundExample variant={variant as "inline" | "document" | "composer"} readOnly={readOnly} />
     ),
     playgroundCode: ({ variant, readOnly }) =>
-      `import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst sources: ReferenceSource[] = [usersSource, docsSource, issuesSource, projectsSource];\n<Editor aria-label="Description" sources={sources} variant="${variant}"${readOnly ? " readOnly" : ""} onUploadImage={uploadImage} onUploadVideo={uploadVideo} />`,
+      `import { Editor, type ReferenceSource } from "@revido/kit/editor";\nconst sources: ReferenceSource[] = [usersSource, docsSource, issuesSource, projectsSource];\n<Editor aria-label="Description" sources={sources} variant="${variant}"${readOnly ? " readOnly" : ""} onUploadImage={uploadImage} onUploadVideo={uploadVideo} />`,
   },
   [
     {
@@ -336,7 +336,7 @@ const editorExamples = defineExamples(
       description: "Edit a Markdown document with task items and a formatting menu.",
       recipeFile: "editor.recipe.tsx",
       render: () => <DeliveryBrief />,
-      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Delivery brief" defaultMarkdown="Review the delivery plan." />',
+      code: 'import { Editor } from "@revido/kit/editor";\n<Editor aria-label="Delivery brief" defaultMarkdown="Review the delivery plan." />',
     },
     {
       name: "Descriptions and documents",
@@ -352,7 +352,7 @@ const editorExamples = defineExamples(
           />
         </div>
       ),
-      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />',
+      code: 'import { Editor } from "@revido/kit/editor";\n<Editor aria-label="Description" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />',
     },
     {
       name: "References",
@@ -363,7 +363,7 @@ const editorExamples = defineExamples(
           <Editor aria-label="Reference example" sources={allSources} placeholder="Type @ to search People, Docs, Issues and Projects" />
         </div>
       ),
-      code: 'import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst usersSource: ReferenceSource = {\n  id: "user", label: "People",\n  search: (query, { signal }) => api.searchPeople(query, { signal }),\n  renderItem: (item) => <PersonRow person={item} />,\n  renderChip: (item) => <PersonChip name={item.label} />,\n  href: (item) => `/people/${item.id}`,\n};\n<Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />',
+      code: 'import { Editor, type ReferenceSource } from "@revido/kit/editor";\nconst usersSource: ReferenceSource = {\n  id: "user", label: "People",\n  search: (query, { signal }) => api.searchPeople(query, { signal }),\n  renderItem: (item) => <PersonRow person={item} />,\n  renderChip: (item) => <PersonChip name={item.label} />,\n  href: (item) => `/people/${item.id}`,\n};\n<Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />',
     },
     {
       name: "Composer triggers",
@@ -388,7 +388,7 @@ const editorExamples = defineExamples(
         "$": { label: "Agents", loadingLabel: "Loading agents…", errorLabel: "Couldn't load agents. Try again." },
         "/": { label: "Skills", loadingLabel: "Loading skills…", errorLabel: "Couldn't load skills. Try again.", footer: <div className="px-2 py-1 text-xs text-foreground-tertiary">To format, select text.</div> },
       }} />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />',
     },
     {
       name: "Per-project setup",
@@ -401,7 +401,7 @@ const editorExamples = defineExamples(
           </div>
         </EditorProvider>
       ),
-      code: 'import { Editor, EditorComposer, EditorProvider } from "@revido-llc/kit/editor";\nconst projectSources = [\n  usersSource,\n  { ...docsSource, trigger: "[[" },\n  { ...issuesSource, trigger: "#" },\n  projectsSource,\n];\n<EditorProvider sources={projectSources}>\n  <Editor aria-label="Project document" value={document} />\n  <EditorComposer aria-label="Comment" value={draft} onSubmit={send} />\n</EditorProvider>',
+      code: 'import { Editor, EditorComposer, EditorProvider } from "@revido/kit/editor";\nconst projectSources = [\n  usersSource,\n  { ...docsSource, trigger: "[[" },\n  { ...issuesSource, trigger: "#" },\n  projectsSource,\n];\n<EditorProvider sources={projectSources}>\n  <Editor aria-label="Project document" value={document} />\n  <EditorComposer aria-label="Comment" value={draft} onSubmit={send} />\n</EditorProvider>',
     },
     {
       name: "Inline images",
@@ -413,19 +413,19 @@ const editorExamples = defineExamples(
           defaultMarkdown={`Paste or drop an image here, or type /image to choose one.\n\n![Workspace inspiration](${imageUrl})`}
         />
       ),
-      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n  const image = await storage.uploadImage(file, { onProgress });\n  return { src: image.url, alt: file.name, width: image.width, height: image.height };\n}} />',
+      code: 'import { Editor } from "@revido/kit/editor";\n<Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n  const image = await storage.uploadImage(file, { onProgress });\n  return { src: image.url, alt: file.name, width: image.width, height: image.height };\n}} />',
     },
     {
       name: "Private media",
       description: "The document keeps a durable storage path. This demo denies access and shows the neutral placeholder; your app resolves authorized paths to signed display URLs.",
       render: () => <EditorProvider resolveMediaSrc={() => null}><EditorReadOnly markdown="![Private screenshot](attachments/org/asset/shot.png)" /></EditorProvider>,
-      code: 'import { Editor, EditorProvider } from "@revido-llc/kit/editor";\n<EditorProvider resolveMediaSrc={(src, { kind, signal }) => storage.signAuthorizedMedia(src, { kind, signal })}>\n  <Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n    const media = await storage.uploadImage(file, { onProgress });\n    return { src: media.path, displaySrc: media.signedUrl, alt: file.name };\n  }} />\n</EditorProvider>\n// Signed display URLs stay in the session; JSON and Markdown retain media.path.',
+      code: 'import { Editor, EditorProvider } from "@revido/kit/editor";\n<EditorProvider resolveMediaSrc={(src, { kind, signal }) => storage.signAuthorizedMedia(src, { kind, signal })}>\n  <Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n    const media = await storage.uploadImage(file, { onProgress });\n    return { src: media.path, displaySrc: media.signedUrl, alt: file.name };\n  }} />\n</EditorProvider>\n// Signed display URLs stay in the session; JSON and Markdown retain media.path.',
     },
     {
       name: "Image upload failure and retry",
       description: "The demo fails each file's first attempt. Its inline Retry reuses the file; Remove discards the placeholder.",
       render: () => <ImageRetryExample />,
-      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n  // Throw on failure; the editor keeps the file for Retry and Remove.\n  return storage.uploadImage(file, { onProgress });\n}} />',
+      code: 'import { Editor } from "@revido/kit/editor";\n<Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n  // Throw on failure; the editor keeps the file for Retry and Remove.\n  return storage.uploadImage(file, { onProgress });\n}} />',
     },
     {
       name: "Video embeds and upload",
@@ -440,87 +440,87 @@ const editorExamples = defineExamples(
           <Editor aria-label="Video upload example" onUploadVideo={uploadDemoVideo} placeholder="Paste a video URL on a new line, or type /video" />
         </div>
       ),
-      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" onUploadVideo={async (file, { onProgress }) => {\n  const video = await storage.uploadVideo(file, { onProgress });\n  return { src: video.url, alt: file.name };\n}} />\n// JSON stores video nodes; derived Markdown uses a fenced video directive\n// containing JSON attributes so agent edits round-trip hosted and uploaded videos.',
+      code: 'import { Editor } from "@revido/kit/editor";\n<Editor aria-label="Description" onUploadVideo={async (file, { onProgress }) => {\n  const video = await storage.uploadVideo(file, { onProgress });\n  return { src: video.url, alt: file.name };\n}} />\n// JSON stores video nodes; derived Markdown uses a fenced video directive\n// containing JSON attributes so agent edits round-trip hosted and uploaded videos.',
     },
     {
       name: "Comment composer",
       description: "Shows comment composer with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <CommentExample />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />',
     },
     {
       name: "Chat composer with model and context",
       description: "A calm empty composer with model selection and a context ring in its toolbar.",
       render: () => <ChatComposerExample />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\nimport { ModelPicker, ContextMeter } from "@revido-llc/kit";\n<EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\nimport { ModelPicker, ContextMeter } from "@revido/kit";\n<EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />',
     },
     {
       name: "Raised page composer",
       description: "A page-level composer with a Kit card shadow and a built-in send action.",
       render: () => <EditorComposer size="default" elevation="raised" aria-label="Message" defaultMarkdown="Ready to send." sendAction={{ onPress: () => {} }} />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />',
     },
     {
       name: "Composer with attachments",
       description: "The file picker and queued PDF stay with an empty message and keep send available.",
       render: () => <EditorComposer size="compact" aria-label="Message" attachments={{ items: [{ id: "report", name: "report.pdf", type: "application/pdf", size: 12288 }], onRemove: () => {} }} attachAction={{ onFiles: () => {}, accept: ".pdf,.docx,.xlsx,.csv,.txt,.md", multiple: true }} sendAction={{ onPress: () => {} }} />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Message" attachments={{ items: files, onRemove: removeFile, onRetry: retryFile }} attachAction={{ onFiles: addFiles, multiple: true }} sendAction={{ onPress: send }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Message" attachments={{ items: files, onRemove: removeFile, onRetry: retryFile }} attachAction={{ onFiles: addFiles, multiple: true }} sendAction={{ onPress: send }} />',
     },
     {
       name: "Compact record comment",
       description: "Rest, focus, retained draft and dark states in a compact side panel shell.",
       render: () => <CompactCommentStates />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />',
     },
     {
       name: "Composer with stop",
       description: "While a response is running the send button becomes a stop button.",
       render: () => <EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />',
     },
     {
       name: "Read-only with identity links and anchors",
       description: "Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.",
       recipeFile: "editor-read-only.recipe.tsx",
       render: () => <DeliveryDecision />,
-      code: 'import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";\nconst sources = [{\n  id: "user", label: "People", search: async () => [],\n  renderPreview: ({ label }) => <strong>{label}</strong>,\n}];\n<EditorProvider sources={sources}>\n  <EditorReadOnly markdown="@[Ana Torres](user:ana) approved the brief." />\n</EditorProvider>',
+      code: 'import { EditorProvider, EditorReadOnly } from "@revido/kit/editor";\nconst sources = [{\n  id: "user", label: "People", search: async () => [],\n  renderPreview: ({ label }) => <strong>{label}</strong>,\n}];\n<EditorProvider sources={sources}>\n  <EditorReadOnly markdown="@[Ana Torres](user:ana) approved the brief." />\n</EditorProvider>',
     },
     {
       name: "Email reply with fixed toolbar",
       description: "Email controls and paragraph alignment, a focus ref and Cmd/Ctrl+Enter submission. The preview is the sanitized transport HTML.",
       render: () => <ChannelReplyExample email />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\nimport { toHtml, fromHtml, fromMarkdown } from "@revido-llc/kit/editor/codec";\n<EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;\n// Restore a received message; fromHtml throws a RangeError for input over its limits.\nlet restored;\ntry { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\nimport { toHtml, fromHtml, fromMarkdown } from "@revido/kit/editor/codec";\n<EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;\n// Restore a received message; fromHtml throws a RangeError for input over its limits.\nlet restored;\ntry { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }',
     },
     {
       name: "WhatsApp reply with literal typing",
       description: "Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.",
       render: () => <ChannelReplyExample />,
-      code: 'import { EditorComposer, type EditorHandle } from "@revido-llc/kit/editor";\nimport { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido-llc/kit/editor/codec";\nconst editor = useRef<EditorHandle>(null);\n<EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;\n// Restore transport markup with fromWhatsAppMarkup(text).',
+      code: 'import { EditorComposer, type EditorHandle } from "@revido/kit/editor";\nimport { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido/kit/editor/codec";\nconst editor = useRef<EditorHandle>(null);\n<EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;\n// Restore transport markup with fromWhatsAppMarkup(text).',
     },
     {
       name: "Portable description",
       description: "A literal Markdown seed composes without application callbacks or reference sources.",
       render: () => <Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />,
-      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />',
+      code: 'import { Editor } from "@revido/kit/editor";\n<Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />',
     },
     {
       name: "Composer with mentions",
       description: "Type a comment and use @ to mention people or link records. Send runs a local example action.",
       recipeFile: "editor-composer.recipe.tsx",
       render: () => <ProjectComment />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Project comment" sources={projectSources} submitShortcut="mod-enter" onSubmit={send} sendAction={{ onPress: send }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Project comment" sources={projectSources} submitShortcut="mod-enter" onSubmit={send} sendAction={{ onPress: send }} />',
     },
     {
       name: "Portable composer",
       description: "Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />',
     },
     {
       name: "Portable read-only document",
       description: "Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />,
-      code: 'import { EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />',
+      code: 'import { EditorReadOnly } from "@revido/kit/editor";\n<EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />',
     },
   ]
 );

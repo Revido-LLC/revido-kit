@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatUnreadDivider } from "@revido-llc/kit";`
+- Import: `import { ChatUnreadDivider } from "@revido/kit";`
 - Live docs: /design/components/chat-unread-divider
 
 Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling.
@@ -68,8 +68,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

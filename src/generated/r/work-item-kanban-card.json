@@ -5,7 +5,7 @@
   "title": "WorkItemKanbanCard",
   "description": "The standard work-item card: id + menu, title, priority + tags, client, SP, avatar.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "page",
@@ -17,13 +17,13 @@
     {
       "path": "components/work-item-kanban-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/work-item-kanban-card\nimport { WorkItemKanbanCard, Page, KanbanBoard, KanbanColumn } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Page bleed fill>\n      <KanbanBoard aria-label=\"Project delivery\">\n        <KanbanColumn name=\"Todo\" count={items.length} addAction={{ label: \"Add to Todo\", onPress: addItem }}>\n          {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}\n        </KanbanColumn>\n      </KanbanBoard>\n    </Page>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/work-item-kanban-card\nimport { WorkItemKanbanCard, Page, KanbanBoard, KanbanColumn } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Page bleed fill>\n      <KanbanBoard aria-label=\"Project delivery\">\n        <KanbanColumn name=\"Todo\" count={items.length} addAction={{ label: \"Add to Todo\", onPress: addItem }}>\n          {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}\n        </KanbanColumn>\n      </KanbanBoard>\n    </Page>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
     "docs": "/design/components/work-item-kanban-card",
-    "import": "import { WorkItemKanbanCard } from \"@revido-llc/kit\";"
+    "import": "import { WorkItemKanbanCard } from \"@revido/kit\";"
   }
 }

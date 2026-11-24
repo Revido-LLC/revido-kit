@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { AuthLayout } from "@revido-llc/kit";`
+- Import: `import { AuthLayout } from "@revido/kit";`
 - Live docs: /design/components/auth-layout
 
 Responsive frame for sign-in, recovery and workspace setup outside an app
@@ -85,8 +85,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `eyebrow`, `description`, `header`, `aside`, `footer`, `children`
 

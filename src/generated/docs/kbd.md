@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Kbd, KbdGroup } from "@revido-llc/kit";`
+- Import: `import { Kbd, KbdGroup } from "@revido/kit";`
 - Live docs: /design/components/kbd
 
 A single keycap (`<kbd>`): 11px medium text on a sunken, bordered chip.
@@ -80,8 +80,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

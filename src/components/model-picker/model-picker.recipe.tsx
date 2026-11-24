@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Card, ModelPicker, type ModelOption } from "@revido-llc/kit";
+import { Card, ModelPicker, type ModelOption } from "@revido/kit";
 
 export const models: ModelOption[] = [
   { id: "sonnet", label: "Claude Sonnet 5 (2026-11)", shortLabel: "Claude Sonnet 5", vendor: "Anthropic", description: "Balanced speed and depth", contextLength: 200000, pricing: { inputPerMillion: 3, outputPerMillion: 15 } },

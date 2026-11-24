@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { InlineStatus } from "@revido-llc/kit";`
+- Import: `import { InlineStatus } from "@revido/kit";`
 - Live docs: /design/components/inline-status
 
 Small tone-and-icon text without badge chrome, for Meter captions and rail
@@ -73,8 +73,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

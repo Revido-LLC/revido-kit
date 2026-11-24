@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { AttachmentCard } from "@revido-llc/kit";`
+- Import: `import { AttachmentCard } from "@revido/kit";`
 - Live docs: /design/components/attachment-card
 
 A sent file card or image thumbnail. Use below message text; draft uploads use AttachmentChip.
@@ -104,8 +104,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

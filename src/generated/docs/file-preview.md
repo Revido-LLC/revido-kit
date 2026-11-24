@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { FilePreview } from "@revido-llc/kit";`
+- Import: `import { FilePreview } from "@revido/kit";`
 - Live docs: /design/components/file-preview
 
 In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser
@@ -97,8 +97,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `fallback`
 

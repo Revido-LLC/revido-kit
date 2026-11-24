@@ -5,7 +5,7 @@
   "title": "PeekClose",
   "description": "PeekClose is a part of Peek.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "sheet",
@@ -17,13 +17,13 @@
     {
       "path": "components/peek-close.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/peek-close\nimport { PeekClose, Peek, PeekHeader, EditableTitle, PeekBody } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-close\nimport { PeekClose, Peek, PeekHeader, EditableTitle, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/peek-close",
-    "import": "import { PeekClose } from \"@revido-llc/kit\";"
+    "import": "import { PeekClose } from \"@revido/kit\";"
   }
 }

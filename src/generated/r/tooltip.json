@@ -5,7 +5,7 @@
   "title": "Tooltip",
   "description": "Short hint for an icon-only control, optionally with its keyboard shortcut.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "kbd",
@@ -16,13 +16,13 @@
     {
       "path": "components/tooltip.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tooltip\nimport { Tooltip, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Tooltip content=\"Search\" shortcut={[\"⌘\", \"K\"]}>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\"><Search /></Button>\n    </Tooltip>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/tooltip\nimport { Tooltip, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Tooltip content=\"Search\" shortcut={[\"⌘\", \"K\"]}>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\"><Search /></Button>\n    </Tooltip>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/tooltip",
-    "import": "import { Tooltip } from \"@revido-llc/kit\";"
+    "import": "import { Tooltip } from \"@revido/kit\";"
   }
 }

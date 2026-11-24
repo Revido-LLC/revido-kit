@@ -5,7 +5,7 @@
   "title": "Avatar",
   "description": "Picture of a person (circle) or company (rounded square) with an initials fallback.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "badge"
@@ -14,13 +14,13 @@
     {
       "path": "components/avatar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/avatar\nimport { Avatar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name=\"Ada Lovelace\" size=\"md\" />\n    <Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/avatar\nimport { Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name=\"Ada Lovelace\" size=\"md\" />\n    <Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/avatar",
-    "import": "import { Avatar } from \"@revido-llc/kit\";"
+    "import": "import { Avatar } from \"@revido/kit\";"
   }
 }

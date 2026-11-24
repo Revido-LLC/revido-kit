@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { ListRowGroup } from "@revido-llc/kit";`
+- Import: `import { ListRowGroup } from "@revido/kit";`
 - Live docs: /design/components/list-row-group
 
 Visual group heading above a block of `ListRow`s. Not a RAC section —
@@ -67,8 +67,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `children`
 

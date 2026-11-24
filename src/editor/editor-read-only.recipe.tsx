@@ -1,6 +1,6 @@
 "use client";
 
-import { EditorReadOnly, type ReferenceSource } from "@revido-llc/kit/editor";
+import { EditorReadOnly, type ReferenceSource } from "@revido/kit/editor";
 
 const sources: ReferenceSource[] = [
   {

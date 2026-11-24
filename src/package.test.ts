@@ -163,7 +163,7 @@ describe("kitEslint", () => {
   });
 
   describe("no-kit-restyle", () => {
-    const DEFAULT_SOURCES = ["@revido-llc/kit", "@revido-llc/kit/next"];
+    const DEFAULT_SOURCES = ["@revido/kit", "@revido/kit/next"];
 
     it("enables the rule as a warning by default, with no strict entry", () => {
       const rules = kitEslint()[0]!.rules;
@@ -221,7 +221,7 @@ describe("kitEslint", () => {
           },
         ],
       });
-      const code = 'import { Label } from "@revido-llc/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
+      const code = 'import { Label } from "@revido/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
       expect(hits).toHaveLength(1);
@@ -243,7 +243,7 @@ describe("kitEslint", () => {
         ],
       });
       const code =
-        'import { Card, Label } from "@revido-llc/kit";\nexport const x = <div><Card className="p-4" /><Label className="text-muted-foreground" /></div>;\n';
+        'import { Card, Label } from "@revido/kit";\nexport const x = <div><Card className="p-4" /><Label className="text-muted-foreground" /></div>;\n';
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const msgs = result!.messages.filter((m) => m.ruleId?.startsWith("revido-kit/"));
       expect(msgs.map((m) => [m.ruleId, m.severity])).toEqual([
@@ -268,7 +268,7 @@ describe("kitEslint", () => {
           },
         ],
       });
-      const code = 'import { Label } from "@revido-llc/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
+      const code = 'import { Label } from "@revido/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
       expect(hits.map((m) => m.severity)).toEqual([2]);

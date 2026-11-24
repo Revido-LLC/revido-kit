@@ -5,7 +5,7 @@
   "title": "TabPanel",
   "description": "Content for the `Tab` with the same `id`.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "segmented-control",
@@ -16,13 +16,13 @@
     {
       "path": "components/tab-panel.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tab-panel\nimport { TabPanel, Tabs, TabList, Tab } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Tabs defaultSelectedKey=\"month-close\">\n      <TabList aria-label=\"Finance sections\">\n        <Tab id=\"summary\">Summary</Tab>\n        <Tab id=\"month-close\">Month close</Tab>\n      </TabList>\n      <TabPanel id=\"summary\">Finance summary.</TabPanel>\n      <TabPanel id=\"month-close\">\n        <Tabs variant=\"secondary\" defaultSelectedKey=\"september\">\n          <TabList aria-label=\"Month close period\">\n            <Tab id=\"september\">September</Tab>\n            <Tab id=\"october\">October</Tab>\n          </TabList>\n          <TabPanel id=\"september\">September close.</TabPanel>\n          <TabPanel id=\"october\">October close.</TabPanel>\n        </Tabs>\n      </TabPanel>\n    </Tabs>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/tab-panel\nimport { TabPanel, Tabs, TabList, Tab } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Tabs defaultSelectedKey=\"month-close\">\n      <TabList aria-label=\"Finance sections\">\n        <Tab id=\"summary\">Summary</Tab>\n        <Tab id=\"month-close\">Month close</Tab>\n      </TabList>\n      <TabPanel id=\"summary\">Finance summary.</TabPanel>\n      <TabPanel id=\"month-close\">\n        <Tabs variant=\"secondary\" defaultSelectedKey=\"september\">\n          <TabList aria-label=\"Month close period\">\n            <Tab id=\"september\">September</Tab>\n            <Tab id=\"october\">October</Tab>\n          </TabList>\n          <TabPanel id=\"september\">September close.</TabPanel>\n          <TabPanel id=\"october\">October close.</TabPanel>\n        </Tabs>\n      </TabPanel>\n    </Tabs>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
     "docs": "/design/components/tab-panel",
-    "import": "import { TabPanel } from \"@revido-llc/kit\";"
+    "import": "import { TabPanel } from \"@revido/kit\";"
   }
 }

@@ -104,7 +104,7 @@ jobs:
           ARTIFACT_PATH="$PWD/$1"
           ARTIFACT_SHA=$(sha256sum "$ARTIFACT_PATH" | cut -d ' ' -f 1)
           node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$ARTIFACT_SHA" "$EXPECTED_VERSION"
-          if npm view "@revido-llc/kit@$EXPECTED_VERSION" version > /dev/null 2> "$RUNNER_TEMP/npm-view-error"; then
+          if npm view "@revido/kit@$EXPECTED_VERSION" version > /dev/null 2> "$RUNNER_TEMP/npm-view-error"; then
             echo 'Version already exists; refusing to overwrite.' >&2
             exit 1
           elif ! grep -q 'E404' "$RUNNER_TEMP/npm-view-error"; then

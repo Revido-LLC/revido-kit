@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SegmentedControl } from "@revido-llc/kit";`
+- Import: `import { SegmentedControl } from "@revido/kit";`
 - Live docs: /design/components/segmented-control
 
 An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
@@ -121,8 +121,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

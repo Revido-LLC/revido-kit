@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { SelectItem } from "@revido-llc/kit";`
+- Import: `import { SelectItem } from "@revido/kit";`
 - Live docs: /design/components/select-item
 
 One shared option row in a Select, ComboBox or custom ListBox.
@@ -88,8 +88,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `description`
 

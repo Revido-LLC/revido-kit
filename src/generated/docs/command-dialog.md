@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { CommandDialog } from "@revido-llc/kit";`
+- Import: `import { CommandDialog } from "@revido/kit";`
 - Live docs: /design/components/command-dialog
 
 The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
@@ -85,8 +85,8 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

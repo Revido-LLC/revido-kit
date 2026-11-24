@@ -5,7 +5,7 @@ trigger (a Kit `Button` or any React Aria pressable).
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogTrigger } from "@revido-llc/kit";`
+- Import: `import { DialogTrigger } from "@revido/kit";`
 - Live docs: /design/components/dialog-trigger
 
 Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
@@ -73,8 +73,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

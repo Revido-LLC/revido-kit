@@ -1,7 +1,7 @@
-import {Icon, Link, Page, Prose} from '@revido-llc/kit';
+import {Icon, Link, Page, Prose} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import { notFound } from 'next/navigation';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
 import { ComponentPreview } from '../../../features/examples/component-preview';
 import { revDraftSlugs } from '../../../features/examples/rev-draft-slugs';

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
-import {KitProvider} from '@revido-llc/kit';
+import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
 import {ACTS_ON_MOUNT} from './preview-policy';

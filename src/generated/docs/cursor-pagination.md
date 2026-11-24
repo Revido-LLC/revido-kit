@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { CursorPagination } from "@revido-llc/kit";`
+- Import: `import { CursorPagination } from "@revido/kit";`
 - Live docs: /design/components/cursor-pagination
 
 Previous/next navigation for opaque cursor windows without a known total.
@@ -70,8 +70,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `summary`, `children`
 

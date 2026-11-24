@@ -1,7 +1,7 @@
 /**
  * Regenerates src/components/address-fields/address-data.ts: a trimmed snapshot of Google's Address
  * Data Service (the libaddressinput metadata behind Chrome and Android address forms) that
- * AddressFields and the server-safe `@revido-llc/kit/address` helpers read. The Kit never downloads
+ * AddressFields and the server-safe `@revido/kit/address` helpers read. The Kit never downloads
  * it at runtime; this script is the only thing that talks to the service.
  *
  *   pnpm build:address-data

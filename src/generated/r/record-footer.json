@@ -5,7 +5,7 @@
   "title": "RecordFooter",
   "description": "Record create/edit footer: leading danger action, then cancel and primary.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "peek",
@@ -18,13 +18,13 @@
     {
       "path": "components/record-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-footer\nimport { RecordFooter, RecordDrawer, EditableTitle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} mode=\"create\" recordType=\"feature\" title={<EditableTitle mode=\"input\" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: \"Create feature\", onPress: create, isDisabled: !title.trim(), disabledReason: \"Give the feature a title.\" }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-footer\nimport { RecordFooter, RecordDrawer, EditableTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} mode=\"create\" recordType=\"feature\" title={<EditableTitle mode=\"input\" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: \"Create feature\", onPress: create, isDisabled: !title.trim(), disabledReason: \"Give the feature a title.\" }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/record-footer",
-    "import": "import { RecordFooter } from \"@revido-llc/kit\";"
+    "import": "import { RecordFooter } from \"@revido/kit\";"
   }
 }

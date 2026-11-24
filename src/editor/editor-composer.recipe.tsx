@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { EditorComposer, type EditorHandle, type ReferenceSource } from "@revido-llc/kit/editor";
+import { EditorComposer, type EditorHandle, type ReferenceSource } from "@revido/kit/editor";
 
 const people = [{ id: "ana", label: "Ana Torres" }, { id: "marco", label: "Marco Silva" }];
 const sources: ReferenceSource[] = [{

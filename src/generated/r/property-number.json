@@ -5,7 +5,7 @@
   "title": "PropertyNumber",
   "description": "28px localized record number with suffix, bounds, stepping and nullable clearing; add property icons through PropertyField.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "number-field",
@@ -15,13 +15,13 @@
     {
       "path": "components/property-number.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-number\nimport { PropertyNumber } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [estimate, setEstimate] = useState<number | null>(3.5);\n      return (\n        <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate}\n          suffix=\"SP\" min={0} max={40} step={0.5}\n          locale=\"en-US\" isDisabled={false} />\n      );\n    }\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/property-number\nimport { PropertyNumber } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [estimate, setEstimate] = useState<number | null>(3.5);\n      return (\n        <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate}\n          suffix=\"SP\" min={0} max={40} step={0.5}\n          locale=\"en-US\" isDisabled={false} />\n      );\n    }\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/property-number",
-    "import": "import { PropertyNumber } from \"@revido-llc/kit\";"
+    "import": "import { PropertyNumber } from \"@revido/kit\";"
   }
 }

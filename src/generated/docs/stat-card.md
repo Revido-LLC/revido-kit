@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatCard, StatCardAction } from "@revido-llc/kit";`
+- Import: `import { StatCard, StatCardAction } from "@revido/kit";`
 - Live docs: /design/components/stat-card
 
 A single labelled metric on a Card surface — pipeline totals, forecast,
@@ -86,8 +86,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `value`, `detail`, `action`, `children`
 

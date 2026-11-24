@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { StackedBarChart } from "@revido-llc/kit";`
+- Import: `import { StackedBarChart } from "@revido/kit";`
 - Live docs: /design/components/stacked-bar-chart
 
 One bar per category, split into its series (e.g. revenue split into profit
@@ -120,8 +120,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

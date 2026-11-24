@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Pagination, CursorPagination } from "@revido-llc/kit";`
+- Import: `import { Pagination, CursorPagination } from "@revido/kit";`
 - Live docs: /design/components/pagination
 
 A shared footer for paginated tables and lists: range or selection at the
@@ -123,8 +123,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

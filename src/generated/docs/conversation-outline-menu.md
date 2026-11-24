@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ConversationOutlineMenu } from "@revido-llc/kit";`
+- Import: `import { ConversationOutlineMenu } from "@revido/kit";`
 - Live docs: /design/components/conversation-outline-menu
 
 Your questions as a submenu inside the page's single overflow Menu. Use it
@@ -69,8 +69,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

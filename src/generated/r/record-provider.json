@@ -5,7 +5,7 @@
   "title": "RecordProvider",
   "description": "Supplies Kit record surfaces with app-owned loading and actions, and hosts one read-only peek.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "list-row",
@@ -18,13 +18,13 @@
     {
       "path": "components/record-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-provider\nimport { RecordProvider, RecordList } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-provider\nimport { RecordProvider, RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/record-provider",
-    "import": "import { RecordProvider } from \"@revido-llc/kit\";"
+    "import": "import { RecordProvider } from \"@revido/kit\";"
   }
 }

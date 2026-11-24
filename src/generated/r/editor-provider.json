@@ -5,7 +5,7 @@
   "title": "EditorProvider",
   "description": "Configure reference search, chip rendering and navigation once for an app or project.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "popover",
@@ -20,13 +20,13 @@
     {
       "path": "components/editor-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor-provider\nimport { EditorProvider, Editor, EditorComposer } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    const projectSources = [\n      usersSource,\n      { ...docsSource, trigger: \"[[\" },\n      { ...issuesSource, trigger: \"#\" },\n      projectsSource,\n    ];\n    <EditorProvider sources={projectSources}>\n      <Editor aria-label=\"Project document\" value={document} />\n      <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n    </EditorProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/editor-provider\nimport { EditorProvider, Editor, EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    const projectSources = [\n      usersSource,\n      { ...docsSource, trigger: \"[[\" },\n      { ...issuesSource, trigger: \"#\" },\n      projectsSource,\n    ];\n    <EditorProvider sources={projectSources}>\n      <Editor aria-label=\"Project document\" value={document} />\n      <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n    </EditorProvider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/editor-provider",
-    "import": "import { EditorProvider } from \"@revido-llc/kit/editor\";"
+    "import": "import { EditorProvider } from \"@revido/kit/editor\";"
   }
 }

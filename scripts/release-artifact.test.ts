@@ -20,19 +20,19 @@ function fixture(entries: Record<string, string>) {
   const file = join(mkdtempSync(join(tmpdir(),'kit-release-test-')),'kit.tgz'); writeFileSync(file,archive);
   return {tarball:file,expectedSha256:createHash('sha256').update(archive).digest('hex'),expectedVersion:'0.4.0'};
 }
-const entries = { 'package/package.json':JSON.stringify({name:'@revido-llc/kit',version:'0.4.0',license:'MIT',publishConfig:{access:'public'}}), 'package/LICENSE':'license', 'package/THIRD_PARTY_NOTICES.md':'notice', 'package/fonts/LICENSE.txt':'font license', 'package/dist/index.js':'export {}' };
+const entries = { 'package/package.json':JSON.stringify({name:'@revido/kit',version:'0.4.0',license:'MIT',publishConfig:{access:'public'}}), 'package/LICENSE':'license', 'package/THIRD_PARTY_NOTICES.md':'notice', 'package/fonts/LICENSE.txt':'font license', 'package/dist/index.js':'export {}' };
 describe('verifyReleaseArtifact', () => {
   it('accepts matching public package and returns its digest', async () => {
-    const input=fixture(entries); await expect(verifyReleaseArtifact(input)).resolves.toEqual({name:'@revido-llc/kit',version:'0.4.0',sha256:input.expectedSha256});
+    const input=fixture(entries); await expect(verifyReleaseArtifact(input)).resolves.toEqual({name:'@revido/kit',version:'0.4.0',sha256:input.expectedSha256});
   });
   it('accepts the restyle lint files', async () => {
-    const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido-llc/kit'});
+    const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido/kit'});
   });
   it('rejects wrong digest, version, restricted access, missing notice and traversal', async () => {
     const input=fixture(entries); await expect(verifyReleaseArtifact({...input,expectedSha256:'0'.repeat(64)})).rejects.toThrow(/digest/i);
     await expect(verifyReleaseArtifact({...input,expectedVersion:'0.4.1'})).rejects.toThrow(/version/i);
     await expect(verifyReleaseArtifact(fixture({...entries,'package/package.json':JSON.stringify({name:'wrong',version:'0.4.0',license:'MIT',publishConfig:{access:'public'}})}))).rejects.toThrow(/name/i);
-    await expect(verifyReleaseArtifact(fixture({...entries,'package/package.json':JSON.stringify({name:'@revido-llc/kit',version:'0.4.0',license:'MIT',publishConfig:{access:'restricted'}})}))).rejects.toThrow(/public/i);
+    await expect(verifyReleaseArtifact(fixture({...entries,'package/package.json':JSON.stringify({name:'@revido/kit',version:'0.4.0',license:'MIT',publishConfig:{access:'restricted'}})}))).rejects.toThrow(/public/i);
     const missing={...entries}; delete (missing as Record<string,string>)['package/THIRD_PARTY_NOTICES.md']; await expect(verifyReleaseArtifact(fixture(missing))).rejects.toThrow(/notice/i);
     await expect(verifyReleaseArtifact(fixture({...entries,'package/../secret':'x'}))).rejects.toThrow(/path/i);
   });

@@ -1,4 +1,4 @@
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import {toBrowseComponents} from '../../features/catalog/browse';
 import {ComponentsShell} from '../../features/catalog/components-sidebar';
 

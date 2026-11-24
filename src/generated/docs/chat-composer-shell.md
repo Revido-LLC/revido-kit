@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatComposerShell } from "@revido-llc/kit";`
+- Import: `import { ChatComposerShell } from "@revido/kit";`
 - Live docs: /design/components/chat-composer-shell
 
 Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls.
@@ -70,8 +70,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `top`, `leading`, `editor`, `trailing`
 

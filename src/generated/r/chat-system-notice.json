@@ -5,7 +5,7 @@
   "title": "ChatSystemNotice",
   "description": "A quiet event between sender groups; event sentences are consumer-owned and should be localized there.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "avatar",
@@ -18,13 +18,13 @@
     {
       "path": "components/chat-system-notice.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-system-notice\nimport { ChatSystemNotice } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/chat-system-notice\nimport { ChatSystemNotice } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/chat-system-notice",
-    "import": "import { ChatSystemNotice } from \"@revido-llc/kit\";"
+    "import": "import { ChatSystemNotice } from \"@revido/kit\";"
   }
 }

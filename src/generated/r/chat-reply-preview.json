@@ -5,7 +5,7 @@
   "title": "ChatReplyPreview",
   "description": "Compact reply or editing context above a chat composer with a one-line snippet and cancellation.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "chat-composer-shell",
@@ -15,13 +15,13 @@
     {
       "path": "components/chat-reply-preview.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-reply-preview\nimport { ChatReplyPreview, ChatComposerShell } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/chat-reply-preview\nimport { ChatReplyPreview, ChatComposerShell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/chat-reply-preview",
-    "import": "import { ChatReplyPreview } from \"@revido-llc/kit\";"
+    "import": "import { ChatReplyPreview } from \"@revido/kit\";"
   }
 }

@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import registry from '@revido-llc/kit/registry.json' with {type:'json'};
+import registry from '@revido/kit/registry.json' with {type:'json'};
 
 const cards=(page:Page)=>page.locator('.components-main a[href^="/components/"]');
 const ready=(page:Page)=>page.locator('[data-thumbnail="ready"]');

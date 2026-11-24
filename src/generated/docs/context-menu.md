@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { ContextMenu } from "@revido-llc/kit";`
+- Import: `import { ContextMenu } from "@revido/kit";`
 - Live docs: /design/components/context-menu
 
 A `Menu` opened at the pointer by right-click. Pair with `useContextMenu()`:
@@ -89,8 +89,8 @@ const menu = useContextMenu();
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -5,7 +5,7 @@
   "title": "InlineRichText",
   "description": "Render links and bold in one short string while keeping other syntax literal.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "link",
@@ -16,13 +16,13 @@
     {
       "path": "components/inline-rich-text.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/inline-rich-text",
-    "import": "import { InlineRichText } from \"@revido-llc/kit\";"
+    "import": "import { InlineRichText } from \"@revido/kit\";"
   }
 }

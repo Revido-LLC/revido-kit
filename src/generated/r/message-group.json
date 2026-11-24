@@ -5,7 +5,7 @@
   "title": "MessageGroup",
   "description": "One assistant answer group with a whole-turn Copy action and model label.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "conversation",
@@ -19,13 +19,13 @@
     {
       "path": "components/message-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message-group\nimport { MessageGroup, Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/message-group\nimport { MessageGroup, Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/message-group",
-    "import": "import { MessageGroup } from \"@revido-llc/kit\";"
+    "import": "import { MessageGroup } from \"@revido/kit\";"
   }
 }

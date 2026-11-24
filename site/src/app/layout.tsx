@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import {NextKitProvider} from '@revido-llc/kit/next';
-import {revidoFont} from '@revido-llc/kit/next/font';
+import {NextKitProvider} from '@revido/kit/next';
+import {revidoFont} from '@revido/kit/next/font';
 import localFont from 'next/font/local';
 import {StudioProvider} from '../features/studio/provider';
 import {SiteShell} from '../features/navigation/site-shell';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 
 const searchIndex = registry.components.map(({slug, component, category, description}) => ({slug, component, category, description}));
 const title='Revido Kit — Make it look like you';

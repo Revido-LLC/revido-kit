@@ -12,14 +12,14 @@ export function verifyPublicKit(version: string, readLocal: (file: typeof files[
   const dir = mkdtempSync(join(tmpdir(), 'kit-site-release-'));
   try {
     const registry = 'https://registry.npmjs.org';
-    const spec = `@revido-llc/kit@${version}`;
+    const spec = `@revido/kit@${version}`;
     const npm = (args: string[]) => execFileSync('npm', args, {cwd: dir, encoding: 'utf8'});
     const integrity: unknown = JSON.parse(npm(['view', spec, 'dist.integrity', '--json', '--registry', registry]));
     if (typeof integrity !== 'string' || !/^sha512-[A-Za-z0-9+/]+={0,2}$/.test(integrity)) {
       throw new Error(`Missing npm artifact integrity for ${spec}`);
     }
     const [pack] = JSON.parse(npm(['pack', spec, '--json', '--ignore-scripts', '--registry', registry])) as {filename: string; integrity: string}[];
-    if (!pack || pack.integrity !== integrity || pack.filename !== `revido-llc-kit-${version}.tgz`) {
+    if (!pack || pack.integrity !== integrity || pack.filename !== `revido-kit-${version}.tgz`) {
       throw new Error(`Unexpected npm artifact for ${spec}`);
     }
     const tarball = join(dir, pack.filename);

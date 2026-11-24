@@ -5,7 +5,7 @@
   "title": "ChatReactionPicker",
   "description": "Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "chat-message-actions",
@@ -16,13 +16,13 @@
     {
       "path": "components/chat-reaction-picker.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-reaction-picker\nimport { ChatReactionPicker, PopoverTrigger, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/chat-reaction-picker\nimport { ChatReactionPicker, PopoverTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "beta",
     "docs": "/design/components/chat-reaction-picker",
-    "import": "import { ChatReactionPicker } from \"@revido-llc/kit\";"
+    "import": "import { ChatReactionPicker } from \"@revido/kit\";"
   }
 }

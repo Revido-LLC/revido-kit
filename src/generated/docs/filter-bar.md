@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido-llc/kit";`
+- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido/kit";`
 - Live docs: /design/components/filter-bar
 
 Linear-style filtering for lists and boards: **Filter** opens a searchable
@@ -136,8 +136,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

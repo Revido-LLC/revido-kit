@@ -1,7 +1,7 @@
 'use client';
 
 import {useState, type CSSProperties} from 'react';
-import {Button, Icon, Popover, PopoverTrigger} from '@revido-llc/kit';
+import {Button, Icon, Popover, PopoverTrigger} from '@revido/kit';
 import {Moon, SlidersHorizontal, Sun, SwatchBook} from 'lucide-react';
 import {brandDirections, guideForDirection, matchingBrandDirection} from '../brand/brand-directions';
 import {BrandGuideDialog} from '../brand/brand-guide';

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { MessageCopyButton } from "@revido-llc/kit";`
+- Import: `import { MessageCopyButton } from "@revido/kit";`
 - Live docs: /design/components/message-copy-button
 
 A quiet copy action for an assistant message's actions row. Use it when the
@@ -77,8 +77,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

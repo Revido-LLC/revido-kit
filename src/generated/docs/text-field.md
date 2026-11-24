@@ -5,7 +5,7 @@ FieldError, wired for accessibility and validation by React Aria.
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { TextField } from "@revido-llc/kit";`
+- Import: `import { TextField } from "@revido/kit";`
 - Live docs: /design/components/text-field
 
 A complete text field: Label + Input (or TextArea) + description +
@@ -110,8 +110,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`, `errorMessage`
 

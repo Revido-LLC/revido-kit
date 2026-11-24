@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { DataGrid } from "@revido-llc/kit";`
+- Import: `import { DataGrid } from "@revido/kit";`
 - Live docs: /design/components/data-grid
 
 Spreadsheet editing for record collections, with typed field editors, optimistic
@@ -16,7 +16,7 @@ keys belong to editors while editing. Ctrl/Cmd+Enter opens the active record.
 Localize Kit-owned accessible names, actions and announcements with
 `KitProvider messages` (or nested `KitProvider messages`). Existing
 label/empty-state props still take precedence. The complete catalog is in
-`@revido-llc/kit/docs/localization.md`.
+`@revido/kit/docs/localization.md`.
 
 ## When to use
 
@@ -127,8 +127,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `emptyState`, `children`
 

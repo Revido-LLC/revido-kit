@@ -4,7 +4,7 @@ import {useEffect, useState} from 'react';
 import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
   Button, CommandTrigger, formatShortcut, Icon, useShortcut,
-} from '@revido-llc/kit';
+} from '@revido/kit';
 import {ArrowUpRight, Blocks, FileText, X} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {categoryLabel} from '../catalog/browse';

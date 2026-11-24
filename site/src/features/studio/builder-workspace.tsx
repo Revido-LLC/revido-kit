@@ -2,8 +2,8 @@
 
 import {Fragment, useMemo, useRef, useState, type CSSProperties} from 'react';
 import {ArrowUp, ArrowUpRight, LayoutDashboard, MessageSquare, Plus, SwatchBook} from 'lucide-react';
-import {Badge, Button, Card, CardDescription, CardHeader, CardTitle, ChatComposerShell, Conversation, Icon, InlineStatus, Label, Link, Message, SegmentedControl, Textarea, TypingIndicator} from '@revido-llc/kit';
-import {createKitThemeSnapshot} from '@revido-llc/kit/tokens';
+import {Badge, Button, Card, CardDescription, CardHeader, CardTitle, ChatComposerShell, Conversation, Icon, InlineStatus, Label, Link, Message, SegmentedControl, Textarea, TypingIndicator} from '@revido/kit';
+import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {StudioSlot, useStudio} from './provider';
 import {BrandGuideDialog} from '../brand/brand-guide';
 import {themeFromGuide} from '../brand/brand-model';

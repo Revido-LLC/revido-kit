@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { ViewToolbar } from "@revido-llc/kit";`
+- Import: `import { ViewToolbar } from "@revido/kit";`
 - Live docs: /design/components/view-toolbar
 
 The one row under a list page's title bar that controls what the list
@@ -121,8 +121,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `display`, `actions`, `filters`
 

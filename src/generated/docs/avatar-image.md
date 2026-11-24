@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { AvatarImage } from "@revido-llc/kit";`
+- Import: `import { AvatarImage } from "@revido/kit";`
 - Live docs: /design/components/avatar-image
 
 The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows.
@@ -60,8 +60,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

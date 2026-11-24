@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { TopProgressBar } from "@revido-llc/kit";`
+- Import: `import { TopProgressBar } from "@revido/kit";`
 - Live docs: /design/components/top-progress-bar
 
 A 2px primary bar for page-level loading. Its parent places it at the viewport top
@@ -13,12 +13,12 @@ while `active`, then completes and fades. Reduced motion: a static bar, no
 trickle.
 
 Drive it with `active`; in Next apps mount `NextTopProgressBar` from
-`@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or
+`@revido/kit/next` instead. Not for in-place loading (use Skeleton) or
 button work (use Button `loading`).
 
 ## When to use
 
-- Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido-llc/kit/next).
+- Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido/kit/next).
 
 ## When not to use
 
@@ -76,8 +76,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

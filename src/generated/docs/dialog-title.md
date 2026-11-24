@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogTitle } from "@revido-llc/kit";`
+- Import: `import { DialogTitle } from "@revido/kit";`
 - Live docs: /design/components/dialog-title
 
 The dialog's accessible name (16px semibold). Required unless `aria-label` is set.
@@ -64,8 +64,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

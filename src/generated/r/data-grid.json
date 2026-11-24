@@ -5,7 +5,7 @@
   "title": "DataGrid",
   "description": "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "data-table",
@@ -17,13 +17,13 @@
     {
       "path": "components/data-grid.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/data-grid\nimport { DataGrid } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/data-grid\nimport { DataGrid } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/data-grid",
-    "import": "import { DataGrid } from \"@revido-llc/kit\";"
+    "import": "import { DataGrid } from \"@revido/kit\";"
   }
 }

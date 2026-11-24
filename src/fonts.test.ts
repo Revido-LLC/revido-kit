@@ -8,7 +8,7 @@ import { createTheme, revidoTheme } from "./tokens";
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel: string) => readFileSync(resolve(KIT, rel), "utf8");
 
-/** What an app installing @revido-llc/kit from npm relies on to get the Revido type. */
+/** What an app installing @revido/kit from npm relies on to get the Revido type. */
 describe("Kit fonts", () => {
   it("ships Inter with its license and exports every font entry point", () => {
     expect(read("fonts/LICENSE.txt")).toContain("SIL Open Font License");

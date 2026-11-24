@@ -1,11 +1,11 @@
 /*
- * Revido Kit base typography. Import once, after @revido-llc/kit/css/tokens.css.
+ * Revido Kit base typography. Import once, after @revido/kit/css/tokens.css.
  *
  * Font family, Inter's stylistic features and optical sizing come from tokens
  * (--font-sans, --font-features), so a client theme made with createTheme()
  * can swap the typeface without touching this file. Load the font itself with
- * `revidoFont` from @revido-llc/kit/next/font (Next.js) or
- * @revido-llc/kit/css/fonts.css (any other bundler).
+ * `revidoFont` from @revido/kit/next/font (Next.js) or
+ * @revido/kit/css/fonts.css (any other bundler).
  */
 @layer base {
   html {

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { WorkItemRow, WorkItemList } from "@revido-llc/kit";`
+- Import: `import { WorkItemRow, WorkItemList } from "@revido/kit";`
 - Live docs: /design/components/work-item-row
 
 Shared related-work row: leading → identifier → truncated title → aligned metadata →
@@ -118,8 +118,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `identifier`, `leading`, `metadata`, `reviewer`, `actions`, `children`
 

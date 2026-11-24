@@ -1,6 +1,6 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
-import {Button, Icon, InlineStatus, Menu, MenuItem, MenuSeparator, MenuTrigger, Textarea} from '@revido-llc/kit';
+import {Button, Icon, InlineStatus, Menu, MenuItem, MenuSeparator, MenuTrigger, Textarea} from '@revido/kit';
 import {Copy, ExternalLink, FileText} from 'lucide-react';
 import {agentLinks, buildAgentPrompt} from './agent-prompt';
 import {AssistantMark} from '../brand/assistant-mark';

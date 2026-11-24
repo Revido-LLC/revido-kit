@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useMemo, useState, type ReactNode} from 'react';
 import {usePathname} from 'next/navigation';
-import {Icon, PageContent, SearchField, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarTrigger} from '@revido-llc/kit';
+import {Icon, PageContent, SearchField, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarTrigger} from '@revido/kit';
 import {ClipboardList, Compass, Layers, MessageCircle, MousePointer2, PanelTop, Table2, type LucideIcon} from 'lucide-react';
 import {groupByCategory, type BrowseComponent} from './browse';
 import {searchComponents} from './search';

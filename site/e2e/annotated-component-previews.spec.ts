@@ -131,5 +131,5 @@ test('AI prompt and code tab copy the same complete range example', async ({page
   const prompt = await page.evaluate(()=>navigator.clipboard.readText());
   expect(prompt).toContain(source);
   expect(prompt).toContain('development preview');
-  expect(prompt).not.toContain('npm install --save-exact @revido-llc/kit@0.13.1');
+  expect(prompt).not.toMatch(/npm install --save-exact @revido(?:-llc)?\/kit@/);
 });

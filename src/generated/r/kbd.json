@@ -5,7 +5,7 @@
   "title": "Kbd",
   "description": "Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "tooltip",
@@ -15,13 +15,13 @@
     {
       "path": "components/kbd.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kbd\nimport { Kbd, KbdGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KbdGroup shortcut=\"mod+k\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kbd\nimport { Kbd, KbdGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KbdGroup shortcut=\"mod+k\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/kbd",
-    "import": "import { Kbd } from \"@revido-llc/kit\";"
+    "import": "import { Kbd } from \"@revido/kit\";"
   }
 }

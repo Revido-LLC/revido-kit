@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Feedback
-- Import: `import { TypingIndicator } from "@revido-llc/kit";`
+- Import: `import { TypingIndicator } from "@revido/kit";`
 - Live docs: /design/components/typing-indicator
 
 The quiet wait before an assistant's first words. Use while awaiting a reply;
@@ -104,8 +104,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `avatar`, `children`
 

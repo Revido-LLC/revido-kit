@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { TabPanel } from "@revido-llc/kit";`
+- Import: `import { TabPanel } from "@revido/kit";`
 - Live docs: /design/components/tab-panel
 
 Content for the `Tab` with the same `id`. Only the selected panel renders.
@@ -83,8 +83,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyLink } from "@revido-llc/kit";`
+- Import: `import { PropertyLink } from "@revido/kit";`
 - Live docs: /design/components/property-link
 
 Ghost link/reference value with a compact TextField popover. Use inside
@@ -89,8 +89,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

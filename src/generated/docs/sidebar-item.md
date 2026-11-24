@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarItem } from "@revido-llc/kit";`
+- Import: `import { SidebarItem } from "@revido/kit";`
 - Live docs: /design/components/sidebar-item
 
 One navigation row: icon + label, 32px, tinted when active. In the rail it
@@ -84,8 +84,8 @@ const [active, setActive] = useState("home");
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`, `badge`, `trailing`
 

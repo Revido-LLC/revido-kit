@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { CardHeader } from "@revido-llc/kit";`
+- Import: `import { CardHeader } from "@revido/kit";`
 - Live docs: /design/components/card-header
 
 Title row of a Card; puts a CardAction in a right-hand column automatically.
@@ -97,8 +97,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

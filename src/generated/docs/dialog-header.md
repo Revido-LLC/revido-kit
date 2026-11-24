@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogHeader } from "@revido-llc/kit";`
+- Import: `import { DialogHeader } from "@revido/kit";`
 - Live docs: /design/components/dialog-header
 
 Title + description block at the top of a Dialog or Sheet.
@@ -62,8 +62,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

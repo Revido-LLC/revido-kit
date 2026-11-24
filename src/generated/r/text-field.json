@@ -5,7 +5,7 @@
   "title": "TextField",
   "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "label",
@@ -17,13 +17,13 @@
     {
       "path": "components/text-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/text-field\nimport { TextField, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Defaults</CardTitle>\n        <CardDescription>Applied to new projects.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-4\">\n        <TextField label=\"Default hourly rate (€)\" defaultValue=\"95\" />\n        <TextField label=\"Proposal validity (days)\" defaultValue=\"30\" />\n      </CardContent>\n      <CardFooter>\n        <Button variant=\"ghost\">Cancel</Button>\n        <Button>Save changes</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/text-field\nimport { TextField, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Defaults</CardTitle>\n        <CardDescription>Applied to new projects.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-4\">\n        <TextField label=\"Default hourly rate (€)\" defaultValue=\"95\" />\n        <TextField label=\"Proposal validity (days)\" defaultValue=\"30\" />\n      </CardContent>\n      <CardFooter>\n        <Button variant=\"ghost\">Cancel</Button>\n        <Button>Save changes</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/text-field",
-    "import": "import { TextField } from \"@revido-llc/kit\";"
+    "import": "import { TextField } from \"@revido/kit\";"
   }
 }

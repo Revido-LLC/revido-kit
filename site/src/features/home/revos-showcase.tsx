@@ -4,7 +4,7 @@ import {useState} from 'react';
 import {
   Badge, Button, Card, DataTable, Icon, Sheet, SheetBody, SheetClose,
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, createDataTableColumnHelper,
-} from '@revido-llc/kit';
+} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
 import styles from './home-sections.module.css';

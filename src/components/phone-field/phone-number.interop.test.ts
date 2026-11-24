@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 // Some CommonJS loaders (tsx running a Node script that imports the Kit) hand
 // `require("…/metadata.max.json")` back as `{ default: data }`. The library then
 // throws on first use, and PhoneField's module-level country list turned that
-// into a crash on `import "@revido-llc/kit"`. Simulate that loader here.
+// into a crash on `import "@revido/kit"`. Simulate that loader here.
 vi.mock("libphonenumber-js/metadata.max", async () => {
   const real = (await vi.importActual<{ default: unknown }>("libphonenumber-js/metadata.max")).default;
   return { default: { default: real } };

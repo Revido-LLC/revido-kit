@@ -12,7 +12,7 @@ const docs = () => rendered ??= renderAllDocs();
 
 describe("manifest artifact serialization", () => {
   it("exports versioned candidate specs with named slots and event bindings intact", () => {
-    const source: KitManifest = { kitVersion: "0.1.0", schemaVersion: 1, components: [{ name: "Card", slug: "card", status: "beta", category: "layout", import: "@revido-llc/kit", description: "Card", whenToUse: ["Group"], whenNotToUse: ["Action"], props: { type: "object" }, slots: ["children"], events: [], actions: [], candidates: [{ id: "interactive", description: "Known", element: { type: "Card", props: {}, slots: { children: { type: "Button", props: { children: "Open" }, on: { onPress: { action: "recordDrawer.open", args: {}, target: { view: "drawer" } } } } } } }], readiness: "composable", unsupported: [] }] };
+    const source: KitManifest = { kitVersion: "0.1.0", schemaVersion: 1, components: [{ name: "Card", slug: "card", status: "beta", category: "layout", import: "@revido/kit", description: "Card", whenToUse: ["Group"], whenNotToUse: ["Action"], props: { type: "object" }, slots: ["children"], events: [], actions: [], candidates: [{ id: "interactive", description: "Known", element: { type: "Card", props: {}, slots: { children: { type: "Button", props: { children: "Open" }, on: { onPress: { action: "recordDrawer.open", args: {}, target: { view: "drawer" } } } } } } }], readiness: "composable", unsupported: [] }] };
     const result = renderCatalogs(source).jsonRender.candidates[0]!.spec;
     expect(result).toMatchObject({ kitVersion: "0.1.0", schemaVersion: 1 });
     expect(Object.values(result.elements).find((element) => element.type === "Button")).toMatchObject({ on: { onPress: { action: "recordDrawer.open" } } });
@@ -120,7 +120,7 @@ describe("buildManifest", () => {
       for (const name of [entry.component, ...entry.subcomponents.filter((name: string) => /^[A-Z]/.test(name))]) expect(manifest.components.some((component) => component.name === name), name).toBe(true);
     }
     expect(manifest.schemaVersion).toBe(1);
-    expect(getComponent("Editor", manifest)?.import).toBe("@revido-llc/kit/editor");
+    expect(getComponent("Editor", manifest)?.import).toBe("@revido/kit/editor");
     expect(getComponent("Button", manifest)?.props.properties?.disabled).toEqual({ type: "boolean" });
     expect(getComponent("Button", manifest)?.aria).toBe(true);
     expect(getComponent("Button", manifest)?.props.properties).not.toHaveProperty("aria-label");
@@ -145,7 +145,7 @@ describe("buildManifest", () => {
     expect(files["catalog/json-render.json"]).toBe(`${JSON.stringify(catalogs.jsonRender, null, 2)}\n`);
     expect(files["catalog/a2ui.json"]).toBe(`${JSON.stringify(catalogs.a2ui, null, 2)}\n`);
     expect(files["docs/button.md"]).toContain("## Agent readiness");
-    expect(files["llms.txt"]).toContain("@revido-llc/kit/manifest");
+    expect(files["llms.txt"]).toContain("@revido/kit/manifest");
     expect(files["manifest.ts"]).toContain("KitManifest");
     expect(catalogs.a2ui.components.Button).toEqual(expect.objectContaining({ type: "object", properties: expect.objectContaining({ variant: expect.any(Object) }) }));
   }, 120_000);
@@ -157,7 +157,7 @@ describe("buildManifest", () => {
       ["Select", ["items", "selectedKey", "onSelectionChange"]],
       ["PropertySelect", ["options", "value", "onChange"]],
       ["RecordDrawer", ["isOpen", "onOpenChange", "recordType", "title"]],
-      ["Editor", ["value", "onChange", "@revido-llc/kit/editor"]],
+      ["Editor", ["value", "onChange", "@revido/kit/editor"]],
       ["DataTable", ["data", "columns", "createDataTableColumnHelper"]],
       ["Callout", ["tone", "description", "actions"]],
       ["KanbanBoard", ["KanbanColumn", "Page bleed fill"]],

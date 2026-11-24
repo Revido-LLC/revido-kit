@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Checklist } from "@revido-llc/kit";`
+- Import: `import { Checklist } from "@revido/kit";`
 - Live docs: /design/components/checklist
 
 Readiness in a Callout. Use compact chips for a header, grouped rows for details; use Checkbox for editable toggles.
@@ -71,8 +71,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

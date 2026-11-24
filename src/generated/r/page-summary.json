@@ -5,7 +5,7 @@
   "title": "PageSummary",
   "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\".",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "view-toolbar",
@@ -17,13 +17,13 @@
     {
       "path": "components/page-summary.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-summary\nimport { PageSummary, PageProvider, PageBar, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    // app shell, once\n    <PageProvider>\n      <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n      <PageContent>{children}</PageContent>\n    </PageProvider>\n    \n    // a page\n    <Page>\n      <PageHeader\n        title=\"Deals\"\n        count={deals.length}\n        secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n        primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n      />\n      <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n        <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      </ViewToolbar>\n      <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n      <DealList deals={deals} />\n    </Page>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-summary\nimport { PageSummary, PageProvider, PageBar, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    // app shell, once\n    <PageProvider>\n      <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n      <PageContent>{children}</PageContent>\n    </PageProvider>\n    \n    // a page\n    <Page>\n      <PageHeader\n        title=\"Deals\"\n        count={deals.length}\n        secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n        primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n      />\n      <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n        <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      </ViewToolbar>\n      <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n      <DealList deals={deals} />\n    </Page>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
     "docs": "/design/components/page-summary",
-    "import": "import { PageSummary } from \"@revido-llc/kit\";"
+    "import": "import { PageSummary } from \"@revido/kit\";"
   }
 }

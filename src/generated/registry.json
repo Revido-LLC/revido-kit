@@ -2489,13 +2489,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -2540,18 +2533,11 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -2568,13 +2554,6 @@
           "required": false,
           "default": "\"md\"",
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -6906,13 +6885,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -6962,17 +6934,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -6994,13 +6959,6 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -9736,13 +9694,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -9785,17 +9736,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -9810,13 +9754,6 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -13128,13 +13065,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "holdDurationMs",
           "type": "number",
           "required": false,
@@ -13165,17 +13095,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -13190,13 +13113,6 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -14502,13 +14418,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -14558,17 +14467,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -14576,13 +14478,6 @@
           "type": "\"pill\" | \"control\"",
           "required": false,
           "description": "Pill by default. Use control to align shape with form and toolbar controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -16059,13 +15954,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -16122,17 +16010,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -16161,13 +16042,6 @@
           "type": "ReactNode",
           "required": false,
           "description": "Supporting text in list row button; provide it when the primary label needs a second line.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -21389,13 +21263,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -21438,17 +21305,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -21463,13 +21323,6 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -26676,13 +26529,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -26725,17 +26571,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -26750,13 +26589,6 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -28250,13 +28082,6 @@
           "source": "kit"
         },
         {
-          "name": "download",
-          "type": "boolean | string",
-          "required": false,
-          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
-          "source": "kit"
-        },
-        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -28299,17 +28124,10 @@
           "source": "kit"
         },
         {
-          "name": "rel",
-          "type": "string",
-          "required": false,
-          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
-          "source": "kit"
-        },
-        {
           "name": "reloadDocument",
           "type": "boolean",
           "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
           "source": "kit"
         },
         {
@@ -28324,13 +28142,6 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
-          "source": "kit"
-        },
-        {
-          "name": "target",
-          "type": "HTMLAttributeAnchorTarget",
-          "required": false,
-          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {

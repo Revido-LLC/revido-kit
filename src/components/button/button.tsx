@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useId, useState, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
+import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
@@ -87,7 +87,10 @@ const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> =
 
 type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onCopy">;
 
-export interface ButtonProps extends NativeButtonProps, VariantProps<typeof buttonVariants> {
+/** Link attributes a `reloadDocument` Button accepts. Declared once here so Button keeps one new own prop. */
+type DocumentLinkAttributes = Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "rel" | "download">;
+
+export interface ButtonProps extends NativeButtonProps, DocumentLinkAttributes, VariantProps<typeof buttonVariants> {
   ref?: Ref<HTMLButtonElement>;
   /** Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. */
   asChild?: boolean;
@@ -99,14 +102,12 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
    * or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,
    * unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a
    * button.
+   *
+   * It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds
+   * `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;
+   * `download` (true, or a file name) downloads the target.
    */
   reloadDocument?: boolean;
-  /** Where a `reloadDocument` link opens. `_blank` also adds `rel="noopener noreferrer"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`. */
-  target?: HTMLAttributeAnchorTarget;
-  /** Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target="_blank"` requires. Ignored without `reloadDocument`. */
-  rel?: string;
-  /** Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link. */
-  download?: boolean | string;
   /** Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. */
   loading?: boolean;
   /**

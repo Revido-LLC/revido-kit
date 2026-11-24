@@ -120,6 +120,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [CountChip](/design/components/count-chip.md): Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
 - [DataGrid](/design/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
+- [DescriptionList](/design/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
 - [FilePreview](/design/components/file-preview.md): In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.
 - [GroupedBarChart](/design/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](/design/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.

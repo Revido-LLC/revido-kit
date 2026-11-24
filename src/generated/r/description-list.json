@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "type": "registry:ui",
+  "title": "DescriptionList",
+  "description": "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "property-grid",
+    "stat-group",
+    "card",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "components/description-list.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/description-list\nimport { DescriptionList, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Xero</CardTitle>\n        <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <DescriptionList\n          items={[\n            { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n            { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n            { term: \"Connected by\", details: \"rodrig@revido.io\" },\n            { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n          ]}\n        />\n      </CardContent>\n    </Card>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/description-list",
+    "import": "import { DescriptionList } from \"@revido/kit\";"
+  }
+}

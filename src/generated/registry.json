@@ -2310,11 +2310,12 @@
       "category": "actions",
       "status": "stable",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
-      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`. A default-tone Icon follows the label color.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`. A default-tone Icon follows the label color.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nNavigation: `href` goes through the Kit router (client-side in Next). Add `reloadDocument` when the target\nmust be a real page load, such as an API route that redirects to another site, a download or a sign-out.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
-        "Navigation that should look like an action — pass `href`."
+        "Navigation that should look like an action — pass `href`.",
+        "A target that must be a real page load (an API route that sets a cookie and redirects, a download, a sign-out) — pass `href` with `reloadDocument`."
       ],
       "whenNotToUse": [
         "Inline navigation in text — use a link.",
@@ -2451,6 +2452,11 @@
           "code": "<Button loading>Saving</Button>\n<Button disabled>Disabled</Button>\n<Button href=\"/projects\">Open projects</Button>"
         },
         {
+          "name": "Full page navigation",
+          "description": "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
+          "code": "<Button href=\"/api/xero/connect\" reloadDocument>Connect Xero</Button>\n<Button variant=\"outline\" href=\"/exports/invoices.csv\" reloadDocument download>Download CSV</Button>\n<Button variant=\"outline\" href=\"https://login.xero.com\" reloadDocument target=\"_blank\">Open Xero <ArrowUpRight /></Button>"
+        },
+        {
           "name": "Disabled with a reason",
           "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
           "code": "<Button disabled disabledReason=\"You can send another reminder in 5 hours.\">\n  Send reminder\n</Button>"
@@ -2480,6 +2486,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
           "source": "kit"
         },
         {
@@ -2527,6 +2540,21 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -2540,6 +2568,13 @@
           "required": false,
           "default": "\"md\"",
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -6871,6 +6906,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -6920,6 +6962,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -6938,6 +6994,13 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -9290,6 +9353,82 @@
       ]
     },
     {
+      "slug": "description-list",
+      "component": "DescriptionList",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.",
+      "docs": "Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.\nOne column when its container is narrow, two columns from the container's `md` width, so it fits a card in a\nsidebar layout as well as a full page. Long values wrap instead of overflowing. Empty details show an em dash\nthat screen readers announce as \"None\".\n\nUse it inside `CardContent` for connection status, account details and similar facts. Not for editing (use\n`PropertyGrid` with property controls in a record drawer), not for dashboard numbers (use `StatGroup` or\n`StatCard`), and not for tabular data (use `DataTable`).",
+      "whenToUse": [
+        "Facts on a settings or summary card: connection status, account details, billing contacts.",
+        "Short read-only pairs where the value may be a Badge, a Link or plain text."
+      ],
+      "whenNotToUse": [
+        "Editable properties of a record — use PropertyGrid with PropertyField in a RecordDrawer.",
+        "Headline numbers — use StatGroup or StatCard.",
+        "Rows and columns of comparable records — use DataTable."
+      ],
+      "keyboard": [
+        "A DescriptionList is not interactive. Tab reaches only the links and buttons you place in a value."
+      ],
+      "tokens": [
+        "foreground",
+        "foreground-tertiary",
+        "text-body",
+        "text-xs"
+      ],
+      "related": [
+        "PropertyGrid",
+        "StatGroup",
+        "Card",
+        "Badge"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "empty": {
+          "type": "boolean",
+          "default": false,
+          "description": "Leave the last value empty"
+        },
+        "long": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use a value that cannot break at a space"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/description-list/description-list.examples.tsx",
+      "examples": [
+        {
+          "name": "In a settings card",
+          "description": "Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"rodrig@revido.io\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
+        },
+        {
+          "name": "Long and empty values",
+          "description": "A value that cannot break at a space wraps inside its column instead of widening the list. Missing values show a dash and are read as None.",
+          "code": "<DescriptionList\n  items={[\n    { term: \"Callback URL\", details: callbackUrl },\n    { term: \"Billing contact\", details: null },\n    { term: \"Open invoices\", details: 0 },\n  ]}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly DescriptionListItem[]",
+          "required": true,
+          "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "dialog",
       "component": "Dialog",
       "category": "overlays",
@@ -9597,6 +9736,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -9639,6 +9785,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -9650,6 +9810,13 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -12896,7 +13063,8 @@
         "Use HoldToConfirmButton when composing Button.",
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
-        "Navigation that should look like an action — pass `href`."
+        "Navigation that should look like an action — pass `href`.",
+        "A target that must be a real page load (an API route that sets a cookie and redirects, a download, a sign-out) — pass `href` with `reloadDocument`."
       ],
       "whenNotToUse": [
         "Use Button for the complete pattern rather than HoldToConfirmButton alone.",
@@ -12960,6 +13128,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "holdDurationMs",
           "type": "number",
           "required": false,
@@ -12990,6 +13165,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -13001,6 +13190,13 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -14306,6 +14502,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -14355,10 +14558,31 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
           "description": "Pill by default. Use control to align shape with form and toolbar controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -15835,6 +16059,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -15891,6 +16122,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "selected",
           "type": "boolean",
           "required": false,
@@ -15916,6 +16161,13 @@
           "type": "ReactNode",
           "required": false,
           "description": "Supporting text in list row button; provide it when the primary label needs a second line.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -21137,6 +21389,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -21179,6 +21438,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -21190,6 +21463,13 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -26396,6 +26676,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -26438,6 +26725,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -26449,6 +26750,13 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {
@@ -27942,6 +28250,13 @@
           "source": "kit"
         },
         {
+          "name": "download",
+          "type": "boolean | string",
+          "required": false,
+          "description": "Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link.",
+          "source": "kit"
+        },
+        {
           "name": "href",
           "type": "string",
           "required": false,
@@ -27984,6 +28299,20 @@
           "source": "kit"
         },
         {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target=\"_blank\"` requires. Ignored without `reloadDocument`.",
+          "source": "kit"
+        },
+        {
+          "name": "reloadDocument",
+          "type": "boolean",
+          "required": false,
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "\"pill\" | \"control\"",
           "required": false,
@@ -27995,6 +28324,13 @@
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "HTMLAttributeAnchorTarget",
+          "required": false,
+          "description": "Where a `reloadDocument` link opens. `_blank` also adds `rel=\"noopener noreferrer\"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`.",
           "source": "kit"
         },
         {

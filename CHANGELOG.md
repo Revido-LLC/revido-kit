@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.14.2
+
+### Patch Changes
+
+- 4038252: Keep keyboard focus on reachable controls when a record opens in a partial-width Peek. Controls that would scroll behind the Peek or are clipped near its inset stay out of the tab order until they can be reached.
+
 ## 0.14.1
 
 ### Patch Changes

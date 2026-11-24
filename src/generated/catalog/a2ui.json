@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.14.1:manifest:1",
+  "catalogId": "urn:revido-kit:0.14.2:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",

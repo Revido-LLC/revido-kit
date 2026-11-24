@@ -63,8 +63,8 @@ export function inertEverythingElse(panel: HTMLElement, made: Set<Element>, page
 }
 
 /**
- * Partial-width Peek: only page controls whose centre lies under the panel are
- * inert; everything the user can still see and reach stays interactive.
+ * Partial-width Peek: leave visible, uncovered controls and controls that can
+ * scroll into the uncovered side of the page interactive.
  */
 export function inertCoveredControls(panel: HTMLElement, made: Set<Element>, pageRoots: ReadonlySet<Element>) {
   const rect = panelRect(panel);
@@ -75,7 +75,20 @@ export function inertCoveredControls(panel: HTMLElement, made: Set<Element>, pag
     const box = element.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
-    if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) covered.add(element);
+    const inPeekColumn = x >= rect.left && x <= rect.right;
+    if (!inPeekColumn) continue;
+    const behindPeek = y >= rect.top && y <= rect.bottom;
+    // Native Tab can scroll an offscreen control into the Peek before the
+    // next scroll event can mark it inert.
+    const outsideViewport = y < 0 || y >= window.innerHeight;
+    if (behindPeek || outsideViewport) {
+      covered.add(element);
+      continue;
+    }
+    // In the inset, a containing scroller may clip the control. Restore its
+    // hit testing first if an earlier layout made it inert.
+    if (made.has(element)) unsetInert(element, made);
+    if (!element.contains(document.elementFromPoint(x, y))) covered.add(element);
   }
   // Release controls that are no longer covered (resize, scroll, reflow).
   for (const element of Array.from(made)) if (!covered.has(element)) unsetInert(element, made);

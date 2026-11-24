@@ -1,12 +1,13 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useId, type ButtonHTMLAttributes, type Ref } from "react";
+import { useId, useState, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
+import { useKitMessages } from "../../providers/kit-messages";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
 
@@ -92,6 +93,20 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
   asChild?: boolean;
   /** Navigate on press through the Kit router (client-side in Next via NextKitProvider). */
   href?: string;
+  /**
+   * With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the
+   * page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download
+   * or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,
+   * unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a
+   * button.
+   */
+  reloadDocument?: boolean;
+  /** Where a `reloadDocument` link opens. `_blank` also adds `rel="noopener noreferrer"` and a screen-reader note that it opens in a new tab. Ignored without `reloadDocument`. */
+  target?: HTMLAttributeAnchorTarget;
+  /** Link relationship tokens for a `reloadDocument` link, merged with the `noopener noreferrer` that `target="_blank"` requires. Ignored without `reloadDocument`. */
+  rel?: string;
+  /** Download the target as a file; a string suggests the file name. Only for a `reloadDocument` link. */
+  download?: boolean | string;
   /** Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. */
   loading?: boolean;
   /**
@@ -136,6 +151,9 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
  * wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
  * children (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.
  *
+ * Navigation: `href` goes through the Kit router (client-side in Next). Add `reloadDocument` when the target
+ * must be a real page load, such as an API route that redirects to another site, a download or a sign-out.
+ *
  * Renders a native `<button>` driven by React Aria's `useButton`, with DOM
  * props merged in. That keeps it usable both inside React Aria triggers
  * (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
@@ -147,6 +165,10 @@ export function Button({
   shape,
   asChild = false,
   href,
+  reloadDocument = false,
+  target,
+  rel,
+  download,
   loading = false,
   pending = false,
   disabled,
@@ -202,6 +224,25 @@ export function Button({
       <Slot data-slot="button" data-variant={variant ?? "primary"} className={classes} {...props} onClick={onClick}>
         {children}
       </Slot>
+    );
+  }
+
+  if (href && !blocksPress && reloadDocument) {
+    return (
+      <DocumentLink
+        href={href}
+        isDisabled={isDisabled}
+        className={classes}
+        variant={variant}
+        size={size}
+        target={target}
+        rel={rel}
+        download={download}
+        aria-label={props["aria-label"]}
+        onPress={onPress}
+      >
+        {children}
+      </DocumentLink>
     );
   }
 
@@ -262,5 +303,65 @@ export function Button({
       {/* A sibling, not a child: inside the button it would become part of the accessible name. */}
       <span id={reasonId} className="sr-only">{disabledReason}</span>
     </>
+  );
+}
+
+interface DocumentLinkProps {
+  href: string;
+  isDisabled: boolean;
+  className: string;
+  variant: ButtonProps["variant"];
+  size: ButtonProps["size"];
+  target?: HTMLAttributeAnchorTarget;
+  rel?: string;
+  download?: boolean | string;
+  "aria-label"?: string;
+  onPress?: () => void;
+  children?: ReactNode;
+}
+
+/**
+ * A plain `<a href>` styled as a Button. It is deliberately not React Aria's Link and does not use `usePress`:
+ * nothing here calls the router or cancels the click, so the browser performs the navigation. Pointer and key
+ * handlers only draw the pressed state. Disabled, it drops the `href` and leaves the tab order, as
+ * `<Button href disabled>` does.
+ */
+function DocumentLink({ href, isDisabled, className, variant, size, target, rel, download, onPress, children, ...rest }: DocumentLinkProps) {
+  const t = useKitMessages();
+  const [isPressed, setPressed] = useState(false);
+  const opensNewTab = target === "_blank";
+  const relTokens = new Set((rel ?? "").split(/\s+/).filter(Boolean));
+  if (opensNewTab) {
+    relTokens.add("noopener");
+    relTokens.add("noreferrer");
+  }
+  const release = () => setPressed(false);
+  return (
+    <a
+      {...rest}
+      href={isDisabled ? undefined : href}
+      target={isDisabled ? undefined : target}
+      rel={!isDisabled && relTokens.size ? [...relTokens].join(" ") : undefined}
+      download={isDisabled ? undefined : download}
+      role={isDisabled ? "link" : undefined}
+      aria-disabled={isDisabled || undefined}
+      data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-size={size ?? "md"}
+      data-pressed={isPressed || undefined}
+      data-disabled={isDisabled || undefined}
+      className={className}
+      onClick={isDisabled ? (event) => event.preventDefault() : () => onPress?.()}
+      onPointerDown={(event) => { if (!isDisabled && event.button === 0) setPressed(true); }}
+      onPointerUp={release}
+      onPointerLeave={release}
+      onPointerCancel={release}
+      onKeyDown={(event) => { if (!isDisabled && event.key === "Enter") setPressed(true); }}
+      onKeyUp={release}
+      onBlur={release}
+    >
+      {children}
+      {opensNewTab && !isDisabled ? <span className="sr-only"> {t("(opens in a new tab)")}</span> : null}
+    </a>
   );
 }

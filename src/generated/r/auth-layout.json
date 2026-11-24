@@ -5,7 +5,7 @@
   "title": "AuthLayout",
   "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "card",
@@ -17,13 +17,13 @@
     {
       "path": "components/auth-layout.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/auth-layout\nimport { AuthLayout } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AuthLayout title=\"Welcome back\" eyebrow=\"Sign in\" description=\"Continue to your workspace.\" header={<Brand />} footer={<PrivacyLinks />}>\n      <SignInCard />\n    </AuthLayout>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/auth-layout\nimport { AuthLayout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AuthLayout title=\"Welcome back\" eyebrow=\"Sign in\" description=\"Continue to your workspace.\" header={<Brand />} footer={<PrivacyLinks />}>\n      <SignInCard />\n    </AuthLayout>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "beta",
     "docs": "/design/components/auth-layout",
-    "import": "import { AuthLayout } from \"@revido-llc/kit\";"
+    "import": "import { AuthLayout } from \"@revido/kit\";"
   }
 }

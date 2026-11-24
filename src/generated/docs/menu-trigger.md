@@ -5,7 +5,7 @@ Space or ArrowDown.
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { MenuTrigger } from "@revido-llc/kit";`
+- Import: `import { MenuTrigger } from "@revido/kit";`
 - Live docs: /design/components/menu-trigger
 
 Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,
@@ -103,8 +103,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogBody } from "@revido-llc/kit";`
+- Import: `import { DialogBody } from "@revido/kit";`
 - Live docs: /design/components/dialog-body
 
 Scrollable content area between header and footer.
@@ -64,8 +64,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

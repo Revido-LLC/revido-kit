@@ -4,7 +4,7 @@
 // spacing, size, shape). Unknown utilities are never reported.
 
 /** Import sources whose named imports are Kit components by default. */
-export const DEFAULT_KIT_SOURCES = ["@revido-llc/kit", "@revido-llc/kit/next"];
+export const DEFAULT_KIT_SOURCES = ["@revido/kit", "@revido/kit/next", "@revido-llc/kit", "@revido-llc/kit/next"];
 
 /** Strip variant prefixes, a leading `!` and a leading `-` from a class. */
 export function baseUtility(token) {

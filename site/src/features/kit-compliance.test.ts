@@ -42,7 +42,7 @@ type Violation = {file: string; line: number; message: string};
 
 function scanLineContent(file: string, lineNumber: number, line: string, violations: Violation[]): void {
   if (/from\s'next\/link'/.test(line) || /from\s"next\/link"/.test(line)) {
-    violations.push({file, line: lineNumber, message: "imports Link from 'next/link' — import { Link } from '@revido-llc/kit' so navigation goes through KitProvider."});
+    violations.push({file, line: lineNumber, message: "imports Link from 'next/link' — import { Link } from '@revido/kit' so navigation goes through KitProvider."});
   }
   const element = rawElementHint.exec(line);
   // Skip navigation uses native fragment focus before the Kit router hydrates.
@@ -107,7 +107,7 @@ function kitComponentNames(): Set<string> {
   const names = new Set<string>();
   for (const path of collectFiles(SRC, /\.(tsx|ts)$/)) {
     const source = readFileSync(path, 'utf8');
-    for (const spec of source.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@revido-llc\/kit['"]/g)) {
+    for (const spec of source.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@revido\/kit['"]/g)) {
       for (const raw of spec[1]!.split(',')) {
         const name = raw.trim().split(/\s+as\s+/).pop()!.trim();
         if (/^[A-Z]/.test(name)) names.add(name);

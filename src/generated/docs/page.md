@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido-llc/kit";`
+- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido/kit";`
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
@@ -170,8 +170,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

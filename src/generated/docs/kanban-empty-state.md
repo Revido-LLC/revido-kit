@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KanbanEmptyState } from "@revido-llc/kit";`
+- Import: `import { KanbanEmptyState } from "@revido/kit";`
 - Live docs: /design/components/kanban-empty-state
 
 Empty lane hint or creation action; drop feedback takes precedence over the action.
@@ -67,8 +67,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

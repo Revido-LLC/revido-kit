@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { KbdGroup } from "@revido-llc/kit";`
+- Import: `import { KbdGroup } from "@revido/kit";`
 - Live docs: /design/components/kbd-group
 
 A row of keycaps for a shortcut. Pass `shortcut` for platform-aware keys
@@ -72,8 +72,8 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

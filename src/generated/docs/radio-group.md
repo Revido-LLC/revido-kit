@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido-llc/kit";`
+- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido/kit";`
 - Live docs: /design/components/radio-group
 
 Pick exactly one of a few visible options (2–5). Arrow keys move and select.
@@ -134,8 +134,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`, `children`
 

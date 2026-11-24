@@ -1,4 +1,10 @@
-# @revido-llc/kit
+# @revido/kit
+
+## 0.14.1
+
+### Patch Changes
+
+- Publish Revido Kit as `@revido/kit` with the same components and entry points. The former name remains available for existing installs.
 
 ## 0.14.0
 
@@ -56,13 +62,13 @@
 
 ### Minor Changes
 
-- aac015b: `AddressFields` is customizable for any app, without restyling. New props (all optional; 0.11.0 props behave as before): `addressLines` (1, 2 or 3 street lines, with a new `addressLine3` value field and `Address line 3` label; `addressLine2` stays a shorthand), `fields` (per-field rules: `maxLength` sets the input limit and fails validation with the new `tooLong` issue carrying `maxLength`, `required` overrides the country, `hidden` drops a field), `optionalFields="hide"`, `stateValue` (`key` default, `isoCode` or `name` stored in `value.state`), `stateList={false}` (free-text state, no list check), `countryPosition` (`start`, `end`, `none` with a hidden form input) and `leading` / `trailing` / `before` / `after` slots for app content around and between the rows. The same options are on `AddressFormatOptions`, so `addressFormatFor`, `validateAddress`, `changeAddressCountry` and `formatAddressLines` in `@revido-llc/kit/address` follow one shared table on the server. New helpers `normalizeAddress` and `subdivisionValue`; new types `AddressFieldRule`, `AddressFieldRules`, `AddressStateValue`, `AddressFieldsInserts`. New catalog messages `Address line 3` and `Use at most {maxLength} characters.` (Dutch in `addressMessagesNl`). `AddressFormat` gains `stateValue`; `AddressFieldSpec` gains `maxLength`; `AddressIssue.reason` gains `tooLong`.
+- aac015b: `AddressFields` is customizable for any app, without restyling. New props (all optional; 0.11.0 props behave as before): `addressLines` (1, 2 or 3 street lines, with a new `addressLine3` value field and `Address line 3` label; `addressLine2` stays a shorthand), `fields` (per-field rules: `maxLength` sets the input limit and fails validation with the new `tooLong` issue carrying `maxLength`, `required` overrides the country, `hidden` drops a field), `optionalFields="hide"`, `stateValue` (`key` default, `isoCode` or `name` stored in `value.state`), `stateList={false}` (free-text state, no list check), `countryPosition` (`start`, `end`, `none` with a hidden form input) and `leading` / `trailing` / `before` / `after` slots for app content around and between the rows. The same options are on `AddressFormatOptions`, so `addressFormatFor`, `validateAddress`, `changeAddressCountry` and `formatAddressLines` in `@revido/kit/address` follow one shared table on the server. New helpers `normalizeAddress` and `subdivisionValue`; new types `AddressFieldRule`, `AddressFieldRules`, `AddressStateValue`, `AddressFieldsInserts`. New catalog messages `Address line 3` and `Use at most {maxLength} characters.` (Dutch in `addressMessagesNl`). `AddressFormat` gains `stateValue`; `AddressFieldSpec` gains `maxLength`; `AddressIssue.reason` gains `tooLong`.
 
 ## 0.11.0
 
 ### Minor Changes
 
-- 62e78c6: Add `AddressFields`: a postal address form that follows the selected country (fields, rows and order, required parts, labels, postcode pattern with a real example as placeholder, a state/province list where the country has one, and a separate house number and addition in NL, BE, DE …). Controlled `value`/`onChange` with a plain `AddressValue`, per-field `errors`, built-in errors after blur or submit, `countries`/`preferredCountries`, `houseNumber`, `addressLine2`, `name`, `autoCompleteSection`, `size` and `variant`. Labels and errors are catalog messages; `addressMessagesNl` is the Dutch catalog. Add the server-safe `@revido-llc/kit/address` entry (`addressFormatFor`, `validatePostcode`, `validateAddress`, `normalizePostcode`, `findSubdivision`, `changeAddressCountry`, `formatAddressLines`, `getAddressCountries`, `isAddressCountry`), also exported from the package root. The data is a trimmed, offline snapshot of Google's address metadata (CC BY 4.0, attributed in THIRD_PARTY_NOTICES.md); no new dependency.
+- 62e78c6: Add `AddressFields`: a postal address form that follows the selected country (fields, rows and order, required parts, labels, postcode pattern with a real example as placeholder, a state/province list where the country has one, and a separate house number and addition in NL, BE, DE …). Controlled `value`/`onChange` with a plain `AddressValue`, per-field `errors`, built-in errors after blur or submit, `countries`/`preferredCountries`, `houseNumber`, `addressLine2`, `name`, `autoCompleteSection`, `size` and `variant`. Labels and errors are catalog messages; `addressMessagesNl` is the Dutch catalog. Add the server-safe `@revido/kit/address` entry (`addressFormatFor`, `validatePostcode`, `validateAddress`, `normalizePostcode`, `findSubdivision`, `changeAddressCountry`, `formatAddressLines`, `getAddressCountries`, `isAddressCountry`), also exported from the package root. The data is a trimmed, offline snapshot of Google's address metadata (CC BY 4.0, attributed in THIRD_PARTY_NOTICES.md); no new dependency.
 
 ## 0.10.3
 
@@ -87,7 +93,7 @@
 ### Minor Changes
 
 - a4899ed: Add `OneTimeCodeField`: a segmented one-time-code input for 2FA / TOTP and verification codes. One box per digit (`length`, default 6), optional `groupSize` for the grouped `123 456` look, digits only (`inputMode="numeric"`, `autoComplete="one-time-code"`). Typing advances, Backspace on an empty box goes back, arrow keys move, and pasting or autofilling a full code into any box fills every box. `onComplete(code)` fires when the last box is filled. Supports `value` / `defaultValue` / `onChange`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired`, `autoFocus`, `name` (one hidden input with the whole code) and `size` (`sm` / `md` / `lg`). Box names come from the new `Digit {index} of {count}` message.
-- 0fc610e: Add `PhoneField`: a searchable country code picker plus a national number input that formats as you type, with an E.164 value, paste detection for international numbers, built-in validation and translatable errors. Add the server-safe `@revido-llc/kit/phone` entry (`parsePhoneNumber`, `isValidPhoneNumber`, `getPhoneCountries`, `getPhoneCallingCode`, `isPhoneCountryCode`), also exported from the package root. New dependency: `libphonenumber-js` (full metadata).
+- 0fc610e: Add `PhoneField`: a searchable country code picker plus a national number input that formats as you type, with an E.164 value, paste detection for international numbers, built-in validation and translatable errors. Add the server-safe `@revido/kit/phone` entry (`parsePhoneNumber`, `isValidPhoneNumber`, `getPhoneCountries`, `getPhoneCallingCode`, `isPhoneCountryCode`), also exported from the package root. New dependency: `libphonenumber-js` (full metadata).
 
 ## 0.9.0
 
@@ -201,7 +207,7 @@
 
 ### Minor Changes
 
-- 98800a1: Add the `revido-kit/no-kit-restyle` ESLint rule, which reports classes passed through `className` to Kit components that override colour, type, spacing, size or shape (placement classes stay allowed) and suggests the matching prop. `kitEslint()` enables it as a warning by default; set `restyle` to `"warn"`, `"error"` or `"off"`, list migrated components in `strictRestyle` to make them always error (even when `restyle` is `"off"`, via `revido-kit/no-kit-restyle-strict`), and add re-export shims to `kitImportSources` (they are matched alongside `@revido-llc/kit` and `@revido-llc/kit/next`; an entry ending in `*` is a prefix match). The classifier is exported from `@revido-llc/kit/eslint/restyle`. Apps should enable it, start with warnings, and move components to `strictRestyle` as they are cleaned up. When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
+- 98800a1: Add the `revido-kit/no-kit-restyle` ESLint rule, which reports classes passed through `className` to Kit components that override colour, type, spacing, size or shape (placement classes stay allowed) and suggests the matching prop. `kitEslint()` enables it as a warning by default; set `restyle` to `"warn"`, `"error"` or `"off"`, list migrated components in `strictRestyle` to make them always error (even when `restyle` is `"off"`, via `revido-kit/no-kit-restyle-strict`), and add re-export shims to `kitImportSources` (they are matched alongside `@revido/kit` and `@revido/kit/next`; an entry ending in `*` is a prefix match). The classifier is exported from `@revido/kit/eslint/restyle`. Apps should enable it, start with warnings, and move components to `strictRestyle` as they are cleaned up. When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
 
   Add the props the rule points to: `Card` `padding="none" | "sm" | "md" | "lg"`, `Label` `tone="default" | "muted"` and `size="sm" | "md"`, `Button` `variant="quiet"`, and `Input` `size="md" | "compact"`. Kit examples and copyable snippets now follow the rule; the chat "Mixed thread" composer uses the standard bordered `Input` and record-drawer list rows use `ListRowButton`.
 
@@ -414,7 +420,7 @@
 
 ## 0.1.0
 
-First published release on GitHub Packages (`@revido-llc/kit`, restricted). Everything the ERP and client apps need: tokens and themes, React Aria components, record drawer and editor, the `/manifest`, `/agent` and `/compose` entries, and the `/design` hub data.
+First published release on GitHub Packages (`@revido/kit`, restricted). Everything the ERP and client apps need: tokens and themes, React Aria components, record drawer and editor, the `/manifest`, `/agent` and `/compose` entries, and the `/design` hub data.
 
 - Pattern consolidation for the ERP (PR 4): controlled `DataTable` (`renderGroupHeader`, `renderRowDetails`, `rowDataAttributes`, footer cells, stable namespaced keys), `CursorPagination`, four `Skeleton` presets, responsive `DatePicker`/`DateRangePicker` with `parseDateTime`, stored colors on `IconTile`/`Card`, pending and confirm-disabled states on `AlertDialog`, `FilterBar` `isDisabled`, `Dialog` `layer="lightbox"`, and accessible title tooltips in `PageBar`.
 - `Dialog` scales in on the shared `dialog` spring (reduced motion: opacity only) and shares open/close state handling with `Sheet`.

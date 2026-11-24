@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {Button, Icon, Link, PageInset, Popover, PopoverTrigger} from '@revido-llc/kit';
+import {Button, Icon, Link, PageInset, Popover, PopoverTrigger} from '@revido/kit';
 import {ArrowDown, ArrowUpRight, Menu, Moon, Sun} from 'lucide-react';
 import {usePathname} from 'next/navigation';
 import {useStudio} from '../studio/provider';

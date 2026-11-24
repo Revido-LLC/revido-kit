@@ -5,7 +5,7 @@
   "title": "RecordDrawer",
   "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "peek",
@@ -18,13 +18,13 @@
     {
       "path": "components/record-drawer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-drawer\nimport { RecordDrawer, EditableTitle, RecordSection } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-drawer\nimport { RecordDrawer, EditableTitle, RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/record-drawer",
-    "import": "import { RecordDrawer } from \"@revido-llc/kit\";"
+    "import": "import { RecordDrawer } from \"@revido/kit\";"
   }
 }

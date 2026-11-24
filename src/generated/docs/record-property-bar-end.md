@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { RecordPropertyBarEnd } from "@revido-llc/kit";`
+- Import: `import { RecordPropertyBarEnd } from "@revido/kit";`
 - Live docs: /design/components/record-property-bar-end
 
 Inline property-bar group for progress or a compact summary, immediately after the chips.
@@ -63,8 +63,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

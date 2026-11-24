@@ -5,7 +5,7 @@
   "title": "Editor",
   "description": "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "popover",
@@ -20,13 +20,13 @@
     {
       "path": "components/editor.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Editor, type ReferenceSource } from \"@revido-llc/kit/editor\";\n\nconst people: ReferenceSource = {\n  id: \"user\",\n  label: \"People\",\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\n};\n\nexport default function DeliveryBrief() {\n  return <div className=\"w-full max-w-(--size-step-160)\">\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\n    } />\n  </div>;\n}"
+      "content": "\"use client\";\n\nimport { Editor, type ReferenceSource } from \"@revido/kit/editor\";\n\nconst people: ReferenceSource = {\n  id: \"user\",\n  label: \"People\",\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\n};\n\nexport default function DeliveryBrief() {\n  return <div className=\"w-full max-w-(--size-step-160)\">\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\n    } />\n  </div>;\n}"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/editor",
-    "import": "import { Editor } from \"@revido-llc/kit/editor\";"
+    "import": "import { Editor } from \"@revido/kit/editor\";"
   }
 }

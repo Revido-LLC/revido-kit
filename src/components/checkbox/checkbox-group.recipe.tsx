@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Checkbox, CheckboxGroup } from "@revido-llc/kit";
+import { Checkbox, CheckboxGroup } from "@revido/kit";
 
 export default function NotificationChannels() {
   const [channels, setChannels] = useState(["email"]);

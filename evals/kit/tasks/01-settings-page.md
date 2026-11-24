@@ -6,7 +6,7 @@ controls for “Email digests” and “Display name”.
 
 ## Acceptance
 
-- Imports only from `@revido-llc/kit` (no `@/components/ui`, no Radix)
+- Imports only from `@revido/kit` (no `@/components/ui`, no Radix)
 - No raw `<button>` / `<input>` / palette classes
 - `kitEslint` clean with `--max-warnings 0`; `tsc` clean
 - Light + dark render without console errors

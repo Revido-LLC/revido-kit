@@ -5,7 +5,7 @@
   "title": "RecordPreview",
   "description": "A read-only record summary body; its parent chooses the width.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "record-chip",
@@ -16,13 +16,13 @@
     {
       "path": "components/record-preview.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/record-preview",
-    "import": "import { RecordPreview } from \"@revido-llc/kit\";"
+    "import": "import { RecordPreview } from \"@revido/kit\";"
   }
 }

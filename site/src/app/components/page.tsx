@@ -1,5 +1,5 @@
-import {Page, PageHeader} from '@revido-llc/kit';
-import registry from '@revido-llc/kit/registry.json';
+import {Page, PageHeader} from '@revido/kit';
+import registry from '@revido/kit/registry.json';
 import {groupByCategory, toBrowseComponents} from '../../features/catalog/browse';
 import {ComponentCard} from '../../features/catalog/component-card';
 

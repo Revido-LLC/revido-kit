@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Actions
-- Import: `import { SplitButton } from "@revido-llc/kit";`
+- Import: `import { SplitButton } from "@revido/kit";`
 - Live docs: /design/components/split-button
 
 A reusable primary-action-plus-options control: copy, save, export, create
@@ -173,8 +173,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`
 

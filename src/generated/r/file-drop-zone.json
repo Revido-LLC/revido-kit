@@ -5,7 +5,7 @@
   "title": "FileDropZone",
   "description": "Accessible file drop and chooser with shared type and size validation.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button"
@@ -14,13 +14,13 @@
     {
       "path": "components/file-drop-zone.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/file-drop-zone\nimport { FileDropZone } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-drop-zone\nimport { FileDropZone } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/file-drop-zone",
-    "import": "import { FileDropZone } from \"@revido-llc/kit\";"
+    "import": "import { FileDropZone } from \"@revido/kit\";"
   }
 }

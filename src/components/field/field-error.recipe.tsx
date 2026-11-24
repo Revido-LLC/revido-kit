@@ -1,7 +1,7 @@
 "use client";
 
 import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido-llc/kit";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
 
 export default function InvalidReference() {
   return (

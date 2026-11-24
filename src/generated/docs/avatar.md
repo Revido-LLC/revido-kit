@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido-llc/kit";`
+- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido/kit";`
 - Live docs: /design/components/avatar
 
 A person's or company's picture with an initials fallback on an opaque neutral
@@ -113,8 +113,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

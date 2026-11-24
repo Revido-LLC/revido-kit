@@ -5,7 +5,7 @@
   "title": "Button",
   "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "link",
@@ -17,13 +17,13 @@
     {
       "path": "components/button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/button\nimport { Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Button size=\"xs\">Save</Button>\n    <Button size=\"sm\">Save</Button>\n    <Button>Save</Button>\n    <Button size=\"lg\">Save</Button>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"outline\">Export</Button>\n    <Button variant=\"ghost\">More</Button>\n    <Button variant=\"quiet\">Edit</Button>\n    <Button variant=\"danger\">Delete</Button>\n    <Button variant=\"link\">Learn more</Button>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Button size=\"xs\">Save</Button>\n    <Button size=\"sm\">Save</Button>\n    <Button>Save</Button>\n    <Button size=\"lg\">Save</Button>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"outline\">Export</Button>\n    <Button variant=\"ghost\">More</Button>\n    <Button variant=\"quiet\">Edit</Button>\n    <Button variant=\"danger\">Delete</Button>\n    <Button variant=\"link\">Learn more</Button>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "stable",
     "docs": "/design/components/button",
-    "import": "import { Button } from \"@revido-llc/kit\";"
+    "import": "import { Button } from \"@revido/kit\";"
   }
 }

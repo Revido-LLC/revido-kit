@@ -37,7 +37,7 @@ function prefersReducedMotion() {
  * trickle.
  *
  * Drive it with `active`; in Next apps mount `NextTopProgressBar` from
- * `@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or
+ * `@revido/kit/next` instead. Not for in-place loading (use Skeleton) or
  * button work (use Button `loading`).
  */
 export function TopProgressBar({ active, delay = 120, label: labelMessageOverride, className }: TopProgressBarProps) {

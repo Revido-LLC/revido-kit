@@ -5,7 +5,7 @@
   "title": "TableHead",
   "description": "TableHead is a part of Table.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "data-table",
@@ -15,13 +15,13 @@
     {
       "path": "components/table-head.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/table-head\nimport { TableHead, Table, TableHeader, TableRow, TableBody, TableCell } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table-head\nimport { TableHead, Table, TableHeader, TableRow, TableBody, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/table-head",
-    "import": "import { TableHead } from \"@revido-llc/kit\";"
+    "import": "import { TableHead } from \"@revido/kit\";"
   }
 }

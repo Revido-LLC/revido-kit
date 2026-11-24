@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertySelect } from "@revido-llc/kit";`
+- Import: `import { PropertySelect } from "@revido/kit";`
 - Live docs: /design/components/property-select
 
 Bordered, optically centred 28px property chip for a record's status, priority or assignee.
@@ -82,7 +82,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { CircleDashed } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -121,7 +121,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { Flag } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "none", label: "No priority", leading: {"kind":"priority","level":"none"} },
@@ -158,7 +158,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
@@ -193,7 +193,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { Tags } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "design", label: "Design", leading: {"kind":"color","color":"var(--primary)"} },
@@ -229,7 +229,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { Sparkles, Bug, CheckSquare2, Wrench } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "feature", label: "Feature", leading: { kind: "icon", icon: <Icon as={Sparkles} tone="primary" />, tone: "primary" } },
@@ -265,7 +265,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { FolderKanban } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "revido", label: "Revido", leading: {"kind":"avatar","name":"Revido","shape":"company"} },
@@ -299,7 +299,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { Calendar } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "today", label: "Today" },
@@ -334,7 +334,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
@@ -369,7 +369,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { CircleDashed } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -408,7 +408,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "choice-1", label: "Teammate 1", leading: {"kind":"avatar","name":"Teammate 1"} },
@@ -460,7 +460,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { CircleDashed, Flag, UserPlus, Tags, Sparkles, Calendar, Bug, CheckSquare2, Wrench } from "lucide-react";
-import { Icon, PropertySelect, PropertyGrid, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, PropertyGrid, type PropertyOption } from "@revido/kit";
 
 const statusOptions: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -580,7 +580,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { CircleDashed, Flag, UserPlus, Tags, Calendar } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const statusOptions: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -681,7 +681,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
-import { PropertySelect } from "@revido-llc/kit";
+import { PropertySelect } from "@revido/kit";
 export default function PropertyAnatomy() {
   const [value, setValue] = useState<string | null>("todo");
   return <PropertySelect label="Status" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} value={value} onChange={setValue} />;
@@ -697,7 +697,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 "use client";
 import { useState } from "react";
-import { PropertySelect, personOption, type OptionSection } from "@revido-llc/kit";
+import { PropertySelect, personOption, type OptionSection } from "@revido/kit";
 const options: OptionSection[] = [
   { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" })] },
   { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" })] },
@@ -719,7 +719,7 @@ Usage fragment · Supply the application values shown below.
 
 import { useState } from "react";
 import { CircleDashed, Flag, UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const statusOptions: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -779,8 +779,8 @@ export default function CompactControls() {
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`
 

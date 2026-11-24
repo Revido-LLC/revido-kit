@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Breakdown } from "@revido-llc/kit";`
+- Import: `import { Breakdown } from "@revido/kit";`
 - Live docs: /design/components/breakdown
 
 How a number is produced: labelled calculation lines with optional + − × ÷
@@ -100,8 +100,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

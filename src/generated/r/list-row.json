@@ -5,7 +5,7 @@
   "title": "ListRow",
   "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "list-row",
@@ -18,13 +18,13 @@
     {
       "path": "components/list-row.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-row\nimport { ListRow, ListView } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row\nimport { ListRow, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/list-row",
-    "import": "import { ListRow } from \"@revido-llc/kit\";"
+    "import": "import { ListRow } from \"@revido/kit\";"
   }
 }

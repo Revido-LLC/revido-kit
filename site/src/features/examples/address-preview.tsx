@@ -1,8 +1,8 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {AddressFields} from '@revido-llc/kit';
-import {isAddressCountry, type AddressValue} from '@revido-llc/kit/address';
+import {AddressFields} from '@revido/kit';
+import {isAddressCountry, type AddressValue} from '@revido/kit/address';
 
 export function AddressPreview() {
   const [address, setAddress] = useState<AddressValue>({country: ''});

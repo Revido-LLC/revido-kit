@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { CitationMarker } from "@revido-llc/kit";`
+- Import: `import { CitationMarker } from "@revido/kit";`
 - Live docs: /design/components/citation-marker
 
 Numbered source marker with a read-only preview and a source-open action.
@@ -61,8 +61,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

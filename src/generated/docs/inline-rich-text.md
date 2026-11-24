@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { InlineRichText } from "@revido-llc/kit";`
+- Import: `import { InlineRichText } from "@revido/kit";`
 - Live docs: /design/components/inline-rich-text
 
 One short model- or user-written value with links and bold. Use in table cells,
@@ -100,8 +100,8 @@ const columns = helper.columns([
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

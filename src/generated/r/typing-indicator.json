@@ -5,7 +5,7 @@
   "title": "TypingIndicator",
   "description": "An assistant mark and three quiet dots before the first words of a reply.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "message",
@@ -16,13 +16,13 @@
     {
       "path": "components/typing-indicator.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/typing-indicator\nimport { TypingIndicator } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TypingIndicator />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/typing-indicator\nimport { TypingIndicator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TypingIndicator />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "beta",
     "docs": "/design/components/typing-indicator",
-    "import": "import { TypingIndicator } from \"@revido-llc/kit\";"
+    "import": "import { TypingIndicator } from \"@revido/kit\";"
   }
 }

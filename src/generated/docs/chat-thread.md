@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatThread, ChatBubble, ChatMessageGroup, ChatDaySeparator, ChatUnreadDivider, ChatSystemNotice, ChatComposerShell } from "@revido-llc/kit";`
+- Import: `import { ChatThread, ChatBubble, ChatMessageGroup, ChatDaySeparator, ChatUnreadDivider, ChatSystemNotice, ChatComposerShell } from "@revido/kit";`
 - Live docs: /design/components/chat-thread
 
 Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,
@@ -122,8 +122,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

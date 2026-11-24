@@ -112,7 +112,7 @@ function profilePastedSlice(slice: Slice, profile: ReturnType<typeof resolveEdit
  * Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
  * Localize toolbar, menu, media and announcement copy through `KitProvider messages`
  * or nested `KitProvider messages`. App-authored document content, references,
- * extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
+ * extra slash commands and errors remain app owned. See `@revido/kit/docs/localization.md`.
  */
 export function Editor(props: EditorProps) {
   const t = useKitMessages();

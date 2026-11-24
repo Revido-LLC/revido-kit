@@ -5,7 +5,7 @@
   "title": "StatusLabel",
   "description": "Status icon + status name — the standard way to show a work item's status.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "badge"
@@ -14,13 +14,13 @@
     {
       "path": "components/status-label.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/status-label\nimport { StatusLabel, ListView, ListRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n      {(item) => (\n        <ListRow\n          id={item.id}\n          title={item.title}\n          trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n        />\n      )}\n    </ListView>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/status-label\nimport { StatusLabel, ListView, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n      {(item) => (\n        <ListRow\n          id={item.id}\n          title={item.title}\n          trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n        />\n      )}\n    </ListView>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/status-label",
-    "import": "import { StatusLabel } from \"@revido-llc/kit\";"
+    "import": "import { StatusLabel } from \"@revido/kit\";"
   }
 }

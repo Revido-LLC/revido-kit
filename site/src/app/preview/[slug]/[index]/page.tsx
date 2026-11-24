@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation';
-import {Icon, Link, PageInset} from '@revido-llc/kit';
+import {Icon, Link, PageInset} from '@revido/kit';
 import {ArrowLeft} from 'lucide-react';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import {ExampleCanvas} from '../../../../features/examples/example-canvas';
 import {revDraftSlugs} from '../../../../features/examples/rev-draft-slugs';
 

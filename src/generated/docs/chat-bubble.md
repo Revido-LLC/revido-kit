@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatBubble } from "@revido-llc/kit";`
+- Import: `import { ChatBubble } from "@revido/kit";`
 - Live docs: /design/components/chat-bubble
 
 One accessible chat article with grouped corners, media, reply and delivery metadata.
@@ -95,8 +95,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `header`, `footer`, `media`, `actions`
 

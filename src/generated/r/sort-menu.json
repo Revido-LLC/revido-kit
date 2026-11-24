@@ -5,7 +5,7 @@
   "title": "SortMenu",
   "description": "Order a list by a field and direction; the button shows the applied sort and offers Reset to default.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "filter-bar",
@@ -16,13 +16,13 @@
     {
       "path": "components/sort-menu.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sort-menu\nimport { SortMenu } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sort-menu\nimport { SortMenu } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "beta",
     "docs": "/design/components/sort-menu",
-    "import": "import { SortMenu } from \"@revido-llc/kit\";"
+    "import": "import { SortMenu } from \"@revido/kit\";"
   }
 }

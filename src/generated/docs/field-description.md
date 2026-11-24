@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { FieldDescription } from "@revido-llc/kit";`
+- Import: `import { FieldDescription } from "@revido/kit";`
 - Live docs: /design/components/field-description
 
 Help text under a field (12px, tertiary). Linked via `aria-describedby`
@@ -43,7 +43,7 @@ Runnable example
 "use client";
 
 import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido-llc/kit";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
 export default function InvoiceReference() {
   return (
@@ -75,8 +75,8 @@ export default function InvoiceReference() {
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

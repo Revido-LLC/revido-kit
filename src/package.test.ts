@@ -81,7 +81,7 @@ describe("Kit package manifest", () => {
     expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md", "CHAT.md", "LOCALIZATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
     expect(pkg.publishConfig.registry).toBe("https://registry.npmjs.org");
     expect(pkg.publishConfig.access).toBe("public");
-    expect(pkg.name.startsWith("@revido-llc/")).toBe(true);
+    expect(pkg.name).toBe("@revido/kit");
     expect("private" in pkg).toBe(false);
   });
 
@@ -163,7 +163,7 @@ describe("kitEslint", () => {
   });
 
   describe("no-kit-restyle", () => {
-    const DEFAULT_SOURCES = ["@revido-llc/kit", "@revido-llc/kit/next"];
+    const DEFAULT_SOURCES = ["@revido/kit", "@revido/kit/next", "@revido-llc/kit", "@revido-llc/kit/next"];
 
     it("enables the rule as a warning by default, with no strict entry", () => {
       const rules = kitEslint()[0]!.rules;
@@ -221,7 +221,7 @@ describe("kitEslint", () => {
           },
         ],
       });
-      const code = 'import { Label } from "@revido-llc/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
+      const code = 'import { Label } from "@revido/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
       expect(hits).toHaveLength(1);
@@ -243,7 +243,7 @@ describe("kitEslint", () => {
         ],
       });
       const code =
-        'import { Card, Label } from "@revido-llc/kit";\nexport const x = <div><Card className="p-4" /><Label className="text-muted-foreground" /></div>;\n';
+        'import { Card, Label } from "@revido/kit";\nexport const x = <div><Card className="p-4" /><Label className="text-muted-foreground" /></div>;\n';
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const msgs = result!.messages.filter((m) => m.ruleId?.startsWith("revido-kit/"));
       expect(msgs.map((m) => [m.ruleId, m.severity])).toEqual([
@@ -268,7 +268,7 @@ describe("kitEslint", () => {
           },
         ],
       });
-      const code = 'import { Label } from "@revido-llc/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
+      const code = 'import { Label } from "@revido/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
       expect(hits.map((m) => m.severity)).toEqual([2]);

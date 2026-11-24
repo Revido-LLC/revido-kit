@@ -5,7 +5,7 @@ readable split-view pane or a row inside a PageEdge.
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageInset } from "@revido-llc/kit";`
+- Import: `import { PageInset } from "@revido/kit";`
 - Live docs: /design/components/page-inset
 
 Gives the page padding (16px, 24px from md) back inside an edge surface: a
@@ -61,8 +61,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

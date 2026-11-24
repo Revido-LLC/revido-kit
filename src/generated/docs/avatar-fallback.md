@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { AvatarFallback } from "@revido-llc/kit";`
+- Import: `import { AvatarFallback } from "@revido/kit";`
 - Live docs: /design/components/avatar-fallback
 
 Initials (or an icon) shown while the image loads, or when there is none.
@@ -60,8 +60,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

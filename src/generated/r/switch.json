@@ -5,7 +5,7 @@
   "title": "Switch",
   "description": "32×18 pill toggle that turns cobalt when on, for settings that apply immediately.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "checkbox"
@@ -14,13 +14,13 @@
     {
       "path": "components/switch.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/switch\nimport { Switch } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Switch>Off</Switch>\n    <Switch defaultSelected>On</Switch>\n    <Switch isDisabled>Disabled</Switch>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/switch\nimport { Switch } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Switch>Off</Switch>\n    <Switch defaultSelected>On</Switch>\n    <Switch isDisabled>Disabled</Switch>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/switch",
-    "import": "import { Switch } from \"@revido-llc/kit\";"
+    "import": "import { Switch } from \"@revido/kit\";"
   }
 }

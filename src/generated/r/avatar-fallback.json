@@ -5,7 +5,7 @@
   "title": "AvatarFallback",
   "description": "Initials (or an icon) shown while the image loads, or when there is none.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "badge"
@@ -14,13 +14,13 @@
     {
       "path": "components/avatar-fallback.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/avatar-fallback\nimport { AvatarFallback, Avatar, AvatarImage } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name={user.name} src={user.avatarUrl} />\n    // shadcn-compatible compound form:\n    <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/avatar-fallback\nimport { AvatarFallback, Avatar, AvatarImage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name={user.name} src={user.avatarUrl} />\n    // shadcn-compatible compound form:\n    <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/avatar-fallback",
-    "import": "import { AvatarFallback } from \"@revido-llc/kit\";"
+    "import": "import { AvatarFallback } from \"@revido/kit\";"
   }
 }

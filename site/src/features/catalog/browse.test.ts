@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import {CATEGORY_ORDER,categoryLabel,exampleLabel,groupByCategory,neighbors,toBrowseComponents,type BrowseComponent} from './browse';
 
 const all=toBrowseComponents(registry.components);

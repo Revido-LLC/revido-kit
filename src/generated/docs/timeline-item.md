@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { TimelineItem } from "@revido-llc/kit";`
+- Import: `import { TimelineItem } from "@revido/kit";`
 - Live docs: /design/components/timeline-item
 
 Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list.
@@ -68,8 +68,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

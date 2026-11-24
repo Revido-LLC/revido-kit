@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {Badge, Button, Card, Icon, Link, MessageCopyButton, Tab, TabList, TabPanel, Tabs} from '@revido-llc/kit';
+import {Badge, Button, Card, Icon, Link, MessageCopyButton, Tab, TabList, TabPanel, Tabs} from '@revido/kit';
 import {ArrowUpRight, ClipboardCheck, Code2, Pause, Play, Terminal} from 'lucide-react';
 import {AssistantMark} from '../brand/assistant-mark';
 import styles from './agent-walkthrough.module.css';

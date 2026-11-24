@@ -5,7 +5,7 @@
   "title": "ProjectCard",
   "description": "A project summary with optional status, context and metric.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "card",
@@ -16,13 +16,13 @@
     {
       "path": "components/project-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/project-card\nimport { ProjectCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"$6,043\" }} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/project-card\nimport { ProjectCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"$6,043\" }} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/project-card",
-    "import": "import { ProjectCard } from \"@revido-llc/kit\";"
+    "import": "import { ProjectCard } from \"@revido/kit\";"
   }
 }

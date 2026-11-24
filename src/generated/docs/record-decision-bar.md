@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { RecordDecisionBar } from "@revido-llc/kit";`
+- Import: `import { RecordDecisionBar } from "@revido/kit";`
 - Live docs: /design/components/record-decision-bar
 
 The current viewer's decision: one primary, one secondary and a concise reason.
@@ -67,8 +67,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `message`
 

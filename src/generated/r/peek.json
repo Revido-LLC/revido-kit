@@ -5,7 +5,7 @@
   "title": "Peek",
   "description": "Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "sheet",
@@ -17,13 +17,13 @@
     {
       "path": "components/peek.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/peek\nimport { Peek, PeekHeader, EditableTitle, PeekClose, PeekBody } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek\nimport { Peek, PeekHeader, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/peek",
-    "import": "import { Peek } from \"@revido-llc/kit\";"
+    "import": "import { Peek } from \"@revido/kit\";"
   }
 }

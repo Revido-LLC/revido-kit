@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Switch } from "@revido-llc/kit";`
+- Import: `import { Switch } from "@revido/kit";`
 - Live docs: /design/components/switch
 
 An on/off toggle for settings that take effect immediately: a 32×18 pill
@@ -111,8 +111,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 

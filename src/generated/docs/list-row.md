@@ -5,7 +5,7 @@ property slots.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { ListRow } from "@revido-llc/kit";`
+- Import: `import { ListRow } from "@revido/kit";`
 - Live docs: /design/components/list-row
 
 One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing
@@ -85,8 +85,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `subtitle`, `trailing`, `children`
 

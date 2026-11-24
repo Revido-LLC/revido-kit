@@ -5,7 +5,7 @@
   "title": "Meter",
   "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "progress-pill",
@@ -16,13 +16,13 @@
     {
       "path": "components/meter.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/meter\nimport { Meter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Meter label=\"Operating margin\" value={30} max={100} target={{ value: 12, label: \"Hurdle\" }} showMarkLabels showScaleLabels />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/meter\nimport { Meter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Meter label=\"Operating margin\" value={30} max={100} target={{ value: 12, label: \"Hurdle\" }} showMarkLabels showScaleLabels />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/meter",
-    "import": "import { Meter } from \"@revido-llc/kit\";"
+    "import": "import { Meter } from \"@revido/kit\";"
   }
 }

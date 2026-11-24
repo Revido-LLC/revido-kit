@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { WorkItemKanbanCard } from "@revido-llc/kit";`
+- Import: `import { WorkItemKanbanCard } from "@revido/kit";`
 - Live docs: /design/components/work-item-kanban-card
 
 The standard work-item card: id + menu, title, priority + tags, client, SP, avatar.
@@ -85,8 +85,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `displayId`, `menu`, `title`, `priority`, `tags`, `children`, `client`, `points`, `assignee`
 

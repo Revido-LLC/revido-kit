@@ -7,7 +7,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@revido-llc/kit": "file:KIT_TARBALL",
+    "@revido/kit": "file:KIT_TARBALL",
     "lucide-react": "1.54.0",
     "motion": "14.0.0",
     "next": "16.4.6",

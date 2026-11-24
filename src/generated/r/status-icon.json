@@ -5,7 +5,7 @@
   "title": "StatusIcon",
   "description": "Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "badge"
@@ -14,13 +14,13 @@
     {
       "path": "components/status-icon.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/status-icon\nimport { StatusIcon, StatusLabel } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatusLabel category=\"in-progress\" color=\"var(--warning)\" progress={0.25}>In Progress</StatusLabel>\n    <StatusLabel category=\"in-progress\" color=\"var(--info)\" progress={0.5}>PR Open</StatusLabel>\n    <StatusLabel category=\"in-review\" color=\"var(--primary-text)\" progress={0.75}>Final Review</StatusLabel>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/status-icon\nimport { StatusIcon, StatusLabel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatusLabel category=\"in-progress\" color=\"var(--warning)\" progress={0.25}>In Progress</StatusLabel>\n    <StatusLabel category=\"in-progress\" color=\"var(--info)\" progress={0.5}>PR Open</StatusLabel>\n    <StatusLabel category=\"in-review\" color=\"var(--primary-text)\" progress={0.75}>Final Review</StatusLabel>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/status-icon",
-    "import": "import { StatusIcon } from \"@revido-llc/kit\";"
+    "import": "import { StatusIcon } from \"@revido/kit\";"
   }
 }

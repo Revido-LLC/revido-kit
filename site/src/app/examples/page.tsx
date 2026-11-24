@@ -1,6 +1,6 @@
 'use client';
 
-import {Avatar, Badge, Button, Card, Icon, Link, StatCard} from '@revido-llc/kit';
+import {Avatar, Badge, Button, Card, Icon, Link, StatCard} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {AssistantMark} from '../../features/brand/assistant-mark';

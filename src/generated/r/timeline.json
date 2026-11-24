@@ -5,7 +5,7 @@
   "title": "Timeline",
   "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "callout",
@@ -18,13 +18,13 @@
     {
       "path": "components/timeline.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/timeline\nimport { Timeline } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Timeline items={events} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/timeline\nimport { Timeline } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Timeline items={events} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/timeline",
-    "import": "import { Timeline } from \"@revido-llc/kit\";"
+    "import": "import { Timeline } from \"@revido/kit\";"
   }
 }

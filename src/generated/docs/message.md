@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Message, MessageMark, MessageCopyButton, MessageEditButton, MessageGroup } from "@revido-llc/kit";`
+- Import: `import { Message, MessageMark, MessageCopyButton, MessageEditButton, MessageGroup } from "@revido/kit";`
 - Live docs: /design/components/message
 
 One turn in a conversation. Use for assistant replies and raised user cards;
@@ -185,8 +185,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `avatar`, `origin`, `actions`, `editor`
 

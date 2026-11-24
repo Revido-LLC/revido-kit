@@ -16,7 +16,7 @@
     "predev": "pnpm build:agent-docs"
   },
   "dependencies": {
-    "@revido-llc/kit": "workspace:*",
+    "@revido/kit": "workspace:*",
     "lucide-react": "1.54.0",
     "motion": "14.0.0",
     "next": "16.4.6",

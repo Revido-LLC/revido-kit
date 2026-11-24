@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarSection } from "@revido-llc/kit";`
+- Import: `import { SidebarSection } from "@revido/kit";`
 - Live docs: /design/components/sidebar-section
 
 A collapsible branch of the navigation (e.g. "Admin" with its pages). In
@@ -73,8 +73,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`
 

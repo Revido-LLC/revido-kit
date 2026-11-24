@@ -5,7 +5,7 @@
   "title": "SplitButton",
   "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button",
@@ -16,13 +16,13 @@
     {
       "path": "components/split-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/split-button\nimport { SplitButton, MenuItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n      <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n    </SplitButton>\n    <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n      <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n    </SplitButton>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/split-button\nimport { SplitButton, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n      <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n    </SplitButton>\n    <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n      <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n    </SplitButton>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "beta",
     "docs": "/design/components/split-button",
-    "import": "import { SplitButton } from \"@revido-llc/kit\";"
+    "import": "import { SplitButton } from \"@revido/kit\";"
   }
 }

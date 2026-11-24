@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarProvider } from "@revido-llc/kit";`
+- Import: `import { SidebarProvider } from "@revido/kit";`
 - Live docs: /design/components/sidebar-provider
 
 Holds the sidebar's collapsed (icon rail) and peeking state. Wrap the app
@@ -70,8 +70,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

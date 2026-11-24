@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KanbanCard } from "@revido-llc/kit";`
+- Import: `import { KanbanCard } from "@revido/kit";`
 - Live docs: /design/components/kanban-card
 
 Shared lane-card surface; app links, press handlers and drag sensors stay with the board.
@@ -73,8 +73,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

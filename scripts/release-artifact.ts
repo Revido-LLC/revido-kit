@@ -7,7 +7,7 @@ const allowed = /^package\/(?:package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LO
 const text = (b: Buffer) => b.toString('utf8').replace(/\0.*$/s, '');
 
 /** Verify an immutable tarball without extracting archive-controlled paths. */
-export async function verifyReleaseArtifact(input: {tarball: string; expectedSha256: string; expectedVersion: string}): Promise<{name: '@revido-llc/kit'; version: string; sha256: string}> {
+export async function verifyReleaseArtifact(input: {tarball: string; expectedSha256: string; expectedVersion: string}): Promise<{name: '@revido/kit'; version: string; sha256: string}> {
   if (!/^[a-f0-9]{64}$/.test(input.expectedSha256)) throw new Error('Invalid digest');
   const compressed = await readFile(input.tarball);
   const sha256 = createHash('sha256').update(compressed).digest('hex');
@@ -37,10 +37,10 @@ export async function verifyReleaseArtifact(input: {tarball: string; expectedSha
   for (const path of ['package/LICENSE','package/THIRD_PARTY_NOTICES.md','package/fonts/LICENSE.txt']) if (!files.has(path)) throw new Error(`Missing notice: ${path}`);
   const manifest = files.get('package/package.json'); if (!manifest) throw new Error('Missing package manifest');
   const pkg = JSON.parse(manifest.toString('utf8'));
-  if (pkg.name !== '@revido-llc/kit') throw new Error('Unexpected package name');
+  if (pkg.name !== '@revido/kit') throw new Error('Unexpected package name');
   if (pkg.version !== input.expectedVersion) throw new Error('Artifact version mismatch');
   if (pkg.license !== 'MIT' || pkg.publishConfig?.access !== 'public') throw new Error('Expected MIT and public package');
-  return {name:'@revido-llc/kit',version:pkg.version,sha256};
+  return {name:'@revido/kit',version:pkg.version,sha256};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

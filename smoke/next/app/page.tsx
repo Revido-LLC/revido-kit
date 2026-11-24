@@ -1,7 +1,7 @@
 // A server component: no "use client". Importing pure components and cn from
 // the package root must not drag client-only code into the server graph, and
 // formatAmount must run here (a client reference would throw when called).
-import { Badge, Card, cn, formatAmount } from "@revido-llc/kit";
+import { Badge, Card, cn, formatAmount } from "@revido/kit";
 import { Demo } from "./demo";
 
 export default function Page() {

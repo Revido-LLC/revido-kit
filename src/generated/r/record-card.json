@@ -5,7 +5,7 @@
   "title": "RecordCard",
   "description": "Single-record answer with up to three summary fields.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "list-row",
@@ -18,13 +18,13 @@
     {
       "path": "components/record-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-card\nimport { RecordCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-card\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/record-card",
-    "import": "import { RecordCard } from \"@revido-llc/kit\";"
+    "import": "import { RecordCard } from \"@revido/kit\";"
   }
 }

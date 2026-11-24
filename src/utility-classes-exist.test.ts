@@ -78,7 +78,7 @@ function stripComments(source: string): string {
 let build: (candidates: string[]) => string;
 
 beforeAll(async () => {
-  // Compile the way a consuming app does: `@import "tailwindcss"; @import "@revido-llc/kit/css";`.
+  // Compile the way a consuming app does: `@import "tailwindcss"; @import "@revido/kit/css";`.
   const compiler = await compile(`@import "tailwindcss";\n${readFileSync(ENTRY, "utf8")}`, {
     base: dirname(ENTRY),
     async loadStylesheet(id, base) {

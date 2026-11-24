@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import {themeVariables, type KitThemeSnapshot} from '@revido-llc/kit/tokens';
-import kitPackage from '@revido-llc/kit/package.json';
+import {themeVariables, type KitThemeSnapshot} from '@revido/kit/tokens';
+import kitPackage from '@revido/kit/package.json';
 import { parseStudioManifest } from './contract';
 import { loadStudio, unloadStudio, type StudioController } from './load-studio';
 import {useRouter} from 'next/navigation';

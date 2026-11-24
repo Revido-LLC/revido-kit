@@ -5,7 +5,7 @@
   "title": "ListRowButton",
   "description": "A consistent list row opener with title, summary and metadata.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button",
@@ -15,13 +15,13 @@
     {
       "path": "components/list-row-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-row-button\nimport { ListRowButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-button\nimport { ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "beta",
     "docs": "/design/components/list-row-button",
-    "import": "import { ListRowButton } from \"@revido-llc/kit\";"
+    "import": "import { ListRowButton } from \"@revido/kit\";"
   }
 }

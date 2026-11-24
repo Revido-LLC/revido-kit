@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
+- Import: `import { Calendar, RangeCalendar } from "@revido/kit";`
 - Live docs: /design/components/calendar
 
 A month grid for picking one date. Click the month/year title to choose a
@@ -134,8 +134,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { HoverCard } from "@revido-llc/kit";`
+- Import: `import { HoverCard } from "@revido/kit";`
 - Live docs: /design/components/hover-card
 
 Non-modal rich preview anchored beside a link or button; no controls belong in a record preview.
@@ -72,8 +72,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `trigger`, `children`
 

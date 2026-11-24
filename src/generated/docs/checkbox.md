@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido-llc/kit";`
+- Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido/kit";`
 - Live docs: /design/components/checkbox
 
 A checkbox: 18px box with a clear resting border and a light check.
@@ -100,7 +100,7 @@ Runnable example
 "use client";
 
 import { useState } from "react";
-import { Checkbox, CheckboxGroup } from "@revido-llc/kit";
+import { Checkbox, CheckboxGroup } from "@revido/kit";
 
 export default function NotificationChannels() {
   const [channels, setChannels] = useState(["email"]);
@@ -167,8 +167,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 

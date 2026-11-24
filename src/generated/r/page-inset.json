@@ -5,7 +5,7 @@
   "title": "PageInset",
   "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "view-toolbar",
@@ -17,13 +17,13 @@
     {
       "path": "components/page-inset.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-inset\nimport { PageInset, PageProvider, PageBar, PageContent, Page, PageHeader, PageSummary } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-inset\nimport { PageInset, PageProvider, PageBar, PageContent, Page, PageHeader, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
     "docs": "/design/components/page-inset",
-    "import": "import { PageInset } from \"@revido-llc/kit\";"
+    "import": "import { PageInset } from \"@revido/kit\";"
   }
 }

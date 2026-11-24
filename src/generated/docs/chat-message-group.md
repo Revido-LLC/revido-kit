@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatMessageGroup } from "@revido-llc/kit";`
+- Import: `import { ChatMessageGroup } from "@revido/kit";`
 - Live docs: /design/components/chat-message-group
 
 Consecutive bubbles, with an incoming avatar/name or outgoing origin once. System notices sit between groups.
@@ -77,8 +77,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `originLabel`, `children`
 

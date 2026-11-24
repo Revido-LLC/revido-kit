@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { MessageEditButton } from "@revido-llc/kit";`
+- Import: `import { MessageEditButton } from "@revido/kit";`
 - Live docs: /design/components/message-edit-button
 
 A quiet edit action for a user message's actions row. Use it when the
@@ -75,8 +75,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

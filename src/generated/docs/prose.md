@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Prose } from "@revido-llc/kit";`
+- Import: `import { Prose } from "@revido/kit";`
 - Live docs: /design/components/prose
 
 Typography for rendered rich text in answers, documents and release notes. Use
@@ -18,7 +18,7 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 
 ## When not to use
 
-- Editable text uses the Kit editor (`@revido-llc/kit/editor`).
+- Editable text uses the Kit editor (`@revido/kit/editor`).
 - A single line of text needs no Prose.
 
 ## Keyboard
@@ -105,8 +105,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

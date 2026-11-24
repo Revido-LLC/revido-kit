@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Badge, Breadcrumbs, Icon, Link, PageHeader} from '@revido-llc/kit';
+import {Badge, Breadcrumbs, Icon, Link, PageHeader} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {categoryLabel, type BrowseComponent} from './browse';
 

@@ -5,7 +5,7 @@
   "title": "BarChart",
   "description": "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "grouped-bar-chart",
@@ -17,13 +17,13 @@
     {
       "path": "components/bar-chart.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/bar-chart\nimport { BarChart } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <BarChart data={[{ label: \"Sprint 1\", value: 28 }, { label: \"Sprint 2\", value: 36 }]} highlight=\"Sprint 2\" title=\"Sprint velocity\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/bar-chart\nimport { BarChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <BarChart data={[{ label: \"Sprint 1\", value: 28 }, { label: \"Sprint 2\", value: 36 }]} highlight=\"Sprint 2\" title=\"Sprint velocity\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/bar-chart",
-    "import": "import { BarChart } from \"@revido-llc/kit\";"
+    "import": "import { BarChart } from \"@revido/kit\";"
   }
 }

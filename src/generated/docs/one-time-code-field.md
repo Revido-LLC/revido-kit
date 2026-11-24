@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { OneTimeCodeField } from "@revido-llc/kit";`
+- Import: `import { OneTimeCodeField } from "@revido/kit";`
 - Live docs: /design/components/one-time-code-field
 
 A segmented one-time-code input: one box per digit for 2FA / TOTP,
@@ -101,8 +101,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`, `errorMessage`
 

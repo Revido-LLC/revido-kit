@@ -133,7 +133,7 @@ const SPAN = { 1: "min-w-0 @md:flex-1", 2: "min-w-0 @md:flex-2", 3: "min-w-0 @md
  * pattern with a real example as placeholder, a state/province list where the country has one,
  * and a separate house number where that is the norm (NL, BE, DE …). Layout and rules come from
  * Google's address metadata (the data behind Chrome and Android address forms), bundled offline.
- * Validate on the server with `validateAddress` from `@revido-llc/kit/address`.
+ * Validate on the server with `validateAddress` from `@revido/kit/address`.
  *
  * Use for any postal address a person enters: delivery, pickup, invoice. Not for a single free-text
  * location (TextField) or for showing a stored address (`formatAddressLines`).

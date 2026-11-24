@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { ChatReactionPicker } from "@revido-llc/kit";`
+- Import: `import { ChatReactionPicker } from "@revido/kit";`
 - Live docs: /design/components/chat-reaction-picker
 
 Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consumer owns reaction persistence.
@@ -91,8 +91,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

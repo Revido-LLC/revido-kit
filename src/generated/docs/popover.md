@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Popover, PopoverTrigger } from "@revido-llc/kit";`
+- Import: `import { Popover, PopoverTrigger } from "@revido/kit";`
 - Live docs: /design/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
@@ -122,8 +122,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

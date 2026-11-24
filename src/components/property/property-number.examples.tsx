@@ -17,7 +17,7 @@ function NumberDemo({ settings = DEFAULTS, initial = 3.5 }: { settings?: NumberS
 }
 function numberCode(settings: NumberSettings, initial = 3.5): string {
   const field = `<PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}\n      suffix=${JSON.stringify(settings.suffix)} min={${settings.min}} max={${settings.max}} step={${settings.step}}\n      locale=${JSON.stringify(settings.locale)} isDisabled={${settings.disabled}} />`;
-  return `"use client";\nimport { useState } from "react";\nimport { Clock } from "lucide-react";\nimport { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(${settings.empty ? "null" : initial});\n  return (\n    ${settings.withPropertyIcon ? `<PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>\n      ${field}\n    </PropertyField>` : field}\n  );\n}`;
+  return `"use client";\nimport { useState } from "react";\nimport { Clock } from "lucide-react";\nimport { Icon, PropertyField, PropertyNumber } from "@revido/kit";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(${settings.empty ? "null" : initial});\n  return (\n    ${settings.withPropertyIcon ? `<PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>\n      ${field}\n    </PropertyField>` : field}\n  );\n}`;
 }
 
 export const { meta, examples } = defineExamples(
@@ -49,6 +49,6 @@ export const { meta, examples } = defineExamples(
     { name: "Disabled",
     description: "Shows disabled with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.", render: () => <NumberDemo settings={{ ...DEFAULTS, disabled: true }} />, code: numberCode({ ...DEFAULTS, disabled: true }) },
 
-    { name: "Literal anatomy", description: "Bind a localized number property in the consuming app.", render: () => (<PropertyNumber label="Estimate" value={3} suffix="points" onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyNumber } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() {\n  const [value, setValue] = useState<number | null>(3);\n  return <PropertyNumber label=\"Estimate\" value={value} suffix=\"points\" onChange={setValue} />;\n}" },
+    { name: "Literal anatomy", description: "Bind a localized number property in the consuming app.", render: () => (<PropertyNumber label="Estimate" value={3} suffix="points" onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyNumber } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n  const [value, setValue] = useState<number | null>(3);\n  return <PropertyNumber label=\"Estimate\" value={value} suffix=\"points\" onChange={setValue} />;\n}" },
   ],
 );

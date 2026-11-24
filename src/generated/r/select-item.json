@@ -5,7 +5,7 @@
   "title": "SelectItem",
   "description": "One shared option row in a Select, ComboBox or custom ListBox.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "option",
@@ -17,13 +17,13 @@
     {
       "path": "components/select-item.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/select-item\nimport { SelectItem, Select, SelectSection } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Assignee\">\n      <SelectSection title=\"Design\"><SelectItem id=\"rodrigo\" leading={personOption({ id: \"rodrigo\", name: \"Rodrigo\" }).leading}>Rodrigo</SelectItem></SelectSection>\n    </Select>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/select-item\nimport { SelectItem, Select, SelectSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Assignee\">\n      <SelectSection title=\"Design\"><SelectItem id=\"rodrigo\" leading={personOption({ id: \"rodrigo\", name: \"Rodrigo\" }).leading}>Rodrigo</SelectItem></SelectSection>\n    </Select>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/select-item",
-    "import": "import { SelectItem } from \"@revido-llc/kit\";"
+    "import": "import { SelectItem } from \"@revido/kit\";"
   }
 }

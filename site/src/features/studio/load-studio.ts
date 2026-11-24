@@ -1,4 +1,4 @@
-import type {KitThemeSnapshot} from '@revido-llc/kit/tokens';
+import type {KitThemeSnapshot} from '@revido/kit/tokens';
 import type {StudioManifest} from './contract';
 export interface StudioMountOptions {mode:'embedded'|'workspace'|'share';seedId?:string;prompt?:string}
 export interface StudioController {setMode(mode:StudioMountOptions['mode']):void;selectSeed(id:string):void;reset?(seedId?:string):void;setPrompt(value:string):void;setTheme?(theme:KitThemeSnapshot):void;submit():Promise<void>;playRecording(id:string):void;inspect(elementId:string|null):void;snapshot():{prompt:string;selectedVersionId:string|null;phase:string};destroy():void}

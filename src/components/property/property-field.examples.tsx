@@ -12,7 +12,7 @@ import { PropertyField, PropertyGrid } from "./property-field";
 import { PropertyNumber } from "./property-number";
 import { PropertySelect } from "./property-select";
 
-const ASSIGNEE_IMPORT = 'import { Icon, PropertyField, PropertySelect, personOption } from "@revido-llc/kit";';
+const ASSIGNEE_IMPORT = 'import { Icon, PropertyField, PropertySelect, personOption } from "@revido/kit";';
 
 function FieldDemo({ layout = "row", adornment = false, withIcon = true }: { layout?: "stacked" | "row"; adornment?: boolean; withIcon?: boolean }) {
   const [value, setValue] = useState<number | null>(3.5);
@@ -23,7 +23,7 @@ function AssigneeField() {
   return <div className="w-(--size-step-72)"><PropertyField label="Assignee" layout="row" icon={<Icon as={UserPlus} tone="tertiary" />}><PropertySelect label="Assignee" searchable options={[personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })]} value={value} onChange={setValue} allowNone noneLabel="Unassigned" /></PropertyField></div>;
 }
 function fieldCode(layout: string, adornment: boolean, withIcon: boolean): string {
-  return `"use client";\nimport { useState } from "react";\nimport { Clock } from "lucide-react";\nimport { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(3.5);\n  return (\n    <PropertyField label="Estimate" layout=${JSON.stringify(layout)}${withIcon ? ' icon={<Icon as={Clock} tone="tertiary" />}' : ""}${adornment ? " labelAdornment={<span>Optional</span>}" : ""}>\n      <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" />\n    </PropertyField>\n  );\n}`;
+  return `"use client";\nimport { useState } from "react";\nimport { Clock } from "lucide-react";\nimport { Icon, PropertyField, PropertyNumber } from "@revido/kit";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(3.5);\n  return (\n    <PropertyField label="Estimate" layout=${JSON.stringify(layout)}${withIcon ? ' icon={<Icon as={Clock} tone="tertiary" />}' : ""}${adornment ? " labelAdornment={<span>Optional</span>}" : ""}>\n      <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" />\n    </PropertyField>\n  );\n}`;
 }
 
 export const { meta, examples } = defineExamples(
@@ -55,9 +55,9 @@ export default function Example() {
     <PropertySelect label="Assignee" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel="Unassigned" />
   </PropertyField>;
 }` },
-    { name: "Narrow property rail", description: "Labels share one bounded column while longer values wrap with their complete text available.", render: () => <div className="w-(--size-step-72) px-4"><RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField><PropertyField label="Video recording link"><PropertyValue>Add a recording of the review</PropertyValue></PropertyField></PropertyGrid></RecordSection></div>, code: 'import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";\nexport default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }' },
+    { name: "Narrow property rail", description: "Labels share one bounded column while longer values wrap with their complete text available.", render: () => <div className="w-(--size-step-72) px-4"><RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField><PropertyField label="Video recording link"><PropertyValue>Add a recording of the review</PropertyValue></PropertyField></PropertyGrid></RecordSection></div>, code: 'import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido/kit";\nexport default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }' },
     { name: "Spanning and explicit control association",
-    description: "Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <div className="w-(--size-step-72)"><PropertyGrid columns={2}><PropertyField label="Reference" htmlFor="property-example-reference" span={2} labelAdornment={<span>Optional</span>}><Input id="property-example-reference" defaultValue="REV-42" /></PropertyField></PropertyGrid></div>, code: `import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
+    description: "Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <div className="w-(--size-step-72)"><PropertyGrid columns={2}><PropertyField label="Reference" htmlFor="property-example-reference" span={2} labelAdornment={<span>Optional</span>}><Input id="property-example-reference" defaultValue="REV-42" /></PropertyField></PropertyGrid></div>, code: `import { Input, PropertyField, PropertyGrid } from "@revido/kit";
 export default function Example() {
   return <PropertyGrid columns={2}>
     <PropertyField label="Reference" htmlFor="reference" span={2} labelAdornment={<span>Optional</span>}>
@@ -66,6 +66,6 @@ export default function Example() {
   </PropertyGrid>;
 }` },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>), code: "import { PropertyField, Input } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() { return <PropertyField label=\"Owner\"><Input defaultValue=\"Ada\" /></PropertyField>; }" },
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>), code: "import { PropertyField, Input } from \"@revido/kit\";\nexport default function PropertyAnatomy() { return <PropertyField label=\"Owner\"><Input defaultValue=\"Ada\" /></PropertyField>; }" },
   ],
 );

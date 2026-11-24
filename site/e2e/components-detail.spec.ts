@@ -1,6 +1,6 @@
 import {existsSync} from 'node:fs';
 import {expect,test,type Locator,type Page} from '@playwright/test';
-import registry from '@revido-llc/kit/registry.json' with {type:'json'};
+import registry from '@revido/kit/registry.json' with {type:'json'};
 import {neighbors,toBrowseComponents} from '../src/features/catalog/browse';
 
 const all=toBrowseComponents(registry.components);
@@ -146,7 +146,7 @@ test.describe('catalog preview coverage',()=>{
  test('no component page opens a dialog, takes focus or scrolls by itself',async({context})=>{
   test.skip(!existsSync(new URL('../out/components/button.html',import.meta.url)),'needs the production export: run pnpm build first');
   test.setTimeout(300000);
-  const registry=(await import('@revido-llc/kit/registry.json',{with:{type:'json'}})).default;
+  const registry=(await import('@revido/kit/registry.json',{with:{type:'json'}})).default;
   const queue=registry.components.map(item=>item.slug);
   const offenders:string[]=[];
   // 265 pages one after another is too slow for CI's dev server, so scan with a small pool of tabs.

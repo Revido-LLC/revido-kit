@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { EditableTitle } from "@revido-llc/kit";`
+- Import: `import { EditableTitle } from "@revido/kit";`
 - Live docs: /design/components/editable-title
 
 Inline record title editor for peek headers and create forms.
@@ -65,7 +65,7 @@ Runnable example
 "use client";
 
 import { useState } from "react";
-import { EditableTitle } from "@revido-llc/kit";
+import { EditableTitle } from "@revido/kit";
 
 export default function PreviewTitle() {
   const [value, setValue] = useState("Acme rollout");
@@ -110,8 +110,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

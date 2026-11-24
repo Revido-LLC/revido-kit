@@ -6,7 +6,7 @@ import {useRouter} from 'next/navigation';
 import {useStudio} from '../studio/provider';
 import {starterGallery} from '../studio/starters';
 import {AgentWalkthrough} from './agent-walkthrough';
-import {RevosShowcase} from './revos-showcase';
+import {kitStarterUrl} from './agent-start';
 import styles from './home-sections.module.css';
 
 const starterIcons = {projects: ClipboardList, clients: Users, billing: Receipt};
@@ -19,7 +19,7 @@ const benefits = [
 
 const startingPoints = [
   {title: 'Build in your browser', description: 'Describe a page, refine it with chat, and download the React project when you’re ready.', label: 'Open the builder', href: '#builder', icon: LayoutDashboard},
-  {title: 'Start with Next.js', description: 'Clone a public starter with a projects table, an edit drawer, and project checks.', label: 'Get the Next.js starter', href: 'https://github.com/Revido-LLC/revido-kit-starter-public', icon: Code2},
+  {title: 'Start with Next.js', description: 'Clone a public starter with a projects table, an edit drawer, and project checks.', label: 'Get the Next.js starter', href: kitStarterUrl, icon: Code2},
   {title: 'Add Kit to your app', description: 'Install from npm and wire up the styles and provider in your React project.', label: 'Set up Kit', href: '/docs', icon: Package},
   {title: 'Build with a coding agent', description: 'Use Kit’s component guidance in Codex, Claude Code, or Cursor.', label: 'Open the agent guide', href: '/docs#coding-agents', icon: Bot},
 ];
@@ -91,8 +91,6 @@ export function HomeSections() {
         </div>
       </div>
     </section>
-
-    <RevosShowcase />
 
     <section className={styles.getStarted} id="get-started" aria-labelledby="get-started-title">
       <div className={styles.inner}>

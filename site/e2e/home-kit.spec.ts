@@ -192,21 +192,47 @@ test('the sections below the builder link to examples and the public starter', a
   expect(requests).toBe(0);
 });
 
-test('the RevOS showcase uses a working Kit table and drawer on phones', async ({page})=>{
+test('RevOS leads the homepage with the starter and a copyable agent prompt', async ({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write']);
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/');
+  const hero=page.getByRole('region',{name:'Build a real React workflow.'});
+  await expect(hero.getByRole('heading',{level:1})).toBeInViewport();
+  await expect(hero.getByRole('grid',{name:'RevOS sample projects'})).toBeInViewport();
+  await expect(hero.getByRole('link',{name:'Get the Next.js starter'})).toHaveAttribute('href','https://github.com/Revido-LLC/revido-kit-starter-public');
+  await expect(hero.getByRole('link',{name:'Read the quickstart'})).toHaveAttribute('href','/docs');
+  const copy=hero.getByRole('button',{name:'Copy RevOS agent prompt'});
+  await expect(copy).toBeInViewport();
+  await copy.click();
+  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('Run pnpm check');
+  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('DataTable and Sheet');
+});
+
+test('a RevOS project opens on a phone and saves back to the live table', async ({page})=>{
   await page.setViewportSize({width:438,height:614});
-  await page.goto('/#revos');
-  const showcase=page.getByRole('region',{name:'RevOS',exact:true});
-  await expect(showcase.getByText('Sample data')).toBeVisible();
-  const grid=showcase.getByRole('grid',{name:'RevOS sample projects'});
+  await page.goto('/');
+  const hero=page.getByRole('region',{name:'Build a real React workflow.'});
+  const grid=hero.getByRole('grid',{name:'RevOS sample projects'});
+  await expect(hero.getByText('Sample data')).toBeInViewport();
   await expect(grid.getByRole('rowheader')).toHaveCount(3);
   const row=grid.getByRole('rowheader',{name:'Client onboarding'});
-  const drawer=page.getByRole('dialog',{name:'Client onboarding'});
+  const drawer=page.getByRole('dialog',{name:'Edit project'});
   await expect(async()=>{
     await row.click();
-    await expect(drawer).toContainText('Confirm the kickoff agenda',{timeout:1500});
+    await expect(drawer.getByRole('textbox',{name:'Next step'})).toHaveValue('Confirm the kickoff agenda and assign the first milestone.',{timeout:1500});
   }).toPass({timeout:10000});
+  await drawer.getByRole('textbox',{name:'Project name'}).fill('Discard this change');
   await page.keyboard.press('Escape');
   await expect(drawer).toBeHidden();
+  await expect(row).toBeVisible();
+  await expect(row).toBeFocused();
+  await row.press('Enter');
+  await drawer.getByRole('textbox',{name:'Project name'}).fill('Client kickoff');
+  await drawer.getByRole('button',{name:/Status/}).click();
+  await page.getByRole('option',{name:'Ready'}).click();
+  await drawer.getByRole('button',{name:'Save changes'}).click();
+  await expect(drawer).toBeHidden();
+  await expect(grid.getByRole('row',{name:'Client kickoff'}).getByRole('gridcell',{name:'Ready'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 

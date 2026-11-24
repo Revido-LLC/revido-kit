@@ -2,11 +2,14 @@
 
 import {useState} from 'react';
 import {
-  Badge, Button, Card, DataTable, Icon, Sheet, SheetBody, SheetClose,
-  SheetDescription, SheetFooter, SheetHeader, SheetTitle, createDataTableColumnHelper,
+  Badge, Button, Card, DataTable, Icon, Link, MessageCopyButton, Select, Sheet, SheetBody,
+  SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle, TextField,
+  createDataTableColumnHelper,
 } from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
+import {AssistantMark} from '../brand/assistant-mark';
 import {RevidoMark} from '../brand/revido-mark';
+import {kitStarterUrl, projectsAgentPrompt} from './agent-start';
 import styles from './home-sections.module.css';
 
 const stages = {
@@ -15,14 +18,16 @@ const stages = {
   ready: {label: 'Ready', tone: 'success'},
 } as const;
 
-type Project = {id: string; name: string; stage: keyof typeof stages; next: string};
+type ProjectStage = keyof typeof stages;
+type Project = {id: string; name: string; stage: ProjectStage; next: string};
 
-const projects: Project[] = [
+const initialProjects: Project[] = [
   {id: 'onboarding', name: 'Client onboarding', stage: 'active', next: 'Confirm the kickoff agenda and assign the first milestone.'},
   {id: 'billing', name: 'Billing handoff', stage: 'review', next: 'Review the final invoice before sending it to the client.'},
   {id: 'delivery', name: 'Delivery checklist', stage: 'ready', next: 'Share the completed checklist with the project team.'},
 ];
 
+const stageOptions = (Object.keys(stages) as ProjectStage[]).map(id => ({id, label: stages[id].label}));
 const column = createDataTableColumnHelper<Project>();
 const columns = column.columns([
   column.accessor('name', {header: 'Project', enableSorting: true}),
@@ -33,49 +38,74 @@ const columns = column.columns([
 ]);
 
 export function RevosShowcase() {
+  const [projects, setProjects] = useState(initialProjects);
   const [selected, setSelected] = useState<Project | null>(null);
 
-  return <section className={styles.showcase} id="revos" aria-labelledby="revos-title">
-    <div className={styles.inner}>
-      <div className={styles.showcaseContent}>
-        <div className={styles.intro}>
-          <h2 id="revos-title">RevOS</h2>
-          <p>Revido built its own operations workspace with Kit. It brings project delivery, client work, and invoicing into one place.</p>
-          <p>Open a project in the demo to see how a Kit table and drawer work together.</p>
-          <Button href="https://revido.co/en/ai-os" variant="outline" shape="control">See Revido’s AI OS <Icon as={ArrowUpRight} size="sm" /></Button>
-        </div>
-        <div className={styles.showcaseStage}>
-          <Card className={styles.revosWindow} padding="none">
-            <header className={styles.windowHeader}>
-              <span><RevidoMark size={22} /> RevOS</span>
-              <Badge variant="soft" tone="neutral" size="sm">Sample data</Badge>
-            </header>
-            <div className={styles.windowBody}>
-              <h3>Project delivery</h3>
-              <DataTable aria-label="RevOS sample projects" data={projects} columns={columns} onRowAction={setSelected} hidePagination />
+  return <section className={styles.showcase} id="revos" aria-labelledby="revos-title" data-landing-hero>
+    <div className={`${styles.inner} ${styles.showcaseContent}`}>
+      <header className={styles.showcaseIntro}>
+        <Badge tone="warning" variant="soft">Public beta</Badge>
+        <h1 id="revos-title">Build a real React workflow.</h1>
+        <p>Try the projects table and edit drawer from RevOS, built with Revido Kit.</p>
+      </header>
+
+      <div className={`site-grid ${styles.showcaseStage}`}>
+        <Card className={styles.revosWindow} padding="none">
+          <header className={styles.windowHeader}>
+            <Link href="https://revido.co/en/ai-os" variant="subtle" underline={false} aria-label="About RevOS">
+              <RevidoMark size={22} /> RevOS
+            </Link>
+            <Badge variant="soft" tone="neutral" size="sm">Sample data</Badge>
+          </header>
+          <div className={styles.windowBody}>
+            <div className={styles.windowTitle}>
+              <h2>Project delivery</h2>
+              <p>Select a project to edit it.</p>
             </div>
-          </Card>
+            <DataTable aria-label="RevOS sample projects" data={projects} columns={columns} onRowAction={setSelected} hidePagination />
+          </div>
+        </Card>
+      </div>
+
+      <div className={styles.showcaseActions}>
+        <div className={styles.showcaseLinks}>
+          <Button href={kitStarterUrl} shape="control">Get the Next.js starter <Icon as={ArrowUpRight} size="sm" /></Button>
+          <Link href="/docs" variant="subtle">Read the quickstart</Link>
         </div>
+        <Card className={styles.agentPrompt} padding="sm">
+          <div className={styles.agentPromptHeader}>
+            <span><AssistantMark size="sm" /> Prompt for your coding agent</span>
+            <MessageCopyButton text={projectsAgentPrompt} label="Copy RevOS agent prompt" />
+          </div>
+          <p>{projectsAgentPrompt}</p>
+        </Card>
       </div>
     </div>
     {selected && <Sheet isOpen onOpenChange={open => {if (!open) setSelected(null);}}>
-      <SheetHeader>
-        <SheetTitle>{selected.name}</SheetTitle>
-        <SheetDescription>RevOS sample project</SheetDescription>
-      </SheetHeader>
-      <SheetBody>
-        <dl className="flex flex-col gap-4 text-body">
-          <div className="flex flex-col items-start gap-1">
-            <dt className="text-foreground-secondary">Status</dt>
-            <dd><Badge tone={stages[selected.stage].tone} variant="soft">{stages[selected.stage].label}</Badge></dd>
-          </div>
-          <div className="flex flex-col gap-1">
-            <dt className="text-foreground-secondary">Next step</dt>
-            <dd>{selected.next}</dd>
-          </div>
-        </dl>
-      </SheetBody>
-      <SheetFooter><SheetClose /></SheetFooter>
+      {({close}) => <form className="contents" onSubmit={event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const name = String(data.get('name') ?? '').trim();
+        if (!name) return;
+        const stage = stageOptions.find(option => option.id === data.get('stage'))?.id ?? selected.stage;
+        const updated = {...selected, name, stage, next: String(data.get('next') ?? '').trim()};
+        setProjects(current => current.map(project => project.id === updated.id ? updated : project));
+        close();
+      }}>
+        <SheetHeader>
+          <SheetTitle>Edit project</SheetTitle>
+          <SheetDescription>Changes update the sample table until you reload.</SheetDescription>
+        </SheetHeader>
+        <SheetBody>
+          <TextField name="name" label="Project name" defaultValue={selected.name} isRequired autoFocus />
+          <Select name="stage" label="Status" items={stageOptions} defaultSelectedKey={selected.stage} isRequired />
+          <TextField name="next" label="Next step" defaultValue={selected.next} />
+        </SheetBody>
+        <SheetFooter>
+          <SheetClose />
+          <Button type="submit">Save changes</Button>
+        </SheetFooter>
+      </form>}
     </Sheet>}
   </section>;
 }

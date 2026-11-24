@@ -76,7 +76,7 @@
 .specimenMetric,
 .exampleInfo,
 .windowHeader,
-.windowHeader > span {
+.windowHeader > a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -120,7 +120,7 @@
   border-block-start: 1px solid var(--border-strong);
 }
 .benefit > div, .pathCopy { display: grid; gap: 6px; }
-.benefit h3, .path h3, .windowBody h3 {
+.benefit h3, .path h3, .windowBody h2 {
   color: var(--foreground);
   font-size: clamp(16px, 1.9vw, 21px);
   font-weight: 650;
@@ -142,18 +142,66 @@
   background: var(--site-brand-paper);
 }
 .showcaseContent {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 74px);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-areas: "intro demo" "actions demo";
+  align-items: start;
+  align-content: center;
+  gap: clamp(18px, 2.4vw, 34px) clamp(28px, 5vw, 80px);
+  padding-block: clamp(26px, 5vw, 76px);
 }
-.showcaseContent .intro h2 { font-size: clamp(45px, 7vw, 92px); }
+.showcaseIntro {
+  grid-area: intro;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.showcaseIntro h1 {
+  font: 760 clamp(38px, 5.8vw, 86px) / .94 var(--site-display-font);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.showcaseIntro p {
+  max-inline-size: 38ch;
+  color: var(--foreground-secondary);
+  font-size: clamp(16px, 1.7vw, 21px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
 .showcaseStage {
+  grid-area: demo;
+  align-self: center;
   min-inline-size: 0;
-  padding: clamp(10px, 3.1vw, 42px);
+  padding: clamp(10px, 3.3vw, 48px);
   border: 1px solid var(--site-brand-border);
   border-radius: var(--radius-dialog);
-  background: color-mix(in srgb, var(--primary) 14%, var(--background-sunken));
+  background-color: color-mix(in srgb, var(--primary) 14%, var(--background-sunken));
+}
+.showcaseActions {
+  grid-area: actions;
+  display: grid;
+  min-inline-size: 0;
+  gap: 14px;
+}
+.showcaseLinks, .agentPromptHeader, .agentPromptHeader > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.showcaseLinks { flex-wrap: wrap; gap: 10px 16px; }
+.showcaseLinks > a, .agentPromptHeader button { min-block-size: 44px; }
+.agentPrompt {
+  display: grid;
+  gap: 4px;
+  background: var(--background-raised);
+}
+.agentPromptHeader { justify-content: space-between; }
+.agentPromptHeader > span { font-size: 13px; font-weight: 650; }
+.agentPromptHeader button { min-inline-size: 44px; }
+.agentPrompt p, .windowTitle p {
+  color: var(--foreground-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .revosWindow { min-inline-size: 0; overflow: hidden; box-shadow: var(--shadow-popover); }
 .windowHeader {
@@ -164,7 +212,9 @@
   font-size: 15px;
   font-weight: 660;
 }
-.windowHeader svg { color: var(--primary-text); }
+.windowHeader > a { color: var(--foreground); }
+.windowHeader > a svg:first-child { color: var(--primary-text); }
+.windowTitle { display: grid; gap: 4px; }
 .windowBody {
   display: grid;
   gap: 12px;
@@ -187,7 +237,10 @@
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .showcaseContent { grid-template-columns: minmax(0, 1fr); }
+  .showcaseContent {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "demo" "actions";
+  }
   .path a { min-block-size: 44px; }
 }
 @media (max-width: 620px) {

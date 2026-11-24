@@ -96,3 +96,64 @@
   .row > [data-slot=avatar] { display: none; }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
 }
+
+.workflowList, .workflowHeading { display: grid; gap: 12px; }
+.workflowList h2 {
+  font: 680 clamp(29px, 4vw, 50px)/1.08 var(--site-display-font);
+  letter-spacing: -.04em;
+}
+.workflowLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+}
+.workflowCard {
+  display: grid;
+  min-inline-size: 0;
+  justify-items: start;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  padding: clamp(14px, 2.5vw, 28px);
+}
+.workflowCard h3, .workflowBar h2 { font-size: 19px; font-weight: 660; }
+.workflowCard p, .workflowHeading p { color: var(--foreground-secondary); line-height: 1.5; }
+.workflowCard p { font-size: 14px; }
+.workflowCard a { min-block-size: 44px; }
+.workflowHeading h1 {
+  font: 740 clamp(38px, 6vw, 80px)/.98 var(--site-display-font);
+  letter-spacing: -.055em;
+}
+.workflowHeading p { max-inline-size: 56ch; }
+.workflowCanvas {
+  display: grid;
+  min-inline-size: 0;
+  padding: clamp(10px, 4vw, 54px);
+  border: 1px solid var(--site-brand-border);
+  border-radius: var(--radius-dialog);
+}
+.workflowWindow {
+  inline-size: min(100%, 58rem);
+  min-inline-size: 0;
+  justify-self: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.workflowBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px clamp(12px, 3vw, 28px);
+  border-block-end: 1px solid var(--site-brand-border);
+  background: var(--site-brand-paper);
+}
+.workflowBody { display: grid; gap: 12px; min-inline-size: 0; padding: clamp(10px, 3vw, 28px); }
+.workflowCell, .eventDetails, .eventDetails > div { display: grid; gap: 4px; }
+.workflowCell strong { font-weight: 650; }
+.workflowCell span, .eventDetails dt { color: var(--foreground-secondary); font-size: 12px; }
+.eventDetails { gap: 12px; }
+.eventDetails dd { overflow-wrap: anywhere; }
+.workflowBack { justify-self: start; }
+.workflowFooter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.workflowFooter > a { min-block-size: 44px; }

@@ -37,12 +37,11 @@ export function BrandHero() {
     setDescription('');
   }
 
-  return <section id="brand-studio" className={styles.hero} aria-labelledby="brand-studio-title" data-landing-hero>
+  return <section id="brand-studio" className={styles.hero} aria-labelledby="brand-studio-title">
     <div className={styles.heroInner}>
       <div className={styles.intro}>
         <div className={styles.headline}>
-          <div><Badge tone="warning" variant="soft">Public beta</Badge></div>
-          <h1 id="brand-studio-title">Make it look<br />like you.</h1>
+          <h2 id="brand-studio-title">Make it look<br />like you.</h2>
           <p>Set the look of your next React app. Then build it by chatting.</p>
         </div>
         <div className={styles.controls}>

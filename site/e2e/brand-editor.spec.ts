@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test';
 
 test('the public beta is labelled in the hero', async ({page}) => {
   await page.goto('/');
-  const hero = page.getByRole('region',{name:'Make it look like you.'});
+  const hero = page.getByRole('region',{name:'Build a real React workflow.'});
   await expect(hero.getByText('Public beta',{exact:true})).toBeInViewport();
 });
 
@@ -30,7 +30,8 @@ test('heading and body font searches preview different typefaces and apply acros
   await expect(preview).toHaveCSS('font-family',family.body);
   await editor.getByRole('button',{name:'Apply style'}).click();
   await expect(editor).toBeHidden();
-  await expect(hero.getByRole('heading',{level:1})).toHaveCSS('font-family',family.heading);
+  await expect(hero.getByRole('heading',{name:'Make it look like you.'})).toHaveCSS('font-family',family.heading);
+  await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
   await page.goto('/docs');
   await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
   await expect(page.locator('body')).toHaveCSS('font-family',family.body);

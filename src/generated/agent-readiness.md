@@ -70,6 +70,7 @@
 - **DataTable — agent-actionable:** dataTable.filter, dataTable.sort, dataTable.select.
 - **DatePicker — composable:** No declared agent action or target adapter.
 - **DateRangePicker — composable:** No declared agent action or target adapter.
+- **DescriptionList — documented:** No valid candidate tree: Prop items is not a literal or binding.
 - **Dialog — composable:** No declared agent action or target adapter.
 - **DialogBody — composable:** No declared agent action or target adapter.
 - **DialogClose — composable:** No declared agent action or target adapter.

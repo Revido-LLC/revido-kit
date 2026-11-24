@@ -59,6 +59,7 @@ import { Icon } from "../components/icon/icon";
 import { InlineAddRow } from "../components/inline-add-row/inline-add-row";
 import { InlineStatus } from "../components/inline-status/inline-status";
 import { Notice } from "../components/notice/notice";
+import { DescriptionList } from "../components/description-list/description-list";
 import { StatGroup } from "../components/stat-group/stat-group";
 import { Input } from "../components/input/input";
 import { TextField } from "../components/input/text-field";
@@ -177,7 +178,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
-  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
+  DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,

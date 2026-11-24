@@ -1817,6 +1817,11 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
+          "default": false
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
@@ -1839,6 +1844,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -4527,6 +4535,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -4552,6 +4564,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -6322,6 +6337,45 @@
       },
       "description": "Start and end date segments in one field with a range-calendar popover."
     },
+    "DescriptionList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string",
+                "description": "What the details describe, for example \"Organisation\". Shown quietly above the details."
+              },
+              "details": {
+                "x-kit": "node",
+                "description": "The value: text, a Badge, a Link or any inline content. `null`, `undefined`, `false`, `\"\"` and whitespace-only text count as empty; `0` does not."
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "items"
+      ],
+      "description": "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None."
+    },
     "Dialog": {
       "type": "object",
       "properties": {
@@ -6487,6 +6541,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -6507,6 +6565,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -12167,6 +12228,10 @@
           ],
           "description": "Pill by default. Use control to align shape with form and toolbar controls."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
@@ -12198,6 +12263,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -12905,6 +12973,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -12929,6 +13001,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -13740,6 +13815,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -13802,6 +13881,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -17026,6 +17108,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -17046,6 +17132,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -21426,6 +21515,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -21446,6 +21539,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {
@@ -22850,6 +22946,10 @@
           "type": "string",
           "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
         },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
         "loading": {
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
@@ -22870,6 +22970,9 @@
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
         },
         "id": {
+          "type": "string"
+        },
+        "target": {
           "type": "string"
         },
         "disabled": {

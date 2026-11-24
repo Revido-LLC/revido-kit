@@ -68,6 +68,7 @@ export const previewMap = {
   "data-table": () => import('@revido/kit/examples/data-table'),
   "date-picker": () => import('@revido/kit/examples/date-picker'),
   "date-range-picker": () => import('@revido/kit/examples/date-range-picker'),
+  "description-list": () => import('@revido/kit/examples/description-list'),
   "dialog": () => import('@revido/kit/examples/dialog'),
   "dialog-body": () => import('@revido/kit/examples/dialog-body'),
   "dialog-close": () => import('@revido/kit/examples/dialog-close'),

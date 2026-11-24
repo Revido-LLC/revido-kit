@@ -25,6 +25,7 @@ export * from "./command";
 export * from "./data-table";
 export * from "./data-grid";
 export * from "./date-picker";
+export * from "./description-list";
 export * from "./dialog";
 export * from "./display-options";
 export * from "./editable-title";

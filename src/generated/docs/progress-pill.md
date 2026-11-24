@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { ProgressPill } from "@revido-llc/kit";`
+- Import: `import { ProgressPill } from "@revido/kit";`
 - Live docs: /design/components/progress-pill
 
 Small, tabular percentage with a progress track for a record property bar.
@@ -93,8 +93,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `detail`
 

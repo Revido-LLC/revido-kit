@@ -5,9 +5,9 @@ import {
   Avatar, Badge, Button, Card, ColorPicker, ComboBox, Dialog, DialogBody, DialogClose, DialogDescription,
   DialogFooter, DialogHeader, DialogTitle, Icon, NumberField, SegmentedControl, Switch, Tab, TabList, TabPanel,
   Tabs, TextField, type SelectOption,
-} from '@revido-llc/kit';
+} from '@revido/kit';
 import {Maximize2, Minimize2, Moon, Sun} from 'lucide-react';
-import {themeVariables, type Mode} from '@revido-llc/kit/tokens';
+import {themeVariables, type Mode} from '@revido/kit/tokens';
 import {AssistantMark} from './assistant-mark';
 import {brandDirections, guideForDirection, guideFromDescription, matchingBrandDirection} from './brand-directions';
 import {DEFAULT_GUIDE, sanitizeBrandGuide, themeFromGuide, type BrandGuide} from './brand-model';

@@ -7,7 +7,7 @@
  * and writes a stub scorecard under results/.
  *
  * Usage:
- *   pnpm --filter @revido-llc/kit eval
+ *   pnpm --filter @revido/kit eval
  *   pnpm exec tsx evals/kit/run.ts --agent=claude --tasks=5
  */
 
@@ -102,7 +102,7 @@ function main() {
   console.error(
     [
       `Full agent eval for "${agent}" is not automated in this scaffold yet.`,
-      "Next: pack Kit (`pnpm --filter @revido-llc/kit pack`), copy smoke/next,",
+      "Next: pack Kit (`pnpm --filter @revido/kit pack`), copy smoke/next,",
       `run \`${agent === "claude" ? "claude -p" : "codex exec"}\` per task, then grade.`,
       "See evals/kit/README.md and docs/plans/kit-agent-readiness.md › A3.",
     ].join("\n"),

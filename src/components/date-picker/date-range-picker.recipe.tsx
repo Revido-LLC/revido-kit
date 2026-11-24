@@ -3,7 +3,7 @@
 import { parseDate } from "@internationalized/date";
 import { useState } from "react";
 import { I18nProvider } from "react-aria-components";
-import { DateRangePicker, SegmentedControl } from "@revido-llc/kit";
+import { DateRangePicker, SegmentedControl } from "@revido/kit";
 
 const PERIOD = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
 const RANGE_FORMATS = [

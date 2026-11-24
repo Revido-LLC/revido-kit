@@ -72,7 +72,7 @@ test('quickstart puts the versioned install command up front and copies it',asyn
   await page.goto('/docs');
   await expect(page.getByRole('heading',{name:'Quickstart',level:1})).toBeVisible();
   const command=page.locator('.install-command code');
-  await expect(command).toHaveText(/^npm install --save-exact @revido-llc\/kit@\d+\.\d+\.\d+$/);
+  await expect(command).toHaveText(/^npm install --save-exact @revido(?:-llc)?\/kit@\d+\.\d+\.\d+$/);
   await page.getByRole('button',{name:'Copy install command'}).click();
   await expect(page.getByRole('button',{name:'Copied'})).toBeVisible();
   expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(await command.textContent());

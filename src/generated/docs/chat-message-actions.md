@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Actions
-- Import: `import { ChatMessageActions } from "@revido-llc/kit";`
+- Import: `import { ChatMessageActions } from "@revido/kit";`
 - Live docs: /design/components/chat-message-actions
 
 Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the same Kit menu. Not a persistence API.
@@ -76,8 +76,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

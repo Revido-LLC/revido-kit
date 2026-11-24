@@ -5,7 +5,7 @@
   "title": "OneTimeCodeField",
   "description": "Segmented 2FA / TOTP code input, one box per digit.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "text-field"
@@ -14,13 +14,13 @@
     {
       "path": "components/one-time-code-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/one-time-code-field\nimport { OneTimeCodeField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/one-time-code-field\nimport { OneTimeCodeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/one-time-code-field",
-    "import": "import { OneTimeCodeField } from \"@revido-llc/kit\";"
+    "import": "import { OneTimeCodeField } from \"@revido/kit\";"
   }
 }

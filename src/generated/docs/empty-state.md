@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { EmptyState } from "@revido-llc/kit";`
+- Import: `import { EmptyState } from "@revido/kit";`
 - Live docs: /design/components/empty-state
 
 Empty result: icon + one line + optional action. Use when a list, board or
@@ -124,8 +124,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `description`, `children`
 

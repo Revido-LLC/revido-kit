@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { KitThemeScope } from "@revido-llc/kit";`
+- Import: `import { KitThemeScope } from "@revido/kit";`
 - Live docs: /design/components/kit-theme-scope
 
 Scope a theme to a subtree and its overlays. The overlay host escapes
@@ -42,8 +42,8 @@ Runnable example
 "use client";
 
 import { useState } from "react";
-import { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from "@revido-llc/kit";
-import { createKitThemeSnapshot, createTheme } from "@revido-llc/kit/tokens";
+import { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from "@revido/kit";
+import { createKitThemeSnapshot, createTheme } from "@revido/kit/tokens";
 
 const theme = createKitThemeSnapshot(createTheme({ name: "forest", colors: { brand: "#136F53" } }), "dark");
 
@@ -70,8 +70,8 @@ export default function ThemedDrawer() {
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -6,15 +6,15 @@
  */
 import { useState } from "react";
 import { Bell } from "lucide-react";
-import { kitExamples } from "@revido-llc/kit/examples";
-import { meta as fieldDescriptionExample } from "@revido-llc/kit/examples/field-description";
-import { meta as rangeExample } from "@revido-llc/kit/examples/date-range-picker";
-import { meta as readOnlyExample } from "@revido-llc/kit/examples/editor-read-only";
-import registry from "@revido-llc/kit/registry.json";
-import docs from "@revido-llc/kit/docs.json";
-import recipe from "@revido-llc/kit/r.json";
-import { manifest } from "@revido-llc/kit/manifest";
-import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
+import { kitExamples } from "@revido/kit/examples";
+import { meta as fieldDescriptionExample } from "@revido/kit/examples/field-description";
+import { meta as rangeExample } from "@revido/kit/examples/date-range-picker";
+import { meta as readOnlyExample } from "@revido/kit/examples/editor-read-only";
+import registry from "@revido/kit/registry.json";
+import docs from "@revido/kit/docs.json";
+import recipe from "@revido/kit/r.json";
+import { manifest } from "@revido/kit/manifest";
+import { KitRenderer, validateSpec, type PageSpec } from "@revido/kit/compose";
 import {
   Badge,
   BADGE_TONES,
@@ -40,7 +40,7 @@ import {
   SidebarToggle,
   type FilterValue,
   type AddressValue,
-} from "@revido-llc/kit";
+} from "@revido/kit";
 
 const FIELDS = [
   {

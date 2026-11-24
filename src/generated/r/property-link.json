@@ -5,7 +5,7 @@
   "title": "PropertyLink",
   "description": "Quiet link or branch value in a property row; editing opens a compact TextField popover.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "property-field",
@@ -16,13 +16,13 @@
     {
       "path": "components/property-link.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-link\nimport { PropertyLink, PropertyField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Preview link\"><PropertyLink label=\"Preview link\" value={url} onChange={setUrl} /></PropertyField>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/property-link\nimport { PropertyLink, PropertyField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Preview link\"><PropertyLink label=\"Preview link\" value={url} onChange={setUrl} /></PropertyField>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/property-link",
-    "import": "import { PropertyLink } from \"@revido-llc/kit\";"
+    "import": "import { PropertyLink } from \"@revido/kit\";"
   }
 }

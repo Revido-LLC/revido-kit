@@ -5,7 +5,7 @@
   "title": "ListRowGroup",
   "description": "Visual group heading above a block of `ListRow`s.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "list-row",
@@ -18,13 +18,13 @@
     {
       "path": "components/list-row-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, ListView } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListRowGroup label=\"In progress\" count={3} />\n    <ListView aria-label=\"In progress\" items={inProgress}>…</ListView>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowGroup label=\"In progress\" count={3} />\n    <ListView aria-label=\"In progress\" items={inProgress}>…</ListView>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/list-row-group",
-    "import": "import { ListRowGroup } from \"@revido-llc/kit\";"
+    "import": "import { ListRowGroup } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageContent } from "@revido-llc/kit";`
+- Import: `import { PageContent } from "@revido/kit";`
 - Live docs: /design/components/page-content
 
 The scrolling, padded area under the `PageBar` that holds every route's
@@ -81,8 +81,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

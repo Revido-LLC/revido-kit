@@ -5,7 +5,7 @@ paired with a sibling `<label htmlFor>`).
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { RadioGroupItem } from "@revido-llc/kit";`
+- Import: `import { RadioGroupItem } from "@revido/kit";`
 - Live docs: /design/components/radio-group-item
 
 Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
@@ -73,8 +73,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 

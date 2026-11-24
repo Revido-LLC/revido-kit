@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { PageHeader } from "@revido-llc/kit";`
+- Import: `import { PageHeader } from "@revido/kit";`
 - Live docs: /design/components/page-header
 
 Declares the page: its title, count and page actions.
@@ -153,8 +153,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `accessory`, `description`, `overflowMenuLeading`, `children`
 

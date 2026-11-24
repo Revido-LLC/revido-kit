@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatusLabel } from "@revido-llc/kit";`
+- Import: `import { StatusLabel } from "@revido/kit";`
 - Live docs: /design/components/status-label
 
 Status icon + status name — the standard way to show a work item's status.
@@ -70,8 +70,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

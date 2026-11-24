@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarGroup } from "@revido-llc/kit";`
+- Import: `import { SidebarGroup } from "@revido/kit";`
 - Live docs: /design/components/sidebar-group
 
 A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
@@ -69,8 +69,8 @@ const [active, setActive] = useState("home");
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `children`
 

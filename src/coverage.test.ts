@@ -127,7 +127,7 @@ describe("Kit export coverage", () => {
 });
 
 describe("generated docs", () => {
-  it("match a fresh render — run `pnpm --filter @revido-llc/kit build:docs` after editing examples or props", async () => {
+  it("match a fresh render — run `pnpm --filter @revido/kit build:docs` after editing examples or props", async () => {
     const files = await renderAllDocs();
     for (const [file, content] of Object.entries(files)) {
       const path = resolve(generated, file);

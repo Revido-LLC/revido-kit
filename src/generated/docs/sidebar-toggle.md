@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarToggle } from "@revido-llc/kit";`
+- Import: `import { SidebarToggle } from "@revido/kit";`
 - Live docs: /design/components/sidebar-toggle
 
 Collapse to the icon rail / expand to full width. Lives in `SidebarHeader`.
@@ -64,8 +64,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarTrigger } from "@revido-llc/kit";`
+- Import: `import { SidebarTrigger } from "@revido/kit";`
 - Live docs: /design/components/sidebar-trigger
 
 Opens the sidebar's mobile sheet from an app header below the md breakpoint.
@@ -84,8 +84,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

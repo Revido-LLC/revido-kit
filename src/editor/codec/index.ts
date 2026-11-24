@@ -1,5 +1,5 @@
 /**
- * Server-safe rich text codec (`@revido-llc/kit/editor/codec`): pure JSON ⇄
+ * Server-safe rich text codec (`@revido/kit/editor/codec`): pure JSON ⇄
  * Markdown with no React or TipTap, so API routes, server actions and backfill
  * scripts can validate and convert content without loading the editor.
  * Private media retains durable relative storage paths in JSON and Markdown.

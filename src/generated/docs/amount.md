@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Amount } from "@revido-llc/kit";`
+- Import: `import { Amount } from "@revido/kit";`
 - Live docs: /design/components/amount
 
 A tabular, locale-aware number display for quantities, money and signed changes.
@@ -105,8 +105,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `fallback`
 

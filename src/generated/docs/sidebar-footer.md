@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarFooter } from "@revido-llc/kit";`
+- Import: `import { SidebarFooter } from "@revido/kit";`
 - Live docs: /design/components/sidebar-footer
 
 Pinned bottom area (settings, account).
@@ -65,8 +65,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

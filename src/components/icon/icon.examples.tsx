@@ -54,7 +54,7 @@ export const { meta, examples } = defineExamples(
       const props = kind === "tile"
         ? `size="${tileSize}" iconSize="${size}" tone="${tone}" shape="${shape}" variant="${variant}"`
         : `size="${size}" tone="${tone}"`;
-      return `import { ${name} } from "@revido-llc/kit";\nimport { Inbox } from "lucide-react";\n\n<${name} as={Inbox} ${props}${label ? ` label=${JSON.stringify(label)}` : ""} />`;
+      return `import { ${name} } from "@revido/kit";\nimport { Inbox } from "lucide-react";\n\n<${name} as={Inbox} ${props}${label ? ` label=${JSON.stringify(label)}` : ""} />`;
     },
   },
   [

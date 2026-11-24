@@ -9,7 +9,7 @@ export const { meta, examples } = defineExamples(
     status: "beta",
     description: "Typography for rendered rich text in documents and conversation replies.",
     whenToUse: ["An assistant answer, document body or release note has headings, lists and other HTML elements.", "Prose owns its vertical rhythm with a flex gap; headings and blocks use padding for extra space, so child elements need no margins."],
-    whenNotToUse: ["Editable text uses the Kit editor (`@revido-llc/kit/editor`).", "A single line of text needs no Prose."],
+    whenNotToUse: ["Editable text uses the Kit editor (`@revido/kit/editor`).", "A single line of text needs no Prose."],
     tokens: ["foreground", "foreground-secondary", "primary-text", "background-sunken", "border-subtle", "radius-card"],
     related: ["Message", "InlineRichText", "Link"],
     preview: () => <Prose density="compact"><h2>Summary</h2><p>Three items need review.</p></Prose>,

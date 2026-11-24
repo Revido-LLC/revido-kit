@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResizablePanel } from "@revido-llc/kit";`
+- Import: `import { ResizablePanel } from "@revido/kit";`
 - Live docs: /design/components/resizable-panel
 
 One pane of a `ResizableGroup`. Give it a stable `id` (layouts are keyed by
@@ -68,8 +68,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

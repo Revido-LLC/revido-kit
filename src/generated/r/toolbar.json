@@ -5,7 +5,7 @@
   "title": "Toolbar",
   "description": "A row of controls that is one tab stop with arrow-key navigation — filter and display bars.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button",
@@ -17,13 +17,13 @@
     {
       "path": "components/toolbar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton … />\n      <SortMenu … />\n      <ToolbarSeparator />\n      <DisplayOptions … />\n    </Toolbar>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton … />\n      <SortMenu … />\n      <ToolbarSeparator />\n      <DisplayOptions … />\n    </Toolbar>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "stable",
     "docs": "/design/components/toolbar",
-    "import": "import { Toolbar } from \"@revido-llc/kit\";"
+    "import": "import { Toolbar } from \"@revido/kit\";"
   }
 }

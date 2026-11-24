@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { WorkItemList } from "@revido-llc/kit";`
+- Import: `import { WorkItemList } from "@revido/kit";`
 - Live docs: /design/components/work-item-list
 
 Quiet, divider-free collection of related tasks, features, bugs or dependencies.
@@ -74,8 +74,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

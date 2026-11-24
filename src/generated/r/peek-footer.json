@@ -5,7 +5,7 @@
   "title": "PeekFooter",
   "description": "PeekFooter is a part of Peek.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "sheet",
@@ -17,13 +17,13 @@
     {
       "path": "components/peek-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/peek-footer\nimport { PeekFooter, Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekClose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-footer\nimport { PeekFooter, Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/peek-footer",
-    "import": "import { PeekFooter } from \"@revido-llc/kit\";"
+    "import": "import { PeekFooter } from \"@revido/kit\";"
   }
 }

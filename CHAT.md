@@ -2,7 +2,7 @@
 
 The family is transport independent: the application owns message persistence,
 authorized media URLs, read cursors, sending/retry and rich-text conversion.
-All components and the grouping helper below are exported by `@revido-llc/kit`.
+All components and the grouping helper below are exported by `@revido/kit`.
 The `/design/components/chat-thread` examples show English and Dutch conversations.
 
 ## Draft persistence
@@ -154,8 +154,8 @@ Use `bodyClassName="[&_p]:m-0"` to remove paragraph margins from a rich renderer
 or style its own composition. Do not force block children into the plain-text
 inline layout. Attachment captions use the same text reservation; media remains
 in its own block. Rich content is a
-slot: import `EditorReadOnly` from `@revido-llc/kit/editor` and
-`fromWhatsAppMarkup` from `@revido-llc/kit/editor/codec`. The core chat exports do
+slot: import `EditorReadOnly` from `@revido/kit/editor` and
+`fromWhatsAppMarkup` from `@revido/kit/editor/codec`. The core chat exports do
 not import the editor engine. Supply a plain `text` summary or `aria-label` for
 rich content so the article's accessible name includes its body.
 

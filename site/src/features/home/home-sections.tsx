@@ -1,6 +1,6 @@
 'use client';
 
-import {Badge, Button, Card, Icon, Link} from '@revido-llc/kit';
+import {Badge, Button, Card, Icon, Link} from '@revido/kit';
 import {ArrowRight, ArrowUpRight, Blocks, Bot, ClipboardList, Code2, LayoutDashboard, Package, Palette, Receipt, Users} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {useStudio} from '../studio/provider';

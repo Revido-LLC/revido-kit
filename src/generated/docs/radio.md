@@ -5,7 +5,7 @@ when selected.
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Radio } from "@revido-llc/kit";`
+- Import: `import { Radio } from "@revido/kit";`
 - Live docs: /design/components/radio
 
 One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
@@ -74,8 +74,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 

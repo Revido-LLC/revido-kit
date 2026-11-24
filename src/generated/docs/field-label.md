@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido-llc/kit";`
+- Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido/kit";`
 - Live docs: /design/components/field-label
 
 The visible label of a Kit form field (12px, medium). Inside a React Aria
@@ -46,7 +46,7 @@ Runnable example
 "use client";
 
 import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido-llc/kit";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
 export default function InvoiceReference() {
   return (
@@ -69,7 +69,7 @@ Runnable example
 "use client";
 
 import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido-llc/kit";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
 
 export default function InvalidReference() {
   return (
@@ -144,8 +144,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

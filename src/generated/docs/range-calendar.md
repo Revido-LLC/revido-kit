@@ -5,7 +5,7 @@ by a soft cobalt band (previewed while you hover after the first click).
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { RangeCalendar } from "@revido-llc/kit";`
+- Import: `import { RangeCalendar } from "@revido/kit";`
 - Live docs: /design/components/range-calendar
 
 Calendar for picking a start and end date: cobalt caps at the ends joined
@@ -83,8 +83,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

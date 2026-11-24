@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { DatePicker, DateRangePicker } from "@revido-llc/kit";`
+- Import: `import { DatePicker, DateRangePicker } from "@revido/kit";`
 - Live docs: /design/components/date-picker
 
 A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
@@ -77,7 +77,7 @@ CalendarDateTime supplies time segments with minute granularity. Keep existing t
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido-llc/kit";
+import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido/kit";
 // Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.
 const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;
 <DatePicker label="Introduction at" value={value} granularity="minute" hourCycle={24}
@@ -116,7 +116,7 @@ Runnable example
 import { parseDate } from "@internationalized/date";
 import { useState } from "react";
 import { I18nProvider } from "react-aria-components";
-import { DateRangePicker, SegmentedControl } from "@revido-llc/kit";
+import { DateRangePicker, SegmentedControl } from "@revido/kit";
 
 const PERIOD = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
 const RANGE_FORMATS = [
@@ -186,8 +186,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `suffix`, `label`, `description`
 

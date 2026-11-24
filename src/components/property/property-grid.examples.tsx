@@ -18,7 +18,7 @@ function GridDemo({ columns = 2, preview = false }: { columns?: 1 | 2; preview?:
 }
 
 function gridCode(columns: 1 | 2): string {
-  return `"use client";\nimport { useState } from "react";\nimport { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido-llc/kit";
+  return `"use client";\nimport { useState } from "react";\nimport { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido/kit";
 
 export default function TrackingProperties() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -51,6 +51,6 @@ export const { meta, examples } = defineExamples(
     { name: "Single column",
     description: "Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.", render: () => <GridDemo columns={1} />, code: gridCode(1) },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={3} onChange={() => {}} /></PropertyField></PropertyGrid>), code: "import { useState } from \"react\";\nimport { PropertyGrid, PropertyField, PropertyNumber } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() {\n const [value, setValue] = useState<number | null>(3);\n return <PropertyGrid><PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;\n}" },
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={3} onChange={() => {}} /></PropertyField></PropertyGrid>), code: "import { useState } from \"react\";\nimport { PropertyGrid, PropertyField, PropertyNumber } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n const [value, setValue] = useState<number | null>(3);\n return <PropertyGrid><PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;\n}" },
   ],
 );

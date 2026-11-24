@@ -5,7 +5,7 @@
   "title": "Input",
   "description": "Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "label",
@@ -17,13 +17,13 @@
     {
       "path": "components/input.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/input\nimport { Input, TextField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField label=\"Project name\" description=\"Visible to the client.\" />\n    <TextField label=\"Email\" type=\"email\" isRequired errorMessage=\"Enter a valid email.\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/input\nimport { Input, TextField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TextField label=\"Project name\" description=\"Visible to the client.\" />\n    <TextField label=\"Email\" type=\"email\" isRequired errorMessage=\"Enter a valid email.\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/input",
-    "import": "import { Input } from \"@revido-llc/kit\";"
+    "import": "import { Input } from \"@revido/kit\";"
   }
 }

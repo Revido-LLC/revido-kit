@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionLeadingContent } from "@revido-llc/kit";`
+- Import: `import { type OptionLeadingContent } from "@revido/kit";`
 - Live docs: /design/components/option-leading-content
 
 The same decorative 16px leading box in lists, selected values and chips.
@@ -68,8 +68,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

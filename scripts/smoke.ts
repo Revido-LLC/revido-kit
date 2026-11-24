@@ -2,7 +2,7 @@
  * Consumer smoke test — proves the npm package works the way a client app
  * uses it, without publishing anything:
  *
- *   pnpm --filter @revido-llc/kit smoke        (KEEP_SMOKE=1 keeps the temp dir)
+ *   pnpm --filter @revido/kit smoke        (KEEP_SMOKE=1 keeps the temp dir)
  *
  * 1. `pnpm pack` (prepack builds dist/) into a temp dir outside the repo.
  * 2. Check the tarball: only dist/ + fonts/ + eslint/, exports point at shipped files, the
@@ -107,7 +107,7 @@ function stageFixture(name: "next" | "vite", tgz: string) {
 function stageRecipes(dir: string, sourceDir: string) {
   const dirPath = join(dir, sourceDir, "kit-recipes");
   mkdirSync(dirPath, { recursive: true });
-  const installed = join(dir, "node_modules/@revido-llc/kit/dist/generated");
+  const installed = join(dir, "node_modules/@revido/kit/dist/generated");
   const registry = JSON.parse(readFileSync(join(installed, "registry.json"), "utf8")) as {
     components: { slug: string; examples: { recipe?: string }[] }[];
   };
@@ -164,10 +164,10 @@ function nodeChecks(nextDir: string, viteDir: string) {
       }
     \`), import.meta.url);
     const require = createRequire(import.meta.url);
-    const badgeExample = await import("@revido-llc/kit/examples/badge");
+    const badgeExample = await import("@revido/kit/examples/badge");
     if (badgeExample.meta.component !== "Badge" || !Array.isArray(badgeExample.examples)) throw new Error("Individual Badge example is missing");
-    const { manifest } = await import("@revido-llc/kit/manifest");
-    const { validateSpec, KitRenderer } = await import("@revido-llc/kit/compose");
+    const { manifest } = await import("@revido/kit/manifest");
+    const { validateSpec, KitRenderer } = await import("@revido/kit/compose");
     const { createElement } = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
     const spec = { kitVersion: manifest.kitVersion, schemaVersion: 1, root: "ready", elements: { ready: { type: "Badge", props: { tone: "success", children: "Portable composition" } } } };
@@ -188,25 +188,25 @@ function nodeChecks(nextDir: string, viteDir: string) {
       }
     \`), import.meta.url);
     const require = createRequire(import.meta.url);
-    const { manifest, getComponent, extendManifest } = await import("@revido-llc/kit/manifest");
-    await import("@revido-llc/kit/editor/codec");
-    await import("@revido-llc/kit/compose/validate-spec");
-    await import("@revido-llc/kit/compose/adapters");
-    const phone = await import("@revido-llc/kit/phone");
-    const address = await import("@revido-llc/kit/address");
+    const { manifest, getComponent, extendManifest } = await import("@revido/kit/manifest");
+    await import("@revido/kit/editor/codec");
+    await import("@revido/kit/compose/validate-spec");
+    await import("@revido/kit/compose/adapters");
+    const phone = await import("@revido/kit/phone");
+    const address = await import("@revido/kit/address");
     if (!address.validatePostcode("NL", "1012 LG") || address.validatePostcode("NL", "0123 AB") || address.addressFormatFor("US").subdivisions.length < 50) throw new Error("Address entry cannot validate on the server");
     if (!phone.isValidPhoneNumber("06 12345678", "NL") || phone.parsePhoneNumber("0031 20 123 4567")?.e164 !== "+31201234567") throw new Error("Phone entry cannot validate on the server");
-    await import("@revido-llc/kit/agent/validate-command");
-    if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido-llc/kit/editor") throw new Error("Manifest entry is incomplete");
+    await import("@revido/kit/agent/validate-command");
+    if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido/kit/editor") throw new Error("Manifest entry is incomplete");
     if (extendManifest(manifest, []).components.length !== manifest.components.length) throw new Error("Manifest extension failed");
     const { readFileSync } = await import("node:fs");
-    const json = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/manifest.json"), "utf8"));
+    const json = JSON.parse(readFileSync(require.resolve("@revido/kit/manifest.json"), "utf8"));
     if (json.components.length !== manifest.components.length) throw new Error("Published manifest JSON differs");
-    const { validateCommand, resolvePolicy } = await import("@revido-llc/kit/agent");
+    const { validateCommand, resolvePolicy } = await import("@revido/kit/agent");
     const command = { id: "smoke", idempotencyKey: "smoke-once", target: { view: "tabs", instance: "smoke-tabs" }, action: "tabs.select", args: { key: "overview" }, actor: { kind: "agent", id: "rev", name: "Rev" } };
     const validation = validateCommand(manifest, command);
     if (!validation.ok || resolvePolicy({}, validation.action) !== "apply") throw new Error("Agent entry cannot validate a declared command without editor peers");
-    await import("@revido-llc/kit/tokens"); await import("@revido-llc/kit/email"); await import("@revido-llc/kit");
+    await import("@revido/kit/tokens"); await import("@revido/kit/email"); await import("@revido/kit");
   `;
   try {
     // pnpm exports NODE_PATH pointing at the workspace's package store; a real
@@ -222,15 +222,15 @@ function nodeChecks(nextDir: string, viteDir: string) {
     import { createRequire } from "node:module";
     import { readFileSync } from "node:fs";
     const require = createRequire(import.meta.url);
-    const { kitExamples } = await import("@revido-llc/kit/examples");
-    const { RecordDrawerShowcase } = await import("@revido-llc/kit/examples/record-drawer");
+    const { kitExamples } = await import("@revido/kit/examples");
+    const { RecordDrawerShowcase } = await import("@revido/kit/examples/record-drawer");
     if (typeof RecordDrawerShowcase !== "function") throw new Error("Missing published record drawer showcase");
-    const registry = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/registry.json"), "utf8"));
-    const docs = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/docs.json"), "utf8"));
-    JSON.parse(readFileSync(require.resolve("@revido-llc/kit/r.json"), "utf8"));
+    const registry = JSON.parse(readFileSync(require.resolve("@revido/kit/registry.json"), "utf8"));
+    const docs = JSON.parse(readFileSync(require.resolve("@revido/kit/docs.json"), "utf8"));
+    JSON.parse(readFileSync(require.resolve("@revido/kit/r.json"), "utf8"));
     if (!kitExamples || registry.components.length < 1 || !docs.components.button) throw new Error("Installed hub data is incomplete");
-    if (!readFileSync(require.resolve("@revido-llc/kit/llms.txt"), "utf8").includes("Revido Kit")) throw new Error("Missing llms.txt");
-    if (!readFileSync(require.resolve("@revido-llc/kit/docs/button.md"), "utf8").includes("Button")) throw new Error("Missing Markdown");
+    if (!readFileSync(require.resolve("@revido/kit/llms.txt"), "utf8").includes("Revido Kit")) throw new Error("Missing llms.txt");
+    if (!readFileSync(require.resolve("@revido/kit/docs/button.md"), "utf8").includes("Button")) throw new Error("Missing Markdown");
   `;
   execFileSync("node", ["--input-type=module", "-e", hubScript], { cwd: viteDir, stdio: "inherit" });
   const assets = readdirSync(join(viteDir, "dist/assets"));

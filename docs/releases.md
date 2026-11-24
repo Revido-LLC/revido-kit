@@ -1,8 +1,9 @@
 # Releases and consumer upgrades
 
-[`@revido-llc/kit`](https://www.npmjs.com/package/@revido-llc/kit) is public on npm
-under the MIT license. Existing GitHub Packages consumers upgrade separately
-through their normal release process.
+[`@revido/kit`](https://www.npmjs.com/package/@revido/kit) is public on npm
+under the MIT license. Published versions of `@revido-llc/kit` remain available
+for existing installs. GitHub Packages consumers upgrade separately through
+their normal release process.
 
 ## Development
 
@@ -27,6 +28,20 @@ playground. `pnpm smoke` packs the Kit and builds fresh Next and Vite consumers;
    staged release. A pre-existing version or registry error stops the workflow.
 5. Verify the published artifact and promote the tag after acceptance.
 
+### First release under the new scope
+
+Run step 4 with `publish` false and download the reviewed artifact and
+`SHA256SUMS`. Verify the digest from the download directory. An npm maintainer
+with write access to `@revido` then stages those exact bytes:
+
+```sh
+npm stage publish ./revido-kit-0.14.1.tgz --ignore-scripts --access public --tag latest
+```
+
+Use the staged package review to approve the first release with 2FA. Verify
+the public tarball and a fresh unpinned install. Configure the stage-only GitHub
+trusted publisher in the new package's npm settings for subsequent releases.
+
 ## Verifying and promoting a published version
 
 Use a clean npm configuration with the public registry and no registry
@@ -34,10 +49,10 @@ credentials for the verification steps. Inspect the tags and published versions
 before choosing a candidate.
 
 ```sh
-npm view @revido-llc/kit dist-tags versions --json
-npm view @revido-llc/kit@<version> dist.integrity
-npm pack @revido-llc/kit@<version>
-pnpm smoke --tarball /absolute/path/to/revido-llc-kit-<version>.tgz
+npm view @revido/kit dist-tags versions --json
+npm view @revido/kit@<version> dist.integrity
+npm pack @revido/kit@<version>
+pnpm smoke --tarball /absolute/path/to/revido-kit-<version>.tgz
 ```
 
 Confirm the tarball matches the registry integrity. Run the full smoke suite
@@ -52,33 +67,31 @@ changes would require the separate **Allow npm dist-tag** permission and a
 reviewed tag operation in the protected release workflow.
 
 ```sh
-npm dist-tag ls @revido-llc/kit
-npm dist-tag add @revido-llc/kit@<verified-version> latest
-npm dist-tag ls @revido-llc/kit
+npm dist-tag ls @revido/kit
+npm dist-tag add @revido/kit@<verified-version> latest
+npm dist-tag ls @revido/kit
 ```
 
 In a fresh directory with no lockfile or registry credentials, run
-`npm init -y`, `npm install @revido-llc/kit`, and
-`npm ls @revido-llc/kit --depth=0`. Confirm the install resolved to the promoted
-version. Roll back with `npm dist-tag add @revido-llc/kit@<previous-latest> latest`
+`npm init -y`, `npm install @revido/kit`, and
+`npm ls @revido/kit --depth=0`. Confirm the install resolved to the promoted
+version. Roll back with `npm dist-tag add @revido/kit@<previous-latest> latest`
 and repeat the tag and fresh-install checks.
 
-The verified candidate on 2026-11-22 was 0.13.1. The previous `latest` was 0.6.1,
-so the rollback command for this promotion is
-`npm dist-tag add @revido-llc/kit@0.6.1 latest`.
+The legacy scope was promoted from `0.6.1` to `0.13.1` on 2026-11-22 and
+to `0.14.0` on 2026-11-24. The legacy rollback command is
+`npm dist-tag add @revido-llc/kit@0.13.1 latest`.
 
 Before making the repository public, review all reachable history, source, bundled
 assets and licenses. Record redacted evidence and resolve findings. The release
 workflow does not itself authorize a visibility change or supply npm scope access.
-If npm requires an initial token-based bootstrap before configuring trusted
-publishing, use a narrowly scoped, temporary credential and revoke it afterward.
 
 ## Shipping kit.revido.co
 
 The site (`site/`, Worker `revido-kit-site-production`) and the private builder
 (`Revido-LLC/revido-kit-builder`, Worker `revido-kit-builder-production`) must run
 the **same Kit version**. The site follows this repository's version through
-`workspace:*`; the builder pins `@revido-llc/kit` exactly and exposes it as
+`workspace:*`; the builder pins `@revido/kit` exactly and exposes it as
 `kitVersion` in `/api/studio-manifest`. In production the site accepts the Studio
 only when the two are equal (`parseStudioManifest`, strict outside `next dev`), so a
 mismatch shows "The builder could not connect" in the composer while the static
@@ -129,8 +142,8 @@ they use. Moving npm's `latest` tag requires no site or builder deploy.
 Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido-llc/kit@0.14.0
-pnpm add -E @revido-llc/kit@0.14.0
+npm install --save-exact @revido/kit@0.14.1
+pnpm add -E @revido/kit@0.14.1
 ```
 
 The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)
@@ -140,7 +153,7 @@ of the private starter, with its own Git history.
 Existing consumers using GitHub Packages should keep their current pins until a
 separate reviewed upgrade. Switching to npm requires updating their scope mapping,
 lockfile and relevant CI/build credentials. Verify the chosen version with
-`npm view @revido-llc/kit@<version> version` first; a source version alone does not
+`npm view @revido/kit@<version> version` first; a source version alone does not
 establish that the version has been published. The Next adapter and editor peers
 remain optional.
 

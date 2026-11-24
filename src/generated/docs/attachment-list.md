@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { AttachmentList } from "@revido-llc/kit";`
+- Import: `import { AttachmentList } from "@revido/kit";`
 - Live docs: /design/components/attachment-list
 
 A wrapping row of draft chips or sent file cards. Use chips beneath a composer and cards below message text.
@@ -72,8 +72,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

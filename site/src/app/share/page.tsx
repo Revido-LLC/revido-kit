@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {Button, Icon, PageInset} from '@revido-llc/kit';
+import {Button, Icon, PageInset} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import {StudioSlot} from '../../features/studio/provider';
 export const metadata:Metadata={title:'Shared page — Revido Kit',robots:{index:false,follow:false},referrer:'no-referrer'};

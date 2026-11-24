@@ -5,7 +5,7 @@
   "title": "ToolbarSeparator",
   "description": "A thin divider between groups of toolbar controls (orientation follows the toolbar).",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button",
@@ -17,13 +17,13 @@
     {
       "path": "components/toolbar-separator.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/toolbar-separator\nimport { ToolbarSeparator, Toolbar, FilterButton, SortMenu, DisplayOptions, Button, FilterChips } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n    {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/toolbar-separator\nimport { ToolbarSeparator, Toolbar, FilterButton, SortMenu, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n    {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "stable",
     "docs": "/design/components/toolbar-separator",
-    "import": "import { ToolbarSeparator } from \"@revido-llc/kit\";"
+    "import": "import { ToolbarSeparator } from \"@revido/kit\";"
   }
 }

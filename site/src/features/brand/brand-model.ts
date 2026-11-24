@@ -1,4 +1,4 @@
-import {createTheme, type Mode, type ThemeInput} from '@revido-llc/kit/tokens';
+import {createTheme, type Mode, type ThemeInput} from '@revido/kit/tokens';
 import {findTypeface} from './typefaces';
 
 export interface BrandGuide {

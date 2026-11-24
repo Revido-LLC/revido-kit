@@ -5,7 +5,7 @@
   "title": "MultiComboBox",
   "description": "Searchable multiple selection with removable chips, async loading and record creation.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "combo-box",
@@ -16,13 +16,13 @@
     {
       "path": "components/multi-combo-box.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/multi-combo-box\nimport { MultiComboBox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MultiComboBox label=\"Disciplines\" items={[{ id: \"design\", label: \"Design\", tone: \"primary\" }, { id: \"engineering\", label: \"Engineering\", tone: \"success\" }]} defaultSelectedKeys={[\"design\"]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/multi-combo-box\nimport { MultiComboBox } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MultiComboBox label=\"Disciplines\" items={[{ id: \"design\", label: \"Design\", tone: \"primary\" }, { id: \"engineering\", label: \"Engineering\", tone: \"success\" }]} defaultSelectedKeys={[\"design\"]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/multi-combo-box",
-    "import": "import { MultiComboBox } from \"@revido-llc/kit\";"
+    "import": "import { MultiComboBox } from \"@revido/kit\";"
   }
 }

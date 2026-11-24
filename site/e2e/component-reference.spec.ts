@@ -11,7 +11,7 @@ test('component references expose usage, keyboard and API details from the Kit',
 
 test('component imports honor subpaths and type-only exports', async ({ page }) => {
   await page.goto('/components/editor');
-  await expect(page.getByText("import { Editor } from '@revido-llc/kit/editor';", { exact: true })).toBeVisible();
+  await expect(page.getByText("import { Editor } from '@revido/kit/editor';", { exact: true })).toBeVisible();
   await page.goto('/components/option');
-  await expect(page.getByText("import type { Option } from '@revido-llc/kit';", { exact: true })).toBeVisible();
+  await expect(page.getByText("import type { Option } from '@revido/kit';", { exact: true })).toBeVisible();
 });

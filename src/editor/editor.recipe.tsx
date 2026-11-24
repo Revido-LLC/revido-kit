@@ -1,6 +1,6 @@
 "use client";
 
-import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";
+import { Editor, type ReferenceSource } from "@revido/kit/editor";
 
 const people: ReferenceSource = {
   id: "user",

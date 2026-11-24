@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Feedback
-- Import: `import { WorkSteps } from "@revido-llc/kit";`
+- Import: `import { WorkSteps } from "@revido/kit";`
 - Live docs: /design/components/work-steps
 
 Ordered work steps for an assistant reply. Use while work is running to show
@@ -100,8 +100,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -6,7 +6,7 @@ import {
   SearchField, Select, Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader,
   SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider,
   SidebarToggle, SidebarTrigger, StatCard, TextField, createDataTableColumnHelper,
-} from '@revido-llc/kit';
+} from '@revido/kit';
 import {LayoutDashboard, ListTodo} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
 

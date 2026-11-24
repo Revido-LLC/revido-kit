@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordCard } from "@revido-llc/kit";`
+- Import: `import { RecordCard } from "@revido/kit";`
 - Live docs: /design/components/record-card
 
 Single-record answer with up to three summary fields. Boards should keep KanbanCard.
@@ -63,8 +63,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

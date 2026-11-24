@@ -1,6 +1,6 @@
 'use client';
 import {useEffect, useState} from 'react';
-import {Button, KitProvider, Tab, TabList, TabPanel, Tabs} from '@revido-llc/kit';
+import {Button, KitProvider, Tab, TabList, TabPanel, Tabs} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
 import {ACTS_ON_MOUNT} from './preview-policy';

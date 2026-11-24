@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido-llc/kit";`
+- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido/kit";`
 - Live docs: /design/components/tabs
 
 Segmented tabs — the one tab system in the Kit: a pill track with the
@@ -152,8 +152,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

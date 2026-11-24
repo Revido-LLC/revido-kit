@@ -5,7 +5,7 @@
   "title": "KanbanCardFooter",
   "description": "Last row: meta (client, value) on the left, measures and the avatar on the right.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "page",
@@ -17,13 +17,13 @@
     {
       "path": "components/kanban-card-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kanban-card-footer\nimport { KanbanCardFooter, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kanban-card-footer\nimport { KanbanCardFooter, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
     "docs": "/design/components/kanban-card-footer",
-    "import": "import { KanbanCardFooter } from \"@revido-llc/kit\";"
+    "import": "import { KanbanCardFooter } from \"@revido/kit\";"
   }
 }

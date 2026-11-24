@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { AddressFields } from "@revido-llc/kit";`
+- Import: `import { AddressFields } from "@revido/kit";`
 - Live docs: /design/components/address-fields
 
 A postal address form that follows the selected country: which fields show, their order and
@@ -12,7 +12,7 @@ rows, which are required, their labels (ZIP code, Eircode, State, Prefecture …
 pattern with a real example as placeholder, a state/province list where the country has one,
 and a separate house number where that is the norm (NL, BE, DE …). Layout and rules come from
 Google's address metadata (the data behind Chrome and Android address forms), bundled offline.
-Validate on the server with `validateAddress` from `@revido-llc/kit/address`.
+Validate on the server with `validateAddress` from `@revido/kit/address`.
 
 Use for any postal address a person enters: delivery, pickup, invoice. Not for a single free-text
 location (TextField) or for showing a stored address (`formatAddressLines`).
@@ -147,8 +147,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `leading`, `trailing`
 

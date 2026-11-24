@@ -6,7 +6,7 @@ halo.
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResizableHandle } from "@revido-llc/kit";`
+- Import: `import { ResizableHandle } from "@revido/kit";`
 - Live docs: /design/components/resizable-handle
 
 The divider between panels: a 1px line with a grip, a 12px-wide hit area and
@@ -71,8 +71,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

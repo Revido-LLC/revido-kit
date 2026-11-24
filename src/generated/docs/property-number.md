@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyNumber } from "@revido-llc/kit";`
+- Import: `import { PropertyNumber } from "@revido/kit";`
 - Live docs: /design/components/property-number
 
 Compact localized number for a record's estimate, hours or quantity.
@@ -55,7 +55,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -77,7 +77,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -99,7 +99,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(null);
@@ -121,7 +121,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -145,7 +145,7 @@ Usage fragment · Supply the application values shown below.
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -165,7 +165,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
-import { PropertyNumber } from "@revido-llc/kit";
+import { PropertyNumber } from "@revido/kit";
 export default function PropertyAnatomy() {
   const [value, setValue] = useState<number | null>(3);
   return <PropertyNumber label="Estimate" value={value} suffix="points" onChange={setValue} />;
@@ -189,8 +189,8 @@ export default function PropertyAnatomy() {
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

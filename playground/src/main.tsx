@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Badge, Card, KitProvider } from "@revido-llc/kit";
+import { Badge, Card, KitProvider } from "@revido/kit";
 import { Demo } from "./demo";
 import "./index.css";
 

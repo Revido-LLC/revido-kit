@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import registry from '@revido-llc/kit/registry.json' with {type:'json'};
+import registry from '@revido/kit/registry.json' with {type:'json'};
 import {groupByCategory,toBrowseComponents} from '../src/features/catalog/browse';
 
 const SECTIONS=['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays'];

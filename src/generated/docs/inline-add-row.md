@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { InlineAddRow } from "@revido-llc/kit";`
+- Import: `import { InlineAddRow } from "@revido/kit";`
 - Live docs: /design/components/inline-add-row
 
 Ghost add row at the end of a WorkItemList. Press to enter a name; Enter
@@ -92,8 +92,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

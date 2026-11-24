@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { BarChart } from "@revido-llc/kit";`
+- Import: `import { BarChart } from "@revido/kit";`
 - Live docs: /design/components/bar-chart
 
 A single-series comparison with thin cobalt bars, a zero baseline, keyboard
@@ -108,8 +108,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

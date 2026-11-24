@@ -6,7 +6,7 @@ page's h1 by default), the page's count, the page's actions (from `PageHeader`, 
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageBar } from "@revido-llc/kit";`
+- Import: `import { PageBar } from "@revido/kit";`
 - Live docs: /design/components/page-bar
 
 The app shell's compact top bar: breadcrumb trail ending in the page title (the
@@ -92,8 +92,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `leading`, `trailing`
 

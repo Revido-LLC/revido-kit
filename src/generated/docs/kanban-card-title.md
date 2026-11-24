@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KanbanCardTitle } from "@revido-llc/kit";`
+- Import: `import { KanbanCardTitle } from "@revido/kit";`
 - Live docs: /design/components/kanban-card-title
 
 Card title: body text, clamped to two lines.
@@ -65,8 +65,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

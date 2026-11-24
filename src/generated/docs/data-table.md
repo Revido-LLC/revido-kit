@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { DataTable, createDataTableColumnHelper } from "@revido-llc/kit";`
+- Import: `import { DataTable, createDataTableColumnHelper } from "@revido/kit";`
 - Live docs: /design/components/data-table
 
 ## When to use
@@ -189,8 +189,8 @@ const columns = helper.columns([
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `emptyState`
 

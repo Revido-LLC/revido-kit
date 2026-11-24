@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Spinner } from "@revido-llc/kit";`
+- Import: `import { Spinner } from "@revido/kit";`
 - Live docs: /design/components/spinner
 
 Indeterminate activity indicator. Use inside buttons and tiny inline waits;
@@ -81,8 +81,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

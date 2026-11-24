@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { CardFooter } from "@revido-llc/kit";`
+- Import: `import { CardFooter } from "@revido/kit";`
 - Live docs: /design/components/card-footer
 
 Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
@@ -98,8 +98,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

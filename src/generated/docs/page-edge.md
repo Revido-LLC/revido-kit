@@ -5,7 +5,7 @@ that breaks out of the page padding to reach the panel edges.
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageEdge } from "@revido-llc/kit";`
+- Import: `import { PageEdge } from "@revido/kit";`
 - Live docs: /design/components/page-edge
 
 An edge surface inside a bleeding Page — a board, split view or full-width editor —
@@ -69,8 +69,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

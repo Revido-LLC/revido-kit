@@ -12,9 +12,9 @@ const FORBIDDEN = [
   { pattern: /from ["']next(\/[^"']*)?["']/, why: "Next.js (only src/next/ may import it)" },
   { pattern: /from ["']@\//, why: "an app path alias (@/…)" },
   { pattern: /from ["']@supabase\//, why: "Supabase (data access belongs to apps)" },
-  { pattern: /from ["']@revido\//, why: "a @revido workspace package (the Kit has no app dependencies)" },
+  { pattern: /from ["']@revido\/(?!kit(?:\/|["']))/, why: "a @revido workspace package (the Kit has no app dependencies)" },
   // Anchored to real import/export lines so usage examples in doc comments don't count.
-  { pattern: /^\s*(?:import|export|\})[^\n]*from ["']@revido-llc\/kit/m, why: "itself by package name (use a relative import)" },
+  { pattern: /^\s*(?:import|export|\})[^\n]*from ["']@revido(?:-llc)?\/kit/m, why: "itself by package name (use a relative import)" },
 ];
 
 function files(dir: string): string[] {

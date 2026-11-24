@@ -1,7 +1,7 @@
 /**
- * A client app's view of the published @revido-llc/kit: each test runs against
+ * A client app's view of the published @revido/kit: each test runs against
  * a Next.js 16 app (pnpm, no transpilePackages) and a Vite app (npm), both
- * installed from the packed tarball. Run via `pnpm --filter @revido-llc/kit smoke`.
+ * installed from the packed tarball. Run via `pnpm --filter @revido/kit smoke`.
  */
 import { expect, test, type Page } from "@playwright/test";
 

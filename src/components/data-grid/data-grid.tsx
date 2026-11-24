@@ -217,7 +217,7 @@ function GridCell({ active, cellRef, activate, className, children, ...props }: 
  * Localize Kit-owned accessible names, actions and announcements with
  * `KitProvider messages` (or nested `KitProvider messages`). Existing
  * label/empty-state props still take precedence. The complete catalog is in
- * `@revido-llc/kit/docs/localization.md`.
+ * `@revido/kit/docs/localization.md`.
  */
 export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellCommit, isReadOnly = false, readOnlyReason,
   isDisabled = false, disabledReason, columnVisibility, onColumnVisibilityChange, columnWidths, onColumnWidthsChange,

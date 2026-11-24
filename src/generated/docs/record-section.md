@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { RecordSection } from "@revido-llc/kit";`
+- Import: `import { RecordSection } from "@revido/kit";`
 - Live docs: /design/components/record-section
 
 Collapsible child lists or compact property groups in a RecordDrawer.
@@ -121,8 +121,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `actions`, `headerActions`, `emptyState`, `description`, `children`
 

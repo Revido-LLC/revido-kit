@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@revido-llc/kit/css";
+@import "@revido/kit/css";
 *{box-sizing:border-box}body{margin:0;font-family:var(--font-sans),sans-serif}button,a{-webkit-tap-highlight-color:transparent}a:not([data-slot]){color:inherit;text-decoration:none}
 /* Public site identity, derived from the active Kit token palette. */
 :root {

@@ -5,7 +5,7 @@
   "title": "Select",
   "description": "Single-choice popover. Pass items with id/label or nest SelectItem in SelectSection; control selectedKey with onSelectionChange, or initialize defaultSelectedKey.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "option",
@@ -17,13 +17,13 @@
     {
       "path": "components/select.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/select\nimport { Select } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const statuses = [{ id: \"open\", title: \"Open\", items: [\n      statusOption(\"todo\", \"Not started\", \"todo\"),\n      statusOption(\"doing\", \"In progress\", \"in-progress\"),\n    ] }, { id: \"closed\", title: \"Closed\", items: [statusOption(\"done\", \"Done\", \"done\")] }];\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/select\nimport { Select } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const statuses = [{ id: \"open\", title: \"Open\", items: [\n      statusOption(\"todo\", \"Not started\", \"todo\"),\n      statusOption(\"doing\", \"In progress\", \"in-progress\"),\n    ] }, { id: \"closed\", title: \"Closed\", items: [statusOption(\"done\", \"Done\", \"done\")] }];\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/select",
-    "import": "import { Select } from \"@revido-llc/kit\";"
+    "import": "import { Select } from \"@revido/kit\";"
   }
 }

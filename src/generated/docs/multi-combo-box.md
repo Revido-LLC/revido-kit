@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { MultiComboBox } from "@revido-llc/kit";`
+- Import: `import { MultiComboBox } from "@revido/kit";`
 - Live docs: /design/components/multi-combo-box
 
 Search and select several records, displayed as removable, keyboard-navigable chips.
@@ -14,7 +14,7 @@ a single record and CheckboxGroup for a short, permanently visible set of choice
 Localize Kit-owned accessible names, actions and announcements with
 `KitProvider messages` (or nested `KitProvider messages`). Existing
 label/empty-state props still take precedence. The complete catalog is in
-`@revido-llc/kit/docs/localization.md`.
+`@revido/kit/docs/localization.md`.
 
 ## When to use
 
@@ -118,8 +118,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`
 

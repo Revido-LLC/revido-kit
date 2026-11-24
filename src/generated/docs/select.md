@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Select, SelectItem, SelectSection } from "@revido-llc/kit";`
+- Import: `import { Select, SelectItem, SelectSection } from "@revido/kit";`
 - Live docs: /design/components/select
 
 Pick one option from a list in a popover. Trigger is 32px (28 compact),
@@ -141,8 +141,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`, `children`
 

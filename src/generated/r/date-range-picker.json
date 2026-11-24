@@ -5,7 +5,7 @@
   "title": "DateRangePicker",
   "description": "Start and end date segments in one field with a range-calendar popover.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "calendar",
@@ -15,13 +15,13 @@
     {
       "path": "components/date-range-picker.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido-llc/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
+      "content": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/date-range-picker",
-    "import": "import { DateRangePicker } from \"@revido-llc/kit\";"
+    "import": "import { DateRangePicker } from \"@revido/kit\";"
   }
 }

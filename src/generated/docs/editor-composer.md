@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { EditorComposer } from "@revido-llc/kit/editor";`
+- Import: `import { EditorComposer } from "@revido/kit/editor";`
 - Live docs: /design/components/editor-composer
 
 Roomy conversation input with persisted resize, attachments and toolbar slots. Use for messages and comments; use Editor for document editing.
@@ -94,7 +94,7 @@ Runnable example
 "use client";
 
 import { useRef, useState } from "react";
-import { EditorComposer, type EditorHandle, type ReferenceSource } from "@revido-llc/kit/editor";
+import { EditorComposer, type EditorHandle, type ReferenceSource } from "@revido/kit/editor";
 
 const people = [{ id: "ana", label: "Ana Torres" }, { id: "marco", label: "Marco Silva" }];
 const sources: ReferenceSource[] = [{
@@ -152,8 +152,8 @@ export default function ProjectComment() {
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit/editor`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/editor`
 
 ### Props schema
 

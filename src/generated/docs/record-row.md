@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordRow, RecordCard, RecordList, RecordPeek, RecordProvider } from "@revido-llc/kit";`
+- Import: `import { RecordRow, RecordCard, RecordList, RecordPeek, RecordProvider } from "@revido/kit";`
 - Live docs: /design/components/record-row
 
 Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.
@@ -101,8 +101,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

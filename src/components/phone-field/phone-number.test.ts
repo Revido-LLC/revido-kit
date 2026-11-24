@@ -61,7 +61,7 @@ describe("phone number helpers (server-safe module)", () => {
     for (const file of graph) expect(sourceOf(file), file).not.toMatch(DIRECTIVE);
   });
 
-  it("is published as @revido-llc/kit/phone and re-exported from the package root", () => {
+  it("is published as @revido/kit/phone and re-exported from the package root", () => {
     expect(pkg.exports["./phone"]).toBe("./src/components/phone-field/phone-number.ts");
     expect(pkg.publishConfig.exports["./phone"]).toEqual({
       types: "./dist/components/phone-field/phone-number.d.ts",

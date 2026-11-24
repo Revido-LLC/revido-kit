@@ -5,7 +5,7 @@
   "title": "FilterBar",
   "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "sort-menu",
@@ -17,13 +17,13 @@
     {
       "path": "components/filter-bar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/filter-bar\nimport { FilterBar, Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n    {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/filter-bar\nimport { FilterBar, Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n    {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
     "docs": "/design/components/filter-bar",
-    "import": "import { FilterBar } from \"@revido-llc/kit\";"
+    "import": "import { FilterBar } from \"@revido/kit\";"
   }
 }

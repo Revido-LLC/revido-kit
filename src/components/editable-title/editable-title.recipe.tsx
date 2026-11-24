@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EditableTitle } from "@revido-llc/kit";
+import { EditableTitle } from "@revido/kit";
 
 export default function PreviewTitle() {
   const [value, setValue] = useState("Acme rollout");

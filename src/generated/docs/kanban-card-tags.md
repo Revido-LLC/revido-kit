@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KanbanCardTags } from "@revido-llc/kit";`
+- Import: `import { KanbanCardTags } from "@revido/kit";`
 - Live docs: /design/components/kanban-card-tags
 
 Wrapping row for the priority badge and tags.
@@ -63,8 +63,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

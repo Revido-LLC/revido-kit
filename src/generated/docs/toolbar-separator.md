@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { ToolbarSeparator } from "@revido-llc/kit";`
+- Import: `import { ToolbarSeparator } from "@revido/kit";`
 - Live docs: /design/components/toolbar-separator
 
 A thin divider between groups of toolbar controls (orientation follows the toolbar).
@@ -65,8 +65,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

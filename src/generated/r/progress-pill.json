@@ -5,7 +5,7 @@
   "title": "ProgressPill",
   "description": "Compact tabular percentage and progress track with detail available on hover or focus.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "property-select",
@@ -15,13 +15,13 @@
     {
       "path": "components/progress-pill.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/progress-pill\nimport { ProgressPill } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ProgressPill value={42} detail=\"5 of 12 features done\" />\n    <ProgressPill value={100} tone=\"success\" detail=\"All 12 features done\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/progress-pill\nimport { ProgressPill } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProgressPill value={42} detail=\"5 of 12 features done\" />\n    <ProgressPill value={100} tone=\"success\" detail=\"All 12 features done\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
     "docs": "/design/components/progress-pill",
-    "import": "import { ProgressPill } from \"@revido-llc/kit\";"
+    "import": "import { ProgressPill } from \"@revido/kit\";"
   }
 }

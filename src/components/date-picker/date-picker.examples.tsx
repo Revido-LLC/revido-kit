@@ -55,7 +55,7 @@ export const { meta, examples } = defineExamples(
           <DatePicker label="Vervaldatum" defaultValue={parseDate("2026-10-10")} description="dd-mm-jjjj" />
         </I18nProvider><I18nProvider locale="en-US"><DatePicker label="Introduction at" defaultValue={parseDateTime("2026-10-10T14:30")} granularity="minute" hourCycle={24} /></I18nProvider></div>
       ),
-      code: `import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido-llc/kit";
+      code: `import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido/kit";
 // Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.
 const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;
 <DatePicker label="Introduction at" value={value} granularity="minute" hourCycle={24}

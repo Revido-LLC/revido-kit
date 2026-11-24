@@ -1,3 +1,3 @@
 /* Exactly what the Kit README tells a Next.js client app to write. */
 @import "tailwindcss";
-@import "@revido-llc/kit/css";
+@import "@revido/kit/css";

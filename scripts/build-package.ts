@@ -1,7 +1,7 @@
 /**
  * Builds the publishable package into dist/ (run by `prepack`):
  *
- *   pnpm --filter @revido-llc/kit build:package
+ *   pnpm --filter @revido/kit build:package
  *
  * 1. Regenerate tokens (CSS/JSON/email) from src/tokens.
  * 2. `tsc -p tsconfig.build.json` — one .js + .d.ts per source file, so

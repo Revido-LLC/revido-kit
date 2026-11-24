@@ -5,7 +5,7 @@
   "title": "Disclosure",
   "description": "Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "badge",
@@ -16,13 +16,13 @@
     {
       "path": "components/disclosure.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/disclosure\nimport { Disclosure } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Tasks\" count={3}>Three tasks ready for review.</Disclosure>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/disclosure\nimport { Disclosure } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Tasks\" count={3}>Three tasks ready for review.</Disclosure>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
     "docs": "/design/components/disclosure",
-    "import": "import { Disclosure } from \"@revido-llc/kit\";"
+    "import": "import { Disclosure } from \"@revido/kit\";"
   }
 }

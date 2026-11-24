@@ -36,7 +36,7 @@ export function kitEslint(options = {}) {
     ignores = [],
     allowRawScales = [],
     tailwindEntry,
-    uiImportHint = "@revido-llc/kit",
+    uiImportHint = "@revido/kit",
     docsHint = DEFAULT_DOCS,
     restyle = "warn",
     strictRestyle = [],

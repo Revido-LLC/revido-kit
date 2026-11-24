@@ -5,7 +5,7 @@
   "title": "CommandDialog",
   "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "menu",
@@ -17,13 +17,13 @@
     {
       "path": "components/command-dialog.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/command-dialog\nimport { CommandDialog, Button, KbdGroup, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const [open, setOpen] = useState(false);\n    useShortcut(\"mod+k\", () => setOpen((o) => !o));\n    \n    <Button variant=\"outline\" onPress={() => setOpen(true)}>\n      Search <KbdGroup shortcut=\"mod+k\" />\n    </Button>\n    <CommandDialog isOpen={open} onOpenChange={setOpen} label=\"Search\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem onSelect={() => router.push(\"/projects\")}>Projects</CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </CommandDialog>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/command-dialog\nimport { CommandDialog, Button, KbdGroup, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [open, setOpen] = useState(false);\n    useShortcut(\"mod+k\", () => setOpen((o) => !o));\n    \n    <Button variant=\"outline\" onPress={() => setOpen(true)}>\n      Search <KbdGroup shortcut=\"mod+k\" />\n    </Button>\n    <CommandDialog isOpen={open} onOpenChange={setOpen} label=\"Search\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem onSelect={() => router.push(\"/projects\")}>Projects</CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </CommandDialog>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
     "docs": "/design/components/command-dialog",
-    "import": "import { CommandDialog } from \"@revido-llc/kit\";"
+    "import": "import { CommandDialog } from \"@revido/kit\";"
   }
 }

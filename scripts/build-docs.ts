@@ -2,7 +2,7 @@
  * Generates the Kit's documentation from the co-located `*.examples.tsx` files,
  * the components' TypeScript props/JSDoc and the generated tokens.
  *
- *   pnpm --filter @revido-llc/kit build:docs
+ *   pnpm --filter @revido/kit build:docs
  *
  * Outputs (committed; a test asserts they match a fresh run):
  *   src/generated/registry.json     every component: meta + example code + props
@@ -173,8 +173,8 @@ export function toSlug(component: string): string {
 /** Resolve package entries by source directory, including nested editor blocks. */
 export function componentImportPath(source: string): string {
   return source.replace(/\\/g, "/").startsWith("src/editor/")
-    ? "@revido-llc/kit/editor"
-    : "@revido-llc/kit";
+    ? "@revido/kit/editor"
+    : "@revido/kit";
 }
 
 // ─── Props via the TypeScript compiler API ──────────────────────────────
@@ -463,7 +463,7 @@ function cell(text: string | undefined): string {
  * example renders (JSX tags and `={Name}` references), grouped by entry point in order of first use.
  */
 export function exampleImports(c: Pick<RegistryComponent, "component" | "isTypeOnly" | "importPath">, code: string, kitImportPaths: ReadonlyMap<string, string>): string {
-  const own = c.importPath ?? "@revido-llc/kit";
+  const own = c.importPath ?? "@revido/kit";
   const byPath = new Map<string, string[]>([[own, [c.isTypeOnly ? `type ${c.component}` : c.component]]]);
   for (const [, name] of code.matchAll(/(?:<|=\{)([A-Z]\w*)\b/g)) {
     const path = kitImportPaths.get(name!);
@@ -496,7 +496,7 @@ function readRecipe(file: string, recipeFile?: string): string | undefined {
   for (const statement of source.statements) {
     if ((ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement))
       && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
-      && !/^(?:@revido-llc\/kit(?:\/|$)|react$|react-aria-components$|@internationalized\/date$)/.test(statement.moduleSpecifier.text)) {
+      && !/^(?:@revido\/kit(?:\/|$)|react$|react-aria-components$|@internationalized\/date$)/.test(statement.moduleSpecifier.text)) {
       throw new Error(`Recipe must use public package imports: ${recipeFile}`);
     }
   }
@@ -510,7 +510,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
   lines.push(`- Status: **${c.status}**${c.replacement ? ` — use \`${c.replacement}\` instead` : ""}`);
   lines.push(`- Category: ${CATEGORY_LABELS[c.category] ?? c.category}`);
   const imports = [c.isTypeOnly ? `type ${c.component}` : c.component, ...c.subcomponents].join(", ");
-  lines.push(`- Import: \`import { ${imports} } from "${c.importPath ?? "@revido-llc/kit"}";\``);
+  lines.push(`- Import: \`import { ${imports} } from "${c.importPath ?? "@revido/kit"}";\``);
   lines.push(`- Live docs: ${HUB}/components/${c.slug}`, "");
   if (c.docs) lines.push(c.docs, "");
   const list = (title: string, items: string[]) => {
@@ -558,7 +558,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     }
     lines.push("");
   }
-  lines.push("## Agent readiness", "", `- Readiness: **${agent.readiness}**`, `- Manifest import: \`import { manifest, getComponent } from "@revido-llc/kit/manifest";\``, `- Component entry: \`${agent.import}\``, "");
+  lines.push("## Agent readiness", "", `- Readiness: **${agent.readiness}**`, `- Manifest import: \`import { manifest, getComponent } from "@revido/kit/manifest";\``, `- Component entry: \`${agent.import}\``, "");
   if (agent.slots.length) lines.push(`- Slots: ${agent.slots.map((slot) => `\`${slot}\``).join(", ")}`, "");
   lines.push("### Props schema", "", "```json", JSON.stringify(agent.props, null, 2), "```", "");
   if (agent.events.length) lines.push("### Events", "", "```json", JSON.stringify(agent.events, null, 2), "```", "");
@@ -574,11 +574,11 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     "> Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
     "",
-    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
+    'Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
     "",
-    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
+    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
     "",
-    'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.',
+    'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.',
     "",
     "## Verify the UI",
     "",
@@ -680,7 +680,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
       JSON.stringify({
         slug: toSlug(meta.component),
         component: meta.component,
-        ...(importPath !== "@revido-llc/kit" ? { importPath } : {}),
+        ...(importPath !== "@revido/kit" ? { importPath } : {}),
         category: meta.category,
         status: meta.status,
         description: meta.description,
@@ -766,10 +766,10 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   const llms = renderLlms(components.map((c) => {
     const entry = manifest.components.find((item) => item.name === c.component)!;
     return { ...c, description: entry.description, whenToUse: entry.whenToUse, whenNotToUse: entry.whenNotToUse };
-  })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido-llc/kit/manifest";` (also `@revido-llc/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
+  })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido/kit/manifest";` (also `@revido/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
 
   /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
-  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido-llc/kit"] as const)));
+  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido/kit"] as const)));
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
       const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
@@ -779,7 +779,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         type: "registry:ui",
         title: c.component,
         description: c.description,
-        dependencies: ["@revido-llc/kit"],
+        dependencies: ["@revido/kit"],
         registryDependencies: c.related
           .map((name) => toSlug(name))
           .filter((slug) => components.some((other) => other.slug === slug)),
@@ -787,7 +787,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: c.examples.find(item => item.recipe)?.recipe ?? `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
+            content: c.examples.find(item => item.recipe)?.recipe ?? `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
               .split("\n")
               .map((line) => `    ${line}`)
               .join("\n")}\n  );\n}\n`,
@@ -797,7 +797,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           category: c.category,
           status: c.status,
           docs: `${HUB}/components/${c.slug}`,
-          import: `import { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido-llc/kit"}";`,
+          import: `import { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido/kit"}";`,
         },
       };
       return [c.slug, `${JSON.stringify(item, null, 2)}\n`] as const;

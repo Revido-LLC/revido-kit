@@ -5,7 +5,7 @@
   "title": "PopoverTrigger",
   "description": "Opens a `Popover` placed after its trigger.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "menu",
@@ -16,13 +16,13 @@
     {
       "path": "components/popover-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/popover-trigger\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/popover-trigger\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/popover-trigger",
-    "import": "import { PopoverTrigger } from \"@revido-llc/kit\";"
+    "import": "import { PopoverTrigger } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
   "title": "SidebarProvider",
   "description": "Holds the sidebar's collapsed (icon rail) and peeking state.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "tooltip",
@@ -16,13 +16,13 @@
     {
       "path": "components/sidebar-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar-provider\nimport { SidebarProvider, Sidebar, PageProvider, PageBar, SidebarTrigger, PageHeader } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-provider\nimport { SidebarProvider, Sidebar, PageProvider, PageBar, SidebarTrigger, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
     "docs": "/design/components/sidebar-provider",
-    "import": "import { SidebarProvider } from \"@revido-llc/kit\";"
+    "import": "import { SidebarProvider } from \"@revido/kit\";"
   }
 }

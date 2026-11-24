@@ -5,7 +5,7 @@ plus **Clear filters**.
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { FilterChips } from "@revido-llc/kit";`
+- Import: `import { FilterChips } from "@revido/kit";`
 - Live docs: /design/components/filter-chips
 
 The active filters as editable chips — field · operator · values · remove —
@@ -75,8 +75,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

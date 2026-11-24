@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatSystemNotice } from "@revido-llc/kit";`
+- Import: `import { ChatSystemNotice } from "@revido/kit";`
 - Live docs: /design/components/chat-system-notice
 
 A quiet event between sender groups; event sentences are consumer-owned and should be localized there.
@@ -67,8 +67,8 @@ Usage fragment · Supply the application values shown below.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

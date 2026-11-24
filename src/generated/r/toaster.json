@@ -5,7 +5,7 @@
   "title": "Toaster",
   "description": "Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "alert-dialog"
@@ -14,13 +14,13 @@
     {
       "path": "components/toaster.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/toaster\nimport { Toaster } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    toast(\"Link copied\");\n    toast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\n    toast.error(\"Couldn't save\");\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/toaster\nimport { Toaster } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    toast(\"Link copied\");\n    toast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\n    toast.error(\"Couldn't save\");\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
     "docs": "/design/components/toaster",
-    "import": "import { Toaster } from \"@revido-llc/kit\";"
+    "import": "import { Toaster } from \"@revido/kit\";"
   }
 }

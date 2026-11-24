@@ -6,6 +6,7 @@ import {useRouter} from 'next/navigation';
 import {AssistantMark} from '../../features/brand/assistant-mark';
 import {useStudio} from '../../features/studio/provider';
 import {starterGallery, type StudioSeed} from '../../features/studio/starters';
+import {workflowExamples} from '../../features/examples/workflow-examples';
 import styles from './examples.module.css';
 
 export default function Examples(){
@@ -15,8 +16,19 @@ export default function Examples(){
   return <main id="main-content" tabIndex={-1} className={styles.page}>
     <header className={styles.intro}>
       <h1>Good ideas.<br/><span>A head start.</span></h1>
-      <p>Start with a working page and sample data, then use the builder to make it your own.</p>
+      <p>Try a working React workflow with sample data, or start with an example in the builder.</p>
     </header>
+    <section className={styles.workflowList} aria-labelledby="workflow-list-title">
+      <h2 id="workflow-list-title">Run a workflow.</h2>
+      <div className={styles.workflowLinks}>
+        {workflowExamples.map(example => <Card key={example.slug} padding="none" className={styles.workflowCard}>
+          <p>Inspired by {example.inspiration}</p>
+          <h3>{example.title}</h3>
+          <p>{example.description}</p>
+          <Button href={`/examples/${example.slug}`} variant="outline" shape="control">Try {example.title.toLowerCase()} <Icon as={ArrowUpRight} size="sm" /></Button>
+        </Card>)}
+      </div>
+    </section>
     <div className={styles.gallery}>
       {starterGallery.map(example=><article className={styles.example} key={example.id}>
         <div className={styles.exampleInfo}><div><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" shape="control" onPress={()=>start(example.id)} aria-label={`Start with ${example.title}`}>Use example <Icon as={ArrowUpRight} size="sm" /></Button></div>

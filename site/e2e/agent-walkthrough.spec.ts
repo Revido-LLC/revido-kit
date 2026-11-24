@@ -1,4 +1,5 @@
 import {expect,test} from '@playwright/test';
+import {projectsAgentPrompt} from '../src/features/home/agent-start';
 
 test('the walkthrough offers starter commands and a copyable prompt with reduced motion', async ({page,context}) => {
   await context.grantPermissions(['clipboard-read','clipboard-write']);
@@ -18,7 +19,7 @@ test('the walkthrough offers starter commands and a copyable prompt with reduced
   await page.keyboard.press('ArrowRight');
   await expect(walkthrough.getByRole('tab',{name:'Prompt'})).toHaveAttribute('aria-selected','true');
   await walkthrough.getByRole('button',{name:'Copy example prompt'}).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^Build a projects table .* Run pnpm check before you finish\.$/);
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(projectsAgentPrompt);
   await walkthrough.getByRole('tab',{name:'Verify'}).click();
   await expect(walkthrough.getByRole('tabpanel')).toContainText('pnpm check');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);

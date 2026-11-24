@@ -15,7 +15,7 @@ test('keeps one studio and its draft across workspace navigation without inferen
  await expect(page.getByRole('button', {name: 'Send'})).toBeDisabled();
  await page.getByRole('button',{name:'Toggle theme'}).click();
  await page.evaluate(()=>{(window as unknown as {studio:Element|null}).studio=document.querySelector('revido-studio')});
- await page.getByRole('link',{name:'Read the quickstart'}).click();await expect(page).toHaveURL(/\/docs$/);
+ await page.locator('#builder').getByRole('link',{name:'Read the quickstart'}).click();await expect(page).toHaveURL(/\/docs$/);
  await page.getByRole('link',{name:/Start building/}).click();await expect(page).toHaveURL(/\/build/);await expect(page.locator('#build-prompt')).toHaveValue('A project dashboard');
  expect(await page.evaluate(()=>(window as unknown as {studio:Element|null}).studio===document.querySelector('revido-studio'))).toBe(true);expect(requests).toBe(0);await page.goBack();await expect(page.locator('.site')).toHaveAttribute('data-theme','dark');
 });

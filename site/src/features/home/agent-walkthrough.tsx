@@ -4,11 +4,10 @@ import {useEffect, useRef, useState} from 'react';
 import {Badge, Button, Card, Icon, Link, MessageCopyButton, Tab, TabList, TabPanel, Tabs} from '@revido/kit';
 import {ArrowUpRight, ClipboardCheck, Code2, Pause, Play, Terminal} from 'lucide-react';
 import {AssistantMark} from '../brand/assistant-mark';
+import {kitStarterUrl, projectsAgentPrompt} from './agent-start';
 import styles from './agent-walkthrough.module.css';
 
-const starter = 'https://github.com/Revido-LLC/revido-kit-starter-public';
 const setup = ['pnpm install --frozen-lockfile', 'pnpm dev'].join('\n');
-const prompt = 'Build a projects table with search and an edit drawer. Use Revido Kit components and read the installed component docs and examples. Run pnpm check before you finish.';
 const steps = ['Set up', 'Prompt', 'Verify'];
 const sceneDuration = 4800;
 
@@ -56,7 +55,7 @@ export function AgentWalkthrough() {
         <h2 id="coding-agent-title">Build with the agent you already use.</h2>
         <p>Open the starter in Codex, Claude Code, or Cursor. Give it a screen to build and Kit’s examples and project checks are already there.</p>
         <div className={styles.links}>
-          <Button href={starter} shape="control">Get the starter <Icon as={ArrowUpRight} size="sm" /></Button>
+          <Button href={kitStarterUrl} shape="control">Get the starter <Icon as={ArrowUpRight} size="sm" /></Button>
           <Link href="/docs#coding-agents">Read the agent guide</Link>
         </div>
       </div>
@@ -93,8 +92,8 @@ export function AgentWalkthrough() {
                 <div className={styles.windowBody}>
                   <h3>Describe the screen.</h3>
                   <div className={styles.prompt}>
-                    <p>{prompt}</p>
-                    <MessageCopyButton text={prompt} label="Copy example prompt" />
+                    <p>{projectsAgentPrompt}</p>
+                    <MessageCopyButton text={projectsAgentPrompt} label="Copy example prompt" />
                   </div>
                 </div>
               </Card>

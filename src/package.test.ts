@@ -81,7 +81,7 @@ describe("Kit package manifest", () => {
     expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md", "CHAT.md", "LOCALIZATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
     expect(pkg.publishConfig.registry).toBe("https://registry.npmjs.org");
     expect(pkg.publishConfig.access).toBe("public");
-    expect(pkg.name.startsWith("@revido-llc/")).toBe(true);
+    expect(pkg.name).toBe("@revido/kit");
     expect("private" in pkg).toBe(false);
   });
 
@@ -163,7 +163,7 @@ describe("kitEslint", () => {
   });
 
   describe("no-kit-restyle", () => {
-    const DEFAULT_SOURCES = ["@revido/kit", "@revido/kit/next"];
+    const DEFAULT_SOURCES = ["@revido/kit", "@revido/kit/next", "@revido-llc/kit", "@revido-llc/kit/next"];
 
     it("enables the rule as a warning by default, with no strict entry", () => {
       const rules = kitEslint()[0]!.rules;

@@ -81,6 +81,7 @@
 .document-head h1{font:740 clamp(40px,6vw,76px)/.98 var(--site-display-font);letter-spacing:-.053em;text-wrap:balance}
 .document-head p{max-inline-size:55ch;color:var(--site-muted);font-size:clamp(15px,1.4vw,18px);line-height:1.5}
 .document-actions{display:flex;flex-wrap:wrap;gap:8px}
+.install-commands{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;inline-size:min(100%,30rem)}
 .install-command{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;max-inline-size:100%;padding:8px 10px 8px 14px;border:1px solid var(--site-brand-border);border-radius:var(--radius-control);background:var(--background-raised);box-shadow:var(--shadow-card)}
 .install-command pre{min-inline-size:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(11px,1.2vw,13px)}
 .document-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block-start:clamp(20px,3vw,40px)}

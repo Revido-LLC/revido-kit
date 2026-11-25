@@ -67,13 +67,20 @@ test('the skip link focuses the quickstart before scripts load', async ({browser
   }
 });
 
-test('quickstart puts the versioned install command up front and copies it',async({page,context})=>{
+test('quickstart shows and copies npm and pnpm commands for the same release',async({page,context})=>{
+  await page.setViewportSize({width:375,height:812});
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/docs');
   await expect(page.getByRole('heading',{name:'Quickstart',level:1})).toBeVisible();
-  const command=page.locator('.install-command code');
-  await expect(command).toHaveText(/^npm install --save-exact @revido(?:-llc)?\/kit@\d+\.\d+\.\d+$/);
-  await page.getByRole('button',{name:'Copy install command'}).click();
-  await expect(page.getByRole('button',{name:'Copied'})).toBeVisible();
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(await command.textContent());
+  const commands=page.getByRole('group',{name:'Install commands'});
+  const npm=commands.getByText(/^npm install --save-exact @revido(?:-llc)?\/kit@\d+\.\d+\.\d+$/);
+  await expect(npm).toBeVisible();
+  const npmCommand=(await npm.textContent())!;
+  const pnpmCommand=npmCommand.replace('npm install','pnpm add');
+  await expect(commands.getByText(pnpmCommand,{exact:true})).toBeVisible();
+  for (const [manager,command] of [['npm',npmCommand],['pnpm',pnpmCommand]]) {
+    await commands.getByRole('button',{name:`Copy ${manager} install command`}).click();
+    await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(command);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

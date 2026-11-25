@@ -7,14 +7,14 @@ Revido Kit is available on the [public npm registry](https://www.npmjs.com/packa
 
 Existing projects can still use the versions they pinned under `@revido-llc/kit`. To move to the new scope, update your dependency, imports, and stylesheet paths together.
 
-Install version 0.14.1 from npm without registry credentials.
+All four package managers install the same public Kit 0.14.1 release from npm without registry credentials.
 
-```bash
-npm install --save-exact @revido/kit@0.14.1
-pnpm add -E @revido/kit@0.14.1
-yarn add --exact @revido/kit@0.14.1
-bun add --exact @revido/kit@0.14.1
-```
+| Package manager | Install command |
+| --- | --- |
+| npm | `npm install --save-exact @revido/kit@0.14.1` |
+| pnpm | `pnpm add --save-exact @revido/kit@0.14.1` |
+| Yarn | `yarn add --exact @revido/kit@0.14.1` |
+| Bun | `bun add --exact @revido/kit@0.14.1` |
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).
 It includes a projects table, an edit drawer, and a repo-local guide for coding agents.

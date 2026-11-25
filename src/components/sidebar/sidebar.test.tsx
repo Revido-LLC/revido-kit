@@ -146,6 +146,13 @@ describe("Sidebar", () => {
     expect(screen.getByRole("link", { name: "Settings" })).not.toHaveAttribute("data-selected");
   });
 
+  it("keeps a group heading 6px above its items (12px around the rail rule)", () => {
+    render(<Shell />);
+    const group = screen.getByRole("region", { name: "Workspace" });
+    expect(group).toHaveClass("gap-1.5", "group-data-rail/sidebar:gap-3");
+    expect(within(group).getByRole("heading", { name: "Workspace" }).className).not.toMatch(/(^|\s)pb-/);
+  });
+
   it("styles an app link via asChild and keeps its href and label", () => {
     render(<Shell />);
     const inbox = screen.getByRole("link", { name: /Inbox/ });

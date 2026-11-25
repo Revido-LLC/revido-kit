@@ -6,6 +6,7 @@ import { useCallback, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Breadcrumbs, type BreadcrumbItem } from "../breadcrumbs/breadcrumbs";
 import { Button } from "../button/button";
+import { Skeleton } from "../skeleton/skeleton";
 import { Tooltip } from "../tooltip/tooltip";
 import { PageCount } from "./page-header";
 import { useActivePage, usePageContext } from "./page-context";
@@ -78,7 +79,13 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, className
                 <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label={t("Breadcrumb")} />
               </>
             ) : null}
-            {title ? (
+            {active?.isLoading ? (
+              // The page's data is loading: a title-shaped skeleton, announced once as loading.
+              <Heading aria-current="page" aria-busy="true" data-slot="page-bar-title-skeleton" className="flex min-w-0 items-center text-body font-medium text-foreground">
+                <span className="sr-only">{t("Loading")}</span>
+                <Skeleton className="h-(--size-step-3-5) w-(--size-step-32) max-w-full" />
+              </Heading>
+            ) : title ? (
               <div data-slot="page-bar-title-block" className={cn("flex min-w-0 items-center gap-2", active?.accessoryPlacement === "inline" ? "flex-1 flex-nowrap" : "@max-[40rem]/page-bar:flex-col @max-[40rem]/page-bar:items-start @max-[40rem]/page-bar:gap-0.5")}>
                 <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("max-w-full truncate text-body font-medium text-foreground", active?.accessoryPlacement === "inline" && "min-w-0 shrink")}>
                   {title}

@@ -25,6 +25,8 @@ export interface PageRegistration {
   accessoryPlacement?: "below" | "inline";
   /** Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). */
   ancestors?: Array<{ label: string; href?: string }>;
+  /** The page's data is still loading: the bar shows a title skeleton instead of the title, count and accessory. */
+  isLoading?: boolean;
 }
 
 interface PageContextValue {
@@ -83,6 +85,7 @@ export function PageProvider({ children }: {
           existing.count === entry.count &&
           existing.accessory === entry.accessory &&
           existing.accessoryPlacement === entry.accessoryPlacement &&
+          existing.isLoading === entry.isLoading &&
           sameTrail(existing.ancestors, entry.ancestors))
       ) {
         return current;
@@ -111,19 +114,19 @@ export function usePageRegistration(entry: PageRegistration) {
   const register = context?.register;
   const update = context?.update;
   const unregister = context?.unregister;
-  const { id, title, count, accessory, accessoryPlacement, ancestors } = entry;
+  const { id, title, count, accessory, accessoryPlacement, ancestors, isLoading } = entry;
 
   useLayoutEffect(() => {
     if (!register || !unregister) return;
-    register({ id, title, count, accessory, accessoryPlacement, ancestors });
+    register({ id, title, count, accessory, accessoryPlacement, ancestors, isLoading });
     return () => unregister(id);
     // Registration order is mount order; later changes only update the entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, register, unregister]);
 
   useLayoutEffect(() => {
-    update?.({ id, title, count, accessory, accessoryPlacement, ancestors });
-  }, [id, title, count, accessory, accessoryPlacement, ancestors, update]);
+    update?.({ id, title, count, accessory, accessoryPlacement, ancestors, isLoading });
+  }, [id, title, count, accessory, accessoryPlacement, ancestors, isLoading, update]);
 }
 
 /** The registration that currently owns the bar (innermost page header). */

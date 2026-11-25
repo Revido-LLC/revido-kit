@@ -45,7 +45,8 @@ header: h1 + count on the left, actions on the right.
 | `children` | `ReactNode` |  | Custom page actions that can't be a `PageAction` (a dropdown trigger). Prefer `primaryAction` / `secondaryActions`: custom actions need their own row below `md`. View switches and filters belong in the `ViewToolbar`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Item count of a list page — the standard count badge after the title. Never repeat it in the body. |
-| `description` | `ReactNode` |  | One line under the title — only shown without a PageBar (standalone header). Inside an app shell the bar has no description line: put essential context in the page body. |
+| `description` | `ReactNode` |  | One line under the title. Standalone, it sits under the h1. Inside a `PageProvider` + `PageBar` shell the bar keeps one compact row, so the line renders at the top of the page body, directly under the bar's title (`data-slot="page-description"`), at every width. |
+| `isLoading` | `boolean` | `false` | The page's data is still loading: the title (the PageBar's title inside a shell) shows a skeleton and is announced as loading; count, accessory and description wait for the data. Actions stay. `title=""` is fine meanwhile. |
 | `overflowActions` | `PageAction[]` | `[]` | Actions kept inside one ⋯ menu at every width. |
 | `overflowMenuLeading` | `ReactNode` |  | Menu items before structured actions in the same ⋯, for example ConversationOutlineMenu. |
 | `primaryAction` | `PageAction` |  | The page's main action ("New deal"). A labelled button on the right of the bar from `md` (where the sidebar shows); below `md` a "+" icon button after app controls (tooltip and accessible name = label). Never an extra row. |
@@ -206,7 +207,12 @@ Usage fragment · Supply the application values shown below.
     },
     "description": {
       "x-kit": "node",
-      "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body."
+      "description": "One line under the title. Standalone, it sits under the h1. Inside a\n`PageProvider` + `PageBar` shell the bar keeps one compact row, so the\nline renders at the top of the page body, directly under the bar's title\n(`data-slot=\"page-description\"`), at every width."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "description": "The page's data is still loading: the title (the PageBar's title inside a\nshell) shows a skeleton and is announced as loading; count, accessory and\ndescription wait for the data. Actions stay. `title=\"\"` is fine meanwhile.",
+      "default": false
     },
     "primaryAction": {
       "type": "object",

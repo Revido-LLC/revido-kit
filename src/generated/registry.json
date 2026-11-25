@@ -5824,9 +5824,10 @@
       "category": "forms",
       "status": "stable",
       "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
-      "docs": "A text input with a filtered option list: type to narrow, arrows to move,\nEnter to pick. Same option rows as Select (check, semantic leading, description,\nsections) plus an empty state, and an async mode (`filter=\"none\"` +\n`onInputChange` + `isLoading`) for server-side search.\n\nUse to pick one record from a long or searchable list (clients, people,\nprojects). For short fixed lists use Select; for free text use TextField.",
+      "docs": "A text input with a filtered option list: type to narrow, arrows to move,\nEnter to pick. Same option rows as Select (check, semantic leading, description,\nsections) plus an empty state, and an async mode (`filter=\"none\"` +\n`onInputChange` + `isLoading`) for server-side search.\n\nUse to pick one record from a long or searchable list (clients, people,\nprojects). For short fixed lists use Select; for free text use TextField.\n`appearance=\"search\"` turns it into a lookup (address or record search):\nsearch icon, no chevron. For a query that filters a page, use SearchField.",
       "whenToUse": [
-        "Picking one record from a long or searchable list (clients, people, projects)."
+        "Picking one record from a long or searchable list (clients, people, projects).",
+        "Looking up an address or record as you type — `appearance=\"search\"`."
       ],
       "whenNotToUse": [
         "Short fixed lists — use Select.",
@@ -5858,6 +5859,14 @@
           "type": "text",
           "default": "Client"
         },
+        "appearance": {
+          "type": "select",
+          "options": [
+            "select",
+            "search"
+          ],
+          "default": "select"
+        },
         "loading": {
           "type": "boolean",
           "default": false
@@ -5882,6 +5891,11 @@
           "code": "<ComboBox label=\"Client\" filter=\"none\" items={results} inputValue={query}\n  onInputChange={setQuery} isLoading={isFetching} emptyState=\"No clients match\" />"
         },
         {
+          "name": "Search lookup",
+          "description": "`appearance=\"search\"`: a lookup with a leading search icon and no chevron (address or record search). The list opens as the person types.",
+          "code": "<ComboBox label=\"Address\" appearance=\"search\" filter=\"none\" items={suggestions}\n  inputValue={query} onInputChange={setQuery} isLoading={isFetching} onSelectionChange={pickAddress} />"
+        },
+        {
           "name": "Error",
           "description": "Shows error with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).",
           "code": "<ComboBox label=\"Owner\" items={people} isRequired errorMessage=\"Pick an owner.\" />"
@@ -5898,6 +5912,14 @@
           "type": "SelectItems",
           "required": true,
           "description": "Options and/or sections (same shape as Select).",
+          "source": "kit"
+        },
+        {
+          "name": "appearance",
+          "type": "\"select\" | \"search\"",
+          "required": false,
+          "default": "\"select\"",
+          "description": "`\"select\"` (default): a picker with a chevron that opens the full list.\n`\"search\"`: a lookup (address, record search) with a leading search icon\nand no chevron; the list opens as the person types. Pair with\n`filter=\"none\"` + `onInputChange` + `isLoading` for server-side results.",
           "source": "kit"
         },
         {
@@ -20478,7 +20500,15 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body.",
+          "description": "One line under the title. Standalone, it sits under the h1. Inside a\n`PageProvider` + `PageBar` shell the bar keeps one compact row, so the\nline renders at the top of the page body, directly under the bar's title\n(`data-slot=\"page-description\"`), at every width.",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The page's data is still loading: the title (the PageBar's title inside a\nshell) shows a skeleton and is announced as loading; count, accessory and\ndescription wait for the data. Actions stay. `title=\"\"` is fine meanwhile.",
           "source": "kit"
         },
         {
@@ -20787,6 +20817,13 @@
           "type": "number",
           "required": false,
           "description": "Numeric total shown by page title; provide it when users need the size of the associated set.",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "The page's data is still loading: the bar shows a title skeleton instead of the title, count and accessory.",
           "source": "kit"
         }
       ],
@@ -30794,6 +30831,111 @@
         }
       ],
       "composedWith": "StatusIcon"
+    },
+    {
+      "slug": "step-indicator",
+      "component": "StepIndicator",
+      "category": "navigation",
+      "status": "beta",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
+      "docs": "Where a person is in a multi-step form (wizard): numbered steps in one\nhorizontal row — done (check), current (highlighted, `aria-current=\"step\"`)\nand next — joined by a connector. In a narrow container (below 32rem, e.g. a\nphone or a dialog) only the current step keeps its visible label, with a\n\"Step 2 of 4\" caption; the others stay named for screen readers.\n`onStepPress` lets done steps navigate back.\n\nUse above the body of a wizard page or dialog. Not for an agent's live work\nlog (use `WorkSteps`), an ordered value control (use `TierStepper`), the\npage's location (use `Breadcrumbs`) or sibling views (use `Tabs`).",
+      "whenToUse": [
+        "Multi-step forms and wizards (book a shipment, onboarding), above the step's body."
+      ],
+      "whenNotToUse": [
+        "An assistant's live work log — use WorkSteps.",
+        "An ordered value control — use TierStepper.",
+        "Where a page sits — use Breadcrumbs.",
+        "Sibling views — use Tabs."
+      ],
+      "keyboard": [
+        "Tab — move between done steps (with `onStepPress`)",
+        "Enter / Space — go back to that step"
+      ],
+      "tokens": [
+        "primary",
+        "primary-subtle",
+        "primary-text",
+        "border",
+        "foreground-tertiary",
+        "radius-pill"
+      ],
+      "related": [
+        "WorkSteps",
+        "Breadcrumbs",
+        "Tabs"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "currentStep": {
+          "type": "select",
+          "options": [
+            "addresses",
+            "parcels",
+            "carrier",
+            "review"
+          ],
+          "default": "parcels"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/step-indicator/step-indicator.examples.tsx",
+      "examples": [
+        {
+          "name": "States",
+          "description": "Done steps show a check, the current step is highlighted and next steps are muted.",
+          "code": "<StepIndicator steps={steps} currentStep=\"carrier\" />"
+        },
+        {
+          "name": "Back to a done step",
+          "description": "`onStepPress` makes done steps pressable so the person can go back and change them.",
+          "code": "<StepIndicator steps={steps} currentStep={step} onStepPress={setStep} />"
+        },
+        {
+          "name": "Narrow container",
+          "description": "Below 32rem only the current step keeps its label, with a Step 2 of 4 caption.",
+          "code": "<StepIndicator steps={steps} currentStep=\"parcels\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "currentStep",
+          "type": "string",
+          "required": true,
+          "description": "Id of the step the person is on.",
+          "source": "kit"
+        },
+        {
+          "name": "steps",
+          "type": "readonly StepIndicatorStep[]",
+          "required": true,
+          "description": "The wizard's steps, in order. Steps before `currentStep` are done, steps after it are next.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "\"Progress\"",
+          "description": "Accessible name of the indicator.",
+          "source": "kit"
+        },
+        {
+          "name": "onStepPress",
+          "type": "((id: string) => void)",
+          "required": false,
+          "description": "Makes done steps pressable, to go back and change them. Next steps never\nare: the wizard decides when the person may continue.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
     },
     {
       "slug": "submenu-trigger",

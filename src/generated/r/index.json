@@ -1432,6 +1432,12 @@
       "description": "Status icon + status name — the standard way to show a work item's status."
     },
     {
+      "name": "step-indicator",
+      "type": "registry:ui",
+      "title": "StepIndicator",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+    },
+    {
       "name": "submenu-trigger",
       "type": "registry:ui",
       "title": "SubmenuTrigger",

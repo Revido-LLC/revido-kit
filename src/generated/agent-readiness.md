@@ -240,6 +240,7 @@
 - **StatGroup — composable:** No declared agent action or target adapter.
 - **StatusIcon — composable:** No declared agent action or target adapter.
 - **StatusLabel — composable:** No declared agent action or target adapter.
+- **StepIndicator — documented:** No valid candidate tree: Prop steps is not a literal or binding.
 - **SubmenuTrigger — composable:** No declared agent action or target adapter.
 - **Switch — composable:** No declared agent action or target adapter.
 - **Tab — composable:** No declared agent action or target adapter.

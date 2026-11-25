@@ -277,6 +277,7 @@ plus **Clear filters**.
 - [SidebarToggle](/design/components/sidebar-toggle.md): Collapse to the icon rail / expand to full width.
 - [SidebarTrigger](/design/components/sidebar-trigger.md): Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
+- [StepIndicator](/design/components/step-indicator.md) [beta]: Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.
 - [Tab](/design/components/tab.md): One segment.
 - [TabList](/design/components/tab-list.md): The track holding the `Tab`s.
 - [TabPanel](/design/components/tab-panel.md): Content for the `Tab` with the same `id`.

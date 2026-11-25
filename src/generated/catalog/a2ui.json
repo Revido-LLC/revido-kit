@@ -3702,6 +3702,15 @@
           "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "select",
+            "search"
+          ],
+          "description": "`\"select\"` (default): a picker with a chevron that opens the full list.\n`\"search\"`: a lookup (address, record search) with a leading search icon\nand no chevron; the list opens as the person types. Pair with\n`filter=\"none\"` + `onInputChange` + `isLoading` for server-side results.",
+          "default": "select"
+        },
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -16668,7 +16677,12 @@
         },
         "description": {
           "x-kit": "node",
-          "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body."
+          "description": "One line under the title. Standalone, it sits under the h1. Inside a\n`PageProvider` + `PageBar` shell the bar keeps one compact row, so the\nline renders at the top of the page body, directly under the bar's title\n(`data-slot=\"page-description\"`), at every width."
+        },
+        "isLoading": {
+          "type": "boolean",
+          "description": "The page's data is still loading: the title (the PageBar's title inside a\nshell) shows a skeleton and is announced as loading; count, accessory and\ndescription wait for the data. Actions stay. `title=\"\"` is fine meanwhile.",
+          "default": false
         },
         "primaryAction": {
           "type": "object",
@@ -16901,6 +16915,10 @@
             "additionalProperties": false
           },
           "description": "Replaces the route-derived ancestors in the bar (real names instead of ids or slugs)."
+        },
+        "isLoading": {
+          "type": "boolean",
+          "description": "The page's data is still loading: the bar shows a title skeleton instead of the title, count and accessory."
         }
       },
       "additionalProperties": false,
@@ -24284,6 +24302,56 @@
         "children"
       ],
       "description": "Status icon + status name — the standard way to show a work item's status."
+    },
+    "StepIndicator": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable id; `currentStep` and `onStepPress` use it."
+              },
+              "label": {
+                "type": "string",
+                "description": "Short step name: \"Addresses\", \"Parcels\", \"Carrier\", \"Review\"."
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The wizard's steps, in order. Steps before `currentStep` are done, steps after it are next."
+        },
+        "currentStep": {
+          "type": "string",
+          "description": "Id of the step the person is on."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "currentStep"
+      ],
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
     },
     "SubmenuTrigger": {
       "type": "object",

@@ -7,6 +7,7 @@ import { MessagePreview } from "../components/message-preview/message-preview";
 import { ListRowButton } from "../components/list-view/list-row-button";
 import { HoverCard } from "../components/hover-card/hover-card";
 import { CitationMarker } from "../components/citation-marker/citation-marker";
+import { StepIndicator } from "../components/step-indicator/step-indicator";
 import { TierStepper } from "../components/tier-stepper/tier-stepper";
 import { RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow } from "../components/records";
 import type { ElementType } from "react";
@@ -179,7 +180,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
-  StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
+  StatusIcon, StatusLabel, StepIndicator, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,

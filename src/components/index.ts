@@ -66,6 +66,7 @@ export * from "./status-icon";
 export * from "./switch";
 export * from "./tabs";
 export * from "./table";
+export * from "./step-indicator";
 export * from "./tier-stepper";
 export * from "./textarea";
 export * from "./toast";

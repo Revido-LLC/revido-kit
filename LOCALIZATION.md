@@ -99,6 +99,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | sort-menu/sort-menu | `Ascending`; `Descending`; `Direction`; `Order by`; `Reset to default`; `Sort`; `Sort by`; `{label}: default order`; `{label}: {field}, {direction}` |
 | spinner/spinner | `Loading` |
 | split-button/split-button | `Done`; `More options`; `Unable to complete the action. Try again.`; `{label} actions` |
+| step-indicator/step-indicator | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
 | timeline/timeline | `Activity`; `Earlier`; `Show less`; `Time unavailable` |
 | top-progress-bar/top-progress-bar | `Loading` |
 | work-item/work-item | `Could not save the name. Try again.`; `Rename {name}` |

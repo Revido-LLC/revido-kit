@@ -28,6 +28,8 @@ export const fieldStyles = {
     "group-data-[required]/field:after:ps-0.5 group-data-[required]/field:after:text-destructive group-data-[required]/field:after:content-['*']",
   ].join(" "),
   description: "text-xs text-foreground-tertiary",
+  /** Added to the description so the error replaces it while the field root is invalid (no stacked help + error). */
+  descriptionWhileInvalid: "group-data-[invalid]/field:hidden",
   error: "text-xs text-destructive",
 } as const;
 
@@ -99,11 +101,17 @@ export interface FieldChromeProps {
   errorMessage?: string | ((validation: ValidationResult) => string);
 }
 
-/** Description + error rows; used inside every Kit field component. */
-export function FieldHelp({ description, errorMessage }: Pick<FieldChromeProps, "description" | "errorMessage">) {
+/**
+ * Description + error rows; used inside every Kit field component. While the
+ * field is invalid the error replaces the description (one row, not two
+ * stacked); `descriptionWhenInvalid="show"` keeps both.
+ */
+export function FieldHelp({ description, errorMessage, descriptionWhenInvalid = "hide" }: Pick<FieldChromeProps, "description" | "errorMessage"> & {
+  /** `hide` (default): the error replaces the description while invalid. `show`: both rows. */
+  descriptionWhenInvalid?: "hide" | "show" }) {
   return (
     <>
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      {description ? <FieldDescription className={descriptionWhenInvalid === "hide" ? fieldStyles.descriptionWhileInvalid : undefined}>{description}</FieldDescription> : null}
       <FieldError>{errorMessage}</FieldError>
     </>
   );

@@ -32,6 +32,12 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   size?: ControlSize;
   /** Visual treatment for the text field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /**
+   * `hide` (default): while the field is invalid the error message replaces the
+   * description, so help and error never stack. `show`: keep both rows (when the
+   * description is a rule the person needs to fix the error, e.g. password rules).
+   */
+  descriptionWhenInvalid?: "hide" | "show";
 }
 
 /**
@@ -51,10 +57,11 @@ export function TextField({
   inputClassName,
   size = "md",
   variant = "default",
+  descriptionWhenInvalid = "hide",
   ...props
 }: TextFieldProps) {
   return (
-    <AriaTextField data-slot="text-field" className={cn("flex flex-col gap-1.5", className)} {...props}>
+    <AriaTextField data-slot="text-field" className={cn("group/field flex flex-col gap-1.5", className)} {...props}>
       {label != null && <Label isRequired={props.isRequired}>{label}</Label>}
       {multiline ? (
         <AriaTextArea
@@ -66,7 +73,7 @@ export function TextField({
         <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant }), singleLineStyles, inputClassName)} />
       )}
       {description != null && (
-        <Text slot="description" className="text-xs text-foreground-tertiary">
+        <Text slot="description" className={cn("text-xs text-foreground-tertiary", descriptionWhenInvalid === "hide" && "group-data-[invalid]/field:hidden")}>
           {description}
         </Text>
       )}

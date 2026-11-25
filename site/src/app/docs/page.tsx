@@ -4,15 +4,21 @@ export default function Docs() {
   const verifiedVersion = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION;
   const installVersion = verifiedVersion || '0.14.0';
   const installPackage = verifiedVersion ? '@revido/kit' : '@revido-llc/kit';
-  const command = `npm install --save-exact ${installPackage}@${installVersion}`;
+  const release = `${installPackage}@${installVersion}`;
+  const installCommands = [
+    {manager: 'npm', command: `npm install --save-exact ${release}`},
+    {manager: 'pnpm', command: `pnpm add --save-exact ${release}`},
+  ];
   return <main id="main-content" tabIndex={-1} className="document">
     <div className="document-hero">
       <PageInset className="document-head">
         <h1>Quickstart</h1>
         <p>Install Kit in your React app, or start with a working Next.js project.</p>
-        <div className="install-command">
-          <pre><code>{command}</code></pre>
-          <MessageCopyButton text={command} label="Copy install command" />
+        <div className="install-commands" role="group" aria-label="Install commands">
+          {installCommands.map(({manager, command}) => <div key={manager} className="install-command">
+            <pre><code>{command}</code></pre>
+            <MessageCopyButton text={command} label={`Copy ${manager} install command`} />
+          </div>)}
         </div>
         <div className="document-actions">
           <Button href="https://github.com/Revido-LLC/revido-kit-starter-public" variant="outline" shape="control">Get the Next.js starter <Icon as={ArrowUpRight} size="sm" /></Button>

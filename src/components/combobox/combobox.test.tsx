@@ -20,6 +20,19 @@ const CLIENTS: SelectOption[] = [
 ];
 
 describe("ComboBox", () => {
+  it("shows a chevron button by default and a search icon without chevron with appearance=search", () => {
+    const { unmount } = render(<ComboBox label="Client" items={CLIENTS} />);
+    expect(screen.getByRole("combobox", { name: "Client" }).closest('[data-slot="combobox"]')).toHaveAttribute("data-appearance", "select");
+    expect(screen.getByRole("button")).toBeInTheDocument();
+    unmount();
+    const { container } = render(<ComboBox label="Address" appearance="search" items={CLIENTS} />);
+    expect(container.querySelector('[data-slot="combobox"]')).toHaveAttribute("data-appearance", "search");
+    expect(container.querySelector('[data-slot="combobox-search-icon"]')).not.toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    type(screen.getByRole("combobox", { name: "Address" }), "glo");
+    expect(screen.getByRole("option", { name: /Globex/ })).toBeInTheDocument();
+  });
+
   it.each(["mouse", "touch"])("commits a real %s press exactly once", (pointerType) => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Status" items={[{ id: "doing", label: "Doing" }]} onSelectionChange={onSelectionChange} />);

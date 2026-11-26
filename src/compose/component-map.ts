@@ -7,6 +7,7 @@ import { MessagePreview } from "../components/message-preview/message-preview";
 import { ListRowButton } from "../components/list-view/list-row-button";
 import { HoverCard } from "../components/hover-card/hover-card";
 import { CitationMarker } from "../components/citation-marker/citation-marker";
+import { StepIndicator } from "../components/step-indicator/step-indicator";
 import { TierStepper } from "../components/tier-stepper/tier-stepper";
 import { RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow } from "../components/records";
 import type { ElementType } from "react";
@@ -24,6 +25,7 @@ import { AttachmentCard } from "../components/attachment/attachment-card";
 import { AttachmentList } from "../components/attachment/attachment-list";
 import { AttachmentPreview } from "../components/attachment/attachment-preview";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
+import { AuthSplitLayout } from "../components/auth-split-layout/auth-split-layout";
 import { Amount } from "../components/amount/amount";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
@@ -147,7 +149,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
-  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, AuthSplitLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
@@ -179,7 +181,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
-  StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
+  StatusIcon, StatusLabel, StepIndicator, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,

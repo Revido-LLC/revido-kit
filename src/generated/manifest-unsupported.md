@@ -60,6 +60,10 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 
+## AuthSplitLayout
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
 ## Avatar
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -1372,6 +1376,12 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## StepIndicator
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onStepPress` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## SubmenuTrigger
 

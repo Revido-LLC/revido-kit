@@ -120,6 +120,17 @@ describe("DatePicker", () => {
     expect(segmentText(screen.getByRole("group", { name: "Due date" }))).toBe("9-10-2026");
   });
 
+  it("keeps separators tight against the digits (no inline padding on segments)", () => {
+    render(
+      <I18nProvider locale="nl-NL">
+        <DatePicker label="Due date" defaultValue={parseDate("2026-10-09")} />
+      </I18nProvider>,
+    );
+    const segments = screen.getByRole("group", { name: "Due date" }).querySelectorAll<HTMLElement>("[data-type]");
+    expect(segments.length).toBeGreaterThan(0);
+    for (const segment of segments) expect(segment.className).not.toMatch(/(^|\s)(px|ps|pe)-/);
+  });
+
   it("opens the calendar popover and picks a date", () => {
     const onChange = vi.fn();
     render(<DatePicker label="Due date" defaultValue={parseDate("2026-10-09")} onChange={onChange} />);

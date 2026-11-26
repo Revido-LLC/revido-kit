@@ -298,15 +298,16 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
     <section
       data-slot="sidebar-group"
       aria-labelledby={label ? labelId : undefined}
+      // Heading sits 6px above its items (the label-to-control rhythm of fields); the rail keeps 12px around its rule.
       // The first group needs no rule above it in the rail.
-      className={cn("flex flex-col gap-3 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
+      className={cn("flex flex-col gap-1.5 group-data-rail/sidebar:gap-3 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
       {...props}
     >
       {label ? (
         <>
           <h2
             id={labelId}
-            className="relative z-raised truncate px-2 pb-1.5 text-2xs font-medium text-foreground-tertiary group-data-rail/sidebar:sr-only"
+            className="relative z-raised truncate px-2 text-2xs font-medium text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>

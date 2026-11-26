@@ -1,7 +1,7 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useContext, useState, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
@@ -95,6 +95,13 @@ export interface ComboBoxProps
   size?: FieldSize;
   /** Visual treatment for the combo box; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /**
+   * `"select"` (default): a picker with a chevron that opens the full list.
+   * `"search"`: a lookup (address, record search) with a leading search icon
+   * and no chevron; the list opens as the person types. Pair with
+   * `filter="none"` + `onInputChange` + `isLoading` for server-side results.
+   */
+  appearance?: "select" | "search";
 }
 
 /**
@@ -105,6 +112,8 @@ export interface ComboBoxProps
  *
  * Use to pick one record from a long or searchable list (clients, people,
  * projects). For short fixed lists use Select; for free text use TextField.
+ * `appearance="search"` turns it into a lookup (address or record search):
+ * search icon, no chevron. For a query that filters a page, use SearchField.
  */
 export function ComboBox({
   ref,
@@ -120,6 +129,7 @@ export function ComboBox({
   placeholder,
   size = "md",
   variant = "default",
+  appearance = "select",
   label,
   description,
   errorMessage,
@@ -180,22 +190,26 @@ export function ComboBox({
       isInvalid={isInvalid}
       allowsEmptyCollection
       data-slot="combobox"
+      data-appearance={appearance}
       className={cn(fieldStyles.root, className)}
     >
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size, variant }), "pe-1", controlClassName)}
+        className={cn(fieldControlVariants({ size, variant }), appearance === "select" && "pe-1", controlClassName)}
       >
+        {appearance === "search" ? <Search aria-hidden data-slot="combobox-search-icon" className="text-foreground-tertiary" /> : null}
         <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />
         {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
-        <AriaButton
-          className={controlAffordanceVariants({ size })}
-        >
-          <ChevronDown aria-hidden />
-        </AriaButton>
+        {appearance === "select" ? (
+          <AriaButton
+            className={controlAffordanceVariants({ size })}
+          >
+            <ChevronDown aria-hidden />
+          </AriaButton>
+        ) : null}
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
       <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>

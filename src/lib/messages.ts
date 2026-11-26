@@ -337,6 +337,7 @@ export const kitMessageKeys = [
   "Start",
   "Start date",
   "Status",
+  "Step {current} of {total}",
   "Strikethrough",
   "Tab",
   "Table",

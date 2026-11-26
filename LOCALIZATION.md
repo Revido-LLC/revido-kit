@@ -72,8 +72,8 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | multi-combobox/multi-combobox | `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
 | one-time-code-field/one-time-code-field | `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
-| page/page-bar and page/page-header | `Back`; `Back to {label}`; `Breadcrumb`; `More page actions`; `Your questions`; `previous page` |
-| page/page-header | `More page actions` |
+| page/page-bar and page/page-header | `Back`; `Back to {label}`; `Breadcrumb`; `Loading`; `More page actions`; `Your questions`; `previous page` |
+| page/page-header | `Loading`; `More page actions` |
 | conversation/conversation-outline | `Your questions` |
 | message/message-group | `Copy answer` |
 | phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
@@ -99,6 +99,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | sort-menu/sort-menu | `Ascending`; `Descending`; `Direction`; `Order by`; `Reset to default`; `Sort`; `Sort by`; `{label}: default order`; `{label}: {field}, {direction}` |
 | spinner/spinner | `Loading` |
 | split-button/split-button | `Done`; `More options`; `Unable to complete the action. Try again.`; `{label} actions` |
+| step-indicator/step-indicator | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
 | timeline/timeline | `Activity`; `Earlier`; `Show less`; `Time unavailable` |
 | top-progress-bar/top-progress-bar | `Loading` |
 | work-item/work-item | `Could not save the name. Try again.`; `Rename {name}` |

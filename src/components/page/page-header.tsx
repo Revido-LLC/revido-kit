@@ -6,6 +6,7 @@ import { Children, isValidElement, useEffect, useId, useRef, useState, type Reac
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
+import { Skeleton } from "../skeleton/skeleton";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { Tooltip } from "../tooltip/tooltip";
@@ -37,9 +38,9 @@ export function PageCount({ count, title }: {
  * renders nothing — for record pages whose body shows its own record heading
  * (an editable title, a hero). Outside a PageProvider it does nothing.
  */
-export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegistration, "id">) {
+export function PageTitle({ title, count, accessory, ancestors, isLoading }: Omit<PageRegistration, "id">) {
   const id = useId();
-  usePageRegistration({ id, title, count, accessory, ancestors });
+  usePageRegistration({ id, title, count, accessory, ancestors, isLoading });
   return null;
 }
 
@@ -71,11 +72,18 @@ export interface PageHeaderProps {
    */
   ancestors?: Array<{ label: string; href?: string }>;
   /**
-   * One line under the title — only shown without a PageBar (standalone
-   * header). Inside an app shell the bar has no description line: put
-   * essential context in the page body.
+   * One line under the title. Standalone, it sits under the h1. Inside a
+   * `PageProvider` + `PageBar` shell the bar keeps one compact row, so the
+   * line renders at the top of the page body, directly under the bar's title
+   * (`data-slot="page-description"`), at every width.
    */
   description?: ReactNode;
+  /**
+   * The page's data is still loading: the title (the PageBar's title inside a
+   * shell) shows a skeleton and is announced as loading; count, accessory and
+   * description wait for the data. Actions stay. `title=""` is fine meanwhile.
+   */
+  isLoading?: boolean;
   /**
    * The page's main action ("New deal"). A labelled button on the right of the
    * bar from `md` (where the sidebar shows); below `md` a "+" icon button after app controls (tooltip
@@ -198,6 +206,7 @@ export function PageHeader({
   accessoryPlacement = "below",
   ancestors,
   description,
+  isLoading = false,
   primaryAction,
   secondaryActions = [],
   overflowActions = [],
@@ -208,7 +217,8 @@ export function PageHeader({
 }: PageHeaderProps) {
   const id = useId();
   const context = usePageContext();
-  usePageRegistration({ id, title, count, accessory, accessoryPlacement, ancestors });
+  usePageRegistration({ id, title, count, accessory, accessoryPlacement, ancestors, isLoading });
+  const t = useKitMessages();
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
@@ -226,12 +236,15 @@ export function PageHeader({
   );
 
   if (context) {
+    // The bar keeps one compact row: the description is the first line of the page body, right under the bar title.
+    const bodyDescription = description && !isLoading ? <p data-slot="page-description" className="text-body text-foreground-secondary">{description}</p> : null;
     // Before hydration nothing moves into the bar; custom actions reserve their row (no shift).
-    if (!mounted) return hasCustom ? <CustomRow className={className} /> : null;
-    if ((!hasCustom && !hasStructured) || active?.id !== id) return null;
-    if (isDesktop) return context.actionsSlot ? createPortal(fullActions, context.actionsSlot) : null;
+    if (!mounted) return <>{bodyDescription}{hasCustom ? <CustomRow className={className} /> : null}</>;
+    if (active?.id !== id) return null;
+    if (isDesktop) return <>{bodyDescription}{(hasCustom || hasStructured) && context.actionsSlot ? createPortal(fullActions, context.actionsSlot) : null}</>;
     return (
       <>
+        {bodyDescription}
         {hasStructured && context.titleActionsSlot
           ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} />, context.titleActionsSlot)
           : null}
@@ -244,11 +257,20 @@ export function PageHeader({
     <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
       <div className="flex min-w-0 flex-col gap-1">
         <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
-          <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
-          {count !== undefined ? <PageCount count={count} title={title} /> : null}
-          {accessoryPlacement === "inline" && accessory ? <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">{accessory}</span> : accessory}
+          {isLoading ? (
+            <h1 aria-busy="true" data-slot="page-title-skeleton" className="flex min-w-0 items-center text-xl font-semibold text-foreground">
+              <span className="sr-only">{t("Loading")}</span>
+              <Skeleton className="h-(--size-step-5) w-(--size-step-48) max-w-full" />
+            </h1>
+          ) : (
+            <>
+              <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
+              {count !== undefined ? <PageCount count={count} title={title} /> : null}
+              {accessoryPlacement === "inline" && accessory ? <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">{accessory}</span> : accessory}
+            </>
+          )}
         </div>
-        {description ? <p className="text-body text-foreground-secondary">{description}</p> : null}
+        {description && !isLoading ? <p className="text-body text-foreground-secondary">{description}</p> : null}
       </div>
       {hasCustom || hasStructured ? (
         <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x sm:justify-end [&::-webkit-scrollbar]:hidden">

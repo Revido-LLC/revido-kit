@@ -170,6 +170,17 @@ describe("formatAddressLines", () => {
     expect(formatAddressLines({ country: "US", street: "1 Main St", city: "Springfield", postalCode: "62701" })).toEqual(["1 Main St", "SPRINGFIELD 62701"]);
     expect(formatAddressLines({ country: "GB", street: "10 Downing Street", city: "London", postalCode: "sw1a 2aa" })).toEqual(["10 Downing Street", "LONDON", "SW1A 2AA"]);
   });
+
+  it("cityCase: postal (default) upper-cases the city, asEntered keeps it as typed", () => {
+    const nl = { country: "NL", street: "Oudegracht", houseNumber: "12", postalCode: "3511 AB", city: "Utrecht" };
+    expect(formatAddressLines(nl)).toEqual(["Oudegracht 12", "3511 AB UTRECHT"]);
+    expect(formatAddressLines(nl, { cityCase: "postal" })).toEqual(["Oudegracht 12", "3511 AB UTRECHT"]);
+    expect(formatAddressLines(nl, { cityCase: "asEntered" })).toEqual(["Oudegracht 12", "3511 AB Utrecht"]);
+    // Only the city changes: the state key and postcode stay upper-case.
+    const us = { country: "US", street: "1600 Amphitheatre Pkwy", city: "Mountain View", state: "California", postalCode: "94043" };
+    expect(formatAddressLines(us, { cityCase: "asEntered" })).toEqual(["1600 Amphitheatre Pkwy", "Mountain View, CA 94043"]);
+    expect(formatAddressLines({ country: "GB", street: "10 Downing Street", city: "London", postalCode: "sw1a 2aa" }, { cityCase: "asEntered" })).toEqual(["10 Downing Street", "London", "SW1A 2AA"]);
+  });
 });
 
 describe("app options", () => {

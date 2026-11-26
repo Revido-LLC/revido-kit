@@ -4,6 +4,7 @@
  */
 export * from "./alert-dialog";
 export * from "./auth-layout";
+export * from "./auth-split-layout";
 export * from "./address-fields";
 export * from "./amount";
 export * from "./avatar";
@@ -66,6 +67,7 @@ export * from "./status-icon";
 export * from "./switch";
 export * from "./tabs";
 export * from "./table";
+export * from "./step-indicator";
 export * from "./tier-stepper";
 export * from "./textarea";
 export * from "./toast";

@@ -95,3 +95,19 @@ describe("TextField", () => {
     expect(screen.getByRole("textbox", { name: "Notes" }).tagName).toBe("TEXTAREA");
   });
 });
+
+describe("TextField description while invalid", () => {
+  it("lets the error replace the description while invalid by default", () => {
+    const { container } = render(<TextField label="Password" description="At least 12 characters." isInvalid errorMessage="Too short." />);
+    const root = container.querySelector('[data-slot="text-field"]')!;
+    expect(root).toHaveClass("group/field");
+    expect(root).toHaveAttribute("data-invalid");
+    expect(screen.getByText("At least 12 characters.")).toHaveClass("group-data-[invalid]/field:hidden");
+    expect(screen.getByText("Too short.")).toBeInTheDocument();
+  });
+
+  it("keeps both rows with descriptionWhenInvalid=show", () => {
+    render(<TextField label="Password" description="At least 12 characters." isInvalid errorMessage="Too short." descriptionWhenInvalid="show" />);
+    expect(screen.getByText("At least 12 characters.")).not.toHaveClass("group-data-[invalid]/field:hidden");
+  });
+});

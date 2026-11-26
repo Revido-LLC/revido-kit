@@ -35,7 +35,7 @@ export const { meta, examples } = defineExamples(
     category: "forms",
     status: "stable",
     description: "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
-    whenToUse: ["Picking one record from a long or searchable list (clients, people, projects)."],
+    whenToUse: ["Picking one record from a long or searchable list (clients, people, projects).", "Looking up an address or record as you type — `appearance=\"search\"`."],
     whenNotToUse: ["Short fixed lists — use Select.", "Free text — use TextField.", "Filtering a table — use SearchField."],
     keyboard: ["Type — filter", "↓ / ↑ — move", "Enter — select", "Escape — close / revert"],
     tokens: ["background-raised", "input", "popover", "shadow-popover", "background-hover", "radius-control", "size-control"],
@@ -43,11 +43,12 @@ export const { meta, examples } = defineExamples(
     preview: () => <ComboBox className="w-full" aria-label="Client" items={CLIENTS} placeholder="Search clients" />,
     controls: {
       label: { type: "text", default: "Client" },
+      appearance: { type: "select", options: ["select", "search"], default: "select" },
       loading: { type: "boolean", default: false },
       disabled: { type: "boolean", default: false },
     },
-    playground: ({ label, loading, disabled }) => (
-      <ComboBox className="w-(--size-step-64)" label={label} items={CLIENTS} isLoading={loading} isDisabled={disabled} />
+    playground: ({ label, appearance, loading, disabled }) => (
+      <ComboBox className="w-(--size-step-64)" label={label} appearance={appearance as "select" | "search"} items={CLIENTS} isLoading={loading} isDisabled={disabled} />
     ),
   },
   [
@@ -63,6 +64,13 @@ export const { meta, examples } = defineExamples(
       render: () => <AsyncClients />,
       code: `<ComboBox label="Client" filter="none" items={results} inputValue={query}
   onInputChange={setQuery} isLoading={isFetching} emptyState="No clients match" />`,
+    },
+    {
+      name: "Search lookup",
+      description: '`appearance="search"`: a lookup with a leading search icon and no chevron (address or record search). The list opens as the person types.',
+      render: () => <ComboBox className="w-(--size-step-64)" label="Address" appearance="search" items={CLIENTS} placeholder="Search street or postcode" />,
+      code: `<ComboBox label="Address" appearance="search" filter="none" items={suggestions}
+  inputValue={query} onInputChange={setQuery} isLoading={isFetching} onSelectionChange={pickAddress} />`,
     },
     {
       name: "Error",

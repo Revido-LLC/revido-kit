@@ -437,3 +437,48 @@ describe("PageSummary", () => {
     expect(container).toBeEmptyDOMElement();
   });
 });
+
+describe("PageHeader description and loading", () => {
+  it("shows the description under the bar title, at the top of the page body, at every width", () => {
+    for (const width of [true, false]) {
+      desktop = width;
+      const { container, unmount } = render(<Shell><PageHeader title="Addresses" description="Your saved pickup and delivery addresses." /></Shell>);
+      const line = container.querySelector('main [data-slot="page-description"]');
+      expect(line).toHaveTextContent("Your saved pickup and delivery addresses.");
+      expect(container.querySelector('[data-slot="page-bar"]')).not.toHaveTextContent("Your saved pickup");
+      unmount();
+    }
+  });
+
+  it("only the active (innermost) header shows its description", () => {
+    const { container } = render(<Shell><PageHeader title="Settings" description="Layout line" /><PageHeader title="Addresses" description="Page line" /></Shell>);
+    const lines = container.querySelectorAll('[data-slot="page-description"]');
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toHaveTextContent("Page line");
+  });
+
+  it("shows a busy title skeleton in the bar while loading, then the title", () => {
+    const { container, rerender } = render(<Shell><PageHeader title="" count={3} description="Later" isLoading /></Shell>);
+    const skeleton = container.querySelector('[data-slot="page-bar-title-skeleton"]')!;
+    expect(skeleton).toHaveAttribute("aria-busy", "true");
+    expect(skeleton.tagName).toBe("H1");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Loading");
+    expect(container.querySelector('[data-slot="page-bar-accessory"]')).toBeNull();
+    expect(container.querySelector('[data-slot="page-description"]')).toBeNull();
+    rerender(<Shell><PageHeader title="Order 1042" count={3} description="Later" /></Shell>);
+    expect(container.querySelector('[data-slot="page-bar-title-skeleton"]')).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Order 1042" })).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="page-description"]')).toHaveTextContent("Later");
+  });
+
+  it("PageTitle can mark the bar title as loading", () => {
+    const { container } = render(<Shell><PageTitle title="" isLoading /></Shell>);
+    expect(container.querySelector('[data-slot="page-bar-title-skeleton"]')).not.toBeNull();
+  });
+
+  it("shows a skeleton h1 in a standalone header while loading", () => {
+    const { container } = render(<PageHeader title="" description="Later" isLoading />);
+    expect(container.querySelector('[data-slot="page-title-skeleton"]')).toHaveAttribute("aria-busy", "true");
+    expect(container).not.toHaveTextContent("Later");
+  });
+});

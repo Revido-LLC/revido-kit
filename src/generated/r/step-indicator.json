@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-indicator",
+  "type": "registry:ui",
+  "title": "StepIndicator",
+  "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "work-steps",
+    "breadcrumbs",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "components/step-indicator.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/step-indicator\nimport { StepIndicator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StepIndicator steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "beta",
+    "docs": "/design/components/step-indicator",
+    "import": "import { StepIndicator } from \"@revido/kit\";"
+  }
+}

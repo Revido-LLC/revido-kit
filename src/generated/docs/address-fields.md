@@ -26,7 +26,7 @@ location (TextField) or for showing a stored address (`formatAddressLines`).
 ## When not to use
 
 - A single free-text location or a search query — use TextField or SearchField.
-- Showing a stored address — print it with `formatAddressLines(value)`.
+- Showing a stored address — print it with `formatAddressLines(value)`; pass `{ cityCase: "asEntered" }` to keep the city as typed instead of postal capitals.
 - Recipient name, company or phone — compose TextField and PhoneField beside it.
 
 ## Keyboard

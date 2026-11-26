@@ -15,7 +15,7 @@
       ],
       "whenNotToUse": [
         "A single free-text location or a search query — use TextField or SearchField.",
-        "Showing a stored address — print it with `formatAddressLines(value)`.",
+        "Showing a stored address — print it with `formatAddressLines(value)`; pass `{ cityCase: \"asEntered\" }` to keep the city as typed instead of postal capitals.",
         "Recipient name, company or phone — compose TextField and PhoneField beside it."
       ],
       "keyboard": [
@@ -1448,6 +1448,146 @@
           "type": "ReactNode",
           "required": false,
           "description": "Product identity and utilities, such as a theme switch.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "auth-split-layout",
+      "component": "AuthSplitLayout",
+      "category": "layout",
+      "status": "beta",
+      "description": "Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones.",
+      "docs": "Split sign-in frame for branded and white-label apps: a brand panel (logo, tagline, small\nprint) on the brand colour beside the form. On wide screens the panel is a column as high as\nthe viewport, and its content stays in view while a long form scrolls the page. On phones it\ncollapses to a compact top band with the logo and the utilities (language switch). The form\nside owns the h1, a readable column width and the spacing between title, form and footer.\n\nUse for sign-in, sign-up and recovery when the product or tenant brand should lead. For a\nquiet, unbranded frame use `AuthLayout`; inside an authenticated shell use `Page`.",
+      "whenToUse": [
+        "Sign-in, sign-up and recovery of branded or white-label apps, where the tenant's colour and logo lead.",
+        "Signed-out pages that need a language switch on every width."
+      ],
+      "whenNotToUse": [
+        "A quiet, unbranded sign-in — use AuthLayout.",
+        "Authenticated pages inside a sidebar shell — use Page."
+      ],
+      "keyboard": [
+        "The layout adds no focus stop; Tab moves through the utilities, form controls and links."
+      ],
+      "tokens": [
+        "primary",
+        "primary-foreground",
+        "background",
+        "background-sunken",
+        "foreground-secondary"
+      ],
+      "related": [
+        "AuthLayout",
+        "TextField",
+        "Button"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/auth-split-layout/auth-split-layout.examples.tsx",
+      "examples": [
+        {
+          "name": "Sign in",
+          "description": "Brand panel with logo, tagline and small print; a utility (language switch) and links under the form.",
+          "code": "<AuthSplitLayout\n  title=\"Sign in\"\n  description=\"Welcome back.\"\n  brand={<img src={logoUrl} alt={tenant.name} />}\n  tagline={<p>Ship smarter.</p>}\n  brandFooter={`© ${year} ${tenant.name}`}\n  utilities={<LanguageSwitch />}\n  footer={<span>No account yet? <Link href=\"/signup\">Create account</Link></span>}\n>\n  <SignInForm />\n</AuthSplitLayout>"
+        },
+        {
+          "name": "Brand loading",
+          "description": "`brandTone=\"muted\"` keeps the panel's size on a quiet surface while the tenant's brand is unknown.",
+          "code": "<AuthSplitLayout title=\"Sign in\" brand={<Skeleton className=\"h-(--size-step-8) w-(--size-step-40)\" />} brandTone=\"muted\">…</AuthSplitLayout>"
+        },
+        {
+          "name": "Reading column",
+          "description": "`width=\"reading\"` widens the column for terms and other long text; the page scrolls while the panel stays in view.",
+          "code": "<AuthSplitLayout title=\"Terms and conditions\" brand={logo} width=\"reading\">{terms}</AuthSplitLayout>"
+        }
+      ],
+      "props": [
+        {
+          "name": "brand",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Logo or product/tenant mark. Shown in the brand panel on wide screens and in the top band on phones.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Page heading on the form side. The layout renders the page's single h1.",
+          "source": "kit"
+        },
+        {
+          "name": "brandFooter",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Small print at the bottom of the brand panel (copyright). Wide screens only.",
+          "source": "kit"
+        },
+        {
+          "name": "brandTone",
+          "type": "\"primary\" | \"muted\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "`primary` (default): the brand colour. `muted`: a quiet surface while the brand is unknown or loading.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One line under the heading that explains the current step.",
+          "source": "kit"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Links and small print under the form, centred (\"No account yet? Create account\", terms).",
+          "source": "kit"
+        },
+        {
+          "name": "notice",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A notice above everything on the form side (a preview or impersonation mode).",
+          "source": "kit"
+        },
+        {
+          "name": "tagline",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The panel's message (a tagline and a short paragraph). Wide screens only.",
+          "source": "kit"
+        },
+        {
+          "name": "utilities",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Utilities such as a language or theme switch. On phones they sit in the brand band next to\nthe logo; from `lg` they sit at the top of the form side. Rendered once per placement.",
+          "source": "kit"
+        },
+        {
+          "name": "width",
+          "type": "\"form\" | \"reading\"",
+          "required": false,
+          "default": "\"form\"",
+          "description": "`form` (default): a narrow form column. `reading`: a wider column for legal or long text.",
           "source": "kit"
         },
         {
@@ -5824,9 +5964,10 @@
       "category": "forms",
       "status": "stable",
       "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
-      "docs": "A text input with a filtered option list: type to narrow, arrows to move,\nEnter to pick. Same option rows as Select (check, semantic leading, description,\nsections) plus an empty state, and an async mode (`filter=\"none\"` +\n`onInputChange` + `isLoading`) for server-side search.\n\nUse to pick one record from a long or searchable list (clients, people,\nprojects). For short fixed lists use Select; for free text use TextField.",
+      "docs": "A text input with a filtered option list: type to narrow, arrows to move,\nEnter to pick. Same option rows as Select (check, semantic leading, description,\nsections) plus an empty state, and an async mode (`filter=\"none\"` +\n`onInputChange` + `isLoading`) for server-side search.\n\nUse to pick one record from a long or searchable list (clients, people,\nprojects). For short fixed lists use Select; for free text use TextField.\n`appearance=\"search\"` turns it into a lookup (address or record search):\nsearch icon, no chevron. For a query that filters a page, use SearchField.",
       "whenToUse": [
-        "Picking one record from a long or searchable list (clients, people, projects)."
+        "Picking one record from a long or searchable list (clients, people, projects).",
+        "Looking up an address or record as you type — `appearance=\"search\"`."
       ],
       "whenNotToUse": [
         "Short fixed lists — use Select.",
@@ -5858,6 +5999,14 @@
           "type": "text",
           "default": "Client"
         },
+        "appearance": {
+          "type": "select",
+          "options": [
+            "select",
+            "search"
+          ],
+          "default": "select"
+        },
         "loading": {
           "type": "boolean",
           "default": false
@@ -5882,6 +6031,11 @@
           "code": "<ComboBox label=\"Client\" filter=\"none\" items={results} inputValue={query}\n  onInputChange={setQuery} isLoading={isFetching} emptyState=\"No clients match\" />"
         },
         {
+          "name": "Search lookup",
+          "description": "`appearance=\"search\"`: a lookup with a leading search icon and no chevron (address or record search). The list opens as the person types.",
+          "code": "<ComboBox label=\"Address\" appearance=\"search\" filter=\"none\" items={suggestions}\n  inputValue={query} onInputChange={setQuery} isLoading={isFetching} onSelectionChange={pickAddress} />"
+        },
+        {
           "name": "Error",
           "description": "Shows error with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).",
           "code": "<ComboBox label=\"Owner\" items={people} isRequired errorMessage=\"Pick an owner.\" />"
@@ -5898,6 +6052,14 @@
           "type": "SelectItems",
           "required": true,
           "description": "Options and/or sections (same shape as Select).",
+          "source": "kit"
+        },
+        {
+          "name": "appearance",
+          "type": "\"select\" | \"search\"",
+          "required": false,
+          "default": "\"select\"",
+          "description": "`\"select\"` (default): a picker with a chevron that opens the full list.\n`\"search\"`: a lookup (address, record search) with a leading search icon\nand no chevron; the list opens as the person types. Pair with\n`filter=\"none\"` + `onInputChange` + `isLoading` for server-side results.",
           "source": "kit"
         },
         {
@@ -8447,7 +8609,8 @@
       "whenToUse": [
         "Admin lists, reports and dense tabular data.",
         "Sortable / paginated / selectable rows of records.",
-        "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter."
+        "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
+        "Lists that reload (paging, filters): pass loading with the last known total and give columns a `meta: { width }` (a size-scale step such as \"size-step-32\" or a fraction such as \"1/4\"; the table switches to a fixed layout), so the skeleton keeps the loaded column widths, footer and pagination and nothing jumps when the data arrives."
       ],
       "whenNotToUse": [
         "Work-item lists with inline property pickers — use ListView.",
@@ -8501,14 +8664,19 @@
           "code": "const helper = createDataTableColumnHelper<Person>();\nconst columns = helper.columns([\n  helper.accessor(\"name\", { header: \"Name\", enableSorting: true }),\n  helper.accessor(\"role\", { header: \"Role\" }),\n]);\n<DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} />"
         },
         {
+          "name": "Phone columns",
+          "description": "`columnHideBelow` leaves secondary columns out on narrow viewports (header, cells and skeletons), so apps do not swap column arrays by hand. Resize the viewport to see Email and Project leave below md and Location below lg.",
+          "code": "<DataTable aria-label=\"Team\" data={people} columns={columns}\n  columnHideBelow={{ email: \"md\", project: \"md\", location: \"lg\" }} />"
+        },
+        {
           "name": "Selectable",
           "description": "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
           "name": "Sticky totals, row presses and loading",
-          "description": "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
-          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} maxHeight=\"20rem\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+          "description": "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers; while loading, the footer row (as skeletons) and the pagination stay in place, inert, and skeleton cells follow firstColumnWidth, column meta.width / meta.minWidth and columnHideBelow.",
+          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} maxHeight=\"20rem\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={previousPage} columns={columns} manualPagination total={total} loading={isFetching} loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
           "name": "URL-controlled rows",
@@ -8556,6 +8724,13 @@
           "required": false,
           "default": "\"start\"",
           "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+          "source": "kit"
+        },
+        {
+          "name": "columnHideBelow",
+          "type": "Readonly<Partial<Record<string, DataTableBreakpoint>>>",
+          "required": false,
+          "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount.",
           "source": "kit"
         },
         {
@@ -8622,7 +8797,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Replace data with matching placeholder rows while content loads.",
+          "description": "Replace data with matching placeholder rows while content loads. The skeleton cells follow the\nloaded table's column widths (`firstColumnWidth`, column `meta.width` / `meta.minWidth`, `columnHideBelow`); the `footer`\nrow (as skeletons) and the pagination stay rendered, inert, so nothing jumps when the data arrives.\nKeep passing the last known `total` while loading so the page controls keep their size.",
           "source": "kit"
         },
         {
@@ -20478,7 +20653,15 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body.",
+          "description": "One line under the title. Standalone, it sits under the h1. Inside a\n`PageProvider` + `PageBar` shell the bar keeps one compact row, so the\nline renders at the top of the page body, directly under the bar's title\n(`data-slot=\"page-description\"`), at every width.",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The page's data is still loading: the title (the PageBar's title inside a\nshell) shows a skeleton and is announced as loading; count, accessory and\ndescription wait for the data. Actions stay. `title=\"\"` is fine meanwhile.",
           "source": "kit"
         },
         {
@@ -20787,6 +20970,13 @@
           "type": "number",
           "required": false,
           "description": "Numeric total shown by page title; provide it when users need the size of the associated set.",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "The page's data is still loading: the bar shows a title skeleton instead of the title, count and accessory.",
           "source": "kit"
         }
       ],
@@ -30796,6 +30986,111 @@
       "composedWith": "StatusIcon"
     },
     {
+      "slug": "step-indicator",
+      "component": "StepIndicator",
+      "category": "navigation",
+      "status": "beta",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
+      "docs": "Where a person is in a multi-step form (wizard): numbered steps in one\nhorizontal row — done (check), current (highlighted, `aria-current=\"step\"`)\nand next — joined by a connector. In a narrow container (below 32rem, e.g. a\nphone or a dialog) only the current step keeps its visible label, with a\n\"Step 2 of 4\" caption; the others stay named for screen readers.\n`onStepPress` lets done steps navigate back.\n\nUse above the body of a wizard page or dialog. Not for an agent's live work\nlog (use `WorkSteps`), an ordered value control (use `TierStepper`), the\npage's location (use `Breadcrumbs`) or sibling views (use `Tabs`).",
+      "whenToUse": [
+        "Multi-step forms and wizards (book a shipment, onboarding), above the step's body."
+      ],
+      "whenNotToUse": [
+        "An assistant's live work log — use WorkSteps.",
+        "An ordered value control — use TierStepper.",
+        "Where a page sits — use Breadcrumbs.",
+        "Sibling views — use Tabs."
+      ],
+      "keyboard": [
+        "Tab — move between done steps (with `onStepPress`)",
+        "Enter / Space — go back to that step"
+      ],
+      "tokens": [
+        "primary",
+        "primary-subtle",
+        "primary-text",
+        "border",
+        "foreground-tertiary",
+        "radius-pill"
+      ],
+      "related": [
+        "WorkSteps",
+        "Breadcrumbs",
+        "Tabs"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "currentStep": {
+          "type": "select",
+          "options": [
+            "addresses",
+            "parcels",
+            "carrier",
+            "review"
+          ],
+          "default": "parcels"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/step-indicator/step-indicator.examples.tsx",
+      "examples": [
+        {
+          "name": "States",
+          "description": "Done steps show a check, the current step is highlighted and next steps are muted.",
+          "code": "<StepIndicator steps={steps} currentStep=\"carrier\" />"
+        },
+        {
+          "name": "Back to a done step",
+          "description": "`onStepPress` makes done steps pressable so the person can go back and change them.",
+          "code": "<StepIndicator steps={steps} currentStep={step} onStepPress={setStep} />"
+        },
+        {
+          "name": "Narrow container",
+          "description": "Below 32rem only the current step keeps its label, with a Step 2 of 4 caption.",
+          "code": "<StepIndicator steps={steps} currentStep=\"parcels\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "currentStep",
+          "type": "string",
+          "required": true,
+          "description": "Id of the step the person is on.",
+          "source": "kit"
+        },
+        {
+          "name": "steps",
+          "type": "readonly StepIndicatorStep[]",
+          "required": true,
+          "description": "The wizard's steps, in order. Steps before `currentStep` are done, steps after it are next.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "\"Progress\"",
+          "description": "Accessible name of the indicator.",
+          "source": "kit"
+        },
+        {
+          "name": "onStepPress",
+          "type": "((id: string) => void)",
+          "required": false,
+          "description": "Makes done steps pressable, to go back and change them. Next steps never\nare: the wizard decides when the person may continue.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "submenu-trigger",
       "component": "SubmenuTrigger",
       "category": "overlays",
@@ -32123,6 +32418,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Helper text under the field (linked via aria-describedby).",
+          "source": "kit"
+        },
+        {
+          "name": "descriptionWhenInvalid",
+          "type": "\"hide\" | \"show\"",
+          "required": false,
+          "default": "\"hide\"",
+          "description": "`hide` (default): while the field is invalid the error message replaces the\ndescription, so help and error never stack. `show`: keep both rows (when the\ndescription is a rule the person needs to fix the error, e.g. password rules).",
           "source": "kit"
         },
         {

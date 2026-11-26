@@ -132,6 +132,7 @@ export const { meta, examples } = defineExamples(
       "Admin lists, reports and dense tabular data.",
       "Sortable / paginated / selectable rows of records.",
       "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
+      "Lists that reload (paging, filters): pass loading with the last known total and give columns a `meta: { width }` (a size-scale step such as \"size-step-32\" or a fraction such as \"1/4\"; the table switches to a fixed layout), so the skeleton keeps the loaded column widths, footer and pagination and nothing jumps when the data arrives.",
     ],
     whenNotToUse: [
       "Work-item lists with inline property pickers — use ListView.",
@@ -180,6 +181,13 @@ const columns = helper.columns([
 <DataTable aria-label="Team" data={people} columns={columns} pageSize={20} />`,
     },
     {
+      name: "Phone columns",
+      description: "`columnHideBelow` leaves secondary columns out on narrow viewports (header, cells and skeletons), so apps do not swap column arrays by hand. Resize the viewport to see Email and Project leave below md and Location below lg.",
+      render: () => <DataTable aria-label="Team members" data={PEOPLE} columns={columns} columnHideBelow={{ email: "md", project: "md", location: "lg" }} />,
+      code: `<DataTable aria-label="Team" data={people} columns={columns}
+  columnHideBelow={{ email: "md", project: "md", location: "lg" }} />`,
+    },
+    {
       name: "Selectable",
       description: "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
       render: () => <SelectableDemo />,
@@ -187,13 +195,13 @@ const columns = helper.columns([
     },
     {
       name: "Sticky totals, row presses and loading",
-      description: "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
+      description: "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers; while loading, the footer row (as skeletons) and the pagination stay in place, inert, and skeleton cells follow firstColumnWidth, column meta.width / meta.minWidth and columnHideBelow.",
       render: () => <div className="flex w-full max-w-sm flex-col gap-4">
         <PressTotalsDemo />
         <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />
         <DataTable aria-label="Empty people" data={[]} columns={previewColumns} emptyState={<EmptyState icon={Users} title="No people found" />} />
       </div>,
-      code: '<DataTable aria-label="Entries" data={entries} columns={columns} maxHeight="20rem" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
+      code: '<DataTable aria-label="Entries" data={entries} columns={columns} maxHeight="20rem" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={previousPage} columns={columns} manualPagination total={total} loading={isFetching} loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
     },
     {
       name: "URL-controlled rows",

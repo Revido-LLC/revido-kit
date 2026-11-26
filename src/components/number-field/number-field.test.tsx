@@ -54,4 +54,9 @@ describe("NumberField", () => {
     expect(screen.getByText("Per hour")).toBeInTheDocument();
     expect(screen.getByText("Required")).toBeInTheDocument();
   });
+
+  it("hides the description while invalid so help and error never stack", () => {
+    render(<NumberField label="Rate" description="Per hour" isInvalid errorMessage="Required" />);
+    expect(screen.getByText("Per hour")).toHaveClass("group-data-[invalid]/field:hidden");
+  });
 });

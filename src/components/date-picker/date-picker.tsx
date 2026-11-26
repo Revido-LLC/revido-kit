@@ -37,9 +37,10 @@ import {
 } from "../field/field";
 import { formatDisplayDate, type DisplayFormat } from "./format-display-date";
 
+// Segments carry no inline padding: separators sit tight against the digits ("dd-mm-jjjj", not "dd - mm - jjjj").
 const segmentClassName = cn(
-  "rounded-sm px-0.5 tabular-nums text-foreground outline-none caret-transparent",
-  "type-literal:px-0 type-literal:text-foreground-tertiary",
+  "rounded-sm tabular-nums text-foreground outline-none caret-transparent",
+  "type-literal:text-foreground-tertiary",
   "placeholder-shown:text-foreground-tertiary",
   "focus:bg-primary focus:text-primary-foreground",
   "disabled:text-foreground-quaternary",

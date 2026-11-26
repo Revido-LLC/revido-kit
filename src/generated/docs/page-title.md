@@ -34,6 +34,7 @@ renders nothing — for record pages whose body shows its own record heading
 | `accessoryPlacement` | `"below" \| "inline"` | `"below"` | Keep title and accessory on one row, including in compact page bars. |
 | `ancestors` | `{ label: string; href?: string; }[]` |  | Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). |
 | `count` | `number` |  | Numeric total shown by page title; provide it when users need the size of the associated set. |
+| `isLoading` | `boolean` |  | The page's data is still loading: the bar shows a title skeleton instead of the title, count and accessory. |
 
 See [Page](/design/components/page.md) for the complete composition.
 
@@ -115,6 +116,10 @@ Usage fragment · Supply the application values shown below.
         "additionalProperties": false
       },
       "description": "Replaces the route-derived ancestors in the bar (real names instead of ids or slugs)."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "description": "The page's data is still loading: the bar shows a title skeleton instead of the title, count and accessory."
     }
   },
   "additionalProperties": false,

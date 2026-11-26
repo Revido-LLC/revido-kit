@@ -10,6 +10,7 @@ import * as attachmentCardExamples from "../components/attachment/attachment-car
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
 import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
+import * as authSplitLayoutExamples from "../components/auth-split-layout/auth-split-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
 import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
@@ -118,6 +119,7 @@ import * as stackedBarChartExamples from "../components/stacked-bar-chart/stacke
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
+import * as stepIndicatorExamples from "../components/step-indicator/step-indicator.examples";
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tableExamples from "../components/table/table.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
@@ -154,6 +156,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "attachment-list": subcomponentExamples(attachmentChipExamples.meta, attachmentChipExamples.examples, "AttachmentList"),
   "attachment-preview": attachmentPreviewExamples,
   "auth-layout": authLayoutExamples,
+  "auth-split-layout": authSplitLayoutExamples,
   "avatar": avatarExamples,
   "avatar-image": subcomponentExamples(avatarExamples.meta, avatarExamples.examples, "AvatarImage"),
   "avatar-fallback": subcomponentExamples(avatarExamples.meta, avatarExamples.examples, "AvatarFallback"),
@@ -387,6 +390,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
   "status-label": subcomponentExamples(statusIconExamples.meta, statusIconExamples.examples, "StatusLabel"),
+  "step-indicator": stepIndicatorExamples,
   "switch": switchExamples,
   "table": tableExamples,
   "table-header": subcomponentExamples(tableExamples.meta, tableExamples.examples, "TableHeader"),

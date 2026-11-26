@@ -277,6 +277,7 @@ plus **Clear filters**.
 - [SidebarToggle](/design/components/sidebar-toggle.md): Collapse to the icon rail / expand to full width.
 - [SidebarTrigger](/design/components/sidebar-trigger.md): Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
+- [StepIndicator](/design/components/step-indicator.md) [beta]: Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.
 - [Tab](/design/components/tab.md): One segment.
 - [TabList](/design/components/tab-list.md): The track holding the `Tab`s.
 - [TabPanel](/design/components/tab-panel.md): Content for the `Tab` with the same `id`.
@@ -285,6 +286,7 @@ plus **Clear filters**.
 ### Layout
 
 - [AuthLayout](/design/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
+- [AuthSplitLayout](/design/components/auth-split-layout.md) [beta]: Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones.
 - [Card](/design/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
 - [CardAction](/design/components/card-action.md): Top-right slot in a CardHeader for a button or menu.
 - [CardContent](/design/components/card-content.md): Main body of a Card.

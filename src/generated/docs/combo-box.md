@@ -14,10 +14,13 @@ sections) plus an empty state, and an async mode (`filter="none"` +
 
 Use to pick one record from a long or searchable list (clients, people,
 projects). For short fixed lists use Select; for free text use TextField.
+`appearance="search"` turns it into a lookup (address or record search):
+search icon, no chevron. For a query that filters a page, use SearchField.
 
 ## When to use
 
 - Picking one record from a long or searchable list (clients, people, projects).
+- Looking up an address or record as you type — `appearance="search"`.
 
 ## When not to use
 
@@ -37,6 +40,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` (required) | `SelectItems` |  | Options and/or sections (same shape as Select). |
+| `appearance` | `"select" \| "search"` | `"select"` | `"select"` (default): a picker with a chevron that opens the full list. `"search"`: a lookup (address, record search) with a leading search icon and no chevron; the list opens as the person types. Pair with `filter="none"` + `onInputChange` + `isLoading` for server-side results. |
 | `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
@@ -86,6 +90,17 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <ComboBox label="Client" filter="none" items={results} inputValue={query}
   onInputChange={setQuery} isLoading={isFetching} emptyState="No clients match" />
+```
+
+### Search lookup
+
+`appearance="search"`: a lookup with a leading search icon and no chevron (address or record search). The list opens as the person types.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ComboBox label="Address" appearance="search" filter="none" items={suggestions}
+  inputValue={query} onInputChange={setQuery} isLoading={isFetching} onSelectionChange={pickAddress} />
 ```
 
 ### Error
@@ -318,6 +333,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "appearance": {
+      "type": "string",
+      "enum": [
+        "select",
+        "search"
+      ],
+      "description": "`\"select\"` (default): a picker with a chevron that opens the full list.\n`\"search\"`: a lookup (address, record search) with a leading search icon\nand no chevron; the list opens as the person types. Pair with\n`filter=\"none\"` + `onInputChange` + `isLoading` for server-side results.",
+      "default": "select"
     },
     "label": {
       "x-kit": "node",

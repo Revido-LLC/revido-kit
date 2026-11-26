@@ -22,6 +22,7 @@ export {
   type AddressFormat,
   type AddressFormatOptions,
   type AddressIssue,
+  type AddressLinesOptions,
   type AddressStateValue,
   type AddressSubdivision,
   type AddressValue,

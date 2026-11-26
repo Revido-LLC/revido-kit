@@ -52,6 +52,12 @@
       "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels."
     },
     {
+      "name": "auth-split-layout",
+      "type": "registry:ui",
+      "title": "AuthSplitLayout",
+      "description": "Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones."
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -1430,6 +1436,12 @@
       "type": "registry:ui",
       "title": "StatusLabel",
       "description": "Status icon + status name — the standard way to show a work item's status."
+    },
+    {
+      "name": "step-indicator",
+      "type": "registry:ui",
+      "title": "StepIndicator",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
     },
     {
       "name": "submenu-trigger",

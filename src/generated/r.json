@@ -54,6 +54,12 @@
         "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels."
       },
       {
+        "name": "auth-split-layout",
+        "type": "registry:ui",
+        "title": "AuthSplitLayout",
+        "description": "Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones."
+      },
+      {
         "name": "avatar",
         "type": "registry:ui",
         "title": "Avatar",
@@ -1434,6 +1440,12 @@
         "description": "Status icon + status name — the standard way to show a work item's status."
       },
       {
+        "name": "step-indicator",
+        "type": "registry:ui",
+        "title": "StepIndicator",
+        "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+      },
+      {
         "name": "submenu-trigger",
         "type": "registry:ui",
         "title": "SubmenuTrigger",
@@ -1843,6 +1855,34 @@
         "status": "beta",
         "docs": "/design/components/auth-layout",
         "import": "import { AuthLayout } from \"@revido/kit\";"
+      }
+    },
+    "auth-split-layout": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "auth-split-layout",
+      "type": "registry:ui",
+      "title": "AuthSplitLayout",
+      "description": "Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "auth-layout",
+        "text-field",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/auth-split-layout.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/auth-split-layout\nimport { AuthSplitLayout, Link } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AuthSplitLayout\n      title=\"Sign in\"\n      description=\"Welcome back.\"\n      brand={<img src={logoUrl} alt={tenant.name} />}\n      tagline={<p>Ship smarter.</p>}\n      brandFooter={`© ${year} ${tenant.name}`}\n      utilities={<LanguageSwitch />}\n      footer={<span>No account yet? <Link href=\"/signup\">Create account</Link></span>}\n    >\n      <SignInForm />\n    </AuthSplitLayout>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/auth-split-layout",
+        "import": "import { AuthSplitLayout } from \"@revido/kit\";"
       }
     },
     "avatar": {
@@ -8389,6 +8429,34 @@
         "status": "stable",
         "docs": "/design/components/status-label",
         "import": "import { StatusLabel } from \"@revido/kit\";"
+      }
+    },
+    "step-indicator": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "step-indicator",
+      "type": "registry:ui",
+      "title": "StepIndicator",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "work-steps",
+        "breadcrumbs",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "components/step-indicator.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/step-indicator\nimport { StepIndicator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StepIndicator steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "beta",
+        "docs": "/design/components/step-indicator",
+        "import": "import { StepIndicator } from \"@revido/kit\";"
       }
     },
     "submenu-trigger": {

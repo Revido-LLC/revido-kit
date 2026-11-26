@@ -10,6 +10,7 @@ import * as attachmentCardExamples from "../components/attachment/attachment-car
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
 import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
+import * as authSplitLayoutExamples from "../components/auth-split-layout/auth-split-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
 import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
@@ -155,6 +156,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "attachment-list": subcomponentExamples(attachmentChipExamples.meta, attachmentChipExamples.examples, "AttachmentList"),
   "attachment-preview": attachmentPreviewExamples,
   "auth-layout": authLayoutExamples,
+  "auth-split-layout": authSplitLayoutExamples,
   "avatar": avatarExamples,
   "avatar-image": subcomponentExamples(avatarExamples.meta, avatarExamples.examples, "AvatarImage"),
   "avatar-fallback": subcomponentExamples(avatarExamples.meta, avatarExamples.examples, "AvatarFallback"),

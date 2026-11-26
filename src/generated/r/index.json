@@ -52,6 +52,12 @@
       "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels."
     },
     {
+      "name": "auth-split-layout",
+      "type": "registry:ui",
+      "title": "AuthSplitLayout",
+      "description": "Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones."
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",

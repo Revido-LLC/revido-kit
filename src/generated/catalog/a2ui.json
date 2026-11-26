@@ -1254,6 +1254,78 @@
       ],
       "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels."
     },
+    "AuthSplitLayout": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "Page heading on the form side. The layout renders the page's single h1."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One line under the heading that explains the current step."
+        },
+        "brand": {
+          "x-kit": "node",
+          "description": "Logo or product/tenant mark. Shown in the brand panel on wide screens and in the top band on phones."
+        },
+        "tagline": {
+          "x-kit": "node",
+          "description": "The panel's message (a tagline and a short paragraph). Wide screens only."
+        },
+        "brandFooter": {
+          "x-kit": "node",
+          "description": "Small print at the bottom of the brand panel (copyright). Wide screens only."
+        },
+        "utilities": {
+          "x-kit": "node",
+          "description": "Utilities such as a language or theme switch. On phones they sit in the brand band next to\nthe logo; from `lg` they sit at the top of the form side. Rendered once per placement."
+        },
+        "notice": {
+          "x-kit": "node",
+          "description": "A notice above everything on the form side (a preview or impersonation mode)."
+        },
+        "footer": {
+          "x-kit": "node",
+          "description": "Links and small print under the form, centred (\"No account yet? Create account\", terms)."
+        },
+        "brandTone": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "muted"
+          ],
+          "description": "`primary` (default): the brand colour. `muted`: a quiet surface while the brand is unknown or loading.",
+          "default": "primary"
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "form",
+            "reading"
+          ],
+          "description": "`form` (default): a narrow form column. `reading`: a wider column for legal or long text.",
+          "default": "form"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title",
+        "brand"
+      ],
+      "description": "Branded split sign-in frame: a brand panel (logo, tagline, small print) beside the form; a top band with the logo and utilities on phones."
+    },
     "Avatar": {
       "type": "object",
       "properties": {

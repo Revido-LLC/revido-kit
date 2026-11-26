@@ -10,6 +10,7 @@
 - **AttachmentList — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
 - **AttachmentPreview — documented:** No valid candidate tree: Prop item is not a literal or binding.
 - **AuthLayout — documented:** No valid candidate tree: Prop header is not a literal or binding.; Element WorkspaceChooser is outside the Kit catalog.
+- **AuthSplitLayout — documented:** No valid candidate tree: Prop brand is not a literal or binding.
 - **Avatar — composable:** No declared agent action or target adapter.
 - **AvatarFallback — composable:** No declared agent action or target adapter.
 - **AvatarGroup — composable:** No declared agent action or target adapter.

@@ -538,3 +538,43 @@ describe("DataTable", () => {
     });
   });
 });
+
+describe("DataTable columnHideBelow", () => {
+  const stubViewport = (width: number) => vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: width >= Number(/min-width: (\d+)px/.exec(query)?.[1] ?? 0),
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  afterEach(() => vi.unstubAllGlobals());
+  type Shipment = { id: string; reference: string; carrier: string; weight: string };
+  const shipmentHelper = createDataTableColumnHelper<Shipment>();
+  const shipmentColumns = shipmentHelper.columns([
+    shipmentHelper.accessor("reference", { header: "Reference" }),
+    shipmentHelper.accessor("carrier", { header: "Carrier" }),
+    shipmentHelper.accessor("weight", { header: "Weight" }),
+  ]);
+  const shipments: Shipment[] = [{ id: "s1", reference: "BUZ-1", carrier: "DHL", weight: "2 kg" }];
+  const footer = [{ content: "Total", colSpan: 2 }, { content: "2 kg" }];
+
+  it("leaves columns out below their breakpoint and clamps footer spans", () => {
+    stubViewport(375);
+    render(<DataTable aria-label="Shipments" data={shipments} columns={shipmentColumns} columnHideBelow={{ carrier: "sm", weight: "md" }} footer={footer} />);
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Reference"]);
+    expect(screen.queryByText("DHL")).toBeNull();
+    const footerCells = document.querySelectorAll('[data-slot="data-table-footer"] td');
+    expect(footerCells).toHaveLength(1);
+    expect(footerCells[0]).toHaveTextContent("Total");
+  });
+
+  it("shows each column from its breakpoint up", () => {
+    stubViewport(700);
+    const { unmount } = render(<DataTable aria-label="Shipments" data={shipments} columns={shipmentColumns} columnHideBelow={{ carrier: "sm", weight: "md" }} />);
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Reference", "Carrier"]);
+    unmount();
+    stubViewport(1280);
+    render(<DataTable aria-label="Shipments" data={shipments} columns={shipmentColumns} columnHideBelow={{ carrier: "sm", weight: "md" }} footer={footer} />);
+    expect(screen.getAllByRole("columnheader")).toHaveLength(3);
+    expect(document.querySelectorAll('[data-slot="data-table-footer"] td')).toHaveLength(2);
+  });
+});

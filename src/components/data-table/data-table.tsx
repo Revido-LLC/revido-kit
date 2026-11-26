@@ -32,6 +32,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { rowState, tableStyle } from "../../lib/surface-styles";
+import { useMediaQuery } from "../../lib/use-media-query";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
 import { Skeleton } from "../skeleton/skeleton";
@@ -73,6 +74,15 @@ export interface DataTableFooterCell {
 
 /** Horizontal alignment of a column's header, cells and footer cells. "end" is for numbers and amounts. */
 export type DataTableAlign = "start" | "end";
+
+/** Viewport breakpoint below which a column is left out (Tailwind's sm 640px, md 768px, lg 1024px). */
+export type DataTableBreakpoint = "sm" | "md" | "lg";
+
+const BREAKPOINT_QUERIES: Record<DataTableBreakpoint, string> = {
+  sm: "(min-width: 640px)",
+  md: "(min-width: 768px)",
+  lg: "(min-width: 1024px)",
+};
 
 /** Column helper typed to Kit DataTable features — use for `columns` defs. */
 export function createDataTableColumnHelper<TData extends RowData>() {
@@ -133,6 +143,14 @@ export interface DataTableProps<TData extends { id: string }> {
    * @default "start"
    */
   columnAlign?: Readonly<Partial<Record<string, DataTableAlign>>>;
+  /**
+   * Phone mode per column id: leave the column out of the grid (header, cells, loading
+   * skeletons) while the viewport is narrower than the breakpoint, e.g.
+   * `{ carrier: "sm", createdAt: "md" }`. Keep the first column and the record's name visible.
+   * Footer cells are clamped to the visible columns. Before hydration (server render) the
+   * viewport is treated as narrow, so hidden-below columns appear after mount.
+   */
+  columnHideBelow?: Readonly<Partial<Record<string, DataTableBreakpoint>>>;
   /**
    * Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.
    * Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.
@@ -203,6 +221,16 @@ function rowStateToKeys(selection: RowSelectionState | undefined, keyFor: (id: s
  */
 function footerCells(cells: readonly DataTableFooterCell[], columnCount: number): DataTableFooterCell[] {
   const covered = cells.reduce((sum, cell) => sum + (cell.colSpan ?? 1), 0);
+  if (covered > columnCount) {
+    // Columns hidden by `columnHideBelow`: shrink spans from the end so the row still covers exactly the visible columns.
+    let remaining = columnCount;
+    return cells.flatMap((cell) => {
+      if (remaining <= 0) return [];
+      const span = Math.min(cell.colSpan ?? 1, remaining);
+      remaining -= span;
+      return [{ ...cell, colSpan: span === 1 && cell.colSpan === undefined ? undefined : span }];
+    });
+  }
   if (!cells.length || covered >= columnCount) return [...cells];
   const last = cells[cells.length - 1]!;
   return [...cells.slice(0, -1), { ...last, colSpan: (last.colSpan ?? 1) + columnCount - covered }];
@@ -266,6 +294,7 @@ export function DataTable<TData extends { id: string }>({
   stickyBottomRowId,
   stickyFooter: stickyFooterProp,
   columnAlign,
+  columnHideBelow,
   maxHeight,
   scrollClassName,
   firstColumnWidth,
@@ -360,8 +389,19 @@ export function DataTable<TData extends { id: string }>({
   );
 
   const rows = table.getRowModel().rows;
-  const headerGroup = table.getHeaderGroups()[0];
-  const columnIds = [...(selectable ? [undefined] : []), ...(headerGroup?.headers.map((header) => header.column.id) ?? [])];
+  const fromSm = useMediaQuery(BREAKPOINT_QUERIES.sm);
+  const fromMd = useMediaQuery(BREAKPOINT_QUERIES.md);
+  const fromLg = useMediaQuery(BREAKPOINT_QUERIES.lg);
+  const reached: Record<DataTableBreakpoint, boolean> = { sm: fromSm, md: fromMd, lg: fromLg };
+  const isColumnVisible = (id: string) => {
+    const breakpoint = columnHideBelow?.[id];
+    return breakpoint === undefined || reached[breakpoint];
+  };
+  const allHeaders = table.getHeaderGroups()[0]?.headers ?? [];
+  const visibleHeaders = allHeaders.filter((header) => isColumnVisible(header.column.id));
+  const headerGroup = { headers: visibleHeaders.length ? visibleHeaders : allHeaders.slice(0, 1) };
+  const visibleColumnIds = new Set(headerGroup.headers.map((header) => header.column.id));
+  const columnIds = [...(selectable ? [undefined] : []), ...headerGroup.headers.map((header) => header.column.id)];
   const stickyHeader = stickyHeaderProp ?? maxHeight !== undefined;
   const stickyFooter = stickyFooterProp ?? maxHeight !== undefined;
   const footerRow = footer && !loading ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
@@ -519,7 +559,7 @@ export function DataTable<TData extends { id: string }>({
                     </AriaCheckbox>
                   </Cell>
                 ) : null}
-                {row.getAllCells().map((cell, index) => {
+                {row.getAllCells().filter((cell) => visibleColumnIds.has(cell.column.id)).map((cell, index) => {
                   const value = cell.getValue();
                   const truncate = index === 0 && Boolean(width);
                   return (

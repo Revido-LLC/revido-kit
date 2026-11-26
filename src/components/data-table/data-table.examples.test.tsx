@@ -19,6 +19,7 @@ describe("DataTable examples", () => {
     expect(examples.map(({ name }) => name)).toEqual([
       "Literal rows and columns",
       "Sortable + paginated",
+      "Phone columns",
       "Selectable",
       "Sticky totals, row presses and loading",
       "URL-controlled rows",

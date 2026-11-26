@@ -180,6 +180,13 @@ const columns = helper.columns([
 <DataTable aria-label="Team" data={people} columns={columns} pageSize={20} />`,
     },
     {
+      name: "Phone columns",
+      description: "`columnHideBelow` leaves secondary columns out on narrow viewports (header, cells and skeletons), so apps do not swap column arrays by hand. Resize the viewport to see Email and Project leave below md and Location below lg.",
+      render: () => <DataTable aria-label="Team members" data={PEOPLE} columns={columns} columnHideBelow={{ email: "md", project: "md", location: "lg" }} />,
+      code: `<DataTable aria-label="Team" data={people} columns={columns}
+  columnHideBelow={{ email: "md", project: "md", location: "lg" }} />`,
+    },
+    {
       name: "Selectable",
       description: "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
       render: () => <SelectableDemo />,

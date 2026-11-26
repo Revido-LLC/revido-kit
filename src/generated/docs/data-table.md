@@ -33,6 +33,7 @@
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
+| `columnHideBelow` | `Readonly<Partial<Record<string, DataTableBreakpoint>>>` |  | Phone mode per column id: leave the column out of the grid (header, cells, loading skeletons) while the viewport is narrower than the breakpoint, e.g. `{ carrier: "sm", createdAt: "md" }`. Keep the first column and the record's name visible. Footer cells are clamped to the visible columns. Before hydration (server render) the viewport is treated as narrow, so hidden-below columns appear after mount. |
 | `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
@@ -93,6 +94,17 @@ const columns = helper.columns([
   helper.accessor("role", { header: "Role" }),
 ]);
 <DataTable aria-label="Team" data={people} columns={columns} pageSize={20} />
+```
+
+### Phone columns
+
+`columnHideBelow` leaves secondary columns out on narrow viewports (header, cells and skeletons), so apps do not swap column arrays by hand. Resize the viewport to see Email and Project leave below md and Location below lg.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Team" data={people} columns={columns}
+  columnHideBelow={{ email: "md", project: "md", location: "lg" }} />
 ```
 
 ### Selectable
@@ -389,6 +401,19 @@ const columns = helper.columns([
       },
       "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
       "default": "start"
+    },
+    "columnHideBelow": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
     },
     "maxHeight": {
       "anyOf": [

@@ -31,6 +31,7 @@ owns the label and error rendering.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
+| `descriptionWhenInvalid` | `"hide" \| "show"` | `"hide"` | `hide` (default): while the field is invalid the error message replaces the description, so help and error never stack. `show`: keep both rows (when the description is a rule the person needs to fix the error, e.g. password rules). |
 | `errorMessage` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` |  | Shown when the field is invalid; defaults to the browser/validator message. |
 | `inputClassName` | `string` |  | Classes for the input/textarea element (className styles the wrapper). |
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
@@ -173,6 +174,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "descriptionWhenInvalid": {
+      "type": "string",
+      "enum": [
+        "hide",
+        "show"
+      ],
+      "description": "`hide` (default): while the field is invalid the error message replaces the\ndescription, so help and error never stack. `show`: keep both rows (when the\ndescription is a rule the person needs to fix the error, e.g. password rules).",
+      "default": "hide"
     },
     "id": {
       "type": "string"

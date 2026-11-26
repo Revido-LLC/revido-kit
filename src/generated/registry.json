@@ -8523,6 +8523,11 @@
           "code": "const helper = createDataTableColumnHelper<Person>();\nconst columns = helper.columns([\n  helper.accessor(\"name\", { header: \"Name\", enableSorting: true }),\n  helper.accessor(\"role\", { header: \"Role\" }),\n]);\n<DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} />"
         },
         {
+          "name": "Phone columns",
+          "description": "`columnHideBelow` leaves secondary columns out on narrow viewports (header, cells and skeletons), so apps do not swap column arrays by hand. Resize the viewport to see Email and Project leave below md and Location below lg.",
+          "code": "<DataTable aria-label=\"Team\" data={people} columns={columns}\n  columnHideBelow={{ email: \"md\", project: \"md\", location: \"lg\" }} />"
+        },
+        {
           "name": "Selectable",
           "description": "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
@@ -8578,6 +8583,13 @@
           "required": false,
           "default": "\"start\"",
           "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+          "source": "kit"
+        },
+        {
+          "name": "columnHideBelow",
+          "type": "Readonly<Partial<Record<string, DataTableBreakpoint>>>",
+          "required": false,
+          "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount.",
           "source": "kit"
         },
         {
@@ -32265,6 +32277,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Helper text under the field (linked via aria-describedby).",
+          "source": "kit"
+        },
+        {
+          "name": "descriptionWhenInvalid",
+          "type": "\"hide\" | \"show\"",
+          "required": false,
+          "default": "\"hide\"",
+          "description": "`hide` (default): while the field is invalid the error message replaces the\ndescription, so help and error never stack. `show`: keep both rows (when the\ndescription is a rule the person needs to fix the error, e.g. password rules).",
           "source": "kit"
         },
         {

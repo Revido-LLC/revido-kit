@@ -5978,6 +5978,19 @@
           "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
           "default": "start"
         },
+        "columnHideBelow": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
+        },
         "maxHeight": {
           "anyOf": [
             {
@@ -25272,6 +25285,15 @@
           ],
           "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "descriptionWhenInvalid": {
+          "type": "string",
+          "enum": [
+            "hide",
+            "show"
+          ],
+          "description": "`hide` (default): while the field is invalid the error message replaces the\ndescription, so help and error never stack. `show`: keep both rows (when the\ndescription is a rule the person needs to fix the error, e.g. password rules).",
+          "default": "hide"
         },
         "id": {
           "type": "string"

@@ -10,3 +10,5 @@ Close generic gaps found in a product design review:
 - `ComboBox` `appearance="search"`: a lookup (address or record search) with a leading search icon and no chevron button. Default `appearance="select"` is unchanged.
 - `SidebarGroup`: the heading now sits 6px above its items (was 18px); the rail keeps 12px around its rule.
 - `DatePicker` / `DateRangePicker`: segments have no inline padding, so separators sit tight against the digits (`dd-mm-jjjj`, not `dd - mm - jjjj`).
+- `DataTable` `columnHideBelow` (per column id, `"sm" | "md" | "lg"`): leaves a column out of the grid below that viewport width (header, cells, loading skeletons); footer spans are clamped to the visible columns. Apps no longer swap column arrays for phones. New type `DataTableBreakpoint`.
+- Fields: while a field is invalid its error now replaces the description instead of stacking under it (every Kit field using the shared field help, and `TextField`). `TextField` `descriptionWhenInvalid="show"` keeps both rows.

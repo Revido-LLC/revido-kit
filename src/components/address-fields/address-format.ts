@@ -147,6 +147,17 @@ export interface AddressFormatOptions {
   stateList?: boolean;
 }
 
+/** Options for `formatAddressLines`: the form options plus how the printed lines look. */
+export interface AddressLinesOptions extends AddressFormatOptions {
+  /**
+   * `postal` (default) upper-cases the city where the country's postal format does ("3511 AB UTRECHT").
+   * `asEntered` keeps the city as the person typed it ("3511 AB Utrecht") for on-screen summaries;
+   * other upper-case parts (postcode, state) are unchanged.
+   * @default "postal"
+   */
+  cityCase?: "postal" | "asEntered";
+}
+
 /** Countries whose forms ask for the house number in its own field (Kit convention; carriers there expect it). */
 export const HOUSE_NUMBER_COUNTRIES: readonly AddressCountry[] = ["NL", "BE", "LU", "DE", "AT", "CH", "DK", "PL", "CZ", "SK"];
 /** Countries that also ask for a house number addition (NL toevoeging, BE bus). */
@@ -397,13 +408,15 @@ export function normalizeAddress(value: AddressValue, options: AddressFormatOpti
 
 /**
  * The address as printed lines in the country's order (no recipient or company lines), with the
- * parts Google marks as upper-case upper-cased. Empty parts and lines are skipped.
+ * parts Google marks as upper-case upper-cased (`cityCase: "asEntered"` keeps the city as typed).
+ * Empty parts and lines are skipped.
  */
-export function formatAddressLines(value: AddressValue, options: AddressFormatOptions = {}): string[] {
+export function formatAddressLines(value: AddressValue, options: AddressLinesOptions = {}): string[] {
   const code = upper(value.country);
   const data = dataFor(code);
   const fmt = data?.fmt ?? ADDRESS_DEFAULTS.fmt;
-  const uppers = data?.upper ?? ADDRESS_DEFAULTS.upper;
+  const allUppers = data?.upper ?? ADDRESS_DEFAULTS.upper;
+  const uppers = options.cityCase === "asEntered" ? allUppers.replace("C", "") : allUppers;
   const format = addressFormatFor(code, options);
   const part = (token: string, text: string | undefined) => {
     const trimmed = (text ?? "").trim();

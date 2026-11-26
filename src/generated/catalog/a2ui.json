@@ -6104,7 +6104,7 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Replace data with matching placeholder rows while content loads.",
+          "description": "Replace data with matching placeholder rows while content loads. The skeleton cells follow the\nloaded table's column widths (`firstColumnWidth`, column `meta.width` / `meta.minWidth`, `columnHideBelow`); the `footer`\nrow (as skeletons) and the pagination stay rendered, inert, so nothing jumps when the data arrives.\nKeep passing the last known `total` while loading so the page controls keep their size.",
           "default": false
         },
         "loadingRows": {

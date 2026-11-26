@@ -12,6 +12,7 @@
 - Admin lists, reports and dense tabular data.
 - Sortable / paginated / selectable rows of records.
 - Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
+- Lists that reload (paging, filters): pass loading with the last known total and give columns a `meta: { width }` (a size-scale step such as "size-step-32" or a fraction such as "1/4"; the table switches to a fixed layout), so the skeleton keeps the loaded column widths, footer and pagination and nothing jumps when the data arrives.
 
 ## When not to use
 
@@ -42,7 +43,7 @@
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
 | `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
-| `loading` | `boolean` | `false` | Replace data with matching placeholder rows while content loads. |
+| `loading` | `boolean` | `false` | Replace data with matching placeholder rows while content loads. The skeleton cells follow the loaded table's column widths (`firstColumnWidth`, column `meta.width` / `meta.minWidth`, `columnHideBelow`); the `footer` row (as skeletons) and the pagination stay rendered, inert, so nothing jumps when the data arrives. Keep passing the last known `total` while loading so the page controls keep their size. |
 | `loadingRows` | `number` | `5` | Placeholder row count while loading. |
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
@@ -119,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Sticky totals, row presses and loading
 
-Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
+Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers; while loading, the footer row (as skeletons) and the pagination stay in place, inert, and skeleton cells follow firstColumnWidth, column meta.width / meta.minWidth and columnHideBelow.
 
 Usage fragment · Supply the application values shown below.
 
@@ -127,7 +128,7 @@ Usage fragment · Supply the application values shown below.
 <DataTable aria-label="Entries" data={entries} columns={columns} maxHeight="20rem" stickyFirstColumn hidePagination
   columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
   onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
-<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
+<DataTable aria-label="Team" data={previousPage} columns={columns} manualPagination total={total} loading={isFetching} loadingRows={5} />
 <DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />
 ```
 
@@ -456,7 +457,7 @@ const columns = helper.columns([
     },
     "loading": {
       "type": "boolean",
-      "description": "Replace data with matching placeholder rows while content loads.",
+      "description": "Replace data with matching placeholder rows while content loads. The skeleton cells follow the\nloaded table's column widths (`firstColumnWidth`, column `meta.width` / `meta.minWidth`, `columnHideBelow`); the `footer`\nrow (as skeletons) and the pagination stay rendered, inert, so nothing jumps when the data arrives.\nKeep passing the last known `total` while loading so the page controls keep their size.",
       "default": false
     },
     "loadingRows": {

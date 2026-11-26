@@ -11,12 +11,14 @@ import {
   useTable,
   type ColumnDef,
   type PaginationState,
+  type CellData,
   type RowData,
+  type TableFeatures,
   type RowSelectionState,
   type SortingState,
 } from "@tanstack/react-table";
 import { ChevronDown, ChevronUp, ChevronsUpDown } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import {
   Button as AriaButton,
   Cell,
@@ -77,6 +79,33 @@ export type DataTableAlign = "start" | "end";
 
 /** Viewport breakpoint below which a column is left out (Tailwind's sm 640px, md 768px, lg 1024px). */
 export type DataTableBreakpoint = "sm" | "md" | "lg";
+/** Kit size-scale steps offered for column widths (`size-step-24` is 6rem). */
+export type DataTableSizeStep = 8 | 10 | 12 | 14 | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 | 52 | 56 | 60 | 64 | 72 | 80 | 96 | 120 | 128 | 136 | 144 | 160 | 192;
+/** A column width: a Kit size-scale step or a fraction of the table width. */
+export type DataTableColumnWidth = `size-step-${DataTableSizeStep}` | "1/2" | "1/3" | "2/3" | "1/4" | "3/4" | "1/5" | "2/5" | "3/5" | "1/6" | "5/6" | "1/12";
+/** Sizing a column def can carry in `meta`; read by DataTable for the header, cells and loading skeletons. */
+export interface DataTableColumnMeta {
+  /**
+   * Fixed column width. When any column sets it the table switches to a fixed layout
+   * (`table-layout: fixed`), so the widths hold across pages, sorting and the loading skeleton;
+   * columns without a width share the rest. Long content in a sized column truncates or wraps.
+   */
+  width?: DataTableColumnWidth;
+  /** Minimum column width (auto layout only: ignored once any column sets `width`). */
+  minWidth?: DataTableColumnWidth;
+}
+
+declare module "@tanstack/react-table" {
+  interface ColumnMeta<in out TFeatures extends TableFeatures, in out TData extends RowData, TValue extends CellData = CellData> extends DataTableColumnMeta {}
+}
+
+/** CSS length for a column width token. */
+function columnWidthCss(width: DataTableColumnWidth | undefined): string | undefined {
+  if (!width) return undefined;
+  if (!width.includes("/")) return `var(--${width})`;
+  const [numerator, denominator] = width.split("/").map(Number);
+  return `${Number(((numerator! * 100) / denominator!).toFixed(4))}%`;
+}
 
 const BREAKPOINT_QUERIES: Record<DataTableBreakpoint, string> = {
   sm: "(min-width: 640px)",
@@ -163,7 +192,12 @@ export interface DataTableProps<TData extends { id: string }> {
   firstColumnWidth?: `${number}rem` | `var(--${string})`;
   /** Empty placeholder when `data` is empty. */
   emptyState?: ReactNode;
-  /** Replace data with matching placeholder rows while content loads. */
+  /**
+   * Replace data with matching placeholder rows while content loads. The skeleton cells follow the
+   * loaded table's column widths (`firstColumnWidth`, column `meta.width` / `meta.minWidth`, `columnHideBelow`); the `footer`
+   * row (as skeletons) and the pagination stay rendered, inert, so nothing jumps when the data arrives.
+   * Keep passing the last known `total` while loading so the page controls keep their size.
+   */
   loading?: boolean;
   /** Placeholder row count while loading. @default 5 */
   loadingRows?: number;
@@ -341,13 +375,6 @@ export function DataTable<TData extends { id: string }>({
     pageSize: effectivePageSize,
     pageIndex: Math.max(0, Math.min(pagination.pageIndex, Math.max(0, Math.ceil(totalRows / effectivePageSize) - 1))),
   };
-  const width = firstColumnWidth ?? (stickyFirstColumn ? "14rem" : undefined);
-  const firstColumnStyle = {
-    insetInlineStart: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
-    width,
-    minWidth: width,
-    maxWidth: width,
-  };
   const selectionStyle = stickyFirstColumn
     ? { insetInlineStart: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
     : undefined;
@@ -402,9 +429,28 @@ export function DataTable<TData extends { id: string }>({
   const headerGroup = { headers: visibleHeaders.length ? visibleHeaders : allHeaders.slice(0, 1) };
   const visibleColumnIds = new Set(headerGroup.headers.map((header) => header.column.id));
   const columnIds = [...(selectable ? [undefined] : []), ...headerGroup.headers.map((header) => header.column.id)];
+  const metaOf = (id: string) => allHeaders.find((header) => header.column.id === id)?.column.columnDef.meta;
+  const fixedLayout = allHeaders.some((header) => header.column.columnDef.meta?.width);
+  const firstColumnMeta = headerGroup.headers[0]?.column.columnDef.meta;
+  const width = firstColumnWidth ?? columnWidthCss(firstColumnMeta?.width) ?? (stickyFirstColumn ? "14rem" : undefined);
+  const firstColumnStyle = {
+    insetInlineStart: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
+    width,
+    minWidth: width,
+    maxWidth: width,
+  };
+  /** One sizing rule for the header, the loaded cells and the loading skeletons of a column. */
+  const columnStyle = (id: string, index: number): CSSProperties | undefined => {
+    const minWidth = fixedLayout ? undefined : columnWidthCss(metaOf(id)?.minWidth);
+    if (index === 0) return minWidth && !width ? { ...firstColumnStyle, minWidth } : firstColumnStyle;
+    const fixed = columnWidthCss(metaOf(id)?.width);
+    if (fixed) return { width: fixed, minWidth: fixed, maxWidth: fixed };
+    return minWidth ? { minWidth } : undefined;
+  };
+  const hasFixedWidth = (id: string, index: number) => Boolean(index === 0 ? width : metaOf(id)?.width) || (!fixedLayout && Boolean(metaOf(id)?.minWidth));
   const stickyHeader = stickyHeaderProp ?? maxHeight !== undefined;
   const stickyFooter = stickyFooterProp ?? maxHeight !== undefined;
-  const footerRow = footer && !loading ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
+  const footerRow = footer ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
 
   return (
     <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
@@ -437,7 +483,8 @@ export function DataTable<TData extends { id: string }>({
                 }
               : undefined
           }
-          className="w-full border-separate border-spacing-0 bg-background text-body"
+          data-layout={fixedLayout ? "fixed" : undefined}
+          className={cn("w-full border-separate border-spacing-0 bg-background text-body", fixedLayout && "table-fixed")}
         >
           <TableHeader className={tableStyle.header}>
             {selectable ? (
@@ -473,7 +520,7 @@ export function DataTable<TData extends { id: string }>({
                   id={columnKey(header.id)}
                   isRowHeader={index === 0}
                   allowsSorting={canSort}
-                  style={index === 0 ? firstColumnStyle : undefined}
+                  style={columnStyle(header.column.id, index)}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
                     "h-row border-b border-border px-3 text-start whitespace-nowrap", tableStyle.header,
@@ -509,10 +556,11 @@ export function DataTable<TData extends { id: string }>({
           </TableHeader>
           <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
             {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={rowHeight} textValue={t("Loading")} isDisabled>
-              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
+              {selectable ? <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
+                const fixed = hasFixedWidth(header.column.id, cellIndex);
+                return <Cell key={header.id} data-column={header.column.id} style={columnStyle(header.column.id, cellIndex)} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full", !fixed && "min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
@@ -565,7 +613,7 @@ export function DataTable<TData extends { id: string }>({
                   return (
                     <Cell
                       key={cell.id}
-                      style={index === 0 ? firstColumnStyle : undefined}
+                      style={columnStyle(cell.column.id, index)}
                       data-sticky-shadow={(index === 0 && showShadow) || undefined}
                       className={cn(
                         "border-b border-border-subtle px-3 text-foreground",
@@ -606,12 +654,12 @@ export function DataTable<TData extends { id: string }>({
                   insetInlineStart !== undefined && "z-sticky-corner",
                   edgeOfPinnedColumns && showShadow && stickyShadowClassName,
                 )}
-              >{cell.content}</Cell>)}
+              >{loading ? <Skeleton className={cn("h-(--size-step-3-5) w-full", align === "end" && "inline-block w-2/3")} /> : cell.content}</Cell>)}
             </Row>
           </TableFooter> : null}
         </Table>
       </div>
-      {!hidePagination && !loading ? <Pagination
+      {!hidePagination ? <Pagination
         total={totalRows}
         page={currentPagination.pageIndex + 1}
         pageSize={effectivePageSize}
@@ -620,6 +668,8 @@ export function DataTable<TData extends { id: string }>({
         selectedCount={selectedCount}
         onClearSelection={() => changeSelection({})}
         onPaginationChange={({ page, pageSize: nextSize }) => changePagination({ pageIndex: page - 1, pageSize: nextSize })}
+        inert={loading || undefined}
+        data-loading={loading || undefined}
         className="px-3"
       /> : null}
     </div>

@@ -578,3 +578,80 @@ describe("DataTable columnHideBelow", () => {
     expect(document.querySelectorAll('[data-slot="data-table-footer"] td')).toHaveLength(2);
   });
 });
+
+describe("DataTable loading keeps the loaded frame", () => {
+  const stubViewport = (width: number) => vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: width >= Number(/min-width: (\d+)px/.exec(query)?.[1] ?? 0),
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  afterEach(() => vi.unstubAllGlobals());
+  type Shipment = { id: string; reference: string; carrier: string; weight: string };
+  const shipmentHelper = createDataTableColumnHelper<Shipment>();
+  const shipmentColumns = shipmentHelper.columns([
+    shipmentHelper.accessor("reference", { header: "Reference" }),
+    shipmentHelper.accessor("carrier", { header: "Carrier" }),
+    shipmentHelper.accessor("weight", { header: "Weight" }),
+  ]);
+  const shipments: Shipment[] = Array.from({ length: 4 }, (_, index) => ({ id: `s${index}`, reference: `BUZ-${index}`, carrier: "DHL", weight: "2 kg" }));
+  const footer = [{ content: "Total", colSpan: 2 }, { content: "8 kg" }];
+
+  it("keeps the footer row (as skeletons) and the pagination, inert, while loading", () => {
+    const view = render(<DataTable aria-label="Shipments" data={shipments} columns={shipmentColumns} pageSize={2} footer={footer} />);
+    expect(screen.getByRole("navigation")).toBeInTheDocument();
+    view.rerender(<DataTable aria-label="Shipments" data={shipments} columns={shipmentColumns} pageSize={2} footer={footer} loading loadingRows={2} />);
+    const footerCells = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
+    expect(footerCells).toHaveLength(2);
+    expect(footerCells[0]).toHaveAttribute("colspan", "2");
+    footerCells.forEach((cell) => expect(cell.querySelector('[data-slot="skeleton"]')).not.toBeNull());
+    expect(screen.queryByText("Total")).toBeNull();
+    const pagination = screen.getByRole("navigation", { hidden: true }).closest("[data-loading]");
+    expect(pagination).toHaveAttribute("inert");
+    expect(screen.queryByText("BUZ-0")).toBeNull();
+  });
+
+  it("sizes skeleton cells per column like the loaded cells and follows columnHideBelow", () => {
+    stubViewport(700);
+    const sized = shipmentHelper.columns([
+      shipmentHelper.accessor("reference", { header: "Reference" }),
+      shipmentHelper.accessor("carrier", { header: "Carrier", meta: { width: "size-step-32" } }),
+      shipmentHelper.accessor("weight", { header: "Weight", meta: { width: "1/4" } }),
+    ]);
+    const props = { "aria-label": "Shipments", data: shipments, columns: sized, selectable: true, firstColumnWidth: "12rem", columnHideBelow: { weight: "md" } } as const;
+    const view = render(<DataTable {...props} />);
+    expect(screen.getByRole("grid")).toHaveClass("table-fixed");
+    const loaded = [...view.container.querySelectorAll("tbody tr")[0]!.querySelectorAll("td, th")].map((cell) => (cell as HTMLElement).style.width);
+    const headers = screen.getAllByRole("columnheader").map((header) => header.style.width);
+    view.rerender(<DataTable {...props} loading loadingRows={1} />);
+    expect(screen.getByRole("grid")).toHaveClass("table-fixed");
+    const skeletonCells = [...view.container.querySelectorAll('[data-slot="data-table-loading-row"] td')] as HTMLElement[];
+    expect(skeletonCells.map((cell) => cell.style.width)).toEqual(loaded);
+    expect(skeletonCells.map((cell) => cell.style.width)).toEqual(headers);
+    expect(skeletonCells.map((cell) => cell.style.width)).toEqual(["", "12rem", "var(--size-step-32)"]);
+    expect(skeletonCells[0]).toHaveClass("w-(--size-step-10)");
+    // A fixed width owns the size; only auto columns keep the skeleton's minimum width.
+    expect(skeletonCells[2]!.firstElementChild).not.toHaveClass("min-w-(--size-step-16)");
+  });
+
+  it("applies fractions and minWidth from the column def, and stays auto layout without widths", () => {
+    stubViewport(1280);
+    const fractions = shipmentHelper.columns([
+      shipmentHelper.accessor("reference", { header: "Reference", meta: { width: "1/2" } }),
+      shipmentHelper.accessor("carrier", { header: "Carrier" }),
+      shipmentHelper.accessor("weight", { header: "Weight", meta: { width: "size-step-24" } }),
+    ]);
+    const view = render(<DataTable aria-label="Shipments" data={shipments} columns={fractions} />);
+    expect(screen.getAllByRole("columnheader").map((header) => header.style.width)).toEqual(["50%", "", "var(--size-step-24)"]);
+    view.rerender(<DataTable aria-label="Shipments" data={shipments} columns={shipmentHelper.columns([
+      shipmentHelper.accessor("reference", { header: "Reference" }),
+      shipmentHelper.accessor("carrier", { header: "Carrier", meta: { minWidth: "size-step-40" } }),
+    ])} loading loadingRows={1} />);
+    expect(screen.getByRole("grid")).not.toHaveClass("table-fixed");
+    expect(screen.getByRole("columnheader", { name: "Carrier" })).toHaveStyle({ minWidth: "var(--size-step-40)" });
+    expect(view.container.querySelectorAll('[data-slot="data-table-loading-row"] td')[1]).toHaveStyle({ minWidth: "var(--size-step-40)" });
+    view.rerender(<DataTable aria-label="Shipments" data={shipments} columns={shipmentColumns} loading loadingRows={1} />);
+    expect(screen.getByRole("grid")).not.toHaveClass("table-fixed");
+    expect(view.container.querySelectorAll('[data-slot="data-table-loading-row"] td')[1]!.firstElementChild).toHaveClass("min-w-(--size-step-16)");
+  });
+});

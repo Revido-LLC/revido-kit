@@ -7,6 +7,7 @@ import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
+import { Icon } from "../icon/icon";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
@@ -20,15 +21,17 @@ function isDevelopment(): boolean {
 }
 
 /**
- * A button whose only content is one element (an icon, an avatar, a spinner) and that names itself with `aria-label` is
- * icon-only. Icon-only buttons centre their content and drop the horizontal padding whatever width or `justify-*` a
+ * A button whose only content is one icon element and that names itself with `aria-label` is icon-only. Icon-only buttons centre their content and drop the horizontal padding whatever width or `justify-*` a
  * caller forces on them, so a button made narrower than a label's padding can never render its icon off-centre.
  */
 function isIconOnlyContent(children: ReactNode): boolean {
   const nodes = Children.toArray(children);
-  const carriesText = (node: ReactNode): boolean =>
-    typeof node === "string" ? node.trim() !== "" : typeof node === "number" || (isValidElement<{ children?: ReactNode }>(node) && Children.toArray(node.props.children).some(carriesText));
-  return nodes.length === 1 && isValidElement(nodes[0]) && !carriesText(nodes[0]);
+  const node = nodes[0];
+  if (nodes.length !== 1 || !isValidElement<{ children?: ReactNode }>(node) || node.props.children != null) return false;
+  // An icon: a bare <svg>, the Kit Icon, or an icon-library component (a forwardRef/memo object such as a Lucide icon).
+  // Any other component may render text, so it is never assumed to be an icon.
+  const type = node.type as unknown;
+  return type === "svg" || type === Icon || (typeof type === "object" && type !== null && Boolean((type as { displayName?: string }).displayName));
 }
 
 const warnedIconOnly = new Set<string>();

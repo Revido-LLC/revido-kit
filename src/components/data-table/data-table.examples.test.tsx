@@ -17,6 +17,8 @@ describe("DataTable examples", () => {
 
   it("publishes the documented examples", () => {
     expect(examples.map(({ name }) => name)).toEqual([
+      "Business columns",
+      "Elevated appearance",
       "Literal rows and columns",
       "Sortable + paginated",
       "Phone columns",

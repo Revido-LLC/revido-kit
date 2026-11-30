@@ -3,6 +3,7 @@
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -22,7 +23,8 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { isInFloatingOverlay, ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { PEEK_SWITCH_ATTRIBUTE, useOutsidePressDismiss, type PeekInteractOutsideEvent } from "../../lib/use-outside-press";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
 import {
@@ -80,8 +82,14 @@ export interface SheetProps {
    * (resize + cookie width + Enter expand).
    */
   modal?: boolean;
-  /** Close on a click outside (backdrop). Default true when modal, false when not. */
+  /**
+   * Close when a press outside the sheet ends (the backdrop when modal, the page beside it when not). A non-modal sheet
+   * ignores presses on its own menus, selects and dialogs, on controls marked `data-peek-switch`, and drags. Set `false`
+   * for a sheet holding unsaved work, or guard with `onInteractOutside`. @default true
+   */
   isDismissable?: boolean;
+  /** Called before an outside press closes the sheet; `event.preventDefault()` keeps it open (dirty form, confirm step). */
+  onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   /** Disable closing with Escape. */
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
@@ -109,6 +117,14 @@ export interface SheetProps {
  * a `DialogTrigger` or control with `isOpen`. Not for short
  * decisions (use `Dialog`/`AlertDialog`).
  */
+/** The modal Sheet's outside press reaches us as an element only: a guard sees a synthetic event for it. */
+function outsideGuardPrevents(guard: SheetProps["onInteractOutside"], target: Element): boolean {
+  if (!guard) return false;
+  let prevented = false;
+  guard({ target, pointerType: "mouse", originalEvent: undefined as unknown as PointerEvent, get defaultPrevented() { return prevented; }, preventDefault: () => { prevented = true; } });
+  return prevented;
+}
+
 const markModal = (element: HTMLElement | null) => element?.setAttribute("aria-modal", "true");
 
 export function Sheet({
@@ -117,6 +133,7 @@ export function Sheet({
   size = "md",
   modal = true,
   isDismissable,
+  onInteractOutside,
   isKeyboardDismissDisabled = false,
   isOpen,
   defaultOpen,
@@ -170,7 +187,8 @@ export function Sheet({
     return (
       <NonModalSheet
         state={state}
-        isDismissable={isDismissable ?? false}
+        isDismissable={isDismissable ?? true}
+        onInteractOutside={onInteractOutside}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
       >
         {(ref) => (
@@ -205,7 +223,7 @@ export function Sheet({
           onOpenChange={state.setOpen}
           isDismissable={isDismissable ?? true}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
-          shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
+          shouldCloseOnInteractOutside={(element) => shouldCloseModalOnInteractOutside(element) && !outsideGuardPrevents(onInteractOutside, element)}
           data-slot="sheet-overlay"
           className="pointer-events-auto fixed inset-0 z-modal bg-overlay"
           // motion-exception: mounts after interaction
@@ -268,19 +286,26 @@ function NonModalSheet({
   state,
   isDismissable,
   isKeyboardDismissDisabled,
+  onInteractOutside,
   children,
 }: {
   state: OverlayState;
   isDismissable: boolean;
   isKeyboardDismissDisabled: boolean;
+  onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   children: (ref: RefObject<HTMLDivElement | null>) => ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const pageRootsRef = useRef<ReadonlySet<Element>>(new Set());
   const [mounted, setMounted] = useState(false);
   const { isOpen, close } = state;
   const { getContainer } = useUNSAFE_PortalContext();
 
   useEffect(() => setMounted(true), []);
+  // Children of <body> when the sheet opened: the page. Anything added later is an overlay above it.
+  useLayoutEffect(() => {
+    if (isOpen) pageRootsRef.current = new Set(Array.from(document.body.children).filter((child) => child !== ref.current && !ref.current?.contains(child)));
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -288,21 +313,10 @@ function NonModalSheet({
       if (event.key !== "Escape" || isKeyboardDismissDisabled) return;
       if (ref.current?.contains(event.target as Node)) close();
     }
-    function onPointerDown(event: PointerEvent) {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      // Portaled pickers mount under <body>; don't treat them as outside.
-      if (isInFloatingOverlay(target)) return;
-      if (document.body.style.pointerEvents === "none") return;
-      if (ref.current && !ref.current.contains(target)) close();
-    }
     document.addEventListener("keydown", onKeyDown);
-    if (isDismissable) document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [isOpen, close, isDismissable, isKeyboardDismissDisabled]);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, close, isKeyboardDismissDisabled]);
+  useOutsidePressDismiss({ isOpen, enabled: isDismissable, panelRef: ref, pageRootsRef, onDismiss: close, onInteractOutside });
 
   if (!mounted) return null;
   return createPortal(

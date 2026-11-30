@@ -99,3 +99,18 @@ export function inertCoveredControls(panel: HTMLElement, made: Set<Element>, pag
 export function reachablePageControls(panel: HTMLElement, pageRoots: ReadonlySet<Element>): HTMLElement[] {
   return getTabbables(document.body).filter((element) => !panel.contains(element) && !element.contains(panel) && !isOverlayAbovePeek(element, panel, pageRoots));
 }
+
+/** Layers a Peek's own controls open: dialogs, popovers, menus and lists, inside the panel or portaled to <body>. */
+const LAYER = '[role="dialog"], [role="alertdialog"], [aria-modal="true"], [data-react-aria-top-layer], [role="listbox"], [role="menu"], [data-slot="popover"], [data-slot="popover-content"], [data-radix-popper-content-wrapper]';
+
+/**
+ * Is a layer open that owns the next outside press: a select, combobox or menu of the Peek (expanded popup trigger, or
+ * an open list inside the panel) or a dialog, popover or menu portaled to <body> since the Peek opened? Disclosures,
+ * tooltips and toasts do not count. That press closes the layer first and the Peek stays.
+ */
+export function hasOpenLayer(panel: HTMLElement, pageRoots: ReadonlySet<Element>): boolean {
+  if (panel.querySelector('[aria-expanded="true"][aria-haspopup], [role="combobox"][aria-expanded="true"]')) return true;
+  // The panel's own dialog is the Peek itself; a layer inside it is a nested one.
+  if (Array.from(panel.querySelectorAll(LAYER)).some((layer) => layer.getAttribute("role") !== "dialog" || layer.parentElement?.closest('[role="dialog"]'))) return true;
+  return Array.from(document.body.children).some((child) => child !== panel && !pageRoots.has(child) && (child.matches(LAYER) || child.querySelector(LAYER) !== null));
+}

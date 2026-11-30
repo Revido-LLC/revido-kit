@@ -159,8 +159,47 @@ describe("Sheet", () => {
           </Sheet>
         </Motion>,
       );
-      fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }));
+      const outside = screen.getByRole("button", { name: "Outside" });
+      fireEvent.pointerDown(outside);
+      fireEvent.pointerUp(outside);
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    });
+
+    it("is dismissable by default, and isDismissable={false} keeps it open", async () => {
+      const first = render(
+        <Motion>
+          <button type="button">Outside</button>
+          <Sheet modal={false} defaultOpen aria-label="Peek">Peek</Sheet>
+        </Motion>,
+      );
+      fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }));
+      fireEvent.pointerUp(screen.getByRole("button", { name: "Outside" }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      first.unmount();
+      render(
+        <Motion>
+          <button type="button">Outside</button>
+          <Sheet modal={false} isDismissable={false} defaultOpen aria-label="Peek 2">Peek</Sheet>
+        </Motion>,
+      );
+      fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }));
+      fireEvent.pointerUp(screen.getByRole("button", { name: "Outside" }));
+      expect(screen.getByRole("dialog", { name: "Peek 2" })).toBeInTheDocument();
+    });
+
+    it("lets onInteractOutside keep a non-modal sheet open", () => {
+      const onInteractOutside = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+      render(
+        <Motion>
+          <button type="button">Outside</button>
+          <Sheet modal={false} defaultOpen aria-label="Peek" onInteractOutside={onInteractOutside}>Peek</Sheet>
+        </Motion>,
+      );
+      const outside = screen.getByRole("button", { name: "Outside" });
+      fireEvent.pointerDown(outside);
+      fireEvent.pointerUp(outside);
+      expect(onInteractOutside).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("dialog", { name: "Peek" })).toBeInTheDocument();
     });
 
     it("stays open when the outside target is a portaled listbox", async () => {

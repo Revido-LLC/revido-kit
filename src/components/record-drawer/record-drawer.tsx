@@ -5,7 +5,7 @@ import { surfaceTier } from "../../lib/surface-styles";
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { useShortcut } from "../kbd/use-shortcut";
-import { Peek } from "../peek/peek";
+import { Peek, type PeekInteractOutsideEvent } from "../peek/peek";
 import { RecordHeader } from "./record-header";
 import { RecordSectionPlacementContext } from "./record-section";
 import { PropertyRailContext } from "../property/property-field";
@@ -75,6 +75,14 @@ export interface RecordDrawerProps {
   rail?: ReactNode;
   /** Actions or summary below the record content; use it when the drawer needs a persistent footer. */
   footer?: ReactNode;
+  /**
+   * Pressing outside the drawer closes it, like Escape and the close button: through the same leave guard, so unsaved
+   * `useRecordEdits` changes still ask "Discard changes?" first. Set `false` for a drawer that holds other unsaved work.
+   * See `Peek` for what does not count as outside. @default true
+   */
+  dismissOnOutsidePress?: boolean;
+  /** Called before an outside press closes the drawer; `event.preventDefault()` keeps it open (dirty custom form, confirm step). */
+  onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   /** Accessible name for the record drawer; provide it when the control needs a clear label. */
   "aria-label"?: string;
 }
@@ -102,7 +110,7 @@ function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; 
  * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
  * Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
  */
-export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
+export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, dismissOnOutsidePress, onInteractOutside, "aria-label": ariaLabel }: RecordDrawerProps) {
   const t = useKitMessages();
   const edits = usePendingEdits();
   const flush = edits.flush;
@@ -204,7 +212,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
     </div>
   );
   return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}>
-    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} aria-label={ariaLabel ?? (typeof title === "string" ? title : t("Record"))} widthCookie={`kit-record-${recordType}-width`} size={size} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
+    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} dismissOnOutsidePress={dismissOnOutsidePress} onInteractOutside={onInteractOutside} aria-label={ariaLabel ?? (typeof title === "string" ? title : t("Record"))} widthCookie={`kit-record-${recordType}-width`} size={size} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
     <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? t("Action in progress") : t("Discard changes?")} description={leavePrompt?.submitting ? t("The action is still running. Leaving this record will not cancel it.") : t("Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again.")} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? t("Leave anyway") : t("Discard")} cancelLabel={t("Keep editing")} onConfirm={async () => {
       if (!leavePrompt) return;
       keepLeavePrompt.current = false;

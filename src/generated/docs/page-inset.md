@@ -29,7 +29,7 @@ Never use it as a direct child of a Page — the page already has the padding.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the page inset; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [Page](/design/components/page.md) for the complete composition.
 
@@ -78,7 +78,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

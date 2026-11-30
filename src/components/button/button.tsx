@@ -14,6 +14,11 @@ import { Tooltip } from "../tooltip/tooltip";
 // The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`.
 declare const process: { env: { NODE_ENV?: string } };
 
+/** Development only. Bundlers replace `process.env.NODE_ENV`; a browser without a bundler has no `process`, so the read is guarded. */
+function isDevelopment(): boolean {
+  try { return process.env.NODE_ENV !== "production"; } catch { return false; }
+}
+
 /**
  * A button whose only content is one element (an icon, an avatar, a spinner) and that names itself with `aria-label` is
  * icon-only. Icon-only buttons centre their content and drop the horizontal padding whatever width or `justify-*` a
@@ -28,7 +33,7 @@ function isIconOnlyContent(children: ReactNode): boolean {
 
 const warnedIconOnly = new Set<string>();
 function warnTextSizeIconOnly(size: string) {
-  if (typeof process === "undefined" || process.env.NODE_ENV === "production" || warnedIconOnly.has(size)) return;
+  if (!isDevelopment() || warnedIconOnly.has(size)) return;
   warnedIconOnly.add(size);
   console.warn(`Button: an icon-only button should use size="icon-xs", "icon-sm", "icon" or "icon-lg", not size="${size}". It is centred and squared for you, but the icon sizes are the supported way to make an icon button.`);
 }

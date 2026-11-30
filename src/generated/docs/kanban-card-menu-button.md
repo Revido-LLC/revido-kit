@@ -39,7 +39,7 @@ The "⋯" button (or another icon via `children`). Pass `onClick` (it never bubb
 | `reloadDocument` | `boolean` |  | With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating, unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a button. It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab; `download` (true, or a file name) downloads the target. |
 | `shape` | `"pill" \| "control"` |  | Pill by default. Use control to align shape with form and toolbar controls. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
 
@@ -133,7 +133,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -213,10 +213,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `onPress` — Event handlers are not settable; use component events/actions.
 - `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart` — Event handlers are not settable; use component events/actions.
 - `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd` — Event handlers are not settable; use component events/actions.

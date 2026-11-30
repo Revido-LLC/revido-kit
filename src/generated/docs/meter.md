@@ -31,7 +31,7 @@
 |---|---|---|---|
 | `label` (required) | `string` |  | Accessible name for the meter; provide it when the control needs a clear label. |
 | `value` (required) | `number` |  | Controlled value displayed by the meter; provide it when the application owns the current value. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `details` | `ReactNode` |  | Secondary details displayed by meter; provide them when the main text needs more context. |
 | `markers` | `readonly MeterMark[]` |  | Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. |
 | `max` | `number` | `100` | Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to the largest of target, value, segment total and markers, so progress past the target never throws. An explicit max still throws on overflow. |
@@ -253,7 +253,7 @@ Usage fragment · Supply the application values shown below.
       "default": false
     },
     "valueFormat": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Formats every number in the tooltip, legend and accessible text."
     },
     "remainderLabel": {
@@ -267,7 +267,7 @@ Usage fragment · Supply the application values shown below.
       "default": "projected"
     },
     "valueOfLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
     },
     "valueText": {
@@ -357,7 +357,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -393,7 +393,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
-- `valueOfLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `valueFormat` — Function/render prop: needs application code.
+- `valueOfLabel` — Function/render prop: needs application code.

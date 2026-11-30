@@ -55,7 +55,7 @@ and tooltip; open options keep their usual labels and selection behavior.
 | `options` (required) | `(Option \| OptionSection)[]` |  | Each option's leading is its value visual, shared by the closed chip and list. |
 | `value` (required) | `string \| string[] \| null` |  | Selected id or null in single mode; string[] in multiple mode. Selected ids in display order; the chip shows the first value and +N overflow. |
 | `allowNone` | `boolean` | `false` | Offer a neutral None choice. Clearing returns null (single) or [] (multiple). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `disabledReason` | `string` |  | Tooltip and accessible explanation while disabled. |
 | `icon` | `ReactNode` |  | Property icon: empty chip fallback and field label. A selected option uses only its own leading. |
 | `isDisabled` | `boolean` | `false` | Block changes while keeping the explanation focusable. |
@@ -903,7 +903,7 @@ export default function CompactControls() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "selectionMode": {
       "anyOf": [
@@ -1350,4 +1350,4 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handlers are not settable; use component events/actions.

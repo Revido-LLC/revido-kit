@@ -34,7 +34,7 @@ Actions should be real links or buttons supplied in the surrounding layout.
 | `size` | `"compact" \| "standard"` | `"standard"` | Compact is useful in metric grids; standard gives details more breathing room. |
 | `status` | `ReactNode` |  | A Badge or another concise status indicator, when explicitly known. |
 | `subtitle` | `ReactNode` |  | Secondary line beneath the title in project card; provide it when a project needs context. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -135,7 +135,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -155,4 +155,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.

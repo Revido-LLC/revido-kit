@@ -23,9 +23,8 @@
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | The one trailing control this priority applies to. |
-| `className` | `string` |  | Extra classes for the wrapper; it is `display: contents` until its priority hides it. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `priority` | `PageBarPriority` | `"always"` | `always` (default) never hides; `high` hides below 22rem of bar width (320px phones); `low` below 40rem (phones, small tablets). |
+| `children` (required) | `ReactNode` |  | The one trailing control. |
+| `priority` | `PageBarPriority` | `"always"` | `always` never hides; `high` hides below 22rem of bar width; `low` below 40rem. |
 
 See [Page](/design/components/page.md) for the complete composition.
 
@@ -78,16 +77,12 @@ Usage fragment · Supply the application values shown below.
         "high",
         "low"
       ],
-      "description": "`always` (default) never hides; `high` hides below 22rem of bar width (320px phones); `low` below 40rem (phones, small tablets).",
+      "description": "`always` never hides; `high` hides below 22rem of bar width; `low` below 40rem.",
       "default": "always"
-    },
-    "className": {
-      "type": "string",
-      "description": "Extra classes for the wrapper; it is `display: contents` until its priority hides it. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",
-      "description": "The one trailing control this priority applies to."
+      "description": "The one trailing control."
     }
   },
   "additionalProperties": false,

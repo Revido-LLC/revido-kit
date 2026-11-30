@@ -31,7 +31,7 @@ Numbered source marker with a read-only preview and a source-open action.
 | `onOpen` (required) | `(number: number) => void` |  | Handle open from the citation marker; provide it when the application needs to respond to that interaction. |
 | `passage` (required) | `string` |  | Quoted source passage in citation marker; provide it so readers can inspect the citation. |
 | `title` (required) | `string` |  | Visible title of the citation marker; provide it when the item needs a named heading. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `locator` | `string` |  | Optional source location included in the accessible name. |
 
 ## Examples
@@ -88,7 +88,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -119,4 +119,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handlers are not settable; use component events/actions.

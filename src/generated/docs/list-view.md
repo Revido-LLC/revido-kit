@@ -35,7 +35,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | Content rendered inside the list view; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
@@ -140,7 +140,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "children": {
       "anyOf": [
@@ -148,7 +148,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
       "description": "Content rendered inside the list view; provide it when composing its body or slots."
@@ -231,9 +231,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `children` — Function/render prop: needs application code.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onSelectionChange` — Event handlers are not settable; use component events/actions.

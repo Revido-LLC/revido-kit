@@ -31,7 +31,7 @@ section open, so nested pages stay one click away.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Nested items (28px rows, 14px icons), shown indented under the header when expanded. |
 | `label` (required) | `string` |  | Accessible name for the sidebar section; provide it when the control needs a clear label. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` | Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes. |
 | `expanded` | `boolean` |  | Controlled expanded state. |
 | `icon` | `ReactNode` |  | Icon shown by sidebar section; choose it when the item needs a recognizable visual cue. |
@@ -111,7 +111,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -141,4 +141,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable; use component events/actions.

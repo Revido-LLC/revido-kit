@@ -85,6 +85,29 @@ function InvoicesDemo({ appearance = "default", width }: { appearance?: "default
   );
 }
 
+type Wide = { id: string; number: string; client: string; amount: number; [key: `c${number}`]: string | number };
+const WIDE: Wide[] = Array.from({ length: 300 }, (_, row) => ({
+  id: `w${row}`, number: `INV-${String(row + 1).padStart(4, "0")}`, client: `Client number ${row + 1}`, amount: (row + 1) * 1234,
+  ...Object.fromEntries(Array.from({ length: 9 }, (_, index) => [`c${index}`, `Value ${index + 1} · row ${row + 1}`])),
+}));
+const wideHelper = createDataTableColumnHelper<Wide>();
+const wideColumns = wideHelper.columns([
+  wideHelper.identifier("number", { header: "Number", pin: "start" }),
+  wideHelper.stack("client", { header: "Client", minWidth: "size-step-48" }),
+  ...Array.from({ length: 9 }, (_, index) => wideHelper.accessor(`c${index}` as never, { header: `Field ${index + 1}`, meta: { priority: index > 5 ? 3 : undefined } } as never)),
+  wideHelper.money("amount", { header: "Total", currency: "EUR" }),
+  wideHelper.actions({ pin: "end", actions: (row) => [{ id: "download", label: `Download ${row.number}`, icon: Download }] }),
+]);
+
+type Line = { id: string; item: string; qty: number; price: number };
+const LINES: Line[] = Array.from({ length: 40 }, (_, index) => ({ id: `l${index}`, item: `Line item ${index + 1}`, qty: (index % 5) + 1, price: 25000 + index * 1500 }));
+const lineHelper = createDataTableColumnHelper<Line>();
+const lineColumns = lineHelper.columns([
+  lineHelper.stack("item", { header: "Item" }),
+  lineHelper.number("qty", { header: "Qty" }),
+  lineHelper.money("price", { header: "Price", currency: "EUR", minorUnits: true }),
+]);
+
 function SelectableDemo() {
   const [selection, setSelection] = useState<Record<string, true>>({});
   return (
@@ -214,6 +237,33 @@ const columns = helper.columns([
   }),
 ]);
 <DataTable aria-label="Invoices" data={invoices} columns={columns} appearance="elevated" hidePagination />`,
+    },
+    {
+      name: "Sticky header and pinned columns",
+      description: "A wide invoices table of 300 rows in its own scroll area (height): the header stays pinned with an elevation that appears only once the body scrolls under it; Number is pinned to the start and Actions to the end, with an edge shadow only while content is scrolled under them. Pinned columns stack with measured offsets and mirror in right-to-left pages; hidden columns take no part. What works with what: height/maxHeight with the pinned header, pinned columns (meta.pin or the preset pin option), the selection column (pins with them), the footer (pins below, its cells over pinned columns pin too), columnHideBelow and priority (hidden columns leave the offsets), appearance elevated and density: all together. stickyFirstColumn still works; do not combine it with meta.pin on another column. stickyHeader=\"page\" clips sideways, so a wide table with pinned columns uses height instead.",
+      render: () => <DataTable aria-label="Wide invoices" appearance="elevated" data={WIDE} columns={wideColumns} selectable height="26rem" pageSize={300} hidePagination itemLabel="invoices" />,
+      code: `const helper = createDataTableColumnHelper<Invoice>();
+const columns = helper.columns([
+  helper.identifier("number", { header: "Number", pin: "start" }),   // meta.pin
+  // …ten more columns…
+  helper.money("total", { header: "Total", currency: "EUR" }),
+  helper.actions({ pin: "end", actions: (row) => [{ id: "download", label: \`Download \${row.number}\`, icon: Download }] }),
+]);
+// height (or maxHeight) gives the table its own scroll area; the header pins (default with height, maxHeight or appearance="elevated").
+<DataTable aria-label="Invoices" appearance="elevated" data={invoices} columns={columns} height="calc(100dvh - 14rem)" selectable />`,
+    },
+    {
+      name: "Drawer lines table",
+      description: "A long Lines table inside a drawer: the body scrolls under the pinned header and the totals row stays pinned below (maxHeight with footer).",
+      render: () => <div className="w-full max-w-md"><DataTable aria-label="Lines" appearance="elevated" data={LINES} columns={lineColumns} maxHeight="18rem" hidePagination columnAlign={{ qty: "end", price: "end" }} footer={[{ content: "Total", colSpan: 2 }, { content: "€11,160.00" }]} /></div>,
+      code: `<DataTable aria-label="Lines" appearance="elevated" data={lines} columns={columns} maxHeight="calc(100dvh - 20rem)" hidePagination
+  footer={[{ content: "Total", colSpan: 2 }, { content: formatMoney(total) }]} />   // header and footer pin; stickyHeader and stickyFooter are on by default with maxHeight`,
+    },
+    {
+      name: "Header pinned to the page",
+      description: "stickyHeader=\"page\" pins the header to the page (or the closest scrolling ancestor) at stickyOffset, for a table that fits sideways; the offset clears a sticky page bar. A wide table with pinned columns scrolls in its own area instead (height).",
+      render: () => <div className="w-full max-w-md"><DataTable aria-label="Lines on the page" data={LINES.slice(0, 8)} columns={lineColumns} stickyHeader="page" stickyOffset="var(--header-height)" hidePagination columnAlign={{ qty: "end", price: "end" }} /></div>,
+      code: `<DataTable aria-label="Invoices" data={rows} columns={columns} stickyHeader="page" stickyOffset="var(--header-height)" />   // fits sideways; sticks below the page bar`,
     },
     {
       name: "Elevated appearance",

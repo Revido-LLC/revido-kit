@@ -29,7 +29,7 @@ One shared option row in a Select, ComboBox or custom ListBox.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Content rendered inside the select item; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Supporting description below the select item title; provide it when the title needs context. |
 | `disabledReason` | `string` |  | Explain why the select item cannot be used; provide it when disabling an available-looking action. |
 | `leading` | `OptionLeading` |  | Content placed before the main label in select item; use it for an icon, avatar or other identifier. |
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",
@@ -333,5 +333,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
 - `value` — object is not a supported JSON type.

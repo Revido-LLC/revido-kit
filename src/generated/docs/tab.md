@@ -29,7 +29,7 @@ One segment. `id` links it to the `TabPanel` with the same id.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `leading` | `OptionLeading` |  | Semantic leading visual, preserved when the tab moves into More. |
 | `children` | `ChildrenOrFunction<TabRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
 | `download` | `boolean \| string` |  | Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download). |
@@ -271,7 +271,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "href": {
       "type": "string"
@@ -301,7 +301,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ]
     }
@@ -318,6 +318,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `children` — Function/render prop: needs application code.

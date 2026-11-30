@@ -7,21 +7,18 @@ import { Button } from "../button/button";
 // The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`.
 declare const process: { env: { NODE_ENV?: string } };
 
+/** Development only. Bundlers replace `process.env.NODE_ENV`; a browser without a bundler has no `process`, so the read is guarded. */
+function isDevelopment(): boolean {
+  try { return process.env.NODE_ENV !== "production"; } catch { return false; }
+}
+
 /** How an ActionRow treats a container too narrow for the actions side by side. */
 export type ActionRowStack = "auto" | "never";
 
 export interface ActionRowProps extends ComponentProps<"div"> {
-  /**
-   * Leading helper text at the inline start: a hint, a validation message or "Saved 2 minutes ago".
-   * It takes the free space and wraps above the actions when there is no room.
-   */
+  /** Hint text at the inline start; wraps above the actions when there is no room. */
   helper?: ReactNode;
-  /**
-   * `auto` (default): below 20rem of container width the actions stack full width, in source order
-   * (primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query
-   * container, so the row never depends on its parent's width (use it in shrink-to-fit parents).
-   * @default "auto"
-   */
+  /** `auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container. @default "auto" */
   stack?: ActionRowStack;
 }
 
@@ -43,7 +40,7 @@ function rank(node: ReactNode): number {
 
 const warned = new Set<string>();
 function warnOnce(message: string) {
-  if (typeof process === "undefined" || process.env.NODE_ENV === "production" || warned.has(message)) return;
+  if (!isDevelopment() || warned.has(message)) return;
   warned.add(message);
   console.warn(message);
 }

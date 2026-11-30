@@ -514,7 +514,7 @@ describe("DataTable", () => {
 
     it("pins header and footer by default, with opaque footer cells", () => {
       const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} maxHeight="20rem" hidePagination footer={[{ content: "Total" }, { content: "5" }]} />);
-      expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("sticky", "top-0", "z-sticky");
+      expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("sticky", "top-0", "z-sticky-header");
       for (const cell of container.querySelectorAll('[data-slot="data-table-footer"] td')) {
         expect(cell).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background");
       }

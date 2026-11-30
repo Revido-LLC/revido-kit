@@ -34,19 +34,13 @@ always-expanded, field-shaped trigger that never collapses.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | The visible label when expanded and the accessible name at every width ("Search Revido"). |
+| `label` (required) | `string` |  | Visible label when expanded; the accessible name at every width. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
-| `expandFrom` | `SearchTriggerExpandFrom` | `"2xl"` | The nearest query container width (a PageBar, or any `@container`) from which the trigger expands from an icon-only circle to a search-field-shaped button. Below it the trigger is exactly an `icon-sm` Button: square, centred, no padding. |
-| `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
-| `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
+| `expandFrom` | `SearchTriggerExpandFrom` | `"2xl"` | Container width (Tailwind scale, rem) from which it expands from the icon circle. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
-| `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
-| `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
-| `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
-| `reloadDocument` | `boolean` |  | With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating, unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a button. It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab; `download` (true, or a file name) downloads the target. |
-| `shortcut` | `string` |  | Shortcut hint shown as keycaps when expanded, e.g. `mod+k` (platform-aware). It does not register the shortcut. |
-| `width` | `SearchTriggerWidth` | `"md"` | Expanded width: `sm` 12rem, `md` 16rem, `lg` 20rem. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `shortcut` | `string` |  | Keycap hint when expanded, e.g. `mod+k`; display only. |
+| `width` | `SearchTriggerWidth` | `"md"` | Expanded width: 12, 16 or 20rem. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -95,33 +89,17 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
-    "href": {
-      "type": "string",
-      "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
-    },
-    "reloadDocument": {
-      "type": "boolean",
-      "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
-    },
-    "loading": {
-      "type": "boolean",
-      "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
-    },
-    "pending": {
-      "type": "boolean",
-      "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
-    },
     "disabledReason": {
       "type": "string",
       "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
     },
     "label": {
       "type": "string",
-      "description": "The visible label when expanded and the accessible name at every width (\"Search Revido\")."
+      "description": "Visible label when expanded; the accessible name at every width."
     },
     "shortcut": {
       "type": "string",
-      "description": "Shortcut hint shown as keycaps when expanded, e.g. `mod+k` (platform-aware). It does not register the shortcut."
+      "description": "Keycap hint when expanded, e.g. `mod+k`; display only."
     },
     "expandFrom": {
       "type": "string",
@@ -134,7 +112,7 @@ Usage fragment · Supply the application values shown below.
         "4xl",
         "5xl"
       ],
-      "description": "The nearest query container width (a PageBar, or any `@container`) from which the trigger expands from an icon-only\ncircle to a search-field-shaped button. Below it the trigger is exactly an `icon-sm` Button: square, centred, no padding.",
+      "description": "Container width (Tailwind scale, rem) from which it expands from the icon circle.",
       "default": "2xl"
     },
     "width": {
@@ -144,55 +122,18 @@ Usage fragment · Supply the application values shown below.
         "md",
         "lg"
       ],
-      "description": "Expanded width: `sm` 12rem, `md` 16rem, `lg` 20rem.",
+      "description": "Expanded width: 12, 16 or 20rem.",
       "default": "md"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
-    },
-    "id": {
-      "type": "string"
-    },
-    "target": {
-      "type": "string"
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "disabled": {
       "type": "boolean"
-    },
-    "form": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "submit",
-        "reset",
-        "button"
-      ]
-    },
-    "value": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        {
-          "type": "number"
-        }
-      ]
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true,
   "required": [
     "label"
   ]
@@ -210,18 +151,6 @@ Usage fragment · Supply the application values shown below.
       "properties": {},
       "additionalProperties": false
     }
-  },
-  {
-    "name": "onPressStart",
-    "payload": {
-      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
-    }
-  },
-  {
-    "name": "onPressEnd",
-    "payload": {
-      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
-    }
   }
 ]
 ```
@@ -232,10 +161,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPress` — Event handlers are not settable; use component events/actions.

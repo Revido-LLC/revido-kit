@@ -38,7 +38,7 @@ notes (TextField).
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name of the number input when there is no visible label. |
 | `autoFocus` | `boolean` |  | Moves focus to the number input on mount. |
-| `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + controls + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly PhoneFieldCountry[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
 | `defaultCountry` | `PhoneFieldCountry` | `"NL"` | Country selected while the value doesn't name one (ISO 3166-1 alpha-2). |
 | `defaultValue` | `string` |  | The initial E.164 value (uncontrolled). |
@@ -136,7 +136,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + controls + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",
@@ -152,7 +152,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -185,7 +185,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Countries pinned above the rest of the list, in this order."
     },
     "validate": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
     },
     "isRequired": {
@@ -309,9 +309,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `validate` — Function/render prop requires application code; it is not a literal or binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and refs are not settable.
+- `errorMessage` — Function/render prop: needs application code.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `onCountryChange` — Event handlers are not settable; use component events/actions.
+- `validate` — Function/render prop: needs application code.
+- `onBlur` — Event handlers are not settable; use component events/actions.

@@ -73,7 +73,7 @@
           "name": "helper",
           "type": "ReactNode",
           "required": false,
-          "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room.",
+          "description": "Hint text at the inline start; wraps above the actions when there is no room.",
           "source": "kit"
         },
         {
@@ -81,7 +81,7 @@
           "type": "ActionRowStack",
           "required": false,
           "default": "\"auto\"",
-          "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+          "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
           "source": "kit"
         },
         {
@@ -94,7 +94,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -279,7 +279,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root group. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -547,7 +547,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -813,7 +813,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -927,7 +927,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1067,7 +1067,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1205,7 +1205,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -1452,7 +1452,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1558,7 +1558,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1698,7 +1698,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1831,7 +1831,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1897,7 +1897,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -1980,7 +1980,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -2047,7 +2047,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -2199,7 +2199,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2327,7 +2327,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2408,7 +2408,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -2537,7 +2537,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2812,7 +2812,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2939,7 +2939,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -3264,7 +3264,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3403,7 +3403,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3464,7 +3464,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -3526,7 +3526,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -3588,7 +3588,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -3644,7 +3644,7 @@
           "name": "helper",
           "type": "ReactNode",
           "required": false,
-          "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room.",
+          "description": "Hint text at the inline start; wraps above the actions when there is no room.",
           "source": "kit"
         },
         {
@@ -3652,7 +3652,7 @@
           "type": "ActionRowStack",
           "required": false,
           "default": "\"auto\"",
-          "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+          "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
           "source": "kit"
         },
         {
@@ -3665,7 +3665,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -3734,7 +3734,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -3796,7 +3796,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -4061,7 +4061,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -4159,7 +4159,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -4235,7 +4235,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -4376,7 +4376,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4487,7 +4487,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -4555,7 +4555,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -4866,7 +4866,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4941,7 +4941,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -5082,7 +5082,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -5164,7 +5164,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -5281,7 +5281,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5493,7 +5493,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5781,7 +5781,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -5928,7 +5928,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6029,7 +6029,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the swatch trigger. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6179,7 +6179,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + input + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6467,7 +6467,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6561,7 +6561,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -6627,7 +6627,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -6693,7 +6693,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -6759,7 +6759,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -6889,7 +6889,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -6955,7 +6955,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -7028,7 +7028,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -7094,7 +7094,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -7247,7 +7247,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7414,7 +7414,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7650,7 +7650,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7844,7 +7844,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7984,7 +7984,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8067,7 +8067,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -8325,7 +8325,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8442,7 +8442,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -8708,7 +8708,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8771,6 +8771,21 @@
           "name": "Business columns",
           "description": "Presets for the columns apps keep hand-rolling: identifier, stack (primary line, quiet second line, optional avatar), status, date, money and a row-actions cell. Numbers, dates, money, status and actions never wrap; the stack truncates with a title; low-priority columns leave the grid as the viewport narrows (priority 2, 3 or 4 = below sm, md or lg; or hideBelow), through the same mechanism as columnHideBelow.",
           "code": "const helper = createDataTableColumnHelper<Invoice>();\nconst columns = helper.columns([\n  helper.identifier(\"number\", { header: \"Number\", enableSorting: true }),\n  helper.stack(\"client\", { header: \"Client\", avatar: \"company\", secondary: (row) => row.project }),\n  helper.status(\"status\", { header: \"Status\", tone: { paid: \"success\", sent: \"primary\", overdue: \"danger\", draft: \"neutral\" }, label: { paid: \"Paid\", sent: \"Sent\", overdue: \"Overdue\", draft: \"Draft\" } }),\n  helper.date(\"issued\", { header: \"Issued\", priority: 4 }),   // leaves the grid below lg (1024px)\n  helper.date(\"due\", { header: \"Due\", priority: 3 }),         // leaves below md (768px)\n  helper.money(\"total\", { header: \"Total\", currency: (row) => row.currency, minorUnits: true }),\n  helper.actions({\n    actions: (row) => [{ id: \"download\", label: `Download ${row.number}`, icon: Download, onPress: () => download(row) }],\n    menu: (row) => [{ id: \"void\", label: `Void ${row.number}`, tone: \"danger\", onPress: () => voidInvoice(row) }],\n  }),\n]);\n<DataTable aria-label=\"Invoices\" data={invoices} columns={columns} appearance=\"elevated\" hidePagination />"
+        },
+        {
+          "name": "Sticky header and pinned columns",
+          "description": "A wide invoices table of 300 rows in its own scroll area (height): the header stays pinned with an elevation that appears only once the body scrolls under it; Number is pinned to the start and Actions to the end, with an edge shadow only while content is scrolled under them. Pinned columns stack with measured offsets and mirror in right-to-left pages; hidden columns take no part. What works with what: height/maxHeight with the pinned header, pinned columns (meta.pin or the preset pin option), the selection column (pins with them), the footer (pins below, its cells over pinned columns pin too), columnHideBelow and priority (hidden columns leave the offsets), appearance elevated and density: all together. stickyFirstColumn still works; do not combine it with meta.pin on another column. stickyHeader=\"page\" clips sideways, so a wide table with pinned columns uses height instead.",
+          "code": "const helper = createDataTableColumnHelper<Invoice>();\nconst columns = helper.columns([\n  helper.identifier(\"number\", { header: \"Number\", pin: \"start\" }),   // meta.pin\n  // …ten more columns…\n  helper.money(\"total\", { header: \"Total\", currency: \"EUR\" }),\n  helper.actions({ pin: \"end\", actions: (row) => [{ id: \"download\", label: `Download ${row.number}`, icon: Download }] }),\n]);\n// height (or maxHeight) gives the table its own scroll area; the header pins (default with height, maxHeight or appearance=\"elevated\").\n<DataTable aria-label=\"Invoices\" appearance=\"elevated\" data={invoices} columns={columns} height=\"calc(100dvh - 14rem)\" selectable />"
+        },
+        {
+          "name": "Drawer lines table",
+          "description": "A long Lines table inside a drawer: the body scrolls under the pinned header and the totals row stays pinned below (maxHeight with footer).",
+          "code": "<DataTable aria-label=\"Lines\" appearance=\"elevated\" data={lines} columns={columns} maxHeight=\"calc(100dvh - 20rem)\" hidePagination\n  footer={[{ content: \"Total\", colSpan: 2 }, { content: formatMoney(total) }]} />   // header and footer pin; stickyHeader and stickyFooter are on by default with maxHeight"
+        },
+        {
+          "name": "Header pinned to the page",
+          "description": "stickyHeader=\"page\" pins the header to the page (or the closest scrolling ancestor) at stickyOffset, for a table that fits sideways; the offset clears a sticky page bar. A wide table with pinned columns scrolls in its own area instead (height).",
+          "code": "<DataTable aria-label=\"Invoices\" data={rows} columns={columns} stickyHeader=\"page\" stickyOffset=\"var(--header-height)\" />   // fits sideways; sticks below the page bar"
         },
         {
           "name": "Elevated appearance",
@@ -8840,14 +8855,14 @@
           "type": "\"default\" | \"elevated\"",
           "required": false,
           "default": "\"default\"",
-          "description": "Look of the table. `elevated` is one raised object (radius, border, soft shadow): a quiet tertiary header over\na hairline, hairline row dividers only, a soft hover and a focus ring, a start-edge accent and tint on selected\nrows, row actions that fade in on hover and focus, and a sticky header that turns into a blurred surface once\nscrolled. `default` is the long-standing look and stays the default.",
+          "description": "`elevated`: one raised object with a quiet header, hairline rows, selection accent and hover-revealed actions.",
           "source": "kit"
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -8855,7 +8870,7 @@
           "type": "Readonly<Partial<Record<string, DataTableAlign>>>",
           "required": false,
           "default": "\"start\"",
-          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.\nColumns made with the money and number presets (or `meta.align`) align without this.",
+          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
           "source": "kit"
         },
         {
@@ -8899,6 +8914,13 @@
           "type": "DataTableDataAttributes",
           "required": false,
           "description": "Domain metadata on the totals row.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "DataTableMaxHeight",
+          "required": false,
+          "description": "Fixed scroll-area height; like `maxHeight`, turns on `stickyHeader` and `stickyFooter`.",
           "source": "kit"
         },
         {
@@ -9094,9 +9116,17 @@
         },
         {
           "name": "stickyHeader",
-          "type": "boolean",
+          "type": "boolean | \"page\"",
           "required": false,
-          "description": "Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName.",
+          "default": "false (true with `maxHeight`, `height` or elevated)",
+          "description": "Pin the header: `true` in the table's own scroll area (`maxHeight`/`height`), `\"page\"` to the page at `stickyOffset` (the table then clips sideways).",
+          "source": "kit"
+        },
+        {
+          "name": "stickyOffset",
+          "type": "`${number}rem` | `var(--${string})`",
+          "required": false,
+          "description": "Top offset of a `stickyHeader=\"page\"` header, e.g. `var(--header-height)`.",
           "source": "kit"
         },
         {
@@ -9234,7 +9264,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + field + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9468,7 +9498,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9688,7 +9718,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -9798,7 +9828,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the dialog surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9930,7 +9960,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -10081,7 +10111,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -10147,7 +10177,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -10207,7 +10237,7 @@
           "name": "helper",
           "type": "ReactNode",
           "required": false,
-          "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room.",
+          "description": "Hint text at the inline start; wraps above the actions when there is no room.",
           "source": "kit"
         },
         {
@@ -10215,7 +10245,7 @@
           "type": "ActionRowStack",
           "required": false,
           "default": "\"auto\"",
-          "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+          "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
           "source": "kit"
         },
         {
@@ -10228,7 +10258,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -10294,7 +10324,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -10355,7 +10385,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-Heading'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -10574,7 +10604,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -10755,7 +10785,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -10886,7 +10916,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -10994,7 +11024,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11331,7 +11361,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11644,7 +11674,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12144,7 +12174,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12340,7 +12370,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12416,7 +12446,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12481,7 +12511,7 @@
           "type": "ClassNameOrFunction<FieldErrorRenderProps>",
           "required": false,
           "default": "'react-aria-FieldError'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -12616,7 +12646,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12736,7 +12766,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12849,7 +12879,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12967,7 +12997,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13062,7 +13092,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13158,7 +13188,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13306,7 +13336,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13448,7 +13478,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -13518,7 +13548,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13736,7 +13766,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13867,7 +13897,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -13942,7 +13972,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14176,7 +14206,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14299,7 +14329,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14405,7 +14435,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14525,7 +14555,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -14590,7 +14620,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -14670,7 +14700,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -14812,7 +14842,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -14884,7 +14914,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -14949,7 +14979,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -15014,7 +15044,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -15159,7 +15189,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -15313,7 +15343,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -15376,7 +15406,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -15516,7 +15546,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ]
@@ -15636,7 +15666,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -15717,7 +15747,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15877,7 +15907,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -16055,7 +16085,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -16391,7 +16421,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16468,7 +16498,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -16549,7 +16579,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -16808,7 +16838,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the popover surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17034,7 +17064,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17254,7 +17284,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-MenuSection'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -17374,7 +17404,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -17761,7 +17791,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -17871,7 +17901,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -17966,7 +17996,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -18106,7 +18136,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -18210,7 +18240,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -18349,7 +18379,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -18483,7 +18513,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -18839,7 +18869,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -18911,7 +18941,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -19238,7 +19268,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -19361,7 +19391,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -19775,7 +19805,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -20367,7 +20397,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -20446,7 +20476,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -20468,7 +20498,7 @@
           "name": "search",
           "type": "ReactNode",
           "required": false,
-          "description": "The global search: a `SearchTrigger`. It leads the trailing controls, collapses to its icon with the bar (a container\nquery on the bar) and, as the most important optional control, only leaves below 22rem like `PageBarItem priority=\"high\"`.",
+          "description": "The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority=\"high\"`.",
           "source": "kit"
         },
         {
@@ -20531,14 +20561,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "The one trailing control this priority applies to.",
-          "source": "kit"
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "required": false,
-          "description": "Extra classes for the wrapper; it is `display: contents` until its priority hides it. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "The one trailing control.",
           "source": "kit"
         },
         {
@@ -20546,7 +20569,7 @@
           "type": "PageBarPriority",
           "required": false,
           "default": "\"always\"",
-          "description": "`always` (default) never hides; `high` hides below 22rem of bar width (320px phones); `low` below 40rem (phones, small tablets).",
+          "description": "`always` never hides; `high` hides below 22rem of bar width; `low` below 40rem.",
           "source": "kit"
         }
       ],
@@ -20610,7 +20633,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -20738,7 +20761,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -20870,7 +20893,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -20993,7 +21016,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -21114,7 +21137,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -21399,7 +21422,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -21492,7 +21515,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -21515,7 +21538,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Pressing outside the Peek closes it (mouse or touch, on the page beside it or the inset around it); Escape inside\nit closes too. Presses inside the Peek, inside menus, selects, popovers, tooltips, toasts and dialogs it opened,\non controls marked `data-peek-switch`, or that end a drag or text selection are not outside. While a select or menu\nof the Peek is open the press closes that first and the Peek stays. Set `false` for a drawer that holds unsaved\nwork you do not want a stray click to reach, or guard with `onInteractOutside`.",
+          "description": "Close on a mouse or touch press outside (see the Dismiss example for what is not outside). `false` for drawers with unsaved work.",
           "source": "kit"
         },
         {
@@ -21550,7 +21573,7 @@
           "name": "onInteractOutside",
           "type": "((event: PeekInteractOutsideEvent) => void)",
           "required": false,
-          "description": "Called before an outside press dismisses the Peek. Call `event.preventDefault()` to keep it open, for example\nwhile a form is dirty or to ask \"Discard changes?\" first, then close through your own state.",
+          "description": "Before an outside press closes it: `event.preventDefault()` keeps it open (dirty form).",
           "source": "kit"
         },
         {
@@ -21635,7 +21658,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -21783,7 +21806,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -21847,7 +21870,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -21911,7 +21934,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -21975,7 +21998,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -22034,7 +22057,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-Heading'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -22178,7 +22201,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + controls + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -22413,7 +22436,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -22807,7 +22830,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -22964,7 +22987,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -23041,7 +23064,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -23258,7 +23281,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -23823,7 +23846,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -24300,7 +24323,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -24362,7 +24385,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -24515,7 +24538,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -24712,7 +24735,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -24830,7 +24853,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -24965,7 +24988,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -25540,7 +25563,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Pressing outside the drawer closes it, like Escape and the close button: through the same leave guard, so unsaved\n`useRecordEdits` changes still ask \"Discard changes?\" first. Set `false` for a drawer that holds other unsaved work.\nSee `Peek` for what does not count as outside.",
+          "description": "Close on an outside press, through the same leave guard as the close button. See `Peek`.",
           "source": "kit"
         },
         {
@@ -25605,7 +25628,7 @@
           "name": "onInteractOutside",
           "type": "((event: PeekInteractOutsideEvent) => void)",
           "required": false,
-          "description": "Called before an outside press closes the drawer; `event.preventDefault()` keeps it open (dirty custom form, confirm step).",
+          "description": "Before an outside press closes it: `event.preventDefault()` keeps it open.",
           "source": "kit"
         },
         {
@@ -25784,7 +25807,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -25965,7 +25988,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -26297,7 +26320,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -26412,7 +26435,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -26565,7 +26588,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -26624,7 +26647,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -26684,7 +26707,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -26769,7 +26792,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -26841,7 +26864,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -26925,7 +26948,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -27064,7 +27087,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -27127,7 +27150,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -27204,7 +27227,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -27489,7 +27512,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "The visible label when expanded and the accessible name at every width (\"Search Revido\").",
+          "description": "Visible label when expanded; the accessible name at every width.",
           "source": "kit"
         },
         {
@@ -27504,21 +27527,7 @@
           "type": "SearchTriggerExpandFrom",
           "required": false,
           "default": "\"2xl\"",
-          "description": "The nearest query container width (a PageBar, or any `@container`) from which the trigger expands from an icon-only\ncircle to a search-field-shaped button. Below it the trigger is exactly an `icon-sm` Button: square, centred, no padding.",
-          "source": "kit"
-        },
-        {
-          "name": "href",
-          "type": "string",
-          "required": false,
-          "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider).",
-          "source": "kit"
-        },
-        {
-          "name": "loading",
-          "type": "boolean",
-          "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
+          "description": "Container width (Tailwind scale, rem) from which it expands from the icon circle.",
           "source": "kit"
         },
         {
@@ -27529,38 +27538,10 @@
           "source": "kit"
         },
         {
-          "name": "onPressEnd",
-          "type": "((event: PressEvent) => void)",
-          "required": false,
-          "description": "React Aria press end (release, pointer leaving the button, or key up).",
-          "source": "kit"
-        },
-        {
-          "name": "onPressStart",
-          "type": "((event: PressEvent) => void)",
-          "required": false,
-          "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
-          "source": "kit"
-        },
-        {
-          "name": "pending",
-          "type": "boolean",
-          "required": false,
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
-          "source": "kit"
-        },
-        {
-          "name": "reloadDocument",
-          "type": "boolean",
-          "required": false,
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
-          "source": "kit"
-        },
-        {
           "name": "shortcut",
           "type": "string",
           "required": false,
-          "description": "Shortcut hint shown as keycaps when expanded, e.g. `mod+k` (platform-aware). It does not register the shortcut.",
+          "description": "Keycap hint when expanded, e.g. `mod+k`; display only.",
           "source": "kit"
         },
         {
@@ -27568,14 +27549,14 @@
           "type": "SearchTriggerWidth",
           "required": false,
           "default": "\"md\"",
-          "description": "Expanded width: `sm` 12rem, `md` 16rem, `lg` 20rem.",
+          "description": "Expanded width: 12, 16 or 20rem.",
           "source": "kit"
         },
         {
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -27695,7 +27676,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -27832,7 +27813,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + trigger + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -28061,7 +28042,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -28270,7 +28251,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -28346,7 +28327,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-Separator'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -28490,7 +28471,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -28505,7 +28486,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Close when a press outside the sheet ends (the backdrop when modal, the page beside it when not). A non-modal sheet\nignores presses on its own menus, selects and dialogs, on controls marked `data-peek-switch`, and drags. Set `false`\nfor a sheet holding unsaved work, or guard with `onInteractOutside`.",
+          "description": "Close on an outside press (backdrop when modal, the page beside it when not).",
           "source": "kit"
         },
         {
@@ -28543,7 +28524,7 @@
           "name": "onInteractOutside",
           "type": "((event: PeekInteractOutsideEvent) => void)",
           "required": false,
-          "description": "Called before an outside press closes the sheet; `event.preventDefault()` keeps it open (dirty form, confirm step).",
+          "description": "Before an outside press closes it: `event.preventDefault()` keeps it open.",
           "source": "kit"
         },
         {
@@ -28638,7 +28619,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -28789,7 +28770,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -28856,7 +28837,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -28923,7 +28904,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -28990,7 +28971,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -29052,7 +29033,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-Heading'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -29180,7 +29161,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -29245,7 +29226,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -29311,7 +29292,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -29384,7 +29365,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -29450,7 +29431,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -29545,7 +29526,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -29794,7 +29775,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -29890,7 +29871,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -29950,7 +29931,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -30067,7 +30048,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -30148,7 +30129,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -30291,7 +30272,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -30385,7 +30366,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -30485,7 +30466,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -30740,7 +30721,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -30879,7 +30860,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -31001,7 +30982,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -31071,7 +31052,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -31193,7 +31174,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -31336,7 +31317,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -31417,7 +31398,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -31523,7 +31504,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -31683,7 +31664,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -31890,7 +31871,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -32043,7 +32024,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -32098,7 +32079,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -32154,7 +32135,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -32210,7 +32191,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -32266,7 +32247,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -32322,7 +32303,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -32378,7 +32359,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -32444,7 +32425,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -32545,7 +32526,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -32659,7 +32640,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -32795,7 +32776,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -32944,7 +32925,7 @@
           "type": "ClassNameOrFunction<TextFieldRenderProps>",
           "required": false,
           "default": "'react-aria-TextField'",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -33172,7 +33153,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -33293,7 +33274,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -33554,7 +33535,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -33665,7 +33646,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -33743,7 +33724,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ],
@@ -33839,7 +33820,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -33978,7 +33959,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -34108,7 +34089,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -34195,7 +34176,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -34386,7 +34367,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -34460,7 +34441,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ],
@@ -34616,7 +34597,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -34777,7 +34758,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]

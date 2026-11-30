@@ -31,16 +31,14 @@ const PRIORITY_CLASS: Record<PageBarPriority, string> = {
  * shortcuts and toggles `low`. Page actions (`PageHeader`) already collapse to the compact primary and the ⋯ menu.
  */
 export interface PageBarItemProps {
-  /** `always` (default) never hides; `high` hides below 22rem of bar width (320px phones); `low` below 40rem (phones, small tablets). */
+  /** `always` never hides; `high` hides below 22rem of bar width; `low` below 40rem. @default "always" */
   priority?: PageBarPriority;
-  /** Extra classes for the wrapper; it is `display: contents` until its priority hides it. */
-  className?: string;
-  /** The one trailing control this priority applies to. */
+  /** The one trailing control. */
   children: ReactNode;
 }
 
-export function PageBarItem({ priority = "always", className, children }: PageBarItemProps) {
-  return <div data-slot="page-bar-item" data-priority={priority} className={cn("contents", PRIORITY_CLASS[priority], className)}>{children}</div>;
+export function PageBarItem({ priority = "always", children }: PageBarItemProps) {
+  return <div data-slot="page-bar-item" data-priority={priority} className={cn("contents", PRIORITY_CLASS[priority])}>{children}</div>;
 }
 
 export interface PageBarProps {
@@ -53,8 +51,7 @@ export interface PageBarProps {
   /** Before the title, e.g. `<SidebarTrigger />` (shown below md). */
   leading?: ReactNode;
   /**
-   * The global search: a `SearchTrigger`. It leads the trailing controls, collapses to its icon with the bar (a container
-   * query on the bar) and, as the most important optional control, only leaves below 22rem like `PageBarItem priority="high"`.
+   * The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority="high"`.
    */
   search?: ReactNode;
   /** After the page actions: app-wide controls (search, notifications, account). Wrap each in `PageBarItem` to hide the least important ones on narrow bars. */

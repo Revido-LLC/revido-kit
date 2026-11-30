@@ -68,7 +68,7 @@ describe("propsToJsonSchema", () => {
 
   it("orders the instantiated members of a generic alias as the alias spells them", () => {
     const icon = fixture("GenericAliasOrder").schema.properties?.icon;
-    expect(icon?.anyOf?.map((entry) => entry.type ?? entry["x-kit-unsupported"])).toEqual(["object", "Function/render prop requires application code; it is not a literal or binding."]);
+    expect(icon?.anyOf?.map((entry) => entry.type ?? entry["x-kit-unsupported"])).toEqual(["object", "Function/render prop: needs application code."]);
   });
 
   it("appends @throws notes to the prop description, a bare tag as yes", () => {

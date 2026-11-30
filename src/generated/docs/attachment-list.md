@@ -37,7 +37,7 @@ A wrapping row of draft chips or sent file cards. Use chips beneath a composer a
 | `typeLabel` | `((item: AttachmentItem) => string)` | `derived from the MIME type and extension` | File kind for cards. Pass a translation for non-English UIs. |
 | `variant` | `"chip" \| "card"` | `"chip"` | Sent messages use cards; composer drafts keep compact chips. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [AttachmentChip](/design/components/attachment-chip.md) for the complete composition.
 
@@ -141,7 +141,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Files in display order. An empty list renders nothing."
     },
     "openLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Accessible open name for each item. Pass a translation for non-English UIs."
     },
     "variant": {
@@ -158,11 +158,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Maximum visible cards before the count chip. Chip lists show all items."
     },
     "moreLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Remaining-count chip. Pass a translation for non-English UIs."
     },
     "typeLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "File kind for cards. Pass a translation for non-English UIs."
     },
     "children": {
@@ -170,7 +170,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -270,11 +270,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
-- `openLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `moreLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `typeLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `onRemove` — Event handlers are not settable; use component events/actions.
+- `onRetry` — Event handlers are not settable; use component events/actions.
+- `onOpen` — Event handlers are not settable; use component events/actions.
+- `openLabel` — Function/render prop: needs application code.
+- `moreLabel` — Function/render prop: needs application code.
+- `typeLabel` — Function/render prop: needs application code.
+- `ref` — DOM escape hatches and refs are not settable.

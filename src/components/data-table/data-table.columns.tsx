@@ -34,6 +34,8 @@ export interface DataTableColumnOptions {
   hideBelow?: DataTableBreakpoint;
   /** Override the preset's minimum width. */
   minWidth?: DataTableColumnWidth;
+  /** Pin while scrolling sideways. */
+  pin?: "start" | "end";
 }
 
 export interface DataTableMoneyOptions<TData> extends DataTableColumnOptions {
@@ -112,6 +114,8 @@ export interface DataTableActionsOptions<TData> {
   reveal?: "auto" | "always" | "hover";
   priority?: DataTablePriority;
   hideBelow?: DataTableBreakpoint;
+  /** Pin while scrolling sideways. */
+  pin?: "start" | "end";
 }
 
 function RowActions({ actions = [], menu = [], menuLabel, reveal = "auto" }: { actions?: readonly DataTableRowAction[]; menu?: readonly DataTableRowAction[]; menuLabel?: string; reveal?: "auto" | "always" | "hover" }) {
@@ -245,6 +249,7 @@ export function withColumnPresets<TData extends RowData>(base: ReturnType<typeof
       kind,
       ...(options.priority || options.hideBelow ? { priority: options.priority ?? priorityFor(options.hideBelow!) } : null),
       ...(options.minWidth ? { minWidth: options.minWidth } : null),
+      ...(options.pin ? { pin: options.pin } : null),
       ...extra,
     };
     const definition = {
@@ -282,7 +287,7 @@ export function withColumnPresets<TData extends RowData>(base: ReturnType<typeof
       id: options.id ?? "actions",
       header: () => <ActionsHeader text={options.header} />,
       enableSorting: false,
-      meta: { kind: "actions", align: "end", ...(options.priority || options.hideBelow ? { priority: options.priority ?? priorityFor(options.hideBelow!) } : null) } satisfies DataTableColumnMeta,
+      meta: { kind: "actions", align: "end", ...(options.pin ? { pin: options.pin } : null), ...(options.priority || options.hideBelow ? { priority: options.priority ?? priorityFor(options.hideBelow!) } : null) } satisfies DataTableColumnMeta,
       cell: ({ row }) => <RowActions actions={options.actions?.(row.original)} menu={options.menu?.(row.original)} menuLabel={typeof options.menuLabel === "function" ? options.menuLabel(row.original) : options.menuLabel} reveal={options.reveal} />,
     }) as ColumnDefOf<TData>,
   };

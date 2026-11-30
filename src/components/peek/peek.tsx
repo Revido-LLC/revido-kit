@@ -64,19 +64,9 @@ export interface PeekProps {
   onOpenChange?: (isOpen: boolean) => void;
   /** Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. */
   onExitComplete?: () => void;
-  /**
-   * Pressing outside the Peek closes it (mouse or touch, on the page beside it or the inset around it); Escape inside
-   * it closes too. Presses inside the Peek, inside menus, selects, popovers, tooltips, toasts and dialogs it opened,
-   * on controls marked `data-peek-switch`, or that end a drag or text selection are not outside. While a select or menu
-   * of the Peek is open the press closes that first and the Peek stays. Set `false` for a drawer that holds unsaved
-   * work you do not want a stray click to reach, or guard with `onInteractOutside`.
-   * @default true
-   */
+  /** Close on a mouse or touch press outside (see the Dismiss example for what is not outside). `false` for drawers with unsaved work. @default true */
   dismissOnOutsidePress?: boolean;
-  /**
-   * Called before an outside press dismisses the Peek. Call `event.preventDefault()` to keep it open, for example
-   * while a form is dirty or to ask "Discard changes?" first, then close through your own state.
-   */
+  /** Before an outside press closes it: `event.preventDefault()` keeps it open (dirty form). */
   onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   /** Accessible name when there is no PeekTitle. */
   "aria-label"?: string;

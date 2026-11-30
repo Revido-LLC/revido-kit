@@ -38,7 +38,7 @@ table (the table owns that).
 | `onChange` (required) | `(next: SortValue) => void` |  | Receive changes from the sort menu; use it to update controlled application state. |
 | `options` (required) | `readonly SortOption[]` |  | Options rendered by the sort menu; provide them when configuring its content. |
 | `value` (required) | `SortValue` |  | Controlled value displayed by the sort menu; provide it when the application owns the current value. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `label` | `string` |  | Accessible name for the sort menu; provide it when the control needs a clear label. |
 
 ## Examples
@@ -373,7 +373,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -422,4 +422,4 @@ Usage fragment · Supply the application values shown below.
 ## Unsupported props
 
 - `options[].directionLabels` — Tuple requires positional schemas (only fixed ReactNode tuples are composable).
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handlers are not settable; use component events/actions.

@@ -41,7 +41,7 @@ search icon, no chevron. For a query that filters a page, use SearchField.
 |---|---|---|---|
 | `items` (required) | `SelectItems` |  | Options and/or sections (same shape as Select). |
 | `appearance` | `"select" \| "search"` | `"select"` | `"select"` (default): a picker with a chevron that opens the full list. `"search"`: a lookup (address, record search) with a leading search icon and no chevron; the list opens as the person types. Pair with `filter="none"` + `onInputChange` + `isLoading` for server-side results. |
-| `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + input + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -154,7 +154,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + input + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -357,7 +357,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -719,8 +719,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `onSelectionChange` — Event handlers are not settable; use component events/actions.
+- `errorMessage` — Function/render prop: needs application code.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.

@@ -62,18 +62,14 @@ const EXPANDED_WIDTH: Record<`${SearchTriggerExpandFrom}-${SearchTriggerWidth}`,
   "5xl-lg": "@5xl:w-(--size-step-80)",
 };
 
-export interface SearchTriggerProps extends Omit<ButtonProps, "children" | "size" | "variant" | "shape" | "asChild" | "aria-label"> {
-  /** The visible label when expanded and the accessible name at every width ("Search Revido"). */
+export interface SearchTriggerProps extends Pick<ButtonProps, "onPress" | "disabled" | "disabledReason" | "className"> {
+  /** Visible label when expanded; the accessible name at every width. */
   label: string;
-  /** Shortcut hint shown as keycaps when expanded, e.g. `mod+k` (platform-aware). It does not register the shortcut. */
+  /** Keycap hint when expanded, e.g. `mod+k`; display only. */
   shortcut?: string;
-  /**
-   * The nearest query container width (a PageBar, or any `@container`) from which the trigger expands from an icon-only
-   * circle to a search-field-shaped button. Below it the trigger is exactly an `icon-sm` Button: square, centred, no padding.
-   * @default "2xl"
-   */
+  /** Container width (Tailwind scale, rem) from which it expands from the icon circle. @default "2xl" */
   expandFrom?: SearchTriggerExpandFrom;
-  /** Expanded width: `sm` 12rem, `md` 16rem, `lg` 20rem. @default "md" */
+  /** Expanded width: 12, 16 or 20rem. @default "md" */
   width?: SearchTriggerWidth;
 }
 

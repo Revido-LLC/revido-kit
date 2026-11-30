@@ -34,7 +34,7 @@ An ordered, labelled tier control with a single keyboard stop.
 | `onChange` (required) | `(value: Value) => void` |  | Receive changes from the tier stepper; use it to update controlled application state. |
 | `options` (required) | `readonly TierOption<Value>[]` |  | Options rendered by the tier stepper; provide them when configuring its content. |
 | `value` (required) | `Value` |  | Controlled value displayed by the tier stepper; provide it when the application owns the current value. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `description` | `string` |  | Supporting text, such as `was Medium · Changed`, read with the spinbutton. |
 | `isDisabled` | `boolean` | `false` | Disable interaction with the tier stepper; use it when the action is unavailable. |
 | `size` | `"lg"` | `"lg"` | The decision-page control size. |
@@ -143,7 +143,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -183,4 +183,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handlers are not settable; use component events/actions.

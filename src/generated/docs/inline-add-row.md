@@ -33,7 +33,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `compact` | `boolean` | `false` | Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. |
 | `fullFormLabel` | `string` |  | Text for the full Form control in the inline add row; customize it for the surrounding action. |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean",
@@ -172,6 +172,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onCreate` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenFullForm` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCreate` — Event handlers are not settable; use component events/actions.
+- `onOpenFullForm` — Event handlers are not settable; use component events/actions.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.

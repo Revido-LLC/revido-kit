@@ -40,7 +40,7 @@ color descriptions and keyboard behavior for each channel.
 | `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover. |
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
-| `className` | `string` |  | Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the swatch trigger. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` |  | Disables the swatch trigger. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
 | `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the swatch trigger. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",
@@ -187,6 +187,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.
+- `ref` — DOM escape hatches and refs are not settable.

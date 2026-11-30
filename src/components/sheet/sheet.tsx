@@ -82,13 +82,9 @@ export interface SheetProps {
    * (resize + cookie width + Enter expand).
    */
   modal?: boolean;
-  /**
-   * Close when a press outside the sheet ends (the backdrop when modal, the page beside it when not). A non-modal sheet
-   * ignores presses on its own menus, selects and dialogs, on controls marked `data-peek-switch`, and drags. Set `false`
-   * for a sheet holding unsaved work, or guard with `onInteractOutside`. @default true
-   */
+  /** Close on an outside press (backdrop when modal, the page beside it when not). @default true */
   isDismissable?: boolean;
-  /** Called before an outside press closes the sheet; `event.preventDefault()` keeps it open (dirty form, confirm step). */
+  /** Before an outside press closes it: `event.preventDefault()` keeps it open. */
   onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   /** Disable closing with Escape. */
   isKeyboardDismissDisabled?: boolean;

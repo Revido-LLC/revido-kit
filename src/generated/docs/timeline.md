@@ -31,7 +31,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 |---|---|---|---|
 | `items` (required) | `readonly TimelineEvent[]` |  | Items rendered by the timeline; provide them when configuring its content. |
 | `aria-label` | `string` |  | Accessible name for the timeline; provide it when the control needs a clear label. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"compact"` | Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows. |
 | `earlierLabel` | `string` | `"Earlier"` | Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. |
 | `limit` | `number` | `5` | Maximum events shown by timeline; set it when older activity should be collapsed. |
@@ -326,7 +326,7 @@ Usage fragment · Supply the application values shown below.
       "default": "Earlier"
     },
     "showMoreLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
     },
     "showLessLabel": {
@@ -341,7 +341,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -363,6 +363,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `items[].leading.icon` — Function/render prop requires application code; it is not a literal or binding.
+- `items[].leading.icon` — Function/render prop: needs application code.
 - `now` — Date is a runtime object, not a JSON object.
-- `showMoreLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `showMoreLabel` — Function/render prop: needs application code.

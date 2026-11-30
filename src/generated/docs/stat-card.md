@@ -37,7 +37,7 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
 | `valueClassName` | `string` |  | Extra classes on the value (e.g. `text-success`). |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -165,7 +165,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -179,7 +179,7 @@ Usage fragment · Supply the application values shown below.
   ],
   "definitions": {
     "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function/render prop: needs application code."
     }
   }
 }
@@ -192,10 +192,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
 - `icon.propTypes` — any has no JSON value contract.
-- `icon.contextType` — Function/render prop requires application code; it is not a literal or binding.
-- `icon.getDerivedStateFromProps` — Function/render prop requires application code; it is not a literal or binding.
-- `icon.getDerivedStateFromError` — Function/render prop requires application code; it is not a literal or binding.
-- `icon` — Function/render prop requires application code; it is not a literal or binding.
+- `icon.contextType` — Function/render prop: needs application code.
+- `icon.getDerivedStateFromProps` — Function/render prop: needs application code.
+- `icon.getDerivedStateFromError` — Function/render prop: needs application code.
+- `icon` — Function/render prop: needs application code.

@@ -44,7 +44,7 @@ search (SearchField).
 | `fields` (required) | `readonly FilterField[]` |  | Fields rendered by the filter bar; provide them when configuring its content. |
 | `onChange` (required) | `(next: FilterValue) => void` |  | Receive changes from the filter bar; use it to update controlled application state. |
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 | `label` | `string` |  | Trigger label. Default "Filter". |
 
@@ -429,11 +429,11 @@ Usage fragment · Supply the application values shown below.
             "description": "Remote results come in pages."
           },
           "renderValueControl": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function/render prop: needs application code.",
             "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
           },
           "formatValue": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function/render prop: needs application code.",
             "description": "Label for a value that isn't one of `options` (free values, remote ids)."
           },
           "defaultValues": {
@@ -488,7 +488,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "label": {
       "type": "string",
@@ -546,9 +546,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
-- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].onSearchChange` — Event handlers are not settable; use component events/actions.
+- `fields[].pagination.onNext` — Event handlers are not settable; use component events/actions.
+- `fields[].pagination.onPrevious` — Event handlers are not settable; use component events/actions.
+- `fields[].renderValueControl` — Function/render prop: needs application code.
+- `fields[].formatValue` — Function/render prop: needs application code.
+- `onChange` — Event handlers are not settable; use component events/actions.

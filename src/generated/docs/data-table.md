@@ -33,15 +33,16 @@
 | `aria-label` (required) | `string` |  | Accessible name for the table. |
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
-| `appearance` | `"default" \| "elevated"` | `"default"` | Look of the table. `elevated` is one raised object (radius, border, soft shadow): a quiet tertiary header over a hairline, hairline row dividers only, a soft hover and a focus ring, a start-edge accent and tint on selected rows, row actions that fade in on hover and focus, and a sticky header that turns into a blurred surface once scrolled. `default` is the long-standing look and stays the default. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. Columns made with the money and number presets (or `meta.align`) align without this. |
+| `appearance` | `"default" \| "elevated"` | `"default"` | `elevated`: one raised object with a quiet header, hairline rows, selection accent and hover-revealed actions. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
+| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
 | `columnHideBelow` | `Readonly<Partial<Record<string, DataTableBreakpoint>>>` |  | Phone mode per column id (columns made with `priority` or `meta.hideBelow` need no entry here): leave the column out of the grid (header, cells, loading skeletons) while the viewport is narrower than the breakpoint, e.g. `{ carrier: "sm", createdAt: "md" }`. Keep the first column and the record's name visible. Footer cells are clamped to the visible columns. Before hydration (server render) the viewport is treated as narrow, so hidden-below columns appear after mount. |
 | `density` | `"compact" \| "comfortable"` | `` "compact" ("comfortable" with `appearance="elevated"`) `` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
+| `height` | `DataTableMaxHeight` |  | Fixed scroll-area height; like `maxHeight`, turns on `stickyHeader` and `stickyFooter`. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
 | `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
@@ -68,7 +69,8 @@
 | `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). |
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 | `stickyFooter` | `boolean` | `` true when `maxHeight` is set, else false `` | Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area. |
-| `stickyHeader` | `boolean` |  | Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. |
+| `stickyHeader` | `boolean \| "page"` | `` false (true with `maxHeight`, `height` or elevated) `` | Pin the header: `true` in the table's own scroll area (`maxHeight`/`height`), `"page"` to the page at `stickyOffset` (the table then clips sideways). |
+| `stickyOffset` | `` `${number}rem` \| `var(--${string})` `` |  | Top offset of a `stickyHeader="page"` header, e.g. `var(--header-height)`. |
 | `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
@@ -95,6 +97,45 @@ const columns = helper.columns([
   }),
 ]);
 <DataTable aria-label="Invoices" data={invoices} columns={columns} appearance="elevated" hidePagination />
+```
+
+### Sticky header and pinned columns
+
+A wide invoices table of 300 rows in its own scroll area (height): the header stays pinned with an elevation that appears only once the body scrolls under it; Number is pinned to the start and Actions to the end, with an edge shadow only while content is scrolled under them. Pinned columns stack with measured offsets and mirror in right-to-left pages; hidden columns take no part. What works with what: height/maxHeight with the pinned header, pinned columns (meta.pin or the preset pin option), the selection column (pins with them), the footer (pins below, its cells over pinned columns pin too), columnHideBelow and priority (hidden columns leave the offsets), appearance elevated and density: all together. stickyFirstColumn still works; do not combine it with meta.pin on another column. stickyHeader="page" clips sideways, so a wide table with pinned columns uses height instead.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const helper = createDataTableColumnHelper<Invoice>();
+const columns = helper.columns([
+  helper.identifier("number", { header: "Number", pin: "start" }),   // meta.pin
+  // …ten more columns…
+  helper.money("total", { header: "Total", currency: "EUR" }),
+  helper.actions({ pin: "end", actions: (row) => [{ id: "download", label: `Download ${row.number}`, icon: Download }] }),
+]);
+// height (or maxHeight) gives the table its own scroll area; the header pins (default with height, maxHeight or appearance="elevated").
+<DataTable aria-label="Invoices" appearance="elevated" data={invoices} columns={columns} height="calc(100dvh - 14rem)" selectable />
+```
+
+### Drawer lines table
+
+A long Lines table inside a drawer: the body scrolls under the pinned header and the totals row stays pinned below (maxHeight with footer).
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Lines" appearance="elevated" data={lines} columns={columns} maxHeight="calc(100dvh - 20rem)" hidePagination
+  footer={[{ content: "Total", colSpan: 2 }, { content: formatMoney(total) }]} />   // header and footer pin; stickyHeader and stickyFooter are on by default with maxHeight
+```
+
+### Header pinned to the page
+
+stickyHeader="page" pins the header to the page (or the closest scrolling ancestor) at stickyOffset, for a table that fits sideways; the offset clears a sticky page bar. A wide table with pinned columns scrolls in its own area instead (height).
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Invoices" data={rows} columns={columns} stickyHeader="page" stickyOffset="var(--header-height)" />   // fits sideways; sticks below the page bar
 ```
 
 ### Elevated appearance
@@ -400,7 +441,7 @@ const columns = helper.columns([
         "default",
         "elevated"
       ],
-      "description": "Look of the table. `elevated` is one raised object (radius, border, soft shadow): a quiet tertiary header over\na hairline, hairline row dividers only, a soft hover and a focus ring, a start-edge accent and tint on selected\nrows, row actions that fade in on hover and focus, and a sticky header that turns into a blurred surface once\nscrolled. `default` is the long-standing look and stays the default.",
+      "description": "`elevated`: one raised object with a quiet header, hairline rows, selection accent and hover-revealed actions.",
       "default": "default"
     },
     "density": {
@@ -422,8 +463,52 @@ const columns = helper.columns([
       "default": false
     },
     "stickyHeader": {
-      "type": "boolean",
-      "description": "Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName."
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "string",
+          "const": "page"
+        }
+      ],
+      "description": "Pin the header: `true` in the table's own scroll area (`maxHeight`/`height`), `\"page\"` to the page at `stickyOffset` (the table then clips sideways)."
+    },
+    "stickyOffset": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/shared1"
+        },
+        {
+          "$ref": "#/definitions/shared2"
+        }
+      ],
+      "description": "Top offset of a `stickyHeader=\"page\"` header, e.g. `var(--header-height)`."
+    },
+    "height": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/shared1"
+        },
+        {
+          "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
+        },
+        {
+          "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
+        },
+        {
+          "$ref": "#/definitions/shared2"
+        },
+        {
+          "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
+        }
+      ],
+      "description": "Fixed scroll-area height; like `maxHeight`, turns on `stickyHeader` and `stickyFooter`."
     },
     "stickyBottomRowId": {
       "type": "string",
@@ -444,7 +529,7 @@ const columns = helper.columns([
           "end"
         ]
       },
-      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.\nColumns made with the money and number presets (or `meta.align`) align without this.",
+      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
       "default": "start"
     },
     "columnHideBelow": {
@@ -463,7 +548,7 @@ const columns = helper.columns([
     "maxHeight": {
       "anyOf": [
         {
-          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+          "$ref": "#/definitions/shared1"
         },
         {
           "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
@@ -472,7 +557,7 @@ const columns = helper.columns([
           "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
         },
         {
-          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+          "$ref": "#/definitions/shared2"
         },
         {
           "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
@@ -487,10 +572,10 @@ const columns = helper.columns([
     "firstColumnWidth": {
       "anyOf": [
         {
-          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+          "$ref": "#/definitions/shared1"
         },
         {
-          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+          "$ref": "#/definitions/shared2"
         }
       ],
       "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned."
@@ -510,19 +595,19 @@ const columns = helper.columns([
       "default": 5
     },
     "isRowDisabled": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
     },
     "renderGroupHeader": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
     },
     "renderRowDetails": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
     },
     "rowDataAttributes": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
     },
     "footer": {
@@ -557,7 +642,7 @@ const columns = helper.columns([
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "aria-label": {
       "type": "string"
@@ -574,7 +659,15 @@ const columns = helper.columns([
     "data",
     "columns",
     "aria-label"
-  ]
+  ],
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+    },
+    "shared2": {
+      "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+    }
+  }
 }
 ```
 
@@ -705,7 +798,7 @@ const columns = helper.columns([
               "description": "Y position relative to the target."
             },
             "continuePropagation": {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+              "x-kit-unsupported": "Function/render prop: needs application code.",
               "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
             }
           },
@@ -822,9 +915,16 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Unsupported props
 
-- `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowSelectionChange` — Event handlers are not settable; use component events/actions.
+- `onSortingChange` — Event handlers are not settable; use component events/actions.
+- `onPaginationChange` — Event handlers are not settable; use component events/actions.
+- `stickyOffset` — `${number}rem` is not a supported JSON type.
+- `stickyOffset` — `var(--${string})` is not a supported JSON type.
+- `height` — `${number}rem` is not a supported JSON type.
+- `height` — `${number}vh` is not a supported JSON type.
+- `height` — `${number}dvh` is not a supported JSON type.
+- `height` — `var(--${string})` is not a supported JSON type.
+- `height` — `calc(${string})` is not a supported JSON type.
 - `maxHeight` — `${number}rem` is not a supported JSON type.
 - `maxHeight` — `${number}vh` is not a supported JSON type.
 - `maxHeight` — `${number}dvh` is not a supported JSON type.
@@ -833,15 +933,15 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `firstColumnWidth` — `${number}rem` is not a supported JSON type.
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
-- `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowAction` — Event handlers are not settable; use component events/actions.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.
 - `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress.event.target` — Element is a runtime object, not a JSON object.
-- `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
-- `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
-- `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
-- `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.
-- `rowDataAttributes` — Function/render prop requires application code; it is not a literal or binding.
+- `onRowPress.event.key` — DOM escape hatches and refs are not settable.
+- `onRowPress.event.continuePropagation` — Function/render prop: needs application code.
+- `onRowPress` — Event handlers are not settable; use component events/actions.
+- `isRowDisabled` — Function/render prop: needs application code.
+- `renderGroupHeader` — Function/render prop: needs application code.
+- `renderRowDetails` — Function/render prop: needs application code.
+- `rowDataAttributes` — Function/render prop: needs application code.
 - `footerDataAttributes` — DataTableDataAttributes has no expressible JSON fields.

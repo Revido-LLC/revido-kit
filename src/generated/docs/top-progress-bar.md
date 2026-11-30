@@ -34,7 +34,7 @@ button work (use Button `loading`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `active` (required) | `boolean` |  | True while work (usually a navigation) is in progress. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `delay` | `number` | `120` | Wait this long (ms) before showing, so fast work shows nothing. Default 120. |
 | `label` | `string` |  | Accessible name. Default "Loading". |
 
@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

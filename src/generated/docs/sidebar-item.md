@@ -34,7 +34,7 @@ the accessible name. Navigating closes a peeking sidebar.
 | `badge` | `ReactNode` |  | Trailing count or status, hidden in the rail. |
 | `badgeLabel` | `string` |  | Accessible text for an icon-only badge, such as "Pinned". |
 | `children` | `ReactNode` |  | The label; with `asChild`, the child element's own children. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Needs-attention count; inline when expanded and positioned on the item corner in a rail. |
 | `disabledReason` | `string` |  | Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. |
 | `href` | `string` |  | Destination (routed through KitProvider's navigate). |
@@ -150,7 +150,7 @@ const [active, setActive] = useState("home");
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -185,4 +185,4 @@ const [active, setActive] = useState("home");
 
 ## Unsupported props
 
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPress` — Event handlers are not settable; use component events/actions.

@@ -42,7 +42,7 @@ column's width utility. App drag/drop refs and state are optional.
 | `statusIcon` | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` | `"todo"` | Status glyph shown by kanban column; provide it when the column status has a known icon. |
 | `tooltip` | `string` |  | Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in kanban column; use it for metadata or a secondary control. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
 
@@ -173,7 +173,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Creation control in kanban column; provide it when users can add a card to this column."
     },
     "setNodeRef": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Attach the app's droppable ref to the column body."
     },
     "isOver": {
@@ -191,7 +191,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -212,6 +212,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `addAction.onPress` — Event handlers are not settable; use component events/actions.
+- `setNodeRef` — Function/render prop: needs application code.

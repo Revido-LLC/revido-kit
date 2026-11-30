@@ -75,13 +75,9 @@ export interface RecordDrawerProps {
   rail?: ReactNode;
   /** Actions or summary below the record content; use it when the drawer needs a persistent footer. */
   footer?: ReactNode;
-  /**
-   * Pressing outside the drawer closes it, like Escape and the close button: through the same leave guard, so unsaved
-   * `useRecordEdits` changes still ask "Discard changes?" first. Set `false` for a drawer that holds other unsaved work.
-   * See `Peek` for what does not count as outside. @default true
-   */
+  /** Close on an outside press, through the same leave guard as the close button. See `Peek`. @default true */
   dismissOnOutsidePress?: boolean;
-  /** Called before an outside press closes the drawer; `event.preventDefault()` keeps it open (dirty custom form, confirm step). */
+  /** Before an outside press closes it: `event.preventDefault()` keeps it open. */
   onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   /** Accessible name for the record drawer; provide it when the control needs a clear label. */
   "aria-label"?: string;

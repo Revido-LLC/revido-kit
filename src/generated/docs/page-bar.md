@@ -40,10 +40,10 @@ has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-b
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `crumbs` (required) | `BreadcrumbItem[]` |  | Where the page sits: ancestors first, the current page last. Usually built from the route. The last item is the fallback title; a `PageHeader` title replaces it (e.g. a record's name instead of "Details"). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
-| `search` | `ReactNode` |  | The global search: a `SearchTrigger`. It leads the trailing controls, collapses to its icon with the bar (a container query on the bar) and, as the most important optional control, only leaves below 22rem like `PageBarItem priority="high"`. |
+| `search` | `ReactNode` |  | The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority="high"`. |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). Wrap each in `PageBarItem` to hide the least important ones on narrow bars. |
 
 See [Page](/design/components/page.md) for the complete composition.
@@ -141,7 +141,7 @@ Usage fragment · Supply the application values shown below.
     },
     "search": {
       "x-kit": "node",
-      "description": "The global search: a `SearchTrigger`. It leads the trailing controls, collapses to its icon with the bar (a container\nquery on the bar) and, as the most important optional control, only leaves below 22rem like `PageBarItem priority=\"high\"`."
+      "description": "The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority=\"high\"`."
     },
     "trailing": {
       "x-kit": "node",
@@ -162,7 +162,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -178,4 +178,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `crumbs[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `crumbs[].onAction` — Event handlers are not settable; use component events/actions.

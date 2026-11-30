@@ -25,7 +25,7 @@ Read-only record preview body; its parent chooses the width.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `displayId` | `string` | `summary?.identifier` | Human-readable record ID shown by record preview; provide it when the record has an external reference. |
 | `error` | `string` |  | Failure message shown by record preview; provide it when loading the preview fails. |
 | `href` | `string` | `summary?.href` | Navigation destination used by record preview; set it when the item should open a route or resource. |
@@ -341,7 +341,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string",
@@ -376,4 +376,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `summary.fields[].key` — DOM escape hatches and refs are not settable.

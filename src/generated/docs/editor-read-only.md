@@ -35,7 +35,7 @@ Read-only canonical JSON, with Markdown fallback for records awaiting backfill. 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback. |
 | `markdown` | `string` | `""` | Markdown document rendered by editor read only; provide it when rich JSON content is unavailable. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs. |
@@ -160,7 +160,7 @@ export default function DeliveryDecision() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "commentAnchors": {
       "type": "object",
@@ -225,7 +225,7 @@ export default function DeliveryDecision() {
             "$ref": "#/definitions/shared3"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function/render prop: needs application code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -235,7 +235,7 @@ export default function DeliveryDecision() {
             "$ref": "#/definitions/shared3"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function/render prop: needs application code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -255,7 +255,7 @@ export default function DeliveryDecision() {
       "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs."
     }
   },
@@ -302,7 +302,7 @@ export default function DeliveryDecision() {
       }
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function/render prop: needs application code."
     },
     "shared4": {
       "type": "object",
@@ -904,13 +904,13 @@ export default function DeliveryDecision() {
 
 ## Unsupported props
 
-- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
-- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+- `commentAnchors.onCommentSelection` — Event handlers are not settable; use component events/actions.
+- `commentAnchors.onAnchorClick` — Event handlers are not settable; use component events/actions.
+- `sources[].search` — Function/render prop: needs application code.
+- `sources[].canOpen` — Function/render prop: needs application code.
+- `sources[].renderItem` — Function/render prop: needs application code.
+- `sources[].renderChip` — Function/render prop: needs application code.
+- `sources[].renderPreview` — Function/render prop: needs application code.
+- `sources[].href` — Function/render prop: needs application code.
+- `sources[].toMarkdown` — Function/render prop: needs application code.
+- `resolveMediaSrc` — Function/render prop: needs application code.

@@ -114,7 +114,7 @@ const columns = helper.columns([
       "description": "The text. Anything that is not a link or bold is rendered literally."
     },
     "resolveHref": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
     },
     "linkVariant": {
@@ -141,4 +141,4 @@ const columns = helper.columns([
 
 ## Unsupported props
 
-- `resolveHref` — Function/render prop requires application code; it is not a literal or binding.
+- `resolveHref` — Function/render prop: needs application code.

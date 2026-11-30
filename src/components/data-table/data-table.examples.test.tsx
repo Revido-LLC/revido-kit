@@ -18,6 +18,9 @@ describe("DataTable examples", () => {
   it("publishes the documented examples", () => {
     expect(examples.map(({ name }) => name)).toEqual([
       "Business columns",
+      "Sticky header and pinned columns",
+      "Drawer lines table",
+      "Header pinned to the page",
       "Elevated appearance",
       "Literal rows and columns",
       "Sortable + paginated",
@@ -34,5 +37,6 @@ describe("DataTable examples", () => {
       expect(() => render(<>{example.render()}</>), example.name).not.toThrow();
       cleanup();
     }
-  });
+    // The 300-row sticky example renders slowly in jsdom.
+  }, 30_000);
 });

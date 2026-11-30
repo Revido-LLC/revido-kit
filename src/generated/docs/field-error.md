@@ -27,7 +27,7 @@ field is invalid; the text comes from `children` or native/`validate` errors.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ChildrenOrFunction<FieldErrorRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `ClassNameOrFunction<FieldErrorRenderProps>` | `'react-aria-FieldError'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `ClassNameOrFunction<FieldErrorRenderProps>` | `'react-aria-FieldError'` | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `elementType` | `string` | `'span'` | The HTML element type to render. Defaults to `'span'`. Set to `'div'` when using block-level children (e.g. `<ul>`) to avoid invalid HTML. |
 | `render` | `DOMRenderFunction<"div", FieldErrorRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
@@ -98,10 +98,10 @@ export default function InvalidReference() {
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
       "default": "react-aria-FieldError"
     },
     "children": {
@@ -110,17 +110,12 @@ export default function InvalidReference() {
           "x-kit": "node"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ]
     }
   },
-  "additionalProperties": false,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "additionalProperties": false
 }
 ```
 
@@ -130,6 +125,6 @@ export default function InvalidReference() {
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `className` — Function/render prop requires application code; it is not a literal or binding.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `className` — Function/render prop: needs application code.
+- `children` — Function/render prop: needs application code.

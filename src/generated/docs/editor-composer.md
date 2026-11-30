@@ -39,7 +39,7 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
 | `attachAction` | `{ onFiles: (files: File[]) => void; accept?: string; multiple?: boolean; label?: string; isDisabled?: boolean; }` |  | Shows a Plus button in the footer that opens a file picker; `accept` is passed to the input. |
 | `attachments` | `{ items: readonly AttachmentItem[]; onRemove?: ((id: string) => void); onRetry?: ((id: string) => void); }` |  | Files attached to the draft, shown above the editor. Removing one calls `onRemove`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges and selection callbacks; provide them when the document supports anchored discussion. |
 | `containerRef` | `Ref<HTMLDivElement>` |  | Ref to the composer shell element. `ref` itself reaches the editor handle. |
 | `defaultMarkdown` | `string` |  | Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied. |
@@ -465,7 +465,7 @@ export default function ProjectComment() {
             "$ref": "#/definitions/shared3"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function/render prop: needs application code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -475,7 +475,7 @@ export default function ProjectComment() {
             "$ref": "#/definitions/shared3"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function/render prop: needs application code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -621,7 +621,7 @@ export default function ProjectComment() {
       "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Overrides the provider's display resolver without changing saved media identities."
     },
     "extraSlashCommands": {
@@ -824,7 +824,7 @@ export default function ProjectComment() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -879,7 +879,7 @@ export default function ProjectComment() {
       }
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function/render prop: needs application code."
     },
     "shared4": {
       "type": "object",
@@ -1674,42 +1674,42 @@ export default function ProjectComment() {
 
 ## Unsupported props
 
-- `sendAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `stopAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments.onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments.onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachAction.onFiles` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sendAction.onPress` — Event handlers are not settable; use component events/actions.
+- `stopAction.onPress` — Event handlers are not settable; use component events/actions.
+- `attachments.onRemove` — Event handlers are not settable; use component events/actions.
+- `attachments.onRetry` — Event handlers are not settable; use component events/actions.
+- `onOpenAttachment` — Event handlers are not settable; use component events/actions.
+- `attachAction.onFiles` — Event handlers are not settable; use component events/actions.
 - `containerRef` — React refs point to mounted objects; wire them in the app.
 - `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
 - `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `sources[].search` — Function/render prop: needs application code.
+- `sources[].canOpen` — Function/render prop: needs application code.
+- `sources[].renderItem` — Function/render prop: needs application code.
+- `sources[].renderChip` — Function/render prop: needs application code.
+- `sources[].renderPreview` — Function/render prop: needs application code.
+- `sources[].href` — Function/render prop: needs application code.
+- `sources[].toMarkdown` — Function/render prop: needs application code.
+- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable; use component events/actions.
 - `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
-- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
-- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `commentAnchors.onCommentSelection` — Event handlers are not settable; use component events/actions.
+- `commentAnchors.onAnchorClick` — Event handlers are not settable; use component events/actions.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.
-- `onUploadImage.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.ctx.onProgress` — Event handlers are not settable; use component events/actions.
 - `onUploadImage.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
-- `onUploadImage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage` — Event handlers are not settable; use component events/actions.
 - `onUploadVideo.file` — File is a runtime object, not a JSON object.
-- `onUploadVideo.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.ctx.onProgress` — Event handlers are not settable; use component events/actions.
 - `onUploadVideo.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
-- `onUploadVideo` — Event handlers are not settable props; use component events/actions with an app binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
-- `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
+- `onUploadVideo` — Event handlers are not settable; use component events/actions.
+- `resolveMediaSrc` — Function/render prop: needs application code.
+- `extraSlashCommands[].run` — Function/render prop: needs application code.
 - `onSubmit.payload` — KeyboardEvent contains browser objects; bind the event in the app.
-- `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSubmit` — Event handlers are not settable; use component events/actions.
+- `ref` — DOM escape hatches and refs are not settable.
 - `onPaste.payload` — ClipboardEvent contains browser objects; bind the event in the app.
-- `onPaste` — Event handlers are not settable props; use component events/actions with an app binding.
-- `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `agent.onProposalDecision` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPaste` — Event handlers are not settable; use component events/actions.
+- `agent.onComment` — Event handlers are not settable; use component events/actions.
+- `agent.onProposalDecision` — Event handlers are not settable; use component events/actions.

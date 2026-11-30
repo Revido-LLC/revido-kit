@@ -42,7 +42,7 @@ owns the label and error rendering.
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
-| `className` | `ClassNameOrFunction<TextFieldRenderProps>` | `'react-aria-TextField'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `ClassNameOrFunction<TextFieldRenderProps>` | `'react-aria-TextField'` | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultValue` | `string` |  | The default value (uncontrolled). |
 | `enterKeyHint` | `"enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send"` |  | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
@@ -96,7 +96,7 @@ Usage fragment · Supply the application values shown below.
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.48 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
@@ -136,7 +136,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
       "description": "Shown when the field is invalid; defaults to the browser/validator message."
@@ -218,20 +218,15 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
       "default": "react-aria-TextField"
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "x-kit-aria": true
 }
 ```
 
@@ -242,6 +237,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `className` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `errorMessage` — Function/render prop: needs application code.
+- `className` — Function/render prop: needs application code.

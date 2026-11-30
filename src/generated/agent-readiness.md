@@ -2,6 +2,7 @@
 
 `agent-actionable` requires a declared agent action and target adapter, documented Kit props and examples, keyboard guidance, supported required props, and a valid candidate tree. `composable` entries can be placed in a tree but have no declared agent action. `documented` entries need an app binding or another representable example before composition.
 
+- **ActionRow — composable:** No declared agent action or target adapter.
 - **AddressFields — documented:** No valid candidate tree: Prop onChange is not settable; use component events/actions.; Example requires local variables, functions or state.; Prop value is not a literal or binding.; Prop messages is not a literal or binding.
 - **AlertDialog — composable:** No declared agent action or target adapter.
 - **Amount — composable:** No declared agent action or target adapter.
@@ -150,6 +151,7 @@
 - **OverlayHost — composable:** No declared agent action or target adapter.
 - **Page — composable:** No declared agent action or target adapter.
 - **PageBar — composable:** No declared agent action or target adapter.
+- **PageBarItem — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageBarItem.
 - **PageContent — composable:** No declared agent action or target adapter.
 - **PageCount — composable:** No declared agent action or target adapter.
 - **PageEdge — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageEdge.
@@ -207,6 +209,7 @@
 - **ReviewSummaryButton — documented:** No valid candidate tree: Prop context is not a literal or binding.
 - **ReviewValues — documented:** No valid candidate tree: Prop context is not a literal or binding.
 - **SearchField — composable:** No declared agent action or target adapter.
+- **SearchTrigger — documented:** No valid candidate tree: Prop onPress is not settable; use component events/actions.; Prop crumbs is not a literal or binding.
 - **SegmentedControl — composable:** No declared agent action or target adapter.
 - **Select — composable:** No declared agent action or target adapter.
 - **SelectItem — composable:** No declared agent action or target adapter.

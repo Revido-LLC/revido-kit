@@ -40,7 +40,7 @@ Closes the sheet. Same as `DialogClose`.
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [Sheet](/design/components/sheet.md) for the complete composition.
 
@@ -186,7 +186,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -267,10 +267,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `onPress` — Event handlers are not settable; use component events/actions.
 - `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart` — Event handlers are not settable; use component events/actions.
 - `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd` — Event handlers are not settable; use component events/actions.

@@ -35,7 +35,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `createLabel` | `string` |  | Text for the create control in the multi combo box; customize it for the surrounding action. |
 | `defaultSelectedKeys` | `string[]` | `[]` | Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -143,14 +143,14 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "items": {
       "type": "array",
@@ -219,7 +219,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Controlled input Value for the multi combo box; provide it when the application owns this state."
     },
     "loadOptions": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Server search. Stale requests are aborted and ignored, including after unmount."
     },
     "isLoading": {
@@ -380,12 +380,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onInputChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `loadOptions` — Function/render prop requires application code; it is not a literal or binding.
-- `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onCreate` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `errorMessage` — Function/render prop: needs application code.
+- `ref` — DOM escape hatches and refs are not settable.
+- `onSelectionChange` — Event handlers are not settable; use component events/actions.
+- `onInputChange` — Event handlers are not settable; use component events/actions.
+- `loadOptions` — Function/render prop: needs application code.
+- `onRetry` — Event handlers are not settable; use component events/actions.
+- `onCreate` — Event handlers are not settable; use component events/actions.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.

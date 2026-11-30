@@ -15,7 +15,8 @@ import type { ThemeInput, TokenDef } from "./types";
  */
 
 const FEEDBACK = {
-  destructive: { scale: "error", hue: 27, darkLightness: 0.71 },
+  // destructive reads as text on soft tints and hover layers in every surface tier: AA needs a deeper light step and a lighter dark step.
+  destructive: { scale: "error", hue: 27, darkLightness: 0.79, lightStep: 600 },
   success: { scale: "success", hue: 150, darkLightness: 0.76 },
   warning: { scale: "warning", hue: 70, darkLightness: 0.82 },
   info: { scale: "info", hue: 245, darkLightness: 0.76 },
@@ -159,7 +160,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // ── Accent (brand) ─────────────────────────────────────────────────────
     color("primary", "color.primary.default", a(500), a(500), "Brand accent: primary buttons, focus, selection."),
     color("primary-foreground", "color.primary.foreground", onBrand, onBrand, "Text on primary fills."),
-    color("primary-hover", "color.primary.hover", a(600), a(400), "Hovered primary fill."),
+    // Dark hover deepens instead of lightening: white text on the lighter step fell to 2.95:1.
+    color("primary-hover", "color.primary.hover", a(600), a(600), "Hovered primary fill."),
     color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
 
@@ -184,7 +186,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       return Math.abs(lightness - spec.darkLightness) < Math.abs(closestLightness - spec.darkLightness) ? step : closest;
     });
     tokens.push(
-      color(role, `color.${role}.default`, scale(theme, scaleName, 500), scale(theme, scaleName, darkStep),
+      color(role, `color.${role}.default`, scale(theme, scaleName, ("lightStep" in spec ? spec.lightStep : 500) as ScaleStep), scale(theme, scaleName, darkStep),
         `${role} text, icons and solid fills (AA on surfaces).`),
       color(`${role}-subtle`, `color.${role}.subtle`, hued(0.6, 0.15, spec.hue, 0.1), hued(0.65, 0.15, spec.hue, 0.18),
         `Soft ${role} tint for badges, callouts and the soft-tint ${role === "destructive" ? "danger button" : "chip"}.`),

@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
 import { subcomponentExamples } from "../lib/examples";
+import * as actionRowExamples from "../components/action-row/action-row.examples";
 import * as addressFieldsExamples from "../components/address-fields/address-fields.examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
@@ -104,6 +105,7 @@ import * as responsivePanelExamples from "../components/responsive-panel/respons
 import * as revealExamples from "../components/reveal/reveal.examples";
 import * as reviewRowExamples from "../components/review-row/review-row.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
+import * as searchTriggerExamples from "../components/search-trigger/search-trigger.examples";
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
@@ -148,6 +150,7 @@ export interface KitExamplesModule {
 
 /** slug → examples module, sorted by component name. */
 export const kitExamples: Record<string, KitExamplesModule> = {
+  "action-row": actionRowExamples,
   "address-fields": addressFieldsExamples,
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
@@ -299,6 +302,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "overlay-host": overlayHostExamples,
   "page": pageExamples,
   "page-bar": subcomponentExamples(pageExamples.meta, pageExamples.examples, "PageBar"),
+  "page-bar-item": subcomponentExamples(pageExamples.meta, pageExamples.examples, "PageBarItem"),
   "page-title": subcomponentExamples(pageExamples.meta, pageExamples.examples, "PageTitle"),
   "page-provider": subcomponentExamples(pageExamples.meta, pageExamples.examples, "PageProvider"),
   "page-content": subcomponentExamples(pageExamples.meta, pageExamples.examples, "PageContent"),
@@ -356,6 +360,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "review-values": subcomponentExamples(reviewRowExamples.meta, reviewRowExamples.examples, "ReviewValues"),
   "review-summary-button": subcomponentExamples(reviewRowExamples.meta, reviewRowExamples.examples, "ReviewSummaryButton"),
   "search-field": searchFieldExamples,
+  "search-trigger": searchTriggerExamples,
   "segmented-control": segmentedControlExamples,
   "select": selectExamples,
   "select-item": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectItem"),

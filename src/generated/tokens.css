@@ -124,7 +124,7 @@
   --primary-text: var(--brand-600);
   --badge-neutral: color-mix(in srgb, oklch(0.13 0.0044 75) 8%, oklch(0.99 0.0022 75));
   --badge-primary: color-mix(in srgb, oklch(0.548 0.205 269.41) 10%, oklch(0.99 0.0022 75));
-  --destructive: var(--error-500);
+  --destructive: var(--error-600);
   --destructive-subtle: oklch(0.6 0.15 27 / 10%);
   --destructive-foreground: var(--gray-0);
   --badge-danger: color-mix(in srgb, oklch(0.6 0.15 27) 10%, oklch(0.99 0.0022 75));
@@ -310,12 +310,12 @@
   --ring: var(--brand-400);
   --primary: var(--brand-500);
   --primary-foreground: var(--gray-0);
-  --primary-hover: var(--brand-400);
+  --primary-hover: var(--brand-600);
   --primary-subtle: oklch(0.548 0.205 269.41 / 20%);
   --primary-text: var(--brand-300);
   --badge-neutral: color-mix(in srgb, oklch(1 0 75) 10%, oklch(0.165 0.005 75));
   --badge-primary: color-mix(in srgb, oklch(0.548 0.205 269.41) 20%, oklch(0.165 0.005 75));
-  --destructive: var(--error-400);
+  --destructive: var(--error-300);
   --destructive-subtle: oklch(0.65 0.15 27 / 18%);
   --destructive-foreground: var(--gray-1000);
   --badge-danger: color-mix(in srgb, oklch(0.65 0.15 27) 18%, oklch(0.165 0.005 75));

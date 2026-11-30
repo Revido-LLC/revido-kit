@@ -37,7 +37,7 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultValue` | `SliderValue` |  | Initial uncontrolled value for the slider; use it when the application does not control subsequent changes. |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `label` | `ReactNode` |  | Visible label above the track. |
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",
@@ -251,9 +251,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onChangeEnd` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onValueCommit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `onChangeEnd` — Event handlers are not settable; use component events/actions.
+- `onValueChange` — Event handlers are not settable; use component events/actions.
+- `onValueCommit` — Event handlers are not settable; use component events/actions.

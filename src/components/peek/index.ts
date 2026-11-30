@@ -7,5 +7,7 @@ export {
   PeekHeader,
   PeekTitle,
   peekWidthFromCookie,
+  PEEK_SWITCH_ATTRIBUTE,
+  type PeekInteractOutsideEvent,
   type PeekProps,
 } from "./peek";

@@ -17,7 +17,7 @@
     {
       "path": "components/peek-title.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-title\nimport { PeekTitle, Peek, PeekHeader, PeekDescription, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-title\nimport { PeekTitle, DataTable, Peek, PeekHeader, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}\n    <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label=\"Invoice\"\n      // Dirty form? Keep it open (or ask \"Discard changes?\" yourself, then close):\n      onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}\n      // dismissOnOutsidePress={false} turns the gesture off entirely.\n    >\n      <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
     }
   ],
   "meta": {

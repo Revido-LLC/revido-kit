@@ -40,7 +40,7 @@ committed. The default reports each change, including an Escape rollback.
 | `align` | `"center" \| "end" \| "start"` | `"start"` | Keep this alignment in both the displayed title and the editable field. |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  | Focus editable title when it mounts; use it when editing should begin immediately. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `commitMode` | `"change" \| "blur"` | `"change"` | In click-to-edit, emit changes on Enter or blur instead of on each keystroke. |
 | `disabled` | `boolean` |  | Disable interaction with the editable title; use it when the action is unavailable. |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
@@ -201,7 +201,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -250,8 +250,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `onBlur` — Event handlers are not settable; use component events/actions.
 - `onKeyDown.payload` — KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app.
-- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown` — Event handlers are not settable; use component events/actions.
 - `inputRef` — React refs point to mounted objects; wire them in the app.

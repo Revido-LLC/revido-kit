@@ -29,7 +29,7 @@ Prefer this over `Button variant="link"` inside metric cards.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the stat card action; provide it when composing its body or slots. |
 | `aria-label` | `string` |  | Accessible name for the stat card action; provide it when the control needs a clear label. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `href` | `string` |  | Navigate through the Kit router when set. |
 | `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
@@ -93,7 +93,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",
@@ -134,4 +134,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPress` — Event handlers are not settable; use component events/actions.

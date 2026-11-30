@@ -45,7 +45,7 @@ quiet, unbranded frame use `AuthLayout`; inside an authenticated shell use `Page
 | `utilities` | `ReactNode` |  | Utilities such as a language or theme switch. On phones they sit in the brand band next to the logo; from `lg` they sit at the top of the form side. Rendered once per placement. |
 | `width` | `"form" \| "reading"` | `"form"` | `form` (default): a narrow form column. `reading`: a wider column for legal or long text. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -172,7 +172,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -193,4 +193,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.

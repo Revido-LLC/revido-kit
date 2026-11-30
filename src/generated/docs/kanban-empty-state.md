@@ -118,4 +118,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onAction` — Event handlers are not settable; use component events/actions.

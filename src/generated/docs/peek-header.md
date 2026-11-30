@@ -27,24 +27,26 @@
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [Peek](/design/components/peek.md) for the complete composition.
 
 ## Examples
 
-### Resizable peek
+### Dismiss on an outside press
 
 Shows PeekHeader in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
-  <PeekHeader>
-    <EditableTitle value={title} onChange={setTitle} />
-    <PeekClose />
-  </PeekHeader>
+<DataTable aria-label="Invoices" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}
+<Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label="Invoice"
+  // Dirty form? Keep it open (or ask "Discard changes?" yourself, then close):
+  onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}
+  // dismissOnOutsidePress={false} turns the gesture off entirely.
+>
+  <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>
   <PeekBody>…</PeekBody>
 </Peek>
 ```
@@ -83,7 +85,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -100,4 +102,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.

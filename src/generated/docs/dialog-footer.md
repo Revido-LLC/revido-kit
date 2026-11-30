@@ -7,7 +7,8 @@
 - Import: `import { DialogFooter } from "@revido/kit";`
 - Live docs: /design/components/dialog-footer
 
-Actions right-aligned; primary action last (rightmost).
+Actions right-aligned; primary action last (rightmost). An `ActionRow`: direct Buttons are reordered so
+the primary comes last, `helper` adds hint text at the start, and below 20rem of width the actions stack.
 
 ## When to use
 
@@ -26,8 +27,10 @@ Actions right-aligned; primary action last (rightmost).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `helper` | `ReactNode` |  | Hint text at the inline start; wraps above the actions when there is no room. |
+| `stack` | `ActionRowStack` | `"auto"` | `auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 See [Dialog](/design/components/dialog.md) for the complete composition.
 
@@ -65,7 +68,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `helper`, `children`
 
 ### Props schema
 
@@ -73,12 +76,25 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "helper": {
+      "x-kit": "node",
+      "description": "Hint text at the inline start; wraps above the actions when there is no room."
+    },
+    "stack": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "never"
+      ],
+      "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
+      "default": "auto"
+    },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -95,4 +111,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.

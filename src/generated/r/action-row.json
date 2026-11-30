@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-row",
+  "type": "registry:ui",
+  "title": "ActionRow",
+  "description": "End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "card-footer",
+    "dialog-footer",
+    "sheet-footer",
+    "button",
+    "toolbar"
+  ],
+  "files": [
+    {
+      "path": "components/action-row.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/action-row\nimport { ActionRow, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ActionRow>\n      <Button variant=\"outline\">Download PDF</Button>\n      <Button variant=\"secondary\">Send reminder</Button>\n      <Button>Record payment</Button>\n    </ActionRow>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "beta",
+    "docs": "/design/components/action-row",
+    "import": "import { ActionRow } from \"@revido/kit\";"
+  }
+}

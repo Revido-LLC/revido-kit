@@ -32,7 +32,7 @@ Groups related items under an optional heading. Selection can be set per section
 |---|---|---|---|
 | `children` | `ReactNode` |  | Static `MenuItem`s (for dynamic lists, map them yourself). |
 | `title` | `ReactNode` |  | Small uppercase heading for the group. |
-| `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` | `'react-aria-MenuSection'` | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
@@ -64,7 +64,7 @@ Usage fragment · Supply the application values shown below.
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.48 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `z-popover`
@@ -126,7 +126,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
       "default": "react-aria-MenuSection"
     }
   },
@@ -175,9 +175,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onSelectionChange` — Event handlers are not settable; use component events/actions.
 - `value` — Unresolved generic T requires an app binding.

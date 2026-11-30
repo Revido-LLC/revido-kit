@@ -32,7 +32,7 @@ A sent file card or image thumbnail. Use below message text; draft uploads use A
 | `onOpen` | `((item: AttachmentItem) => void)` |  | Open this file in an application-owned preview. |
 | `openLabel` | `string` | `` `Open ${item.name}` `` | Accessible action name. Pass a translation for non-English UIs. |
 | `typeLabel` | `string` | `derived from the MIME type and extension` | File kind shown alongside the size. Pass a translation for non-English UIs. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -177,7 +177,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -262,6 +262,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `onOpen` — Event handlers are not settable; use component events/actions.
+- `ref` — DOM escape hatches and refs are not settable.

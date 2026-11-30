@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-bar-item",
+  "type": "registry:ui",
+  "title": "PageBarItem",
+  "description": "PageBarItem is a part of Page.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "view-toolbar",
+    "breadcrumbs",
+    "segmented-control",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "components/page-bar-item.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-bar-item\nimport { PageBarItem, PageBar, SidebarTrigger, SearchTrigger, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageBar crumbs={[{ label: \"Billing\", href: \"/billing\" }, { label: \"Invoices\" }]} leading={<SidebarTrigger />}\n      search={<SearchTrigger label=\"Search Revido\" shortcut=\"mod+k\" expandFrom=\"3xl\" onPress={openPalette} />}\n      trailing={<><PageBarItem priority=\"low\"><RevButton /></PageBarItem><NotificationBell /><AccountMenu /></>} />\n    <PageHeader title=\"Invoices\" count={51} primaryAction={{ label: \"New invoice\", href: \"/invoices/new\" }} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/page-bar-item",
+    "import": "import { PageBarItem } from \"@revido/kit\";"
+  }
+}

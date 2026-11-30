@@ -4,7 +4,7 @@ import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { ConversationOutlineMenu } from "../conversation";
-import { Page, PageBar, PageContent, PageEdge, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { Page, PageBar, PageBarItem, PageContent, PageEdge, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
 import { KanbanBoard } from "../kanban/kanban";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
 import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
@@ -37,6 +37,37 @@ function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { ch
     </PageProvider>
   );
 }
+
+describe("PageBar on phones", () => {
+  it("keeps the count in the title row beside the title at every width, and only the title truncates", () => {
+    const { container } = render(<Shell><PageHeader title="Invoices" count={51} /></Shell>);
+    const row = container.querySelector('[data-slot="page-bar-title-row"]')!;
+    const heading = screen.getByRole("heading", { name: "Invoices" });
+    expect(row).toContainElement(heading);
+    expect(row).toContainElement(container.querySelector('[data-slot="page-bar-count"]') as HTMLElement);
+    expect(heading).toHaveClass("min-w-0", "truncate");
+    expect(container.querySelector('[data-slot="page-bar-count"]')).toHaveClass("shrink-0");
+    // No width-based stacking when there is no accessory: nothing can drop the count below the title.
+    expect(container.querySelector('[data-slot="page-bar-title-block"]')!.className).not.toContain("flex-col");
+  });
+
+  it("is one non-wrapping row; leading and the trailing end never shrink, the title block does", () => {
+    const { container } = render(<Shell><PageHeader title="Invoices" /></Shell>);
+    const row = container.querySelector('[data-slot="page-bar"] > div')!;
+    expect(row).toHaveClass("flex-nowrap");
+    expect(container.querySelector('[data-slot="page-bar-leading"]')).toHaveClass("shrink-0");
+    expect(container.querySelector('[data-slot="page-bar-end"]')).toHaveClass("shrink-0");
+  });
+
+  it("PageBarItem adds no box and hides by container width, in source order", () => {
+    render(<PageProvider><PageBar crumbs={[{ label: "Invoices" }]} trailing={<><PageBarItem priority="low"><button>Rev</button></PageBarItem><PageBarItem priority="high"><button>Search</button></PageBarItem><button>Account</button></>} /></PageProvider>);
+    const low = screen.getByRole("button", { name: "Rev" }).parentElement!;
+    const high = screen.getByRole("button", { name: "Search" }).parentElement!;
+    expect(low).toHaveClass("contents", "@max-[40rem]/page-bar:hidden");
+    expect(high).toHaveClass("contents", "@max-[22rem]/page-bar:hidden");
+    expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual(["Rev", "Search", "Account"]);
+  });
+});
 
 describe("PageBar", () => {
   it("keeps the default accessory below at compact widths and places inline accessories on one row", () => {

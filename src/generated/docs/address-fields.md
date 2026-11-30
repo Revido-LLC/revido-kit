@@ -46,7 +46,7 @@ location (TextField) or for showing a stored address (`formatAddressLines`).
 | `aria-label` | `string` | `"Address" (Kit catalog)` | Accessible name of the group. |
 | `autoCompleteSection` | `string` |  | Autofill section, e.g. `"shipping"` or `"billing"`, prefixed to each field's `autocomplete` token. |
 | `before` | `Partial<Record<AddressFieldsField, ReactNode>>` |  | Content in its own row before the row holding a field, e.g. `{ street: <Notice … /> }`. Dropped while the field isn't shown. |
-| `className` | `string` |  | Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root group. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly string[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
 | `countryPosition` | `"start" \| "end" \| "none"` | `"start"` | Where the country picker goes; `none` hides it and the app sets `value.country`. |
 | `errorMessage` | `((validation: AddressFieldsValidation) => string)` |  | Text for the built-in errors, which appear after a field is left or its form is submitted. Defaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`, `Choose an option from the list.` and `Use at most {maxLength} characters.` |
@@ -133,7 +133,7 @@ Usage fragment · Supply the application values shown below.
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.48 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
@@ -160,7 +160,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root group. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "value": {
       "type": "object",
@@ -261,7 +261,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
     },
     "errorMessage": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
     },
     "countries": {
@@ -925,8 +925,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `ref` — DOM escape hatches and refs are not settable.
 - `onChange.details.format.postalCodePattern` — RegExp is a runtime object, not a JSON object.
-- `onChange.details.format.subdivisions[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange.details.format.subdivisions[].key` — DOM escape hatches and refs are not settable.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `errorMessage` — Function/render prop: needs application code.

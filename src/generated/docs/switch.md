@@ -38,7 +38,7 @@ and exposes `data-state="checked|unchecked"` on the root.
 |---|---|---|---|
 | `checked` | `boolean` |  | Radix compatibility: prefer `isSelected`. |
 | `children` | `ReactNode` |  | Visible label rendered to the right of the track. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultChecked` | `boolean` |  | Radix compatibility: prefer `defaultSelected`. |
 | `defaultSelected` | `boolean` |  | Whether the switch is on initially (uncontrolled). |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
@@ -98,7 +98,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41) / dark oklch(0.68 0.168 269.41))
+- `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41))
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
@@ -139,7 +139,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",
@@ -220,7 +220,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onCheckedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `onCheckedChange` — Event handlers are not settable; use component events/actions.

@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
+import { ActionRow, type ActionRowProps } from "../action-row/action-row";
 
 /** Card surface classes, exported for elements that must look like a Card. */
 export const cardVariants = cva(
@@ -117,10 +118,12 @@ export function CardContent({ className, ...props }: ComponentProps<"div">) {
 }
 
 /**
- * Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
+ * Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are
+ * reordered and a wrong source order warns in development). Pass `helper` for hint text at the start.
  * Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
  * `pt-6` so the actions are centred between the rule and the card edge.
+ * It never stacks (`stack="never"`): a Card may be shrink-to-fit, so it must not depend on its parent's width.
  */
-export function CardFooter({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-footer" className={cn("flex items-center justify-end gap-2 px-6 pb-6 [.border-t]:pt-6", className)} {...props} />;
+export function CardFooter({ className, stack = "never", ...props }: ActionRowProps) {
+  return <ActionRow data-slot="card-footer" stack={stack} className={cn("px-6 pb-6 [.border-t]:pt-6", className)} {...props} />;
 }

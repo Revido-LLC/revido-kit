@@ -179,5 +179,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handlers are not settable; use component events/actions.
+- `onBlur` — Event handlers are not settable; use component events/actions.

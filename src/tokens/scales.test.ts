@@ -42,7 +42,10 @@ function semanticValues(json: Record<string, unknown>): Map<string, ResolvedToke
 describe("frozen semantic baseline", () => {
   // Deliberate dark-mode changes: the four feedback roles were re-tuned, and muted/secondary
   // were lifted a step because they equalled the card/popover surfaces they sit on.
-  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary)$/;
+  // primary-hover deepens in dark (white text on the lighter step was 2.95:1), and destructive text needs AA as text on its soft
+  // tint and hover layer in every surface tier (e2e/contrast-audit.spec.ts): a lighter dark step and a deeper light step.
+  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary)$|^primary-hover$/;
+  const LIGHT_CHANGES = /^destructive$/;
 
   it("preserves every resolved value except the deliberate dark-mode changes", () => {
     const before = semanticValues(baseline);
@@ -52,7 +55,7 @@ describe("frozen semantic baseline", () => {
       const next = after.get(name);
       if (!next) { changed.push(`${name}: missing`); continue; }
       for (const mode of MODES) {
-        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name))) {
+        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name)) && !(mode === "light" && LIGHT_CHANGES.test(name))) {
           changed.push(`${name} ${mode}: ${old[mode]} → ${next[mode]}`);
         }
       }
@@ -65,8 +68,9 @@ describe("frozen semantic baseline", () => {
       const old = lch(semanticValues(baseline).get(role)!.dark);
       const current = semanticValues(JSON.parse(renderTokensJson(revidoTheme, clampColors))).get(role)!;
       const next = lch(current.dark);
-      expect(Math.abs(next.c - old.c), `${role} chroma: ${old.c} → ${next.c}`).toBeLessThanOrEqual(0.035);
-      expect(Math.abs(next.l - old.l), `${role} lightness: ${old.l} → ${next.l}`).toBeLessThanOrEqual(0.04);
+      expect(Math.abs(next.c - old.c), `${role} chroma: ${old.c} → ${next.c}`).toBeLessThanOrEqual(role === "destructive" ? 0.05 : 0.035);
+      // destructive is deliberately lighter in dark mode so its text meets AA on every tint and surface tier.
+      expect(Math.abs(next.l - old.l), `${role} lightness: ${old.l} → ${next.l}`).toBeLessThanOrEqual(role === "destructive" ? 0.12 : 0.04);
     });
   }
 });

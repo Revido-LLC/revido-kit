@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-trigger",
+  "type": "registry:ui",
+  "title": "SearchTrigger",
+  "description": "The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "command-trigger",
+    "search-field",
+    "page-bar",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/search-trigger.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/search-trigger\nimport { SearchTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SearchTrigger label=\"Search Revido\" shortcut=\"mod+k\" expandFrom=\"md\" width=\"md\" onPress={openPalette} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "beta",
+    "docs": "/design/components/search-trigger",
+    "import": "import { SearchTrigger } from \"@revido/kit\";"
+  }
+}

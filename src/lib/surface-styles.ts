@@ -21,3 +21,19 @@ export const tableStyle = {
   groupHeader: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
   footer: `${surfaceTier.page} text-2xs font-medium text-foreground-secondary`,
 } as const;
+
+/**
+ * The elevated table look (`DataTable appearance="elevated"`): the table is one raised object; the header is
+ * a quiet tertiary label over a hairline, rows are separated by hairlines only, and there is no tinted band.
+ */
+export const elevatedTableStyle = {
+  frame: `${surfaceTier.raised} shadow-card`,
+  header: "text-xs font-medium text-foreground-tertiary",
+  groupHeader: "bg-background-sunken/50 text-xs font-medium text-foreground-secondary",
+  footer: "text-xs font-medium text-foreground-secondary tabular-nums",
+  // A focus ring drawn inside the row: an outline, because a table row cannot carry a box-shadow reliably.
+  rowFocus: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+  // The start-edge accent of a selected row; a transparent edge reserves the width so selecting never shifts content.
+  accentEdge: "border-s-2 border-s-transparent group-selected/row:border-s-primary",
+  accentEdgeHeader: "border-s-2 border-s-transparent",
+} as const;

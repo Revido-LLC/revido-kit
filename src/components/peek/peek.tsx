@@ -21,6 +21,7 @@ import { ModalPortalContext } from "../../lib/overlay";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { getTabbables } from "../../lib/tabbable";
+import { PEEK_SWITCH_ATTRIBUTE, useOutsidePressDismiss, type PeekInteractOutsideEvent } from "../../lib/use-outside-press";
 import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
   DialogBody,
@@ -37,6 +38,7 @@ const MAX_WIDTH_RATIO = 0.9;
 const RESIZE_STEP_PX = 24;
 /** A Peek this close to the viewport width (px) counts as full width, and is modal. */
 const FULL_WIDTH_TOLERANCE_PX = 2;
+
 const WIDTHS = {
   default: "--peek-width-default",
   sm: "--record-drawer-width-sm",
@@ -49,6 +51,8 @@ const PEEK_INSET = "var(--peek-inset, var(--shell-inset, 0px))";
 
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
+export { PEEK_SWITCH_ATTRIBUTE, type PeekInteractOutsideEvent };
+
 export interface PeekProps {
   /** Content rendered inside the peek; provide it when composing its body or slots. */
   children?: ReactNode;
@@ -60,6 +64,10 @@ export interface PeekProps {
   onOpenChange?: (isOpen: boolean) => void;
   /** Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. */
   onExitComplete?: () => void;
+  /** Close on a mouse or touch press outside (see the Dismiss example for what is not outside). `false` for drawers with unsaved work. @default true */
+  dismissOnOutsidePress?: boolean;
+  /** Before an outside press closes it: `event.preventDefault()` keeps it open (dirty form). */
+  onInteractOutside?: (event: PeekInteractOutsideEvent) => void;
   /** Accessible name when there is no PeekTitle. */
   "aria-label"?: string;
   /**
@@ -143,6 +151,8 @@ export function Peek({
   defaultOpen,
   onOpenChange,
   onExitComplete,
+  dismissOnOutsidePress = true,
+  onInteractOutside,
   "aria-label": ariaLabel,
   widthCookie,
   size = "default",
@@ -194,6 +204,9 @@ export function Peek({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [state]);
+
+  // Pressing outside dismisses (see useOutsidePressDismiss for what is not outside).
+  useOutsidePressDismiss({ isOpen: state.isOpen, enabled: dismissOnOutsidePress, panelRef, pageRootsRef, onDismiss: state.close, onInteractOutside });
 
   // Remember what had focus before the peek took it, to give it back on close.
   useEffect(() => {

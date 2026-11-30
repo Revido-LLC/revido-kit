@@ -47,7 +47,7 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 | `title` (required) | `ReactNode` |  | Visible title of the disclosure; provide it when the item needs a named heading. |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Numeric total shown by disclosure; provide it when users need the size of the associated set. |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `density` | `"default" \| "compact"` | `"default"` | Main sections use default; property rail groups use compact. |
@@ -223,7 +223,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
     },
     "emptyIcon": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
     },
     "defaultExpanded": {
@@ -262,7 +262,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string",
@@ -321,6 +321,6 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Unsupported props
 
-- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `addAction.onPress` — Event handlers are not settable; use component events/actions.
+- `emptyIcon` — Function/render prop: needs application code.
+- `onExpandedChange` — Event handlers are not settable; use component events/actions.

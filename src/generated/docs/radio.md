@@ -30,7 +30,7 @@ root is just the circle (pair it with `<label htmlFor={id}>`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Visible label rendered to the right of the circle. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the circle. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `value` (required) | `string` |  | The value of the radio button, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio#Value). |
@@ -91,7 +91,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",
@@ -127,5 +127,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.

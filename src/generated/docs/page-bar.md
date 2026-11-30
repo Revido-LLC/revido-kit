@@ -13,7 +13,10 @@ The app shell's compact top bar: breadcrumb trail ending in the page title (the
 page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
 `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
 collapses to a back link to the parent and the title.
-The title keeps its full text on hover and keyboard focus when truncated.
+The title keeps its full text on hover and keyboard focus when truncated. The bar is always one row of the
+`--header-height` token: the title truncates (its count stays beside it), the leading control and the trailing
+controls never shrink, and `PageBarItem` priorities drop optional controls on narrow bars. Apps need no
+className overrides to make it fit a phone.
 The breadcrumb/title gutter matches PageContent: 16px, 24px from md.
 
 Needs a `PageProvider` above both the bar and the pages. The root carries
@@ -37,10 +40,11 @@ has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-b
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `crumbs` (required) | `BreadcrumbItem[]` |  | Where the page sits: ancestors first, the current page last. Usually built from the route. The last item is the fallback title; a `PageHeader` title replaces it (e.g. a record's name instead of "Details"). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
-| `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
+| `search` | `ReactNode` |  | The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority="high"`. |
+| `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). Wrap each in `PageBarItem` to hide the least important ones on narrow bars. |
 
 See [Page](/design/components/page.md) for the complete composition.
 
@@ -95,7 +99,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `leading`, `trailing`
+- Slots: `leading`, `search`, `trailing`
 
 ### Props schema
 
@@ -135,9 +139,13 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Before the title, e.g. `<SidebarTrigger />` (shown below md)."
     },
+    "search": {
+      "x-kit": "node",
+      "description": "The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority=\"high\"`."
+    },
     "trailing": {
       "x-kit": "node",
-      "description": "After the page actions: app-wide controls (search, notifications, account)."
+      "description": "After the page actions: app-wide controls (search, notifications, account). Wrap each in `PageBarItem` to hide the least important ones on narrow bars."
     },
     "headingLevel": {
       "type": "number",
@@ -154,7 +162,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -170,4 +178,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `crumbs[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `crumbs[].onAction` — Event handlers are not settable; use component events/actions.

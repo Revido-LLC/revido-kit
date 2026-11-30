@@ -32,7 +32,7 @@ height), so never set one. For a plain action use Button; for search use Command
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `string` |  | The prompt, e.g. "Ask Rev anything…". Also the accessible name unless `aria-label` is given. |
-| `className` | `string` |  | Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position); the launcher owns its padding, height and surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `description` | `string` |  | One quiet line under the title naming what it covers, e.g. "Projects · clients · meetings · docs". |
 | `leading` | `ReactNode` |  | A 28px round mark at the start (an avatar or brand mark); the launcher insets it 6px on every side. |
 | `shortcut` | `string` |  | Keyboard shortcut that opens the same thing, e.g. `"mod+j"` (platform-aware keycaps; hidden on touch). |
@@ -123,7 +123,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -164,5 +164,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted.
+- `ref` — DOM escape hatches and refs are not settable.

@@ -36,7 +36,7 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. |
 | `content` (required) | `ReactNode` |  | Short label shown in the tooltip. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
 | `crossOffset` | `number` |  | Shift the tooltip along the trigger's cross axis, in CSS pixels. |
 | `defaultOpen` | `boolean` |  | Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes. |
@@ -198,7 +198,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -228,4 +228,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.

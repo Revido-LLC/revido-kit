@@ -30,8 +30,8 @@ const OUTLINE: Record<BadgeTone, string> = {
 };
 
 const DOT: Record<BadgeTone, string> = {
-  neutral: "bg-foreground-quaternary",
-  primary: "bg-primary",
+  neutral: "bg-foreground-tertiary",
+  primary: "bg-primary-text",
   success: "bg-success",
   warning: "bg-warning",
   danger: "bg-destructive",

@@ -6,6 +6,12 @@
     "homepage": "/design",
     "items": [
       {
+        "name": "action-row",
+        "type": "registry:ui",
+        "title": "ActionRow",
+        "description": "End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container."
+      },
+      {
         "name": "address-fields",
         "type": "registry:ui",
         "title": "AddressFields",
@@ -153,7 +159,7 @@
         "name": "card-footer",
         "type": "registry:ui",
         "title": "CardFooter",
-        "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost)."
+        "description": "Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are\nreordered and a wrong source order warns in development)."
       },
       {
         "name": "card-header",
@@ -894,6 +900,12 @@
         "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
       },
       {
+        "name": "page-bar-item",
+        "type": "registry:ui",
+        "title": "PageBarItem",
+        "description": "PageBarItem is a part of Page."
+      },
+      {
         "name": "page-content",
         "type": "registry:ui",
         "title": "PageContent",
@@ -1234,6 +1246,12 @@
         "type": "registry:ui",
         "title": "SearchField",
         "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits."
+      },
+      {
+        "name": "search-trigger",
+        "type": "registry:ui",
+        "title": "SearchTrigger",
+        "description": "The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough."
       },
       {
         "name": "segmented-control",
@@ -1622,6 +1640,36 @@
     ]
   },
   "items": {
+    "action-row": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "action-row",
+      "type": "registry:ui",
+      "title": "ActionRow",
+      "description": "End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "card-footer",
+        "dialog-footer",
+        "sheet-footer",
+        "button",
+        "toolbar"
+      ],
+      "files": [
+        {
+          "path": "components/action-row.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/action-row\nimport { ActionRow, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ActionRow>\n      <Button variant=\"outline\">Download PDF</Button>\n      <Button variant=\"secondary\">Send reminder</Button>\n      <Button>Record payment</Button>\n    </ActionRow>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/action-row",
+        "import": "import { ActionRow } from \"@revido/kit\";"
+      }
+    },
     "address-fields": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "address-fields",
@@ -2299,7 +2347,7 @@
       "name": "card-footer",
       "type": "registry:ui",
       "title": "CardFooter",
-      "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost).",
+      "description": "Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are\nreordered and a wrong source order warns in development).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -2311,7 +2359,7 @@
         {
           "path": "components/card-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/card-footer\nimport { CardFooter, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/card-footer\nimport { CardFooter, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CardFooter helper=\"Last invoice sent 12 Nov\">\n      <Button variant=\"outline\">Open Xero</Button>\n      <Button>Create invoice</Button>\n    </CardFooter>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3520,7 +3568,7 @@
         {
           "path": "components/data-table.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/data-table\nimport { DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"People\" data={[{ id: \"ada\", name: \"Ada\", role: \"Engineer\" }, { id: \"grace\", name: \"Grace\", role: \"Lead\" }]} columns={[{ accessorKey: \"name\", header: \"Name\", enableSorting: true }, { accessorKey: \"role\", header: \"Role\" }]} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/data-table\nimport { DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const helper = createDataTableColumnHelper<Invoice>();\n    const columns = helper.columns([\n      helper.identifier(\"number\", { header: \"Number\", enableSorting: true }),\n      helper.stack(\"client\", { header: \"Client\", avatar: \"company\", secondary: (row) => row.project }),\n      helper.status(\"status\", { header: \"Status\", tone: { paid: \"success\", sent: \"primary\", overdue: \"danger\", draft: \"neutral\" }, label: { paid: \"Paid\", sent: \"Sent\", overdue: \"Overdue\", draft: \"Draft\" } }),\n      helper.date(\"issued\", { header: \"Issued\", priority: 4 }),   // leaves the grid below lg (1024px)\n      helper.date(\"due\", { header: \"Due\", priority: 3 }),         // leaves below md (768px)\n      helper.money(\"total\", { header: \"Total\", currency: (row) => row.currency, minorUnits: true }),\n      helper.actions({\n        actions: (row) => [{ id: \"download\", label: `Download ${row.number}`, icon: Download, onPress: () => download(row) }],\n        menu: (row) => [{ id: \"void\", label: `Void ${row.number}`, tone: \"danger\", onPress: () => voidInvoice(row) }],\n      }),\n    ]);\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} appearance=\"elevated\" hidePagination />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5864,6 +5912,35 @@
         "import": "import { PageBar } from \"@revido/kit\";"
       }
     },
+    "page-bar-item": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-bar-item",
+      "type": "registry:ui",
+      "title": "PageBarItem",
+      "description": "PageBarItem is a part of Page.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "view-toolbar",
+        "breadcrumbs",
+        "segmented-control",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "components/page-bar-item.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-bar-item\nimport { PageBarItem, PageBar, SidebarTrigger, SearchTrigger, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageBar crumbs={[{ label: \"Billing\", href: \"/billing\" }, { label: \"Invoices\" }]} leading={<SidebarTrigger />}\n      search={<SearchTrigger label=\"Search Revido\" shortcut=\"mod+k\" expandFrom=\"3xl\" onPress={openPalette} />}\n      trailing={<><PageBarItem priority=\"low\"><RevButton /></PageBarItem><NotificationBell /><AccountMenu /></>} />\n    <PageHeader title=\"Invoices\" count={51} primaryAction={{ label: \"New invoice\", href: \"/invoices/new\" }} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "stable",
+        "docs": "/design/components/page-bar-item",
+        "import": "import { PageBarItem } from \"@revido/kit\";"
+      }
+    },
     "page-content": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "page-content",
@@ -6144,7 +6221,7 @@
         {
           "path": "components/peek.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek\nimport { Peek, PeekHeader, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek\nimport { Peek, DataTable, PeekHeader, PeekTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}\n    <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label=\"Invoice\"\n      // Dirty form? Keep it open (or ask \"Discard changes?\" yourself, then close):\n      onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}\n      // dismissOnOutsidePress={false} turns the gesture off entirely.\n    >\n      <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6173,7 +6250,7 @@
         {
           "path": "components/peek-body.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-body\nimport { PeekBody, Peek, PeekHeader, EditableTitle, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-body\nimport { PeekBody, DataTable, Peek, PeekHeader, PeekTitle, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}\n    <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label=\"Invoice\"\n      // Dirty form? Keep it open (or ask \"Discard changes?\" yourself, then close):\n      onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}\n      // dismissOnOutsidePress={false} turns the gesture off entirely.\n    >\n      <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6202,7 +6279,7 @@
         {
           "path": "components/peek-close.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-close\nimport { PeekClose, Peek, PeekHeader, EditableTitle, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-close\nimport { PeekClose, DataTable, Peek, PeekHeader, PeekTitle, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}\n    <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label=\"Invoice\"\n      // Dirty form? Keep it open (or ask \"Discard changes?\" yourself, then close):\n      onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}\n      // dismissOnOutsidePress={false} turns the gesture off entirely.\n    >\n      <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6289,7 +6366,7 @@
         {
           "path": "components/peek-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-header\nimport { PeekHeader, Peek, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-header\nimport { PeekHeader, DataTable, Peek, PeekTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}\n    <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label=\"Invoice\"\n      // Dirty form? Keep it open (or ask \"Discard changes?\" yourself, then close):\n      onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}\n      // dismissOnOutsidePress={false} turns the gesture off entirely.\n    >\n      <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6318,7 +6395,7 @@
         {
           "path": "components/peek-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-title\nimport { PeekTitle, Peek, PeekHeader, PeekDescription, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-title\nimport { PeekTitle, DataTable, Peek, PeekHeader, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}\n    <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label=\"Invoice\"\n      // Dirty form? Keep it open (or ask \"Discard changes?\" yourself, then close):\n      onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}\n      // dismissOnOutsidePress={false} turns the gesture off entirely.\n    >\n      <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7480,6 +7557,35 @@
         "status": "stable",
         "docs": "/design/components/search-field",
         "import": "import { SearchField } from \"@revido/kit\";"
+      }
+    },
+    "search-trigger": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-trigger",
+      "type": "registry:ui",
+      "title": "SearchTrigger",
+      "description": "The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "command-trigger",
+        "search-field",
+        "page-bar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/search-trigger.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/search-trigger\nimport { SearchTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SearchTrigger label=\"Search Revido\" shortcut=\"mod+k\" expandFrom=\"md\" width=\"md\" onPress={openPalette} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/search-trigger",
+        "import": "import { SearchTrigger } from \"@revido/kit\";"
       }
     },
     "segmented-control": {

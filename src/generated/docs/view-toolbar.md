@@ -15,6 +15,9 @@ are always in the same place.
 Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
 optional summary line (domain metrics, never the item count) → content.
 
+On narrow widths the search field flexes to the free width, Filter shows its icon only, and the trailing
+`actions` stay at the end edge, so no className overrides are needed to fit a phone.
+
 Slots: `children` (search + Filter) → `display` (Display, right next to
 Filter) → `actions` (optional trailing extras, right edge) → `filters`
 (active chips, own full-width line while filters apply). Page actions such
@@ -44,7 +47,7 @@ as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 | `aria-label` (required) | `string` |  | Names the toolbar for assistive tech, e.g. "Deal filters". |
 | `actions` | `ReactNode` |  | Trailing extras on the same line, pushed to the right edge: toolbar-level actions that are not about the view itself (Export, Refresh, "Log time"). Never wraps. Omit it on most pages — page actions belong in `PageHeader`. |
 | `children` | `ReactNode` |  | Start: search and the Filter button. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `display` | `ReactNode` |  | The view control: one `DisplayOptions` (layout, grouping, ordering, properties, options). Sits right after the Filter button — Filter and Display are one cluster on the left — and never wraps apart from it. |
 | `filters` | `ReactNode` |  | Active filters (`FilterChips`): their own line under the toolbar, across its whole width. Renders nothing when empty. |
 
@@ -150,7 +153,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

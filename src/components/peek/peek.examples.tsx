@@ -6,6 +6,29 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { EditableTitle } from "../editable-title/editable-title";
 import { Peek, PeekBody, PeekClose, PeekFooter, PeekHeader } from "./peek";
+import { createDataTableColumnHelper, DataTable } from "../data-table";
+
+type Invoice = { id: string; number: string; client: string };
+const INVOICES: Invoice[] = [{ id: "1", number: "INV-0033", client: "City Limousines" }, { id: "2", number: "INV-0034", client: "Acme Studio" }, { id: "3", number: "INV-0035", client: "Northwind Traders" }];
+const invoiceHelper = createDataTableColumnHelper<Invoice>();
+const invoiceColumns = invoiceHelper.columns([invoiceHelper.identifier("number", { header: "Number" }), invoiceHelper.stack("client", { header: "Client" })]);
+
+/** A list with a record peek beside it: a press on a row switches the record, a press on empty space dismisses. */
+function ListPeekDemo() {
+  const [current, setCurrent] = useState<Invoice | null>(INVOICES[1]!);
+  const [dirty, setDirty] = useState(false);
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <DataTable aria-label="Invoices" data={INVOICES} columns={invoiceColumns} hidePagination onRowAction={setCurrent} />
+      <label className="flex items-center gap-2 text-xs text-foreground-secondary"><input type="checkbox" checked={dirty} onChange={(event) => setDirty(event.target.checked)} /> The open record has unsaved edits (an outside press is blocked)</label>
+      <p className="text-xs text-foreground-tertiary">Press a row: the peek switches. Press empty page space: it closes. Escape closes it too.</p>
+      <Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label="Invoice" onInteractOutside={(event) => { if (dirty) event.preventDefault(); }}>
+        <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>
+        <PeekBody>{current?.client}</PeekBody>
+      </Peek>
+    </div>
+  );
+}
 
 function PeekDemo({ defaultExpanded = false }: { defaultExpanded?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -73,6 +96,20 @@ export const { meta, examples } = defineExamples(
     playground: () => <PeekDemo />,
   },
   [
+    {
+      name: "Dismiss on an outside press",
+      description: "Pressing outside closes the peek (mouse or touch); Escape inside closes it; focus returns to the opener. A row marked data-peek-switch (DataTable rows with a row action are) switches the record instead. Menus, selects, tooltips and dialogs opened from the peek are not outside; an open select takes the press first. A drag or text selection never dismisses. Opt out with dismissOnOutsidePress={false}, or guard with onInteractOutside.",
+      render: () => <ListPeekDemo />,
+      code: `<DataTable aria-label="Invoices" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}
+<Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label="Invoice"
+  // Dirty form? Keep it open (or ask "Discard changes?" yourself, then close):
+  onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}
+  // dismissOnOutsidePress={false} turns the gesture off entirely.
+>
+  <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>
+  <PeekBody>…</PeekBody>
+</Peek>`,
+    },
     {
       name: "Resizable peek",
       description: "Shows resizable peek with Peek. Use it for space-to-peek on a list row (details beside the list).",

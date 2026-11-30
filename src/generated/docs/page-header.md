@@ -43,7 +43,7 @@ header: h1 + count on the left, actions on the right.
 | `accessoryPlacement` | `"below" \| "inline"` | `"below"` | Keep the title and accessory on one row at every width; the title truncates. |
 | `ancestors` | `{ label: string; href?: string; }[]` |  | The trail before the title when the route can't name it (folders, parent records): replaces the PageBar's route-derived ancestors. |
 | `children` | `ReactNode` |  | Custom page actions that can't be a `PageAction` (a dropdown trigger). Prefer `primaryAction` / `secondaryActions`: custom actions need their own row below `md`. View switches and filters belong in the `ViewToolbar`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Item count of a list page — the standard count badge after the title. Never repeat it in the body. |
 | `description` | `ReactNode` |  | One line under the title. Standalone, it sits under the h1. Inside a `PageProvider` + `PageBar` shell the bar keeps one compact row, so the line renders at the top of the page body, directly under the bar's title (`data-slot="page-description"`), at every width. |
 | `isLoading` | `boolean` | `false` | The page's data is still loading: the title (the PageBar's title inside a shell) shows a skeleton and is announced as loading; count, accessory and description wait for the data. Actions stay. `title=""` is fine meanwhile. |
@@ -113,6 +113,19 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+```
+
+### One row at 320, 390, 768 and 1280
+
+The bar is one row of --header-height at every width: the title truncates with its count beside it, the search collapses to an icon and only leaves below 22rem, low-priority controls leave below 40rem, and the page's primary action becomes the compact +. No className overrides.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PageBar crumbs={[{ label: "Billing", href: "/billing" }, { label: "Invoices" }]} leading={<SidebarTrigger />}
+  search={<SearchTrigger label="Search Revido" shortcut="mod+k" expandFrom="3xl" onPress={openPalette} />}
+  trailing={<><PageBarItem priority="low"><RevButton /></PageBarItem><NotificationBell /><AccountMenu /></>} />
+<PageHeader title="Invoices" count={51} primaryAction={{ label: "New invoice", href: "/invoices/new" }} />
 ```
 
 ### Inline accessory at 320px
@@ -274,7 +287,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -324,10 +337,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-header/page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-header/one-row-at-320-390-768-and-1280#invoices` — The bar is one row of --header-height at every width: the title truncates with its count beside it, the search collapses to an icon and only leaves below 22rem, low-priority controls leave below 40rem, and the page's primary action becomes the compact +. No className overrides.
 
 ## Unsupported props
 
-- `primaryAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `secondaryActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `overflowActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `primaryAction.onPress` — Event handlers are not settable; use component events/actions.
+- `secondaryActions[].onPress` — Event handlers are not settable; use component events/actions.
+- `overflowActions[].onPress` — Event handlers are not settable; use component events/actions.

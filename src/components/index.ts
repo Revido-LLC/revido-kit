@@ -4,6 +4,7 @@
  */
 export * from "./alert-dialog";
 export * from "./auth-layout";
+export * from "./action-row";
 export * from "./auth-split-layout";
 export * from "./address-fields";
 export * from "./amount";
@@ -53,6 +54,7 @@ export * from "./radio-group";
 export * from "./resizable";
 export * from "./reveal";
 export * from "./search-field";
+export * from "./search-trigger";
 export * from "./segmented-control";
 export * from "./select";
 export * from "./separator";

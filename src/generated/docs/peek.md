@@ -46,18 +46,38 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
 | `children` | `ReactNode` |  | Content rendered inside the peek; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` | Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes. |
 | `defaultOpen` | `boolean` |  | Initial uncontrolled open for the peek; use it when the application does not control subsequent changes. |
+| `dismissOnOutsidePress` | `boolean` | `true` | Close on a mouse or touch press outside (see the Dismiss example for what is not outside). `false` for drawers with unsaved work. |
 | `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
 | `isOpen` | `boolean` |  | Controlled open for the peek; provide it when the application owns this state. |
 | `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the peek; use it to synchronize controlled state. |
+| `onInteractOutside` | `((event: PeekInteractOutsideEvent) => void)` |  | Before an outside press closes it: `event.preventDefault()` keeps it open (dirty form). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the peek; use it to synchronize controlled state. |
 | `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
 
 ## Examples
+
+### Dismiss on an outside press
+
+Pressing outside closes the peek (mouse or touch); Escape inside closes it; focus returns to the opener. A row marked data-peek-switch (DataTable rows with a row action are) switches the record instead. Menus, selects, tooltips and dialogs opened from the peek are not outside; an open select takes the press first. A drag or text selection never dismisses. Opt out with dismissOnOutsidePress={false}, or guard with onInteractOutside.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Invoices" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}
+<Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label="Invoice"
+  // Dirty form? Keep it open (or ask "Discard changes?" yourself, then close):
+  onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}
+  // dismissOnOutsidePress={false} turns the gesture off entirely.
+>
+  <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>
+  <PeekBody>…</PeekBody>
+</Peek>
+```
 
 ### Resizable peek
 
@@ -136,6 +156,11 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."
     },
+    "dismissOnOutsidePress": {
+      "type": "boolean",
+      "description": "Close on a mouse or touch press outside (see the Dismiss example for what is not outside). `false` for drawers with unsaved work.",
+      "default": true
+    },
     "widthCookie": {
       "type": "string",
       "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
@@ -162,7 +187,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -194,6 +219,41 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
+    "name": "onInteractOutside",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "x-kit-unsupported": "Element is a runtime object, not a JSON object.",
+          "description": "The element that was pressed outside the panel."
+        },
+        "pointerType": {
+          "type": "string",
+          "description": "`mouse`, `touch` or `pen`."
+        },
+        "originalEvent": {
+          "x-kit-unsupported": "PointerEvent contains browser objects; bind the event in the app.",
+          "description": "The pointer-up that completed the press."
+        },
+        "defaultPrevented": {
+          "type": "boolean"
+        },
+        "preventDefault": {
+          "x-kit-unsupported": "Function/render prop: needs application code.",
+          "description": "Keep the panel open: for unsaved edits, a confirm-discard step, or a control that switches records."
+        }
+      },
+      "required": [
+        "target",
+        "pointerType",
+        "originalEvent",
+        "defaultPrevented",
+        "preventDefault"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onExpandedChange",
     "payload": {
       "type": "boolean"
@@ -208,6 +268,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.
+- `onExitComplete` — Event handlers are not settable; use component events/actions.
+- `onInteractOutside.payload.target` — Element is a runtime object, not a JSON object.
+- `onInteractOutside.payload.originalEvent` — PointerEvent contains browser objects; bind the event in the app.
+- `onInteractOutside.payload.preventDefault` — Function/render prop: needs application code.
+- `onInteractOutside` — Event handlers are not settable; use component events/actions.
+- `onExpandedChange` — Event handlers are not settable; use component events/actions.

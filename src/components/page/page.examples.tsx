@@ -145,7 +145,7 @@ export const { meta, examples } = defineExamples(
     ),
     component: "Page",
     keyboard: ["The layout adds no focus stop; Tab follows links and controls supplied in its slots."],
-    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageEdge", "PageInset", "PageSummary", "PageCount"],
+    subcomponents: ["PageBar", "PageBarItem", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageEdge", "PageInset", "PageSummary", "PageCount"],
     category: "layout",
     status: "stable",
     description: "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",

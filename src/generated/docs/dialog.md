@@ -40,7 +40,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the dialog has no `DialogTitle`. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the dialog; provide it when composing its body or slots. |
-| `className` | `string` |  | Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the dialog surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  | Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
@@ -135,7 +135,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       ],
       "description": "Content rendered inside the dialog; provide it when composing its body or slots."
@@ -189,7 +189,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the dialog surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
     },
     "overlayClassName": {
       "type": "string",
@@ -226,5 +226,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `children` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop: needs application code.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.

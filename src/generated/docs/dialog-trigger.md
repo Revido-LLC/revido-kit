@@ -121,4 +121,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable; use component events/actions.

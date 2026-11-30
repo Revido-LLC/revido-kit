@@ -1,12 +1,43 @@
 {
   "catalogId": "urn:revido-kit:0.15.0:manifest:1",
   "components": {
+    "ActionRow": {
+      "type": "object",
+      "properties": {
+        "helper": {
+          "x-kit": "node",
+          "description": "Hint text at the inline start; wraps above the actions when there is no room."
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "never"
+          ],
+          "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
+          "default": "auto"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container."
+    },
     "AddressFields": {
       "type": "object",
       "properties": {
         "className": {
           "type": "string",
-          "description": "Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root group. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "value": {
           "type": "object",
@@ -107,7 +138,7 @@
           "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
         },
         "errorMessage": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
         },
         "countries": {
@@ -450,7 +481,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -589,7 +620,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -669,7 +700,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -756,7 +787,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -830,7 +861,7 @@
           "description": "Files in display order. An empty list renders nothing."
         },
         "openLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Accessible open name for each item. Pass a translation for non-English UIs."
         },
         "variant": {
@@ -847,11 +878,11 @@
           "description": "Maximum visible cards before the count chip. Chip lists show all items."
         },
         "moreLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Remaining-count chip. Pass a translation for non-English UIs."
         },
         "typeLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "File kind for cards. Pass a translation for non-English UIs."
         },
         "children": {
@@ -859,7 +890,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1120,11 +1151,11 @@
           "default": "Next file"
         },
         "positionLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Current position label. Pass a translation for non-English UIs."
         },
         "sheetLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Sheet tab name for unnamed sheets. Pass a translation for non-English UIs."
         },
         "sheetsLabel": {
@@ -1137,7 +1168,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1241,7 +1272,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1312,7 +1343,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1375,7 +1406,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1397,7 +1428,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1440,7 +1471,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1461,7 +1492,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1534,7 +1565,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1577,7 +1608,7 @@
           "default": "vertical"
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
         },
         "highlight": {
@@ -1589,7 +1620,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1645,7 +1676,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -1789,7 +1820,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1913,7 +1944,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -1964,7 +1995,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "errorMessage": {
           "type": "string",
@@ -2041,7 +2072,7 @@
         "icon": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             },
             {
               "type": "null"
@@ -2098,7 +2129,7 @@
               "x-kit": "node"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Header content beside the title: progress, compact chips, or other concise context."
@@ -2125,7 +2156,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2133,11 +2164,6 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements."
     },
     "Card": {
@@ -2219,7 +2245,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2237,7 +2263,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2255,7 +2281,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2273,7 +2299,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2286,12 +2312,25 @@
     "CardFooter": {
       "type": "object",
       "properties": {
+        "helper": {
+          "x-kit": "node",
+          "description": "Hint text at the inline start; wraps above the actions when there is no room."
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "never"
+          ],
+          "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
+          "default": "auto"
+        },
         "children": {
           "x-kit": "node"
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2299,7 +2338,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost)."
+      "description": "Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are\nreordered and a wrong source order warns in development)."
     },
     "CardHeader": {
       "type": "object",
@@ -2326,7 +2365,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2344,7 +2383,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2622,7 +2661,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2659,7 +2698,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2680,7 +2719,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2928,7 +2967,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -2971,7 +3010,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -3057,7 +3096,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "isOpen": {
           "type": "boolean"
@@ -3119,7 +3158,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -3140,7 +3179,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -3184,7 +3223,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -3209,7 +3248,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -3231,7 +3270,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -3308,7 +3347,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -3337,7 +3376,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -3455,7 +3494,7 @@
           "default": false
         },
         "summary": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Render progress alongside the group title. Containers can also use getChecklistSummary."
         },
         "maxVisible": {
@@ -3468,7 +3507,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -3521,7 +3560,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -3548,7 +3587,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the swatch trigger. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "isDisabled": {
           "type": "boolean",
@@ -3594,7 +3633,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root (label + input + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "controlClassName": {
           "type": "string",
@@ -3797,7 +3836,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -4113,7 +4152,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4147,7 +4186,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4168,7 +4207,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4186,7 +4225,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4226,7 +4265,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4475,7 +4514,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4499,7 +4538,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4521,7 +4560,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4539,7 +4578,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4642,7 +4681,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4743,7 +4782,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4768,7 +4807,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         }
@@ -4841,7 +4880,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4931,7 +4970,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -4958,7 +4997,7 @@
               "$ref": "#/definitions/shared1"
             },
             {
-              "$ref": "#/definitions/shared2"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Mark above the title."
@@ -4990,7 +5029,7 @@
                     "$ref": "#/definitions/shared1"
                   },
                   {
-                    "$ref": "#/definitions/shared2"
+                    "x-kit-unsupported": "Function/render prop: needs application code."
                   }
                 ],
                 "description": "Leading icon."
@@ -5022,7 +5061,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -5066,9 +5105,6 @@
             "users",
             "x"
           ]
-        },
-        "shared2": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       },
       "description": "A greeting and optional starter prompts before a conversation has messages."
@@ -5104,7 +5140,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -5249,7 +5285,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -5295,7 +5331,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -5710,7 +5746,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -5734,11 +5770,11 @@
           "description": "Initial column width in pixels."
         },
         "shared2": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Per-record restrictions stay navigable and expose the reason to assistive technology."
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         },
         "shared4": {
           "anyOf": [
@@ -6005,14 +6041,22 @@
           "description": "Plural noun in the range summary.",
           "default": "rows"
         },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "default",
+            "elevated"
+          ],
+          "description": "`elevated`: one raised object with a quiet header, hairline rows, selection accent and hover-revealed actions.",
+          "default": "default"
+        },
         "density": {
           "type": "string",
           "enum": [
             "compact",
             "comfortable"
           ],
-          "description": "Add room for multi-line data and embedded meters.",
-          "default": "compact"
+          "description": "Add room for multi-line data and embedded meters."
         },
         "striped": {
           "type": "boolean",
@@ -6025,8 +6069,52 @@
           "default": false
         },
         "stickyHeader": {
-          "type": "boolean",
-          "description": "Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName."
+          "anyOf": [
+            {
+              "type": "boolean",
+              "const": false
+            },
+            {
+              "type": "boolean",
+              "const": true
+            },
+            {
+              "type": "string",
+              "const": "page"
+            }
+          ],
+          "description": "Pin the header: `true` in the table's own scroll area (`maxHeight`/`height`), `\"page\"` to the page at `stickyOffset` (the table then clips sideways)."
+        },
+        "stickyOffset": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/shared1"
+            },
+            {
+              "$ref": "#/definitions/shared2"
+            }
+          ],
+          "description": "Top offset of a `stickyHeader=\"page\"` header, e.g. `var(--header-height)`."
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/shared1"
+            },
+            {
+              "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
+            },
+            {
+              "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
+            },
+            {
+              "$ref": "#/definitions/shared2"
+            },
+            {
+              "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
+            }
+          ],
+          "description": "Fixed scroll-area height; like `maxHeight`, turns on `stickyHeader` and `stickyFooter`."
         },
         "stickyBottomRowId": {
           "type": "string",
@@ -6061,12 +6149,12 @@
               "lg"
             ]
           },
-          "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
+          "description": "Phone mode per column id (columns made with `priority` or `meta.hideBelow` need no entry here): leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
         },
         "maxHeight": {
           "anyOf": [
             {
-              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+              "$ref": "#/definitions/shared1"
             },
             {
               "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
@@ -6075,7 +6163,7 @@
               "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
             },
             {
-              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+              "$ref": "#/definitions/shared2"
             },
             {
               "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
@@ -6090,10 +6178,10 @@
         "firstColumnWidth": {
           "anyOf": [
             {
-              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+              "$ref": "#/definitions/shared1"
             },
             {
-              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+              "$ref": "#/definitions/shared2"
             }
           ],
           "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned."
@@ -6113,19 +6201,19 @@
           "default": 5
         },
         "isRowDisabled": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
         },
         "renderGroupHeader": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
         },
         "renderRowDetails": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
         },
         "rowDataAttributes": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
         },
         "footer": {
@@ -6160,7 +6248,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "aria-label": {
           "type": "string"
@@ -6178,6 +6266,14 @@
         "columns",
         "aria-label"
       ],
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+        },
+        "shared2": {
+          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+        }
+      },
       "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed."
     },
     "DatePicker": {
@@ -6185,7 +6281,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root (label + field + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "controlClassName": {
           "type": "string",
@@ -6245,7 +6341,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -6302,7 +6398,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "controlClassName": {
           "type": "string",
@@ -6358,7 +6454,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -6457,7 +6553,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -6479,7 +6575,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Content rendered inside the dialog; provide it when composing its body or slots."
@@ -6533,7 +6629,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the dialog surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "overlayClassName": {
           "type": "string",
@@ -6557,7 +6653,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -6656,7 +6752,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -6710,7 +6806,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -6723,12 +6819,25 @@
     "DialogFooter": {
       "type": "object",
       "properties": {
+        "helper": {
+          "x-kit": "node",
+          "description": "Hint text at the inline start; wraps above the actions when there is no room."
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "never"
+          ],
+          "description": "`auto`: stack full width below 20rem of container; `never`: one wrapping row, no query container.",
+          "default": "auto"
+        },
         "children": {
           "x-kit": "node"
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -6746,7 +6855,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -6767,7 +6876,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-Heading"
         }
       },
@@ -6840,7 +6949,7 @@
           "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
         },
         "emptyIcon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
         },
         "defaultExpanded": {
@@ -6879,7 +6988,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string",
@@ -7047,7 +7156,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -7401,7 +7510,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -7499,7 +7608,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -7630,7 +7739,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -7640,7 +7749,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -7786,7 +7895,7 @@
           "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Overrides the provider's display resolver without changing saved media identities."
         },
         "extraSlashCommands": {
@@ -7989,7 +8098,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -8044,7 +8153,7 @@
           }
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         },
         "shared4": {
           "type": "object",
@@ -8946,7 +9055,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -8956,7 +9065,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -9102,7 +9211,7 @@
           "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Overrides the provider's display resolver without changing saved media identities."
         },
         "extraSlashCommands": {
@@ -9305,7 +9414,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -9360,7 +9469,7 @@
           }
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         },
         "shared4": {
           "type": "object",
@@ -9988,7 +10097,7 @@
                 "$ref": "#/definitions/shared1"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -9998,7 +10107,7 @@
                 "$ref": "#/definitions/shared1"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -10018,7 +10127,7 @@
           "description": "Reference sources available to editor provider; provide them when mentions or linked records can be inserted."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs."
         },
         "children": {
@@ -10032,7 +10141,7 @@
       ],
       "definitions": {
         "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       },
       "description": "Configure reference search, chip rendering and navigation once for an app or project."
@@ -10076,7 +10185,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "commentAnchors": {
           "type": "object",
@@ -10141,7 +10250,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -10151,7 +10260,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -10171,7 +10280,7 @@
           "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs."
         }
       },
@@ -10218,7 +10327,7 @@
           }
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         },
         "shared4": {
           "type": "object",
@@ -10906,7 +11015,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -10928,7 +11037,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -10950,10 +11059,10 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-FieldError"
         },
         "children": {
@@ -10962,17 +11071,12 @@
               "x-kit": "node"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         }
       },
       "additionalProperties": false,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "Validation message for a field (12px, destructive)."
     },
     "FieldLabel": {
@@ -10983,7 +11087,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -11030,7 +11134,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -11077,7 +11181,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -11378,11 +11482,11 @@
                 "description": "Remote results come in pages."
               },
               "renderValueControl": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Label for a value that isn't one of `options` (free values, remote ids)."
               },
               "defaultValues": {
@@ -11437,7 +11541,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "label": {
           "type": "string",
@@ -11738,11 +11842,11 @@
                 "description": "Remote results come in pages."
               },
               "renderValueControl": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Label for a value that isn't one of `options` (free values, remote ids)."
               },
               "defaultValues": {
@@ -11797,7 +11901,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "label": {
           "type": "string",
@@ -12098,11 +12202,11 @@
                 "description": "Remote results come in pages."
               },
               "renderValueControl": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function/render prop: needs application code.",
                 "description": "Label for a value that isn't one of `options` (free values, remote ids)."
               },
               "defaultValues": {
@@ -12157,7 +12261,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -12237,7 +12341,7 @@
           "default": "vertical"
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
         },
         "highlight": {
@@ -12249,7 +12353,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12354,7 +12458,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12433,7 +12537,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -12513,7 +12617,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12649,7 +12753,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12684,7 +12788,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "isOpen": {
           "type": "boolean",
@@ -12710,7 +12814,7 @@
           "description": "The text. Anything that is not a link or bold is rendered literally."
         },
         "resolveHref": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
         },
         "linkVariant": {
@@ -12746,7 +12850,7 @@
           "default": "neutral"
         },
         "icon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Icon shown by inline status; choose it when the item needs a recognizable visual cue."
         },
         "tooltip": {
@@ -12758,7 +12862,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12823,7 +12927,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12886,7 +12990,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -12977,7 +13081,7 @@
           "description": "The current selection in the consuming board."
         },
         "setNodeRef": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Optional app drag ref; standard React ref is also supported."
         },
         "isOverlay": {
@@ -12989,7 +13093,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13007,7 +13111,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13034,7 +13138,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -13092,7 +13196,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13165,7 +13269,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13183,7 +13287,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13201,7 +13305,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13293,7 +13397,7 @@
           "description": "Creation control in kanban column; provide it when users can add a card to this column."
         },
         "setNodeRef": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Attach the app's droppable ref to the column body."
         },
         "isOver": {
@@ -13311,7 +13415,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13356,7 +13460,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13378,7 +13482,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13396,11 +13500,11 @@
           "description": "Content rendered inside the kit provider; provide it when composing its body or slots."
         },
         "navigate": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
         },
         "useHref": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Turns router hrefs into real hrefs (e.g. a basePath)."
         },
         "locale": {
@@ -13461,7 +13565,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -13505,7 +13609,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13539,7 +13643,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13600,7 +13704,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -13627,7 +13731,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "title": {
           "x-kit": "node",
@@ -13972,7 +14076,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14044,7 +14148,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14062,7 +14166,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "anyOf": [
@@ -14070,7 +14174,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Content rendered inside the list view; provide it when composing its body or slots."
@@ -14183,7 +14287,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the popover surface. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14208,7 +14312,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         }
@@ -14425,7 +14529,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "href": {
           "type": "string"
@@ -14497,7 +14601,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-MenuSection"
         }
       },
@@ -14523,7 +14627,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -14652,7 +14756,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
@@ -14724,16 +14828,16 @@
           "default": "Attachments"
         },
         "moreAttachmentsLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Label for files beyond the first four. Pass a translation for non-English UIs."
         },
         "attachmentTypeLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14756,7 +14860,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "The text to copy, or a function returning it (called on press, so an expensive conversion such as Markdown export only runs when used)."
@@ -14781,7 +14885,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14811,7 +14915,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14834,7 +14938,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Markdown for the whole group, in reading order; record labels are resolved by the application."
@@ -14847,7 +14951,7 @@
                 "type": "string"
               },
               {
-                "$ref": "#/definitions/shared1"
+                "x-kit-unsupported": "Function/render prop: needs application code."
               }
             ]
           },
@@ -14890,7 +14994,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -14901,11 +15005,6 @@
       "required": [
         "children"
       ],
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "One assistant answer group with a whole-turn Copy action and model label."
     },
     "MessageMark": {
@@ -14947,7 +15046,7 @@
               ]
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles."
@@ -14976,7 +15075,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -15045,7 +15144,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -15132,7 +15231,7 @@
           "default": false
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Formats every number in the tooltip, legend and accessible text."
         },
         "remainderLabel": {
@@ -15146,7 +15245,7 @@
           "default": "projected"
         },
         "valueOfLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
         },
         "valueText": {
@@ -15236,7 +15335,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -15359,7 +15458,7 @@
           "default": "ghost"
         },
         "triggerLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Accessible trigger name. Pass a translation for non-English UIs."
         },
         "selectLabel": {
@@ -15388,11 +15487,11 @@
           "default": "Default"
         },
         "contextLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Formats the context line. Pass a translation for non-English UIs."
         },
         "priceLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Formats the input/output prices. Pass a translation for non-English UIs."
         },
         "listLabel": {
@@ -15405,7 +15504,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -15436,14 +15535,14 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "items": {
           "type": "array",
@@ -15512,7 +15611,7 @@
           "description": "Controlled input Value for the multi combo box; provide it when the application owns this state."
         },
         "loadOptions": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Server search. Stale requests are aborted and ignored, including after unmount."
         },
         "isLoading": {
@@ -15679,7 +15778,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -15706,7 +15805,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -15727,7 +15826,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "controlClassName": {
           "type": "string",
@@ -15880,7 +15979,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -16586,7 +16685,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -16634,9 +16733,13 @@
           "x-kit": "node",
           "description": "Before the title, e.g. `<SidebarTrigger />` (shown below md)."
         },
+        "search": {
+          "x-kit": "node",
+          "description": "The global search (a `SearchTrigger`): leads the trailing controls and leaves below 22rem like `PageBarItem priority=\"high\"`."
+        },
         "trailing": {
           "x-kit": "node",
-          "description": "After the page actions: app-wide controls (search, notifications, account)."
+          "description": "After the page actions: app-wide controls (search, notifications, account). Wrap each in `PageBarItem` to hide the least important ones on narrow bars."
         },
         "headingLevel": {
           "type": "number",
@@ -16653,7 +16756,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -16661,6 +16764,30 @@
         "crumbs"
       ],
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+    },
+    "PageBarItem": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "always",
+            "high",
+            "low"
+          ],
+          "description": "`always` never hides; `high` hides below 22rem of bar width; `low` below 40rem.",
+          "default": "always"
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "The one trailing control."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children"
+      ],
+      "description": "PageBarItem is a part of Page."
     },
     "PageContent": {
       "type": "object",
@@ -16671,7 +16798,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -16708,7 +16835,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -16829,7 +16956,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -16885,7 +17012,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -16949,7 +17076,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -17059,7 +17186,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17087,6 +17214,11 @@
           "type": "boolean",
           "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."
         },
+        "dismissOnOutsidePress": {
+          "type": "boolean",
+          "description": "Close on a mouse or touch press outside (see the Dismiss example for what is not outside). `false` for drawers with unsaved work.",
+          "default": true
+        },
         "widthCookie": {
           "type": "string",
           "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
@@ -17113,7 +17245,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -17133,7 +17265,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17232,7 +17364,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17286,7 +17418,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17304,7 +17436,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17322,7 +17454,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17343,7 +17475,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-Heading"
         }
       },
@@ -17356,7 +17488,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root (label + controls + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "label": {
           "x-kit": "node",
@@ -17372,7 +17504,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -17405,7 +17537,7 @@
           "description": "Countries pinned above the rest of the list, in this order."
         },
         "validate": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
         },
         "isRequired": {
@@ -17489,7 +17621,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Content rendered inside the popover; provide it when composing its body or slots."
@@ -17501,7 +17633,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "offset": {
           "type": "number",
@@ -17638,7 +17770,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -17701,7 +17833,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17743,7 +17875,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -17825,7 +17957,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -18076,7 +18208,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "selectionMode": {
           "anyOf": [
@@ -18729,7 +18861,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -18748,7 +18880,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -18792,14 +18924,14 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -18876,7 +19008,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -18908,7 +19040,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "errorMessage": {
           "type": "string",
@@ -18948,7 +19080,7 @@
                     "type": "string"
                   },
                   "range": {
-                    "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                    "x-kit-unsupported": "Function/render prop: needs application code.",
                     "description": "Start and end of the range, given today's date."
                   }
                 },
@@ -19208,7 +19340,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -19316,7 +19448,7 @@
                 "x-kit-unsupported": "Recursive type requires a bounded app schema."
               },
               "render": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+                "x-kit-unsupported": "Function/render prop: needs application code."
               },
               "event": {
                 "type": "object",
@@ -19851,6 +19983,11 @@
         "footer": {
           "x-kit": "node",
           "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer."
+        },
+        "dismissOnOutsidePress": {
+          "type": "boolean",
+          "description": "Close on an outside press, through the same leave guard as the close button. See `Peek`.",
+          "default": true
         }
       },
       "additionalProperties": false,
@@ -20227,7 +20364,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -20455,7 +20592,7 @@
           "description": "Summary data rendered by record peek; provide it when the record has been loaded."
         },
         "loadDetail": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Asynchronous loader for a record detail; provide it when record peek opens a record preview."
         },
         "returnToWorkspace": {
@@ -20757,7 +20894,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string",
@@ -20807,11 +20944,11 @@
           "description": "Content rendered inside the record provider; provide it when composing its body or slots."
         },
         "loadSummaries": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Asynchronous batch loader for record summaries; provide it when record provider renders referenced records."
         },
         "loadDetail": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Asynchronous loader for a record detail; provide it when record provider opens a record preview."
         },
         "canAskRev": {
@@ -21029,7 +21166,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -21102,7 +21239,7 @@
           "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
         },
         "emptyIcon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
         },
         "defaultExpanded": {
@@ -21132,7 +21269,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string",
@@ -21162,7 +21299,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21183,7 +21320,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21204,7 +21341,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21251,7 +21388,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21499,7 +21636,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21509,7 +21646,7 @@
       "x-kit-aria": true,
       "definitions": {
         "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       },
       "description": "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run."
@@ -21538,7 +21675,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21639,7 +21776,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21716,7 +21853,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -21746,14 +21883,14 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "controlClassName": {
           "type": "string",
@@ -21816,6 +21953,59 @@
       "additionalProperties": false,
       "x-kit-aria": true,
       "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits."
+    },
+    "SearchTrigger": {
+      "type": "object",
+      "properties": {
+        "disabledReason": {
+          "type": "string",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+        },
+        "label": {
+          "type": "string",
+          "description": "Visible label when expanded; the accessible name at every width."
+        },
+        "shortcut": {
+          "type": "string",
+          "description": "Keycap hint when expanded, e.g. `mod+k`; display only."
+        },
+        "expandFrom": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "4xl",
+            "5xl"
+          ],
+          "description": "Container width (Tailwind scale, rem) from which it expands from the icon circle.",
+          "default": "2xl"
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Expanded width: 12, 16 or 20rem.",
+          "default": "md"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
+        },
+        "disabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "description": "The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough."
     },
     "SegmentedControl": {
       "type": "object",
@@ -22079,7 +22269,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -22113,14 +22303,14 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root (label + trigger + help). Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "triggerClassName": {
           "type": "string",
@@ -22593,7 +22783,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -22842,7 +23032,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -22859,7 +23049,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-Separator"
         },
         "orientation": {
@@ -22885,7 +23075,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Content rendered inside the sheet; provide it when composing its body or slots."
@@ -22919,7 +23109,8 @@
         },
         "isDismissable": {
           "type": "boolean",
-          "description": "Close on a click outside (backdrop). Default true when modal, false when not."
+          "description": "Close on an outside press (backdrop when modal, the page beside it when not).",
+          "default": true
         },
         "isKeyboardDismissDisabled": {
           "type": "boolean",
@@ -22951,7 +23142,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -22971,7 +23162,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23070,7 +23261,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23124,7 +23315,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23142,7 +23333,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23160,7 +23351,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23181,7 +23372,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-Heading"
         }
       },
@@ -23197,7 +23388,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23215,7 +23406,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23233,7 +23424,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23255,7 +23446,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23273,7 +23464,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23341,7 +23532,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -23416,7 +23607,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -23431,7 +23622,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -23442,7 +23633,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "label": {
           "type": "string",
@@ -23482,7 +23673,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23497,7 +23688,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "label": {
           "x-kit": "node",
@@ -23579,7 +23770,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23866,7 +24057,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -23899,7 +24090,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -23987,7 +24178,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24071,7 +24262,7 @@
           "default": "vertical"
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Formats axis ticks, totals, tooltips and the accessible table."
         },
         "highlight": {
@@ -24083,7 +24274,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24168,7 +24359,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24182,7 +24373,7 @@
       ],
       "definitions": {
         "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       },
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts."
@@ -24200,7 +24391,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "isDisabled": {
           "type": "boolean",
@@ -24268,7 +24459,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24319,7 +24510,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24374,7 +24565,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24419,7 +24610,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24474,7 +24665,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "x-kit": "node",
@@ -24696,7 +24887,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "href": {
           "type": "string"
@@ -24726,7 +24917,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         }
@@ -24743,7 +24934,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24761,7 +24952,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24779,7 +24970,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24797,7 +24988,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24815,7 +25006,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24833,7 +25024,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24851,7 +25042,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -24866,7 +25057,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "overflow": {
           "type": "object",
@@ -25099,7 +25290,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         }
@@ -25113,7 +25304,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "anyOf": [
@@ -25121,7 +25312,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         },
@@ -25163,7 +25354,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -25174,7 +25365,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         },
@@ -25254,7 +25445,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -25319,7 +25510,7 @@
               "x-kit": "node"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
           "description": "Shown when the field is invalid; defaults to the browser/validator message."
@@ -25401,20 +25592,15 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ],
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape.",
           "default": "react-aria-TextField"
         }
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
     },
     "TierStepper": {
@@ -25487,7 +25673,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -25692,7 +25878,7 @@
           "default": "Earlier"
         },
         "showMoreLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
         },
         "showLessLabel": {
@@ -25707,7 +25893,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -25941,7 +26127,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -25952,7 +26138,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "children": {
           "anyOf": [
@@ -25960,7 +26146,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function/render prop: needs application code."
             }
           ]
         },
@@ -25983,7 +26169,7 @@
       "properties": {
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -26080,7 +26266,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -26108,7 +26294,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -26148,7 +26334,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -26179,7 +26365,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         }
       },
       "additionalProperties": false,
@@ -26275,7 +26461,7 @@
           "description": "The current selection in the consuming board."
         },
         "setNodeRef": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Optional app drag ref; standard React ref is also supported."
         },
         "isOverlay": {
@@ -26320,7 +26506,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -26346,7 +26532,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -26561,7 +26747,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"
@@ -26643,11 +26829,11 @@
           "default": "Writing the answer"
         },
         "summaryLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Text of the finished summary. `duration` is null when `durationMs` was not given. Pass a translation for non-English UIs."
         },
         "notCompletedLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function/render prop: needs application code.",
           "description": "Text appended to the summary when steps failed. Pass a translation for non-English UIs."
         },
         "children": {
@@ -26655,7 +26841,7 @@
         },
         "className": {
           "type": "string",
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          "description": "Placement only (width, position, flex/grid); use props for colour, type, spacing, size and shape."
         },
         "id": {
           "type": "string"

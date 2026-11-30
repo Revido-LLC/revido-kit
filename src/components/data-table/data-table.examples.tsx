@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Users } from "lucide-react";
+import { Download, Send, Users } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
@@ -47,6 +47,65 @@ const previewColumns = previewHelper.columns([
   previewHelper.accessor("name", { header: "Name" }),
   previewHelper.accessor("role", { header: "Role" }),
   previewHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Badge size="sm" tone={getValue() === "active" ? "success" : "neutral"}>{getValue() === "active" ? "Active" : "Invited"}</Badge> }),
+]);
+
+type Invoice = { id: string; number: string; client: string; project: string; status: "paid" | "sent" | "overdue" | "draft"; issued: string; due: string; total: number; currency: string; month: string };
+
+const INVOICES: Invoice[] = [
+  { id: "i1", number: "INV-2026-0142", client: "Northwind Traders", project: "Customer portal rebuild", status: "paid", issued: "2026-10-02", due: "2026-11-01", total: 1284000, currency: "EUR", month: "October" },
+  { id: "i2", number: "INV-2026-0143", client: "Acme Studio", project: "Billing automation", status: "overdue", issued: "2026-10-09", due: "2026-11-08", total: 864050, currency: "EUR", month: "October" },
+  { id: "i3", number: "INV-2026-0151", client: "Globex Logistics International with a very long registered name", project: "Dispatch dashboard and mobile companion app", status: "sent", issued: "2026-11-03", due: "2026-12-03", total: 2210000, currency: "USD", month: "November" },
+  { id: "i4", number: "INV-2026-0152", client: "Initech", project: "Retainer · November", status: "draft", issued: "2026-11-10", due: "2026-12-10", total: 450000, currency: "EUR", month: "November" },
+  { id: "i5", number: "INV-2026-0153", client: "Umbrella Health", project: "Compliance reporting", status: "sent", issued: "2026-11-12", due: "2026-12-12", total: 1735500, currency: "EUR", month: "November" },
+];
+
+const invoiceHelper = createDataTableColumnHelper<Invoice>();
+const STATUS_TONE = { paid: "success", sent: "primary", overdue: "danger", draft: "neutral" } as const;
+const STATUS_LABEL = { paid: "Paid", sent: "Sent", overdue: "Overdue", draft: "Draft" } as const;
+const invoiceColumns = invoiceHelper.columns([
+  invoiceHelper.identifier("number", { header: "Number", enableSorting: true }),
+  invoiceHelper.stack("client", { header: "Client", avatar: "company", secondary: (row) => row.project, enableSorting: true }),
+  invoiceHelper.status("status", { header: "Status", tone: STATUS_TONE, label: STATUS_LABEL }),
+  invoiceHelper.date("issued", { header: "Issued", priority: 4, enableSorting: true }),
+  invoiceHelper.date("due", { header: "Due", priority: 3, enableSorting: true }),
+  invoiceHelper.money("total", { header: "Total", currency: (row) => row.currency, minorUnits: true, enableSorting: true }),
+  invoiceHelper.actions({
+    actions: (row) => [{ id: "download", label: `Download ${row.number}`, icon: Download }, { id: "send", label: `Send ${row.number}`, icon: Send }],
+    menu: (row) => [{ id: "copy", label: "Copy link" }, { id: "void", label: `Void ${row.number}`, tone: "danger" }],
+    menuLabel: (row) => `More actions for ${row.number}`,
+  }),
+]);
+
+function InvoicesDemo({ appearance = "default", width }: { appearance?: "default" | "elevated"; width?: string }) {
+  return (
+    <div className="w-full" style={width ? { maxWidth: width } : undefined}>
+      <DataTable aria-label="Invoices" data={INVOICES} columns={invoiceColumns} appearance={appearance} hidePagination
+        footer={[{ content: "5 invoices", colSpan: 5 }, { content: "€59,436.50" }, { content: "" }]} columnAlign={{ total: "end" }} />
+    </div>
+  );
+}
+
+type Wide = { id: string; number: string; client: string; amount: number; [key: `c${number}`]: string | number };
+const WIDE: Wide[] = Array.from({ length: 300 }, (_, row) => ({
+  id: `w${row}`, number: `INV-${String(row + 1).padStart(4, "0")}`, client: `Client number ${row + 1}`, amount: (row + 1) * 1234,
+  ...Object.fromEntries(Array.from({ length: 9 }, (_, index) => [`c${index}`, `Value ${index + 1} · row ${row + 1}`])),
+}));
+const wideHelper = createDataTableColumnHelper<Wide>();
+const wideColumns = wideHelper.columns([
+  wideHelper.identifier("number", { header: "Number", pin: "start" }),
+  wideHelper.stack("client", { header: "Client", minWidth: "size-step-48" }),
+  ...Array.from({ length: 9 }, (_, index) => wideHelper.accessor(`c${index}` as never, { header: `Field ${index + 1}`, meta: { priority: index > 5 ? 3 : undefined } } as never)),
+  wideHelper.money("amount", { header: "Total", currency: "EUR" }),
+  wideHelper.actions({ pin: "end", actions: (row) => [{ id: "download", label: `Download ${row.number}`, icon: Download }] }),
+]);
+
+type Line = { id: string; item: string; qty: number; price: number };
+const LINES: Line[] = Array.from({ length: 40 }, (_, index) => ({ id: `l${index}`, item: `Line item ${index + 1}`, qty: (index % 5) + 1, price: 25000 + index * 1500 }));
+const lineHelper = createDataTableColumnHelper<Line>();
+const lineColumns = lineHelper.columns([
+  lineHelper.stack("item", { header: "Item" }),
+  lineHelper.number("qty", { header: "Qty" }),
+  lineHelper.money("price", { header: "Price", currency: "EUR", minorUnits: true }),
 ]);
 
 function SelectableDemo() {
@@ -132,6 +191,7 @@ export const { meta, examples } = defineExamples(
       "Admin lists, reports and dense tabular data.",
       "Sortable / paginated / selectable rows of records.",
       "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
+      "Business lists (invoices, clients, projects): the helper presets money, number, date, identifier, stack, status and actions keep numbers, dates and status on one line, truncate names and give rows icon actions; appearance=\"elevated\" makes the table one calm raised object.",
       "Lists that reload (paging, filters): pass loading with the last known total and give columns a `meta: { width }` (a size-scale step such as \"size-step-32\" or a fraction such as \"1/4\"; the table switches to a fixed layout), so the skeleton keeps the loaded column widths, footer and pagination and nothing jumps when the data arrives.",
     ],
     whenNotToUse: [
@@ -159,6 +219,66 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ stickyFirstColumn, pageSizeOptions }) => `<DataTable aria-label="Team members" data={people} columns={columns} pageSize={3} itemLabel="people"${stickyFirstColumn ? ' stickyFirstColumn' : ''}${pageSizeOptions ? ' pageSizeOptions={[2, 3, 5]}' : ''} />`,
   },
   [
+    {
+      name: "Business columns",
+      description: "Presets for the columns apps keep hand-rolling: identifier, stack (primary line, quiet second line, optional avatar), status, date, money and a row-actions cell. Numbers, dates, money, status and actions never wrap; the stack truncates with a title; low-priority columns leave the grid as the viewport narrows (priority 2, 3 or 4 = below sm, md or lg; or hideBelow), through the same mechanism as columnHideBelow.",
+      render: () => <InvoicesDemo />,
+      code: `const helper = createDataTableColumnHelper<Invoice>();
+const columns = helper.columns([
+  helper.identifier("number", { header: "Number", enableSorting: true }),
+  helper.stack("client", { header: "Client", avatar: "company", secondary: (row) => row.project }),
+  helper.status("status", { header: "Status", tone: { paid: "success", sent: "primary", overdue: "danger", draft: "neutral" }, label: { paid: "Paid", sent: "Sent", overdue: "Overdue", draft: "Draft" } }),
+  helper.date("issued", { header: "Issued", priority: 4 }),   // leaves the grid below lg (1024px)
+  helper.date("due", { header: "Due", priority: 3 }),         // leaves below md (768px)
+  helper.money("total", { header: "Total", currency: (row) => row.currency, minorUnits: true }),
+  helper.actions({
+    actions: (row) => [{ id: "download", label: \`Download \${row.number}\`, icon: Download, onPress: () => download(row) }],
+    menu: (row) => [{ id: "void", label: \`Void \${row.number}\`, tone: "danger", onPress: () => voidInvoice(row) }],
+  }),
+]);
+<DataTable aria-label="Invoices" data={invoices} columns={columns} appearance="elevated" hidePagination />`,
+    },
+    {
+      name: "Sticky header and pinned columns",
+      description: "A wide invoices table of 300 rows in its own scroll area (height): the header stays pinned with an elevation that appears only once the body scrolls under it; Number is pinned to the start and Actions to the end, with an edge shadow only while content is scrolled under them. Pinned columns stack with measured offsets and mirror in right-to-left pages; hidden columns take no part. What works with what: height/maxHeight with the pinned header, pinned columns (meta.pin or the preset pin option), the selection column (pins with them), the footer (pins below, its cells over pinned columns pin too), columnHideBelow and priority (hidden columns leave the offsets), appearance elevated and density: all together. stickyFirstColumn still works; do not combine it with meta.pin on another column. stickyHeader=\"page\" clips sideways, so a wide table with pinned columns uses height instead.",
+      render: () => <DataTable aria-label="Wide invoices" appearance="elevated" data={WIDE} columns={wideColumns} selectable height="26rem" pageSize={300} hidePagination itemLabel="invoices" />,
+      code: `const helper = createDataTableColumnHelper<Invoice>();
+const columns = helper.columns([
+  helper.identifier("number", { header: "Number", pin: "start" }),   // meta.pin
+  // …ten more columns…
+  helper.money("total", { header: "Total", currency: "EUR" }),
+  helper.actions({ pin: "end", actions: (row) => [{ id: "download", label: \`Download \${row.number}\`, icon: Download }] }),
+]);
+// height (or maxHeight) gives the table its own scroll area; the header pins (default with height, maxHeight or appearance="elevated").
+<DataTable aria-label="Invoices" appearance="elevated" data={invoices} columns={columns} height="calc(100dvh - 14rem)" selectable />`,
+    },
+    {
+      name: "Drawer lines table",
+      description: "A long Lines table inside a drawer: the body scrolls under the pinned header and the totals row stays pinned below (maxHeight with footer).",
+      render: () => <div className="w-full max-w-md"><DataTable aria-label="Lines" appearance="elevated" data={LINES} columns={lineColumns} maxHeight="18rem" hidePagination columnAlign={{ qty: "end", price: "end" }} footer={[{ content: "Total", colSpan: 2 }, { content: "€11,160.00" }]} /></div>,
+      code: `<DataTable aria-label="Lines" appearance="elevated" data={lines} columns={columns} maxHeight="calc(100dvh - 20rem)" hidePagination
+  footer={[{ content: "Total", colSpan: 2 }, { content: formatMoney(total) }]} />   // header and footer pin; stickyHeader and stickyFooter are on by default with maxHeight`,
+    },
+    {
+      name: "Header pinned to the page",
+      description: "stickyHeader=\"page\" pins the header to the page (or the closest scrolling ancestor) at stickyOffset, for a table that fits sideways; the offset clears a sticky page bar. A wide table with pinned columns scrolls in its own area instead (height).",
+      render: () => <div className="w-full max-w-md"><DataTable aria-label="Lines on the page" data={LINES.slice(0, 8)} columns={lineColumns} stickyHeader="page" stickyOffset="var(--header-height)" hidePagination columnAlign={{ qty: "end", price: "end" }} /></div>,
+      code: `<DataTable aria-label="Invoices" data={rows} columns={columns} stickyHeader="page" stickyOffset="var(--header-height)" />   // fits sideways; sticks below the page bar`,
+    },
+    {
+      name: "Elevated appearance",
+      description: "appearance=\"elevated\" makes the table one raised object: quiet header, hairline rows, soft hover, accent on the selected row, actions that appear on hover and focus. Compare with the default look.",
+      render: () => (
+        <div className="flex w-full flex-col gap-8">
+          <InvoicesDemo appearance="elevated" />
+          <DataTable aria-label="Team members (elevated)" appearance="elevated" data={PEOPLE} columns={columns} selectable pageSize={4} itemLabel="people" renderGroupHeader={(row, previous) => row.role !== previous?.role ? row.role : null} />
+          <DataTable aria-label="Loading invoices" appearance="elevated" data={[]} columns={invoiceColumns} loading loadingRows={3} />
+          <DataTable aria-label="No invoices" appearance="elevated" data={[]} columns={invoiceColumns} emptyState="No invoices yet. Create the first one from a Client." />
+        </div>
+      ),
+      code: `<DataTable aria-label="Invoices" appearance="elevated" density="comfortable" data={invoices} columns={columns} selectable />
+// density="compact" tightens the rows; the default look is unchanged without appearance.`,
+    },
     {
       name: "Literal rows and columns",
       description: "JSON-safe accessor keys and scalar rows; use a helper for application renderers.",

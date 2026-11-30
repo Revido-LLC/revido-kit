@@ -54,6 +54,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | command/command | `Command palette`; `Loading…` |
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
 | data-table/data-table | `Loading`; `Loading {label}`; `Select {row}` |
+| data-table/data-table.columns | `Actions`; `More actions`; `Not available` |
 | date-picker/date-picker | `Add date`; `Add dates`; `Clear`; `Done`; `End`; `End date`; `Start`; `Start date` |
 | description-list/description-list | `None` |
 | dialog/dialog | `Cancel` |

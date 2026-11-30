@@ -17,3 +17,16 @@ export {
   type RowSelectionState,
   type SortingState,
 } from "./data-table";
+export {
+  type DataTableActionsOptions,
+  type DataTableColumnHelper,
+  type DataTableColumnOptions,
+  type DataTableDateOptions,
+  type DataTableIdentifierOptions,
+  type DataTableMoneyOptions,
+  type DataTableNumberOptions,
+  type DataTableRowAction,
+  type DataTableStackOptions,
+  type DataTableStatusOptions,
+} from "./data-table.columns";
+export { type DataTableColumnKind, type DataTablePriority } from "./data-table.meta";

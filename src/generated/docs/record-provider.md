@@ -83,11 +83,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Content rendered inside the record provider; provide it when composing its body or slots."
     },
     "loadSummaries": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Asynchronous batch loader for record summaries; provide it when record provider renders referenced records."
     },
     "loadDetail": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function/render prop: needs application code.",
       "description": "Asynchronous loader for a record detail; provide it when record provider opens a record preview."
     },
     "canAskRev": {
@@ -680,7 +680,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         },
         "back": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function/render prop: needs application code."
         }
       },
       "required": [
@@ -699,13 +699,13 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `loadSummaries` — Function/render prop requires application code; it is not a literal or binding.
-- `loadDetail` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenPage.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpenPage` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onAskRev.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onAskRev` — Event handlers are not settable props; use component events/actions with an app binding.
-- `returnToWorkspace.onBack` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpenWorkspaceIssue.back` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenWorkspaceIssue` — Event handlers are not settable props; use component events/actions with an app binding.
+- `loadSummaries` — Function/render prop: needs application code.
+- `loadDetail` — Function/render prop: needs application code.
+- `onOpenPage.payload.fields[].key` — DOM escape hatches and refs are not settable.
+- `onOpenPage` — Event handlers are not settable; use component events/actions.
+- `onAskRev.payload.fields[].key` — DOM escape hatches and refs are not settable.
+- `onAskRev` — Event handlers are not settable; use component events/actions.
+- `returnToWorkspace.onBack` — Event handlers are not settable; use component events/actions.
+- `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatches and refs are not settable.
+- `onOpenWorkspaceIssue.back` — Function/render prop: needs application code.
+- `onOpenWorkspaceIssue` — Event handlers are not settable; use component events/actions.

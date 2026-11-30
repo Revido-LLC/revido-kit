@@ -197,7 +197,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
       return discriminated ? { oneOf: schemas } : { anyOf: schemas };
     }
     if (value.symbol?.name?.endsWith("Event") && value.symbol.declarations?.some((entry) => entry.getSourceFile().fileName.includes("/node_modules/"))) return fail(path, `${checker.typeToString(value)} contains browser objects; bind the event in the app.`);
-    if (value.getCallSignatures().length) return fail(path, "Function/render prop requires application code; it is not a literal or binding.");
+    if (value.getCallSignatures().length) return fail(path, "Function/render prop: needs application code.");
     if (checker.isArrayType(value) || checker.isTupleType(value) || value.symbol?.name === "ReadonlyArray") {
       const args = checker.getTypeArguments(value as ts.TypeReference);
       if (checker.isTupleType(value)) {
@@ -280,7 +280,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     })))];
     const specific = origins.filter((name) => !["HTMLAttributes", "DOMAttributes", "AriaAttributes", "DOMProps", "AriaLabelingProps", "StyleProps", "RefAttributes", "Attributes"].includes(name));
     result.inherits = { from: (specific.length ? specific : origins).join(" | ") || "standard attributes", count: inherited.length, note: "standard attributes are accepted but not listed" };
-    result.unsupported.push({ prop: "$inherits", reason: "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract." });
+    result.unsupported.push({ prop: "$inherits", reason: "Inherited handlers and DOM escape hatches are not settable; standard attributes are accepted but omitted." });
   }
   const ariaGroups = new Map<string, { names: string[]; schema: JSONSchema7 }>();
   for (const prop of allProps.values()) {

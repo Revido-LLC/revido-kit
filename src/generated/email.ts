@@ -10,7 +10,7 @@ export const emailColors = {
   "primary": "#4460e6",
   "primary-foreground": "#ffffff",
   "primary-text": "#3349cf",
-  "destructive": "#be2323",
+  "destructive": "#b00c15",
   "success": "#137738",
   "warning": "#8a5600",
   "info": "#006eae",

@@ -66,7 +66,7 @@ export const buttonVariants = cva(
         outline: "border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active",
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-        danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
+        danger: "bg-destructive-subtle text-destructive hover:bg-destructive/15",
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
       },
       /** Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. */

@@ -35,6 +35,9 @@ export interface ViewToolbarProps {
  * Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
  * optional summary line (domain metrics, never the item count) → content.
  *
+ * On narrow widths the search field flexes to the free width, Filter shows its icon only, and the trailing
+ * `actions` stay at the end edge, so no className overrides are needed to fit a phone.
+ *
  * Slots: `children` (search + Filter) → `display` (Display, right next to
  * Filter) → `actions` (optional trailing extras, right edge) → `filters`
  * (active chips, own full-width line while filters apply). Page actions such
@@ -43,7 +46,12 @@ export interface ViewToolbarProps {
  */
 export function ViewToolbar({ children, display, actions, filters, "aria-label": ariaLabel, className }: ViewToolbarProps) {
   return (
-    <div role="group" aria-label={ariaLabel} data-slot="view-toolbar" className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
+    <div role="group" aria-label={ariaLabel} data-slot="view-toolbar" className={cn(
+      "flex min-w-0 flex-wrap items-center gap-2",
+      // The search field takes the free width and may shrink with the row; a width the app gives it wins (zero specificity).
+      "[&_:where([data-slot=view-toolbar-start]>[data-slot=search-field])]:min-w-(--size-step-32) [&_:where([data-slot=view-toolbar-start]>[data-slot=search-field])]:flex-1 [&_:where([data-slot=view-toolbar-start]>[data-slot=search-field])]:basis-(--size-step-32)",
+      className,
+    )}>
       {/* `contents`: search and Filter are items of the toolbar row itself, so a
           chip row they render with `order-2 basis-full` also spans the full width. */}
       <div data-slot="view-toolbar-start" className="contents">

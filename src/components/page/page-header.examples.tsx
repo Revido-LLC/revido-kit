@@ -7,7 +7,8 @@ import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Conversation, ConversationOutlineMenu } from "../conversation";
 import { Message } from "../message";
-import { PageBar } from "./page-bar";
+import { PageBar, PageBarItem } from "./page-bar";
+import { SearchTrigger } from "../search-trigger/search-trigger";
 import { PageHeader } from "./page-header";
 import { PageProvider } from "./page-context";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarToggle, SidebarTrigger, useSidebar } from "../sidebar";
@@ -41,6 +42,15 @@ function InlineBar({ width }: { width: 320 | 375 }) {
   return <div style={{ width }} className="max-w-full rounded-card border border-border-subtle bg-background text-foreground"><PageProvider>
     <PageBar crumbs={[{ label: title }]} leading={<Button variant="ghost" size="icon-sm" aria-label="Open sidebar">☰</Button>} trailing={<Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell aria-hidden /></Button>} />
     <PageHeader title={title} accessoryPlacement="inline" accessory={<Badge size="sm" tone="neutral" variant="soft">Only you</Badge>} overflowActions={[{ label: "Export" }]} />
+  </PageProvider></div>;
+}
+
+function InvoicesBar({ width }: { width: 320 | 390 | 768 | 1280 }) {
+  return <div style={{ width }} className="max-w-full rounded-card border border-border-subtle bg-background text-foreground"><PageProvider>
+    <PageBar crumbs={[{ label: "Billing", href: "#" }, { label: "Invoices" }]} leading={<Button variant="ghost" size="icon-sm" aria-label="Open sidebar">☰</Button>}
+      search={<SearchTrigger label="Search Revido" shortcut="mod+k" expandFrom="3xl" />}
+      trailing={<><PageBarItem priority="low"><Button variant="ghost" size="sm">Rev</Button></PageBarItem><Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell aria-hidden /></Button></>} />
+    <PageHeader title="Invoices" count={51} primaryAction={{ label: "New invoice" }} />
   </PageProvider></div>;
 }
 
@@ -98,6 +108,10 @@ export const { meta, examples } = defineExamples(
     { name: "Your questions last in the single menu", description: "The question list follows the page actions in ⋯. On phones it replaces the menu content with a Back row; on desktop it opens beside the menu.", render: () => <OutlineBar />, code: `<PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />` },
     { name: "Page header with sidebar", description: "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.", render: () => <HeaderWithSidebar />, code: `<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>` },
     { name: "Rev page focus order", description: "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.", render: () => <RevPageFocusScene />, code: `<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>` },
+    { name: "One row at 320, 390, 768 and 1280", description: "The bar is one row of --header-height at every width: the title truncates with its count beside it, the search collapses to an icon and only leaves below 22rem, low-priority controls leave below 40rem, and the page's primary action becomes the compact +. No className overrides.", render: () => <div className="flex w-full flex-col gap-3">{([320, 390, 768, 1280] as const).map((width) => <InvoicesBar key={width} width={width} />)}</div>, code: `<PageBar crumbs={[{ label: "Billing", href: "/billing" }, { label: "Invoices" }]} leading={<SidebarTrigger />}
+  search={<SearchTrigger label="Search Revido" shortcut="mod+k" expandFrom="3xl" onPress={openPalette} />}
+  trailing={<><PageBarItem priority="low"><RevButton /></PageBarItem><NotificationBell /><AccountMenu /></>} />
+<PageHeader title="Invoices" count={51} primaryAction={{ label: "New invoice", href: "/invoices/new" }} />` },
     { name: "Inline accessory at 320px", description: "The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.", render: () => <InlineBar width={320} />, code: `<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>` },
     { name: "Inline accessory at 375px", description: "The same title and badge stay on one row at 375px.", render: () => <InlineBar width={375} />, code: `<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>` },
   ],

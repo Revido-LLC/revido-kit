@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
+import { Children, isValidElement, useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
@@ -10,6 +10,28 @@ import { Slot } from "../../lib/slot";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
+
+// The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`.
+declare const process: { env: { NODE_ENV?: string } };
+
+/**
+ * A button whose only content is one element (an icon, an avatar, a spinner) and that names itself with `aria-label` is
+ * icon-only. Icon-only buttons centre their content and drop the horizontal padding whatever width or `justify-*` a
+ * caller forces on them, so a button made narrower than a label's padding can never render its icon off-centre.
+ */
+function isIconOnlyContent(children: ReactNode): boolean {
+  const nodes = Children.toArray(children);
+  const carriesText = (node: ReactNode): boolean =>
+    typeof node === "string" ? node.trim() !== "" : typeof node === "number" || (isValidElement<{ children?: ReactNode }>(node) && Children.toArray(node.props.children).some(carriesText));
+  return nodes.length === 1 && isValidElement(nodes[0]) && !carriesText(nodes[0]);
+}
+
+const warnedIconOnly = new Set<string>();
+function warnTextSizeIconOnly(size: string) {
+  if (typeof process === "undefined" || process.env.NODE_ENV === "production" || warnedIconOnly.has(size)) return;
+  warnedIconOnly.add(size);
+  console.warn(`Button: an icon-only button should use size="icon-xs", "icon-sm", "icon" or "icon-lg", not size="${size}". It is centred and squared for you, but the icon sizes are the supported way to make an icon button.`);
+}
 
 /**
  * Button styles. Exported so non-button elements (e.g. a Next `<Link>`) can
@@ -22,6 +44,8 @@ export const buttonVariants = cva(
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    // Icon-only (see isIconOnlyContent): always centred and squared; wins over a caller's `justify-*`, `px-*` or width.
+    "data-icon-only:justify-center data-icon-only:px-0 data-icon-only:aspect-square",
     actionIconColor,
     "cursor-pointer select-none",
     // Coarse pointers get a 44px hit area through an invisible pseudo-element centred on the button.
@@ -140,6 +164,10 @@ export interface ButtonProps extends NativeButtonProps, DocumentLinkAttributes, 
  * toggle; the pressed state is styled and announced. Don't pair it with
  * `aria-expanded` on the same button.
  *
+ * Icon-only buttons: use `size="icon-xs" | "icon-sm" | "icon" | "icon-lg"` and an `aria-label`. They are square, centre
+ * their icon and drop the horizontal padding. A text size holding only a named icon is centred and squared too (whatever
+ * `w-*` or `justify-*` a caller forces), but warns in development; never force a text-size button narrower than its label.
+ *
  * Touch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an
  * invisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible
  * size and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas
@@ -191,6 +219,8 @@ export function Button({
   const isPending = Boolean(pending && !isDisabled && !asChild);
   // Presses are swallowed by the Kit, not by the browser, so the button stays focusable.
   const blocksPress = explainsDisabled || isPending;
+  const iconOnly = !asChild && !href && Boolean(props["aria-label"] ?? props["aria-labelledby"]) && isIconOnlyContent(children);
+  if (iconOnly && size && !String(size).startsWith("icon")) warnTextSizeIconOnly(String(size));
   const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
     buttonVariants({ variant, size, shape }),
@@ -269,6 +299,7 @@ export function Button({
       data-slot="button"
       data-variant={variant ?? "primary"}
       data-size={size ?? "md"}
+      data-icon-only={(iconOnly || String(size ?? "").startsWith("icon")) ? "" : undefined}
       data-pressed={isPressed || undefined}
       aria-busy={loading || isPending ? true : props["aria-busy"]}
       aria-disabled={isPending ? true : props["aria-disabled"]}

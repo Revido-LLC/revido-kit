@@ -15,6 +15,9 @@ are always in the same place.
 Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
 optional summary line (domain metrics, never the item count) → content.
 
+On narrow widths the search field flexes to the free width, Filter shows its icon only, and the trailing
+`actions` stay at the end edge, so no className overrides are needed to fit a phone.
+
 Slots: `children` (search + Filter) → `display` (Display, right next to
 Filter) → `actions` (optional trailing extras, right edge) → `filters`
 (active chips, own full-width line while filters apply). Page actions such

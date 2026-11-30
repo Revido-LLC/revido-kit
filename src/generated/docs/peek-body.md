@@ -33,18 +33,20 @@ See [Peek](/design/components/peek.md) for the complete composition.
 
 ## Examples
 
-### Resizable peek
+### Dismiss on an outside press
 
 Shows PeekBody in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
-  <PeekHeader>
-    <EditableTitle value={title} onChange={setTitle} />
-    <PeekClose />
-  </PeekHeader>
+<DataTable aria-label="Invoices" data={invoices} columns={columns} onRowAction={(row) => setCurrent(row)} />   {/* rows switch the open peek */}
+<Peek isOpen={current !== null} onOpenChange={(open) => { if (!open) setCurrent(null); }} aria-label="Invoice"
+  // Dirty form? Keep it open (or ask "Discard changes?" yourself, then close):
+  onInteractOutside={(event) => { if (form.isDirty) event.preventDefault(); }}
+  // dismissOnOutsidePress={false} turns the gesture off entirely.
+>
+  <PeekHeader><PeekTitle>{current?.number}</PeekTitle><PeekClose /></PeekHeader>
   <PeekBody>…</PeekBody>
 </Peek>
 ```

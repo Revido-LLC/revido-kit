@@ -115,6 +115,19 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
+### One row at 320, 390, 768 and 1280
+
+The bar is one row of --header-height at every width: the title truncates with its count beside it, the search collapses to an icon and only leaves below 22rem, low-priority controls leave below 40rem, and the page's primary action becomes the compact +. No className overrides.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PageBar crumbs={[{ label: "Billing", href: "/billing" }, { label: "Invoices" }]} leading={<SidebarTrigger />}
+  search={<SearchTrigger label="Search Revido" shortcut="mod+k" expandFrom="3xl" onPress={openPalette} />}
+  trailing={<><PageBarItem priority="low"><RevButton /></PageBarItem><NotificationBell /><AccountMenu /></>} />
+<PageHeader title="Invoices" count={51} primaryAction={{ label: "New invoice", href: "/invoices/new" }} />
+```
+
 ### Inline accessory at 320px
 
 The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.
@@ -324,7 +337,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-header/page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-header/one-row-at-320-390-768-and-1280#invoices` — The bar is one row of --header-height at every width: the title truncates with its count beside it, the search collapses to an icon and only leaves below 22rem, low-priority controls leave below 40rem, and the page's primary action becomes the compact +. No className overrides.
 
 ## Unsupported props
 

@@ -12,6 +12,7 @@
 - Admin lists, reports and dense tabular data.
 - Sortable / paginated / selectable rows of records.
 - Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
+- Business lists (invoices, clients, projects): the helper presets money, number, date, identifier, stack, status and actions keep numbers, dates and status on one line, truncate names and give rows icon actions; appearance="elevated" makes the table one calm raised object.
 - Lists that reload (paging, filters): pass loading with the last known total and give columns a `meta: { width }` (a size-scale step such as "size-step-32" or a fraction such as "1/4"; the table switches to a fixed layout), so the skeleton keeps the loaded column widths, footer and pagination and nothing jumps when the data arrives.
 
 ## When not to use
@@ -32,10 +33,11 @@
 | `aria-label` (required) | `string` |  | Accessible name for the table. |
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
+| `appearance` | `"default" \| "elevated"` | `"default"` | Look of the table. `elevated` is one raised object (radius, border, soft shadow): a quiet tertiary header over a hairline, hairline row dividers only, a soft hover and a focus ring, a start-edge accent and tint on selected rows, row actions that fade in on hover and focus, and a sticky header that turns into a blurred surface once scrolled. `default` is the long-standing look and stays the default. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
-| `columnHideBelow` | `Readonly<Partial<Record<string, DataTableBreakpoint>>>` |  | Phone mode per column id: leave the column out of the grid (header, cells, loading skeletons) while the viewport is narrower than the breakpoint, e.g. `{ carrier: "sm", createdAt: "md" }`. Keep the first column and the record's name visible. Footer cells are clamped to the visible columns. Before hydration (server render) the viewport is treated as narrow, so hidden-below columns appear after mount. |
-| `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
+| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. Columns made with the money and number presets (or `meta.align`) align without this. |
+| `columnHideBelow` | `Readonly<Partial<Record<string, DataTableBreakpoint>>>` |  | Phone mode per column id (columns made with `priority` or `meta.hideBelow` need no entry here): leave the column out of the grid (header, cells, loading skeletons) while the viewport is narrower than the breakpoint, e.g. `{ carrier: "sm", createdAt: "md" }`. Keep the first column and the record's name visible. Footer cells are clamped to the visible columns. Before hydration (server render) the viewport is treated as narrow, so hidden-below columns appear after mount. |
+| `density` | `"compact" \| "comfortable"` | `` "compact" ("comfortable" with `appearance="elevated"`) `` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
@@ -71,6 +73,40 @@
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
 ## Examples
+
+### Business columns
+
+Presets for the columns apps keep hand-rolling: identifier, stack (primary line, quiet second line, optional avatar), status, date, money and a row-actions cell. Numbers, dates, money, status and actions never wrap; the stack truncates with a title; low-priority columns leave the grid as the viewport narrows (priority 2, 3 or 4 = below sm, md or lg; or hideBelow), through the same mechanism as columnHideBelow.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const helper = createDataTableColumnHelper<Invoice>();
+const columns = helper.columns([
+  helper.identifier("number", { header: "Number", enableSorting: true }),
+  helper.stack("client", { header: "Client", avatar: "company", secondary: (row) => row.project }),
+  helper.status("status", { header: "Status", tone: { paid: "success", sent: "primary", overdue: "danger", draft: "neutral" }, label: { paid: "Paid", sent: "Sent", overdue: "Overdue", draft: "Draft" } }),
+  helper.date("issued", { header: "Issued", priority: 4 }),   // leaves the grid below lg (1024px)
+  helper.date("due", { header: "Due", priority: 3 }),         // leaves below md (768px)
+  helper.money("total", { header: "Total", currency: (row) => row.currency, minorUnits: true }),
+  helper.actions({
+    actions: (row) => [{ id: "download", label: `Download ${row.number}`, icon: Download, onPress: () => download(row) }],
+    menu: (row) => [{ id: "void", label: `Void ${row.number}`, tone: "danger", onPress: () => voidInvoice(row) }],
+  }),
+]);
+<DataTable aria-label="Invoices" data={invoices} columns={columns} appearance="elevated" hidePagination />
+```
+
+### Elevated appearance
+
+appearance="elevated" makes the table one raised object: quiet header, hairline rows, soft hover, accent on the selected row, actions that appear on hover and focus. Compare with the default look.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Invoices" appearance="elevated" density="comfortable" data={invoices} columns={columns} selectable />
+// density="compact" tightens the rows; the default look is unchanged without appearance.
+```
 
 ### Literal rows and columns
 
@@ -358,14 +394,22 @@ const columns = helper.columns([
       "description": "Plural noun in the range summary.",
       "default": "rows"
     },
+    "appearance": {
+      "type": "string",
+      "enum": [
+        "default",
+        "elevated"
+      ],
+      "description": "Look of the table. `elevated` is one raised object (radius, border, soft shadow): a quiet tertiary header over\na hairline, hairline row dividers only, a soft hover and a focus ring, a start-edge accent and tint on selected\nrows, row actions that fade in on hover and focus, and a sticky header that turns into a blurred surface once\nscrolled. `default` is the long-standing look and stays the default.",
+      "default": "default"
+    },
     "density": {
       "type": "string",
       "enum": [
         "compact",
         "comfortable"
       ],
-      "description": "Add room for multi-line data and embedded meters.",
-      "default": "compact"
+      "description": "Add room for multi-line data and embedded meters."
     },
     "striped": {
       "type": "boolean",
@@ -400,7 +444,7 @@ const columns = helper.columns([
           "end"
         ]
       },
-      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.\nColumns made with the money and number presets (or `meta.align`) align without this.",
       "default": "start"
     },
     "columnHideBelow": {
@@ -414,7 +458,7 @@ const columns = helper.columns([
           "lg"
         ]
       },
-      "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
+      "description": "Phone mode per column id (columns made with `priority` or `meta.hideBelow` need no entry here): leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
     },
     "maxHeight": {
       "anyOf": [

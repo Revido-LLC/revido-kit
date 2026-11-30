@@ -4,6 +4,12 @@
   "homepage": "/design",
   "items": [
     {
+      "name": "action-row",
+      "type": "registry:ui",
+      "title": "ActionRow",
+      "description": "End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container."
+    },
+    {
       "name": "address-fields",
       "type": "registry:ui",
       "title": "AddressFields",
@@ -151,7 +157,7 @@
       "name": "card-footer",
       "type": "registry:ui",
       "title": "CardFooter",
-      "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost)."
+      "description": "Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are\nreordered and a wrong source order warns in development)."
     },
     {
       "name": "card-header",
@@ -892,6 +898,12 @@
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
     },
     {
+      "name": "page-bar-item",
+      "type": "registry:ui",
+      "title": "PageBarItem",
+      "description": "PageBarItem is a part of Page."
+    },
+    {
       "name": "page-content",
       "type": "registry:ui",
       "title": "PageContent",
@@ -1232,6 +1244,12 @@
       "type": "registry:ui",
       "title": "SearchField",
       "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits."
+    },
+    {
+      "name": "search-trigger",
+      "type": "registry:ui",
+      "title": "SearchTrigger",
+      "description": "The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough."
     },
     {
       "name": "segmented-control",

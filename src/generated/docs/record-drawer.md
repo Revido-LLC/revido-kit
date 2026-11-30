@@ -52,6 +52,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 | `banner` | `ReactNode` |  | Optional full-width status or warning above the record content; use it for record-level context. |
 | `breadcrumb` | `ReactNode` |  | Parent trail ending in the record ID. The breadcrumb owns identity. |
 | `comments` | `ReactNode` |  | Chronological activity after the content sections; the composer follows the newest entry. |
+| `dismissOnOutsidePress` | `boolean` | `true` | Pressing outside the drawer closes it, like Escape and the close button: through the same leave guard, so unsaved `useRecordEdits` changes still ask "Discard changes?" first. Set `false` for a drawer that holds other unsaved work. See `Peek` for what does not count as outside. |
 | `embedded` | `boolean` | `false` | Render inside an existing overlay; the host owns focus, scrolling and keyboard events. |
 | `expanded` | `boolean` |  | Whether record drawer uses its expanded layout; set it from the owning expansion state. |
 | `footer` | `ReactNode` |  | Actions or summary below the record content; use it when the drawer needs a persistent footer. |
@@ -60,6 +61,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 | `onBack` | `(() => void)` |  | Handle back from the record drawer; provide it when the application needs to respond to that interaction. |
 | `onExitComplete` | `(() => void)` |  | Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the record drawer; use it to synchronize controlled state. |
+| `onInteractOutside` | `((event: PeekInteractOutsideEvent) => void)` |  | Called before an outside press closes the drawer; `event.preventDefault()` keeps it open (dirty custom form, confirm step). |
 | `propertyBar` | `ReactNode` |  | Compact, wrapping chips at the top of the main column; progress stays inline. |
 | `rail` | `ReactNode` |  | Independently scrolling canvas rail aligned with the main column below the header. |
 | `recordId` | `{ label: string; copyValue: string; }` |  | Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. |
@@ -353,6 +355,11 @@ Usage fragment · Supply the application values shown below.
     "footer": {
       "x-kit": "node",
       "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer."
+    },
+    "dismissOnOutsidePress": {
+      "type": "boolean",
+      "description": "Pressing outside the drawer closes it, like Escape and the close button: through the same leave guard, so unsaved\n`useRecordEdits` changes still ask \"Discard changes?\" first. Set `false` for a drawer that holds other unsaved work.\nSee `Peek` for what does not count as outside.",
+      "default": true
     }
   },
   "additionalProperties": false,
@@ -401,6 +408,41 @@ Usage fragment · Supply the application values shown below.
     "name": "onExpandedChange",
     "payload": {
       "type": "boolean"
+    }
+  },
+  {
+    "name": "onInteractOutside",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "x-kit-unsupported": "Element is a runtime object, not a JSON object.",
+          "description": "The element that was pressed outside the panel."
+        },
+        "pointerType": {
+          "type": "string",
+          "description": "`mouse`, `touch` or `pen`."
+        },
+        "originalEvent": {
+          "x-kit-unsupported": "PointerEvent contains browser objects; bind the event in the app.",
+          "description": "The pointer-up that completed the press."
+        },
+        "defaultPrevented": {
+          "type": "boolean"
+        },
+        "preventDefault": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Keep the panel open: for unsaved edits, a confirm-discard step, or a control that switches records."
+        }
+      },
+      "required": [
+        "target",
+        "pointerType",
+        "originalEvent",
+        "defaultPrevented",
+        "preventDefault"
+      ],
+      "additionalProperties": false
     }
   }
 ]
@@ -475,3 +517,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `navigation.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onBack` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onInteractOutside.payload.target` — Element is a runtime object, not a JSON object.
+- `onInteractOutside.payload.originalEvent` — PointerEvent contains browser objects; bind the event in the app.
+- `onInteractOutside.payload.preventDefault` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -81,7 +81,9 @@ import { PhoneField } from "../components/phone-field/phone-field";
 import { AddressFields } from "../components/address-fields/address-fields";
 import { ProjectCard } from "../components/project-card/project-card";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
-import { PageBar } from "../components/page/page-bar";
+import { PageBar, PageBarItem } from "../components/page/page-bar";
+import { ActionRow } from "../components/action-row/action-row";
+import { SearchTrigger } from "../components/search-trigger/search-trigger";
 import { PageProvider } from "../components/page/page-context";
 import { PageCount, PageHeader, PageTitle } from "../components/page/page-header";
 import { Page, PageContent, PageEdge, PageInset, PageSummary } from "../components/page/page";
@@ -149,7 +151,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
-  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, AuthSplitLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  ActionRow, AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, AuthSplitLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
@@ -167,7 +169,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
   MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, AddressFields, OptionItemContent, OptionLeadingContent, Page,
-  PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
+  PageBar, PageBarItem, SearchTrigger, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
   PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, LauncherButton,

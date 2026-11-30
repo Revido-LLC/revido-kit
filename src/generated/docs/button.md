@@ -14,6 +14,10 @@ Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
 `aria-expanded` on the same button.
 
+Icon-only buttons: use `size="icon-xs" | "icon-sm" | "icon" | "icon-lg"` and an `aria-label`. They are square, centre
+their icon and drop the horizontal padding. A text size holding only a named icon is centred and squared too (whatever
+`w-*` or `justify-*` a caller forces), but warns in development; never force a text-size button narrower than its label.
+
 Touch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an
 invisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible
 size and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas

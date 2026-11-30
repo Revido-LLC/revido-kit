@@ -1,6 +1,7 @@
 /** English source messages are stable catalog keys; translate full templates, including punctuation. */
 export const kitMessageKeys = [
   "Ask Rev about this",
+  "Actions",
   "Open page",
   "This record isn't available to you",
   "1 record isn't available to you",

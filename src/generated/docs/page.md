@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido/kit";`
+- Import: `import { Page, PageBar, PageBarItem, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido/kit";`
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)

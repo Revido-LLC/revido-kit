@@ -32,11 +32,12 @@
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the sheet; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  | Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. |
-| `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
+| `isDismissable` | `boolean` | `true` | Close when a press outside the sheet ends (the backdrop when modal, the page beside it when not). A non-modal sheet ignores presses on its own menus, selects and dialogs, on controls marked `data-peek-switch`, and drags. Set `false` for a sheet holding unsaved work, or guard with `onInteractOutside`. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
+| `onInteractOutside` | `((event: PeekInteractOutsideEvent) => void)` |  | Called before an outside press closes the sheet; `event.preventDefault()` keeps it open (dirty form, confirm step). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the sheet; use it to synchronize controlled state. |
 | `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
@@ -198,7 +199,8 @@ Usage fragment · Supply the application values shown below.
     },
     "isDismissable": {
       "type": "boolean",
-      "description": "Close on a click outside (backdrop). Default true when modal, false when not."
+      "description": "Close when a press outside the sheet ends (the backdrop when modal, the page beside it when not). A non-modal sheet\nignores presses on its own menus, selects and dialogs, on controls marked `data-peek-switch`, and drags. Set `false`\nfor a sheet holding unsaved work, or guard with `onInteractOutside`.",
+      "default": true
     },
     "isKeyboardDismissDisabled": {
       "type": "boolean",
@@ -248,6 +250,41 @@ Usage fragment · Supply the application values shown below.
 ```json
 [
   {
+    "name": "onInteractOutside",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "x-kit-unsupported": "Element is a runtime object, not a JSON object.",
+          "description": "The element that was pressed outside the panel."
+        },
+        "pointerType": {
+          "type": "string",
+          "description": "`mouse`, `touch` or `pen`."
+        },
+        "originalEvent": {
+          "x-kit-unsupported": "PointerEvent contains browser objects; bind the event in the app.",
+          "description": "The pointer-up that completed the press."
+        },
+        "defaultPrevented": {
+          "type": "boolean"
+        },
+        "preventDefault": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Keep the panel open: for unsaved edits, a confirm-discard step, or a control that switches records."
+        }
+      },
+      "required": [
+        "target",
+        "pointerType",
+        "originalEvent",
+        "defaultPrevented",
+        "preventDefault"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onOpenChange",
     "payload": {
       "type": "boolean"
@@ -273,5 +310,9 @@ Usage fragment · Supply the application values shown below.
 ## Unsupported props
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside.payload.target` — Element is a runtime object, not a JSON object.
+- `onInteractOutside.payload.originalEvent` — PointerEvent contains browser objects; bind the event in the app.
+- `onInteractOutside.payload.preventDefault` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.

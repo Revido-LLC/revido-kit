@@ -29,12 +29,14 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 ### Actions
 
+- [ActionRow](/design/components/action-row.md) [beta]: End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container.
 - [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 - [ChatMessageActions](/design/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [HoldToConfirmButton](/design/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
 fill that grows across the button while you hold.
 - [InlineAddRow](/design/components/inline-add-row.md): Inline creation at the end of a related-item list, with retained drafts and an optional full form.
 - [LauncherButton](/design/components/launcher-button.md): Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.
+- [SearchTrigger](/design/components/search-trigger.md) [beta]: The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough.
 - [SplitButton](/design/components/split-button.md) [beta]: Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
 - [Toolbar](/design/components/toolbar.md): A row of controls that is one tab stop with arrow-key navigation — filter and display bars.
 - [ToolbarSeparator](/design/components/toolbar-separator.md): A thin divider between groups of toolbar controls (orientation follows the toolbar).
@@ -291,7 +293,8 @@ plus **Clear filters**.
 - [CardAction](/design/components/card-action.md): Top-right slot in a CardHeader for a button or menu.
 - [CardContent](/design/components/card-content.md): Main body of a Card.
 - [CardDescription](/design/components/card-description.md): Secondary line under the CardTitle.
-- [CardFooter](/design/components/card-footer.md): Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
+- [CardFooter](/design/components/card-footer.md): Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are
+reordered and a wrong source order warns in development).
 - [CardHeader](/design/components/card-header.md): Title row of a Card; puts a CardAction in a right-hand column automatically.
 - [CardTitle](/design/components/card-title.md): Card heading text (semibold).
 - [Disclosure](/design/components/disclosure.md): Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.
@@ -311,6 +314,7 @@ plus **Clear filters**.
 - [PageBar](/design/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
 page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
 `md` up, where the sidebar shows) and app-wide controls on the right.
+- [PageBarItem](/design/components/page-bar-item.md): PageBarItem is a part of Page.
 - [PageContent](/design/components/page-content.md): The scrolling, padded area under the `PageBar` that holds every route's
 `<Page>` — one inset (16px, 24px from md) for the whole app.
 - [PageCount](/design/components/page-count.md): A list page's item count after its title — the same badge on every page.

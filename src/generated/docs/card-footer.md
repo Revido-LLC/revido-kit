@@ -1,15 +1,18 @@
 # CardFooter
 
-> Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
+> Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are
+reordered and a wrong source order warns in development).
 
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardFooter } from "@revido/kit";`
 - Live docs: /design/components/card-footer
 
-Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
+Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are
+reordered and a wrong source order warns in development). Pass `helper` for hint text at the start.
 Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
 `pt-6` so the actions are centred between the rule and the card edge.
+It never stacks (`stack="never"`): a Card may be shrink-to-fit, so it must not depend on its parent's width.
 
 ## When to use
 
@@ -27,6 +30,8 @@ Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `helper` | `ReactNode` |  | Leading helper text at the inline start: a hint, a validation message or "Saved 2 minutes ago". It takes the free space and wraps above the actions when there is no room. |
+| `stack` | `ActionRowStack` | `"auto"` | `auto` (default): below 20rem of container width the actions stack full width, in source order (primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query container, so the row never depends on its parent's width (use it in shrink-to-fit parents). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -34,51 +39,17 @@ See [Card](/design/components/card.md) for the complete composition.
 
 ## Examples
 
-### Anatomy
+### Client billing card
 
 Shows CardFooter in the Card pattern. Use it when composing that part of Card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card className="w-full max-w-sm">
-  <CardHeader>
-    <CardTitle>Open proposals</CardTitle>
-    <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction>
-      <MenuTrigger>
-        <Button variant="ghost" size="icon-sm" aria-label="More">
-          <MoreHorizontal />
-        </Button>
-        <Menu placement="bottom end" aria-label="Proposal actions">
-          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
-          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
-          <MenuSeparator />
-          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
-        </Menu>
-      </MenuTrigger>
-    </CardAction>
-  </CardHeader>
-  <CardContent className="flex flex-col gap-3">
-    <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
-      <Badge variant="soft" tone="success">+12% vs last month</Badge>
-    </div>
-    <div className="flex items-center justify-between">
-      <AvatarGroup max={3} size="sm">
-        <Avatar name="Ana Silva" />
-        <Avatar name="Bram de Vries" />
-        <Avatar name="Chloé Martin" />
-        <Avatar name="Daan Jansen" />
-      </AvatarGroup>
-      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
-    </div>
-  </CardContent>
-  <CardFooter>
-    <Button size="sm" variant="ghost">Dismiss</Button>
-    <Button size="sm">Review</Button>
-  </CardFooter>
-</Card>
+<CardFooter helper="Last invoice sent 12 Nov">
+  <Button variant="outline">Open Xero</Button>
+  <Button>Create invoice</Button>
+</CardFooter>
 ```
 
 ## Tokens
@@ -101,7 +72,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `helper`, `children`
 
 ### Props schema
 
@@ -109,6 +80,19 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "helper": {
+      "x-kit": "node",
+      "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room."
+    },
+    "stack": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "never"
+      ],
+      "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+      "default": "auto"
+    },
     "children": {
       "x-kit": "node"
     },

@@ -7,7 +7,8 @@
 - Import: `import { DialogFooter } from "@revido/kit";`
 - Live docs: /design/components/dialog-footer
 
-Actions right-aligned; primary action last (rightmost).
+Actions right-aligned; primary action last (rightmost). An `ActionRow`: direct Buttons are reordered so
+the primary comes last, `helper` adds hint text at the start, and below 20rem of width the actions stack.
 
 ## When to use
 
@@ -26,6 +27,8 @@ Actions right-aligned; primary action last (rightmost).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `helper` | `ReactNode` |  | Leading helper text at the inline start: a hint, a validation message or "Saved 2 minutes ago". It takes the free space and wraps above the actions when there is no room. |
+| `stack` | `ActionRowStack` | `"auto"` | `auto` (default): below 20rem of container width the actions stack full width, in source order (primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query container, so the row never depends on its parent's width (use it in shrink-to-fit parents). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -65,7 +68,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `helper`, `children`
 
 ### Props schema
 
@@ -73,6 +76,19 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "helper": {
+      "x-kit": "node",
+      "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room."
+    },
+    "stack": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "never"
+      ],
+      "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+      "default": "auto"
+    },
     "children": {
       "x-kit": "node"
     },

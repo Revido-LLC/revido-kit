@@ -2,6 +2,10 @@
 
 Runtime export gaps: none.
 
+## ActionRow
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
 ## AddressFields
 
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
@@ -964,6 +968,10 @@ Runtime export gaps: none.
 
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onInteractOutside.payload.target` — Element is a runtime object, not a JSON object.
+- `onInteractOutside.payload.originalEvent` — PointerEvent contains browser objects; bind the event in the app.
+- `onInteractOutside.payload.preventDefault` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## PeekBody
@@ -1107,6 +1115,10 @@ Runtime export gaps: none.
 - `navigation.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onBack` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onInteractOutside.payload.target` — Element is a runtime object, not a JSON object.
+- `onInteractOutside.payload.originalEvent` — PointerEvent contains browser objects; bind the event in the app.
+- `onInteractOutside.payload.preventDefault` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## RecordFooter
 
@@ -1215,6 +1227,16 @@ Runtime export gaps: none.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
+## SearchTrigger
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## SegmentedControl
 
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -1240,6 +1262,10 @@ Runtime export gaps: none.
 ## Sheet
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside.payload.target` — Element is a runtime object, not a JSON object.
+- `onInteractOutside.payload.originalEvent` — PointerEvent contains browser objects; bind the event in the app.
+- `onInteractOutside.payload.preventDefault` — Function/render prop requires application code; it is not a literal or binding.
+- `onInteractOutside` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.
 

@@ -1,6 +1,37 @@
 {
   "catalogId": "urn:revido-kit:0.15.0:manifest:1",
   "components": {
+    "ActionRow": {
+      "type": "object",
+      "properties": {
+        "helper": {
+          "x-kit": "node",
+          "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room."
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "never"
+          ],
+          "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+          "default": "auto"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "End-aligned row of action buttons with the primary action last, an optional helper at the start, and a full-width stack in a narrow container."
+    },
     "AddressFields": {
       "type": "object",
       "properties": {
@@ -2286,6 +2317,19 @@
     "CardFooter": {
       "type": "object",
       "properties": {
+        "helper": {
+          "x-kit": "node",
+          "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room."
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "never"
+          ],
+          "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+          "default": "auto"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -2299,7 +2343,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost)."
+      "description": "Bottom row of a Card: an `ActionRow` (actions right-aligned, primary action last; direct Buttons are\nreordered and a wrong source order warns in development)."
     },
     "CardHeader": {
       "type": "object",
@@ -6005,14 +6049,22 @@
           "description": "Plural noun in the range summary.",
           "default": "rows"
         },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "default",
+            "elevated"
+          ],
+          "description": "Look of the table. `elevated` is one raised object (radius, border, soft shadow): a quiet tertiary header over\na hairline, hairline row dividers only, a soft hover and a focus ring, a start-edge accent and tint on selected\nrows, row actions that fade in on hover and focus, and a sticky header that turns into a blurred surface once\nscrolled. `default` is the long-standing look and stays the default.",
+          "default": "default"
+        },
         "density": {
           "type": "string",
           "enum": [
             "compact",
             "comfortable"
           ],
-          "description": "Add room for multi-line data and embedded meters.",
-          "default": "compact"
+          "description": "Add room for multi-line data and embedded meters."
         },
         "striped": {
           "type": "boolean",
@@ -6047,7 +6099,7 @@
               "end"
             ]
           },
-          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.\nColumns made with the money and number presets (or `meta.align`) align without this.",
           "default": "start"
         },
         "columnHideBelow": {
@@ -6061,7 +6113,7 @@
               "lg"
             ]
           },
-          "description": "Phone mode per column id: leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
+          "description": "Phone mode per column id (columns made with `priority` or `meta.hideBelow` need no entry here): leave the column out of the grid (header, cells, loading\nskeletons) while the viewport is narrower than the breakpoint, e.g.\n`{ carrier: \"sm\", createdAt: \"md\" }`. Keep the first column and the record's name visible.\nFooter cells are clamped to the visible columns. Before hydration (server render) the\nviewport is treated as narrow, so hidden-below columns appear after mount."
         },
         "maxHeight": {
           "anyOf": [
@@ -6723,6 +6775,19 @@
     "DialogFooter": {
       "type": "object",
       "properties": {
+        "helper": {
+          "x-kit": "node",
+          "description": "Leading helper text at the inline start: a hint, a validation message or \"Saved 2 minutes ago\".\nIt takes the free space and wraps above the actions when there is no room."
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "never"
+          ],
+          "description": "`auto` (default): below 20rem of container width the actions stack full width, in source order\n(primary last, at the bottom). `never` keeps one wrapping end-aligned row and adds no query\ncontainer, so the row never depends on its parent's width (use it in shrink-to-fit parents).",
+          "default": "auto"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -16634,9 +16699,13 @@
           "x-kit": "node",
           "description": "Before the title, e.g. `<SidebarTrigger />` (shown below md)."
         },
+        "search": {
+          "x-kit": "node",
+          "description": "The global search: a `SearchTrigger`. It leads the trailing controls, collapses to its icon with the bar (a container\nquery on the bar) and, as the most important optional control, only leaves below 22rem like `PageBarItem priority=\"high\"`."
+        },
         "trailing": {
           "x-kit": "node",
-          "description": "After the page actions: app-wide controls (search, notifications, account)."
+          "description": "After the page actions: app-wide controls (search, notifications, account). Wrap each in `PageBarItem` to hide the least important ones on narrow bars."
         },
         "headingLevel": {
           "type": "number",
@@ -16661,6 +16730,34 @@
         "crumbs"
       ],
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+    },
+    "PageBarItem": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "always",
+            "high",
+            "low"
+          ],
+          "description": "`always` (default) never hides; `high` hides below 22rem of bar width (320px phones); `low` below 40rem (phones, small tablets).",
+          "default": "always"
+        },
+        "className": {
+          "type": "string",
+          "description": "Extra classes for the wrapper; it is `display: contents` until its priority hides it. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "The one trailing control this priority applies to."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children"
+      ],
+      "description": "PageBarItem is a part of Page."
     },
     "PageContent": {
       "type": "object",
@@ -17086,6 +17183,11 @@
         "defaultOpen": {
           "type": "boolean",
           "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."
+        },
+        "dismissOnOutsidePress": {
+          "type": "boolean",
+          "description": "Pressing outside the Peek closes it (mouse or touch, on the page beside it or the inset around it); Escape inside\nit closes too. Presses inside the Peek, inside menus, selects, popovers, tooltips, toasts and dialogs it opened,\non controls marked `data-peek-switch`, or that end a drag or text selection are not outside. While a select or menu\nof the Peek is open the press closes that first and the Peek stays. Set `false` for a drawer that holds unsaved\nwork you do not want a stray click to reach, or guard with `onInteractOutside`.",
+          "default": true
         },
         "widthCookie": {
           "type": "string",
@@ -19851,6 +19953,11 @@
         "footer": {
           "x-kit": "node",
           "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer."
+        },
+        "dismissOnOutsidePress": {
+          "type": "boolean",
+          "description": "Pressing outside the drawer closes it, like Escape and the close button: through the same leave guard, so unsaved\n`useRecordEdits` changes still ask \"Discard changes?\" first. Set `false` for a drawer that holds other unsaved work.\nSee `Peek` for what does not count as outside.",
+          "default": true
         }
       },
       "additionalProperties": false,
@@ -21817,6 +21924,112 @@
       "x-kit-aria": true,
       "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits."
     },
+    "SearchTrigger": {
+      "type": "object",
+      "properties": {
+        "href": {
+          "type": "string",
+          "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+        },
+        "reloadDocument": {
+          "type": "boolean",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+        },
+        "disabledReason": {
+          "type": "string",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+        },
+        "label": {
+          "type": "string",
+          "description": "The visible label when expanded and the accessible name at every width (\"Search Revido\")."
+        },
+        "shortcut": {
+          "type": "string",
+          "description": "Shortcut hint shown as keycaps when expanded, e.g. `mod+k` (platform-aware). It does not register the shortcut."
+        },
+        "expandFrom": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "4xl",
+            "5xl"
+          ],
+          "description": "The nearest query container width (a PageBar, or any `@container`) from which the trigger expands from an icon-only\ncircle to a search-field-shaped button. Below it the trigger is exactly an `icon-sm` Button: square, centred, no padding.",
+          "default": "2xl"
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Expanded width: `sm` 12rem, `md` 16rem, `lg` 20rem.",
+          "default": "md"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "submit",
+            "reset",
+            "button"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "label"
+      ],
+      "description": "The global search button: an icon-only circle that grows into a field-shaped button with a label and shortcut hint when its container is wide enough."
+    },
     "SegmentedControl": {
       "type": "object",
       "properties": {
@@ -22919,7 +23132,8 @@
         },
         "isDismissable": {
           "type": "boolean",
-          "description": "Close on a click outside (backdrop). Default true when modal, false when not."
+          "description": "Close when a press outside the sheet ends (the backdrop when modal, the page beside it when not). A non-modal sheet\nignores presses on its own menus, selects and dialogs, on controls marked `data-peek-switch`, and drags. Set `false`\nfor a sheet holding unsaved work, or guard with `onInteractOutside`.",
+          "default": true
         },
         "isKeyboardDismissDisabled": {
           "type": "boolean",

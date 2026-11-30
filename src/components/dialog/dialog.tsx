@@ -26,6 +26,7 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { Button, type ButtonProps } from "../button/button";
+import { ActionRow, type ActionRowProps } from "../action-row/action-row";
 
 /* ------------------------------------------------------------------------- */
 /* Description wiring (shared with Sheet and AlertDialog)                     */
@@ -243,15 +244,12 @@ export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElemen
   );
 }
 
-/** Actions right-aligned; primary action last (rightmost). */
-export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      data-slot="dialog-footer"
-      className={cn("flex items-center justify-end gap-2 px-5 pt-2 pb-5", className)}
-      {...props}
-    />
-  );
+/**
+ * Actions right-aligned; primary action last (rightmost). An `ActionRow`: direct Buttons are reordered so
+ * the primary comes last, `helper` adds hint text at the start, and below 20rem of width the actions stack.
+ */
+export function DialogFooter({ className, ...props }: ActionRowProps) {
+  return <ActionRow data-slot="dialog-footer" className={cn("px-5 pt-2 pb-5", className)} {...props} />;
 }
 
 /**

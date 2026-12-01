@@ -56,7 +56,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
     {/* The toolbar stays on one row: identity truncates, and narrow layouts fold actions into the menu. */}
     <div data-slot="record-header-toolbar" className={cn("flex min-w-0 items-center gap-1 px-6", hasIdentity ? "py-2" : "py-3")}>
       {onBack ? <Tooltip content={t("Back")}><Button variant="ghost" size="icon-sm" aria-label={t("Back")} onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
-      {hasIdentity ? <div data-slot="record-identity" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs">
+      {hasIdentity ? <div data-slot="record-identity" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs [&>*]:min-w-0 [&>*]:truncate">
         <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content={t("Copy link")}><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label={t("Copy link")} aria-disabled={copying || undefined} aria-description={copying ? t("Copying link…") : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
           if (copyBusy.current) return;
           copyBusy.current = true;

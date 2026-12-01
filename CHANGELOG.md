@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.15.1
+
+### Patch Changes
+
+- fe23ffc: TimelineItem: align the time to the start of the item column instead of stretching it full width (it showed centred under the text).
+
 ## 0.15.0
 
 ### Minor Changes

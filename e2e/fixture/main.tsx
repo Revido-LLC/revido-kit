@@ -25,7 +25,7 @@ import { PropertyValue } from "../../src/components/property/property-value";
 import { PropertyLink } from "../../src/components/property/property-link";
 import { PropertyToggle } from "../../src/components/property/property-toggle";
 import { DescriptionList } from "../../src/components/description-list/description-list";
-import { Card, CardContent } from "../../src/components/card/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../../src/components/card/card";
 import { StatGroup } from "../../src/components/stat-group/stat-group";
 import { Switch } from "../../src/components/switch/switch";
 import { DatePicker } from "../../src/components/date-picker/date-picker";
@@ -155,6 +155,17 @@ function RailFixture() {
   </RecordDrawer></main>;
 }
 
+/** Self-padded Cards (sm, md, lg) composed with a header, body and footer: the content must be inset once, by the Card's own padding. */
+function CardPaddingFixture() {
+  return <main className="flex flex-col gap-4 bg-background p-4 text-foreground" style={{ width: 420 }}>
+    {(["sm", "md", "lg"] as const).map((padding) => <Card key={padding} padding={padding} data-fixture={`card-${padding}`}>
+      <CardHeader><CardTitle><span data-part="title">Billing</span></CardTitle></CardHeader>
+      <CardContent><p data-part="body">Not linked to Xero</p></CardContent>
+      <CardFooter><span data-part="foot">Create in Xero</span></CardFooter>
+    </Card>)}
+  </main>;
+}
+
 /** A narrow drawer whose breadcrumb is plain text (what an app passes when it has no Breadcrumbs items): it must stay on one line. */
 function DrawerBreadcrumbFixture() {
   return <main style={{ width: 420 }} className="bg-background text-foreground"><RecordDrawer embedded isOpen onOpenChange={() => {}} recordType="invoice" title="INV-0035"
@@ -188,4 +199,4 @@ function DocumentLinkFixture() {
     <Button href="/reload-target" reloadDocument disabled>Disabled</Button>
   </main></KitProvider>;
 }
-createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("drawer-breadcrumb") ? <DrawerBreadcrumbFixture /> : params.has("outline") ? <OutlineFixture /> : params.has("description-list") ? <DescriptionListFixture /> : params.has("document-link") ? <DocumentLinkFixture /> : params.has("touch") ? <TouchFixture /> : params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("card-padding") ? <CardPaddingFixture /> : params.has("drawer-breadcrumb") ? <DrawerBreadcrumbFixture /> : params.has("outline") ? <OutlineFixture /> : params.has("description-list") ? <DescriptionListFixture /> : params.has("document-link") ? <DocumentLinkFixture /> : params.has("touch") ? <TouchFixture /> : params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);

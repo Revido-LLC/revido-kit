@@ -3,6 +3,9 @@ import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 
+/** The parts of a self-padded Card leave the padding to it. */
+const PADDED_PARTS = "*:data-[slot=card-header]:p-0 *:data-[slot=card-content]:p-0 *:data-[slot=card-footer]:p-0";
+
 /** Card surface classes, exported for elements that must look like a Card. */
 export const cardVariants = cva(
   // shadow-card is a soft warm shadow in light mode and none in dark mode (token).
@@ -15,7 +18,8 @@ export const cardVariants = cva(
         interactive:
           "transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard hover:border-border-strong",
       },
-      padding: { none: "", sm: "p-3", md: "p-4", lg: "p-6" },
+      // A self-padded Card owns its padding: its header, body and footer drop their own (they would inset the content twice), and the Card spaces them.
+      padding: { none: "", sm: `p-3 gap-3 ${PADDED_PARTS}`, md: `p-4 gap-4 ${PADDED_PARTS}`, lg: `p-6 gap-6 ${PADDED_PARTS}` },
     },
     defaultVariants: { variant: "default", padding: "none" },
   },

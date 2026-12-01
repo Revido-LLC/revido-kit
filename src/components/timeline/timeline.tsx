@@ -104,7 +104,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
         {event.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums text-body text-foreground">{event.trailing}</span> : null}
       </div>
       {event.details ? <div data-slot="timeline-details" className="flex flex-col gap-1 text-xs text-foreground-secondary">{event.details}</div> : null}
-      {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
+      {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto self-start p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
     </div>
   </Element>;
 }

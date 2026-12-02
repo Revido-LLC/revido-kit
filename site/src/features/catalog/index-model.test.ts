@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {DEFAULT_STATE,filterComponents,jobCounts,parseIndexState,serializeIndexState,toIndexComponents,type IndexState} from './index-model';
+import {DEFAULT_STATE,filterComponents,jobCounts,jobNeighbors,parseIndexState,railOrder,serializeIndexState,toIndexComponents,type IndexState} from './index-model';
 import {JOBS} from './component-jobs';
 
 const all=toIndexComponents(registry.components as never);
@@ -135,5 +135,75 @@ describe('jobCounts',()=>{
  });
  it('counts parts when they are shown',()=>{
   expect(jobCounts(all,state({showParts:true})).all).toBe(registry.components.length);
+ });
+});
+
+describe('railOrder',()=>{
+ const groups=railOrder(all);
+ it('has the nine jobs in display order and every entry once',()=>{
+  expect(groups.map(group=>group.job.id)).toEqual(JOBS.map(job=>job.id));
+  const slugsOfAll=groups.flatMap(group=>group.entries.map(entry=>entry.slug));
+  expect(slugsOfAll).toHaveLength(registry.components.length);
+  expect(new Set(slugsOfAll).size).toBe(registry.components.length);
+ });
+ it('sorts the real components of a job by name and follows each with its parts',()=>{
+  for(const group of groups){
+   const real=group.entries.filter(entry=>!entry.isPart).map(entry=>entry.component);
+   expect(real).toEqual([...real].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
+   let parent='';
+   for(const entry of group.entries){
+    if(!entry.isPart)parent=entry.slug;
+    else expect(entry.parent?.slug===parent||group.entries.some((other,index)=>other.slug===entry.parent?.slug&&index<group.entries.indexOf(entry)),entry.slug).toBe(true);
+   }
+  }
+ });
+ it('keeps every part in its parent job, directly after the parent or a sibling part',()=>{
+  for(const group of groups)for(const [index,entry] of group.entries.entries()){
+   if(!entry.isPart)continue;
+   expect(entry.job,entry.slug).toBe(group.job.id);
+   const before=group.entries[index-1]!;
+   expect(before.slug===entry.parent?.slug||before.parent?.slug===entry.parent?.slug,entry.slug).toBe(true);
+  }
+ });
+});
+
+describe('jobNeighbors',()=>{
+ const entries=railOrder(all);
+ it('follows a parent with its first part',()=>{
+  const around=jobNeighbors(all,'avatar')!;
+  const avatar=all.find(item=>item.slug==='avatar')!;
+  expect(around.next!.slug).toBe(avatar.parts[0]!.slug);
+  expect(around.prev!.job).toBe(avatar.job);
+ });
+ it('moves from a parent\'s last part to the next real component of the job',()=>{
+  const avatar=all.find(item=>item.slug==='avatar')!;
+  const last=avatar.parts.at(-1)!.slug;
+  const group=entries.find(g=>g.job.id===avatar.job)!;
+  const index=group.entries.findIndex(entry=>entry.slug===last);
+  expect(jobNeighbors(all,last)!.next?.slug).toBe(group.entries[index+1]?.slug);
+ });
+ it('has no previous link on the first entry of every job and no next link on the last',()=>{
+  for(const group of entries){
+   expect(jobNeighbors(all,group.entries[0]!.slug)!.prev,group.job.id).toBeNull();
+   expect(jobNeighbors(all,group.entries.at(-1)!.slug)!.next,group.job.id).toBeNull();
+  }
+ });
+ it('never crosses jobs, and every neighbour exists',()=>{
+  let links=0;
+  for(const item of all){
+   const around=jobNeighbors(all,item.slug)!;
+   expect(around.job.id).toBe(item.job);
+   for(const other of [around.prev,around.next]){
+    if(!other)continue;
+    links++;
+    expect(other.job,item.slug).toBe(item.job);
+    expect(all.some(candidate=>candidate.slug===other.slug),item.slug).toBe(true);
+   }
+  }
+  expect(links).toBe(2*registry.components.length-2*JOBS.length);
+ });
+ it('returns null for an unknown slug',()=>{
+  expect(jobNeighbors(all,'nope')).toBeNull();
+  expect(jobNeighbors(all,'__proto__')).toBeNull();
  });
 });

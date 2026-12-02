@@ -116,3 +116,27 @@ export function jobCounts(items: readonly IndexComponent[], state: IndexState): 
   }
   return counts;
 }
+
+/**
+ * The browsing order the rail and the previous/next links share: one group per job in display order, each job's real
+ * components by name, every component immediately followed by its own parts (also by name).
+ */
+export function railOrder(items: readonly IndexComponent[]): {job: Job; entries: IndexComponent[]}[] {
+  const bySlug = new Map(items.map(item => [item.slug, item]));
+  return JOBS.map(job => {
+    const real = items.filter(item => item.job === job.id && !item.isPart);
+    const entries = real.flatMap(item => [item, ...item.parts.flatMap(part => bySlug.get(part.slug) ?? [])]);
+    return {job, entries};
+  }).filter(group => group.entries.length > 0);
+}
+
+export interface JobNeighbors {job: Job; prev: IndexComponent | null; next: IndexComponent | null}
+
+/** The entries before and after a component in its own job's rail order; never another job's. */
+export function jobNeighbors(items: readonly IndexComponent[], slug: string): JobNeighbors | null {
+  for (const group of railOrder(items)) {
+    const index = group.entries.findIndex(entry => entry.slug === slug);
+    if (index >= 0) return {job: group.job, prev: group.entries[index - 1] ?? null, next: group.entries[index + 1] ?? null};
+  }
+  return null;
+}

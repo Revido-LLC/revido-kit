@@ -36,9 +36,12 @@ seconds, see it real and readable, and see the whole Kit in their own brand.
 2. **Find by job.** Search filters the grid in place as you type; job chips ("Collect input",
    "Show records", and so on) narrow it; a status filter (Stable, Beta). The state lives in the
    URL so a filtered view can be shared.
-3. **See it in your brand.** A control in the toolbar re-themes every preview live with the
-   existing brand directions, the visitor's saved brand, light and dark, and density. No reload,
-   no remount: the theme is CSS variables on the grid.
+3. **See it in your brand.** The site already has a "Site appearance" control that re-themes the
+   whole site, previews included, from page-level CSS variables (verified on production: with a
+   saved brand every preview's primary colour follows it). It is tucked in a popover in the
+   navigation, so nobody finds it. The components toolbar shows the same presets inline (direction
+   swatches, light and dark, fine-tune, reset) as one shared component, so the wall visibly
+   changes under the visitor's hands. No reload, no remount, no second theming mechanism.
 4. **Start here.** A short curated row of the twelve components most people reach for first,
    shown larger.
 5. **Fast and accessible.** Previews mount only near the viewport (as today) and the page stays
@@ -61,7 +64,8 @@ seconds, see it real and readable, and see the whole Kit in their own brand.
 - A themed wall where a chosen brand makes previews unreadable. Brand colours already pass through
   the Kit's contrast-safe theme builder; the wall adds no override of its own.
 - A page that janks or stalls while scrolling 137 live previews.
-- A theme control that silently overwrites the visitor's saved brand with no way back.
+- A theme control with no visible way back: when a non-default brand is active, reset is always
+  one click away.
 - Two competing groupings: categories on one surface, jobs on another, with no clear rule.
 
 ## Constraints
@@ -145,21 +149,20 @@ Collect input · 38
 
 ### Theme control
 
-A popover in the toolbar, built from Kit components, reusing the site's brand model rather than
-a new one:
+The toolbar hosts the site's existing appearance controls inline, extracted into one component
+that the navigation popover also uses (no duplicated logic):
 
 - **Direction presets:** the existing brand directions (Orbit, Grove, Ember today; about eight
-  after the showcase's brand work), each shown as a small swatch.
-- **Your brand** when the visitor has a saved guide; "Edit your brand" opens the existing
-  `BrandGuideDialog`.
-- **Mode:** light, dark. **Density:** compact, balanced, comfortable.
-- **Reset** returns to the Kit's default look.
-- **Applying it:** the control reads and writes the same stored brand as the home's brand studio
-  (my call: one brand across the site, so the builder generates in the look the visitor chose
-  while browsing). The grid container receives the theme's CSS variables from
-  `createKitThemeSnapshot(themeFromGuide(guide), mode)`; previews inherit them, so changing a
-  preset is a style change with no remount. The toolbar states what is shown ("Showing in Grove")
-  and the reset is always visible when a non-default brand is active.
+  after the showcase's brand work), each a small swatch button with a pressed state.
+- **Mode:** the existing light and dark toggle. **Fine-tune:** opens the existing
+  `BrandGuideDialog`. **Reset style:** clears the saved brand.
+- **Applying it:** unchanged. `StudioProvider` already writes the saved guide's Kit theme
+  variables onto `<html>`, which every preview inherits, and it persists the guide
+  (`revido-kit-brand`). Choosing a preset is a style change with no remount, and it themes the whole
+  site, as the nav control does today (my call: one brand across the site, so the builder
+  generates in the look the visitor chose while browsing).
+- The toolbar states what is shown ("Showing in Grove" or "Kit default") next to the controls.
+- Density is not a control here: the guide's density already ships through Fine-tune.
 
 ### URL state and filtering
 
@@ -215,11 +218,13 @@ far-offscreen previews unmount, and microcopy.
 - **Fold the 130 parts** out of the default view instead of giving them stand-in tiles.
 - **Jobs instead of categories** on the index, with a table the site owns; categories stay in the
   registry.
-- **The control writes the shared saved brand** rather than a page-local theme.
+- **The toolbar control is the site's existing appearance**, surfaced where people browse, not a
+  new page-local theme. It writes the shared saved brand and themes the whole site, as the nav
+  control does.
 - **Start here is curated** (no usage data exists).
 - **Rail and detail pages are a second PR** so the index can ship alone.
 
 ## Still needs the product owner
 
-The job names, the Start here twelve, and whether the theme control should write the shared brand
-or only preview it on this page.
+The job names and the Start here twelve. (Also say so if you would rather the components toolbar
+preview a theme on this page only; that would need a page-local mechanism the site does not have.)

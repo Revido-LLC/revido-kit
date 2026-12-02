@@ -132,6 +132,7 @@
 }
 .catalog-sections {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-step-1);
   font-family: var(--site-display-font);
 }
@@ -143,7 +144,7 @@
   font-family: var(--font-sans), sans-serif;
 }
 /* A component and, while it or one of its parts is the current page, its parts nested beneath it. */
-.catalog-item{display:flex;flex-direction:column;gap:var(--size-step-0-5)}
+.catalog-item{display:flex;flex-direction:column;gap:var(--size-step-0-5);min-inline-size:0}
 .catalog-part-links{display:flex;flex-direction:column;gap:var(--size-step-0-5);padding-inline-start:var(--size-step-3);border-inline-start:1px solid var(--site-brand-border)}
 .components-main{flex:1;min-inline-size:0}
 .catalog-content{gap:16px;overflow:visible;padding-block:clamp(20px,3vw,36px) 96px}

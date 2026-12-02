@@ -1,24 +1,25 @@
 import {expect,test,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
-import {railOrder,toIndexComponents} from '../src/features/catalog/index-model';
+import {jobNeighbors,railOrder,toIndexComponents} from '../src/features/catalog/index-model';
 
-const SECTIONS=['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays'];
+const SECTIONS=['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top'];
+const items=toIndexComponents(registry.components);
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
 const section=(page:Page,name:string)=>rail(page).getByRole('button',{name,exact:true});
 const search=(page:Page)=>rail(page).getByRole('searchbox',{name:'Search components'});
 
 test.describe('components browser sidebar',()=>{
- test('lists every category with its components',async({page})=>{
+ test('lists every job with its components',async({page})=>{
   await page.goto('/components');
   for(const name of SECTIONS)await expect(section(page,name)).toBeVisible();
-  await section(page,'Actions').click();
+  await section(page,'Take actions').click();
   await expect(rail(page).getByRole('link',{name:'Button',exact:true})).toBeVisible();
  });
 
  test('reveals the current component for a deep link',async({page})=>{
   await page.goto('/components/calendar');
-  await expect(section(page,'Forms')).toHaveAttribute('aria-expanded','true');
-  await expect(section(page,'Actions')).toHaveAttribute('aria-expanded','false');
+  await expect(section(page,'Collect input')).toHaveAttribute('aria-expanded','true');
+  await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','false');
   const current=rail(page).getByRole('link',{name:'Calendar',exact:true});
   await expect(current).toHaveAttribute('aria-current','page');
   await expect(current).toBeInViewport();
@@ -29,26 +30,27 @@ test.describe('components browser sidebar',()=>{
   const layout=rail(page).locator('.catalog-sidebar');
   const header=page.getByRole('banner',{name:'Revido Kit'});
   const headingFont=await page.getByRole('heading',{name:'Calendar',level:1}).evaluate(el=>getComputedStyle(el).fontFamily);
-  await expect(section(page,'Forms')).toHaveCSS('font-family',headingFont);
-  await expect(section(page,'Forms').locator('svg[data-slot="icon"]')).toHaveCount(1);
-  const accent=await section(page,'Forms').locator('svg[data-slot="icon"]').evaluate(el=>getComputedStyle(el).color);
+  await expect(section(page,'Collect input')).toHaveCSS('font-family',headingFont);
+  await expect(section(page,'Collect input').locator('svg[data-slot="icon"]')).toHaveCount(1);
+  const accent=await section(page,'Collect input').locator('svg[data-slot="icon"]').evaluate(el=>getComputedStyle(el).color);
   await expect(rail(page).getByRole('link',{name:'Calendar',exact:true})).toHaveCSS('color',accent);
   expect(await layout.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await header.evaluate(el=>getComputedStyle(el).backgroundColor));
  });
 
+  // The index offers no rail search (its toolbar filters instead), so the rail search is exercised on a detail page.
  test('search filters the sidebar and clearing restores it',async({page})=>{
   const problems:string[]=[];
   page.on('pageerror',error=>problems.push(error.message));
   // The dev server has no studio builder, so /api/* 404s by design; every other failure still counts.
   page.on('console',message=>{if(message.type()==='error'&&!message.text().startsWith('Failed to load resource'))problems.push(message.text())});
   page.on('response',response=>{if(response.status()>=400&&!new URL(response.url()).pathname.startsWith('/api/'))problems.push(`${response.status()} ${response.url()}`)});
-  await page.goto('/components');
+  await page.goto('/components/button');
   // Typing before the page hydrates never reaches React, so retry the first search until the results appear.
   await expect(async()=>{
    await search(page).fill('badge');
    await expect(rail(page).getByRole('link',{name:'Badge',exact:true})).toBeVisible({timeout:1500});
   }).toPass({timeout:20000});
-  await expect(section(page,'Actions')).toHaveCount(0);
+  await expect(section(page,'Take actions')).toHaveCount(0);
   await search(page).fill('zzzzqq');
   await expect(page.getByText('No components found.')).toBeVisible();
   for(const awkward of ['(*[\\','<script>alert(1)</script>','x'.repeat(300)]){
@@ -56,18 +58,20 @@ test.describe('components browser sidebar',()=>{
    await expect(rail(page)).toBeVisible();
   }
   await search(page).fill('');
-  await expect(section(page,'Actions')).toBeVisible();
+  await expect(section(page,'Take actions')).toBeVisible();
   expect(problems).toEqual([]);
  });
 
- test('reopens a collapsed category when moving to another component in it',async({page})=>{
+ test('reopens a collapsed job when moving to the next component in it, parts included',async({page})=>{
+  const around=jobNeighbors(items,'button')!;
+  expect(around.next).not.toBeNull();
   await page.goto('/components/button');
-  await section(page,'Actions').click();
-  await expect(section(page,'Actions')).toHaveAttribute('aria-expanded','false');
+  await section(page,'Take actions').click();
+  await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','false');
   await page.getByRole('link',{name:/^Next:/}).click();
-  await expect(page).toHaveURL(/\/components\/chat-message-actions$/);
-  await expect(section(page,'Actions')).toHaveAttribute('aria-expanded','true');
-  await expect(rail(page).getByRole('link',{name:'ChatMessageActions',exact:true})).toHaveAttribute('aria-current','page');
+  await expect(page).toHaveURL(new RegExp(`/components/${around.next!.slug}$`));
+  await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','true');
+  await expect(rail(page).getByRole('link',{name:around.next!.component,exact:true})).toHaveAttribute('aria-current','page');
  });
 
  test('a deep link to a component at the bottom of the list does not scroll the page',async({page})=>{
@@ -98,7 +102,7 @@ test.describe('components browser sidebar',()=>{
 
  test('keeps the sidebar while moving between components',async({page})=>{
   await page.goto('/components');
-  await section(page,'Actions').click();
+  await section(page,'Take actions').click();
   await rail(page).getByRole('link',{name:'Button',exact:true}).click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(rail(page)).toBeVisible();
@@ -114,7 +118,7 @@ test.describe('components browser on a phone',()=>{
   await page.getByRole('button',{name:'Open components menu'}).click();
   const sheet=page.getByRole('dialog');
   await expect(sheet).toBeVisible();
-  await sheet.getByRole('button',{name:'Actions',exact:true}).click();
+  await sheet.getByRole('button',{name:'Take actions',exact:true}).click();
   await sheet.getByRole('link',{name:'Button',exact:true}).click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(sheet).toBeHidden();
@@ -122,7 +126,7 @@ test.describe('components browser on a phone',()=>{
 
  test('the mobile sidebar uses the same brand palette in dark mode',async({page})=>{
   await page.emulateMedia({colorScheme:'dark'});
-  await page.goto('/components');
+  await page.goto('/components/button');
   const header=page.getByRole('banner',{name:'Revido Kit'});
   const background=await header.evaluate(el=>getComputedStyle(el).backgroundColor);
   const open=page.getByRole('button',{name:'Open components menu'});

@@ -228,3 +228,19 @@ far-offscreen previews unmount, and microcopy.
 
 The job names and the Start here twelve. (Also say so if you would rather the components toolbar
 preview a theme on this page only; that would need a page-local mechanism the site does not have.)
+
+## Phase 2 decisions (2026-12-02, mine; the rail, breadcrumbs and neighbours by job)
+
+- **Parts are disclosed by context.** The rail lists the 137 real components; a parent with parts shows a count
+  badge, and while the current page is that parent or one of its parts, its parts are nested beneath it in a labelled
+  group. The Kit's sidebar has no nesting API, so the indent is site CSS on a wrapper. Parts stay reachable by rail
+  search, from the parent's page and from the index's "Show parts".
+- **Previous and next walk the rail's order inside one job** (components by name, each followed by its parts): they never
+  cross jobs, never skip a part, and a part's neighbours are its siblings.
+- **Breadcrumb:** Components, the job (linking to `/components?job=<id>`), the parent for a part, then the component.
+- **The rail search is hidden on the index** (the toolbar's filter is the search there) and stays on every detail page
+  and in the phone sheet on detail pages.
+- **A detail page's live previews already follow the saved brand** (it is written onto `<html>`); phase 2 pins that
+  with a test.
+- The nav Spotlight still labels results by registry category; moving it to jobs is a follow-up.
+

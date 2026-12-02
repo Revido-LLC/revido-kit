@@ -1,9 +1,9 @@
 import {existsSync} from 'node:fs';
 import {expect,test,type Locator,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
-import {neighbors,toBrowseComponents} from '../src/features/catalog/browse';
+import {jobNeighbors,railOrder,toIndexComponents} from '../src/features/catalog/index-model';
 
-const all=toBrowseComponents(registry.components);
+const all=toIndexComponents(registry.components);
 const header=(page:Page)=>page.locator('[data-component-header]');
 const block=(page:Page,index:number)=>page.locator('[data-example-block]').nth(index);
 // Retry the click until the tab is selected: a click before hydration is silently ignored.
@@ -14,21 +14,21 @@ test.describe('component detail header',()=>{
   await page.goto('/components/button');
   const crumbs=header(page).getByRole('navigation',{name:'Breadcrumbs'});
   await expect(crumbs.getByRole('link',{name:'Components',exact:true})).toBeVisible();
-  // The category crumb opens the index filtered to that category's job (there are no category anchors any more).
-  await expect(crumbs.getByRole('link',{name:'Actions',exact:true})).toHaveAttribute('href','/components?job=take-actions');
+  // The job crumb opens the index filtered to that job.
+  await expect(crumbs.getByRole('link',{name:'Take actions',exact:true})).toHaveAttribute('href','/components?job=take-actions');
   await expect(header(page).getByRole('heading',{level:1,name:'Button',exact:true})).toBeVisible();
   await expect(header(page).locator('[data-slot="badge"]',{hasText:'stable'})).toBeVisible();
-  const around=neighbors(all,'button')!;
+  const around=jobNeighbors(all,'button')!;
   await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(around.prev?1:0);
   const next=header(page).getByRole('link',{name:`Next: ${around.next!.component}`});
   await expect(next).toHaveAttribute('href',`/components/${around.next!.slug}`);
  });
- test('the last component of a category has no next link and never crosses categories',async({page})=>{
-  const actions=all.filter(item=>item.category==='actions').sort((a,b)=>a.component.localeCompare(b.component,'en',{sensitivity:'base'}));
-  const last=actions.at(-1)!;
+ test('the last component of a job has no next link and never crosses jobs',async({page})=>{
+  const group=railOrder(all).find(entry=>entry.job.id==='take-actions')!;
+  const last=group.entries.at(-1)!;
   await page.goto(`/components/${last.slug}`);
   await expect(header(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
-  await expect(header(page).getByRole('link',{name:`Previous: ${actions.at(-2)!.component}`})).toBeVisible();
+  await expect(header(page).getByRole('link',{name:`Previous: ${group.entries.at(-2)!.component}`})).toBeVisible();
  });
 });
 

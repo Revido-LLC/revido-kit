@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {CATEGORY_JOB,JOBS,PRIMARY_JOBS,START_HERE,assignJobs,categoryIndexHref} from './component-jobs';
+import {CATEGORY_JOB,JOBS,PRIMARY_JOBS,START_HERE,assignJobs} from './component-jobs';
 
 const entries=registry.components as readonly {slug:string;component:string;category:string;hasPreview:boolean;composedWith?:string}[];
 const primaries=entries.filter(entry=>entry.hasPreview&&!entry.composedWith);
@@ -76,20 +76,5 @@ describe('assignJobs',()=>{
  it('falls back to the part\'s own category when its parent does not exist, without throwing',()=>{
   const result=assignJobs([{slug:'orphan',component:'Orphan',category:'forms',composedWith:'Nonexistent'}]);
   expect(result.get('orphan')).toBe('collect-input');
- });
-});
-
-describe('categoryIndexHref',()=>{
- it('opens the index filtered to the job that category maps to, for every registry category',()=>{
-  for(const category of new Set(entries.map(entry=>entry.category))){
-   const href=categoryIndexHref(category);
-   expect(href,category).toBe(`/components?job=${CATEGORY_JOB[category]}`);
-   expect(jobIds.has(new URL(href,'https://x').searchParams.get('job')!),category).toBe(true);
-  }
- });
- it('falls back to the plain index for an unknown category, including hostile input',()=>{
-  expect(categoryIndexHref('unheard-of')).toBe('/components');
-  expect(categoryIndexHref('__proto__')).toBe('/components');
-  expect(categoryIndexHref('toString')).toBe('/components');
  });
 });

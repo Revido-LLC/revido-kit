@@ -5,7 +5,7 @@ import registry from '@revido/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
 import { ComponentPreview } from '../../../features/examples/component-preview';
 import { revDraftSlugs } from '../../../features/examples/rev-draft-slugs';
-import { neighbors, toBrowseComponents } from '../../../features/catalog/browse';
+import { jobNeighbors, toIndexComponents } from '../../../features/catalog/index-model';
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
 import { AgentMenu } from '../../../features/catalog/agent-menu';
 import { ComponentHeader } from '../../../features/catalog/component-header';
@@ -22,15 +22,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const component = registry.components.find(item => item.slug === slug);
   if (!component) notFound();
   const related = component.related.map(name => ({ name, path: relatedComponentPath(name, registry.components) }));
-  const browse = toBrowseComponents(registry.components);
-  const around = neighbors(browse, slug);
+  const items = toIndexComponents(registry.components);
+  const around = jobNeighbors(items, slug);
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
   const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
   const parentPath = parent && relatedComponentPath(parent, registry.components);
   return <main id="main-content" tabIndex={-1} className="component-detail">
     <Page>
       <ComponentHeader
-        component={browse.find(item => item.slug === slug)!}
+        component={items.find(item => item.slug === slug)!}
         prev={around?.prev ?? null}
         next={around?.next ?? null}
         actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={componentImport(component)} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : undefined} />}

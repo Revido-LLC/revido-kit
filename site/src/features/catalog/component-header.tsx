@@ -1,16 +1,18 @@
 import type {ReactNode} from 'react';
 import {Badge, Breadcrumbs, Icon, Link, PageHeader} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
-import {categoryLabel, type BrowseComponent} from './browse';
-import {categoryIndexHref} from './component-jobs';
+import {JOBS} from './component-jobs';
+import type {IndexComponent} from './index-model';
 
-/** Breadcrumb, title with status, description, and previous/next within the category. */
-export function ComponentHeader({component, prev, next, actions}: {component: BrowseComponent; prev: BrowseComponent | null; next: BrowseComponent | null; actions?: ReactNode}) {
+/** Breadcrumb through the component's job (and its parent, for a part), title with status, description, and previous/next within the job. */
+export function ComponentHeader({component, prev, next, actions}: {component: IndexComponent; prev: IndexComponent | null; next: IndexComponent | null; actions?: ReactNode}) {
+  const job = JOBS.find(candidate => candidate.id === component.job);
   return (
     <header data-component-header className="component-header">
       <Breadcrumbs items={[
         {label: 'Components', href: '/components'},
-        {label: categoryLabel(component.category), href: categoryIndexHref(component.category)},
+        ...(job ? [{label: job.label, href: `/components?job=${job.id}`}] : []),
+        ...(component.parent ? [{label: component.parent.name, href: `/components/${component.parent.slug}`}] : []),
         {label: component.component},
       ]} />
       <PageHeader

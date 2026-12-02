@@ -52,4 +52,5 @@ export const { meta, examples } = defineExamples({
   showLessLabel="Toon minder"
   timeUnavailableLabel="Tijd onbekend" />`,
   },
+  { name: "Date and time per row", description: "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="dateTime" />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="dateTime" />' },
 ]);

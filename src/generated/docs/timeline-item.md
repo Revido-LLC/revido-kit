@@ -30,7 +30,7 @@ Shared activity row for Timeline and interleaved RecordCommentStream events; use
 | `as` | `"li" \| "div"` | `"li"` | Element type rendered by timeline item; choose it when semantic HTML needs a different tag. |
 | `density` | `"default" \| "compact"` | `"compact"` | Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows. |
 | `now` | `Date` | `new Date()` | Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests. |
-| `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading carries the date). |
+| `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, for logs read item by item; no tooltip, since the text is already complete). |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for the absolute and time-of-day text. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 
@@ -256,9 +256,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "relative",
-        "time"
+        "time",
+        "dateTime"
       ],
-      "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading carries the date).",
+      "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
       "default": "relative"
     },
     "timeUnavailableLabel": {

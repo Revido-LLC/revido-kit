@@ -19425,9 +19425,10 @@
           "type": "string",
           "enum": [
             "relative",
-            "time"
+            "time",
+            "dateTime"
           ],
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day) for event lines, as in Timeline.",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day) or \"dateTime\" (date and time of day) for event lines, as in Timeline.",
           "default": "relative"
         }
       },
@@ -25519,9 +25520,10 @@
           "type": "string",
           "enum": [
             "relative",
-            "time"
+            "time",
+            "dateTime"
           ],
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
           "default": "relative"
         },
         "earlierLabel": {
@@ -25742,9 +25744,10 @@
           "type": "string",
           "enum": [
             "relative",
-            "time"
+            "time",
+            "dateTime"
           ],
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading carries the date).",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
           "default": "relative"
         },
         "timeUnavailableLabel": {

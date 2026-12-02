@@ -32,7 +32,7 @@ One chronological conversation after the record body: quiet interleaved events, 
 | `filter` | `StreamFilter` |  | Current comment filter in record comment stream; set it when showing a subset of activity. |
 | `onFilterChange` | `((filter: StreamFilter) => void)` |  | Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction. |
 | `pinned` | `{ first?: boolean; latest?: number; }` |  | Pinned comment content in record comment stream; provide it when important context must stay above the stream. |
-| `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day) for event lines, as in Timeline. |
+| `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day) or "dateTime" (date and time of day) for event lines, as in Timeline. |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 | `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
@@ -319,9 +319,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "relative",
-        "time"
+        "time",
+        "dateTime"
       ],
-      "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day) for event lines, as in Timeline.",
+      "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day) or \"dateTime\" (date and time of day) for event lines, as in Timeline.",
       "default": "relative"
     }
   },

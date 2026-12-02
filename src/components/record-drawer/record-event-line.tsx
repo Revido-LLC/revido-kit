@@ -11,7 +11,7 @@ import type { StreamItem } from "./record-comments-layout";
 /** How event lines show time; the RecordCommentStream props of the same names, threaded through. */
 export interface EventTimeOptions {
   timeZone?: string;
-  timeFormat?: "relative" | "time";
+  timeFormat?: "relative" | "time" | "dateTime";
   timeUnavailableLabel?: string;
 }
 
@@ -27,6 +27,7 @@ export function EventLine({ item, children, time = {} }: { item: StreamItem; chi
   const magnitude = Math.abs(minutes);
   const unit = magnitude < 60 ? "minute" : magnitude < 1440 ? "hour" : "day";
   const relative = !valid ? absolute
+    : timeFormat === "dateTime" ? absolute
     : timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date)
     : cachedRelativeTimeFormat(locale).format(Math.round(minutes / (unit === "minute" ? 1 : unit === "hour" ? 60 : 1440)), unit);
   return <div data-slot="timeline-item" data-tone={event?.tone ?? "default"} className="flex min-w-0 items-start gap-2 py-1 text-xs text-foreground-secondary">
@@ -39,7 +40,8 @@ export function EventLine({ item, children, time = {} }: { item: StreamItem; chi
       {event?.details ? <div className="text-foreground-tertiary">{event.details}</div> : null}
     </div>
     {event?.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums leading-5 text-foreground">{event.trailing}</span> : null}
-    <time tabIndex={0} dateTime={valid ? item.createdAt : undefined} title={absolute} className="shrink-0 rounded-control text-2xs leading-5 text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{relative}</time>
+    {/* dateTime shows the full text already: no title or focus stop that would only repeat it. */}
+    <time tabIndex={timeFormat === "dateTime" ? undefined : 0} dateTime={valid ? item.createdAt : undefined} title={timeFormat === "dateTime" ? undefined : absolute} className="shrink-0 rounded-control text-2xs leading-5 text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{relative}</time>
   </div>;
 }
 

@@ -269,4 +269,14 @@ describe("RecordCommentStream activity presentation", () => {
     expect(time()).toHaveTextContent(/^10:30\sPM$/);
     expect(time().getAttribute("title")).toMatch(/^Oct 24, 2026, 10:30\sPM$/);
   });
+
+  it("shows the date and time of day on event lines with timeFormat=\"dateTime\", like Timeline, without repeating it in a title", () => {
+    const item: StreamItem = { id: "late", kind: "event", createdAt: "2026-10-24T22:30:00Z", render: () => "Imported record" };
+    const { container } = render(<KitProvider locale="en-GB"><RecordCommentStream items={[item]} composer={null} timeZone="Europe/Amsterdam" timeFormat="dateTime" /></KitProvider>);
+    const time = container.querySelector("time")!;
+    expect(time).toHaveTextContent("25 Oct 2026, 00:30");
+    expect(time).toHaveAttribute("datetime", "2026-10-24T22:30:00Z");
+    expect(time).not.toHaveAttribute("title");
+    expect(time).not.toHaveAttribute("tabindex");
+  });
 });

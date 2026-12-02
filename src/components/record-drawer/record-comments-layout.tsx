@@ -43,8 +43,8 @@ export interface RecordCommentStreamProps {
   timeUnavailableLabel?: string;
   /** IANA zone for event times, as in Timeline. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
-  /** "relative" ("3 hours ago") or "time" (time of day) for event lines, as in Timeline. @default "relative" */
-  timeFormat?: "relative" | "time";
+  /** "relative" ("3 hours ago"), "time" (time of day) or "dateTime" (date and time of day) for event lines, as in Timeline. @default "relative" */
+  timeFormat?: "relative" | "time" | "dateTime";
 }
 const VIRTUAL_LAYOUT_OPTIONS = { estimatedRowHeight: 96 };
 

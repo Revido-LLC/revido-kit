@@ -1,16 +1,19 @@
 import {expect,test,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
 
-const cards=(page:Page)=>page.locator('.components-main a[href^="/components/"]');
+// The index lists each real component once in its job section (Start here repeats twelve of them as a shortcut) and
+// folds the registry's parts under their parents, so "a card per component" means a card per component with a preview.
+const realComponents=registry.components.filter(component=>component.hasPreview).length;
+const cards=(page:Page)=>page.locator('.components-main section[data-job] a[href^="/components/"]');
 const ready=(page:Page)=>page.locator('[data-thumbnail="ready"]');
 
 test.describe('components overview',()=>{
- test('shows every category with a card per component',async({page})=>{
+ test('shows every job with a card per real component',async({page})=>{
   await page.goto('/components');
   await expect(page.getByRole('heading',{level:1,name:'Components'})).toBeVisible();
-  await expect(page.locator('.components-main h2')).toHaveText(['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays']);
-  await expect(cards(page)).toHaveCount(registry.components.length);
-  await expect(page.locator('.components-main a[href="/components/button"]')).toContainText('examples');
+  await expect(page.locator('.components-main section[data-job] h2')).toHaveText(['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top']);
+  await expect(cards(page)).toHaveCount(realComponents);
+  await expect(page.locator('.components-main section[data-job] a[href="/components/button"]')).toContainText('examples');
  });
 
  test('mounts thumbnails lazily, not all at once',async({page})=>{
@@ -21,7 +24,7 @@ test.describe('components overview',()=>{
   expect(first).toBeLessThanOrEqual(30);
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
   await expect.poll(()=>ready(page).count(),{timeout:15000}).toBeGreaterThan(first);
-  await expect(cards(page)).toHaveCount(registry.components.length);
+  await expect(cards(page)).toHaveCount(realComponents);
  });
 
  test('thumbnails never take over the page while scrolling through every card',async({page})=>{
@@ -57,6 +60,8 @@ test.describe('components overview',()=>{
   await page.setViewportSize({width:1130,height:960});
   await page.goto('/components');
   const card=page.locator('.components-card').filter({has:page.getByRole('link',{name:/^LauncherButton/})});
+  // Its card sits below the Start here row now, so bring it near the viewport for the preview to mount.
+  await card.scrollIntoViewIfNeeded();
   const thumbnail=card.locator('[data-thumbnail]');
   const launcher=thumbnail.locator('[data-slot="launcher-button"]');
   await expect(launcher).toBeVisible();
@@ -87,7 +92,7 @@ test.describe('components overview',()=>{
 
  test('a card opens its component',async({page})=>{
   await page.goto('/components');
-  await page.locator('.components-main a[href="/components/button"]').click();
+  await page.locator('.components-main section[data-job] a[href="/components/button"]').click();
   await expect(page).toHaveURL(/\/components\/button$/);
  });
 });

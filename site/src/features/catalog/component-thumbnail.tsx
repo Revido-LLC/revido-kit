@@ -3,7 +3,7 @@ import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'reac
 import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
-import {ACTS_ON_MOUNT} from './preview-policy';
+import {ACTS_ON_MOUNT, FLUID_PREVIEWS} from './preview-policy';
 import {useInView} from './use-in-view';
 
 type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
@@ -13,7 +13,7 @@ type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
  * viewport, is inert and hidden from assistive tech (the card's link carries the name), and never throws.
  * The box clips and contains fixed-position children, so an overlay-like preview cannot cover the page.
  */
-export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: string}) {
+export function ComponentThumbnail({slug, fallback, maxScale = .9}: {slug: string; fallback?: string; maxScale?: number}) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [state, setState] = useState<ThumbnailState>(ACTS_ON_MOUNT.has(slug) ? 'static' : 'pending');
   const [preview, setPreview] = useState<ReactNode>(null);
@@ -25,7 +25,7 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
     if (!stage || !frame) return;
     // Fit the natural preview with its padding before the transform is applied.
     const fit = () => {
-      const scale = Math.min(.62, frame.clientWidth / stage.offsetWidth, frame.clientHeight / stage.offsetHeight);
+      const scale = Math.min(maxScale, frame.clientWidth / stage.offsetWidth, frame.clientHeight / stage.offsetHeight);
       stage.style.setProperty('--thumbnail-scale', String(scale));
     };
     fit();
@@ -34,7 +34,7 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
     observer.observe(frame);
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [state]);
+  }, [state, maxScale]);
 
   useEffect(() => {
     if (!inView || ACTS_ON_MOUNT.has(slug)) return;
@@ -54,7 +54,7 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
   return (
     <div ref={ref} data-thumbnail={state} className="thumbnail site-grid" aria-hidden="true" inert>
       {state === 'ready'
-        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage">{preview}</div></PreviewBoundary></KitProvider>
+        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage" data-fluid={FLUID_PREVIEWS.has(slug) || undefined}>{preview}</div></PreviewBoundary></KitProvider>
         : <span className="thumbnail-fallback">{state === 'pending' ? '' : fallback}</span>}
     </div>
   );

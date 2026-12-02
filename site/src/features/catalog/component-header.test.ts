@@ -1,0 +1,57 @@
+// @vitest-environment jsdom
+import {createElement} from 'react';
+import {cleanup,render,screen,within} from '@testing-library/react';
+import {afterEach,describe,expect,it,vi} from 'vitest';
+import registry from '@revido/kit/registry.json';
+import {ComponentHeader} from './component-header';
+import {jobNeighbors,toIndexComponents} from './index-model';
+
+const all=toIndexComponents(registry.components as never);
+const find=(slug:string)=>all.find(item=>item.slug===slug)!;
+const draw=(slug:string)=>{
+ const around=jobNeighbors(all,slug)!;
+ return render(createElement(ComponentHeader,{component:find(slug),prev:around.prev,next:around.next}));
+};
+const crumbs=()=>screen.getByRole('navigation',{name:'Breadcrumbs'});
+
+afterEach(async()=>{
+ cleanup();
+ await vi.dynamicImportSettled();
+ await new Promise(resolve=>setTimeout(resolve,0));
+});
+
+describe('ComponentHeader',()=>{
+ it('leads the breadcrumb through the job of a component',()=>{
+  draw('button');
+  const links=within(crumbs()).getAllByRole('link').filter(link=>link.hasAttribute('href'));
+  expect(links.map(link=>[link.textContent,link.getAttribute('href')])).toEqual([['Components','/components'],['Take actions','/components?job=take-actions']]);
+  expect(within(crumbs()).getByText('Button')).toBeTruthy();
+ });
+ it('adds the parent to the breadcrumb of a part',()=>{
+  draw('avatar-fallback');
+  const links=within(crumbs()).getAllByRole('link').filter(link=>link.hasAttribute('href'));
+  expect(links.map(link=>[link.textContent,link.getAttribute('href')])).toEqual([['Components','/components'],['Show records','/components?job=show-records'],['Avatar','/components/avatar']]);
+  expect(within(crumbs()).getByText('AvatarFallback')).toBeTruthy();
+ });
+ it('names the job crumb after the job a part inherits from its parent',()=>{
+  draw('chat-message-actions');
+  expect(within(crumbs()).getByRole('link',{name:'Chat and assistants'}).getAttribute('href')).toBe('/components?job=chat-and-assistants');
+ });
+ it('links the neighbours in the job order and omits a missing one',()=>{
+  draw('avatar');
+  const around=jobNeighbors(all,'avatar')!;
+  const nav=screen.getByRole('navigation',{name:'Previous and next component'});
+  expect(within(nav).getByRole('link',{name:`Next: ${around.next!.component}`}).getAttribute('href')).toBe(`/components/${around.next!.slug}`);
+  expect(within(nav).getByRole('link',{name:`Previous: ${around.prev!.component}`}).getAttribute('href')).toBe(`/components/${around.prev!.slug}`);
+  cleanup();
+  const first=jobNeighbors(all,'button')!;
+  expect(first.prev).toBeNull();
+  draw('button');
+  expect(screen.queryByRole('link',{name:/^Previous:/})).toBeNull();
+ });
+ it('shows the status badge and the title',()=>{
+  draw('conversation');
+  expect(screen.getByRole('heading',{level:1,name:'Conversation'})).toBeTruthy();
+  expect(screen.getByText(find('conversation').status)).toBeTruthy();
+ });
+});

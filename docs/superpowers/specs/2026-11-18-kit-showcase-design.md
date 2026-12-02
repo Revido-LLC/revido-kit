@@ -1,11 +1,70 @@
 # Kit showcase: an instant generated page, a generator that follows the Kit, and a brand editor — design
 
-Date: 2026-11-18. Status: draft for product-owner approval. Extends
+Date: 2026-11-18. Re-baselined 2026-12-02 on the chat-first site (Kit 0.15.1, site `staging` at
+`3dae07c`; see "Re-baseline" below). Status: draft; the re-baseline calls need product-owner
+approval. Extends
 `2026-11-18-ai-page-generation-design.md` (the "generator design"), which stays authoritative for
 the generator architecture, tiers, magic-link sign-in, handoff package, sharing and rollout. This
 document adds the landing experience, the "follows the Kit" quality system, and the brand and theme
 editor, and it says where it changes the generator design. Spans `Revido-LLC/revido-kit` (site)
 and `Revido-LLC/revido-kit-builder` (private builder Worker).
+
+## Re-baseline (2026-12-02)
+
+The site changed under this design after it was written. The intent and the quality system below
+still hold; the landing, the brand editor and the scope of "phase 4" do not, so they are revised
+in place and marked "(re-baselined)". This section is the delta.
+
+**What shipped since 2026-11-18** (verified against `staging` and the live site):
+
+- The package is `@revido/kit` (0.15.1); the old `@revido-llc/kit` scope is frozen.
+- **The home is now a chat-first, Kit-built workspace:** `RevosShowcase` (a hand-built working
+  project table with an edit drawer, built from Kit components), `BrandHero` ("Make it look like
+  you": describe a style in words, or pick one of three directions, Orbit, Grove and Ember, and
+  watch a live preview), `BuilderWorkspace` (chat on the left, page preview on the right, ready
+  prompts, three starters: projects, clients, billing) and `HomeSections`. `/build` is the same
+  workspace as its own page. The builder chat **already supports multi-turn refinement**, and the
+  composer already states the anonymous limit ("3 AI requests per session each UTC day").
+- **A brand model and editor exist:** `BrandGuide`/`themeFromGuide`/`brandPromptSuffix`
+  (`site/src/features/brand/brand-model.ts`), `brand-directions.ts` (the three directions and a
+  text parser, `guideFromDescription`), `BrandGuideDialog`, and a `revido-kit-brand` entry in
+  `localStorage`. The guide carries brand, neutral, four semantic colours, three radii, density,
+  body and heading fonts and notes, and is already sent to the generator as context.
+- Generation itself is unchanged: the builder still picks from a fixed catalog (13 types, 43
+  candidates) and three starters; nothing is validated against the Kit and nothing is sandboxed.
+  This is still the quality problem the product owner described.
+- **Release mechanics are stricter:** the site and the builder move to a new Kit version as a
+  matched pair (`parseStudioManifest` requires equal `kitVersion` and `kitDocsHash`), the router
+  keeps old tabs working through `STUDIO_ROUTE_VERSIONS`, and **Cloudflare allows at most two
+  versions in a deployment** (learned during the 0.15.1 cutover, 2026-12-02), so the previous
+  Kit and the new Kit are the only two that can be live together. The checked-in builder
+  production workflow still deploys with generation off; the 0.14.1 and 0.15.1 releases were
+  uploaded as candidate versions with `GENERATION_ENABLED` and `STUDIO_COMPOSER_READY` set on the
+  version. That is the phase 0 gap, now with evidence.
+
+**What this changes in the design:**
+
+1. **The hero stays.** `RevosShowcase` is already a real, Kit-built, interactive page that renders
+   instantly with no builder call, so goal 1 is met for the first screen. The generated showcase
+   pages move to where they were always needed anyway: the **builder's empty state**. Choosing a
+   ready prompt fills the preview pane instantly from a stored page; typing runs a live
+   generation. No second hero, no second prompt box.
+2. **The brand editor is extended, not built.** The three directions become about eight presets,
+   the description box and `BrandGuideDialog` stay (the dialog's "Advanced" content is already
+   there), and what is new is logo drop, colour paste, URL import and contrast adjustment feeding
+   the same `BrandGuide`. No new panel, no second model.
+3. **The sandbox takes the guide, not a bespoke theme schema.** The theme crossing into the sandbox
+   is a validated projection of `BrandGuide` and the frame builds CSS with the same
+   `themeFromGuide` the site uses, so the live brand studio, the preview and the handoff cannot
+   disagree. Plan 1 is updated to match.
+4. **Chat refinement is not a non-goal any more**; it ships. Refinement through the sandbox (edit
+   the stored code, not re-pick from the catalog) is generator v2 work, not a landing task.
+5. **Phase 4 shrinks and gains a deliverable:** the home is largely Kit-native already, so site
+   cleanup is mostly the Kit's restyle rules in CI, plus a redesign of the components pages (own
+   spec, `2026-12-02-components-page-design.md`).
+6. **Constraints from the cutover** (above) apply to every phase: sandbox bundles and showcase
+   pages are versioned with the Kit, a release is a matched pair, and nothing may assume more
+   than two live Kit versions.
 
 ## Intent and why
 
@@ -24,28 +83,32 @@ landing to first interaction.
 
 ## Goals
 
-1. **Instant proof.** The first screen shows a real, interactive page generated by the same
-   pipeline visitors use, rendered from stored code. Showing it needs no model call and no network
-   call to the builder.
-2. **Type or pick.** A prompt box with ready prompts. Ready prompts swap in pre-generated pages
-   instantly; typed prompts run live generation (generator design, anonymous tier).
+1. **Instant proof (re-baselined).** The first screen already shows a real, interactive,
+   Kit-built page (`RevosShowcase`), with no model call and no builder call. What is added: the
+   builder's empty state shows real pages generated by the same pipeline visitors use, rendered
+   from stored code, so a visitor sees what the generator produces before spending a request.
+2. **Type or pick (re-baselined).** The builder's existing composer and ready prompts. Ready
+   prompts fill the preview pane instantly with a stored generated page; typed prompts run live
+   generation (generator design, anonymous tier).
 3. **Follows the Kit, provably.** Generated code uses only Kit components and props that exist,
    Kit tokens and the Kit's styling rules, and this is checked by a validator before anything is
    shown, not hoped for.
-4. **Brand it.** A theme editor that restyles the live page without regenerating it: brand
-   colour, presets, radius, density, font, light and dark. Drop a logo, paste a colour, or paste a
-   URL and the page takes that brand. Contrast stays accessible. The theme travels into the
-   handoff as `createTheme()` code.
-5. **The landing page is itself built from the Kit.**
+4. **Brand it (re-baselined).** The existing brand studio restyles the live page without
+   regenerating it. Added: about eight presets, logo drop, colour paste and URL import all feeding
+   the same `BrandGuide`, and contrast that stays accessible. The theme travels into the handoff
+   as `createTheme()` code.
+5. **The site is itself built from the Kit (re-baselined).** True of the home today; remaining
+   gaps are closed by running the Kit's restyle rules in the site's CI (phase 4).
 
 ## Non-goals
 
-- Saving pages, accounts for anything beyond the generator design's sign-in, or chat refinement.
+- Saving pages or accounts for anything beyond the generator design's sign-in. (Chat refinement
+  was a non-goal here; it has since shipped and is generator v2's concern.)
 - Storing uploaded logos or images anywhere. They are processed in the browser and discarded.
 - Rendering a target site in a headless browser to read its CSS, in this version.
 - Custom font upload; arbitrary Google Fonts.
-- Rebuilding the rest of the site (components pages, docs) on the Kit. That is phase 4 and gets
-  its own spec; only the new landing is Kit-native here.
+- Rebuilding the docs on the Kit. The components pages get their own spec
+  (`2026-12-02-components-page-design.md`); the home is already Kit-native.
 
 ## Anti-goals (failure even if it technically works)
 
@@ -75,6 +138,10 @@ landing to first interaction.
 - Cloudflare Workers: the URL lookup runs in the builder Worker, under its admission coordinator.
 - The builder's existing identity, admission, spend and kill-switch controls cover every new
   endpoint. Generation stays always on in production (generator design, owner decision).
+- **Matched releases, two live Kits at most (added 2026-12-02).** A Kit upgrade deploys the site
+  and the builder as a pair behind `STUDIO_ROUTE_VERSIONS`; Cloudflare caps a deployment at two
+  versions. Showcase pages, the sandbox bundle and the validator are tied to one `KIT_VERSION` and
+  must be re-validated on every upgrade before the pair is cut over.
 
 ## Approaches considered
 
@@ -107,15 +174,19 @@ image service.
   on a pick.
 - **Honesty:** each page shows its prompt, a "Generated by Kit Builder from this prompt" label,
   and the copy-prompt and code actions from the generator design.
-- **Resilience:** the hero renders with the builder unreachable; only typed generation degrades,
-  with a plain message.
-- Ready prompts are chips beside the prompt box. Clicking one swaps the page instantly (client
-  side, no request). Editing the chip's text and generating runs a live generation. Ready
-  prompts are the showcase prompts: one set, no drift. Proposed set (the product owner edits):
-  agency project dashboard, billing and invoices, team directory, settings, customer support
-  inbox, analytics overview, onboarding checklist, pricing page.
-- The landing replaces the home hero. Typing generates in place, with no navigation. `/build`
-  remains as an alias of the same experience for existing links and share links.
+- **Resilience:** the home and the stored showcase pages render with the builder unreachable (the
+  site already has a designed "no studio" state); only typed generation degrades, with a plain
+  message. Stored pages must not depend on the builder's Studio module being loaded.
+- **Ready prompts (re-baselined)** are the builder's existing example chips and starters
+  (today: three chips and the projects, clients and billing starters), grown to the showcase set.
+  Clicking one fills the preview pane instantly from the stored page (client side, no request).
+  Editing the prompt and sending runs a live generation in the same chat. Ready prompts are the
+  showcase prompts: one set, no drift. Proposed set (the product owner edits): agency project
+  dashboard, billing and invoices, team directory, settings, customer support inbox, analytics
+  overview, onboarding checklist, pricing page.
+- **Where it shows (re-baselined).** The home keeps its hero (`RevosShowcase`) and brand studio;
+  the showcase lives in the builder section of the home and on `/build`, which stay one
+  component (`BuilderWorkspace`). Typing generates in place with no navigation, as today.
 
 ### Typed generation
 
@@ -152,15 +223,18 @@ code.
 
 ### Brand and theme editor
 
-- **Panel contents (my call):** brand colour (picker and hex), about eight presets named by mood
-  (for example Indigo, Forest, Sunset, Mono), radius (a single slider scaling control, card and
-  dialog radii), density (compact, balanced, comfortable), font (a short list of fonts the site
-  already self-hosts, starting with Inter), light and dark, "surprise me", and reset. On phones the
-  panel is a Kit `Sheet`.
-- **Applying a theme:** build a theme with `createTheme`, render it with `renderThemeCss`, and
-  send the CSS string to the sandbox as a typed `theme` message; the sandbox swaps one `<style>`
-  element. No regeneration, target under 100 ms from input to repaint. Dark mode toggles the
-  `.dark` class inside the sandbox.
+- **Panel contents (re-baselined; my call):** the existing surfaces stay: the "describe a style"
+  box and directions in `BrandHero`, and `BrandGuideDialog` with its Advanced fields. Added to
+  them: presets grown from three (Orbit, Grove, Ember) to about eight, named by mood in the same
+  voice; a brand-colour picker with hex; "surprise me" and reset; and the import sources below. Radius
+  stays the guide's three values (control, card, dialog), set by a single slider that scales them
+  together, with the numbers still editable under Advanced. Fonts are the typefaces the site
+  already self-hosts. On phones the dialog is already a sheet-sized surface.
+- **Applying a theme (re-baselined):** `themeFromGuide(guide)` builds the theme and the Kit's
+  `themeVariables`/`renderThemeCss` render it; the site applies the variables to the preview,
+  and the sandbox receives a validated projection of the guide as a typed `theme` message and
+  builds the same CSS with the same function. No regeneration, target under 100 ms from input to
+  repaint. Dark mode toggles the `.dark` class inside the sandbox.
 - **Accessibility:** run `contrastReport(theme)` on each change. If the chosen brand fails the
   Kit's AA matrix, adjust lightness in OKLCH while keeping hue (using the Kit's colour helpers),
   show a quiet "adjusted for contrast" note, and never block the visitor (my call).
@@ -185,12 +259,13 @@ code.
   as a `createTheme({...})` call and the CSS import, so the visitor's tweaks land in their project.
 - **Share links** carry a compact theme object (colours, radius, density, font) alongside the code.
 
-### Landing composition
+### Landing composition (re-baselined)
 
-Hero: the showcase page filling the main area, the prompt box and ready-prompt chips under it, the
-theme panel docked beside it. Below the fold: three short proof points (real Kit components, hand
-it to your agent, brand it), then paths to Components and Docs. The landing is built from Kit
-components and tokens only. Copy is short and written with the product owner.
+The home composition is the shipped one: hero with a working Kit-built project (`RevosShowcase`),
+the brand studio ("Make it look like you"), the builder (chat plus preview), then the working
+examples, benefits and getting-started sections. This design changes only the builder's empty
+state (stored generated pages behind ready prompts) and what the brand studio can import. Copy
+stays as shipped unless the product owner asks for a change.
 
 ### Analytics (additions to the generator design)
 
@@ -201,13 +276,21 @@ code content.
 ## Phases
 
 0. Reconcile the production release pipeline with always-on generation (generator design,
-   first task).
+   first task). **Still open as of 2026-12-02:** the builder's `production-release.yml` deploys
+   generation-disabled and the live releases were uploaded by hand as candidate versions; the
+   archive upload needs R2 S3 keys that only CI holds. Make the workflow produce the same
+   candidate (generation on, version uploaded at 0%) so a release does not depend on one person's
+   login.
 1. Generator v2: sandbox, safety and conformance validation, repair loop, evaluation harness,
-   tiers (generator design plus the conformance section above).
-2. Showcase pipeline, landing, ready prompts, typed prompt in place.
-3. Brand and theme editor: theme CSS and panel, then logo and colour import, then URL import.
-4. Site Kit-native cleanup (separate spec): replace raw pixel CSS with Kit tokens and layout,
-   run the Kit's restyle ESLint rules in the site's CI.
+   tiers (generator design plus the conformance section above). Plan 1 (sandbox and validator
+   foundation) is re-baselined and unchanged in purpose.
+2. Showcase pipeline and the builder's empty state: stored pages, posters, ready prompts, the
+   "sign in to generate" mode. (Re-baselined: no new landing.)
+3. Brand editor extensions: presets, colour and logo import, then URL import (builder endpoint),
+   handoff and share links.
+4. Site cleanup and the components pages: the Kit's restyle ESLint rules in the site's CI, and
+   the components page redesign (`2026-12-02-components-page-design.md`). The components page
+   work is independent of phases 0 to 3 and can ship first.
 
 Each phase ships behind flags and independently. The showcase can only be produced once phase 1
 works.
@@ -261,22 +344,24 @@ layout details, and how to stage the work.
   subpath adds to the package's API surface and needs an explicit review.
 - **Refresh, not regeneration, per release** (see Showcase): revalidate and regenerate only the
   pages that fail.
-- **The existing brand guide is replaced, not duplicated.** The site already has `BrandGuide`,
-  `BrandGuideDialog`, `themeFromGuide`, `brandPromptSuffix` and a `revido-kit-brand` entry in
-  `localStorage` (`site/src/features/brand/brand-guide.tsx`). The live theme panel supersedes the
-  dialog and reuses the model and `themeFromGuide`. Stored guides keep working: the schema only
-  grows, and the semantic colours, gray tint and notes stay available under an "Advanced" section.
-  There is one prompt-context path, `brandPromptSuffix`.
+- **The existing brand guide is extended, not replaced or duplicated (re-baselined).** The site
+  has `BrandGuide`, `BrandGuideDialog`, `BrandHero`, `themeFromGuide`, `brandPromptSuffix` and a
+  `revido-kit-brand` entry in `localStorage`. They stay the one model and the one editor; the
+  imports and presets in this design write into the same guide. Stored guides keep working: the
+  schema only grows. There is one prompt-context path, `brandPromptSuffix`.
 - **Hero poster.** Each showcase page also has a pre-rendered image (made when the page is
   authored) shown instantly and swapped for the live sandbox when it is ready, so first paint does
   not wait for the sandbox runtime. The 2.5 s largest-paint figure is a measured target with an
   alert, not a release blocker in the first version.
-- **What the theme restyles.** The generated page in the sandbox, not the surrounding landing
-  chrome, which stays Revido. Themeing the whole site would be a gimmick and would require the
-  rest of the site to be Kit-native first (phase 4).
+- **What the theme restyles.** The generated page in the sandbox and the brand studio's own live
+  preview, not the surrounding site chrome, which stays Revido. (The brand hero's "try a preset on
+  this site" stage already works this way; whole-site themeing stays a non-goal.)
 
 ## Still needs the product owner
 
-- The final ready-prompt and showcase list, the preset names, and which fonts to offer.
+- The final ready-prompt and showcase list, the five new preset names (the existing three are
+  Orbit, Grove and Ember), and which fonts to offer.
 - The daily URL-lookup limits above are proposals.
-- Landing copy.
+- Re-baseline calls to confirm: keep `RevosShowcase` as the hero and put the generated showcase in
+  the builder's empty state; extend the existing brand studio instead of building a new panel; the
+  sandbox theme message is a projection of `BrandGuide`.

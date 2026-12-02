@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido-llc/kit";`
+- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido/kit";`
 - Live docs: /design/components/avatar
 
 A person's or company's picture with an initials fallback on an opaque neutral
@@ -47,6 +47,8 @@ AvatarGroup. Not for icons or logos without a fallback — use an icon.
 
 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Avatar name="Ada Lovelace" size="md" />
 <Avatar name="Acme Corp" shape="company" size="lg" />
@@ -55,6 +57,8 @@ AvatarGroup. Not for icons or logos without a fallback — use an icon.
 ### Image with fallback
 
 Initials show while the image loads and when it fails.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
@@ -66,6 +70,8 @@ Initials show while the image loads and when it fails.
 
 Overlapping stack with a +N chip past `max`.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AvatarGroup max={4} size="md">
   {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}
@@ -76,6 +82,8 @@ Overlapping stack with a +N chip past `max`.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AvatarGroup><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>
 ```
@@ -83,6 +91,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal anatomy 2
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>
@@ -103,8 +113,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { RecordPropertyBarEnd } from "@revido-llc/kit";`
+- Import: `import { RecordPropertyBarEnd } from "@revido/kit";`
 - Live docs: /design/components/record-property-bar-end
 
 Inline property-bar group for progress or a compact summary, immediately after the chips.
@@ -29,11 +29,15 @@ Inline property-bar group for progress or a compact summary, immediately after t
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the record property bar end; provide it when composing its body or slots. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
@@ -59,8 +63,8 @@ Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing th
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { AttachmentChip, AttachmentList } from "@revido-llc/kit";`
+- Import: `import { AttachmentChip, AttachmentList } from "@revido/kit";`
 - Live docs: /design/components/attachment-chip
 
 Compact file summary for drafts and sent messages. Use it for one file in
@@ -45,6 +45,8 @@ an AttachmentList; use a larger file preview when the content itself matters.
 
 A queued document with a remove action.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />
 ```
@@ -52,6 +54,8 @@ A queued document with a remove action.
 ### Uploading
 
 A spinner and progress value identify the active upload.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentChip item={{ ...file, status: "uploading", progress: 48 }} onRemove={cancelUpload} />
@@ -61,6 +65,8 @@ A spinner and progress value identify the active upload.
 
 An error description accompanies retry and remove actions.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentChip item={{ ...file, status: "error", error: uploadError }} onRetry={retryUpload} onRemove={removeFile} />
 ```
@@ -68,6 +74,8 @@ An error description accompanies retry and remove actions.
 ### Sent file cards
 
 Read-only cards show file kinds and sizes below a sent message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentList variant="card" items={message.attachments} />
@@ -92,8 +100,8 @@ Read-only cards show file kinds and sizes below a sent message.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

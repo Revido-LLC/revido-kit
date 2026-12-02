@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { MessageGroup } from "@revido-llc/kit";`
+- Import: `import { MessageGroup } from "@revido/kit";`
 - Live docs: /design/components/message-group
 
 One assistant answer group with a whole-turn Copy action and model label.
@@ -41,11 +41,15 @@ after a user turn or model notice. Do not wrap a user message in it.
 | `timeZone` | `string` |  | IANA time zone for the displayed time. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Message](/design/components/message.md) for the complete composition.
+
 ## Examples
 
 ### Grouped answer and model switch
 
 Shows MessageGroup in the Message pattern. Use it when composing that part of Message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
@@ -78,8 +82,8 @@ Shows MessageGroup in the Message pattern. Use it when composing that part of Me
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `modelNotice`
 

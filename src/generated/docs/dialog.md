@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Dialog, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@revido-llc/kit";`
+- Import: `import { Dialog, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@revido/kit";`
 - Live docs: /design/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
@@ -57,6 +57,8 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 
 sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Open</Button>
@@ -68,6 +70,8 @@ sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay p
 
 Open from code (e.g. a shortcut) with isOpen / onOpenChange — no trigger needed.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const [open, setOpen] = useState(false);
 <Dialog isOpen={open} onOpenChange={setOpen} aria-label="Keyboard shortcuts">…</Dialog>
@@ -76,6 +80,8 @@ const [open, setOpen] = useState(false);
 ### Layered preview
 
 A lightbox stays above the record dialog; closing the preview returns focus to its trigger.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
@@ -86,6 +92,8 @@ A lightbox stays above the record dialog; closing the preview returns focus to i
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
@@ -110,8 +118,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

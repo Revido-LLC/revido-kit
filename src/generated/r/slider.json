@@ -5,7 +5,7 @@
   "title": "Slider",
   "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "number-field"
@@ -14,13 +14,13 @@
     {
       "path": "components/slider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/slider\nimport { Slider } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Slider label=\"Confidence\" showValue value={value} onChange={setValue} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/slider\nimport { Slider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Slider label=\"Confidence\" showValue value={value} onChange={setValue} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/slider",
-    "import": "import { Slider } from \"@revido-llc/kit\";"
+    "import": "import { Slider } from \"@revido/kit\";"
   }
 }

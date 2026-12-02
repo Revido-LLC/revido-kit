@@ -1,11 +1,14 @@
 # MessageMark
 
-> MessageMark is a part of Message.
+> A quiet assistant mark for Message and TypingIndicator.
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { MessageMark } from "@revido-llc/kit";`
+- Import: `import { MessageMark } from "@revido/kit";`
 - Live docs: /design/components/message-mark
+
+A quiet assistant mark for Message and TypingIndicator. Use it when no
+custom avatar is needed; omit it when the author already has a visual mark.
 
 ## When to use
 
@@ -26,17 +29,21 @@
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `busy` | `boolean` | `false` | A breathing ring while the assistant is waiting; static under reduced motion. |
-| `icon` | `LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "fold…` |  | Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles. |
+| `icon` | `LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "fold…` |  | Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles. |
 | `inline` | `boolean` | `false` | Compact mark for an inline author line. |
 | `tone` | `"neutral" \| "brand"` | `"neutral"` | `brand` uses the Kit's primary tint for an assistant with a product identity. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+See [Message](/design/components/message.md) for the complete composition.
 
 ## Examples
 
 ### MessageMark part
 
 Shows MessageMark in the Message pattern. Use it when composing that part of Message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MessageMark tone="brand" />
@@ -69,8 +76,8 @@ Shows MessageMark in the Message pattern. Use it when composing that part of Mes
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 
@@ -105,6 +112,7 @@ Shows MessageMark in the Message pattern. Use it when composing that part of Mes
             "octagon-alert",
             "pencil",
             "plus",
+            "revido-assistant",
             "search",
             "settings",
             "sparkles",
@@ -118,7 +126,7 @@ Shows MessageMark in the Message pattern. Use it when composing that part of Mes
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ],
-      "description": "Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles."
+      "description": "Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles."
     },
     "tone": {
       "type": "string",

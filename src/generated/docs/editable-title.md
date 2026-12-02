@@ -4,14 +4,16 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { EditableTitle } from "@revido-llc/kit";`
+- Import: `import { EditableTitle } from "@revido/kit";`
 - Live docs: /design/components/editable-title
 
 Inline record title editor for peek headers and create forms.
 
 `mode="input"` keeps the field always editable (create / expanded).
 `mode="clickToEdit"` shows the title as text until clicked (compact peek).
-Enter commits (blurs); Escape cancels edit mode in click-to-edit.
+Enter commits and restores trigger focus. Escape restores the starting
+title and trigger focus. Use commitMode="blur" to keep drafts local until
+committed. The default reports each change, including an Escape rollback.
 
 ## When to use
 
@@ -35,9 +37,11 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 |---|---|---|---|
 | `onChange` (required) | `(value: string) => void` |  | Receive changes from the editable title; use it to update controlled application state. |
 | `value` (required) | `string` |  | Controlled value displayed by the editable title; provide it when the application owns the current value. |
+| `align` | `"center" \| "end" \| "start"` | `"start"` | Keep this alignment in both the displayed title and the editable field. |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  | Focus editable title when it mounts; use it when editing should begin immediately. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `commitMode` | `"change" \| "blur"` | `"change"` | In click-to-edit, emit changes on Enter or blur instead of on each keystroke. |
 | `disabled` | `boolean` |  | Disable interaction with the editable title; use it when the action is unavailable. |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
 | `maxRows` | `number` | `1` | Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. |
@@ -55,13 +59,27 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 
 Shows click to edit with EditableTitle. Use it for record names in peek / sheet headers.
 
+Runnable example
+
 ```tsx
-<EditableTitle mode="clickToEdit" value={name} onChange={setName} />
+"use client";
+
+import { useState } from "react";
+import { EditableTitle } from "@revido/kit";
+
+export default function PreviewTitle() {
+  const [value, setValue] = useState("Acme rollout");
+  return <div className="grid w-full max-w-(--size-step-80) justify-items-center">
+    <EditableTitle size="sm" commitMode="blur" align="center" value={value} onChange={setValue} placeholder="Project name" className="w-full" />
+  </div>;
+}
 ```
 
 ### Always input
 
 Shows always input with EditableTitle. Use it for record names in peek / sheet headers.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EditableTitle mode="input" value={name} onChange={setName} autoFocus />
@@ -70,6 +88,8 @@ Shows always input with EditableTitle. Use it for record names in peek / sheet h
 ### Long name in a one-row header
 
 The resting title uses one ellipsized line; focus reveals the full name and grows to two lines before scrolling.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EditableTitle mode="input" size="compact" maxRows={2} truncate value={name} onChange={setName} />
@@ -90,8 +110,8 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -107,6 +127,16 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
       ],
       "description": "Always-visible input, or click-to-edit (shows a button until activated).",
       "default": "clickToEdit"
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "center",
+        "end",
+        "start"
+      ],
+      "description": "Keep this alignment in both the displayed title and the editable field.",
+      "default": "start"
     },
     "size": {
       "type": "string",
@@ -143,6 +173,15 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
     "value": {
       "type": "string",
       "description": "Controlled value displayed by the editable title; provide it when the application owns the current value."
+    },
+    "commitMode": {
+      "type": "string",
+      "enum": [
+        "change",
+        "blur"
+      ],
+      "description": "In click-to-edit, emit changes on Enter or blur instead of on each keystroke.",
+      "default": "change"
     },
     "placeholder": {
       "type": "string",

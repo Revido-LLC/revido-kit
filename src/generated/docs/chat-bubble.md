@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatBubble } from "@revido-llc/kit";`
+- Import: `import { ChatBubble } from "@revido/kit";`
 - Live docs: /design/components/chat-bubble
 
 One accessible chat article with grouped corners, media, reply and delivery metadata.
@@ -58,11 +58,15 @@ Deleted/unsupported states suppress original content, attachments, quotes, react
 | `unsupported` | `boolean` |  | Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+
 ## Examples
 
 ### Message actions
 
 Shows ChatBubble in the ChatThread pattern. Use it when composing that part of ChatThread.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />
@@ -91,8 +95,8 @@ Shows ChatBubble in the ChatThread pattern. Use it when composing that part of C
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `header`, `footer`, `media`, `actions`
 

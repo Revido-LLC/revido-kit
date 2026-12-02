@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KanbanColumn } from "@revido-llc/kit";`
+- Import: `import { KanbanColumn } from "@revido/kit";`
 - Live docs: /design/components/kanban-column
 
 A status lane with a labelled header and independently scrolling body.
@@ -44,11 +44,15 @@ column's width utility. App drag/drop refs and state are optional.
 | `trailing` | `ReactNode` |  | Content placed after the main label in kanban column; use it for metadata or a secondary control. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+
 ## Examples
 
 ### Workflow board
 
 Shows KanbanColumn in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Page bleed fill>
@@ -79,8 +83,8 @@ Shows KanbanColumn in the KanbanBoard pattern. Use it when composing that part o
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `trailing`, `children`
 

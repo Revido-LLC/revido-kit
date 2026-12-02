@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { DatePicker, DateRangePicker } from "@revido-llc/kit";`
+- Import: `import { DatePicker, DateRangePicker } from "@revido/kit";`
 - Live docs: /design/components/date-picker
 
 A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
@@ -74,8 +74,10 @@ numeric display format; timestamp/timezone conversion stays in the app.
 
 CalendarDateTime supplies time segments with minute granularity. Keep existing timestamp-to-local conversion in the app; use numeric display to retain the visible time.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido-llc/kit";
+import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido/kit";
 // Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.
 const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;
 <DatePicker label="Introduction at" value={value} granularity="minute" hourCycle={24}
@@ -86,6 +88,8 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
 
 Shown when the field isn't being edited; focus it to type.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
 ```
@@ -94,13 +98,49 @@ Shown when the field isn't being edited; focus it to type.
 
 Shows range with DatePicker. Use it for dates in forms and filters (due date, invoice date).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DateRangePicker label="Reporting period" value={range} onChange={setRange} />
+```
+
+### Range display formats
+
+Switch between numeric, month-first, and day-first display while keeping the selected period.
+
+Runnable example
+
+```tsx
+"use client";
+
+import { parseDate } from "@internationalized/date";
+import { useState } from "react";
+import { I18nProvider } from "react-aria-components";
+import { DateRangePicker, SegmentedControl } from "@revido/kit";
+
+const PERIOD = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
+const RANGE_FORMATS = [
+  {value: "numeric", label: "Numeric"},
+  {value: "month-day", label: "Month first"},
+  {value: "day-month", label: "Day first"},
+] as const;
+
+export default function RangeFormats() {
+  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number]["value"]>("numeric");
+  return <I18nProvider locale="en-US">
+    <div className="flex max-w-full flex-col items-start gap-3">
+      <DateRangePicker label="Reporting period" defaultValue={PERIOD} displayFormat={format} />
+      <SegmentedControl aria-label="Date display format" value={format} onChange={setFormat} options={RANGE_FORMATS} />
+    </div>
+  </I18nProvider>;
+}
 ```
 
 ### Compact and invalid
 
 Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DatePicker aria-label="Start" size="compact" />
@@ -111,6 +151,8 @@ Shows compact and invalid with DatePicker. Use it for dates in forms and filters
 
 A literal starting point; bind selection and validation in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DateRangePicker label="Dates" />
 ```
@@ -118,6 +160,8 @@ A literal starting point; bind selection and validation in the consuming app.
 ### Ghost rail values
 
 Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DatePicker aria-label="QA due" variant="ghost" emptyLabel="Add date" size="compact" suffix={<span className="text-2xs text-foreground-tertiary">Auto</span>} />
@@ -142,8 +186,8 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `suffix`, `label`, `description`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { ListView, ListRow, ListRowGroup } from "@revido-llc/kit";`
+- Import: `import { ListView, ListRow, ListRowGroup } from "@revido/kit";`
 - Live docs: /design/components/list-view
 
 Work-item list built on React Aria GridList: keyboard navigation,
@@ -64,6 +64,8 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 
 A two-line row keeps its leading icon beside the title.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
 ```
@@ -71,6 +73,8 @@ A two-line row keeps its leading icon beside the title.
 ### With property slots
 
 Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Tasks" items={tasks} selectionMode="single">
@@ -88,6 +92,8 @@ Shows with property slots with ListView. Use it for issue / task / lead lists wi
 
 Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ListRowGroup label="In progress" count={3} />
 <ListView aria-label="In progress" items={inProgress}>…</ListView>
@@ -96,6 +102,8 @@ Shows grouped with ListView. Use it for issue / task / lead lists with inline st
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>
@@ -119,8 +127,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

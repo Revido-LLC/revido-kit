@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { CardFooter } from "@revido-llc/kit";`
+- Import: `import { CardFooter } from "@revido/kit";`
 - Live docs: /design/components/card-footer
 
 Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
@@ -30,11 +30,15 @@ Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Card](/design/components/card.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows CardFooter in the Card pattern. Use it when composing that part of Card.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">
@@ -94,8 +98,8 @@ Shows CardFooter in the Card pattern. Use it when composing that part of Card.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation';
-import {Icon, Link} from '@revido-llc/kit';
+import {Icon, Link, PageInset} from '@revido/kit';
 import {ArrowLeft} from 'lucide-react';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import {ExampleCanvas} from '../../../../features/examples/example-canvas';
 import {revDraftSlugs} from '../../../../features/examples/rev-draft-slugs';
 
@@ -13,5 +13,11 @@ export default async function ExamplePage({params}:{params:Promise<{slug:string;
  const index=Number(raw);
  const component=registry.components.find(entry=>entry.slug===slug);
  if(!component||!Number.isInteger(index)||index<0||index>=component.examples.length)notFound();
- return <main className="w-full bg-background text-foreground"><div className="flex min-h-control items-center gap-3 border-b border-border-subtle px-4 text-xs"><Link href={`/components/${slug}`} variant="subtle"><Icon as={ArrowLeft} size="xs"/>{component.component}</Link><span className="text-foreground-tertiary">{component.examples[index]!.name}</span></div><ExampleCanvas slug={slug} index={index}/></main>;
+ return <main id="main-content" tabIndex={-1} className="w-full bg-background text-foreground">
+  <div className="document-hero"><PageInset className="full-preview-header">
+   <Link href={`/components/${slug}`} variant="subtle"><Icon as={ArrowLeft} size="xs"/>{component.component}</Link>
+   <h1>{component.examples[index]!.name}</h1>
+  </PageInset></div>
+  <ExampleCanvas slug={slug} index={index}/>
+ </main>;
 }

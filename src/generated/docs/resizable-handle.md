@@ -6,7 +6,7 @@ halo.
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResizableHandle } from "@revido-llc/kit";`
+- Import: `import { ResizableHandle } from "@revido/kit";`
 - Live docs: /design/components/resizable-handle
 
 The divider between panels: a 1px line with a grip, a 12px-wide hit area and
@@ -35,11 +35,15 @@ halo. Must be a direct child of the group.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ResizableGroup](/design/components/resizable-group.md) for the complete composition.
+
 ## Examples
 
 ### List + peek
 
 Shows ResizableHandle in the ResizableGroup pattern. Use it when composing that part of ResizableGroup.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ResizableGroup
@@ -67,8 +71,8 @@ Shows ResizableHandle in the ResizableGroup pattern. Use it when composing that 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

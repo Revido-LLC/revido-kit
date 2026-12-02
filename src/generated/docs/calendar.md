@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
+- Import: `import { Calendar, RangeCalendar } from "@revido/kit";`
 - Live docs: /design/components/calendar
 
 A month grid for picking one date. Click the month/year title to choose a
@@ -55,6 +55,8 @@ DatePicker, which opens this in a popover. Values are
 
 Today has a cobalt number and dot, or an inner ring when selected; Monday starts the week in nl-NL.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Calendar aria-label="Due date" value={date} onChange={setDate} />
 ```
@@ -63,6 +65,8 @@ Today has a cobalt number and dot, or an inner ring when selected; Monday starts
 
 Click the month/year title, then the year in the month picker header. Picking a year opens its months; Esc goes back to the days.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Calendar aria-label="Start date" value={date} onChange={setDate} />
 ```
@@ -70,6 +74,8 @@ Click the month/year title, then the year in the month picker header. Picking a 
 ### Range with presets
 
 Two months side by side, quick ranges on the left; the band previews while you hover after the first click.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RangeCalendar aria-label="Reporting period" visibleMonths={2} presets value={range} onChange={setRange} />
@@ -81,6 +87,8 @@ Two months side by side, quick ranges on the left; the band previews while you h
 
 `minValue` and `isDateUnavailable` (weekends struck through); months before the minimum are disabled in the month picker.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />
 ```
@@ -89,6 +97,8 @@ Two months side by side, quick ranges on the left; the band previews while you h
 
 A literal starting point; bind selection and validation in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Calendar aria-label="Choose a date" />
 ```
@@ -96,6 +106,8 @@ A literal starting point; bind selection and validation in the consuming app.
 ### Static anatomy 2
 
 A literal starting point; bind selection and validation in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RangeCalendar aria-label="Choose a date range" />
@@ -122,8 +134,8 @@ A literal starting point; bind selection and validation in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

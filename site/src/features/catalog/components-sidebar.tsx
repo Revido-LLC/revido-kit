@@ -1,9 +1,20 @@
 'use client';
-import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useMemo, useState, type ReactNode} from 'react';
 import {usePathname} from 'next/navigation';
-import {SearchField, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarTrigger} from '@revido-llc/kit';
+import {Icon, PageContent, SearchField, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarTrigger} from '@revido/kit';
+import {ClipboardList, Compass, Layers, MessageCircle, MousePointer2, PanelTop, Table2, type LucideIcon} from 'lucide-react';
 import {groupByCategory, type BrowseComponent} from './browse';
 import {searchComponents} from './search';
+
+const categoryIcons: Readonly<Partial<Record<string, LucideIcon>>> = {
+  actions: MousePointer2,
+  forms: ClipboardList,
+  'data-display': Table2,
+  navigation: Compass,
+  layout: PanelTop,
+  feedback: MessageCircle,
+  overlays: Layers,
+};
 
 // The SidebarProvider has to contain the phone menu button, the rail and the page, so the shell owns all three.
 export function ComponentsShell({components, children}: {components: readonly BrowseComponent[]; children: ReactNode}) {
@@ -11,7 +22,6 @@ export function ComponentsShell({components, children}: {components: readonly Br
   const activeSlug = /^\/components\/([^/]+)\/?$/.exec(pathname)?.[1] ?? null;
   const activeCategory = components.find(item => item.slug === activeSlug)?.category ?? null;
   const groups = useMemo(() => groupByCategory(components), [components]);
-  const shellRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(activeCategory ? [activeCategory] : []));
 
@@ -34,29 +44,7 @@ export function ComponentsShell({components, children}: {components: readonly Br
     });
     return () => cancelAnimationFrame(frame);
   }, [activeSlug]);
-  // The rail sticks to the very top once the site header has scrolled away, and fills exactly the visible height
-  // until then: its height follows how much of the header is still on screen.
-  useEffect(() => {
-    const shell = shellRef.current;
-    if (!shell) return;
-    const header = document.querySelector('header.nav');
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      shell.style.setProperty('--rail-offset', `${header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0}px`);
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', schedule, {passive: true});
-    window.addEventListener('resize', schedule);
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  const results = query.trim() ? searchComponents(query, [...components]) : null;
+  const results = query.trim() ? searchComponents(query, components) : null;
   const item = (entry: BrowseComponent) => <SidebarItem key={entry.slug} href={`/components/${entry.slug}`} isActive={entry.slug === activeSlug}>{entry.component}</SidebarItem>;
   const setCategoryOpen = (category: string, next: boolean) => setOpen(previous => {
     const updated = new Set(previous);
@@ -65,22 +53,36 @@ export function ComponentsShell({components, children}: {components: readonly Br
   });
 
   return <SidebarProvider>
-    <div ref={shellRef} className="components-shell">
+    <div className="components-shell">
       <Sidebar aria-label="Components" className="components-rail">
-        <SidebarHeader>
-          <SearchField aria-label="Search components" size="compact" value={query} onChange={setQuery} placeholder="Search components" />
-        </SidebarHeader>
-        <SidebarContent>
-          {results
-            ? results.length
+        <div className="catalog-sidebar">
+          <SidebarHeader>
+            <SearchField className="w-full" aria-label="Search components" size="compact" value={query} onChange={setQuery} placeholder="Search components" />
+          </SidebarHeader>
+          <SidebarContent>
+            {results ? (results.length
               ? <SidebarGroup label="Results">{results.map(item)}</SidebarGroup>
               : <p className="components-empty" role="status">No components found.</p>
-            : groups.map(group => <SidebarSection key={group.category} label={group.label} expanded={open.has(group.category)} onExpandedChange={next => setCategoryOpen(group.category, next)}>{group.components.map(item)}</SidebarSection>)}
-        </SidebarContent>
+            ) : <div className="catalog-sections">
+              {groups.map(group => <SidebarSection
+                key={group.category}
+                label={group.label}
+                icon={<Icon as={categoryIcons[group.category] ?? Layers} tone="primary" />}
+                isActive={group.category === activeCategory}
+                expanded={open.has(group.category)}
+                onExpandedChange={next => setCategoryOpen(group.category, next)}
+              >
+                <div className="catalog-section-links">{group.components.map(item)}</div>
+              </SidebarSection>)}
+            </div>}
+          </SidebarContent>
+        </div>
       </Sidebar>
       <div className="components-main">
-        <div className="components-mobilebar"><SidebarTrigger label="Open components menu" /><span>Components</span></div>
-        {children}
+        <PageContent className="catalog-content">
+          <div className="components-mobilebar"><SidebarTrigger label="Open components menu" /><span>Browse components</span></div>
+          {children}
+        </PageContent>
       </div>
     </div>
   </SidebarProvider>;

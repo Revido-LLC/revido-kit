@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { MenuSeparator } from "@revido-llc/kit";`
+- Import: `import { MenuSeparator } from "@revido/kit";`
 - Live docs: /design/components/menu-separator
 
 A hairline between groups of items.
@@ -32,11 +32,15 @@ A hairline between groups of items.
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows MenuSeparator in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">
@@ -97,8 +101,8 @@ Shows MenuSeparator in the Menu pattern. Use it when composing that part of Menu
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

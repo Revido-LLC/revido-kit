@@ -5,7 +5,7 @@
   "title": "TimelineItem",
   "description": "Shared activity row for Timeline and interleaved RecordCommentStream events; use as=\"div\" outside a list.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "callout",
@@ -18,13 +18,13 @@
     {
       "path": "components/timeline-item.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/timeline-item\nimport { TimelineItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TimelineItem as=\"div\" event={{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\" }} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/timeline-item\nimport { TimelineItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimelineItem as=\"div\" event={{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\" }} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/timeline-item",
-    "import": "import { TimelineItem } from \"@revido-llc/kit\";"
+    "import": "import { TimelineItem } from \"@revido/kit\";"
   }
 }

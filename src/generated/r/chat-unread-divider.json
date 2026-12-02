@@ -5,7 +5,7 @@
   "title": "ChatUnreadDivider",
   "description": "Unread boundary.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "avatar",
@@ -18,13 +18,13 @@
     {
       "path": "components/chat-unread-divider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-unread-divider\nimport { ChatUnreadDivider } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/chat-unread-divider\nimport { ChatUnreadDivider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/chat-unread-divider",
-    "import": "import { ChatUnreadDivider } from \"@revido-llc/kit\";"
+    "import": "import { ChatUnreadDivider } from \"@revido/kit\";"
   }
 }

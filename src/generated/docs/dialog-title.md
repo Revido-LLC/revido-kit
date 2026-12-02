@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogTitle } from "@revido-llc/kit";`
+- Import: `import { DialogTitle } from "@revido/kit";`
 - Live docs: /design/components/dialog-title
 
 The dialog's accessible name (16px semibold). Required unless `aria-label` is set.
@@ -31,11 +31,15 @@ The dialog's accessible name (16px semibold). Required unless `aria-label` is se
 | `render` | `DOMRenderFunction<"h1", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
 
+See [Dialog](/design/components/dialog.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows DialogTitle in the Dialog pattern. Use it when composing that part of Dialog.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
@@ -60,8 +64,8 @@ Shows DialogTitle in the Dialog pattern. Use it when composing that part of Dial
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

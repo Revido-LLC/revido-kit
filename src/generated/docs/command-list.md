@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { CommandList } from "@revido-llc/kit";`
+- Import: `import { CommandList } from "@revido/kit";`
 - Live docs: /design/components/command-list
 
 Scrollable results area (max 320px).
@@ -32,11 +32,15 @@ Scrollable results area (max 320px).
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Command](/design/components/command.md) for the complete composition.
+
 ## Examples
 
 ### Inline
 
 Shows CommandList in the Command pattern. Use it when composing that part of Command.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Command label="Commands">
@@ -74,8 +78,8 @@ Shows CommandList in the Command pattern. Use it when composing that part of Com
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

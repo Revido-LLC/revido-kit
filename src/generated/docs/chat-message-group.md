@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatMessageGroup } from "@revido-llc/kit";`
+- Import: `import { ChatMessageGroup } from "@revido/kit";`
 - Live docs: /design/components/chat-message-group
 
 Consecutive bubbles, with an incoming avatar/name or outgoing origin once. System notices sit between groups.
@@ -35,11 +35,15 @@ Consecutive bubbles, with an incoming avatar/name or outgoing origin once. Syste
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+
 ## Examples
 
 ### Mixed thread · English
 
 Shows ChatMessageGroup in the ChatThread pattern. Use it when composing that part of ChatThread.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>
@@ -73,8 +77,8 @@ Shows ChatMessageGroup in the ChatThread pattern. Use it when composing that par
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `originLabel`, `children`
 

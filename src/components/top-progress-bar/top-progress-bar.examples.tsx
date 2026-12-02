@@ -29,7 +29,7 @@ export const { meta, examples } = defineExamples(
     category: "feedback",
     status: "stable",
     description: "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",
-    whenToUse: ["Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido-llc/kit/next)."],
+    whenToUse: ["Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido/kit/next)."],
     whenNotToUse: ["Loading inside a region — use Skeleton.", "Button work — use Button `loading`."],
     tokens: ["primary", "duration-slow", "z-toast"],
     related: ["Skeleton", "Spinner"],

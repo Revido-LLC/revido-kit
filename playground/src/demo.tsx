@@ -5,12 +5,12 @@
  * a client project would use them. kit.spec.ts asserts on the data-testids.
  */
 import { useState } from "react";
-import { kitExamples } from "@revido-llc/kit/examples";
-import registry from "@revido-llc/kit/registry.json";
-import docs from "@revido-llc/kit/docs.json";
-import recipe from "@revido-llc/kit/r.json";
-import { manifest } from "@revido-llc/kit/manifest";
-import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
+import { kitExamples } from "@revido/kit/examples";
+import registry from "@revido/kit/registry.json";
+import docs from "@revido/kit/docs.json";
+import recipe from "@revido/kit/r.json";
+import { manifest } from "@revido/kit/manifest";
+import { KitRenderer, validateSpec, type PageSpec } from "@revido/kit/compose";
 import {
   Button,
   DialogTrigger,
@@ -30,7 +30,7 @@ import {
   SidebarProvider,
   SidebarToggle,
   type FilterValue,
-} from "@revido-llc/kit";
+} from "@revido/kit";
 
 const FIELDS = [
   {
@@ -85,6 +85,7 @@ export function Demo() {
       </div>
       <div className="flex flex-col items-start gap-4">
         <Button data-testid="primary-button">Save changes</Button>
+        <Button data-testid="pending-button" variant="outline" pending>Checking outcome…</Button>
         <p data-testid="compose-validation">{validateSpec(manifest, COMPOSED_PAGE).ok ? "valid" : "invalid"}</p>
         <div data-testid="composed-page">
           <KitRenderer manifest={manifest} spec={COMPOSED_PAGE} data={{ title: "Published composition" }} />

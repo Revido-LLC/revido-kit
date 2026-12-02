@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido-llc/kit";`
+- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido/kit";`
 - Live docs: /design/components/tabs
 
 Segmented tabs — the one tab system in the Kit: a pill track with the
@@ -59,6 +59,8 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Tabs defaultSelectedKey="month-close">
   <TabList aria-label="Finance sections">
@@ -83,6 +85,8 @@ A quiet month switch beneath primary section tabs. Never use secondary as the on
 
 More shares the segmented track and displays the active secondary section. The narrow example automatically moves trailing sections into its menu; the selected primary tab stays visible.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Tabs defaultSelectedKey="overview">
   <TabList aria-label="Project sections" overflow={{ items: [
@@ -101,6 +105,8 @@ More shares the segmented track and displays the active secondary section. The n
 
 Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Tabs defaultSelectedKey="overview">
   <TabList aria-label="Deal">
@@ -115,6 +121,8 @@ Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go i
 ### Sizes and icons
 
 md matches a 32px control; sm (28px) for toolbars.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Tabs size="sm" selectedKey={layout} onSelectionChange={setLayout}>
@@ -144,8 +152,8 @@ md matches a 32px control; sm (28px) for toolbars.
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

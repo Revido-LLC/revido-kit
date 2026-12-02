@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Slider } from "@revido-llc/kit";`
+- Import: `import { Slider } from "@revido/kit";`
 - Live docs: /design/components/slider
 
 Pick a number (or a range with two thumbs) by dragging along a track:
@@ -58,6 +58,8 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Slider label="Confidence" showValue value={value} onChange={setValue} />
 ```
@@ -65,6 +67,8 @@ Shows single value with Slider. Use it for approximate values where position mat
 ### Range
 
 Pass an array for one thumb per entry.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Slider label="Budget" defaultValue={[2000, 8000]} max={10000} step={500}
@@ -74,6 +78,8 @@ Pass an array for one thumb per entry.
 ### Disabled
 
 Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Slider aria-label="Level" defaultValue={30} isDisabled />
@@ -94,8 +100,8 @@ Shows disabled with Slider. Use it for approximate values where position matters
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`
 

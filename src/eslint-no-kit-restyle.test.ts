@@ -14,7 +14,7 @@ const tester = new RuleTester({
   },
 });
 
-const KIT = 'import { Button, Input, Label, Card, Skeleton } from "@revido-llc/kit";\n';
+const KIT = 'import { Button, Input, Label, Card, Skeleton } from "@revido/kit";\n';
 
 tester.run("no-kit-restyle", noKitRestyle as never, {
   valid: [
@@ -35,10 +35,10 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
     { code: `${KIT}<Skeleton className="h-4 w-32" />` },
     { code: `${KIT}<Card className="p-4" />`, options: [{ only: ["Label"] }] },
     { code: `${KIT}<Card className="p-4" />`, options: [{ except: ["Card"] }] },
-    { code: `import { Card } from "@revido-llc/kit/next";\n<Card className="mt-2" />` },
-    { code: `import Card from "@revido-llc/kit";\n<Card className="p-4" />` },
-    { code: `import * as K from "@revido-llc/kit";\n<K.Card className="p-4" />` },
-    { code: `import { Card } from "@revido-llc/kit";\n<div className="p-4" />` },
+    { code: `import { Card } from "@revido/kit/next";\n<Card className="mt-2" />` },
+    { code: `import Card from "@revido/kit";\n<Card className="p-4" />` },
+    { code: `import * as K from "@revido/kit";\n<K.Card className="p-4" />` },
+    { code: `import { Card } from "@revido/kit";\n<div className="p-4" />` },
     { code: `import { Card } from "../card/card";\n<Card className="p-4" />` },
   ],
   invalid: [
@@ -47,7 +47,7 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
       errors: [{ messageId: "restyle" }],
     },
     {
-      code: `import { Button as KitButton } from "@revido-llc/kit";\n<KitButton className="text-muted-foreground hover:text-foreground" />`,
+      code: `import { Button as KitButton } from "@revido/kit";\n<KitButton className="text-muted-foreground hover:text-foreground" />`,
       errors: [{ messageId: "restyle" }],
     },
     {
@@ -59,7 +59,7 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
       errors: [{ messageId: "restyle" }],
     },
     {
-      code: `import { Card as Foo } from "@revido-llc/kit";\n<Foo className="p-4" />`,
+      code: `import { Card as Foo } from "@revido/kit";\n<Foo className="p-4" />`,
       errors: [{ messageId: "restyle" }],
     },
     {
@@ -85,7 +85,7 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
       errors: [{ messageId: "restyle" }],
     },
     {
-      code: `import { Card } from "@revido-llc/kit/next";\n<Card className="p-4" />`,
+      code: `import { Card } from "@revido/kit/next";\n<Card className="p-4" />`,
       errors: [{ messageId: "restyle" }],
     },
     {
@@ -124,13 +124,13 @@ describe("no-kit-restyle messages", () => {
   });
   it("uses the imported name and its hints for an alias", () => {
     const [msg] = messages(
-      `import { Button as KitButton } from "@revido-llc/kit";\n<KitButton className="text-muted-foreground hover:text-foreground" />`,
+      `import { Button as KitButton } from "@revido/kit";\n<KitButton className="text-muted-foreground hover:text-foreground" />`,
     );
     expect(msg).toContain("`Button` owns");
     expect(msg).toContain('variant="quiet"');
   });
   it("reports an aliased Card with the Card hint", () => {
-    const [msg] = messages(`import { Card as Foo } from "@revido-llc/kit";\n<Foo className="p-4" />`);
+    const [msg] = messages(`import { Card as Foo } from "@revido/kit";\n<Foo className="p-4" />`);
     expect(msg).toContain('`Card` owns spacing: p-4. Use padding="md".');
   });
   it("collects cn() args, object keys and template text", () => {

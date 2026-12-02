@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { AttachmentCard } from "@revido-llc/kit";`
+- Import: `import { AttachmentCard } from "@revido/kit";`
 - Live docs: /design/components/attachment-card
 
 A sent file card or image thumbnail. Use below message text; draft uploads use AttachmentChip.
@@ -40,6 +40,8 @@ A sent file card or image thumbnail. Use below message text; draft uploads use A
 
 A type tile, middle-truncated name, and size form one accessible download link.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentCard item={{ id: "report", name: "quarterly-financial-report.pdf", type: "application/pdf", size: 12288, href: "/report.pdf" }} />
 ```
@@ -47,6 +49,8 @@ A type tile, middle-truncated name, and size form one accessible download link.
 ### Markdown file
 
 The card keeps the extension visible and reads the file kind before its size.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentCard item={{ id: "notes", name: "meeting-notes.md", type: "text/markdown", size: 100, href: "/notes.md" }} />
@@ -56,6 +60,8 @@ The card keeps the extension visible and reads the file kind before its size.
 
 An image preview URL shows a named thumbnail instead of a file card.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentCard item={{ id: "image", name: "sketch.svg", type: "image/svg+xml", size: 2048, previewUrl: file.previewUrl }} />
 ```
@@ -64,6 +70,8 @@ An image preview URL shows a named thumbnail instead of a file card.
 
 A preview callback turns the whole card into a named button.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentCard item={file} onOpen={setPreviewItem} />
 ```
@@ -71,6 +79,8 @@ A preview callback turns the whole card into a named button.
 ### Unlinked file
 
 A sent file without a URL remains focusable text.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentCard item={{ id: "draft", name: "summary.csv", type: "text/csv", size: 340 }} />
@@ -94,8 +104,8 @@ A sent file without a URL remains focusable text.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

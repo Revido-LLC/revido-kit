@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { HoverCard } from "@revido-llc/kit";`
+- Import: `import { HoverCard } from "@revido/kit";`
 - Live docs: /design/components/hover-card
 
 Non-modal rich preview anchored beside a link or button; no controls belong in a record preview.
@@ -41,6 +41,8 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 
 Shows mention preview with HoverCard. Use it to show a read-only record preview from a mention or row.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <HoverCard trigger={<a href={href}>@Performance Optimization</a>} mention loaded={loaded}><RecordPreview summary={summary} /></HoverCard>
 ```
@@ -48,6 +50,8 @@ Shows mention preview with HoverCard. Use it to show a read-only record preview 
 ### Rich timeline hover
 
 Shows rich timeline hover with HoverCard. Use it to show a read-only record preview from a mention or row.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <HoverCard trigger={<button>Milestone</button>}><MilestoneDetails /></HoverCard>
@@ -68,8 +72,8 @@ Shows rich timeline hover with HoverCard. Use it to show a read-only record prev
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `trigger`, `children`
 

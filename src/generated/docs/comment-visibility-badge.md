@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { CommentVisibilityBadge } from "@revido-llc/kit";`
+- Import: `import { CommentVisibilityBadge } from "@revido/kit";`
 - Live docs: /design/components/comment-visibility-badge
 
 One visibility treatment for comments and replies. Only authors receive the optional toggle; shared static comments need no badge.
@@ -32,11 +32,15 @@ One visibility treatment for comments and replies. Only authors receive the opti
 | `isDisabled` | `boolean` |  | Disable interaction with the comment visibility badge; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Comment visibility
 
 Shows CommentVisibilityBadge in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CommentVisibilityBadge isInternal />
@@ -63,8 +67,8 @@ Shows CommentVisibilityBadge in the RecordDrawer pattern. Use it when composing 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

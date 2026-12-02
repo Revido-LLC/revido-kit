@@ -1,0 +1,37 @@
+// Straight from the server-safe module: through address-fields.tsx ("use client") it would be a client reference.
+export {
+  addressFormatFor,
+  changeAddressCountry,
+  findSubdivision,
+  formatAddressLines,
+  getAddressCountries,
+  HOUSE_NUMBER_ADDITION_COUNTRIES,
+  HOUSE_NUMBER_COUNTRIES,
+  isAddressCountry,
+  normalizeAddress,
+  normalizePostcode,
+  subdivisionValue,
+  validateAddress,
+  validatePostcode,
+  type AddressCountry,
+  type AddressFieldLabel,
+  type AddressFieldRule,
+  type AddressFieldRules,
+  type AddressFieldName,
+  type AddressFieldSpec,
+  type AddressFormat,
+  type AddressFormatOptions,
+  type AddressIssue,
+  type AddressStateValue,
+  type AddressSubdivision,
+  type AddressValue,
+} from "./address-format";
+export { addressMessagesNl } from "./address-messages";
+export {
+  AddressFields,
+  type AddressFieldsChangeDetails,
+  type AddressFieldsField,
+  type AddressFieldsInserts,
+  type AddressFieldsProps,
+  type AddressFieldsValidation,
+} from "./address-fields";

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { ViewToolbar } from "@revido-llc/kit";`
+- Import: `import { ViewToolbar } from "@revido/kit";`
 - Live docs: /design/components/view-toolbar
 
 The one row under a list page's title bar that controls what the list
@@ -54,6 +54,8 @@ as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 
 Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the start (Display is icon only below sm).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ViewToolbar
   aria-label="Deal filters"
@@ -69,6 +71,8 @@ Resize the window: active filter chips get their own full-width line; Filter and
 
 Shows without filters applied with ViewToolbar. Use it for every list or board page — the view switch then sits in the same place everywhere.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ViewToolbar aria-label="Task filters" display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
   <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />
@@ -79,6 +83,8 @@ Shows without filters applied with ViewToolbar. Use it for every list or board p
 ### With a trailing extra
 
 `actions` is for toolbar-level extras (Export, Refresh) — they stay on the end while Filter and Display stay together on the left.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ViewToolbar
@@ -94,6 +100,8 @@ Shows without filters applied with ViewToolbar. Use it for every list or board p
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>
@@ -113,8 +121,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `display`, `actions`, `filters`
 

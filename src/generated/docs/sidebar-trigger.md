@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarTrigger } from "@revido-llc/kit";`
+- Import: `import { SidebarTrigger } from "@revido/kit";`
 - Live docs: /design/components/sidebar-trigger
 
 Opens the sidebar's mobile sheet from an app header below the md breakpoint.
@@ -30,11 +30,15 @@ Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `label` | `string` |  | Accessible name for the sidebar trigger; provide it when the control needs a clear label. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### List page
 
 Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // app shell, once
@@ -80,8 +84,8 @@ Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

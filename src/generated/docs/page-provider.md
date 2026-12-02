@@ -6,7 +6,7 @@ one (a layout's header under a page's header).
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageProvider } from "@revido-llc/kit";`
+- Import: `import { PageProvider } from "@revido/kit";`
 - Live docs: /design/components/page-provider
 
 Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page
@@ -31,11 +31,15 @@ one (a layout's header under a page's header). Wrap the app shell once.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the page provider; provide it when composing its body or slots. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### List page
 
 Shows PageProvider in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // app shell, once
@@ -77,8 +81,8 @@ Shows PageProvider in the Page pattern. Use it when composing that part of Page.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ProjectCard } from "@revido-llc/kit";`
+- Import: `import { ProjectCard } from "@revido/kit";`
 - Live docs: /design/components/project-card
 
 Summarise a project in an overview or list. Supply explicit status rather than
@@ -42,6 +42,8 @@ Actions should be real links or buttons supplied in the surrounding layout.
 
 Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ProjectCard size="compact" title="Client portal" metric={{ label: "Labour cost", value: "$6,043" }} />
 ```
@@ -49,6 +51,8 @@ Shows project metrics with ProjectCard. Use it to show project summaries or metr
 ### Project context
 
 Shows project context with ProjectCard. Use it to show project summaries or metrics in a grid.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ProjectCard title="Website" subtitle="Revido" status={<Badge tone="success">On track</Badge>}>Delivery team: 4 people</ProjectCard>
@@ -69,8 +73,8 @@ Shows project context with ProjectCard. Use it to show project summaries or metr
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `subtitle`, `status`, `leading`, `children`
 

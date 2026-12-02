@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Input, TextField } from "@revido-llc/kit";`
+- Import: `import { Input, TextField } from "@revido/kit";`
 - Live docs: /design/components/input
 
 Single-line text input: a native `<input>` with every input prop and `ref`,
@@ -46,6 +46,8 @@ TextField (label, description and validation wired by React Aria).
 
 Label, description and validation in one component — the default for new forms.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <TextField label="Project name" description="Visible to the client." />
 <TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />
@@ -54,6 +56,8 @@ Label, description and validation in one component — the default for new forms
 ### Bare input
 
 For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Label htmlFor="client">Client</Label>
@@ -64,6 +68,8 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 
 `size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-(--size-step-7)"`.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />
 ```
@@ -71,6 +77,8 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 ### States
 
 Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Input aria-invalid />
@@ -80,6 +88,8 @@ Compares the available states of Input. Use it for new forms: TextField (label, 
 ### Search
 
 A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SearchField aria-label="Filter tasks" placeholder="Filter tasks" />
@@ -106,8 +116,8 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

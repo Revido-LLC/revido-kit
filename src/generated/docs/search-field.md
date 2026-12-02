@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { SearchField } from "@revido-llc/kit";`
+- Import: `import { SearchField } from "@revido/kit";`
 - Live docs: /design/components/search-field
 
 A search input: leading magnifier, clear (×) button once there is text,
@@ -70,6 +70,8 @@ picking one record from a known set (use ComboBox) and not for the global
 
 Shows toolbar filter with SearchField. Use it for filtering a list or table in place.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SearchField aria-label="Search tasks" placeholder="Search tasks" value={query} onChange={setQuery} />
 ```
@@ -78,6 +80,8 @@ Shows toolbar filter with SearchField. Use it for filtering a list or table in p
 
 Shows sizes with SearchField. Use it for filtering a list or table in place.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <SearchField aria-label="Search" size="compact" />
 ```
@@ -85,6 +89,8 @@ Shows sizes with SearchField. Use it for filtering a list or table in place.
 ### With label
 
 Shows with label with SearchField. Use it for filtering a list or table in place.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SearchField label="Find a client" description="Name, email or KvK number." />
@@ -107,8 +113,8 @@ Shows with label with SearchField. Use it for filtering a list or table in place
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`
 

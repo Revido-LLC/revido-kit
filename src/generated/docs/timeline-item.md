@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { TimelineItem } from "@revido-llc/kit";`
+- Import: `import { TimelineItem } from "@revido/kit";`
 - Live docs: /design/components/timeline-item
 
 Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list.
@@ -34,11 +34,15 @@ Shared activity row for Timeline and interleaved RecordCommentStream events; use
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for the absolute and time-of-day text. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 
+See [Timeline](/design/components/timeline.md) for the complete composition.
+
 ## Examples
 
 ### Literal event
 
 Shows TimelineItem in the Timeline pattern. Use it when composing that part of Timeline.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
@@ -64,8 +68,8 @@ Shows TimelineItem in the Timeline pattern. Use it when composing that part of T
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -179,7 +183,8 @@ Shows TimelineItem in the Timeline pattern. Use it when composing that part of T
                     "trash-2",
                     "user",
                     "users",
-                    "x"
+                    "x",
+                    "revido-assistant"
                   ]
                 }
               },

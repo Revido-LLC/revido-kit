@@ -5,7 +5,7 @@
   "title": "EditableTitle",
   "description": "Inline record title — always-on input or click-to-edit for peek headers.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "text-field",
@@ -16,13 +16,13 @@
     {
       "path": "components/editable-title.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editable-title\nimport { EditableTitle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/editable-title",
-    "import": "import { EditableTitle } from \"@revido-llc/kit\";"
+    "import": "import { EditableTitle } from \"@revido/kit\";"
   }
 }

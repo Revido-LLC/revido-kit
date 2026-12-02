@@ -28,15 +28,16 @@ describe("ExampleMatrix", () => {
     expect(container.querySelector('[data-slot="example-matrix"]')).toHaveClass("min-w-0", "overflow-x-auto");
     expect(screen.getByRole("table")).toHaveClass("grid", "w-max", "min-w-full");
     expect(screen.getByRole("table").style.gridTemplateColumns).toBe("max-content repeat(2, minmax(max-content, 1fr))");
-    expect(screen.getByRole("rowheader")).toHaveClass("sticky", "start-0", "bg-background-raised", "text-2xs", "text-foreground-tertiary");
+    expect(screen.getByRole("rowheader")).toHaveClass("sticky", "start-0", "bg-background-raised", "border-bs", "text-foreground-secondary");
     expect(screen.getAllByRole("cell")[0]).toHaveClass("px-3", "py-2");
     expect(container.querySelector(".flex-wrap")).toBeNull();
   });
 
   it("supports descriptive axis labels without changing cell values", () => {
-    render(<ExampleMatrix label="Size labels" rows={["sm"]} columns={["md"]} rowLabel={() => "Small"} columnLabel={() => "Medium"} renderCell={(row, column) => `${row}/${column}`} />);
+    render(<ExampleMatrix label="Size labels" rowHeading="Size" rows={["sm"]} columns={["md"]} rowLabel={() => "Small"} columnLabel={() => "Medium"} renderCell={(row, column) => `${row}/${column}`} />);
     expect(screen.getByRole("rowheader")).toHaveTextContent("Small");
     expect(screen.getByRole("columnheader", { name: "Medium" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Size" })).toBeInTheDocument();
     expect(screen.getByRole("cell")).toHaveTextContent("sm/md");
   });
 });

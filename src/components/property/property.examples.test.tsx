@@ -34,7 +34,7 @@ describe("PropertySelect examples", () => {
   it("typechecks every copyable example and both selection modes of every playground kind", () => {
     const snippets = [...examples, ...fieldExamples, ...toggleExamples, ...valueExamples, ...numberExamples, ...gridExamples].map((example) => example.code);
     snippets.push(...meta.controls!.kind.options.flatMap((kind) => ["single", "multiple"].map((selectionMode) => meta.playgroundCode!({ ...defaults(), kind, selectionMode, searchable: true }))));
-    snippets.push(`import { PropertySelect } from "@revido-llc/kit";
+    snippets.push(`import { PropertySelect } from "@revido/kit";
 // @ts-expect-error Multiple selection requires an array value.
 const invalidValue = <PropertySelect label="Labels" selectionMode="multiple" value="design" options={[]} onChange={() => {}} />;
 // @ts-expect-error Multiple selection requires an array callback.
@@ -47,7 +47,7 @@ const invalidSingle = <PropertySelect label="Status" value={[]} options={[]} onC
     virtual.set(entry, 'export { PropertySelect, type PropertyOption } from "./property-select"; export { PropertyGrid, PropertyField } from "./property-field"; export { PropertyNumber } from "./property-number"; export { PropertyToggle } from "./property-toggle"; export { PropertyValue } from "./property-value"; export { RecordSection } from "../record-drawer/record-section"; export { Icon } from "../icon/icon"; export { Input } from "../input/input"; export { personOption, type OptionSection } from "../option/option";');
     const config = ts.readConfigFile(resolve("tsconfig.json"), ts.sys.readFile);
     const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());
-    const options = { ...parsed.options, paths: { ...parsed.options.paths, "@revido-llc/kit": [entry] } };
+    const options = { ...parsed.options, paths: { ...parsed.options.paths, "@revido/kit": [entry] } };
     const host = ts.createCompilerHost(options);
     const originalExists = host.fileExists;
     host.fileExists = (file) => virtual.has(file) || originalExists(file);
@@ -69,7 +69,7 @@ const invalidSingle = <PropertySelect label="Status" value={[]} options={[]} onC
       "Empty property and placeholder", "Disabled with reason", "Searchable people", "Rail field layout", "Record property bar", "Literal anatomy", "Grouped people with roles", "Compact icon controls",
     ]);
     for (const example of examples) {
-      expect(example.code).toContain('from "@revido-llc/kit"');
+      expect(example.code).toContain('from "@revido/kit"');
       expect(example.code).toContain("useState");
       expect(example.code).toContain("options={");
       expect(example.code).toContain("onChange={");
@@ -154,7 +154,7 @@ describe("Property family examples", () => {
   ] as const)("gives %s a full playground snippet and renderable examples", (_name, metadata, familyExamples) => {
     expect(metadata.playgroundCode).toBeTypeOf("function");
     for (const example of familyExamples) {
-      expect(example.code).toContain('from "@revido-llc/kit"');
+      expect(example.code).toContain('from "@revido/kit"');
       expect(example.code).toContain("export default function");
       const { container, unmount } = render(example.render());
       expect(container).not.toBeEmptyDOMElement();

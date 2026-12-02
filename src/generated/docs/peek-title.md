@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { PeekTitle } from "@revido-llc/kit";`
+- Import: `import { PeekTitle } from "@revido/kit";`
 - Live docs: /design/components/peek-title
 
 ## When to use
@@ -18,8 +18,9 @@
 ## Keyboard
 
 - Enter — expand / collapse to full width (focus inside)
-- Escape — close when focus is inside
-- ← / → on resize handle — nudge width
+- Escape — close when focus is inside; focus returns to the opener
+- Tab / Shift+Tab — stay in the peek and the visible page; from the last control Tab returns to the opener (wraps inside a full-width peek)
+- ← / → on resize handle — nudge width (the handle is not a tab stop when the peek is full width)
 
 ## Props
 
@@ -30,11 +31,15 @@
 | `render` | `DOMRenderFunction<"h1", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
 
+See [Peek](/design/components/peek.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows PeekTitle in the Peek pattern. Use it when composing that part of Peek.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
@@ -58,8 +63,8 @@ Shows PeekTitle in the Peek pattern. Use it when composing that part of Peek.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

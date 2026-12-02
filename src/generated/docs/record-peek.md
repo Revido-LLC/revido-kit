@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordPeek } from "@revido-llc/kit";`
+- Import: `import { RecordPeek } from "@revido/kit";`
 - Live docs: /design/components/record-peek
 
 Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace.
@@ -35,11 +35,15 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer. |
 
+See [RecordRow](/design/components/record-row.md) for the complete composition.
+
 ## Examples
 
 ### RecordPeek part
 
 Shows RecordPeek in the RecordRow pattern. Use it when composing that part of RecordRow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />
@@ -62,8 +66,8 @@ Shows RecordPeek in the RecordRow pattern. Use it when composing that part of Re
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -191,7 +195,8 @@ Shows RecordPeek in the RecordRow pattern. Use it when composing that part of Re
                         "trash-2",
                         "user",
                         "users",
-                        "x"
+                        "x",
+                        "revido-assistant"
                       ]
                     }
                   },

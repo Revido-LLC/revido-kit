@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatUnreadDivider } from "@revido-llc/kit";`
+- Import: `import { ChatUnreadDivider } from "@revido/kit";`
 - Live docs: /design/components/chat-unread-divider
 
 Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling.
@@ -31,11 +31,15 @@ Unread boundary. Count is a snapshot from the consumer's read cursor, independen
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+
 ## Examples
 
 ### ChatUnreadDivider part
 
 Shows ChatUnreadDivider in the ChatThread pattern. Use it when composing that part of ChatThread.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>
@@ -64,8 +68,8 @@ Shows ChatUnreadDivider in the ChatThread pattern. Use it when composing that pa
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

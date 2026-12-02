@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { ListRowGroup } from "@revido-llc/kit";`
+- Import: `import { ListRowGroup } from "@revido/kit";`
 - Live docs: /design/components/list-row-group
 
 Visual group heading above a block of `ListRow`s. Not a RAC section —
@@ -34,11 +34,15 @@ wrap static groups outside selection.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ListView](/design/components/list-view.md) for the complete composition.
+
 ## Examples
 
 ### Grouped
 
 Shows ListRowGroup in the ListView pattern. Use it when composing that part of ListView.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListRowGroup label="In progress" count={3} />
@@ -63,8 +67,8 @@ Shows ListRowGroup in the ListView pattern. Use it when composing that part of L
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `children`
 

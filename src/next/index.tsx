@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { KitProvider } from "../providers/kit-provider";
 
 /**
- * @revido-llc/kit/next — Next.js App Router adapter.
+ * @revido/kit/next — Next.js App Router adapter.
  *
  * Pre-wires Kit links and `href` buttons to `next/navigation`, so Next apps
  * need no router glue. Everything else in the Kit is framework-agnostic.

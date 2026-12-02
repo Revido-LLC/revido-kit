@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { CommandSeparator } from "@revido-llc/kit";`
+- Import: `import { CommandSeparator } from "@revido/kit";`
 - Live docs: /design/components/command-separator
 
 A hairline between groups.
@@ -32,11 +32,15 @@ A hairline between groups.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Command](/design/components/command.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy 1
 
 Shows CommandSeparator in the Command pattern. Use it when composing that part of Command.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
@@ -59,8 +63,8 @@ Shows CommandSeparator in the Command pattern. Use it when composing that part o
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

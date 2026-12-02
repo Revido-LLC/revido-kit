@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarItem } from "@revido-llc/kit";`
+- Import: `import { SidebarItem } from "@revido/kit";`
 - Live docs: /design/components/sidebar-item
 
 One navigation row: icon + label, 32px, tinted when active. In the rail it
@@ -46,11 +46,15 @@ the accessible name. Navigating closes a peeking sidebar.
 | `trailing` | `ReactNode` |  | Non-interactive trailing visual. Give it a label when it conveys information. |
 | `trailingLabel` | `string` |  | Text for the trailing control in the sidebar item; customize it for the surrounding action. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Expanded
 
 Shows SidebarItem in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [active, setActive] = useState("home");
@@ -80,8 +84,8 @@ const [active, setActive] = useState("home");
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`, `badge`, `trailing`
 

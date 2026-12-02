@@ -4,6 +4,12 @@
   "homepage": "/design",
   "items": [
     {
+      "name": "address-fields",
+      "type": "registry:ui",
+      "title": "AddressFields",
+      "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata."
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
@@ -97,7 +103,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
     },
     {
       "name": "calendar",
@@ -217,7 +223,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values."
+      "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection."
     },
     {
       "name": "checkbox-group",
@@ -404,6 +410,12 @@
       "type": "registry:ui",
       "title": "DateRangePicker",
       "description": "Start and end date segments in one field with a range-calendar popover."
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "DescriptionList",
+      "description": "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None."
     },
     {
       "name": "dialog",
@@ -688,6 +700,12 @@
       "description": "Root context for Kit messages, locale, navigation, icons and motion."
     },
     {
+      "name": "kit-theme-scope",
+      "type": "registry:ui",
+      "title": "KitThemeScope",
+      "description": "Apply one Kit theme to a region and the overlays it opens."
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -787,7 +805,7 @@
       "name": "message-mark",
       "type": "registry:ui",
       "title": "MessageMark",
-      "description": "MessageMark is a part of Message."
+      "description": "A quiet assistant mark for Message and TypingIndicator."
     },
     {
       "name": "message-preview",
@@ -865,7 +883,7 @@
       "name": "page-bar",
       "type": "registry:ui",
       "title": "PageBar",
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
     },
     {
       "name": "page-content",
@@ -925,7 +943,7 @@
       "name": "peek",
       "type": "registry:ui",
       "title": "Peek",
-      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset."
+      "description": "Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset."
     },
     {
       "name": "peek-body",

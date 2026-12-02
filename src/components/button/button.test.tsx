@@ -278,3 +278,202 @@ describe("Button disabledReason", () => {
     expect(button).not.toHaveClass("aria-disabled:hover:bg-transparent");
   });
 });
+
+describe("Button pending", () => {
+  it("marks an in-flight action without disabling: busy and aria-disabled, never the disabled attribute", () => {
+    render(<Button pending>Check outcome</Button>);
+    const button = screen.getByRole("button", { name: "Check outcome" });
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).not.toHaveAttribute("disabled");
+    expect(button).toHaveProperty("disabled", false);
+  });
+
+  it("ignores click, Enter and Space, and never submits a form", () => {
+    const onPress = vi.fn();
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    render(<form onSubmit={onSubmit}><Button pending type="submit" onPress={onPress} onClick={onClick}>Check outcome</Button></form>);
+    const button = screen.getByRole("button", { name: "Check outcome" });
+    fireEvent.click(button);
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+    fireEvent.keyDown(button, { key: " " });
+    fireEvent.keyUp(button, { key: " " });
+    expect(onPress).not.toHaveBeenCalled();
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("keeps focus on the pressed button through pending and settle, and presses work again after", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<Button onPress={onPress}>Check outcome</Button>);
+    const button = screen.getByRole("button", { name: "Check outcome" });
+    act(() => button.focus());
+    rerender(<Button pending onPress={onPress}>Checking outcome…</Button>);
+    expect(document.activeElement).toBe(button);
+    expect(screen.getByRole("button", { name: "Checking outcome…" })).toBe(button);
+    rerender(<Button onPress={onPress}>Check outcome</Button>);
+    expect(document.activeElement).toBe(button);
+    expect(button.getAttribute("aria-busy") === null || button.getAttribute("aria-busy") === "false").toBe(true);
+    expect(button).not.toHaveAttribute("aria-disabled");
+    fireEvent.click(button);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets the label be replaced, and the spinner adds no second accessible name", () => {
+    render(<Button pending>Checking outcome…</Button>);
+    const button = screen.getByRole("button");
+    expect(button).toHaveAccessibleName("Checking outcome…");
+    expect(button.querySelector('[data-slot="spinner"]')).not.toBeNull();
+    expect(button.querySelector('[role="status"], [aria-label]')).toBeNull();
+    expect(button.textContent).toBe("Checking outcome…");
+  });
+
+  it("does not overwrite a passed aria-busy while idle, and pending wins over it", () => {
+    const { rerender } = render(<Button aria-busy="false">Go</Button>);
+    expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "false");
+    rerender(<Button aria-busy="false" pending>Go</Button>);
+    expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("does not navigate with an href while pending, and loading still wins", () => {
+    const navigate = vi.fn();
+    const { rerender } = render(<RouterProvider navigate={navigate}><Button href="/next" pending>Go</Button></RouterProvider>);
+    const button = screen.getByRole("button", { name: "Go" });
+    fireEvent.click(button);
+    expect(navigate).not.toHaveBeenCalled();
+    rerender(<Button loading pending>Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+  });
+});
+
+describe("Button reloadDocument", () => {
+  /**
+   * Clicks and reports whether anything cancelled the browser's own navigation before it reached the document.
+   * The listener then cancels it so jsdom does not try to load the page.
+   */
+  function clickAndSeeIfBrowserNavigates(element: HTMLElement) {
+    let reachedDocumentUncancelled = false;
+    const listener = (event: Event) => {
+      reachedDocumentUncancelled = !event.defaultPrevented;
+      event.preventDefault();
+    };
+    document.addEventListener("click", listener);
+    fireEvent.click(element);
+    document.removeEventListener("click", listener);
+    return reachedDocumentUncancelled;
+  }
+
+  it("proves the check: a router link is intercepted and navigates through the router", () => {
+    const navigate = vi.fn();
+    render(<RouterProvider navigate={navigate}><Button href="/settings">Router</Button></RouterProvider>);
+    expect(clickAndSeeIfBrowserNavigates(screen.getByRole("link", { name: "Router" }))).toBe(false);
+    expect(navigate).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders a plain anchor the router never intercepts, so the browser makes the request", () => {
+    const navigate = vi.fn();
+    render(<RouterProvider navigate={navigate}><Button href="/api/xero/connect" reloadDocument>Connect Xero</Button></RouterProvider>);
+    const link = screen.getByRole("link", { name: "Connect Xero" });
+    expect(link.tagName).toBe("A");
+    expect(link).toHaveAttribute("href", "/api/xero/connect");
+    expect(clickAndSeeIfBrowserNavigates(link)).toBe(true);
+    // Enter on a focused link is the browser's own click, which is not cancelled either.
+    act(() => link.focus());
+    fireEvent.keyDown(link, { key: "Enter" });
+    fireEvent.keyUp(link, { key: "Enter" });
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("keeps the variant, size and shape styling and the button slot", () => {
+    render(<Button href="/out" reloadDocument variant="outline" size="sm" shape="control">Export</Button>);
+    const link = screen.getByRole("link", { name: "Export" });
+    expect(link).toHaveAttribute("data-slot", "button");
+    expect(link).toHaveAttribute("data-variant", "outline");
+    expect(link).toHaveAttribute("data-size", "sm");
+    expect(link.className).toBe(buttonVariants({ variant: "outline", size: "sm", shape: "control" }));
+  });
+
+  it("reports presses, shows the pressed state and leaves the click alone", () => {
+    const onPress = vi.fn();
+    render(<Button href="/out" reloadDocument onPress={onPress}>Go</Button>);
+    const link = screen.getByRole("link", { name: "Go" });
+    fireEvent.pointerDown(link, { pointerId: 1, pointerType: "mouse", button: 0, clientX: 1, clientY: 1 });
+    expect(link).toHaveAttribute("data-pressed", "true");
+    fireEvent.pointerUp(link, { pointerId: 1, pointerType: "mouse", button: 0, clientX: 1, clientY: 1 });
+    expect(link).not.toHaveAttribute("data-pressed");
+    expect(clickAndSeeIfBrowserNavigates(link)).toBe(true);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    act(() => link.focus());
+    fireEvent.keyDown(link, { key: "Enter" });
+    expect(link).toHaveAttribute("data-pressed", "true");
+    fireEvent.keyUp(link, { key: "Enter" });
+    expect(link).not.toHaveAttribute("data-pressed");
+  });
+
+  it("is not focusable, clickable or navigable while disabled or loading", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<Button href="/out" reloadDocument disabled onPress={onPress}>Go</Button>);
+    for (const state of [{ disabled: true }, { loading: true }]) {
+      rerender(<Button href="/out" reloadDocument onPress={onPress} {...state}>Go</Button>);
+      const link = screen.getByRole("link", { name: "Go" });
+      expect(link).not.toHaveAttribute("href");
+      expect(link).toHaveAttribute("aria-disabled", "true");
+      expect(link).toHaveAttribute("role", "link");
+      expect(link).not.toHaveAttribute("tabindex");
+      act(() => link.focus());
+      expect(link).not.toHaveFocus();
+      expect(clickAndSeeIfBrowserNavigates(link)).toBe(false);
+      fireEvent.keyDown(link, { key: "Enter" });
+      fireEvent.keyUp(link, { key: "Enter" });
+    }
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it("matches what a router link does when disabled", () => {
+    render(<><Button href="/a" disabled>Router</Button><Button href="/a" reloadDocument disabled>Document</Button></>);
+    const [router, document_] = [screen.getByRole("link", { name: "Router" }), screen.getByRole("link", { name: "Document" })];
+    expect(document_).not.toHaveAttribute("href");
+    for (const name of ["aria-disabled", "role", "tabindex", "data-disabled"]) expect(document_.getAttribute(name)).toBe(router.getAttribute(name));
+  });
+
+  it("opens a new tab safely and tells screen readers", () => {
+    render(<Button href="https://login.xero.com/x" reloadDocument target="_blank">Xero</Button>);
+    const link = screen.getByRole("link", { name: /^Xero\s*\(opens in a new tab\)$/ });
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("keeps the caller's rel tokens next to the required ones, once", () => {
+    render(<Button href="https://x.test" reloadDocument target="_blank" rel="nofollow noopener">Out</Button>);
+    expect(screen.getByRole("link")).toHaveAttribute("rel", "nofollow noopener noreferrer");
+  });
+
+  it("passes rel through and leaves out noopener when the target stays in this tab", () => {
+    render(<Button href="/out" reloadDocument rel="nofollow">Out</Button>);
+    const link = screen.getByRole("link", { name: "Out" });
+    expect(link).toHaveAttribute("rel", "nofollow");
+    expect(link).not.toHaveAttribute("target");
+  });
+
+  it("supports download", () => {
+    render(<Button href="/invoice.pdf" reloadDocument download="invoice.pdf">Download</Button>);
+    expect(screen.getByRole("link", { name: "Download" })).toHaveAttribute("download", "invoice.pdf");
+  });
+
+  it("falls back to a non-navigating button when pending or explained, as a router link does", () => {
+    const { rerender } = render(<Button href="/out" reloadDocument pending>Go</Button>);
+    expect(screen.getByRole("button", { name: "Go" })).not.toHaveAttribute("href");
+    rerender(<Button href="/out" reloadDocument disabled disabledReason="Not yet">Go</Button>);
+    expect(screen.getByRole("button", { name: "Go" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("changes nothing without reloadDocument, and nothing without an href", () => {
+    render(<><Button href="/a" target="_blank" rel="x">Router</Button><Button reloadDocument>Plain</Button></>);
+    const router = screen.getByRole("link", { name: "Router" });
+    expect(router).not.toHaveAttribute("target");
+    expect(router).not.toHaveAttribute("rel");
+    expect(screen.getByRole("button", { name: "Plain" }).tagName).toBe("BUTTON");
+  });
+});

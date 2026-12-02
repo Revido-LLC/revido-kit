@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyField } from "@revido-llc/kit";`
+- Import: `import { PropertyField } from "@revido/kit";`
 - Live docs: /design/components/property-field
 
 Quiet sentence-case label and a record property control, stacked or in a row.
@@ -45,11 +45,13 @@ Use FieldLabel for conventional form labels and headings for whole sections.
 
 Shows stacked label and property icon with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -65,11 +67,13 @@ export default function Example() {
 
 Shows compact row and adornment with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -85,11 +89,13 @@ export default function Example() {
 
 The label's user icon and the selected person's avatar have different roles.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertyField, PropertySelect, personOption } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertySelect, personOption } from "@revido/kit";
 const people = [personOption({ id: "ana", name: "Ana Costa" })];
 export default function Example() {
   const [assignee, setAssignee] = useState<string | null>("ana");
@@ -103,8 +109,10 @@ export default function Example() {
 
 Labels share one bounded column while longer values wrap with their complete text available.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";
+import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido/kit";
 export default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }
 ```
 
@@ -112,8 +120,10 @@ export default function Example() { return <RecordSection title="Tracking" place
 
 Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
+import { Input, PropertyField, PropertyGrid } from "@revido/kit";
 export default function Example() {
   return <PropertyGrid columns={2}>
     <PropertyField label="Reference" htmlFor="reference" span={2} labelAdornment={<span>Optional</span>}>
@@ -127,8 +137,10 @@ export default function Example() {
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { PropertyField, Input } from "@revido-llc/kit";
+import { PropertyField, Input } from "@revido/kit";
 export default function PropertyAnatomy() { return <PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>; }
 ```
 
@@ -146,8 +158,8 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`, `labelAdornment`
 

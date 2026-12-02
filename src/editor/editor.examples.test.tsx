@@ -89,7 +89,7 @@ describe("Editor examples", () => {
     expect(meta.keyboard).toContain("⌥F10 — focus the format bar");
     expect(examples.length).toBeGreaterThanOrEqual(3);
     for (const example of examples)
-      expect(example.code).toContain("@revido-llc/kit/editor");
+      expect(example.code).toContain("@revido/kit/editor");
   });
   it("renders examples without application data and opts into the email toolbar explicitly", () => {
     for (const example of examples) {
@@ -104,14 +104,15 @@ describe("Editor examples", () => {
     for (const example of examples)
       expect(example, example.name).toHaveProperty("layout", "fill");
   });
-  it("demonstrates real document headings, tables and checked tasks", () => {
-    render(examples[0]!.render());
+  it("demonstrates real document headings, tables and checked tasks", async () => {
+    render(exampleNamed("Descriptions and documents").render());
     expect(
       screen.getByRole("heading", { name: "Delivery plan" })
     ).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
-    expect(screen.getAllByRole("checkbox")[0]).toBeChecked();
-    expect(screen.getAllByRole("checkbox")[0]?.closest("li")).toHaveAttribute(
+    const task = await screen.findByRole("checkbox", { name: /Agree on scope/ });
+    expect(task).toBeChecked();
+    expect(task.closest("li")).toHaveAttribute(
       "data-type",
       "taskItem"
     );
@@ -192,21 +193,21 @@ describe("Editor examples", () => {
       (await loadExamples()).some((e) => e.meta.component === "Editor")
     ).toBe(false);
     const docs = await renderAllDocs();
-    expect(docs["docs/editor.md"]).toContain('from "@revido-llc/kit/editor"');
+    expect(docs["docs/editor.md"]).toContain('from "@revido/kit/editor"');
     expect(docs["examples.ts"]).toContain("../editor/editor.examples");
     const registry = JSON.parse(docs["registry.json"]!);
     expect(
       registry.components.find((c: { component: string }) => c.component === "Editor")
     ).toMatchObject({
-      importPath: "@revido-llc/kit/editor",
+      importPath: "@revido/kit/editor",
       playgroundLayout: "fill",
       examples: examples.map((example) => ({ name: example.name, layout: "fill" })),
     });
     expect(docs["llms.txt"]?.split("\n").find((line) => line.startsWith("- [Editor]")))
-      .toContain('from "@revido-llc/kit/editor"');
+      .toContain('from "@revido/kit/editor"');
     const item = JSON.parse(docs["r/editor.json"]!);
-    expect(item.meta.import).toBe('import { Editor } from "@revido-llc/kit/editor";');
-    expect(item.files[0].content).toContain('from "@revido-llc/kit/editor"');
+    expect(item.meta.import).toBe('import { Editor } from "@revido/kit/editor";');
+    expect(item.files[0].content).toContain('from "@revido/kit/editor"');
     expect(
       registry.components
         .find((c: { component: string }) => c.component === "Editor")

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { InlineStatus } from "@revido-llc/kit";`
+- Import: `import { InlineStatus } from "@revido/kit";`
 - Live docs: /design/components/inline-status
 
 Small tone-and-icon text without badge chrome, for Meter captions and rail
@@ -40,6 +40,8 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 
 Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <InlineStatus tone="success">Measurements complete</InlineStatus>
 ```
@@ -47,6 +49,8 @@ Compares the semantic tones of InlineStatus. Use it for measurement coverage and
 ### Meter caption
 
 Shows meter caption with InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Meter label="Planned progress" value={11} size="sm" showHeader={false} details="11% of items complete" trailing={<InlineStatus tone="warning" tooltip="Eight items are missing measurements.">Partial · 8 missing</InlineStatus>} />
@@ -69,8 +73,8 @@ Shows meter caption with InlineStatus. Use it for measurement coverage and quiet
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Callout, Checklist, ChecklistProgress } from "@revido-llc/kit";`
+- Import: `import { Callout, Checklist, ChecklistProgress } from "@revido/kit";`
 - Live docs: /design/components/callout
 
 Inline context, feedback or a recoverable problem within a region.
@@ -58,6 +58,8 @@ when an explicit decision must interrupt the flow.
 
 Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Callout tone="warning" title="Requirements missing">Complete the handoff to continue.</Callout>
 ```
@@ -65,6 +67,8 @@ Compares the semantic tones of Callout. Use it to explain a recoverable issue or
 ### Without title · compact
 
 Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Callout tone="success" density="compact" description="Preview link saved." />
@@ -74,6 +78,8 @@ Shows without title · compact with Callout. Use it to explain a recoverable iss
 
 Shows actions and dismiss with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>
 ```
@@ -81,6 +87,8 @@ Shows actions and dismiss with Callout. Use it to explain a recoverable issue or
 ### Long title in a narrow container
 
 Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />
@@ -90,6 +98,8 @@ Titles wrap rather than truncate. Below the sm container width the actions move 
 
 Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
 ```
@@ -98,6 +108,8 @@ Actions, details toggle and dismiss stay in one group in reading order; below th
 
 A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Callout layout="banner" tone="warning" density="compact" collapsible title="You are viewing the portal as Petra de Vries" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked until you allow them." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back to customers</Button></>} />
 ```
@@ -105,6 +117,8 @@ A one-line page notice: icon, title and summary badge together at the start, act
 ### Transition requirements · collapsed
 
 Shows the collapsed requirement summary for a transition. Use it when a compact callout should preserve access to the full checklist.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={false} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>
@@ -116,6 +130,8 @@ Shows the collapsed requirement summary for a transition. Use it when a compact 
 
 Shows the full requirements checklist for a transition. Use it when reviewers need to inspect each missing or completed item.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={true} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>
   <Checklist items={requirements} grouped />
@@ -126,6 +142,8 @@ Shows the full requirements checklist for a transition. Use it when reviewers ne
 
 Render requirement states from JSON data; use href for an editing destination.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />
 ```
@@ -133,6 +151,8 @@ Render requirement states from JSON data; use href for an editing destination.
 ### Literal progress
 
 Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChecklistProgress done={2} total={3} />
@@ -158,8 +178,8 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `description`, `actions`, `summary`, `children`
 

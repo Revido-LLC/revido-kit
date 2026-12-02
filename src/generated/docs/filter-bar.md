@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido-llc/kit";`
+- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido/kit";`
 - Live docs: /design/components/filter-bar
 
 Linear-style filtering for lists and boards: **Filter** opens a searchable
@@ -54,6 +54,8 @@ search (SearchField).
 
 The full pattern on live data. Applied filters show as chips under the bar; a changed sort or display turns its button cobalt; Reset view appears once anything differs from the defaults.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Toolbar aria-label="View controls">
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
@@ -69,6 +71,8 @@ The full pattern on live data. Applied filters show as chips under the bar; a ch
 
 Plain outlined buttons and no chip row: the default view.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FilterButton fields={fields} value={{}} onChange={setFilters} />
 ```
@@ -76,6 +80,8 @@ Plain outlined buttons and no chip row: the default view.
 ### Inline bar
 
 Trigger + chips on one wrapping row. The second bar is disabled while a request is pending; open pickers and free-value controls receive the same disabled state.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />
@@ -86,6 +92,8 @@ Trigger + chips on one wrapping row. The second bar is disabled while a request 
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
 ```
@@ -94,6 +102,8 @@ Static component anatomy; bind events in the consuming app.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
 ```
@@ -101,6 +111,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal anatomy 3
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
@@ -124,8 +136,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -220,7 +232,8 @@ Static component anatomy; bind events in the consuming app.
                             "trash-2",
                             "user",
                             "users",
-                            "x"
+                            "x",
+                            "revido-assistant"
                           ]
                         },
                         "tone": {

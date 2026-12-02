@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordList } from "@revido-llc/kit";`
+- Import: `import { RecordList } from "@revido/kit";`
 - Live docs: /design/components/record-list
 
 Reply surface: ordered mixed records, final-size loading rows, retry, and in-place expansion.
@@ -34,11 +34,15 @@ Reply surface: ordered mixed records, final-size loading rows, retry, and in-pla
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Handle open from the record list; provide it when the application needs to respond to that interaction. |
 | `results` | `RecordResult[]` |  | Preloaded results in the same order as refs. When omitted, RecordProvider loads them. |
 
+See [RecordRow](/design/components/record-row.md) for the complete composition.
+
 ## Examples
 
 ### Loaded list
 
 Shows RecordList in the RecordRow pattern. Use it when composing that part of RecordRow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordList refs={refs} results={results} />
@@ -61,8 +65,8 @@ Shows RecordList in the RecordRow pattern. Use it when composing that part of Re
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -206,7 +210,8 @@ Shows RecordList in the RecordRow pattern. Use it when composing that part of Re
                               "trash-2",
                               "user",
                               "users",
-                              "x"
+                              "x",
+                              "revido-assistant"
                             ]
                           }
                         },

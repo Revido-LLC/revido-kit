@@ -11,6 +11,9 @@ export const controlHeight = {
   compact: "h-control-height-sm",
 } as const;
 
+/** Default Kit icons take the action's current label color. Semantic tones stay explicit. */
+export const actionIconColor = "[&_[data-slot=icon][data-tone=default]]:text-inherit";
+
 export const controlIconSize = {
   sm: "[&_svg:not([class*='size-'])]:size-(--size-step-3-5)",
   md: "[&_svg:not([class*='size-'])]:size-(--size-step-4)",

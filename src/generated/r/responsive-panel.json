@@ -5,7 +5,7 @@
   "title": "ResponsivePanel",
   "description": "An inline detail or composer panel that becomes a focus-contained phone dialog.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "sheet",
@@ -15,13 +15,13 @@
     {
       "path": "components/responsive-panel.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/responsive-panel\nimport { ResponsivePanel } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/responsive-panel\nimport { ResponsivePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "beta",
     "docs": "/design/components/responsive-panel",
-    "import": "import { ResponsivePanel } from \"@revido-llc/kit\";"
+    "import": "import { ResponsivePanel } from \"@revido/kit\";"
   }
 }

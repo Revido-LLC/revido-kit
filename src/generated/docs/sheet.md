@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido-llc/kit";`
+- Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido/kit";`
 - Live docs: /design/components/sheet
 
 ## When to use
@@ -48,6 +48,8 @@
 
 The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
@@ -59,6 +61,8 @@ The bottom sheet stops at 95vh; a grabber requests close, and the footer remains
 ### Form drawer
 
 Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
@@ -81,6 +85,8 @@ Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling bo
 
 Right is the default; bottom suits mobile-first flows.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Filters</Button>
@@ -91,6 +97,8 @@ Right is the default; bottom suits mobile-first flows.
 ### Edit record
 
 Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
@@ -112,6 +120,8 @@ Shows edit record with Sheet. Use it for record details or edits next to the lis
 ### Non-modal (peek)
 
 modal={false}: no backdrop, the page stays usable; Escape inside closes it.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label="Peek">…</Sheet>
@@ -137,8 +147,8 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

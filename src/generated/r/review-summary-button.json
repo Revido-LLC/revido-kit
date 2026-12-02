@@ -5,7 +5,7 @@
   "title": "ReviewSummaryButton",
   "description": "Multiline prepared content opener.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "message-preview",
@@ -15,13 +15,13 @@
     {
       "path": "components/review-summary-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/review-summary-button\nimport { ReviewSummaryButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/review-summary-button\nimport { ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/review-summary-button",
-    "import": "import { ReviewSummaryButton } from \"@revido-llc/kit\";"
+    "import": "import { ReviewSummaryButton } from \"@revido/kit\";"
   }
 }

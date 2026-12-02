@@ -1,4 +1,92 @@
-# @revido-llc/kit
+# @revido/kit
+
+## 0.15.1
+
+### Patch Changes
+
+- fe23ffc: TimelineItem: align the time to the start of the item column instead of stretching it full width (it showed centred under the text).
+
+## 0.15.0
+
+### Minor Changes
+
+- 3b37b69: Add `reloadDocument` to `Button`. With `href` it renders a plain `<a href>` that the Kit router never intercepts, for targets that must be a real page load: an API route that sets a cookie and redirects to another site, a file download or a sign-out. It keeps every variant and size; `loading` or `disabled` leave it without an `href` and out of the tab order, as a router link is. New `target`, `rel` and `download` props apply to it; `target="_blank"` adds `rel="noopener noreferrer"` and a screen-reader note that it opens in a new tab (the existing `(opens in a new tab)` message).
+
+  Add `DescriptionList`, a read-only semantic `<dl>` of terms and details for settings and summary cards. One column in a narrow container and two from the container's `md` width; long values wrap, and empty details show a dash that screen readers announce as `None`. Use `PropertyGrid` for editable record properties and `StatGroup` for headline numbers.
+
+### Patch Changes
+
+- 4038252: Keep keyboard focus on reachable controls when a record opens in a partial-width Peek. Controls that would scroll behind the Peek or are clipped near its inset stay out of the tab order until they can be reached.
+
+## 0.14.1
+
+### Patch Changes
+
+- Publish Revido Kit as `@revido/kit` with the same components and entry points. The former name remains available for existing installs.
+
+## 0.14.0
+
+### Minor Changes
+
+- 8a11c38: Open the address country picker on focus, show country flags, and accept a host-provided `suggestedCountry` for an untouched address. Improve checkbox outlines, compact the calendar's month and year pickers, give ModelPicker more room, and keep `EditableTitle` aligned in both states with its `align` prop.
+
+  Add control-shaped buttons and the Revido assistant glyph. Match reference chips to the surrounding editor text and support optional read-only reference popovers through `ReferenceSource.renderPreview`.
+
+  Ship the actual component previews for DateRangePicker, FieldDescription, FieldError, and the editor parts. The Kit catalog, packaged preview, and generated documentation use the designated examples for those exports.
+
+  Ship runnable, type-checked recipes for the updated controls. A component part without a dedicated preview links to its parent composition. Use EditableTitle’s `commitMode="blur"` to commit a draft on Enter or blur and discard it on Escape. Apply a portable theme snapshot to a page and its overlays with `createKitThemeSnapshot` and `KitThemeScope`.
+
+  Use the Kit checkbox for task items in the editor and read-only documents.
+
+  Match default Kit icons to their Button and Link labels in every variant. Explicit semantic icon tones stay available.
+
+- 8a11c38: Let an embedded PageBar set its heading level so the surrounding page keeps its heading structure and banner landmark.
+- 8a11c38: Allow Link to omit its animated underline for wordmarks and navigation while keeping keyboard focus visible.
+- 8a11c38: Add portable theme snapshots and a themed overlay scope for embedded previews and exported apps. Improve the address, date range, editable title, and rich-text editor examples, including consistent task-list checkboxes and reference popovers.
+
+### Patch Changes
+
+- 8a11c38: Keep dialogs, including command palettes, centered and at their configured width when their content is short or changes.
+- 8a11c38: Focus the Command search field without scrolling the underlying page when Spotlight opens.
+- 8a11c38: Keep the selected label in a controlled ComboBox with searchable aliases when its options close. AddressFields keeps the new country name and flag visible after selection.
+
+## 0.13.1
+
+### Patch Changes
+
+- d55d50d: Fix Peek focus containment making overlays above it unusable. With a part-width Peek open, a Dialog, AlertDialog, popover, menu, listbox, tooltip or toast opened from inside it (usually portaled to `<body>`, outside the Peek) had its controls made `inert` because their centre lay under the Peek, so confirmations could not be clicked.
+
+  Containment now never makes inert, and never wraps Tab out of, anything in an overlay layered above the Peek: Kit and React Aria overlay markers (`role="dialog"`/`"alertdialog"`, `aria-modal`, `data-react-aria-top-layer`, Kit dialog/sheet overlays, floating Kit layers, tooltips, toasts) and any root added to `<body>` after the Peek opened. While such an overlay is open, focus belongs to it and Peek's Tab wrapping does not act; when it closes, focus returns to the control in the Peek that opened it.
+
+## 0.13.0
+
+### Minor Changes
+
+- 6403447: `Button` gains `pending` for an in-flight action that must keep keyboard focus. It sets `aria-busy="true"` and `aria-disabled="true"` without the `disabled` attribute, ignores click, Enter and Space (and never submits a form or navigates an `href`), shows a decorative spinner before the label, and lets you replace the label while it runs (for example "Checking outcome…"). `loading` still disables natively and keeps its width; it and `disabled` win over `pending`. A passed `aria-busy` is no longer overwritten when `loading` is off. Use `pending` when the person just pressed the button from the keyboard, `loading` when the whole screen is blocked.
+
+  `ConversationOutline` lines were 1.40:1 (light) and 1.47:1 (dark) at rest against the page surface. They now use the new `border-graphic` colour token for meaning-bearing graphics with no text (outline ticks, markers): 3.84:1 light and 3.22:1 dark on the page surface, at least 3:1 on the canvas surface too, and a contrast test guards both. The current line stays stronger (5.04:1 light, 3.73:1 dark, and wider). `--border-graphic` / `bg-border-graphic` / `border-border-graphic` are available to apps.
+
+- a4fddca: Peek now contains focus. Tab and Shift+Tab no longer reach page controls hidden under it, at any width, and Escape or the close button return focus to the element that opened it.
+
+  - **Partial-width Peek (the default).** Page controls whose centre lies under the Peek become `inert` (and are released as soon as the Peek, the viewport or the page scroll moves them out from under it). The visible rest of the page stays usable, so Peek keeps its "look at a record beside the list" job. Tab from the Peek's last control goes to the opener (else the first reachable page control); Shift+Tab from its first control goes to the last reachable page control; Tab and Shift+Tab at the edges of the page wrap into the Peek, so focus never falls to BODY.
+  - **Full-width Peek (width within 2 px of the viewport, e.g. 375 px phones or `expanded` without a shell inset).** Modal: `aria-modal="true"`, every other child of `<body>` is `inert`, and Tab/Shift+Tab wrap between the first and last control.
+  - **Why this approach for partial width.** We considered making every Peek modal, and reflowing the page. A modal Peek would break the non-modal contract that list-plus-record screens rely on, and Kit cannot reflow an application's layout. Making only the covered region inert keeps that contract and still removes the keyboard trap, and the same rule (inert what is under the Peek) covers every width in between.
+  - **Resize handle.** It is removed from the tab order (not rendered) when the Peek is full width. When present it is the Peek's first tab stop and now exposes `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-controls` next to `role="separator"` / `aria-orientation`; Left/Right arrows still resize.
+  - Page controls added while a partial Peek is open are re-checked; new children of `<body>` added while a full-width Peek is open are not made inert (portal your own overlay inside the Peek).
+
+  No prop changes. Adds the internal `getTabbables` helper and an end-to-end focus suite (`e2e/peek-focus.spec.ts`).
+
+## 0.12.0
+
+### Minor Changes
+
+- aac015b: `AddressFields` is customizable for any app, without restyling. New props (all optional; 0.11.0 props behave as before): `addressLines` (1, 2 or 3 street lines, with a new `addressLine3` value field and `Address line 3` label; `addressLine2` stays a shorthand), `fields` (per-field rules: `maxLength` sets the input limit and fails validation with the new `tooLong` issue carrying `maxLength`, `required` overrides the country, `hidden` drops a field), `optionalFields="hide"`, `stateValue` (`key` default, `isoCode` or `name` stored in `value.state`), `stateList={false}` (free-text state, no list check), `countryPosition` (`start`, `end`, `none` with a hidden form input) and `leading` / `trailing` / `before` / `after` slots for app content around and between the rows. The same options are on `AddressFormatOptions`, so `addressFormatFor`, `validateAddress`, `changeAddressCountry` and `formatAddressLines` in `@revido/kit/address` follow one shared table on the server. New helpers `normalizeAddress` and `subdivisionValue`; new types `AddressFieldRule`, `AddressFieldRules`, `AddressStateValue`, `AddressFieldsInserts`. New catalog messages `Address line 3` and `Use at most {maxLength} characters.` (Dutch in `addressMessagesNl`). `AddressFormat` gains `stateValue`; `AddressFieldSpec` gains `maxLength`; `AddressIssue.reason` gains `tooLong`.
+
+## 0.11.0
+
+### Minor Changes
+
+- 62e78c6: Add `AddressFields`: a postal address form that follows the selected country (fields, rows and order, required parts, labels, postcode pattern with a real example as placeholder, a state/province list where the country has one, and a separate house number and addition in NL, BE, DE …). Controlled `value`/`onChange` with a plain `AddressValue`, per-field `errors`, built-in errors after blur or submit, `countries`/`preferredCountries`, `houseNumber`, `addressLine2`, `name`, `autoCompleteSection`, `size` and `variant`. Labels and errors are catalog messages; `addressMessagesNl` is the Dutch catalog. Add the server-safe `@revido/kit/address` entry (`addressFormatFor`, `validatePostcode`, `validateAddress`, `normalizePostcode`, `findSubdivision`, `changeAddressCountry`, `formatAddressLines`, `getAddressCountries`, `isAddressCountry`), also exported from the package root. The data is a trimmed, offline snapshot of Google's address metadata (CC BY 4.0, attributed in THIRD_PARTY_NOTICES.md); no new dependency.
 
 ## 0.10.3
 
@@ -23,7 +111,7 @@
 ### Minor Changes
 
 - a4899ed: Add `OneTimeCodeField`: a segmented one-time-code input for 2FA / TOTP and verification codes. One box per digit (`length`, default 6), optional `groupSize` for the grouped `123 456` look, digits only (`inputMode="numeric"`, `autoComplete="one-time-code"`). Typing advances, Backspace on an empty box goes back, arrow keys move, and pasting or autofilling a full code into any box fills every box. `onComplete(code)` fires when the last box is filled. Supports `value` / `defaultValue` / `onChange`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired`, `autoFocus`, `name` (one hidden input with the whole code) and `size` (`sm` / `md` / `lg`). Box names come from the new `Digit {index} of {count}` message.
-- 0fc610e: Add `PhoneField`: a searchable country code picker plus a national number input that formats as you type, with an E.164 value, paste detection for international numbers, built-in validation and translatable errors. Add the server-safe `@revido-llc/kit/phone` entry (`parsePhoneNumber`, `isValidPhoneNumber`, `getPhoneCountries`, `getPhoneCallingCode`, `isPhoneCountryCode`), also exported from the package root. New dependency: `libphonenumber-js` (full metadata).
+- 0fc610e: Add `PhoneField`: a searchable country code picker plus a national number input that formats as you type, with an E.164 value, paste detection for international numbers, built-in validation and translatable errors. Add the server-safe `@revido/kit/phone` entry (`parsePhoneNumber`, `isValidPhoneNumber`, `getPhoneCountries`, `getPhoneCallingCode`, `isPhoneCountryCode`), also exported from the package root. New dependency: `libphonenumber-js` (full metadata).
 
 ## 0.9.0
 
@@ -137,7 +225,7 @@
 
 ### Minor Changes
 
-- 98800a1: Add the `revido-kit/no-kit-restyle` ESLint rule, which reports classes passed through `className` to Kit components that override colour, type, spacing, size or shape (placement classes stay allowed) and suggests the matching prop. `kitEslint()` enables it as a warning by default; set `restyle` to `"warn"`, `"error"` or `"off"`, list migrated components in `strictRestyle` to make them always error (even when `restyle` is `"off"`, via `revido-kit/no-kit-restyle-strict`), and add re-export shims to `kitImportSources` (they are matched alongside `@revido-llc/kit` and `@revido-llc/kit/next`; an entry ending in `*` is a prefix match). The classifier is exported from `@revido-llc/kit/eslint/restyle`. Apps should enable it, start with warnings, and move components to `strictRestyle` as they are cleaned up. When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
+- 98800a1: Add the `revido-kit/no-kit-restyle` ESLint rule, which reports classes passed through `className` to Kit components that override colour, type, spacing, size or shape (placement classes stay allowed) and suggests the matching prop. `kitEslint()` enables it as a warning by default; set `restyle` to `"warn"`, `"error"` or `"off"`, list migrated components in `strictRestyle` to make them always error (even when `restyle` is `"off"`, via `revido-kit/no-kit-restyle-strict`), and add re-export shims to `kitImportSources` (they are matched alongside `@revido/kit` and `@revido/kit/next`; an entry ending in `*` is a prefix match). The classifier is exported from `@revido/kit/eslint/restyle`. Apps should enable it, start with warnings, and move components to `strictRestyle` as they are cleaned up. When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
 
   Add the props the rule points to: `Card` `padding="none" | "sm" | "md" | "lg"`, `Label` `tone="default" | "muted"` and `size="sm" | "md"`, `Button` `variant="quiet"`, and `Input` `size="md" | "compact"`. Kit examples and copyable snippets now follow the rule; the chat "Mixed thread" composer uses the standard bordered `Input` and record-drawer list rows use `ListRowButton`.
 
@@ -350,7 +438,7 @@
 
 ## 0.1.0
 
-First published release on GitHub Packages (`@revido-llc/kit`, restricted). Everything the ERP and client apps need: tokens and themes, React Aria components, record drawer and editor, the `/manifest`, `/agent` and `/compose` entries, and the `/design` hub data.
+First published release on GitHub Packages (`@revido/kit`, restricted). Everything the ERP and client apps need: tokens and themes, React Aria components, record drawer and editor, the `/manifest`, `/agent` and `/compose` entries, and the `/design` hub data.
 
 - Pattern consolidation for the ERP (PR 4): controlled `DataTable` (`renderGroupHeader`, `renderRowDetails`, `rowDataAttributes`, footer cells, stable namespaced keys), `CursorPagination`, four `Skeleton` presets, responsive `DatePicker`/`DateRangePicker` with `parseDateTime`, stored colors on `IconTile`/`Card`, pending and confirm-disabled states on `AlertDialog`, `FilterBar` `isDisabled`, `Dialog` `layer="lightbox"`, and accessible title tooltips in `PageBar`.
 - `Dialog` scales in on the shared `dialog` spring (reduced motion: opacity only) and shares open/close state handling with `Sheet`.

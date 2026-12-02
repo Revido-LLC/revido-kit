@@ -5,7 +5,7 @@
   "title": "ChatComposerShell",
   "description": "Sticky, safe-area-aware composer layout.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "avatar",
@@ -18,13 +18,13 @@
     {
       "path": "components/chat-composer-shell.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-composer-shell\nimport { ChatComposerShell, ChatReplyPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/chat-composer-shell\nimport { ChatComposerShell, ChatReplyPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
     "docs": "/design/components/chat-composer-shell",
-    "import": "import { ChatComposerShell } from \"@revido-llc/kit\";"
+    "import": "import { ChatComposerShell } from \"@revido/kit\";"
   }
 }

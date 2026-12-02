@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { DataTable, createDataTableColumnHelper } from "@revido-llc/kit";`
+- Import: `import { DataTable, createDataTableColumnHelper } from "@revido/kit";`
 - Live docs: /design/components/data-table
 
 ## When to use
@@ -74,6 +74,8 @@
 
 JSON-safe accessor keys and scalar rows; use a helper for application renderers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />
 ```
@@ -81,6 +83,8 @@ JSON-safe accessor keys and scalar rows; use a helper for application renderers.
 ### Sortable + paginated
 
 Click a header to sort; page through rows.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const helper = createDataTableColumnHelper<Person>();
@@ -95,6 +99,8 @@ const columns = helper.columns([
 
 Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
@@ -102,6 +108,8 @@ Shows selectable with DataTable. Use it for admin lists, reports and dense tabul
 ### Sticky totals, row presses and loading
 
 Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DataTable aria-label="Entries" data={entries} columns={columns} maxHeight="20rem" stickyFirstColumn hidePagination
@@ -114,6 +122,8 @@ Names, headers and the totals row stay visible while scrolling; the amount colum
 ### URL-controlled rows
 
 Manual transforms preserve server results. Update sort/order/page/pageSize in one URL replacement, retaining unrelated parameters. Inspect opens full-width details; group labels and expansion state belong to the app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // searchParams and replaceUrl come from the consuming app's router.
@@ -140,6 +150,8 @@ function updateUrl(patch) {
 ### Links and bold in cells
 
 Model- or user-written cell text with links and bold, rendered safely with InlineRichText.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
@@ -177,8 +189,8 @@ const columns = helper.columns([
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `emptyState`
 

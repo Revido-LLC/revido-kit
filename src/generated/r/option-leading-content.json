@@ -5,7 +5,7 @@
   "title": "OptionLeadingContent",
   "description": "The same decorative 16px leading box in lists, selected values and chips.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "select",
@@ -21,13 +21,13 @@
     {
       "path": "components/option-leading-content.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/option-leading-content\nimport { type OptionLeadingContent, OptionItemContent, PriorityIcon, PropertySelect } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Ada\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/option-leading-content\nimport { type OptionLeadingContent, OptionItemContent, PriorityIcon, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Ada\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/option-leading-content",
-    "import": "import { type OptionLeadingContent } from \"@revido-llc/kit\";"
+    "import": "import { type OptionLeadingContent } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
   "title": "EditorComposer",
   "description": "Roomy conversation input with persisted resize, attachments and toolbar slots.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "popover",
@@ -20,13 +20,13 @@
     {
       "path": "components/editor-composer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor-composer\nimport { EditorComposer } from \"@revido-llc/kit/editor\";\nimport { Conversation, ConversationEmpty } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Conversation footer={<EditorComposer aria-label=\"Ask Rev\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { EditorComposer, type EditorHandle, type ReferenceSource } from \"@revido/kit/editor\";\n\nconst people = [{ id: \"ana\", label: \"Ana Torres\" }, { id: \"marco\", label: \"Marco Silva\" }];\nconst sources: ReferenceSource[] = [{\n  id: \"user\",\n  label: \"People\",\n  search: async (query, { signal }) => {\n    signal.throwIfAborted();\n    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));\n  },\n}];\n\nexport default function ProjectComment() {\n  const editor = useRef<EditorHandle>(null);\n  const [sent, setSent] = useState(\"\");\n  const send = () => setSent(editor.current?.getText().trim() ?? \"\");\n  return (\n    <div className=\"flex w-full max-w-(--size-step-160) flex-col gap-3\">\n      <EditorComposer ref={editor} aria-label=\"Project comment\"\n        placeholder=\"Write a comment. Type @ to mention someone.\" sources={sources}\n        submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />\n      {sent && <p role=\"status\" className=\"text-body text-foreground-secondary\">Sent in this demo. {sent}</p>}\n    </div>\n  );\n}"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
     "docs": "/design/components/editor-composer",
-    "import": "import { EditorComposer } from \"@revido-llc/kit/editor\";"
+    "import": "import { EditorComposer } from \"@revido/kit/editor\";"
   }
 }

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Kbd, KbdGroup } from "@revido-llc/kit";`
+- Import: `import { Kbd, KbdGroup } from "@revido/kit";`
 - Live docs: /design/components/kbd
 
 A single keycap (`<kbd>`): 11px medium text on a sunken, bordered chip.
@@ -39,6 +39,8 @@ KbdGroup with `shortcut="mod+k"` (platform-aware). Not for code — use
 
 `mod` is ⌘ on mac and Ctrl elsewhere.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KbdGroup shortcut="mod+k" />
 ```
@@ -47,6 +49,8 @@ KbdGroup with `shortcut="mod+k"` (platform-aware). Not for code — use
 
 Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Kbd>J</Kbd> <Kbd>K</Kbd>
 ```
@@ -54,6 +58,8 @@ Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command
 ### In a menu item
 
 Shows in a menu item with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span>Search</span>
@@ -74,8 +80,8 @@ Shows in a menu item with Kbd. Use it for shortcuts in tooltips, menus, the comm
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

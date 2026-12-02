@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertySelect } from "@revido-llc/kit";`
+- Import: `import { PropertySelect } from "@revido/kit";`
 - Live docs: /design/components/property-select
 
 Bordered, optically centred 28px property chip for a record's status, priority or assignee.
@@ -75,12 +75,14 @@ and tooltip; open options keep their usual labels and selection behavior.
 
 Every workflow category, including blocked. The selected chip and list share their status glyph. API spelling for Canceled is cancelled.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { CircleDashed } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -112,12 +114,14 @@ export default function Example() {
 
 No priority, low, medium, high and urgent use the shared priority glyph family.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { Flag } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "none", label: "No priority", leading: {"kind":"priority","level":"none"} },
@@ -147,12 +151,14 @@ export default function Example() {
 
 People use circular avatars, optional src images and initials fallback. Unassigned clears to null with a neutral minus.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
@@ -180,12 +186,14 @@ export default function Example() {
 
 Multiple token-coloured labels; the first swatch and label stay visible with +2 overflow. Keep picking until Escape or outside click.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { Tags } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "design", label: "Design", leading: {"kind":"color","color":"var(--primary)"} },
@@ -214,12 +222,14 @@ export default function Example() {
 
 Use leading kind icon with Lucide glyphs and semantic tones. Danger is the red intent.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { Sparkles, Bug, CheckSquare2, Wrench } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "feature", label: "Feature", leading: { kind: "icon", icon: <Icon as={Sparkles} tone="primary" />, tone: "primary" } },
@@ -248,12 +258,14 @@ export default function Example() {
 
 Company avatars use rounded squares via shape company, with optional src and a name fallback.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { FolderKanban } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "revido", label: "Revido", leading: {"kind":"avatar","name":"Revido","shape":"company"} },
@@ -280,12 +292,14 @@ export default function Example() {
 
 Calendar is the empty property's icon. Selected predefined date text has no option leading. Use DatePicker for calendar input.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { Calendar } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "today", label: "Today" },
@@ -313,12 +327,14 @@ export default function Example() {
 
 With no value and allowNone off, show the property icon plus placeholder. Pick a person to replace it with their avatar.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
@@ -346,12 +362,14 @@ export default function Example() {
 
 A disabled property remains focusable; hover or focus reveals the tooltip and accessible explanation.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { CircleDashed } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -383,12 +401,14 @@ export default function Example() {
 
 Search is always enabled for people, including small lists. Names and aliases filter while avatars remain visible.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "choice-1", label: "Teammate 1", leading: {"kind":"avatar","name":"Teammate 1"} },
@@ -433,12 +453,14 @@ export default function Example() {
 
 Each row has a fixed wrapping label column and a value chip aligned to the left. Use label icons throughout a group or omit them throughout.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { CircleDashed, Flag, UserPlus, Tags, Sparkles, Calendar, Bug, CheckSquare2, Wrench } from "lucide-react";
-import { Icon, PropertySelect, PropertyGrid, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, PropertyGrid, type PropertyOption } from "@revido/kit";
 
 const statusOptions: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -551,12 +573,14 @@ export default function RecordProperties() {
 
 Status, priority, assignee, multiple labels and due date compose the property bar used in RecordDrawer.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { CircleDashed, Flag, UserPlus, Tags, Calendar } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const statusOptions: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -653,9 +677,11 @@ export default function RecordProperties() {
 
 A controlled property value; bind persistence in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { useState } from "react";
-import { PropertySelect } from "@revido-llc/kit";
+import { PropertySelect } from "@revido/kit";
 export default function PropertyAnatomy() {
   const [value, setValue] = useState<string | null>("todo");
   return <PropertySelect label="Status" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} value={value} onChange={setValue} />;
@@ -666,10 +692,12 @@ export default function PropertyAnatomy() {
 
 Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
-import { PropertySelect, personOption, type OptionSection } from "@revido-llc/kit";
+import { PropertySelect, personOption, type OptionSection } from "@revido/kit";
 const options: OptionSection[] = [
   { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" })] },
   { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" })] },
@@ -684,12 +712,14 @@ export default function Example() {
 
 Always-visible status, priority and person controls in a work row. Closed triggers omit labels and chevrons; open pickers retain their full option content.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 
 import { useState } from "react";
 import { CircleDashed, Flag, UserPlus } from "lucide-react";
-import { Icon, PropertySelect, type PropertyOption } from "@revido-llc/kit";
+import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const statusOptions: PropertyOption[] = [
   { id: "backlog", label: "Backlog", leading: {"kind":"status","category":"backlog"} },
@@ -749,8 +779,8 @@ export default function CompactControls() {
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`
 
@@ -988,7 +1018,8 @@ export default function CompactControls() {
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "shared9": {

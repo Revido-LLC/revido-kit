@@ -5,7 +5,7 @@ trigger (a Kit `Button` or any React Aria pressable).
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogTrigger } from "@revido-llc/kit";`
+- Import: `import { DialogTrigger } from "@revido/kit";`
 - Live docs: /design/components/dialog-trigger
 
 Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
@@ -31,11 +31,15 @@ pass `isOpen`/`onOpenChange` to control it.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
+See [Dialog](/design/components/dialog.md) for the complete composition.
+
 ## Examples
 
 ### Destructive
 
 Shows DialogTrigger in the Dialog pattern. Use it when composing that part of Dialog.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
@@ -69,8 +73,8 @@ Shows DialogTrigger in the Dialog pattern. Use it when composing that part of Di
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

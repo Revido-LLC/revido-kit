@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatGroup } from "@revido-llc/kit";`
+- Import: `import { StatGroup } from "@revido/kit";`
 - Live docs: /design/components/stat-group
 
 Compact metrics for a drawer or record summary. The default tiles put values
@@ -46,6 +46,8 @@ use PropertyGrid for prose properties.
 
 Muted labels and values share the drawer's property track; null values use the empty tone.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} />
 ```
@@ -53,6 +55,8 @@ Muted labels and values share the drawer's property track; null values use the e
 ### Tracking strip
 
 Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />
@@ -62,6 +66,8 @@ Shows tracking strip with StatGroup. Use it for record rails and compact trackin
 
 Shows empty and editable with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: null }, { label: "Recorded", value: <Button variant="ghost" size="xs" onPress={editActual}>0 SP</Button> }]} />
 ```
@@ -69,6 +75,8 @@ Shows empty and editable with StatGroup. Use it for record rails and compact tra
 ### Tracking rail states
 
 A local fixture for pointer and keyboard checks; edits only affect this example.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "7 SP" }, { label: "Completed", value: "7 SP" }]} />
@@ -78,6 +86,8 @@ A local fixture for pointer and keyboard checks; edits only affect this example.
 
 Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />
 ```
@@ -85,6 +95,8 @@ Too narrow for one row, the tiles pair up two per row; labels wrap and values st
 ### Drawer summary
 
 Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatGroup items={[
@@ -112,8 +124,8 @@ Four numbers in a drawer: one row when the drawer is wide enough, two per row wh
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Feedback
-- Import: `import { WorkSteps } from "@revido-llc/kit";`
+- Import: `import { WorkSteps } from "@revido/kit";`
 - Live docs: /design/components/work-steps
 
 Ordered work steps for an assistant reply. Use while work is running to show
@@ -47,6 +47,8 @@ For an unreported wait use TypingIndicator; for long record history use Timeline
 
 The latest active step and elapsed time appear above the ordered list.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <WorkSteps state="running" steps={steps} startedAt={Date.now() - 4000} />
 ```
@@ -54,6 +56,8 @@ The latest active step and elapsed time appear above the ordered list.
 ### Finished
 
 A compact summary expands to the completed steps.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <WorkSteps state="finished" steps={steps} durationMs={6400} />
@@ -63,6 +67,8 @@ A compact summary expands to the completed steps.
 
 The summary calls out steps that could not be completed.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <WorkSteps state="finished" steps={steps} durationMs={6400} defaultOpen />
 ```
@@ -70,6 +76,8 @@ The summary calls out steps that could not be completed.
 ### Thinking
 
 Before the first step, the status line shows a short waiting label.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <WorkSteps state="running" steps={[]} />
@@ -92,8 +100,8 @@ Before the first step, the status line shows a short waiting label.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

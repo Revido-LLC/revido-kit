@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { WorkItemKanbanCard } from "@revido-llc/kit";`
+- Import: `import { WorkItemKanbanCard } from "@revido/kit";`
 - Live docs: /design/components/work-item-kanban-card
 
 The standard work-item card: id + menu, title, priority + tags, client, SP, avatar.
@@ -46,11 +46,15 @@ The standard work-item card: id + menu, title, priority + tags, client, SP, avat
 | `variant` | `"default" \| "interactive"` |  | Surface interaction treatment; use interactive when the card contains or opens a link or button. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+
 ## Examples
 
 ### Workflow board
 
 Shows WorkItemKanbanCard in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Page bleed fill>
@@ -81,8 +85,8 @@ Shows WorkItemKanbanCard in the KanbanBoard pattern. Use it when composing that 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `displayId`, `menu`, `title`, `priority`, `tags`, `children`, `client`, `points`, `assignee`
 

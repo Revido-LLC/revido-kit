@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { CommandDialog } from "@revido-llc/kit";`
+- Import: `import { CommandDialog } from "@revido/kit";`
 - Live docs: /design/components/command-dialog
 
 The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
@@ -40,11 +40,15 @@ it opens.
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the command dialog; use it to synchronize controlled state. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Command](/design/components/command.md) for the complete composition.
+
 ## Examples
 
 ### Palette dialog
 
 Shows CommandDialog in the Command pattern. Use it when composing that part of Command.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [open, setOpen] = useState(false);
@@ -81,8 +85,8 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

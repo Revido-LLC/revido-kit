@@ -2,6 +2,7 @@
 
 `agent-actionable` requires a declared agent action and target adapter, documented Kit props and examples, keyboard guidance, supported required props, and a valid candidate tree. `composable` entries can be placed in a tree but have no declared agent action. `documented` entries need an app binding or another representable example before composition.
 
+- **AddressFields — documented:** No valid candidate tree: Prop onChange is not settable; use component events/actions.; Example requires local variables, functions or state.; Prop value is not a literal or binding.; Prop messages is not a literal or binding.
 - **AlertDialog — composable:** No declared agent action or target adapter.
 - **Amount — composable:** No declared agent action or target adapter.
 - **AttachmentCard — composable:** No declared agent action or target adapter.
@@ -69,6 +70,7 @@
 - **DataTable — agent-actionable:** dataTable.filter, dataTable.sort, dataTable.select.
 - **DatePicker — composable:** No declared agent action or target adapter.
 - **DateRangePicker — composable:** No declared agent action or target adapter.
+- **DescriptionList — documented:** No valid candidate tree: Prop items is not a literal or binding.
 - **Dialog — composable:** No declared agent action or target adapter.
 - **DialogBody — composable:** No declared agent action or target adapter.
 - **DialogClose — composable:** No declared agent action or target adapter.
@@ -83,7 +85,7 @@
 - **EditableTitle — composable:** No declared agent action or target adapter.
 - **Editor — agent-actionable:** editor.insert, editor.replaceRange, editor.appendSection, editor.commentOnRange.
 - **EditorComposer — composable:** No declared agent action or target adapter.
-- **EditorProvider — documented:** No valid candidate tree: Prop defaultMarkdown is not a literal or binding.; Example requires local variables, functions or state.; Prop sources is not a literal or binding.; Prop onUploadImage is not settable; use component events/actions.; Prop resolveMediaSrc is not a literal or binding.; Prop onUploadVideo is not settable; use component events/actions.; Prop onSubmit is not settable; use component events/actions.; Prop value is not a literal or binding.; Prop attachments is not a literal or binding.; Prop stopAction is not a literal or binding.; Parent example does not contain EditorProvider.
+- **EditorProvider — documented:** No valid candidate tree: Parent example does not contain EditorProvider.; Prop defaultMarkdown is not a literal or binding.; Example requires local variables, functions or state.; Prop sources is not a literal or binding.; Prop onUploadImage is not settable; use component events/actions.; Prop resolveMediaSrc is not a literal or binding.; Prop onUploadVideo is not settable; use component events/actions.; Prop onSubmit is not settable; use component events/actions.; Prop value is not a literal or binding.; Prop attachments is not a literal or binding.; Prop stopAction is not a literal or binding.
 - **EditorReadOnly — composable:** No declared agent action or target adapter.
 - **EmptyState — composable:** No declared agent action or target adapter.
 - **FieldDescription — composable:** No declared agent action or target adapter.
@@ -116,6 +118,7 @@
 - **Kbd — composable:** No declared agent action or target adapter.
 - **KbdGroup — composable:** No declared agent action or target adapter.
 - **KitProvider — composable:** No declared agent action or target adapter.
+- **KitThemeScope — documented:** No valid candidate tree: Prop theme is not a literal or binding.
 - **Label — composable:** No declared agent action or target adapter.
 - **LauncherButton — composable:** No declared agent action or target adapter.
 - **Link — composable:** No declared agent action or target adapter.

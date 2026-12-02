@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { EditorProvider } from "@revido-llc/kit/editor";`
+- Import: `import { EditorProvider } from "@revido/kit/editor";`
 - Live docs: /design/components/editor-provider
 
 Configure reference search, chip rendering and navigation once for an app or project.
@@ -43,10 +43,12 @@ Configure reference search, chip rendering and navigation once for an app or pro
 
 ### Per-project setup
 
-Shows EditorProvider in the Editor pattern. Use it when composing that part of Editor.
+Share one registry across a project's document and comment editors. Dedicated # and [[ triggers search Issues and Docs; @ searches People and Projects.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
-import { Editor, EditorComposer, EditorProvider } from "@revido-llc/kit/editor";
+import { Editor, EditorComposer, EditorProvider } from "@revido/kit/editor";
 const projectSources = [
   usersSource,
   { ...docsSource, trigger: "[[" },
@@ -90,8 +92,8 @@ const projectSources = [
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit/editor`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/editor`
 
 - Slots: `children`
 
@@ -140,6 +142,10 @@ const projectSources = [
           "renderChip": {
             "$ref": "#/definitions/shared1"
           },
+          "renderPreview": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
+          },
           "href": {
             "$ref": "#/definitions/shared1"
           },
@@ -179,7 +185,7 @@ const projectSources = [
 
 ## Candidates
 
-- `editor-provider/descriptions-and-documents` — Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers. (documented: Prop defaultMarkdown is not a literal or binding.)
+- `editor-provider/delivery-brief` — Edit a Markdown document with task items and a formatting menu. (documented: Parent example does not contain EditorProvider.)
 
 ## Unsupported props
 
@@ -187,6 +193,7 @@ const projectSources = [
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.

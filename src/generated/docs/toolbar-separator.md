@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { ToolbarSeparator } from "@revido-llc/kit";`
+- Import: `import { ToolbarSeparator } from "@revido/kit";`
 - Live docs: /design/components/toolbar-separator
 
 A thin divider between groups of toolbar controls (orientation follows the toolbar).
@@ -30,11 +30,15 @@ A thin divider between groups of toolbar controls (orientation follows the toolb
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Toolbar](/design/components/toolbar.md) for the complete composition.
+
 ## Examples
 
 ### View toolbar (filter · sort · display · reset)
 
 Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
@@ -61,8 +65,8 @@ Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part o
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

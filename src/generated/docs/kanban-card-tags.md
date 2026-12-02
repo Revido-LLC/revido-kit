@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KanbanCardTags } from "@revido-llc/kit";`
+- Import: `import { KanbanCardTags } from "@revido/kit";`
 - Live docs: /design/components/kanban-card-tags
 
 Wrapping row for the priority badge and tags.
@@ -30,11 +30,15 @@ Wrapping row for the priority badge and tags.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy 2
 
 Shows KanbanCardTags in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
@@ -59,8 +63,8 @@ Shows KanbanCardTags in the KanbanBoard pattern. Use it when composing that part
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

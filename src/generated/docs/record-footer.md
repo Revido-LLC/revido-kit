@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { RecordFooter } from "@revido-llc/kit";`
+- Import: `import { RecordFooter } from "@revido/kit";`
 - Live docs: /design/components/record-footer
 
 Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones.
@@ -32,11 +32,15 @@ Record create/edit footer: leading danger action, then cancel and primary. Stack
 | `hint` | `ReactNode` |  | Supporting hint beside record footer actions; provide it for validation or disabled-action reasons. |
 | `leading` | `RecordCta` |  | Content placed before the main label in record footer; use it for an icon, avatar or other identifier. |
 
+See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+
 ## Examples
 
 ### Create a feature
 
 Shows RecordFooter in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer isOpen={open} onOpenChange={setOpen} mode="create" recordType="feature" title={<EditableTitle mode="input" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: "Create feature", onPress: create, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>
@@ -62,8 +66,8 @@ Shows RecordFooter in the RecordDrawer pattern. Use it when composing that part 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `hint`
 

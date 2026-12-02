@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ConversationOutlineMenu } from "@revido-llc/kit";`
+- Import: `import { ConversationOutlineMenu } from "@revido/kit";`
 - Live docs: /design/components/conversation-outline-menu
 
 Your questions as a submenu inside the page's single overflow Menu. Use it
@@ -33,11 +33,15 @@ omit it when the transcript has fewer than two user questions.
 | `scrollContainer` (required) | `RefObject<HTMLElement \| null>` |  | Scrolling log containing the question targets. |
 | `label` | `string` | `"Your questions"` | Accessible control name. |
 
+See [Conversation](/design/components/conversation.md) for the complete composition.
+
 ## Examples
 
 ### Your questions last in the single menu
 
 Shows ConversationOutlineMenu in the Conversation pattern. Use it when composing that part of Conversation.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />
@@ -49,7 +53,7 @@ Shows ConversationOutlineMenu in the Conversation pattern. Use it when composing
 - `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
-- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--border-graphic` — Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 
@@ -65,8 +69,8 @@ Shows ConversationOutlineMenu in the Conversation pattern. Use it when composing
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

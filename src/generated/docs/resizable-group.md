@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido-llc/kit";`
+- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido/kit";`
 - Live docs: /design/components/resizable-group
 
 Splits an area into panels the user can resize by dragging or with arrow
@@ -43,6 +43,8 @@ renders the remembered split. Not for fixed layouts (use CSS grid).
 
 Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ResizableGroup
   id="tasks"
@@ -58,6 +60,8 @@ Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayo
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>
@@ -77,8 +81,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

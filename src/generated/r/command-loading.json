@@ -5,7 +5,7 @@
   "title": "CommandLoading",
   "description": "Shown while results load (async search).",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "menu",
@@ -17,13 +17,13 @@
     {
       "path": "components/command-loading.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/command-loading\nimport { CommandLoading, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Search\" shouldFilter={false}>\n      <CommandInput value={query} onValueChange={setQuery} placeholder=\"Search projects…\" />\n      <CommandList>\n        {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}\n        {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}\n        {results.map((p) => (\n          <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>\n        ))}\n      </CommandList>\n    </Command>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/command-loading\nimport { CommandLoading, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Search\" shouldFilter={false}>\n      <CommandInput value={query} onValueChange={setQuery} placeholder=\"Search projects…\" />\n      <CommandList>\n        {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}\n        {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}\n        {results.map((p) => (\n          <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>\n        ))}\n      </CommandList>\n    </Command>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
     "docs": "/design/components/command-loading",
-    "import": "import { CommandLoading } from \"@revido-llc/kit\";"
+    "import": "import { CommandLoading } from \"@revido/kit\";"
   }
 }

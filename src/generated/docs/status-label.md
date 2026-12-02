@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatusLabel } from "@revido-llc/kit";`
+- Import: `import { StatusLabel } from "@revido/kit";`
 - Live docs: /design/components/status-label
 
 Status icon + status name — the standard way to show a work item's status.
@@ -32,11 +32,15 @@ Colour is never the only cue: the text carries the meaning.
 | `progress` | `number` |  | Filled fraction (0–1) within an active category. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [StatusIcon](/design/components/status-icon.md) for the complete composition.
+
 ## Examples
 
 ### With property slots
 
 Shows StatusLabel in the StatusIcon pattern. Use it when composing that part of StatusIcon.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Tasks" items={tasks} selectionMode="single">
@@ -66,8 +70,8 @@ Shows StatusLabel in the StatusIcon pattern. Use it when composing that part of 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

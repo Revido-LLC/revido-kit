@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { ListRowButton } from "@revido-llc/kit";`
+- Import: `import { ListRowButton } from "@revido/kit";`
 - Live docs: /design/components/list-row-button
 
 An accessible list row opener with consistent wrapping and optional metadata. Separate actions belong beside it.
@@ -34,12 +34,15 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `leading` | `ReactNode` |  | Content placed before the main label in list row button; use it for an icon, avatar or other identifier. |
-| `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. |
+| `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
 | `meta` | `ReactNode` |  | Metadata shown by list row button; provide it when the row needs a date, owner or status. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
+| `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
+| `reloadDocument` | `boolean` |  | With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating, unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a button. It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab; `download` (true, or a file name) downloads the target. |
 | `selected` | `boolean` |  | Whether list row button represents the current selection; set it from selection state. |
+| `shape` | `"pill" \| "control"` |  | Pill by default. Use control to align shape with form and toolbar controls. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
 | `supporting` | `ReactNode` |  | Supporting text in list row button; provide it when the primary label needs a second line. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in list row button; use it for metadata or a secondary control. |
@@ -52,6 +55,8 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 ### Message and document
 
 Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListRowButton title="Customer enquiry" description={excerpt} meta={time} onPress={open} />
@@ -70,8 +75,8 @@ Shows message and document with ListRowButton. Use it to open a message, documen
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `description`, `meta`, `leading`, `trailing`, `supporting`
 
@@ -122,6 +127,21 @@ Shows message and document with ListRowButton. Use it to open a message, documen
       ],
       "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
     },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pill",
+            "control"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Pill by default. Use control to align shape with form and toolbar controls."
+    },
     "asChild": {
       "type": "boolean",
       "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
@@ -130,9 +150,17 @@ Shows message and document with ListRowButton. Use it to open a message, documen
       "type": "string",
       "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
     },
+    "reloadDocument": {
+      "type": "boolean",
+      "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+    },
     "loading": {
       "type": "boolean",
-      "description": "Shows a spinner, keeps the width, and blocks presses."
+      "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+    },
+    "pending": {
+      "type": "boolean",
+      "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
     },
     "disabledReason": {
       "type": "string",
@@ -188,6 +216,9 @@ Shows message and document with ListRowButton. Use it to open a message, documen
       "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
+      "type": "string"
+    },
+    "target": {
       "type": "string"
     },
     "disabled": {

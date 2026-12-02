@@ -28,6 +28,7 @@ export const { meta, examples } = defineExamples(
     description: "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.",
     whenToUse: [
       "Icon beside text, in a labelled action, or as a standalone labelled image.",
+      "Use `name=\"revido-assistant\"` for the Revido assistant and let the default tone follow a Button or Link label.",
       "IconTile for empty states, settings rows, notifications and entity markers.",
     ],
     whenNotToUse: [
@@ -53,7 +54,7 @@ export const { meta, examples } = defineExamples(
       const props = kind === "tile"
         ? `size="${tileSize}" iconSize="${size}" tone="${tone}" shape="${shape}" variant="${variant}"`
         : `size="${size}" tone="${tone}"`;
-      return `import { ${name} } from "@revido-llc/kit";\nimport { Inbox } from "lucide-react";\n\n<${name} as={Inbox} ${props}${label ? ` label=${JSON.stringify(label)}` : ""} />`;
+      return `import { ${name} } from "@revido/kit";\nimport { Inbox } from "lucide-react";\n\n<${name} as={Inbox} ${props}${label ? ` label=${JSON.stringify(label)}` : ""} />`;
     },
   },
   [
@@ -68,7 +69,7 @@ export const { meta, examples } = defineExamples(
           renderCell={(size, tone) => <Icon as={Inbox} size={size} tone={tone} label={`${size} ${tone}`} />}
         />
       ),
-      code: `<Icon as={Inbox} />\n<Icon as={Sparkles} size="xl" tone="primary" label="AI assistance" />`,
+      code: `<Icon as={Inbox} />\n<Icon name="revido-assistant" size="xl" tone="primary" label="AI assistance" />`,
     },
     {
       name: "Tile shapes × variants",

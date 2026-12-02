@@ -5,7 +5,7 @@
   "title": "SheetDescription",
   "description": "Supporting text, wired to `aria-describedby`.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "dialog",
@@ -16,13 +16,13 @@
     {
       "path": "components/sheet-description.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet-description\nimport { SheetDescription, DialogTrigger, Button, Sheet, SheetHeader, SheetTitle, SheetBody, TextField, SheetFooter, SheetClose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button>New client</Button>\n      <Sheet>\n        <SheetHeader>\n          <SheetTitle>New client</SheetTitle>\n          <SheetDescription>You can add contacts after creating it.</SheetDescription>\n        </SheetHeader>\n        <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n        <SheetFooter>\n          <SheetClose />\n          <Button type=\"submit\">Create client</Button>\n        </SheetFooter>\n      </Sheet>\n    </DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sheet-description\nimport { SheetDescription, DialogTrigger, Button, Sheet, SheetHeader, SheetTitle, SheetBody, TextField, SheetFooter, SheetClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button>New client</Button>\n      <Sheet>\n        <SheetHeader>\n          <SheetTitle>New client</SheetTitle>\n          <SheetDescription>You can add contacts after creating it.</SheetDescription>\n        </SheetHeader>\n        <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n        <SheetFooter>\n          <SheetClose />\n          <Button type=\"submit\">Create client</Button>\n        </SheetFooter>\n      </Sheet>\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
     "docs": "/design/components/sheet-description",
-    "import": "import { SheetDescription } from \"@revido-llc/kit\";"
+    "import": "import { SheetDescription } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
   "title": "StatCardAction",
   "description": "Compact ghost button for a StatCard footer.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "card",
@@ -18,13 +18,13 @@
     {
       "path": "components/stat-card-action.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      label=\"Receivables\"\n      value=\"$73.5k\"\n      detail=\"12 open\"\n      action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      label=\"Receivables\"\n      value=\"$73.5k\"\n      detail=\"12 open\"\n      action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n    />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/stat-card-action",
-    "import": "import { StatCardAction } from \"@revido-llc/kit\";"
+    "import": "import { StatCardAction } from \"@revido/kit\";"
   }
 }

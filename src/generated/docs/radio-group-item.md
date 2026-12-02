@@ -5,7 +5,7 @@ paired with a sibling `<label htmlFor>`).
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { RadioGroupItem } from "@revido-llc/kit";`
+- Import: `import { RadioGroupItem } from "@revido/kit";`
 - Live docs: /design/components/radio-group-item
 
 Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
@@ -39,11 +39,15 @@ paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
 | `onPress` | `((e: PressEvent) => void)` |  | Handler that is called when the press is released over the target. |
 | `render` | `DOMRenderFunction<"div", RadioFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
+See [RadioGroup](/design/components/radio-group.md) for the complete composition.
+
 ## Examples
 
 ### Card options (RadioGroupItem)
 
 Shows RadioGroupItem in the RadioGroup pattern. Use it when composing that part of RadioGroup.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RadioGroup value={dest} onValueChange={setDest}>
@@ -69,8 +73,8 @@ Shows RadioGroupItem in the RadioGroup pattern. Use it when composing that part 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 

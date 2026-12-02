@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Tab } from "@revido-llc/kit";`
+- Import: `import { Tab } from "@revido/kit";`
 - Live docs: /design/components/tab
 
 One segment. `id` links it to the `TabPanel` with the same id.
@@ -44,11 +44,15 @@ One segment. `id` links it to the `TabPanel` with the same id.
 | `routerOptions` | `undefined` |  | Options for the configured client side router. |
 | `target` | `HTMLAttributeAnchorTarget` |  | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 
+See [Tabs](/design/components/tabs.md) for the complete composition.
+
 ## Examples
 
 ### Secondary navigation
 
 Shows Tab in the Tabs pattern. Use it when composing that part of Tabs.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Tabs defaultSelectedKey="month-close">
@@ -89,8 +93,8 @@ Shows Tab in the Tabs pattern. Use it when composing that part of Tabs.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 
@@ -138,7 +142,8 @@ Shows Tab in the Tabs pattern. Use it when composing that part of Tabs.
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

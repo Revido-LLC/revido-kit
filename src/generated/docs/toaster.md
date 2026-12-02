@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Toaster, toast } from "@revido-llc/kit";`
+- Import: `import { Toaster, toast } from "@revido/kit";`
 - Live docs: /design/components/toaster
 
 Mount once near the app root; then call `toast("Saved")`,
@@ -43,6 +43,8 @@ that need action (inline error or `AlertDialog`) or persistent state
 
 Mount <Toaster /> once in the root layout.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 toast("Link copied");
 toast.success("Proposal sent", { description: "Acme will get an email." });
@@ -53,6 +55,8 @@ toast.error("Couldn't save");
 
 Prefer undo over a confirm dialog for reversible actions.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ```
@@ -60,6 +64,8 @@ toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toaster />
@@ -80,8 +86,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { KitProvider } from "@revido-llc/kit";`
+- Import: `import { KitProvider } from "@revido/kit";`
 - Live docs: /design/components/kit-provider
 
 Root provider for Revido Kit. Wrap the app once.
@@ -42,6 +42,8 @@ Also provides motion for the Kit's animated components (see `motion`).
 
 Wraps a Kit action in the shared context; use this at the application root before rendering Kit components.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <KitProvider><Button>Save</Button></KitProvider>
 ```
@@ -54,8 +56,8 @@ Wraps a Kit action in the shared context; use this at the application root befor
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

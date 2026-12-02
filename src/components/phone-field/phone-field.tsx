@@ -142,7 +142,7 @@ function stateFromValue(value: string | undefined, country: PhoneCountryCode, al
  * national number input, formatted as you type (`06 12345678` in NL). Pasting `+44 20 7946 0958` or
  * `0031 6 …` switches the country. The value is E.164 (`+31612345678`) or `""`, and the field shows
  * an error after it is left (or its form is submitted) when the number isn't a real number for the country (libphonenumber
- * full metadata). Validate on the server with `isValidPhoneNumber` from `@revido-llc/kit/phone`.
+ * full metadata). Validate on the server with `isValidPhoneNumber` from `@revido/kit/phone`.
  *
  * Use for any phone number a person enters. Not for short codes, extensions or free-form contact
  * notes (TextField).

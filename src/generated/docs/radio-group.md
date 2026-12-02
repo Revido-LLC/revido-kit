@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido-llc/kit";`
+- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido/kit";`
 - Live docs: /design/components/radio-group
 
 Pick exactly one of a few visible options (2–5). Arrow keys move and select.
@@ -65,6 +65,8 @@ children, exactly like the old Radix wrapper.
 
 Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RadioGroup label="Billing" value={billing} onChange={setBilling}>
   <Radio value="hourly">Hourly</Radio>
@@ -76,6 +78,8 @@ Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive opti
 
 Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Radio value="any" description="The parent moves when one child reaches the status.">Any child matches</Radio>
 ```
@@ -84,6 +88,8 @@ Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive opt
 
 Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RadioGroup label="Size" orientation="horizontal">…</RadioGroup>
 ```
@@ -91,6 +97,8 @@ Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options th
 ### Card options (RadioGroupItem)
 
 Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RadioGroup value={dest} onValueChange={setDest}>
@@ -102,6 +110,8 @@ Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>
@@ -124,8 +134,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`, `children`
 

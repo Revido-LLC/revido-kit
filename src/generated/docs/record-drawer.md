@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, CommentVisibilityBadge, usePendingEdits, useRecordPendingEdits } from "@revido-llc/kit";`
+- Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, CommentVisibilityBadge, usePendingEdits, useRecordPendingEdits } from "@revido/kit";`
 - Live docs: /design/components/record-drawer
 
 Non-modal record layout on Peek. Without identity the title shares the toolbar;
@@ -71,6 +71,8 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 
 Property bar, description and content sections, then one chronological comment and event stream with its composer last. A quiet property rail scrolls alongside the main column.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "ACME-13", copyValue: "/projects/acme?feature=ACME-13" }} propertyBar={properties} comments={comments} rail={rail}>
   <RecordSection title="Tasks" count={3}>{tasks}</RecordSection>
@@ -80,6 +82,8 @@ Property bar, description and content sections, then one chronological comment a
 ### Aligned rail contract
 
 Sections, a nested subsection, empty values, date and switch rows, and stat rows share one drawer-owned rail.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer rail={<>
@@ -99,6 +103,8 @@ Sections, a nested subsection, empty values, date and switch rows, and stat rows
 
 The title receives focus. The footer places its reason beside the actions at wider widths and above them on narrow screens.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordDrawer isOpen={open} onOpenChange={setOpen} mode="create" recordType="feature" title={<EditableTitle mode="input" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: "Create feature", onPress: create, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>
 ```
@@ -106,6 +112,8 @@ The title receives focus. The footer places its reason beside the actions at wid
 ### Compact peek
 
 Rail groups stack beneath the main column; with a breadcrumb, the title keeps two lines instead of truncating early.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordDrawer size="sm" isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} rail={rail}>{description}</RecordDrawer>
@@ -115,6 +123,8 @@ Rail groups stack beneath the main column; with a breadcrumb, the title keeps tw
 
 Shared discussion and project context, with internal comments and team actions omitted.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle disabled value={title} onChange={setTitle} />} comments={sharedComments} propertyBar={readOnlyProperties} rail={rail}>{description}</RecordDrawer>
 ```
@@ -123,6 +133,8 @@ Shared discussion and project context, with internal comments and team actions o
 
 Callout feedback and explicit readiness share the drawer banner gutter.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
 ```
@@ -130,6 +142,8 @@ Callout feedback and explicit readiness share the drawer banner gutter.
 ### Comment visibility
 
 One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CommentVisibilityBadge isInternal />
@@ -140,6 +154,8 @@ One warning-tinted lock badge. Authors pass onPress to toggle a root comment; in
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
 ```
@@ -147,6 +163,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal title
 
 A title value; bind changes in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EditableTitle value="Draft proposal" />
@@ -172,8 +190,8 @@ A title value; bind changes in the consuming app.
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `breadcrumb`, `title`, `banner`, `propertyBar`, `comments`, `children`, `rail`, `footer`
 

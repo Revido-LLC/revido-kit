@@ -2,11 +2,17 @@
 
 > Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.
 
-Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.
+Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.
 
-Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.
+Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.
 
-Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.
+Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.
+
+## Verify the UI
+
+- Start with the working example for the installed Kit version. Use state and change handlers for controlled inputs, and verify the control changes what the person sees.
+- Give the surrounding container ownership of its padding and the component ownership of its internal appearance. Check the rendered screen at desktop and phone widths in both themes.
+- Run the project checks and exercise the main interaction in a browser. Verify visible help and validation, keyboard access, and popover fit where the flow uses them.
 
 ## Foundations
 
@@ -23,7 +29,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 ### Actions
 
-- [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
+- [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 - [ChatMessageActions](/design/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [HoldToConfirmButton](/design/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
 fill that grows across the button while you hold.
@@ -35,8 +41,9 @@ fill that grows across the button while you hold.
 
 ### Forms
 
+- [AddressFields](/design/components/address-fields.md) [beta]: Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.
 - [Calendar](/design/components/calendar.md): Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.
-- [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
+- [Checkbox](/design/components/checkbox.md): 18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.
 - [CheckboxGroup](/design/components/checkbox-group.md): A labelled set of checkboxes whose selected `value`s are one string array.
 - [CheckboxIndicator](/design/components/checkbox-indicator.md): Check / dash glyph for a checkbox box — used by DataTable selection slots.
 - [ColorPicker](/design/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
@@ -44,10 +51,10 @@ fill that grows across the button while you hold.
 - [DatePicker](/design/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [DateRangePicker](/design/components/date-range-picker.md): Start and end date segments in one field with a range-calendar popover.
 - [EditableTitle](/design/components/editable-title.md): Inline record title — always-on input or click-to-edit for peek headers.
-- [Editor](/design/components/editor.md) [beta]: Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs. Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido-llc/kit/editor";`
-- [EditorComposer](/design/components/editor-composer.md) [beta]: Roomy conversation input with persisted resize, attachments and toolbar slots. Import: `import { EditorComposer } from "@revido-llc/kit/editor";`
-- [EditorProvider](/design/components/editor-provider.md) [beta]: Configure reference search, chip rendering and navigation once for an app or project. Import: `import { EditorProvider } from "@revido-llc/kit/editor";`
-- [EditorReadOnly](/design/components/editor-read-only.md) [beta]: Read-only canonical JSON, with Markdown fallback for records awaiting backfill. Import: `import { EditorReadOnly } from "@revido-llc/kit/editor";`
+- [Editor](/design/components/editor.md) [beta]: Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs. Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido/kit/editor";`
+- [EditorComposer](/design/components/editor-composer.md) [beta]: Roomy conversation input with persisted resize, attachments and toolbar slots. Import: `import { EditorComposer } from "@revido/kit/editor";`
+- [EditorProvider](/design/components/editor-provider.md) [beta]: Configure reference search, chip rendering and navigation once for an app or project. Import: `import { EditorProvider } from "@revido/kit/editor";`
+- [EditorReadOnly](/design/components/editor-read-only.md) [beta]: Read-only canonical JSON, with Markdown fallback for records awaiting backfill. Import: `import { EditorReadOnly } from "@revido/kit/editor";`
 - [FieldDescription](/design/components/field-description.md): Help text under a field (12px, tertiary).
 - [FieldError](/design/components/field-error.md): Validation message for a field (12px, destructive).
 - [FieldLabel](/design/components/field-label.md): The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.
@@ -113,6 +120,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [CountChip](/design/components/count-chip.md): Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
 - [DataGrid](/design/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
+- [DescriptionList](/design/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
 - [FilePreview](/design/components/file-preview.md): In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.
 - [GroupedBarChart](/design/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](/design/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
@@ -129,7 +137,7 @@ property slots.
 - [MessageCopyButton](/design/components/message-copy-button.md) [beta]: A quiet copy action for an assistant message's actions row.
 - [MessageEditButton](/design/components/message-edit-button.md) [beta]: A quiet edit action for a user message's actions row.
 - [MessageGroup](/design/components/message-group.md) [beta]: One assistant answer group with a whole-turn Copy action and model label.
-- [MessageMark](/design/components/message-mark.md) [beta]: MessageMark is a part of Message.
+- [MessageMark](/design/components/message-mark.md) [beta]: A quiet assistant mark for Message and TypingIndicator.
 - [MessagePreview](/design/components/message-preview.md) [beta]: A prepared message with editable prose and always-visible supporting content.
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
@@ -210,7 +218,7 @@ trigger (a Kit `Button` or any React Aria pressable).
 - [MenuTrigger](/design/components/menu-trigger.md): Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,
 Space or ArrowDown.
 - [OverlayHost](/design/components/overlay-host.md): Portal boundary that keeps Kit overlays inside a foreign modal's content.
-- [Peek](/design/components/peek.md): Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
+- [Peek](/design/components/peek.md): Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.
 - [PeekBody](/design/components/peek-body.md): PeekBody is a part of Peek.
 - [PeekClose](/design/components/peek-close.md): PeekClose is a part of Peek.
 - [PeekDescription](/design/components/peek-description.md): PeekDescription is a part of Peek.
@@ -296,9 +304,10 @@ plus **Clear filters**.
 - [KanbanColumn](/design/components/kanban-column.md): A status lane with a labelled header and independently scrolling body.
 - [KanbanEmptyState](/design/components/kanban-empty-state.md): Empty lane hint or creation action; drop feedback takes precedence over the action.
 - [KitProvider](/design/components/kit-provider.md): Root context for Kit messages, locale, navigation, icons and motion.
+- [KitThemeScope](/design/components/kit-theme-scope.md) [beta]: Apply one Kit theme to a region and the overlays it opens.
 - [Page](/design/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [PageBar](/design/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
-page's only h1), the page's count, the page's actions (from `PageHeader`, on
+page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
 `md` up, where the sidebar shows) and app-wide controls on the right.
 - [PageContent](/design/components/page-content.md): The scrolling, padded area under the `PageBar` that holds every route's
 `<Page>` — one inset (16px, 24px from md) for the whole app.
@@ -329,4 +338,4 @@ halo.
 - [ViewToolbar](/design/components/view-toolbar.md): The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.
 - [WorkItemKanbanCard](/design/components/work-item-kanban-card.md): The standard work-item card: id + menu, title, priority + tags, client, SP, avatar.
 
-Manifest: `import { manifest, getComponent, extendManifest } from "@revido-llc/kit/manifest";` (also `@revido-llc/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.
+Manifest: `import { manifest, getComponent, extendManifest } from "@revido/kit/manifest";` (also `@revido/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.

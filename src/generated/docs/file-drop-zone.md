@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { FileDropZone } from "@revido-llc/kit";`
+- Import: `import { FileDropZone } from "@revido/kit";`
 - Live docs: /design/components/file-drop-zone
 
 Accessible file intake through drag/drop or a keyboard-operated file chooser.
@@ -14,7 +14,7 @@ it does not upload them or replace an attachment list with upload progress.
 Localize Kit-owned accessible names, actions and announcements with
 `KitProvider messages` (or nested `KitProvider messages`). Existing
 label/empty-state props still take precedence. The complete catalog is in
-`@revido-llc/kit/docs/localization.md`.
+`@revido/kit/docs/localization.md`.
 
 ## When to use
 
@@ -48,6 +48,8 @@ label/empty-state props still take precedence. The complete catalog is in
 
 Shows file types with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FileDropZone label="CSV import" accept={[".csv"]} multiple={false} onFiles={importFiles} />
 ```
@@ -56,6 +58,8 @@ Shows file types with FileDropZone. Use it to collect attachments or import file
 
 Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FileDropZone label="Attachments" isDisabled onFiles={uploadFiles} />
 ```
@@ -63,6 +67,8 @@ Shows disabled with FileDropZone. Use it to collect attachments or import files 
 ### Proposal attachments
 
 Shows proposal attachments with FileDropZone. Use it to collect attachments or import files before application-owned upload.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />
@@ -84,8 +90,8 @@ Shows proposal attachments with FileDropZone. Use it to collect attachments or i
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

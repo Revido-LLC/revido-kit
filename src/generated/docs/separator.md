@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { Separator } from "@revido-llc/kit";`
+- Import: `import { Separator } from "@revido/kit";`
 - Live docs: /design/components/separator
 
 A 1px quiet-but-legible rule (`border-strong`) between groups of content (React Aria Separator:
@@ -43,6 +43,8 @@ surfaces do that.
 
 Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Separator />
 ```
@@ -50,6 +52,8 @@ Shows horizontal with Separator. Use it for between sections inside a card, pane
 ### Vertical in a toolbar
 
 Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Separator orientation="vertical" />
@@ -66,8 +70,8 @@ Shows vertical in a toolbar with Separator. Use it for between sections inside a
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

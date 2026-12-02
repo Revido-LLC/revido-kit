@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { AttachmentList } from "@revido-llc/kit";`
+- Import: `import { AttachmentList } from "@revido/kit";`
 - Live docs: /design/components/attachment-list
 
 A wrapping row of draft chips or sent file cards. Use chips beneath a composer and cards below message text.
@@ -39,11 +39,15 @@ A wrapping row of draft chips or sent file cards. Use chips beneath a composer a
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [AttachmentChip](/design/components/attachment-chip.md) for the complete composition.
+
 ## Examples
 
 ### Sent file cards
 
 Shows AttachmentList in the AttachmentChip pattern. Use it when composing that part of AttachmentChip.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentList variant="card" items={message.attachments} />
@@ -68,8 +72,8 @@ Shows AttachmentList in the AttachmentChip pattern. Use it when composing that p
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -30,6 +30,7 @@ jobs:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
       - run: pnpm build && pnpm typecheck && pnpm test
+      - run: pnpm exec playwright install --with-deps chromium
       - name: Pack reviewed version once
         env:
           EXPECTED_VERSION: ${{ inputs.version }}
@@ -49,7 +50,7 @@ jobs:
           # The same verifier the publish job runs, so a dry run catches a package file the allow-list doesn't know.
           node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$(cut -d ' ' -f 1 SHA256SUMS)" "$EXPECTED_VERSION"
           cd "$GITHUB_WORKSPACE"
-          pnpm smoke --no-browser --tarball "$ARTIFACT_PATH"
+          pnpm smoke --tarball "$ARTIFACT_PATH"
           cd "$RUNNER_TEMP/kit-artifact"
           sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@v4
@@ -103,7 +104,7 @@ jobs:
           ARTIFACT_PATH="$PWD/$1"
           ARTIFACT_SHA=$(sha256sum "$ARTIFACT_PATH" | cut -d ' ' -f 1)
           node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$ARTIFACT_SHA" "$EXPECTED_VERSION"
-          if npm view "@revido-llc/kit@$EXPECTED_VERSION" version > /dev/null 2> "$RUNNER_TEMP/npm-view-error"; then
+          if npm view "@revido/kit@$EXPECTED_VERSION" version > /dev/null 2> "$RUNNER_TEMP/npm-view-error"; then
             echo 'Version already exists; refusing to overwrite.' >&2
             exit 1
           elif ! grep -q 'E404' "$RUNNER_TEMP/npm-view-error"; then

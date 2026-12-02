@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { ChatReactionPicker } from "@revido-llc/kit";`
+- Import: `import { ChatReactionPicker } from "@revido/kit";`
 - Live docs: /design/components/chat-reaction-picker
 
 Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consumer owns reaction persistence.
@@ -66,6 +66,8 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>
 ```
@@ -73,6 +75,8 @@ Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef,
 ### Custom quick row
 
 Shows custom quick row with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatReactionPicker triggerRef={bubbleRef} isOpen={open} onOpenChange={setOpen} emojis={["🎉", "🙌", "🚀", "✅", "👀", "❤️"]} value={reaction} onChange={setReaction} />
@@ -87,8 +91,8 @@ Shows custom quick row with ChatReactionPicker. Use it to pass bubble triggerRef
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

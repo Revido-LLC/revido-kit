@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Notice } from "@revido-llc/kit";`
+- Import: `import { Notice } from "@revido/kit";`
 - Live docs: /design/components/notice
 
 A quiet icon-and-text notice for a record rail or inline exception, with an
@@ -41,6 +41,8 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Notice tone="warning">Review discrepancy</Notice>
 ```
@@ -49,6 +51,8 @@ Compares the semantic tones of Notice. Use it for short persistent exceptions or
 
 Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Notice actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:cancel}}>Sending in 5 seconds</Notice>
 ```
@@ -56,6 +60,8 @@ Shows separate inline action with Notice. Use it for short persistent exceptions
 ### Review action
 
 Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Notice tone="warning" action={{ label: "Review", onPress: openReview }}>Review discrepancy</Notice>
@@ -77,8 +83,8 @@ Shows review action with Notice. Use it for short persistent exceptions or conte
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

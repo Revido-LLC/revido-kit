@@ -1,6 +1,6 @@
 import {existsSync} from 'node:fs';
 import {expect,test,type Locator,type Page} from '@playwright/test';
-import registry from '@revido-llc/kit/registry.json' with {type:'json'};
+import registry from '@revido/kit/registry.json' with {type:'json'};
 import {neighbors,toBrowseComponents} from '../src/features/catalog/browse';
 
 const all=toBrowseComponents(registry.components);
@@ -51,7 +51,7 @@ test.describe('component examples',()=>{
   const first=block(page,0);
   await selectTab(first.getByRole('tab',{name:'Code'}));
   const snippet=(await first.locator('pre').innerText()).trim();
-  await first.getByRole('button',{name:'Copy code'}).click();
+  await first.getByRole('button',{name:'Copy fragment'}).click();
   await expect(first.getByRole('button',{name:'Copied'})).toBeVisible();
   expect((await page.evaluate(()=>navigator.clipboard.readText())).trim()).toBe(snippet);
  });
@@ -61,39 +61,42 @@ test.describe('component examples',()=>{
   await expect(page.locator('[data-example-block]')).toHaveCount(button.examples.length);
   await expect(block(page,0).getByRole('heading',{level:3,name:button.examples[0]!.name})).toBeVisible();
  });
-});
 
-test.describe('components without a live preview',()=>{
- const missing=registry.components.filter(item=>!item.hasPreview);
- test('there are exactly the four editor components',()=>{
-  expect(missing.map(item=>item.slug)).toEqual(['editor','editor-composer','editor-provider','editor-read-only']);
- });
- for(const component of missing){
-  test(`${component.slug} still shows the docs and the code, without errors`,async({page})=>{
-   const problems:string[]=[];
-   page.on('pageerror',error=>problems.push(error.message));
-   // Only this site's own failures count: the Editor example embeds a third-party video with a placeholder id that 404s by design,
-   // and /api/* 404s in dev because there is no builder.
-   page.on('response',response=>{const url=new URL(response.url());if(response.status()>=400&&url.origin===new URL(page.url()).origin&&!url.pathname.startsWith('/api/'))problems.push(`${response.status()} ${response.url()}`)});
-   const response=await page.goto(`/components/${component.slug}`);
-   expect(response?.status()).toBe(200);
-   await expect(header(page).getByRole('heading',{level:1,name:component.component,exact:true})).toBeVisible();
-   await expect(page.getByRole('heading',{name:'Import',exact:true})).toBeVisible();
-   const first=block(page,0);
-   await selectTab(first.getByRole('tab',{name:'Code'}));
-   await expect(first.locator('pre')).not.toBeEmpty();
-   expect(problems).toEqual([]);
+ for(const dir of ['ltr','rtl']){
+  test(`button comparison scrolls inside the preview on a phone (${dir})`,async({page})=>{
+   await page.setViewportSize({width:375,height:812});
+   await page.goto('/components/button');
+   await page.evaluate(direction=>{document.documentElement.dir=direction},dir);
+   const canvas=block(page,0).locator('.example-canvas');
+   const scroller=canvas.locator('[data-slot="example-matrix"]');
+   const matrix=scroller.getByRole('table',{name:'Button variants and sizes'});
+   await expect(matrix.getByRole('cell')).toHaveCount(28);
+   await expect(canvas).toHaveCSS('background-image','none');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   await scroller.evaluate((el,direction)=>{el.scrollLeft=el.scrollWidth*(direction==='rtl'?-1:1)},dir);
+   const row=matrix.getByRole('rowheader',{name:'Primary',exact:true});
+   const lastSave=matrix.getByRole('button',{name:'Save',exact:true}).last();
+   const bounds=(await scroller.boundingBox())!;
+   const label=(await row.boundingBox())!;
+   const last=(await lastSave.boundingBox())!;
+   expect(dir==='rtl' ? bounds.x+bounds.width-label.x-label.width : label.x-bounds.x).toBeCloseTo(1,0);
+   expect(last.x).toBeGreaterThan(bounds.x);
+   expect(last.x+last.width).toBeLessThan(bounds.x+bounds.width);
   });
  }
- test('an example with no matching live render says so instead of staying blank',async({page})=>{
-  await page.goto('/components/editor-composer');
-  await expect(block(page,0).getByText('No live preview for this example.')).toBeVisible();
- });
- test('the hero preview stops saying "Loading" when the component has no preview',async({page})=>{
-  await page.goto('/components/editor-composer');
-  // In dev the Editor chunk (TipTap) can take ~15s to compile on first load; production serves it as a static chunk.
-  await expect(page.locator('.doc-preview')).toContainText('Preview unavailable',{timeout:40000});
-  await expect(page.locator('.doc-preview')).not.toContainText('Loading preview');
+});
+
+test.describe('catalog preview coverage',()=>{
+ test('editor parts use their own working live examples and snippets',async({page})=>{
+  const provider=registry.components.find(item=>item.slug==='editor-provider');
+  expect(provider?.hasPreview).toBe(true);
+  expect(provider?.examples[0]?.name).toBe('Per-project setup');
+  await page.goto('/components/editor-provider');
+  await expect(page.locator('.doc-preview').getByRole('textbox',{name:'Project document'})).toBeVisible({timeout:30000});
+  await expect(page.locator('.doc-preview').getByRole('textbox',{name:'Project comment'})).toBeVisible();
+  const first=block(page,0);
+  await selectTab(first.getByRole('tab',{name:'Code'}));
+  await expect(first.locator('pre')).toContainText('<EditorProvider');
  });
 
  test('pages whose live examples render above show each example once',async({page})=>{
@@ -110,6 +113,13 @@ test.describe('components without a live preview',()=>{
  test('other pages render each live example inside its block',async({page})=>{
   await page.goto('/components/badge');
   await expect(page.locator('[data-example-block] [data-slot="badge"]').first()).toBeVisible();
+ });
+
+ test('code-only examples show their code without an empty preview tab',async({page})=>{
+  await page.goto('/components/record-property-bar-end');
+  const example=page.getByRole('region',{name:'Literal anatomy'});
+  await expect(example.locator('pre')).toContainText('RecordPropertyBarEnd');
+  await expect(example.getByRole('tab',{name:'Preview'})).toHaveCount(0);
  });
 
  test('examples that act on their own wait to be asked',async({page})=>{
@@ -130,22 +140,22 @@ test.describe('components without a live preview',()=>{
   await expect(block.getByRole('button',{name:'Show live preview'})).toHaveCount(0);
  });
 
- // Against the production export: 264 pages through `next dev` takes longer than CI allows, and the export is what ships.
+ // Against the production export: 265 pages through `next dev` takes longer than CI allows, and the export is what ships.
  test.describe('every component page, as shipped',()=>{
  test.use({baseURL:'http://localhost:3188'});
  test('no component page opens a dialog, takes focus or scrolls by itself',async({context})=>{
   test.skip(!existsSync(new URL('../out/components/button.html',import.meta.url)),'needs the production export: run pnpm build first');
   test.setTimeout(300000);
-  const registry=(await import('@revido-llc/kit/registry.json',{with:{type:'json'}})).default;
+  const registry=(await import('@revido/kit/registry.json',{with:{type:'json'}})).default;
   const queue=registry.components.map(item=>item.slug);
   const offenders:string[]=[];
-  // 264 pages one after another is too slow for CI's dev server, so scan with a small pool of tabs.
+  // 265 pages one after another is too slow for CI's dev server, so scan with a small pool of tabs.
   await Promise.all(Array.from({length:8},async()=>{
    const tab=await context.newPage();
    for(let slug=queue.shift();slug;slug=queue.shift()){
     await tab.goto(`/components/${slug}`,{waitUntil:'domcontentloaded'});
     // Wait until the example blocks have actually rendered (a late modal would otherwise be missed), then let effects run.
-    await tab.waitForFunction(()=>{const canvases=[...document.querySelectorAll('[data-example-block] .example-canvas')];return canvases.length>0&&canvases.every(canvas=>!canvas.textContent?.includes('Loading preview'))},undefined,{timeout:20000}).catch(()=>undefined);
+    await tab.waitForFunction(()=>!document.querySelector('[data-example-loading]'),undefined,{timeout:20000}).catch(()=>undefined);
     await tab.waitForTimeout(500);
     const state=await tab.evaluate(()=>({
      dialogs:document.querySelectorAll('[role="dialog"]').length>1?document.querySelectorAll('[role="dialog"]').length:0,

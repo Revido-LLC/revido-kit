@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatSystemNotice } from "@revido-llc/kit";`
+- Import: `import { ChatSystemNotice } from "@revido/kit";`
 - Live docs: /design/components/chat-system-notice
 
 A quiet event between sender groups; event sentences are consumer-owned and should be localized there.
@@ -30,11 +30,15 @@ A quiet event between sender groups; event sentences are consumer-owned and shou
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+
 ## Examples
 
 ### ChatSystemNotice part
 
 Shows ChatSystemNotice in the ChatThread pattern. Use it when composing that part of ChatThread.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>
@@ -63,8 +67,8 @@ Shows ChatSystemNotice in the ChatThread pattern. Use it when composing that par
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

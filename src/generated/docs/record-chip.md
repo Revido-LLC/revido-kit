@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordChip } from "@revido-llc/kit";`
+- Import: `import { RecordChip } from "@revido/kit";`
 - Live docs: /design/components/record-chip
 
 Read-only inline record reference for message and document prose.
@@ -43,6 +43,8 @@ Read-only inline record reference for message and document prose.
 
 Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <RecordChip type="feature" displayId="HBR-WEB-1" label="Navigation" />
 ```
@@ -50,6 +52,8 @@ Shows every record type with RecordChip. Use it for name a known, available reco
 ### Preview and loading
 
 Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordChip type="feature" label="Navigation" preview={<RecordPreview type="feature" title="Navigation" />} />
@@ -59,6 +63,8 @@ Shows preview and loading with RecordChip. Use it for name a known, available re
 
 Shows long label in prose with RecordChip. Use it for name a known, available record or person inside a message.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <p>Please review <RecordChip type="proposal" displayId="ACME-P2" label={proposal.title} /> before Friday.</p>
 ```
@@ -66,6 +72,8 @@ Shows long label in prose with RecordChip. Use it for name a known, available re
 ### Light and dark
 
 Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <RecordChip type="task" label="Review scope" />
@@ -88,8 +96,8 @@ Shows light and dark with RecordChip. Use it for name a known, available record 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `preview`
 

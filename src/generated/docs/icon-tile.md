@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { IconTile } from "@revido-llc/kit";`
+- Import: `import { IconTile } from "@revido/kit";`
 - Live docs: /design/components/icon-tile
 
 A tinted Lucide marker for empty states, settings, notifications and entities.
@@ -41,11 +41,15 @@ supplies the existing background/foreground pair. Dot markers need no glyph.
 | `variant` | `IconTileVariant` | `"soft"` | soft tint (default), outline, solid with on-colour glyph, or an 8px dot without a glyph. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Icon](/design/components/icon.md) for the complete composition.
+
 ## Examples
 
 ### Tile shapes × variants
 
 Shows IconTile in the Icon pattern. Use it when composing that part of Icon.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <IconTile as={Inbox} tone="primary" />
@@ -78,8 +82,8 @@ Shows IconTile in the Icon pattern. Use it when composing that part of Icon.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -116,7 +120,8 @@ Shows IconTile in the Icon pattern. Use it when composing that part of Icon.
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "size": {

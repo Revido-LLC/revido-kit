@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Switch } from "@revido-llc/kit";`
+- Import: `import { Switch } from "@revido/kit";`
 - Live docs: /design/components/switch
 
 An on/off toggle for settings that take effect immediately: a 32×18 pill
@@ -66,6 +66,8 @@ and exposes `data-state="checked|unchecked"` on the root.
 
 Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Switch>Off</Switch>
 <Switch defaultSelected>On</Switch>
@@ -76,6 +78,8 @@ Compares the available states of Switch. Use it for preferences and feature togg
 
 Shows compact rail settings with Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Switch size="sm" isSelected={billable} onChange={setBillable}>Billable</Switch>
 ```
@@ -83,6 +87,8 @@ Shows compact rail settings with Switch. Use it for preferences and feature togg
 ### Settings row
 
 Label on the left, switch on the right; the switch carries an aria-label.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Switch description="Bots join calls with clients.">Record external calls</Switch>
@@ -105,8 +111,8 @@ Label on the left, switch on the right; the switch carries an aria-label.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 

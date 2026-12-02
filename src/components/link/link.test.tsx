@@ -47,6 +47,14 @@ describe("Link", () => {
     expect(navigate).toHaveBeenCalledWith("/dash/leads", undefined);
   });
 
+  it("keeps the keyboard focus treatment on unadorned navigation", () => {
+    render(<Link href="/" underline={false}>Home</Link>);
+    const link = screen.getByRole("link", { name: "Home" });
+    expect(link.className).not.toContain("linear-gradient");
+    expect(link).toHaveClass("focus-visible:ring-3", "pressed:opacity-70");
+    expect(link).not.toHaveAttribute("underline");
+  });
+
   it("opens absolute URLs in a new tab with rel and an icon", () => {
     render(<Link href="https://example.com/docs">Docs</Link>);
     const link = screen.getByRole("link", { name: /Docs/ });

@@ -5,7 +5,7 @@
   "title": "Icon",
   "description": "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button",
@@ -16,13 +16,13 @@
     {
       "path": "components/icon.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/icon\nimport { Icon } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Icon as={Inbox} />\n    <Icon as={Sparkles} size=\"xl\" tone=\"primary\" label=\"AI assistance\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/icon\nimport { Icon } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Icon as={Inbox} />\n    <Icon name=\"revido-assistant\" size=\"xl\" tone=\"primary\" label=\"AI assistance\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/icon",
-    "import": "import { Icon } from \"@revido-llc/kit\";"
+    "import": "import { Icon } from \"@revido/kit\";"
   }
 }

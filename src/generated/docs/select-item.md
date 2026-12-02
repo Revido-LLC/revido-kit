@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { SelectItem } from "@revido-llc/kit";`
+- Import: `import { SelectItem } from "@revido/kit";`
 - Live docs: /design/components/select-item
 
 One shared option row in a Select, ComboBox or custom ListBox.
@@ -51,11 +51,15 @@ One shared option row in a Select, ComboBox or custom ListBox.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+See [Select](/design/components/select.md) for the complete composition.
+
 ## Examples
 
 ### Hand-written sections
 
 Shows SelectItem in the Select pattern. Use it when composing that part of Select.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Select label="Assignee">
@@ -84,8 +88,8 @@ Shows SelectItem in the Select pattern. Use it when composing that part of Selec
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `description`
 
@@ -149,7 +153,8 @@ Shows SelectItem in the Select pattern. Use it when composing that part of Selec
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

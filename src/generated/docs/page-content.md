@@ -5,7 +5,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PageContent } from "@revido-llc/kit";`
+- Import: `import { PageContent } from "@revido/kit";`
 - Live docs: /design/components/page-content
 
 The scrolling, padded area under the `PageBar` that holds every route's
@@ -31,11 +31,15 @@ their own outer padding or scroll container.
 | `children` (required) | `ReactNode` |  | Content rendered inside the page content; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Page](/design/components/page.md) for the complete composition.
+
 ## Examples
 
 ### List page
 
 Shows PageContent in the Page pattern. Use it when composing that part of Page.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // app shell, once
@@ -77,8 +81,8 @@ Shows PageContent in the Page pattern. Use it when composing that part of Page.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

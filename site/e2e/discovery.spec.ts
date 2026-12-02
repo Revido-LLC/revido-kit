@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import kitPackage from '@revido-llc/kit/package.json' with { type: 'json' };
 
 test('searches components with an accessible empty state', async ({ page }) => {
   await page.goto('/components');
@@ -25,8 +24,10 @@ test('mobile navigation exposes component, example and documentation links', asy
 
 test('documentation explains setup and prototype scope honestly', async ({ page }) => {
   await page.goto('/docs');
-  await expect(page.getByText('Install the exact version this site documents', {exact:false})).toBeVisible();
-  await expect(page.getByText(`npm install --save-exact @revido-llc/kit@${kitPackage.version}`, {exact:false})).toBeVisible();
+  await expect(page.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido-llc/kit');
+  await expect(page.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
+  await expect(page.getByText('npm install --save-exact @revido-llc/kit@0.14.0', {exact:true})).toBeVisible();
+  await expect(page.getByText(/the local catalog may show upcoming APIs/i)).toBeVisible();
   await expect(page.getByText('@revido-llc/kit/css', {exact:false}).first()).toBeVisible();
   await expect(page.getByText('KitProvider', {exact:false}).first()).toBeVisible();
   await expect(page.getByText(/synthetic/i)).toBeVisible();
@@ -40,25 +41,26 @@ test('documentation tells AI agents where to read the Kit', async ({ page }) => 
 });
 
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/build');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });
-  // Kit inputs show focus with a ring rather than an outline. Enter the field
-  // with the keyboard and verify the rendered indicator, not a CSS recipe.
-  const box = page.locator('.composer');
-  const idle = await box.evaluate(el => getComputedStyle(el).boxShadow);
-  await page.keyboard.press('Tab');
+  const composer = page.locator('[data-slot="chat-composer-shell"]');
+  const idle = await composer.evaluate(el => getComputedStyle(el).boxShadow);
+  await page.getByRole('button',{name:'New chat'}).focus();
   for (let i = 0; i < 20 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   await expect(prompt).toBeFocused();
-  // The visible focus indicator lives on the composer box (focus-within), not the borderless field.
-  const focused = await box.evaluate(el => getComputedStyle(el).boxShadow);
-  expect(focused).not.toBe(idle);
+  await expect.poll(()=>composer.evaluate(el=>getComputedStyle(el).boxShadow)).not.toBe(idle);
 });
 
-test('the docs eyebrow keeps its small uppercase style', async ({ page }) => {
-  await page.goto('/docs');
-  const eyebrow = page.locator('.document-head > span').first();
-  await expect(eyebrow).toHaveCSS('font-size', '10px');
-  await expect(eyebrow).toHaveCSS('text-transform', 'uppercase');
+test('page headings use the homepage display font at phone widths', async ({ page }) => {
+  await page.setViewportSize({width: 320,height: 780});
+  await page.goto('/');
+  const family = await page.locator('main > section h1').first().evaluate(el=>getComputedStyle(el).fontFamily);
+  for (const route of ['/components', '/components/record-property-bar-end', '/examples', '/docs', '/build', '/share']) {
+    await page.goto(route);
+    const title=page.locator('main h1').first();
+    await expect(title).toHaveCSS('font-family',family);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),route).toBe(true);
+  }
 });

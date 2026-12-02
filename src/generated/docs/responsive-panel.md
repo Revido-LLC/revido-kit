@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResponsivePanel } from "@revido-llc/kit";`
+- Import: `import { ResponsivePanel } from "@revido/kit";`
 - Live docs: /design/components/responsive-panel
 
 Responsive presentation and focus containment, without owning data or save policy.
@@ -40,6 +40,8 @@ Responsive presentation and focus containment, without owning data or save polic
 
 Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ResponsivePanel label="Message editor" active={open} onDismiss={close}>…</ResponsivePanel>
 ```
@@ -57,8 +59,8 @@ Shows inline content with ResponsivePanel. Use it to keep the same editor or det
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

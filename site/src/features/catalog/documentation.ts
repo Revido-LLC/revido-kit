@@ -8,7 +8,7 @@ export interface ComponentReference {
 
 export function componentImport(component: ComponentReference): string {
   const kind = component.isTypeOnly ? 'type ' : '';
-  return `import ${kind}{ ${component.component} } from '${component.importPath ?? '@revido-llc/kit'}';`;
+  return `import ${kind}{ ${component.component} } from '${component.importPath ?? '@revido/kit'}';`;
 }
 
 export function relatedComponentPath(name: string, components: readonly ComponentReference[]): string | undefined {

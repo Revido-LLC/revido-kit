@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { PropertyGrid } from "@revido-llc/kit";`
+- Import: `import { PropertyGrid } from "@revido/kit";`
 - Live docs: /design/components/property-grid
 
 One or two tightly spaced columns of record properties. Use inside a
@@ -39,10 +39,12 @@ Use a regular form layout for long data-entry forms.
 
 Shows tracking grid with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
-import { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido-llc/kit";
+import { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido/kit";
 
 export default function TrackingProperties() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -60,10 +62,12 @@ export default function TrackingProperties() {
 
 Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
-import { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido-llc/kit";
+import { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido/kit";
 
 export default function TrackingProperties() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -81,9 +85,11 @@ export default function TrackingProperties() {
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { useState } from "react";
-import { PropertyGrid, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { PropertyGrid, PropertyField, PropertyNumber } from "@revido/kit";
 export default function PropertyAnatomy() {
  const [value, setValue] = useState<number | null>(3);
  return <PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;
@@ -102,8 +108,8 @@ export default function PropertyAnatomy() {
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

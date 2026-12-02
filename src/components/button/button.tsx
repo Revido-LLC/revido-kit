@@ -1,12 +1,13 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useId, type ButtonHTMLAttributes, type Ref } from "react";
+import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlHeight, controlIconSize } from "../../lib/control-styles";
+import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
+import { useKitMessages } from "../../providers/kit-messages";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
 
@@ -16,11 +17,12 @@ import { Tooltip } from "../tooltip/tooltip";
  */
 export const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
+    "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium",
     "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    actionIconColor,
     "cursor-pointer select-none",
     // Coarse pointers get a 44px hit area through an invisible pseudo-element centred on the button.
     // position-exception: invisible touch-target pseudo-element; the button's own `relative` is its containing block
@@ -49,14 +51,16 @@ export const buttonVariants = cva(
         icon: "size-control-height-md",
         "icon-lg": "size-control-height-lg",
       },
+      /** Pill by default. Use control to align shape with form and toolbar controls. */
+      shape: { pill: "rounded-pill", control: "rounded-control" },
     },
     compoundVariants: [
-      { variant: "link", className: "h-auto px-0" },
+      { variant: "link", className: "h-auto px-0 rounded-none" },
       // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
       { variant: "primary", className: "aria-pressed:bg-primary-hover" },
       { variant: ["secondary", "outline", "ghost", "quiet"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
     ],
-    defaultVariants: { variant: "primary", size: "md" },
+    defaultVariants: { variant: "primary", size: "md", shape: "pill" },
   },
 );
 
@@ -83,14 +87,37 @@ const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> =
 
 type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onCopy">;
 
-export interface ButtonProps extends NativeButtonProps, VariantProps<typeof buttonVariants> {
+/** Link attributes a `reloadDocument` Button accepts. Declared once here so Button keeps one new own prop. */
+type DocumentLinkAttributes = Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "rel" | "download">;
+
+export interface ButtonProps extends NativeButtonProps, DocumentLinkAttributes, VariantProps<typeof buttonVariants> {
   ref?: Ref<HTMLButtonElement>;
   /** Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. */
   asChild?: boolean;
   /** Navigate on press through the Kit router (client-side in Next via NextKitProvider). */
   href?: string;
-  /** Shows a spinner, keeps the width, and blocks presses. */
+  /**
+   * With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the
+   * page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download
+   * or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,
+   * unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a
+   * button.
+   *
+   * It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds
+   * `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;
+   * `download` (true, or a file name) downloads the target.
+   */
+  reloadDocument?: boolean;
+  /** Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. */
   loading?: boolean;
+  /**
+   * An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label,
+   * and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.
+   * Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name.
+   * With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;
+   * no effect with `asChild`.
+   */
+  pending?: boolean;
   /**
    * With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this
    * reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a
@@ -107,7 +134,7 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
 
 /**
  * The action primitive: pill-shaped, 32px by default, cobalt `primary`,
- * soft-tint `danger`.
+ * soft-tint `danger`. A default-tone Icon follows the label color.
  *
  * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
  * toggle; the pressed state is styled and announced. Don't pair it with
@@ -125,6 +152,9 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
  * wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
  * children (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.
  *
+ * Navigation: `href` goes through the Kit router (client-side in Next). Add `reloadDocument` when the target
+ * must be a real page load, such as an API route that redirects to another site, a download or a sign-out.
+ *
  * Renders a native `<button>` driven by React Aria's `useButton`, with DOM
  * props merged in. That keeps it usable both inside React Aria triggers
  * (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
@@ -133,9 +163,15 @@ export function Button({
   className,
   variant,
   size,
+  shape,
   asChild = false,
   href,
+  reloadDocument = false,
+  target,
+  rel,
+  download,
   loading = false,
+  pending = false,
   disabled,
   disabledReason,
   onPress,
@@ -151,12 +187,18 @@ export function Button({
   const reasonId = useId();
   // Loading wins: a pending button is natively disabled and never explains itself.
   const explainsDisabled = Boolean(disabled && disabledReason && !loading && !asChild);
+  // Pending only applies to a live button: loading and disabled already block it natively.
+  const isPending = Boolean(pending && !isDisabled && !asChild);
+  // Presses are swallowed by the Kit, not by the browser, so the button stays focusable.
+  const blocksPress = explainsDisabled || isPending;
   const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
-    buttonVariants({ variant, size }),
+    buttonVariants({ variant, size, shape }),
     // Hover must reach the tooltip, so the reasoned button re-enables pointer events, but keeps its resting look.
     explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
-    explainsDisabled && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
+    // A pending button keeps its resting hover look and reads as working (progress cursor); it shares the one disabled opacity.
+    isPending && "aria-disabled:pointer-events-auto aria-disabled:cursor-progress",
+    blocksPress && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
     className,
   );
   const { buttonProps, isPressed } = useButton(
@@ -167,13 +209,13 @@ export function Button({
       elementType: "button",
       isDisabled,
       // A reasoned button is blocked by React Aria (no presses, no pressed state) but not natively disabled.
-      onPress: explainsDisabled ? undefined : onPress,
-      onPressStart: explainsDisabled ? undefined : onPressStart,
-      onPressEnd: explainsDisabled ? undefined : onPressEnd,
+      onPress: blocksPress ? undefined : onPress,
+      onPressStart: blocksPress ? undefined : onPressStart,
+      onPressEnd: blocksPress ? undefined : onPressEnd,
       // React Aria types the target as any focusable element; here it is always this <button>.
-      onClick: explainsDisabled ? undefined : (onClick as AriaButtonOptions<"button">["onClick"]),
-      // Never submits a form while explaining why it can't.
-      type: explainsDisabled ? "button" : (props.type ?? "button"),
+      onClick: blocksPress ? undefined : (onClick as AriaButtonOptions<"button">["onClick"]),
+      // Never submits a form while explaining why it can't, or while an action is in flight.
+      type: blocksPress ? "button" : (props.type ?? "button"),
     },
     objectRef,
   );
@@ -186,7 +228,26 @@ export function Button({
     );
   }
 
-  if (href && !explainsDisabled) {
+  if (href && !blocksPress && reloadDocument) {
+    return (
+      <DocumentLink
+        href={href}
+        isDisabled={isDisabled}
+        className={classes}
+        variant={variant}
+        size={size}
+        target={target}
+        rel={rel}
+        download={download}
+        aria-label={props["aria-label"]}
+        onPress={onPress}
+      >
+        {children}
+      </DocumentLink>
+    );
+  }
+
+  if (href && !blocksPress) {
     return (
       <AriaLink
         href={href}
@@ -209,7 +270,8 @@ export function Button({
       data-variant={variant ?? "primary"}
       data-size={size ?? "md"}
       data-pressed={isPressed || undefined}
-      aria-busy={loading || undefined}
+      aria-busy={loading || isPending ? true : props["aria-busy"]}
+      aria-disabled={isPending ? true : props["aria-disabled"]}
       {...(explainsDisabled
         ? {
             disabled: undefined,
@@ -219,6 +281,7 @@ export function Button({
         : null)}
       className={classes}
     >
+      {isPending ? <Spinner size="sm" label="" /> : null}
       {loading ? (
         <>
           <Spinner size="sm" label="" className={
@@ -241,5 +304,65 @@ export function Button({
       {/* A sibling, not a child: inside the button it would become part of the accessible name. */}
       <span id={reasonId} className="sr-only">{disabledReason}</span>
     </>
+  );
+}
+
+interface DocumentLinkProps {
+  href: string;
+  isDisabled: boolean;
+  className: string;
+  variant: ButtonProps["variant"];
+  size: ButtonProps["size"];
+  target?: HTMLAttributeAnchorTarget;
+  rel?: string;
+  download?: boolean | string;
+  "aria-label"?: string;
+  onPress?: () => void;
+  children?: ReactNode;
+}
+
+/**
+ * A plain `<a href>` styled as a Button. It is deliberately not React Aria's Link and does not use `usePress`:
+ * nothing here calls the router or cancels the click, so the browser performs the navigation. Pointer and key
+ * handlers only draw the pressed state. Disabled, it drops the `href` and leaves the tab order, as
+ * `<Button href disabled>` does.
+ */
+function DocumentLink({ href, isDisabled, className, variant, size, target, rel, download, onPress, children, ...rest }: DocumentLinkProps) {
+  const t = useKitMessages();
+  const [isPressed, setPressed] = useState(false);
+  const opensNewTab = target === "_blank";
+  const relTokens = new Set((rel ?? "").split(/\s+/).filter(Boolean));
+  if (opensNewTab) {
+    relTokens.add("noopener");
+    relTokens.add("noreferrer");
+  }
+  const release = () => setPressed(false);
+  return (
+    <a
+      {...rest}
+      href={isDisabled ? undefined : href}
+      target={isDisabled ? undefined : target}
+      rel={!isDisabled && relTokens.size ? [...relTokens].join(" ") : undefined}
+      download={isDisabled ? undefined : download}
+      role={isDisabled ? "link" : undefined}
+      aria-disabled={isDisabled || undefined}
+      data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-size={size ?? "md"}
+      data-pressed={isPressed || undefined}
+      data-disabled={isDisabled || undefined}
+      className={className}
+      onClick={isDisabled ? (event) => event.preventDefault() : () => onPress?.()}
+      onPointerDown={(event) => { if (!isDisabled && event.button === 0) setPressed(true); }}
+      onPointerUp={release}
+      onPointerLeave={release}
+      onPointerCancel={release}
+      onKeyDown={(event) => { if (!isDisabled && event.key === "Enter") setPressed(true); }}
+      onKeyUp={release}
+      onBlur={release}
+    >
+      {children}
+      {opensNewTab && !isDisabled ? <span className="sr-only"> {t("(opens in a new tab)")}</span> : null}
+    </a>
   );
 }

@@ -2,11 +2,11 @@ import {test,expect} from '@playwright/test';
 
 test('navigation and theme persist across the public site',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('banner')).toHaveCount(1);
+  await expect(page.getByRole('banner', {name: 'Revido Kit'})).toHaveCount(1);
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Components'}).click();
   await expect(page).toHaveURL(/\/components$/);
   await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Components'})).toHaveAttribute('aria-current','page');
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Docs'}).click();
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Quickstart'}).click();
   await expect(page).toHaveURL(/\/docs$/);
   await page.getByRole('button',{name:'Toggle theme'}).click();
   await expect(page.locator('.site')).toHaveAttribute('data-theme','dark');
@@ -40,4 +40,47 @@ test('footer uses the Kit link for safe external navigation',async({page})=>{
   await expect(link).toHaveAttribute('href','https://revido.co');
   await expect(link).toHaveAttribute('target','_blank');
   await expect(link).toHaveAttribute('rel','noopener noreferrer');
+});
+
+test('keyboard users can skip to the main content on every public route', async ({page}) => {
+  for (const route of ['/', '/components', '/components/button', '/examples', '/docs', '/build', '/share', '/preview/model-picker/0']) {
+    await page.goto(route);
+    const skip = page.getByRole('link', {name: 'Skip to content'});
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await skip.press('Enter');
+    await expect(page.locator('main#main-content')).toBeFocused();
+  }
+});
+
+test('the skip link focuses the quickstart before scripts load', async ({browser}) => {
+  const page = await browser.newPage({javaScriptEnabled:false});
+  try {
+    await page.goto('http://localhost:3188/docs');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link',{name:'Skip to content'});
+    await expect(skip).toBeFocused();
+    await skip.press('Enter');
+    await expect(page.locator('main#main-content')).toBeFocused();
+  } finally {
+    await page.close();
+  }
+});
+
+test('quickstart shows and copies npm and pnpm commands for the same release',async({page,context})=>{
+  await page.setViewportSize({width:375,height:812});
+  await context.grantPermissions(['clipboard-read','clipboard-write']);
+  await page.goto('/docs');
+  await expect(page.getByRole('heading',{name:'Quickstart',level:1})).toBeVisible();
+  const commands=page.getByRole('group',{name:'Install commands'});
+  const npm=commands.getByText(/^npm install --save-exact @revido(?:-llc)?\/kit@\d+\.\d+\.\d+$/);
+  await expect(npm).toBeVisible();
+  const npmCommand=(await npm.textContent())!;
+  const pnpmCommand=npmCommand.replace('npm install','pnpm add');
+  await expect(commands.getByText(pnpmCommand,{exact:true})).toBeVisible();
+  for (const [manager,command] of [['npm',npmCommand],['pnpm',pnpmCommand]]) {
+    await commands.getByRole('button',{name:`Copy ${manager} install command`}).click();
+    await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(command);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

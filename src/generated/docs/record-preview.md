@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordPreview } from "@revido-llc/kit";`
+- Import: `import { RecordPreview } from "@revido/kit";`
 - Live docs: /design/components/record-preview
 
 Read-only record preview body; its parent chooses the width.
@@ -43,6 +43,8 @@ Read-only record preview body; its parent chooses the width.
 
 Shows RecordPreview after its data has loaded. Use it to give an inline record chip a short, non-interactive preview.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <div className="w-(--popover-width-md)"><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} /></div>
 ```
@@ -50,6 +52,8 @@ Shows RecordPreview after its data has loaded. Use it to give an inline record c
 ### Loading and error
 
 Shows loading and error with RecordPreview. Use it to give an inline record chip a short, non-interactive preview.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <div className="w-(--popover-width-md)"><RecordPreview loading /></div>
@@ -71,8 +75,8 @@ Shows loading and error with RecordPreview. Use it to give an inline record chip
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -198,7 +202,8 @@ Shows loading and error with RecordPreview. Use it to give an inline record chip
                     "trash-2",
                     "user",
                     "users",
-                    "x"
+                    "x",
+                    "revido-assistant"
                   ]
                 }
               },

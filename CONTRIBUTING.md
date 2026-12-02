@@ -116,7 +116,7 @@ pnpm build       # regenerate tokens, manifest and docs
 
 ## Releasing
 
-The package is prepared for restricted npm publication as `@revido-llc/kit`.
+The package is prepared for restricted npm publication as `@revido/kit`.
 For consumer-visible changes add a changeset with `pnpm changeset`.
 Before 1.0, breaking changes are minor. See [release instructions](docs/releases.md)
 for version PRs, the manual private release workflow, and consumer upgrades.

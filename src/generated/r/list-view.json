@@ -5,7 +5,7 @@
   "title": "ListView",
   "description": "Work-item list (GridList) with 36px rows and trailing property slots.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "list-row",
@@ -18,13 +18,13 @@
     {
       "path": "components/list-view.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-view\nimport { ListView, ListRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-view\nimport { ListView, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/list-view",
-    "import": "import { ListView } from \"@revido-llc/kit\";"
+    "import": "import { ListView } from \"@revido/kit\";"
   }
 }

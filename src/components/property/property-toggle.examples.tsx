@@ -8,14 +8,14 @@ import { Icon } from "../icon/icon";
 import { PropertyField } from "./property-field";
 import { PropertyToggle } from "./property-toggle";
 
-const RAIL_IMPORT = 'import { Icon, PropertyField, PropertyToggle } from "@revido-llc/kit";';
+const RAIL_IMPORT = 'import { Icon, PropertyField, PropertyToggle } from "@revido/kit";';
 
 function ToggleDemo({ selected = false, disabled = false, withIcon = true, reason = "Only finance can change billing" }: { selected?: boolean; disabled?: boolean; withIcon?: boolean; reason?: string }) {
   const [value, setValue] = useState(selected);
   return <PropertyToggle label="Billable" icon={withIcon ? <Icon as={Receipt} tone="tertiary" /> : undefined} isSelected={value} onChange={setValue} isDisabled={disabled} disabledReason={reason} />;
 }
 function toggleCode(selected: boolean, disabled: boolean, withIcon: boolean, reason: string): string {
-  return `"use client";\nimport { useState } from "react";\nimport { Receipt } from "lucide-react";\nimport { Icon, PropertyToggle } from "@revido-llc/kit";\n\nexport default function Example() {\n  const [billable, setBillable] = useState(${selected});\n  return <PropertyToggle label="Billable"${withIcon ? ' icon={<Icon as={Receipt} tone="tertiary" />}' : ""}\n    isSelected={billable} onChange={setBillable}\n    isDisabled={${disabled}} disabledReason=${JSON.stringify(reason)} />;\n}`;
+  return `"use client";\nimport { useState } from "react";\nimport { Receipt } from "lucide-react";\nimport { Icon, PropertyToggle } from "@revido/kit";\n\nexport default function Example() {\n  const [billable, setBillable] = useState(${selected});\n  return <PropertyToggle label="Billable"${withIcon ? ' icon={<Icon as={Receipt} tone="tertiary" />}' : ""}\n    isSelected={billable} onChange={setBillable}\n    isDisabled={${disabled}} disabledReason=${JSON.stringify(reason)} />;\n}`;
 }
 
 export const { meta, examples } = defineExamples(
@@ -51,6 +51,6 @@ export default function Example() {
   </PropertyField>;
 }` },
 
-    { name: "Literal anatomy", description: "Bind an immediate boolean property in the consuming app.", render: () => (<PropertyToggle label="Archived" isSelected={false} onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyToggle } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() {\n  const [selected, setSelected] = useState(false);\n  return <PropertyToggle label=\"Archived\" isSelected={selected} onChange={setSelected} />;\n}" },
+    { name: "Literal anatomy", description: "Bind an immediate boolean property in the consuming app.", render: () => (<PropertyToggle label="Archived" isSelected={false} onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyToggle } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n  const [selected, setSelected] = useState(false);\n  return <PropertyToggle label=\"Archived\" isSelected={selected} onChange={setSelected} />;\n}" },
   ],
 );

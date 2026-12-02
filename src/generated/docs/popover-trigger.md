@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { PopoverTrigger } from "@revido-llc/kit";`
+- Import: `import { PopoverTrigger } from "@revido/kit";`
 - Live docs: /design/components/popover-trigger
 
 Opens a `Popover` placed after its trigger. Same component as
@@ -29,11 +29,15 @@ Opens a `Popover` placed after its trigger. Same component as
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
+See [Popover](/design/components/popover.md) for the complete composition.
+
 ## Examples
 
 ### Quick reactions
 
 Shows PopoverTrigger in the Popover pattern. Use it when composing that part of Popover.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>
@@ -56,8 +60,8 @@ Shows PopoverTrigger in the Popover pattern. Use it when composing that part of 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

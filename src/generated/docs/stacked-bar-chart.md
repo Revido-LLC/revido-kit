@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { StackedBarChart } from "@revido-llc/kit";`
+- Import: `import { StackedBarChart } from "@revido/kit";`
 - Live docs: /design/components/stacked-bar-chart
 
 One bar per category, split into its series (e.g. revenue split into profit
@@ -50,6 +50,8 @@ stays in the accessible summary and data table.
 
 Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StackedBarChart
   data={[{ label: "Oct", values: { profit: 15661, expenses: 2400 } }]}
@@ -64,6 +66,8 @@ Shows orientations with StackedBarChart. Use it to show a whole and what it is m
 ### Revenue by month
 
 Each bar is the month's revenue; its parts are the profit kept and the expenses it paid for.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StackedBarChart
@@ -82,6 +86,8 @@ Each bar is the month's revenue; its parts are the profit kept and the expenses 
 
 Shows no measurements with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StackedBarChart data={[{ label: "Jul", values: { profit: 0, expenses: 0 } }]} series={series} />
 ```
@@ -89,6 +95,8 @@ Shows no measurements with StackedBarChart. Use it to show a whole and what it i
 ### Literal anatomy
 
 Static component anatomy; bind onCategoryPress in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StackedBarChart aria-label="Revenue split into profit and expenses" data={months} series={series} />
@@ -112,8 +120,8 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

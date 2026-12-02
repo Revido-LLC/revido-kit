@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { MenuItem } from "@revido-llc/kit";`
+- Import: `import { MenuItem } from "@revido/kit";`
 - Live docs: /design/components/menu-item
 
 One action or option in a `Menu`. Plain-string children set `textValue` for
@@ -55,11 +55,15 @@ or trailing check (single) when the menu has a `selectionMode`.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `T` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Anatomy
 
 Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card className="w-full max-w-sm">
@@ -120,8 +124,8 @@ Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `description`
 
@@ -173,7 +177,8 @@ Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

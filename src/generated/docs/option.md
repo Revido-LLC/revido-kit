@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type Option, OptionItemContent, OptionLeadingContent, PriorityIcon, statusOption, priorityOptions, personOption } from "@revido-llc/kit";`
+- Import: `import { type Option, OptionItemContent, OptionLeadingContent, PriorityIcon, statusOption, priorityOptions, personOption } from "@revido/kit";`
 - Live docs: /design/components/option
 
 One choice or action. Its visual meaning is independent of the control.
@@ -46,6 +46,8 @@ One choice or action. Its visual meaning is independent of the control.
 
 Icon, status, avatar, color and priority share the same leading box in each control. Changing a row updates all four values.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const statuses = [statusOption("todo", "Not started", "todo"), statusOption("active", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 <Select label="Status" items={statuses} selectedKey={status} onSelectionChange={setStatus} />
@@ -60,6 +62,8 @@ const statuses = [statusOption("todo", "Not started", "todo"), statusOption("act
 
 Status categories use their glyphs; priorities use bars or the urgent alert; people keep their avatar in both the list and selected value.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const statuses = [statusOption("todo", "Not started", "todo"), statusOption("active", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 const priorities = priorityOptions();
@@ -73,6 +77,8 @@ const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.
 
 The renderer owns layout; the parent control owns focus and disabled behavior. Single selection reserves a trailing check; multiple selection uses a leading checkbox.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MenuItem leading={{ kind: "icon", icon: <Pencil /> }} description="Update the title and properties" shortcut="E">Edit feature</MenuItem>
 <MenuItem leading={{ kind: "icon", icon: <Trash2 />, tone: "danger" }} tone="danger" isDisabled disabledReason="Complete its tasks before deleting">Delete feature</MenuItem>
@@ -82,6 +88,8 @@ The renderer owns layout; the parent control owns focus and disabled behavior. S
 
 Selected values keep the same leading visual and label while omitting list descriptions, shortcut hints and selection marks.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <OptionItemContent label="In progress" leading={statusOption("active", "In progress", "in-progress").leading} presentation="value" />
 ```
@@ -89,6 +97,8 @@ Selected values keep the same leading visual and label while omitting list descr
 ### Literal anatomy
 
 Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
@@ -120,8 +130,8 @@ Static row, registered icon name, leading and property primitives; bind events i
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -183,7 +193,8 @@ Static row, registered icon name, leading and property primitives; bind events i
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

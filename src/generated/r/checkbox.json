@@ -3,9 +3,9 @@
   "name": "checkbox",
   "type": "registry:ui",
   "title": "Checkbox",
-  "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.",
+  "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "switch",
@@ -15,13 +15,13 @@
     {
       "path": "components/checkbox.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/checkbox\nimport { Checkbox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Checkbox>Unchecked</Checkbox>\n    <Checkbox defaultSelected>Checked</Checkbox>\n    <Checkbox isIndeterminate>Indeterminate</Checkbox>\n    <Checkbox isDisabled>Disabled</Checkbox>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/checkbox",
-    "import": "import { Checkbox } from \"@revido-llc/kit\";"
+    "import": "import { Checkbox } from \"@revido/kit\";"
   }
 }

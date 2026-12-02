@@ -9,7 +9,7 @@ describe("componentImportPath", () => {
     "src/editor/blocks/table/table.examples.tsx",
     "src\\editor\\blocks\\table.examples.tsx",
   ])("uses the optional editor entry for %s", (source) => {
-    expect(componentImportPath(source)).toBe("@revido-llc/kit/editor");
+    expect(componentImportPath(source)).toBe("@revido/kit/editor");
   });
 
   it.each([
@@ -17,7 +17,7 @@ describe("componentImportPath", () => {
     "src/components/editor/editor.examples.tsx",
     "src/editorial/editorial.examples.tsx",
   ])("keeps core imports for %s", (source) => {
-    expect(componentImportPath(source)).toBe("@revido-llc/kit");
+    expect(componentImportPath(source)).toBe("@revido/kit");
   });
 });
 
@@ -45,7 +45,8 @@ describe("canvas preview coverage", () => {
   it("publishes preview availability without serializing render functions", () => {
     const registry = JSON.parse(files["registry.json"]!);
     for (const component of registry.components.filter((entry: { source: string }) => entry.source.startsWith("src/components/"))) {
-      expect(component.hasPreview, component.component).toBe(true);
+      expect(component.hasPreview, component.component).toBe(!component.composedWith);
+      if (component.composedWith) expect(files[`examples/${component.slug}.ts`]).toContain("subcomponentExamples");
       expect(component.preview).toBeUndefined();
     }
     expect(files["examples.ts"]).toContain('preview?: () => ReactNode');
@@ -133,7 +134,7 @@ describe("registry items", () => {
   const exampleOf = (slug: string) => (JSON.parse(files[`r/${slug}.json`]!) as { files: { content: string }[] }).files[0]!.content;
 
   it("imports every Kit component an example uses, not only the item's own", () => {
-    expect(exampleOf("breakdown")).toContain('import { Breakdown, Amount } from "@revido-llc/kit";\n');
+    expect(exampleOf("breakdown")).toContain('import { Breakdown, Amount } from "@revido/kit";\n');
     const registry = JSON.parse(files["registry.json"]!) as { components: { component: string; subcomponents: string[]; isTypeOnly?: boolean }[] };
     const kitNames = new Set(registry.components.flatMap((c) => c.isTypeOnly ? c.subcomponents : [c.component, ...c.subcomponents]));
     const missing: string[] = [];

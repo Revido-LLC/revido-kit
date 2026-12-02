@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { FieldDescription } from "@revido-llc/kit";`
+- Import: `import { FieldDescription } from "@revido/kit";`
 - Live docs: /design/components/field-description
 
 Help text under a field (12px, tertiary). Linked via `aria-describedby`
@@ -33,17 +33,27 @@ when rendered inside a React Aria field. Keep it to one short sentence.
 
 ## Examples
 
-### Field anatomy
+### Help text
 
-Shows FieldDescription in the FieldLabel pattern. Use it when composing that part of FieldLabel.
+Connect a visible instruction to its field so it is announced when the input receives focus.
+
+Runnable example
 
 ```tsx
-<TextField className={fieldStyles.root} isInvalid>
-  <FieldLabel>Invoice reference</FieldLabel>
-  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-  <FieldDescription>Shown on the PDF.</FieldDescription>
-  <FieldError>Enter a full reference.</FieldError>
-</TextField>
+"use client";
+
+import { Input, TextField } from "react-aria-components";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
+
+export default function InvoiceReference() {
+  return (
+  <TextField className={fieldStyles.root + " w-full max-w-(--size-step-72)"} defaultValue="INV-26">
+    <FieldLabel>Invoice reference</FieldLabel>
+    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
+    <FieldDescription>Shown on the PDF.</FieldDescription>
+  </TextField>
+  );
+}
 ```
 
 ## Tokens
@@ -65,8 +75,8 @@ Shows FieldDescription in the FieldLabel pattern. Use it when composing that par
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -5,7 +5,7 @@ KitProvider and NextKitProvider accept a typed, partial `messages: KitMessages` 
 `kitMessageKeys` lists every supported source message. Keys are complete English messages (including punctuation and spaces), not translated fragments. A value is either a string with named placeholders or a function receiving string/number values; functions can use Intl.PluralRules. Interpolation is plain text and never evaluates markup or recursively expands replacement values. Keep placeholders in translated strings.
 
 ```tsx
-import { KitProvider, type KitMessages } from "@revido-llc/kit";
+import { KitProvider, type KitMessages } from "@revido/kit";
 
 const nl = {
   "Display options": "Weergaveopties",
@@ -44,6 +44,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | avatar/avatar | `{count} more` |
 | bar-chart/bar-chart | `Label`; `No data to display`; `Value`; `{name} data` |
 | breadcrumbs/breadcrumbs | `Breadcrumbs`; `Show hidden breadcrumbs` |
+| button/button | `(opens in a new tab)` |
 | button/hold-to-confirm-button | `Press and hold for {seconds} seconds to confirm.` |
 | calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `Last 30 days`; `Last 7 days`; `Last month`; `Later years`; `Next year`; `Pick an end date`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Year to date`; `{count} day`; `{count} days` |
 | callout/callout | `Dismiss message`; `Hide details`; `Show details` |
@@ -54,6 +55,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
 | data-table/data-table | `Loading`; `Loading {label}`; `Select {row}` |
 | date-picker/date-picker | `Add date`; `Add dates`; `Clear`; `Done`; `End`; `End date`; `Start`; `Start date` |
+| description-list/description-list | `None` |
 | dialog/dialog | `Cancel` |
 | disclosure/disclosure | `No {label} yet`; `items`; `{count} items` |
 | display-options/display-options | `Ascending`; `Ascending — click for descending`; `Descending`; `Descending — click for ascending`; `Display`; `Display options`; `Display properties`; `Grouping`; `Layout`; `No grouping`; `Ordering`; `Reset to default`; `Show empty groups`; `{label}, customised` |
@@ -75,6 +77,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | conversation/conversation-outline | `Your questions` |
 | message/message-group | `Copy answer` |
 | phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
+| address-fields/address-fields | `Address`; `Country`; field labels `Street`; `Street address`; `House number`; `Addition`; `Apartment, suite, etc.`; `Address line 3`; `City`; `District`; `Post town`; `Suburb`; `Neighbourhood`; `Townland`; `Village / township`; `Area`; `County`; `Department`; `Do/Si`; `Emirate`; `Island`; `Oblast`; `Parish`; `Prefecture`; `Province`; `State`; `Postal code`; `ZIP code`; `PIN code`; `Eircode`; `Sorting code`; errors `{label} is required.`; `Use a format like {example}.`; `Choose an option from the list.`; `Use at most {maxLength} characters.` (Dutch catalog: `addressMessagesNl`) |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |

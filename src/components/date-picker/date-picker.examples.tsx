@@ -5,11 +5,11 @@ import { I18nProvider } from "react-aria-components";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { DatePicker, DateRangePicker } from "./date-picker";
+import RangeFormats from "./date-range-picker.recipe";
 import { parseDateTime } from "./index";
 
 const SIZES = ["md", "compact"] as const;
 const DISPLAY_FORMATS = ["numeric", "month-day", "day-month"] as const;
-
 export const { meta, examples } = defineExamples(
   {
     component: "DatePicker",
@@ -21,6 +21,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Ghost: Enter / Space / ↓ — open calendar and date fields", "↑ / ↓ — change segment", "Type digits — fill segment", "← / → — move between segments", "Enter in popover fields — done", "Escape — close and return focus", "Outline: Alt + ↓ — open calendar"],
     tokens: ["background-raised", "input", "primary", "popover", "shadow-popover", "radius-control", "size-control"],
     subcomponents: ["DateRangePicker"],
+    subcomponentPreviews: {DateRangePicker: "Range display formats"},
     related: ["Calendar", "RangeCalendar"],
     preview: () => (
       <I18nProvider locale="en-US">
@@ -54,7 +55,7 @@ export const { meta, examples } = defineExamples(
           <DatePicker label="Vervaldatum" defaultValue={parseDate("2026-10-10")} description="dd-mm-jjjj" />
         </I18nProvider><I18nProvider locale="en-US"><DatePicker label="Introduction at" defaultValue={parseDateTime("2026-10-10T14:30")} granularity="minute" hourCycle={24} /></I18nProvider></div>
       ),
-      code: `import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido-llc/kit";
+      code: `import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido/kit";
 // Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.
 const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;
 <DatePicker label="Introduction at" value={value} granularity="minute" hourCycle={24}
@@ -81,6 +82,13 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
         />
       ),
       code: `<DateRangePicker label="Reporting period" value={range} onChange={setRange} />`,
+    },
+    {
+      name: "Range display formats",
+      description: "Switch between numeric, month-first, and day-first display while keeping the selected period.",
+      recipeFile: "date-range-picker.recipe.tsx",
+      render: () => <RangeFormats />,
+      code: '<DateRangePicker label="Reporting period" value={range} onChange={setRange} displayFormat="day-month" />',
     },
     {
       name: "Compact and invalid",

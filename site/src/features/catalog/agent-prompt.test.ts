@@ -1,15 +1,15 @@
 import {describe,expect,it} from 'vitest';
-import registry from '@revido-llc/kit/registry.json';
+import registry from '@revido/kit/registry.json';
 import {agentLinks,buildAgentPrompt,kitLlmsTxt,rewriteKitLinks,type AgentPromptInput} from './agent-prompt';
 
-const button:AgentPromptInput={name:'Button',slug:'button',description:'Action or styled navigation.',version:'0.10.2',importLine:'import { Button } from "@revido-llc/kit";',exampleName:'Variants',exampleCode:'<Button variant="primary">Save</Button>'};
+const button:AgentPromptInput={name:'Button',slug:'button',description:'Action or styled navigation.',version:'0.10.2',importLine:'import { Button } from "@revido/kit";',exampleName:'Variants',exampleCode:'<Button variant="primary">Save</Button>'};
 
 describe('buildAgentPrompt',()=>{
  const prompt=buildAgentPrompt(button);
  it('pins the exact Kit version and names the setup the Kit needs',()=>{
-  expect(prompt).toContain('npm install --save-exact @revido-llc/kit@0.10.2');
+  expect(prompt).toContain('npm install --save-exact @revido/kit@0.10.2');
   expect(prompt).toContain('@import "tailwindcss";');
-  expect(prompt).toContain('@import "@revido-llc/kit/css";');
+  expect(prompt).toContain('@import "@revido/kit/css";');
   expect(prompt).toMatch(/KitProvider/);
  });
  it('includes the import line and the example as a fenced block',()=>{
@@ -31,7 +31,7 @@ describe('buildAgentPrompt',()=>{
  it('keeps a very long example from blowing up the prompt and points at the full page',()=>{
   const long=buildAgentPrompt({...button,exampleCode:'<Row />\n'.repeat(5000)});
   expect(long.length).toBeLessThan(8000);
-  expect(long).toContain('the full example is on the Markdown page');
+  expect(long).toContain('The full runnable example is on the Markdown page');
  });
  it('uses the given base URL and survives awkward characters in names',()=>{
   const odd=buildAgentPrompt({...button,name:'A "quoted" <Name> & more ünïcode',baseUrl:'https://example.test'});

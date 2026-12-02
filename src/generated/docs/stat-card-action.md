@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatCardAction } from "@revido-llc/kit";`
+- Import: `import { StatCardAction } from "@revido/kit";`
 - Live docs: /design/components/stat-card-action
 
 Compact ghost button for a StatCard footer. Uses the same pill chrome as
@@ -34,11 +34,15 @@ Prefer this over `Button variant="link"` inside metric cards.
 | `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
+See [StatCard](/design/components/stat-card.md) for the complete composition.
+
 ## Examples
 
 ### Aligned footer actions
 
 Shows StatCardAction in the StatCard pattern. Use it when composing that part of StatCard.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatCard
@@ -68,8 +72,8 @@ Shows StatCardAction in the StatCard pattern. Use it when composing that part of
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -2,6 +2,14 @@
 
 Runtime export gaps: none.
 
+## AddressFields
+
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange.details.format.postalCodePattern` — RegExp is a runtime object, not a JSON object.
+- `onChange.details.format.subdivisions[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
 ## AlertDialog
 
 - `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -422,6 +430,11 @@ Runtime export gaps: none.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## DescriptionList
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
 ## Dialog
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
@@ -495,6 +508,7 @@ Runtime export gaps: none.
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -536,6 +550,7 @@ Runtime export gaps: none.
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -566,6 +581,7 @@ Runtime export gaps: none.
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
@@ -578,6 +594,7 @@ Runtime export gaps: none.
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
@@ -748,6 +765,10 @@ Runtime export gaps: none.
 
 - `navigate` — Function/render prop requires application code; it is not a literal or binding.
 - `useHref` — Function/render prop requires application code; it is not a literal or binding.
+
+## KitThemeScope
+
+- `theme.variables` — Record<`--${string}`, string> has no expressible JSON fields.
 
 ## Label
 

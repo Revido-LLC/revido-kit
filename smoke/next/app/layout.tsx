@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { revidoFont } from "@revido-llc/kit/next/font";
-import { NextKitProvider } from "@revido-llc/kit/next";
+import { revidoFont } from "@revido/kit/next/font";
+import { NextKitProvider } from "@revido/kit/next";
 import "./globals.css";
 
 export default function RootLayout({ children }: { children: ReactNode }) {

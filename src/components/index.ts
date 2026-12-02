@@ -4,6 +4,7 @@
  */
 export * from "./alert-dialog";
 export * from "./auth-layout";
+export * from "./address-fields";
 export * from "./amount";
 export * from "./avatar";
 export * from "./badge";
@@ -24,6 +25,7 @@ export * from "./command";
 export * from "./data-table";
 export * from "./data-grid";
 export * from "./date-picker";
+export * from "./description-list";
 export * from "./dialog";
 export * from "./display-options";
 export * from "./editable-title";

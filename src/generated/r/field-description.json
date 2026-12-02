@@ -5,7 +5,7 @@
   "title": "FieldDescription",
   "description": "Help text under a field (12px, tertiary).",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "label",
@@ -17,13 +17,13 @@
     {
       "path": "components/field-description.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/field-description\nimport { FieldDescription, TextField, FieldLabel, Input, FieldError } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField className={fieldStyles.root} isInvalid>\n      <FieldLabel>Invoice reference</FieldLabel>\n      <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n      <FieldDescription>Shown on the PDF.</FieldDescription>\n      <FieldError>Enter a full reference.</FieldError>\n    </TextField>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
     "docs": "/design/components/field-description",
-    "import": "import { FieldDescription } from \"@revido-llc/kit\";"
+    "import": "import { FieldDescription } from \"@revido/kit\";"
   }
 }

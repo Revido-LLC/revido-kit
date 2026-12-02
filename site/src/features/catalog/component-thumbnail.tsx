@@ -1,6 +1,6 @@
 'use client';
-import {useEffect, useState, type ReactNode} from 'react';
-import {KitProvider} from '@revido-llc/kit';
+import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
 import {ACTS_ON_MOUNT} from './preview-policy';
@@ -17,6 +17,24 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
   const [ref, inView] = useInView<HTMLDivElement>();
   const [state, setState] = useState<ThumbnailState>(ACTS_ON_MOUNT.has(slug) ? 'static' : 'pending');
   const [preview, setPreview] = useState<ReactNode>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const frame = stage?.closest<HTMLElement>('[data-thumbnail]');
+    if (!stage || !frame) return;
+    // Fit the natural preview with its padding before the transform is applied.
+    const fit = () => {
+      const scale = Math.min(.62, frame.clientWidth / stage.offsetWidth, frame.clientHeight / stage.offsetHeight);
+      stage.style.setProperty('--thumbnail-scale', String(scale));
+    };
+    fit();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(fit);
+    observer.observe(frame);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [state]);
 
   useEffect(() => {
     if (!inView || ACTS_ON_MOUNT.has(slug)) return;
@@ -34,9 +52,9 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
   }, [inView, slug]);
 
   return (
-    <div ref={ref} data-thumbnail={state} className="thumbnail" aria-hidden="true" inert>
+    <div ref={ref} data-thumbnail={state} className="thumbnail site-grid" aria-hidden="true" inert>
       {state === 'ready'
-        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div className="thumbnail-stage">{preview}</div></PreviewBoundary></KitProvider>
+        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage">{preview}</div></PreviewBoundary></KitProvider>
         : <span className="thumbnail-fallback">{state === 'pending' ? '' : fallback}</span>}
     </div>
   );

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { DraftStatus } from "@revido-llc/kit";`
+- Import: `import { DraftStatus } from "@revido/kit";`
 - Live docs: /design/components/draft-status
 
 Quiet, polite autosave feedback. A failed transport never disables its editor.
@@ -35,6 +35,8 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 
 Compares the available states of DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <DraftStatus status={sync.status} onRetry={sync.retry} />
 ```
@@ -42,6 +44,8 @@ Compares the available states of DraftStatus. Use it for autosaving drafts with 
 ### Dutch
 
 Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <KitProvider locale="nl-NL" messages={{ "Saved": "Opgeslagen", "Saving…": "Opslaan…", "Loading draft…": "Concept laden…", "Offline · retrying": "Offline · we proberen het opnieuw", "Not saved · retry": "Niet opgeslagen · opnieuw proberen", "Retry": "Opnieuw proberen" }}>
@@ -61,8 +65,8 @@ Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

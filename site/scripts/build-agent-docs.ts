@@ -4,12 +4,19 @@ import {mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import registry from '@revido-llc/kit/registry.json' with {type: 'json'};
+import registry from '@revido/kit/registry.json' with {type: 'json'};
+import {verifyPublicKit} from './verify-public-kit';
+import kitPackage from '@revido/kit/package.json' with {type: 'json'};
 import {renderAgentDocs} from '../src/features/catalog/agent-docs';
 
 const require = createRequire(import.meta.url);
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const readKit = (path: string) => readFileSync(require.resolve(`@revido-llc/kit/${path}`), 'utf8');
+const readKit = (path: string) => readFileSync(require.resolve(`@revido/kit/${path}`), 'utf8');
+const proofPath = join(publicDir, 'kit-release.json');
+rmSync(proofPath, {force: true});
+const proof = process.argv.includes('--public') ? verifyPublicKit(kitPackage.version, path => {
+  return readFileSync(require.resolve(`@revido/kit/${path === 'docs/index.json' ? 'docs.json' : path}`));
+}) : null;
 
 const files = renderAgentDocs({
   slugs: registry.components.map(component => component.slug),
@@ -23,4 +30,5 @@ for (const [path, text] of files) {
   mkdirSync(dirname(target), {recursive: true});
   writeFileSync(target, text);
 }
+if (proof) writeFileSync(proofPath, JSON.stringify(proof) + '\n');
 console.log(`[agent-docs] wrote ${files.size} files to public/ (llms.txt + ${files.size - 1} component pages)`);

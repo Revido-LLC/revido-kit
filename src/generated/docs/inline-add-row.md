@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { InlineAddRow } from "@revido-llc/kit";`
+- Import: `import { InlineAddRow } from "@revido/kit";`
 - Live docs: /design/components/inline-add-row
 
 Ghost add row at the end of a WorkItemList. Press to enter a name; Enter
@@ -49,6 +49,8 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 
 Shows create repeatedly with InlineAddRow. Use it to create several child records using only their names.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />
 ```
@@ -57,6 +59,8 @@ Shows create repeatedly with InlineAddRow. Use it to create several child record
 
 Shows failed draft with InlineAddRow. Use it to create several child records using only their names.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <InlineAddRow label="Add task" onCreate={createTask} />
 ```
@@ -64,6 +68,8 @@ Shows failed draft with InlineAddRow. Use it to create several child records usi
 ### Full form only
 
 Shows full form only with InlineAddRow. Use it to create several child records using only their names.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />
@@ -86,8 +92,8 @@ Shows full form only with InlineAddRow. Use it to create several child records u
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

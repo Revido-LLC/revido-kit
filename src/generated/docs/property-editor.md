@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyEditor } from "@revido-llc/kit";`
+- Import: `import { PropertyEditor } from "@revido/kit";`
 - Live docs: /design/components/property-editor
 
 Compact rich-text value surface for a PropertyField. Its content grows in
@@ -42,15 +42,19 @@ descriptions and documents, and a Dialog for comfortable expanded editing.
 
 Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { PropertyField, PropertyEditor } from "@revido-llc/kit";
-import { Editor } from "@revido-llc/kit/editor";
+import { PropertyField, PropertyEditor } from "@revido/kit";
+import { Editor } from "@revido/kit/editor";
 <PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>
 ```
 
 ### Read-only preview
 
 Shows read-only preview with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} readOnly /></PropertyEditor>
@@ -71,8 +75,8 @@ Shows read-only preview with PropertyEditor. Use it for steps or short rich-text
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { WorkItemRow, WorkItemList } from "@revido-llc/kit";`
+- Import: `import { WorkItemRow, WorkItemList } from "@revido/kit";`
 - Live docs: /design/components/work-item-row
 
 Shared related-work row: leading → identifier → truncated title → aligned metadata →
@@ -60,6 +60,8 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 
 Shows densities with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <WorkItemList aria-label="Tasks" compact>
   <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}
@@ -73,6 +75,8 @@ Shows densities with WorkItemRow. Use it for child tasks, features, bugs or depe
 
 Shows read-only summary with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <WorkItemList aria-label="Feature summary" compact>
   <WorkItemRow item={feature} identifier="APP-1" leading={{ kind: "status", category: "done" }}
@@ -83,6 +87,8 @@ Shows read-only summary with WorkItemRow. Use it for child tasks, features, bugs
 ### Always-visible quick actions
 
 Shows always-visible quick actions with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <WorkItemRow item={task} onOpen={openTask}
@@ -112,8 +118,8 @@ Shows always-visible quick actions with WorkItemRow. Use it for child tasks, fea
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `identifier`, `leading`, `metadata`, `reviewer`, `actions`, `children`
 
@@ -172,7 +178,8 @@ Shows always-visible quick actions with WorkItemRow. Use it for child tasks, fea
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

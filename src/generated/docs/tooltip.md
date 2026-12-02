@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Tooltip } from "@revido-llc/kit";`
+- Import: `import { Tooltip } from "@revido/kit";`
 - Live docs: /design/components/tooltip
 
 A short text hint for an icon-only or truncated control, optionally with its
@@ -54,6 +54,8 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 
 Opens after 500ms of hover, instantly on keyboard focus.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Tooltip content="Search" shortcut={["⌘", "K"]}>
   <Button variant="ghost" size="icon" aria-label="Search"><Search /></Button>
@@ -64,6 +66,8 @@ Opens after 500ms of hover, instantly on keyboard focus.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Tooltip content="Open draft"><Button>Open</Button></Tooltip>
 ```
@@ -71,6 +75,8 @@ Static component anatomy; bind events in the consuming app.
 ### Clipped text and links
 
 Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Tooltip content={document.title}><span className="max-w-(--size-step-48) truncate">{document.title}</span></Tooltip>
@@ -93,8 +99,8 @@ Text becomes focusable without an action role. Native or router links must forwa
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `content`
 

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { AttachmentPreview } from "@revido-llc/kit";`
+- Import: `import { AttachmentPreview } from "@revido/kit";`
 - Live docs: /design/components/attachment-preview
 
 ## When to use
@@ -56,6 +56,8 @@
 
 Wrapped monospace text stays readable and signals a truncated response.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentPreview item={file} content={{ kind: "text", text: fileText }} onOpenChange={setOpen} />
 ```
@@ -63,6 +65,8 @@ Wrapped monospace text stays readable and signals a truncated response.
 ### Markdown
 
 Markdown uses the Kit read-only renderer so headings and rich text remain safe.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentPreview item={file} content={{ kind: "text", format: "markdown", text: markdown }} onOpenChange={setOpen} />
@@ -72,6 +76,8 @@ Markdown uses the Kit read-only renderer so headings and rich text remain safe.
 
 Sheet tabs switch between static, scrollable table previews.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentPreview item={file} content={{ kind: "table", sheets: fileSheets }} onOpenChange={setOpen} />
 ```
@@ -80,6 +86,8 @@ Sheet tabs switch between static, scrollable table previews.
 
 The image fits the dialog; the PDF includes a new-tab fallback.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <AttachmentPreview item={file} content={{ kind: "image", src: file.previewUrl, alt: file.name }} onOpenChange={setOpen} />
 ```
@@ -87,6 +95,8 @@ The image fits the dialog; the PDF includes a new-tab fallback.
 ### Loading and error
 
 A skeleton becomes an actionable error when the application reports a failure.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AttachmentPreview item={file} content={{ kind: "error", message: error, onRetry: retry }} onOpenChange={setOpen} />
@@ -112,8 +122,8 @@ A skeleton becomes an actionable error when the application reports a failure.
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

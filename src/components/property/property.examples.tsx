@@ -129,7 +129,7 @@ function optionsSource(options: PropertyOption[]): string {
 function imports(configs: DemoConfig[], grid = false): string {
   const glyphs = new Set(configs.map((config) => config.icon as string));
   if (configs.some((config) => config.options.some((option) => option.leading?.kind === "icon"))) Object.values(OPTION_ICONS).forEach((icon) => glyphs.add(icon));
-  return `"use client";\n\nimport { useState } from "react";\nimport { ${[...glyphs].join(", ")} } from "lucide-react";\nimport { Icon, PropertySelect, ${grid ? "PropertyGrid, " : ""}type PropertyOption } from "@revido-llc/kit";\n`;
+  return `"use client";\n\nimport { useState } from "react";\nimport { ${[...glyphs].join(", ")} } from "lucide-react";\nimport { Icon, PropertySelect, ${grid ? "PropertyGrid, " : ""}type PropertyOption } from "@revido/kit";\n`;
 }
 
 function selectSource(config: DemoConfig, settings: PlaygroundValues, optionsName = "options", valueName = "value", setter = "setValue", indent = "    "): string {
@@ -234,8 +234,8 @@ export const { meta, examples } = defineExamples(
     { name: "Rail field layout", description: "Each row has a fixed wrapping label column and a value chip aligned to the left. Use label icons throughout a group or omit them throughout.", render: () => <RecordProperties rail />, code: recordSnippet(true) },
     { name: "Record property bar", description: "Status, priority, assignee, multiple labels and due date compose the property bar used in RecordDrawer.", render: () => <RecordProperties />, code: recordSnippet(false) },
 
-    { name: "Literal anatomy", description: "A controlled property value; bind persistence in the consuming app.", render: () => <SelectDemo config={CONFIGS.Status} />, code: "import { useState } from \"react\";\nimport { PropertySelect } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() {\n  const [value, setValue] = useState<string | null>(\"todo\");\n  return <PropertySelect label=\"Status\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} value={value} onChange={setValue} />;\n}" },
-    { name: "Grouped people with roles", description: "Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.", render: () => <GroupedPeopleDemo />, code: `"use client";\nimport { useState } from "react";\nimport { PropertySelect, personOption, type OptionSection } from "@revido-llc/kit";
+    { name: "Literal anatomy", description: "A controlled property value; bind persistence in the consuming app.", render: () => <SelectDemo config={CONFIGS.Status} />, code: "import { useState } from \"react\";\nimport { PropertySelect } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n  const [value, setValue] = useState<string | null>(\"todo\");\n  return <PropertySelect label=\"Status\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} value={value} onChange={setValue} />;\n}" },
+    { name: "Grouped people with roles", description: "Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.", render: () => <GroupedPeopleDemo />, code: `"use client";\nimport { useState } from "react";\nimport { PropertySelect, personOption, type OptionSection } from "@revido/kit";
 const options: OptionSection[] = [
   { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" })] },
   { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" })] },

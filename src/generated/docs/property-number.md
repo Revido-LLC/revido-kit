@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { PropertyNumber } from "@revido-llc/kit";`
+- Import: `import { PropertyNumber } from "@revido/kit";`
 - Live docs: /design/components/property-number
 
 Compact localized number for a record's estimate, hours or quantity.
@@ -49,11 +49,13 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 
 Shows suffix and bounds with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -69,11 +71,13 @@ export default function Example() {
 
 Shows decimal comma with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -89,11 +93,13 @@ export default function Example() {
 
 Clear the input to return null. A zero estimate stays visible.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(null);
@@ -109,11 +115,13 @@ export default function Example() {
 
 Shows property icon in the label with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -131,11 +139,13 @@ export default function Example() {
 
 Shows disabled with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 "use client";
 import { useState } from "react";
 import { Clock } from "lucide-react";
-import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+import { Icon, PropertyField, PropertyNumber } from "@revido/kit";
 
 export default function Example() {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -151,9 +161,11 @@ export default function Example() {
 
 Bind a localized number property in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { useState } from "react";
-import { PropertyNumber } from "@revido-llc/kit";
+import { PropertyNumber } from "@revido/kit";
 export default function PropertyAnatomy() {
   const [value, setValue] = useState<number | null>(3);
   return <PropertyNumber label="Estimate" value={value} suffix="points" onChange={setValue} />;
@@ -177,8 +189,8 @@ export default function PropertyAnatomy() {
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

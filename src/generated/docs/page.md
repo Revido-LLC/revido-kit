@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido-llc/kit";`
+- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido/kit";`
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
@@ -55,6 +55,8 @@ body is inset or reaches the panel edge (scrolling surfaces preserve it).
 
 PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a far-end ⋯ menu after app controls on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 // app shell, once
 <PageProvider>
@@ -83,6 +85,8 @@ PageBar + Page: the title and count become the bar's h1; page actions are labell
 
 Shows narrow page (settings, forms) with Page. Use it for every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Page width="narrow">
   <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
@@ -93,6 +97,8 @@ Shows narrow page (settings, forms) with Page. Use it for every page. Wrap the a
 ### Full-bleed board
 
 The page keeps one padding. Only the PageEdge board breaks out to the panel edges; every other row — even custom ones — stays aligned with the PageBar without spacing of its own.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageContent>
@@ -109,6 +115,8 @@ The page keeps one padding. Only the PageEdge board breaks out to the panel edge
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
 ```
@@ -116,6 +124,8 @@ Static component anatomy; bind events in the consuming app.
 ### Literal anatomy 2
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageTitle title="Drafts" count={1} />
@@ -125,6 +135,8 @@ Static component anatomy; bind events in the consuming app.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PageCount title="Drafts" count={1} />
 ```
@@ -132,6 +144,8 @@ Static component anatomy; bind events in the consuming app.
 ### Long record title
 
 A narrow record frame preserves the full title on pointer hover and keyboard focus.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PageProvider>
@@ -156,8 +170,8 @@ A narrow record frame preserves the full title on pointer hover and keyboard foc
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

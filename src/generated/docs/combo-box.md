@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { ComboBox } from "@revido-llc/kit";`
+- Import: `import { ComboBox } from "@revido/kit";`
 - Live docs: /design/components/combo-box
 
 A text input with a filtered option list: type to narrow, arrows to move,
@@ -71,6 +71,8 @@ projects). For short fixed lists use Select; for free text use TextField.
 
 Shows filtering with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ComboBox label="Client" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />
 ```
@@ -78,6 +80,8 @@ Shows filtering with ComboBox. Use it for picking one record from a long or sear
 ### Async search
 
 `filter="none"` + `onInputChange`: you fetch and pass the matching `items`; set `isLoading` while waiting.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ComboBox label="Client" filter="none" items={results} inputValue={query}
@@ -88,6 +92,8 @@ Shows filtering with ComboBox. Use it for picking one record from a long or sear
 
 Shows error with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />
 ```
@@ -95,6 +101,8 @@ Shows error with ComboBox. Use it for picking one record from a long or searchab
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />
@@ -118,8 +126,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `emptyState`, `label`, `description`
 
@@ -396,7 +404,8 @@ Static component anatomy; bind events in the consuming app.
         "trash-2",
         "user",
         "users",
-        "x"
+        "x",
+        "revido-assistant"
       ]
     },
     "shared8": {

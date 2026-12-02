@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ExampleMatrix } from "../../lib/example-matrix";
+import NotificationChannels from "./checkbox-group.recipe";
 import { defineExamples } from "../../lib/examples";
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "./checkbox";
 
@@ -37,7 +38,7 @@ export const { meta, examples } = defineExamples(
     component: "Checkbox",
     category: "forms",
     status: "stable",
-    description: "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.",
+    description: "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
     whenToUse: [
       "Independent yes/no answers in a form that is submitted later.",
       "Selecting rows in a list or table (with indeterminate for “select all”).",
@@ -48,8 +49,9 @@ export const { meta, examples } = defineExamples(
       "Choosing exactly one option — use RadioGroup or Select.",
     ],
     keyboard: ["Space — toggle", "Tab — move focus"],
-    tokens: ["primary", "primary-foreground", "border-strong", "background", "ring", "radius-sm"],
+    tokens: ["primary", "primary-foreground", "foreground-tertiary", "background-control", "ring", "radius-control"],
     subcomponents: ["CheckboxGroup", "CheckboxIndicator", "checkboxBoxClassName"],
+    subcomponentPreviews: { CheckboxGroup: "Group", CheckboxIndicator: "Static anatomy" },
     related: ["Switch", "RadioGroup"],
     preview: () => (
       <div className="flex items-center gap-4">
@@ -100,13 +102,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Group",
       description: "One labelled set; `value` is the array of checked values.",
-      render: () => (
-        <CheckboxGroup label="Notify me by" defaultValue={["email"]} description="You can change this later.">
-          <Checkbox value="email">Email</Checkbox>
-          <Checkbox value="slack">Slack</Checkbox>
-          <Checkbox value="push">Push</Checkbox>
-        </CheckboxGroup>
-      ),
+      recipeFile: "checkbox-group.recipe.tsx",
+      render: () => <NotificationChannels />,
       code: `<CheckboxGroup label="Notify me by" value={channels} onChange={setChannels}>
   <Checkbox value="email">Email</Checkbox>
   <Checkbox value="slack">Slack</Checkbox>

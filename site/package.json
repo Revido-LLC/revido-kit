@@ -6,6 +6,7 @@
     "dev": "node scripts/studio-proxy.mjs & proxy_pid=$!; next dev; status=$?; kill $proxy_pid 2>/dev/null; exit $status",
     "lint": "eslint .",
     "build": "next build",
+    "build:public": "pnpm --dir .. build && pnpm build:previews && pnpm build:agent-docs --public && KIT_SITE_PUBLIC=1 next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -15,7 +16,7 @@
     "predev": "pnpm build:agent-docs"
   },
   "dependencies": {
-    "@revido-llc/kit": "workspace:*",
+    "@revido/kit": "workspace:*",
     "lucide-react": "1.54.0",
     "motion": "14.0.0",
     "next": "16.4.6",

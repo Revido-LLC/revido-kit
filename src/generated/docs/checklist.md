@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Checklist } from "@revido-llc/kit";`
+- Import: `import { Checklist } from "@revido/kit";`
 - Live docs: /design/components/checklist
 
 Readiness in a Callout. Use compact chips for a header, grouped rows for details; use Checkbox for editable toggles.
@@ -35,11 +35,15 @@ Readiness in a Callout. Use compact chips for a header, grouped rows for details
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Callout](/design/components/callout.md) for the complete composition.
+
 ## Examples
 
 ### Transition requirements · collapsed
 
 Shows Checklist in the Callout pattern. Use it when composing that part of Callout.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={false} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>
@@ -67,8 +71,8 @@ Shows Checklist in the Callout pattern. Use it when composing that part of Callo
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -1,13 +1,13 @@
 # Checkbox
 
-> 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
+> 18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido-llc/kit";`
+- Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido/kit";`
 - Live docs: /design/components/checkbox
 
-A checkbox: 16px box, 4px radius, a quiet resting border and a light check.
+A checkbox: 18px box with a clear resting border and a light check.
 Cobalt fill when checked (or a dash when indeterminate), soft focus halo.
 Pass `children` for a clickable label.
 
@@ -71,6 +71,8 @@ and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 
 Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Checkbox>Unchecked</Checkbox>
 <Checkbox defaultSelected>Checked</Checkbox>
@@ -82,6 +84,8 @@ Compares the available states of Checkbox. Use it for independent yes/no answers
 
 Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Checkbox description="The client sees this item on the proposal.">Visible to client</Checkbox>
 ```
@@ -90,16 +94,37 @@ Shows with description with Checkbox. Use it for independent yes/no answers in a
 
 One labelled set; `value` is the array of checked values.
 
+Runnable example
+
 ```tsx
-<CheckboxGroup label="Notify me by" value={channels} onChange={setChannels}>
-  <Checkbox value="email">Email</Checkbox>
-  <Checkbox value="slack">Slack</Checkbox>
-</CheckboxGroup>
+"use client";
+
+import { useState } from "react";
+import { Checkbox, CheckboxGroup } from "@revido/kit";
+
+export default function NotificationChannels() {
+  const [channels, setChannels] = useState(["email"]);
+  return (
+    <div className="flex flex-col gap-3">
+      <CheckboxGroup label="Notify me by" value={channels} onChange={setChannels}
+        description="You can change this later.">
+        <Checkbox value="email">Email</Checkbox>
+        <Checkbox value="slack">Slack</Checkbox>
+        <Checkbox value="push">Push</Checkbox>
+      </CheckboxGroup>
+      <output className="text-body text-foreground-secondary">
+        Selected channels: {channels.join(", ") || "none"}
+      </output>
+    </div>
+  );
+}
 ```
 
 ### Select all rows
 
 Indeterminate when some, not all, rows are selected.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Checkbox isSelected={all} isIndeterminate={some && !all} onChange={selectAll}>All tasks</Checkbox>
@@ -109,6 +134,8 @@ Indeterminate when some, not all, rows are selected.
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <CheckboxGroup label="Notifications" defaultValue={["updates"]}><Checkbox value="updates">Updates</Checkbox><Checkbox value="comments">Comments</Checkbox></CheckboxGroup>
 ```
@@ -116,6 +143,8 @@ Static component anatomy; bind events in the consuming app.
 ### Static anatomy
 
 A literal starting point; bind selection and validation in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CheckboxIndicator isSelected isIndeterminate={false} />
@@ -125,10 +154,10 @@ A literal starting point; bind selection and validation in the consuming app.
 
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
-- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
-- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `radius-sm`
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
@@ -138,8 +167,8 @@ A literal starting point; bind selection and validation in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `description`, `children`
 
@@ -254,7 +283,6 @@ A literal starting point; bind selection and validation in the consuming app.
 - `checkbox/states#indeterminate` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/states#disabled` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/with-description` — Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.
-- `checkbox/group` — One labelled set; `value` is the array of checked values.
 - `checkbox/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarGroup } from "@revido-llc/kit";`
+- Import: `import { SidebarGroup } from "@revido/kit";`
 - Live docs: /design/components/sidebar-group
 
 A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
@@ -31,11 +31,15 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Expanded
 
 Shows SidebarGroup in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [active, setActive] = useState("home");
@@ -65,8 +69,8 @@ const [active, setActive] = useState("home");
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `children`
 

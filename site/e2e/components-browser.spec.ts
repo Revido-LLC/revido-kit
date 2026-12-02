@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import registry from '@revido-llc/kit/registry.json' with {type:'json'};
+import registry from '@revido/kit/registry.json' with {type:'json'};
 import {groupByCategory,toBrowseComponents} from '../src/features/catalog/browse';
 
 const SECTIONS=['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays'];
@@ -22,6 +22,18 @@ test.describe('components browser sidebar',()=>{
   const current=rail(page).getByRole('link',{name:'Calendar',exact:true});
   await expect(current).toHaveAttribute('aria-current','page');
   await expect(current).toBeInViewport();
+ });
+
+ test('the desktop sidebar uses the header palette and the catalog heading font',async({page})=>{
+  await page.goto('/components/calendar');
+  const layout=rail(page).locator('.catalog-sidebar');
+  const header=page.getByRole('banner',{name:'Revido Kit'});
+  const headingFont=await page.getByRole('heading',{name:'Calendar',level:1}).evaluate(el=>getComputedStyle(el).fontFamily);
+  await expect(section(page,'Forms')).toHaveCSS('font-family',headingFont);
+  await expect(section(page,'Forms').locator('svg[data-slot="icon"]')).toHaveCount(1);
+  const accent=await section(page,'Forms').locator('svg[data-slot="icon"]').evaluate(el=>getComputedStyle(el).color);
+  await expect(rail(page).getByRole('link',{name:'Calendar',exact:true})).toHaveCSS('color',accent);
+  expect(await layout.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await header.evaluate(el=>getComputedStyle(el).backgroundColor));
  });
 
  test('search filters the sidebar and clearing restores it',async({page})=>{
@@ -69,22 +81,19 @@ test.describe('components browser sidebar',()=>{
   await expect(current).toBeInViewport();
  });
 
- test('the rail fills exactly the visible height while the header scrolls away',async({page})=>{
+ test('the rail fills the viewport below the sticky header',async({page})=>{
   await page.goto('/components');
-  const box=()=>rail(page).evaluate(element=>{const r=element.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),viewport:innerHeight}});
-  for(const y of [0,40,200]){
+  const header=page.getByRole('banner',{name:'Revido Kit'});
+  for(const y of [0,40,1200]){
    await page.evaluate(top=>window.scrollTo(0,top),y);
-   // The rail's height follows the header through an animation frame, so wait for it to settle instead of sleeping.
-   await expect.poll(async()=>{const b=await box();return Math.abs(b.bottom-b.viewport)<=1},{message:`bottom at scroll ${y}`,timeout:5000}).toBe(true);
-   expect((await box()).top,`top at scroll ${y}`).toBeLessThanOrEqual(Math.max(0,76-y)+1);
+   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(y);
+   const headerBox=(await header.boundingBox())!;
+   const railBox=(await rail(page).boundingBox())!;
+   expect(headerBox.y).toBe(0);
+   expect(railBox.y).toBe(headerBox.height);
+   expect(railBox.y+railBox.height).toBe(page.viewportSize()!.height);
+   await expect(header.getByRole('button',{name:'Search site'})).toBeInViewport();
   }
- });
-
- test('the rail sticks to the top of the screen once the header has scrolled away',async({page})=>{
-  await page.goto('/components');
-  await page.evaluate(()=>window.scrollTo(0,1200));
-  await page.waitForTimeout(200);
-  expect(await rail(page).evaluate(element=>Math.round(element.getBoundingClientRect().top))).toBeLessThanOrEqual(1);
  });
 
  test('keeps the sidebar while moving between components',async({page})=>{
@@ -109,6 +118,21 @@ test.describe('components browser on a phone',()=>{
   await sheet.getByRole('link',{name:'Button',exact:true}).click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(sheet).toBeHidden();
+ });
+
+ test('the mobile sidebar uses the same brand palette in dark mode',async({page})=>{
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.goto('/components');
+  const header=page.getByRole('banner',{name:'Revido Kit'});
+  const background=await header.evaluate(el=>getComputedStyle(el).backgroundColor);
+  const open=page.getByRole('button',{name:'Open components menu'});
+  const sheet=page.getByRole('dialog',{name:'Components'});
+  await expect(async()=>{
+   if(!await sheet.isVisible())await open.click();
+   await expect(sheet).toBeVisible({timeout:1500});
+  }).toPass({timeout:15000});
+  await expect(sheet.locator('.catalog-sidebar')).toHaveCSS('background-color',background);
+  await expect(sheet.getByRole('searchbox',{name:'Search components'})).toBeVisible();
  });
  for(const width of [320,375,414]){
   test(`has no horizontal scroll at ${width}px`,async({page})=>{

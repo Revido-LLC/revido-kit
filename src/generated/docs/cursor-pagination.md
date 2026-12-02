@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { CursorPagination } from "@revido-llc/kit";`
+- Import: `import { CursorPagination } from "@revido/kit";`
 - Live docs: /design/components/cursor-pagination
 
 Previous/next navigation for opaque cursor windows without a known total.
@@ -40,11 +40,15 @@ pages; this footer intentionally shows no page numbers or size picker.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Pagination](/design/components/pagination.md) for the complete composition.
+
 ## Examples
 
 ### Cursor windows
 
 Shows CursorPagination in the Pagination pattern. Use it when composing that part of Pagination.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel="Previous gaps" nextLabel="Next gaps" />
@@ -66,8 +70,8 @@ Shows CursorPagination in the Pagination pattern. Use it when composing that par
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `summary`, `children`
 

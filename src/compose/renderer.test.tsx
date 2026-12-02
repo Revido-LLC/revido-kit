@@ -48,8 +48,8 @@ describe("KitRenderer", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Offline · retrying");
   });
   it("registers every published runtime component, with explicit model/editor exclusions", () => {
-    const expectedCore = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido-llc/kit" && entry.name !== "Option").map((entry) => entry.name));
-    const expectedEditors = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido-llc/kit/editor").map((entry) => entry.name));
+    const expectedCore = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido/kit" && entry.name !== "Option").map((entry) => entry.name));
+    const expectedEditors = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido/kit/editor").map((entry) => entry.name));
     expect(Object.keys(componentMap).sort()).toEqual([...expectedCore].sort());
     expect(Object.keys(editorComponentMap).sort()).toEqual([...expectedEditors].sort());
   });

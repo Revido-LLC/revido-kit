@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Link } from "@revido-llc/kit";`
+- Import: `import { Link } from "@revido/kit";`
 - Live docs: /design/components/link
 
 Inline text navigation. In-app hrefs go through the Kit router (client-side
@@ -35,6 +35,7 @@ navigation that should look like a button (use `<Button href>`).
 | `children` | `ReactNode` |  | Content rendered inside the link; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `external` | `boolean` |  | Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon. Defaults to true for absolute `http(s)://` hrefs. |
+| `underline` | `boolean` | `true` | Show the animated underline. Set to false for wordmarks and labelled navigation. |
 | `variant` | `"default" \| "subtle"` | `"default"` | `default` cobalt text; `subtle` secondary text for dense UI and metadata. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `download` | `boolean \| string` |  | Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download). |
@@ -55,6 +56,8 @@ navigation that should look like a button (use `<Button href>`).
 
 Shows variants with Link. Use it for navigation inside text, tables and metadata.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Link href="/team/ana">Ana</Link>
 <Link variant="subtle" href="/projects/42">Website redesign</Link>
@@ -63,6 +66,8 @@ Shows variants with Link. Use it for navigation inside text, tables and metadata
 ### External
 
 Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Link href="https://react-spectrum.adobe.com/react-aria/">React Aria docs</Link>
@@ -82,8 +87,8 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 
@@ -105,6 +110,11 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
       ],
       "description": "`default` cobalt text; `subtle` secondary text for dense UI and metadata.",
       "default": "default"
+    },
+    "underline": {
+      "type": "boolean",
+      "description": "Show the animated underline. Set to false for wordmarks and labelled navigation.",
+      "default": true
     },
     "external": {
       "type": "boolean",

@@ -4,13 +4,13 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido-llc/kit/editor";`
+- Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido/kit/editor";`
 - Live docs: /design/components/editor
 
 Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
 Localize toolbar, menu, media and announcement copy through `KitProvider messages`
 or nested `KitProvider messages`. App-authored document content, references,
-extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
+extra slash commands and errors remain app owned. See `@revido/kit/docs/localization.md`.
 
 ## When to use
 
@@ -19,7 +19,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 - Profiles govern initial/controlled content, menus, shortcuts, rules and paste. A pasted fragment with unsupported content degrades entirely to plain text; text style and alignment the profile does not allow are stripped instead, keeping the rest of the paste. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.
 - Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).
 - Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.
-- Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.
+- Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.
 - Call fromHtml inside try/catch: it throws a RangeError for input over 1,000,000 characters, nesting deeper than 100 elements, or HTML whose document would fail validateRichDoc (over 100,000 nodes or 1,000,000 bytes of JSON). Links beyond 200 keep their text. It is a small subset reader, not a browser parser: do not use it as a server-side gate for untrusted HTML; validate with validateRichDoc.
 - Text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. Without a profile the full schema applies and text style is kept; profile=email keeps it and adds font, size, text colour and highlight toolbar controls; WhatsApp and custom profiles that do not list textStyle strip pasted styles and keep the rest of the paste. Paste follows the browser and TipTap (span styles and <font> attributes, nested spans merged); fromHtml reads the styles of inline elements. Safe values are normalized (named colours to hex, sizes clamped to 8–72 px/pt, unsafe font names left out); validateRichDoc accepts only canonical values. safeTextColor, safeFontSize, safeFontFamily and FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS come from /editor/codec; setTextStyle sets or clears (null) values.
 - WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.
@@ -28,7 +28,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 - Paste, drop or pick inline images with onUploadImage; paste YouTube, Vimeo or Loom URLs on their own line, or use /video and onUploadVideo.
 - Upload callbacks receive file and { onProgress } and return { src, displaySrc?, alt?, width?, height? } or null. src is a durable token-free path; displaySrc is a session-only preview.
 - Private media uses resolveMediaSrc on EditorProvider, Editor or EditorReadOnly; JSON and Markdown keep the storage path. MCP consumers resolve paths through their own storage.
-- Import from @revido-llc/kit/editor and install its optional TipTap 3.30.5 peers.
+- Import from @revido/kit/editor and install its optional TipTap 3.30.5 peers.
 
 ## When not to use
 
@@ -87,12 +87,41 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 
 ## Examples
 
+### Delivery brief
+
+Edit a Markdown document with task items and a formatting menu.
+
+Runnable example
+
+```tsx
+"use client";
+
+import { Editor, type ReferenceSource } from "@revido/kit/editor";
+
+const people: ReferenceSource = {
+  id: "user",
+  label: "People",
+  search: async query => [{ id: "ana", label: "Ana Torres" }]
+    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),
+};
+
+export default function DeliveryBrief() {
+  return <div className="w-full max-w-(--size-step-160)">
+    <Editor aria-label="Delivery brief" sources={[people]} defaultMarkdown={
+      "## Delivery brief\n\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\n\n- [x] Review page structure\n- [ ] Approve the handoff"
+    } />
+  </div>;
+}
+```
+
 ### Descriptions and documents
 
 Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor } from "@revido-llc/kit/editor";
+import { Editor } from "@revido/kit/editor";
 <Editor aria-label="Description" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />
 ```
 
@@ -100,8 +129,10 @@ import { Editor } from "@revido-llc/kit/editor";
 
 One @ search groups People, Docs, Issues and Projects. Each source controls its search row, inline chip and link target.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";
+import { Editor, type ReferenceSource } from "@revido/kit/editor";
 const usersSource: ReferenceSource = {
   id: "user", label: "People",
   search: (query, { signal }) => api.searchPeople(query, { signal }),
@@ -116,8 +147,10 @@ const usersSource: ReferenceSource = {
 
 A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
 ```
 
@@ -125,8 +158,10 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 Share one registry across a project's document and comment editors. Dedicated # and [[ triggers search Issues and Docs; @ searches People and Projects.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor, EditorComposer, EditorProvider } from "@revido-llc/kit/editor";
+import { Editor, EditorComposer, EditorProvider } from "@revido/kit/editor";
 const projectSources = [
   usersSource,
   { ...docsSource, trigger: "[[" },
@@ -143,8 +178,10 @@ const projectSources = [
 
 Paste, drop or choose images with /image. This fixture uploader reports progress and resolves after 800ms; selection, alt text, caption and resize remain in the editor.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor } from "@revido-llc/kit/editor";
+import { Editor } from "@revido/kit/editor";
 <Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {
   const image = await storage.uploadImage(file, { onProgress });
   return { src: image.url, alt: file.name, width: image.width, height: image.height };
@@ -155,8 +192,10 @@ import { Editor } from "@revido-llc/kit/editor";
 
 The document keeps a durable storage path. This demo denies access and shows the neutral placeholder; your app resolves authorized paths to signed display URLs.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor, EditorProvider } from "@revido-llc/kit/editor";
+import { Editor, EditorProvider } from "@revido/kit/editor";
 <EditorProvider resolveMediaSrc={(src, { kind, signal }) => storage.signAuthorizedMedia(src, { kind, signal })}>
   <Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {
     const media = await storage.uploadImage(file, { onProgress });
@@ -170,8 +209,10 @@ import { Editor, EditorProvider } from "@revido-llc/kit/editor";
 
 The demo fails each file's first attempt. Its inline Retry reuses the file; Remove discards the placeholder.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor } from "@revido-llc/kit/editor";
+import { Editor } from "@revido/kit/editor";
 <Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {
   // Throw on failure; the editor keeps the file for Retry and Remove.
   return storage.uploadImage(file, { onProgress });
@@ -182,8 +223,10 @@ import { Editor } from "@revido-llc/kit/editor";
 
 Paste a YouTube, Vimeo or Loom URL on its own line for a privacy-friendly embed. /video accepts a URL or a file when onUploadVideo is configured.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor } from "@revido-llc/kit/editor";
+import { Editor } from "@revido/kit/editor";
 <Editor aria-label="Description" onUploadVideo={async (file, { onProgress }) => {
   const video = await storage.uploadVideo(file, { onProgress });
   return { src: video.url, alt: file.name };
@@ -196,8 +239,10 @@ import { Editor } from "@revido-llc/kit/editor";
 
 Shows comment composer with Editor. Use it for record descriptions, documents, and comment composers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />
 ```
 
@@ -205,9 +250,11 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 A calm empty composer with model selection and a context ring in its toolbar.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
-import { ModelPicker, ContextMeter } from "@revido-llc/kit";
+import { EditorComposer } from "@revido/kit/editor";
+import { ModelPicker, ContextMeter } from "@revido/kit";
 <EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />
 ```
 
@@ -215,8 +262,10 @@ import { ModelPicker, ContextMeter } from "@revido-llc/kit";
 
 A page-level composer with a Kit card shadow and a built-in send action.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />
 ```
 
@@ -224,8 +273,10 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 The file picker and queued PDF stay with an empty message and keep send available.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer aria-label="Message" attachments={{ items: files, onRemove: removeFile, onRetry: retryFile }} attachAction={{ onFiles: addFiles, multiple: true }} sendAction={{ onPress: send }} />
 ```
 
@@ -233,8 +284,10 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 Rest, focus, retained draft and dark states in a compact side panel shell.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />
 ```
 
@@ -242,8 +295,10 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 While a response is running the send button becomes a stop button.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />
 ```
 
@@ -251,20 +306,51 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.
 
+Runnable example
+
 ```tsx
-import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";
-<EditorProvider sources={projectSources}>
-  <EditorReadOnly value={record.description_json} markdown={record.description} />
-</EditorProvider>
+"use client";
+
+import { EditorReadOnly, type ReferenceSource } from "@revido/kit/editor";
+
+const sources: ReferenceSource[] = [
+  {
+    id: "user",
+    label: "People",
+    search: async () => [{ id: "ana", label: "Ana Torres" }],
+    renderPreview: ({ label }) => <div className="flex flex-col gap-1">
+      <strong className="text-body">{label}</strong>
+      <span className="text-body text-foreground-secondary">Design lead</span>
+    </div>,
+  },
+  {
+    id: "doc",
+    label: "Docs",
+    search: async () => [{ id: "spec", label: "Delivery spec" }],
+    renderPreview: ({ label }) => <div className="flex flex-col gap-1">
+      <strong className="text-body">{label}</strong>
+      <span className="text-body text-foreground-secondary">Website launch</span>
+    </div>,
+  },
+];
+
+export default function DeliveryDecision() {
+  return <EditorReadOnly
+    markdown={"## Decision\n\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]]."}
+    sources={sources} commentAnchors={{ anchors: [{ id: "comment-1", from: 12, to: 13 }] }}
+  />;
+}
 ```
 
 ### Email reply with fixed toolbar
 
 Email controls and paragraph alignment, a focus ref and Cmd/Ctrl+Enter submission. The preview is the sanitized transport HTML.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
-import { toHtml, fromHtml, fromMarkdown } from "@revido-llc/kit/editor/codec";
+import { EditorComposer } from "@revido/kit/editor";
+import { toHtml, fromHtml, fromMarkdown } from "@revido/kit/editor/codec";
 <EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;
 // Restore a received message; fromHtml throws a RangeError for input over its limits.
 let restored;
@@ -275,9 +361,11 @@ try { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeE
 
 Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer, type EditorHandle } from "@revido-llc/kit/editor";
-import { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido-llc/kit/editor/codec";
+import { EditorComposer, type EditorHandle } from "@revido/kit/editor";
+import { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido/kit/editor/codec";
 const editor = useRef<EditorHandle>(null);
 <EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;
 // Restore transport markup with fromWhatsAppMarkup(text).
@@ -287,17 +375,58 @@ const editor = useRef<EditorHandle>(null);
 
 A literal Markdown seed composes without application callbacks or reference sources.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { Editor } from "@revido-llc/kit/editor";
+import { Editor } from "@revido/kit/editor";
 <Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />
+```
+
+### Composer with mentions
+
+Type a comment and use @ to mention people or link records. Send runs a local example action.
+
+Runnable example
+
+```tsx
+"use client";
+
+import { useRef, useState } from "react";
+import { EditorComposer, type EditorHandle, type ReferenceSource } from "@revido/kit/editor";
+
+const people = [{ id: "ana", label: "Ana Torres" }, { id: "marco", label: "Marco Silva" }];
+const sources: ReferenceSource[] = [{
+  id: "user",
+  label: "People",
+  search: async (query, { signal }) => {
+    signal.throwIfAborted();
+    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));
+  },
+}];
+
+export default function ProjectComment() {
+  const editor = useRef<EditorHandle>(null);
+  const [sent, setSent] = useState("");
+  const send = () => setSent(editor.current?.getText().trim() ?? "");
+  return (
+    <div className="flex w-full max-w-(--size-step-160) flex-col gap-3">
+      <EditorComposer ref={editor} aria-label="Project comment"
+        placeholder="Write a comment. Type @ to mention someone." sources={sources}
+        submitShortcut="mod-enter" onSubmit={send} sendAction={{ onPress: send }} />
+      {sent && <p role="status" className="text-body text-foreground-secondary">Sent in this demo. {sent}</p>}
+    </div>
+  );
+}
 ```
 
 ### Portable composer
 
 Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorComposer } from "@revido-llc/kit/editor";
+import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />
 ```
 
@@ -305,8 +434,10 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { EditorReadOnly } from "@revido-llc/kit/editor";
+import { EditorReadOnly } from "@revido/kit/editor";
 <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />
 ```
 
@@ -341,8 +472,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
 ## Agent readiness
 
 - Readiness: **agent-actionable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit/editor`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/editor`
 
 ### Props schema
 
@@ -471,6 +602,10 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
           },
           "renderChip": {
             "$ref": "#/definitions/shared3"
+          },
+          "renderPreview": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
             "$ref": "#/definitions/shared3"
@@ -3838,6 +3973,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
+- `editor/delivery-brief` — Edit a Markdown document with task items and a formatting menu.
 - `editor/portable-description` — A literal Markdown seed composes without application callbacks or reference sources.
 
 ## Unsupported props
@@ -3850,6 +3986,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.

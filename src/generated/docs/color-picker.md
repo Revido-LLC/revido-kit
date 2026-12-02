@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { ColorPicker } from "@revido-llc/kit";`
+- Import: `import { ColorPicker } from "@revido/kit";`
 - Live docs: /design/components/color-picker
 
 Swatch control opening a saturation/brightness area, hue slider, hex field
@@ -53,6 +53,8 @@ color descriptions and keyboard behavior for each channel.
 
 Pick visually or enter an exact hex value; the controlled value is always a hex string.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} />
 ```
@@ -61,6 +63,8 @@ Pick visually or enter an exact hex value; the controlled value is always a hex 
 
 Keep a short palette available alongside arbitrary color selection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
 ```
@@ -68,6 +72,8 @@ Keep a short palette available alongside arbitrary color selection.
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ColorPicker aria-label="Custom color" value="hsl(210, 50%, 50%)" />
@@ -92,8 +98,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

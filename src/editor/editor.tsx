@@ -21,7 +21,7 @@ import TableRow from "@tiptap/extension-table-row";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
 import TaskList from "@tiptap/extension-task-list";
-import TaskItem from "@tiptap/extension-task-item";
+import { EditorTaskDisabledContext, KitTaskItem } from "./extensions/task-item";
 import Highlight from "@tiptap/extension-highlight";
 import { TextStyle } from "./extensions/text-style";
 import { TEXT_ALIGNMENTS, dropUnsafePresentation, elementAlignment } from "./codec/text-style";
@@ -112,7 +112,7 @@ function profilePastedSlice(slice: Slice, profile: ReturnType<typeof resolveEdit
  * Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
  * Localize toolbar, menu, media and announcement copy through `KitProvider messages`
  * or nested `KitProvider messages`. App-authored document content, references,
- * extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
+ * extra slash commands and errors remain app owned. See `@revido/kit/docs/localization.md`.
  */
 export function Editor(props: EditorProps) {
   const t = useKitMessages();
@@ -217,12 +217,7 @@ export function Editor(props: EditorProps) {
         },
       }),
       TaskList,
-      // TipTap's interactive node view omits renderHTML's data-type attribute.
-      // Keep the editing and read-only task rows on the same token styling.
-      TaskItem.configure({
-        nested: true,
-        HTMLAttributes: { "data-type": "taskItem" },
-      }),
+      KitTaskItem,
       Highlight,
       TextStyle.configure({ isAllowed: () => allowsMark(resolveEditorProfile(latest.current.profile), "textStyle") }),
       Typography,
@@ -485,7 +480,9 @@ export function Editor(props: EditorProps) {
           commentAnchors={props.commentAnchors}
         />
       ) : (
-        <EditorContent editor={editor} />
+        <EditorTaskDisabledContext.Provider value={disabled}>
+          <EditorContent editor={editor} />
+        </EditorTaskDisabledContext.Provider>
       )}
       {!disabled && editor && format && (!props.toolbar || format.link || format.focus) && !menu ? (
         <FormatBar

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { Toolbar, ToolbarSeparator } from "@revido-llc/kit";`
+- Import: `import { Toolbar, ToolbarSeparator } from "@revido/kit";`
 - Live docs: /design/components/toolbar
 
 A row of controls that acts as one tab stop: Tab enters/leaves, arrow keys
@@ -50,6 +50,8 @@ switching views (use `SegmentedControl`) or a list page's search + filter row
 
 Filter, sort and display controls with active chips and Reset view.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Toolbar aria-label="View controls">
   <FilterButton … />
@@ -62,6 +64,8 @@ Filter, sort and display controls with active chips and Reset view.
 ### Filter bar
 
 Shows filter bar with Toolbar. Use it to filter / sort / display bars above lists.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="Tasks controls" className="flex-wrap">
@@ -85,6 +89,8 @@ Shows filter bar with Toolbar. Use it to filter / sort / display bars above list
 
 Independent formatting toggles announce their state with aria-pressed.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Toolbar aria-label="Editor formatting">
   <Button variant="ghost" aria-pressed={bold} onPress={() => setBold(!bold)}><Bold /> Bold</Button>
@@ -96,6 +102,8 @@ Independent formatting toggles announce their state with aria-pressed.
 ### Gantt zoom
 
 Arrow to a zoom choice, then Enter or Space to select it. Today restores the current week in this demo.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="Timeline zoom">
@@ -109,6 +117,8 @@ Arrow to a zoom choice, then Enter or Space to select it. Today restores the cur
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>
@@ -128,8 +138,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { ContextMenu } from "@revido-llc/kit";`
+- Import: `import { ContextMenu } from "@revido/kit";`
 - Live docs: /design/components/context-menu
 
 A `Menu` opened at the pointer by right-click. Pair with `useContextMenu()`:
@@ -53,11 +53,15 @@ undiscoverable and absent on touch.
 | `shouldCloseOnSelect` | `boolean` |  | Whether the menu should close when the menu item is selected. |
 | `shouldFocusWrap` | `boolean` |  | Whether keyboard navigation is circular. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Context menu
 
 Shows ContextMenu in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const menu = useContextMenu();
@@ -85,8 +89,8 @@ const menu = useContextMenu();
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { MultiComboBox } from "@revido-llc/kit";`
+- Import: `import { MultiComboBox } from "@revido/kit";`
 - Live docs: /design/components/multi-combo-box
 
 Search and select several records, displayed as removable, keyboard-navigable chips.
@@ -14,7 +14,7 @@ a single record and CheckboxGroup for a short, permanently visible set of choice
 Localize Kit-owned accessible names, actions and announcements with
 `KitProvider messages` (or nested `KitProvider messages`). Existing
 label/empty-state props still take precedence. The complete catalog is in
-`@revido-llc/kit/docs/localization.md`.
+`@revido/kit/docs/localization.md`.
 
 ## When to use
 
@@ -75,6 +75,8 @@ label/empty-state props still take precedence. The complete catalog is in
 
 Shows tones and selections with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MultiComboBox label="Disciplines" items={[{ id: "design", label: "Design", tone: "primary" }, { id: "engineering", label: "Engineering", tone: "success" }]} defaultSelectedKeys={["design"]} />
 ```
@@ -83,6 +85,8 @@ Shows tones and selections with MultiComboBox. Use it to pick several tags, peop
 
 Shows loading and retry with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <MultiComboBox label="People" items={people} isLoading={pending} loadError={error} onRetry={reload} />
 ```
@@ -90,6 +94,8 @@ Shows loading and retry with MultiComboBox. Use it to pick several tags, people 
 ### Linked records
 
 Shows linked records with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MultiComboBox label="Project teams" items={selectedTeams} selectedKeys={teamIds} onSelectionChange={setTeamIds} loadOptions={searchTeams} onCreate={openTeamDrawer} />
@@ -112,8 +118,8 @@ Shows linked records with MultiComboBox. Use it to pick several tags, people or 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`
 

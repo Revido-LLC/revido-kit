@@ -1,5 +1,5 @@
 /**
- * @revido-llc/kit/tokens — token source and theming API.
+ * @revido/kit/tokens — token source and theming API.
  *
  * - `revidoTheme`: the default theme input.
  * - `createTheme()`: derive a client theme (usually just a new accent).
@@ -15,3 +15,4 @@ export { hexToOklch } from "./color";
 export { NEUTRAL_STEPS, ACCENT_STEPS, SCALE_STEPS, neutral, accent, scale, scaleEntries, oklch } from "./ramp";
 export type { ScaleName } from "./ramp";
 export type { ThemeInput, MainColor, TokenDef, TokenType, Mode } from "./types";
+export { createKitThemeSnapshot, type KitThemeSnapshot } from "./theme-snapshot";

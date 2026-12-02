@@ -5,7 +5,7 @@
   "title": "WorkSteps",
   "description": "Shows the steps an assistant takes during a reply and a compact summary when finished.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "message",
@@ -17,13 +17,13 @@
     {
       "path": "components/work-steps.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/work-steps\nimport { WorkSteps } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <WorkSteps state=\"running\" steps={steps} startedAt={Date.now() - 4000} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/work-steps\nimport { WorkSteps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkSteps state=\"running\" steps={steps} startedAt={Date.now() - 4000} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "beta",
     "docs": "/design/components/work-steps",
-    "import": "import { WorkSteps } from \"@revido-llc/kit\";"
+    "import": "import { WorkSteps } from \"@revido/kit\";"
   }
 }

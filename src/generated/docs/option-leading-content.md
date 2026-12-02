@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionLeadingContent } from "@revido-llc/kit";`
+- Import: `import { type OptionLeadingContent } from "@revido/kit";`
 - Live docs: /design/components/option-leading-content
 
 The same decorative 16px leading box in lists, selected values and chips.
@@ -28,11 +28,15 @@ The same decorative 16px leading box in lists, selected values and chips.
 | `inheritColor` | `boolean` | `false` | Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. |
 | `leading` | `OptionLeading` |  | Content placed before the main label in option leading content; use it for an icon, avatar or other identifier. |
 
+See [Option](/design/components/option.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
@@ -64,8 +68,8 @@ Shows OptionLeadingContent in the Option pattern. Use it when composing that par
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -111,7 +115,8 @@ Shows OptionLeadingContent in the Option pattern. Use it when composing that par
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

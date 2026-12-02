@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { OverlayHost } from "@revido-llc/kit";`
+- Import: `import { OverlayHost } from "@revido/kit";`
 - Live docs: /design/components/overlay-host
 
 Renders the Kit overlays (Popover, Menu, Select, Tooltip, FilterButton…)
@@ -40,6 +40,8 @@ content element. Kit Dialogs/Sheets don't need it.
 
 Hosts a Kit control's portals within a foreign modal; use it when that modal confines focus and pointer events to its content.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <OverlayHost><Button>Open menu</Button></OverlayHost>
 ```
@@ -53,8 +55,8 @@ Hosts a Kit control's portals within a foreign modal; use it when that modal con
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

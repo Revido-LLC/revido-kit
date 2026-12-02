@@ -5,7 +5,7 @@ added automatically), the second the nested `Menu`.
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { SubmenuTrigger } from "@revido-llc/kit";`
+- Import: `import { SubmenuTrigger } from "@revido/kit";`
 - Live docs: /design/components/submenu-trigger
 
 Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is
@@ -35,11 +35,15 @@ added automatically), the second the nested `Menu`.
 | `children` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>[]` |  | The contents of the SubmenuTrigger. The first child should be an Item (the trigger) and the second child should be the Popover (for the submenu). |
 | `delay` | `number` | `200` | The delay time in milliseconds for the submenu to appear after hovering over the trigger. |
 
+See [Menu](/design/components/menu.md) for the complete composition.
+
 ## Examples
 
 ### Row actions
 
 Shows SubmenuTrigger in the Menu pattern. Use it when composing that part of Menu.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MenuTrigger>
@@ -74,8 +78,8 @@ Shows SubmenuTrigger in the Menu pattern. Use it when composing that part of Men
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

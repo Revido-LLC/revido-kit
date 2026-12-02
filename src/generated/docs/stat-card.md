@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatCard, StatCardAction } from "@revido-llc/kit";`
+- Import: `import { StatCard, StatCardAction } from "@revido/kit";`
 - Live docs: /design/components/stat-card
 
 A single labelled metric on a Card surface — pipeline totals, forecast,
@@ -45,6 +45,8 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 
 Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatCard label="Pipeline" value="$128k" detail="12 open" />
 <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
@@ -53,6 +55,8 @@ Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI s
 ### Aligned footer actions
 
 Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatCard
@@ -82,8 +86,8 @@ Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dash
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `value`, `detail`, `action`, `children`
 

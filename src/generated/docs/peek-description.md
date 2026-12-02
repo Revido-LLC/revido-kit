@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { PeekDescription } from "@revido-llc/kit";`
+- Import: `import { PeekDescription } from "@revido/kit";`
 - Live docs: /design/components/peek-description
 
 ## When to use
@@ -18,8 +18,9 @@
 ## Keyboard
 
 - Enter — expand / collapse to full width (focus inside)
-- Escape — close when focus is inside
-- ← / → on resize handle — nudge width
+- Escape — close when focus is inside; focus returns to the opener
+- Tab / Shift+Tab — stay in the peek and the visible page; from the last control Tab returns to the opener (wraps inside a full-width peek)
+- ← / → on resize handle — nudge width (the handle is not a tab stop when the peek is full width)
 
 ## Props
 
@@ -28,11 +29,15 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Peek](/design/components/peek.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows PeekDescription in the Peek pattern. Use it when composing that part of Peek.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
@@ -56,8 +61,8 @@ Shows PeekDescription in the Peek pattern. Use it when composing that part of Pe
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

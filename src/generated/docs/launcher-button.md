@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { LauncherButton } from "@revido-llc/kit";`
+- Import: `import { LauncherButton } from "@revido/kit";`
 - Live docs: /design/components/launcher-button
 
 A floating pill that opens an assistant or composer: leading mark, a prompt with an
@@ -52,6 +52,8 @@ height), so never set one. For a plain action use Button; for search use Command
 
 Mark, prompt, hint line and shortcut, evenly inset. Use it as the floating entry point to an assistant.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <LauncherButton
   leading={<RevMarkCircle />}
@@ -65,6 +67,8 @@ Mark, prompt, hint line and shortcut, evenly inset. Use it as the floating entry
 ### Title only
 
 Without a hint line or mark the launcher keeps its height and insets the text from the start.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <LauncherButton title="Write a reply…" shortcut="mod+enter" onPress={openComposer} />
@@ -90,8 +94,8 @@ Without a hint line or mark the launcher keeps its height and insets the text fr
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `leading`
 

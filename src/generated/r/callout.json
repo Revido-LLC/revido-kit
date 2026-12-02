@@ -5,7 +5,7 @@
   "title": "Callout",
   "description": "Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "button",
@@ -17,13 +17,13 @@
     {
       "path": "components/callout.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/callout\nimport { Callout } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" title=\"Requirements missing\">Complete the handoff to continue.</Callout>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/callout\nimport { Callout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" title=\"Requirements missing\">Complete the handoff to continue.</Callout>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
     "docs": "/design/components/callout",
-    "import": "import { Callout } from \"@revido-llc/kit\";"
+    "import": "import { Callout } from \"@revido/kit\";"
   }
 }

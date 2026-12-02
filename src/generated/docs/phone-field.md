@@ -4,14 +4,14 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { PhoneField } from "@revido-llc/kit";`
+- Import: `import { PhoneField } from "@revido/kit";`
 - Live docs: /design/components/phone-field
 
 A phone number field: a searchable dialling code picker (`+31`; the list adds country names) then the
 national number input, formatted as you type (`06 12345678` in NL). Pasting `+44 20 7946 0958` or
 `0031 6 …` switches the country. The value is E.164 (`+31612345678`) or `""`, and the field shows
 an error after it is left (or its form is submitted) when the number isn't a real number for the country (libphonenumber
-full metadata). Validate on the server with `isValidPhoneNumber` from `@revido-llc/kit/phone`.
+full metadata). Validate on the server with `isValidPhoneNumber` from `@revido/kit/phone`.
 
 Use for any phone number a person enters. Not for short codes, extensions or free-form contact
 notes (TextField).
@@ -66,6 +66,8 @@ notes (TextField).
 
 NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PhoneField label="Phone" defaultCountry="NL" preferredCountries={["NL", "BE", "DE"]}
   value={phone} onChange={(value, { isValid }) => setPhone(value)} />
@@ -74,6 +76,8 @@ NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958`
 ### Controlled E.164 value
 
 The form state holds E.164 (`+31612345678`); `onChange` also reports the country and whether the number is real.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [phone, setPhone] = useState("+31612345678");
@@ -84,6 +88,8 @@ const [phone, setPhone] = useState("+31612345678");
 
 Invalid after leaving the field, required, disabled and read-only. Error texts come from the Kit catalog or `errorMessage`.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <PhoneField label="Phone" isRequired
   errorMessage={({ reason }) => reason === "required" ? t("phone.required") : t("phone.invalid")} />
@@ -92,6 +98,8 @@ Invalid after leaving the field, required, disabled and read-only. Error texts c
 ### Restricted countries and sizes
 
 `countries` limits and orders the list (a pasted number from another country is invalid); sizes follow the shared control scale.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PhoneField aria-label="Phone" size="sm" countries={["NL", "BE", "LU"]} />
@@ -115,8 +123,8 @@ Invalid after leaving the field, required, disabled and read-only. Error texts c
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`
 

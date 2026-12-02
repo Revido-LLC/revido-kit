@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatusIcon, StatusLabel } from "@revido-llc/kit";`
+- Import: `import { StatusIcon, StatusLabel } from "@revido/kit";`
 - Live docs: /design/components/status-icon
 
 Linear-style status glyph, drawn per status **category**: backlog (dashed
@@ -47,6 +47,8 @@ labelled status use StatusLabel; for non-status chips use Badge.
 
 Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatusLabel category="in-progress" color="var(--warning)" progress={0.25}>In Progress</StatusLabel>
 <StatusLabel category="in-progress" color="var(--info)" progress={0.5}>PR Open</StatusLabel>
@@ -57,6 +59,8 @@ Fifteen workflow statuses, with hue and fill advancing within active categories.
 
 One glyph per category; colours come from tokens unless the workflow defines its own.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatusLabel category="in-progress">In progress</StatusLabel>
 <StatusLabel category="done">Done</StatusLabel>
@@ -66,6 +70,8 @@ One glyph per category; colours come from tokens unless the workflow defines its
 
 Workflow statuses keep their own colour; pass it as a CSS colour or token var.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <StatusLabel category="in-review" color={status.color}>{status.name}</StatusLabel>
 ```
@@ -73,6 +79,8 @@ Workflow statuses keep their own colour; pass it as a CSS colour or token var.
 ### Icon only
 
 In tight spots (a kanban card corner), give the icon a `label` so it is announced.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatusIcon category="blocked" label="Blocked" />
@@ -94,8 +102,8 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

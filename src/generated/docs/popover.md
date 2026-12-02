@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Popover, PopoverTrigger } from "@revido-llc/kit";`
+- Import: `import { Popover, PopoverTrigger } from "@revido/kit";`
 - Live docs: /design/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
@@ -69,6 +69,8 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 
 Pick a value: it saves and closes. The current value is highlighted.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 const [points, setPoints] = useState(3);
 const [open, setOpen] = useState(false);
@@ -87,6 +89,8 @@ const [open, setOpen] = useState(false);
 
 Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Popover placement="top" aria-label="Details">…</Popover>
 ```
@@ -94,6 +98,8 @@ Shows placements with Popover. Use it for inline editing of one property (assign
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>
@@ -116,8 +122,8 @@ Static component anatomy; bind events in the consuming app.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

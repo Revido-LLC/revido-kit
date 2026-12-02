@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { CheckboxGroup } from "@revido-llc/kit";`
+- Import: `import { CheckboxGroup } from "@revido/kit";`
 - Live docs: /design/components/checkbox-group
 
 A labelled set of checkboxes whose selected `value`s are one string array.
@@ -51,23 +51,42 @@ For a single yes/no use one Checkbox; for "pick one" use RadioGroup.
 
 ### Group
 
-Shows CheckboxGroup in the Checkbox pattern. Use it when composing that part of Checkbox.
+One labelled set; `value` is the array of checked values.
+
+Runnable example
 
 ```tsx
-<CheckboxGroup label="Notify me by" value={channels} onChange={setChannels}>
-  <Checkbox value="email">Email</Checkbox>
-  <Checkbox value="slack">Slack</Checkbox>
-</CheckboxGroup>
+"use client";
+
+import { useState } from "react";
+import { Checkbox, CheckboxGroup } from "@revido/kit";
+
+export default function NotificationChannels() {
+  const [channels, setChannels] = useState(["email"]);
+  return (
+    <div className="flex flex-col gap-3">
+      <CheckboxGroup label="Notify me by" value={channels} onChange={setChannels}
+        description="You can change this later.">
+        <Checkbox value="email">Email</Checkbox>
+        <Checkbox value="slack">Slack</Checkbox>
+        <Checkbox value="push">Push</Checkbox>
+      </CheckboxGroup>
+      <output className="text-body text-foreground-secondary">
+        Selected channels: {channels.join(", ") || "none"}
+      </output>
+    </div>
+  );
+}
 ```
 
 ## Tokens
 
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
-- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
-- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `radius-sm`
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
@@ -77,8 +96,8 @@ Shows CheckboxGroup in the Checkbox pattern. Use it when composing that part of 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `label`, `description`
 
@@ -162,7 +181,6 @@ Shows CheckboxGroup in the Checkbox pattern. Use it when composing that part of 
 
 ## Candidates
 
-- `checkbox-group/group` — One labelled set; `value` is the array of checked values.
 - `checkbox-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

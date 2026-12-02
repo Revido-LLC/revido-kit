@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { CountChip } from "@revido-llc/kit";`
+- Import: `import { CountChip } from "@revido/kit";`
 - Live docs: /design/components/count-chip
 
 One readable count style: tabs, nav items, section headers and icon badges. Zero renders nothing for overlays.
@@ -42,6 +42,8 @@ Not for status labels (use Badge) or metrics (use StatCard).
 
 Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <CountChip count={12} />
 <CountChip count={unread} tone="attention" />
@@ -50,6 +52,8 @@ Compares the semantic tones of CountChip. Use it for counts beside a label (tabs
 ### Icon overlay
 
 Shows icon overlay with CountChip. Use it for counts beside a label (tabs, nav, section headers).
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span className="relative"><Icon as={Inbox} /><CountChip count={unread} tone="attention" overlay /></span>
@@ -71,8 +75,8 @@ Shows icon overlay with CountChip. Use it for counts beside a label (tabs, nav, 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

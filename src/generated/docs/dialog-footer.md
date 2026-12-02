@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { DialogFooter } from "@revido-llc/kit";`
+- Import: `import { DialogFooter } from "@revido/kit";`
 - Live docs: /design/components/dialog-footer
 
 Actions right-aligned; primary action last (rightmost).
@@ -29,11 +29,15 @@ Actions right-aligned; primary action last (rightmost).
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [Dialog](/design/components/dialog.md) for the complete composition.
+
 ## Examples
 
 ### Literal anatomy
 
 Shows DialogFooter in the Dialog pattern. Use it when composing that part of Dialog.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
@@ -58,8 +62,8 @@ Shows DialogFooter in the Dialog pattern. Use it when composing that part of Dia
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

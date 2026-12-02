@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Slot } from "@revido-llc/kit";`
+- Import: `import { Slot } from "@revido/kit";`
 - Live docs: /design/components/slot
 
 ## When to use
@@ -32,6 +32,8 @@
 
 Merges wrapper props into one Button; use it for asChild composition while preserving the button's keyboard behavior.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <Slot><Button>Open</Button></Slot>
 ```
@@ -44,8 +46,8 @@ Merges wrapper props into one Button; use it for asChild composition while prese
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

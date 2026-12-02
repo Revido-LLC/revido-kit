@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { FilePreview } from "@revido-llc/kit";`
+- Import: `import { FilePreview } from "@revido/kit";`
 - Live docs: /design/components/file-preview
 
 In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser
@@ -43,6 +43,8 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 
 Shows image with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FilePreview src={objectUrl} name="photo.jpg" type="image/jpeg" />
 ```
@@ -51,6 +53,8 @@ Shows image with FilePreview. Use it for previewing an attachment or uploaded fi
 
 Shows text with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <FilePreview src={objectUrl} name="order.txt" type="text/plain" blob={textBlob} />
 ```
@@ -58,6 +62,8 @@ Shows text with FilePreview. Use it for previewing an attachment or uploaded fil
 ### PDF in a dialog body
 
 Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogBody>
@@ -70,6 +76,8 @@ Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment
 ### Unsupported type
 
 Shows unsupported type with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <FilePreview src={url} name="archive.zip" fallback={<Button variant="secondary">Download</Button>} />
@@ -89,8 +97,8 @@ Shows unsupported type with FilePreview. Use it for previewing an attachment or 
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `fallback`
 

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { SidebarSection } from "@revido-llc/kit";`
+- Import: `import { SidebarSection } from "@revido/kit";`
 - Live docs: /design/components/sidebar-section
 
 A collapsible branch of the navigation (e.g. "Admin" with its pages). In
@@ -38,11 +38,15 @@ section open, so nested pages stay one click away.
 | `isActive` | `boolean` |  | Highlights the header (e.g. the current page is inside the section). |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the sidebar section; use it to synchronize controlled state. |
 
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
 ## Examples
 
 ### Rev current, pinned, disabled and empty
 
 Shows SidebarSection in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
@@ -69,8 +73,8 @@ Shows SidebarSection in the Sidebar pattern. Use it when composing that part of 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `icon`, `children`
 

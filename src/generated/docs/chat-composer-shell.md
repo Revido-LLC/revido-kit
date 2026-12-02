@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ChatComposerShell } from "@revido-llc/kit";`
+- Import: `import { ChatComposerShell } from "@revido/kit";`
 - Live docs: /design/components/chat-composer-shell
 
 Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls.
@@ -33,11 +33,15 @@ Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply acc
 | `trailing` | `ReactNode` |  | Content placed after the main label in chat composer shell; use it for metadata or a secondary control. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
+See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+
 ## Examples
 
 ### Reply and media
 
 Shows ChatComposerShell in the ChatThread pattern. Use it when composing that part of ChatThread.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatComposerShell top={<ChatReplyPreview sender="Jan" text="The welcome screen preview" media="image" onCancel={cancelReply} />} editor={editor} />
@@ -66,8 +70,8 @@ Shows ChatComposerShell in the ChatThread pattern. Use it when composing that pa
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `top`, `leading`, `editor`, `trailing`
 

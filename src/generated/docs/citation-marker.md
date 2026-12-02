@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { CitationMarker } from "@revido-llc/kit";`
+- Import: `import { CitationMarker } from "@revido/kit";`
 - Live docs: /design/components/citation-marker
 
 Numbered source marker with a read-only preview and a source-open action.
@@ -40,6 +40,8 @@ Numbered source marker with a read-only preview and a source-open action.
 
 Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={openSource} />
 ```
@@ -59,8 +61,8 @@ Shows cited reason with CitationMarker. Use it to show a numbered source beside 
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

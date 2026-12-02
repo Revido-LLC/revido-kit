@@ -59,6 +59,7 @@ import { Icon } from "../components/icon/icon";
 import { InlineAddRow } from "../components/inline-add-row/inline-add-row";
 import { InlineStatus } from "../components/inline-status/inline-status";
 import { Notice } from "../components/notice/notice";
+import { DescriptionList } from "../components/description-list/description-list";
 import { StatGroup } from "../components/stat-group/stat-group";
 import { Input } from "../components/input/input";
 import { TextField } from "../components/input/text-field";
@@ -75,6 +76,7 @@ import { ModelPicker } from "../components/model-picker/model-picker";
 import { NumberField } from "../components/number-field/number-field";
 import { OneTimeCodeField } from "../components/one-time-code-field/one-time-code-field";
 import { PhoneField } from "../components/phone-field/phone-field";
+import { AddressFields } from "../components/address-fields/address-fields";
 import { ProjectCard } from "../components/project-card/project-card";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
 import { PageBar } from "../components/page/page-bar";
@@ -135,6 +137,7 @@ import { TopProgressBar } from "../components/top-progress-bar/top-progress-bar"
 import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
 import { WorkItemList, WorkItemRow } from "../components/work-item/work-item";
 import { KitProvider } from "../providers/kit-provider";
+import { KitThemeScope } from "../providers/kit-theme-scope";
 import { OverlayHost } from "../providers/overlay-host";
 import { Slot } from "../lib/slot";
 
@@ -161,7 +164,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
-  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, OptionItemContent, OptionLeadingContent, Page,
+  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, AddressFields, OptionItemContent, OptionLeadingContent, Page,
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
@@ -175,7 +178,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
-  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
+  DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
@@ -184,5 +187,5 @@ export const componentMap: ComponentMap = Object.freeze({
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
   Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps,
-  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, OverlayHost, Slot,
+  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

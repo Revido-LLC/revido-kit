@@ -5,7 +5,7 @@
   "title": "InlineStatus",
   "description": "Small tone-and-icon text inside captions, with optional source detail on focus or hover.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "meter",
@@ -16,13 +16,13 @@
     {
       "path": "components/inline-status.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/inline-status\nimport { InlineStatus } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <InlineStatus tone=\"success\">Measurements complete</InlineStatus>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-status\nimport { InlineStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineStatus tone=\"success\">Measurements complete</InlineStatus>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/inline-status",
-    "import": "import { InlineStatus } from \"@revido-llc/kit\";"
+    "import": "import { InlineStatus } from \"@revido/kit\";"
   }
 }

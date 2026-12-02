@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Actions
-- Import: `import { ChatMessageActions } from "@revido-llc/kit";`
+- Import: `import { ChatMessageActions } from "@revido/kit";`
 - Live docs: /design/components/chat-message-actions
 
 Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the same Kit menu. Not a persistence API.
@@ -50,6 +50,8 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 
 Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 <ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />
 ```
@@ -57,6 +59,8 @@ Shows message actions with ChatMessageActions. Use it to place in ChatBubble.act
 ### Disabled actions
 
 Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ChatMessageActions onReply={reply} replyDisabled replyDisabledReason="Conversation is archived" />
@@ -72,8 +76,8 @@ Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.ac
 ## Agent readiness
 
 - Readiness: **documented**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 
@@ -162,7 +166,8 @@ Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.ac
                       "trash-2",
                       "user",
                       "users",
-                      "x"
+                      "x",
+                      "revido-assistant"
                     ]
                   },
                   "tone": {

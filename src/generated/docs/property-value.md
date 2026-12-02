@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { PropertyValue } from "@revido-llc/kit";`
+- Import: `import { PropertyValue } from "@revido/kit";`
 - Live docs: /design/components/property-value
 
 Quiet read-only record value with tabular numerals, optionally led by an icon.
@@ -41,9 +41,11 @@ PropertyNumber when the viewer can change the value.
 
 Shows plain facts and property icon with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { Clock } from "lucide-react";
-import { Icon, PropertyValue } from "@revido-llc/kit";
+import { Icon, PropertyValue } from "@revido/kit";
 export default function Example() {
   return <>
     <PropertyValue>12.5 SP</PropertyValue>
@@ -56,9 +58,11 @@ export default function Example() {
 
 Shows every value visual with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { Clock } from "lucide-react";
-import { Icon, PropertyValue } from "@revido-llc/kit";
+import { Icon, PropertyValue } from "@revido/kit";
 export default function Example() {
   return <>
     <PropertyValue leading={{ kind: "status", category: "in-progress" }}>In progress</PropertyValue>
@@ -75,9 +79,11 @@ export default function Example() {
 
 Shows leading precedence with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
 import { Clock } from "lucide-react";
-import { Icon, PropertyValue } from "@revido-llc/kit";
+import { Icon, PropertyValue } from "@revido/kit";
 export default function Example() {
   return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>;
 }
@@ -87,8 +93,10 @@ export default function Example() {
 
 Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { PropertyValue } from "@revido-llc/kit";
+import { PropertyValue } from "@revido/kit";
 const actual: number | null = null;
 export default function Example() {
   return <PropertyValue>{actual ?? "—"}</PropertyValue>;
@@ -99,8 +107,10 @@ export default function Example() {
 
 Static component anatomy; bind events in the consuming app.
 
+Usage fragment · Supply the application values shown below.
+
 ```tsx
-import { PropertyValue } from "@revido-llc/kit";
+import { PropertyValue } from "@revido/kit";
 export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }
 ```
 
@@ -121,8 +131,8 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`, `unit`, `icon`
 
@@ -182,7 +192,8 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

@@ -5,7 +5,7 @@ FieldError, wired for accessibility and validation by React Aria.
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { TextField } from "@revido-llc/kit";`
+- Import: `import { TextField } from "@revido/kit";`
 - Live docs: /design/components/text-field
 
 A complete text field: Label + Input (or TextArea) + description +
@@ -62,11 +62,15 @@ owns the label and error rendering.
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `string` |  | The current value (controlled). |
 
+See [Input](/design/components/input.md) for the complete composition.
+
 ## Examples
 
 ### Settings section
 
 Shows TextField in the Input pattern. Use it when composing that part of Input.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card>
@@ -106,8 +110,8 @@ Shows TextField in the Input pattern. Use it when composing that part of Input.
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `label`, `description`, `errorMessage`
 

@@ -5,7 +5,7 @@
   "title": "FilePreview",
   "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
   "dependencies": [
-    "@revido-llc/kit"
+    "@revido/kit"
   ],
   "registryDependencies": [
     "dialog",
@@ -15,13 +15,13 @@
     {
       "path": "components/file-preview.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/file-preview\nimport { FilePreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src={objectUrl} name=\"photo.jpg\" type=\"image/jpeg\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-preview\nimport { FilePreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src={objectUrl} name=\"photo.jpg\" type=\"image/jpeg\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "/design/components/file-preview",
-    "import": "import { FilePreview } from \"@revido-llc/kit\";"
+    "import": "import { FilePreview } from \"@revido/kit\";"
   }
 }

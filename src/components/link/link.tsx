@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { actionIconColor } from "../../lib/control-styles";
 
 const VARIANTS = {
   default: "text-primary-text",
@@ -22,16 +23,15 @@ const UNDERLINE = [
   "bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat box-decoration-clone",
   "bg-position-[0_100%] bg-size-[0%_1px] pb-px",
   "hover:bg-size-[100%_1px] pressed:bg-size-[100%_1px]",
-  "transition-[color,opacity,background-size] duration-(--duration-base) ease-standard",
-  "motion-reduce:transition-none",
 ].join(" ");
-const INTERACTION = `${UNDERLINE} pressed:opacity-70`;
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
   /** Content rendered inside the link; provide it when composing its body or slots. */
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;
+  /** Show the animated underline. Set to false for wordmarks and labelled navigation. */
+  underline?: boolean;
   /**
    * Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon.
    * Defaults to true for absolute `http(s)://` hrefs.
@@ -49,7 +49,7 @@ const ABSOLUTE = /^https?:\/\//i;
  * Use in text, tables and metadata. Not for actions (use `Button`) or
  * navigation that should look like a button (use `<Button href>`).
  */
-export function Link({ variant = "default", external, href, target, rel, className, children, ...props }: LinkProps) {
+export function Link({ variant = "default", underline = true, external, href, target, rel, className, children, ...props }: LinkProps) {
   const t = useKitMessages();
   const isExternal = external ?? (href !== undefined && ABSOLUTE.test(href));
   return (
@@ -63,7 +63,10 @@ export function Link({ variant = "default", external, href, target, rel, classNa
         "cursor-pointer rounded-sm outline-none",
         "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-default disabled:opacity-50",
         VARIANTS[variant],
-        INTERACTION,
+        actionIconColor,
+        underline && UNDERLINE,
+        underline ? "transition-[color,opacity,background-size]" : "transition-[color,opacity]",
+        "duration-(--duration-base) ease-standard pressed:opacity-70 motion-reduce:transition-none",
         className,
       )}
       {...props}

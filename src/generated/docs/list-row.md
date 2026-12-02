@@ -5,7 +5,7 @@ property slots.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { ListRow } from "@revido-llc/kit";`
+- Import: `import { ListRow } from "@revido/kit";`
 - Live docs: /design/components/list-row
 
 One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing
@@ -53,11 +53,15 @@ stop propagation so they don't activate the row.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+See [ListView](/design/components/list-view.md) for the complete composition.
+
 ## Examples
 
 ### Icon beside first line
 
 Shows ListRow in the ListView pattern. Use it when composing that part of ListView.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
@@ -81,8 +85,8 @@ Shows ListRow in the ListView pattern. Use it when composing that part of ListVi
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `title`, `subtitle`, `trailing`, `children`
 
@@ -146,7 +150,8 @@ Shows ListRow in the ListView pattern. Use it when composing that part of ListVi
                 "trash-2",
                 "user",
                 "users",
-                "x"
+                "x",
+                "revido-assistant"
               ]
             },
             "tone": {

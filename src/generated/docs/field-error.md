@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { FieldError } from "@revido-llc/kit";`
+- Import: `import { FieldError } from "@revido/kit";`
 - Live docs: /design/components/field-error
 
 Validation message for a field (12px, destructive). Only renders while the
@@ -35,15 +35,28 @@ field is invalid; the text comes from `children` or native/`validate` errors.
 
 ### Field anatomy
 
-Shows FieldError in the FieldLabel pattern. Use it when composing that part of FieldLabel.
+Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.
+
+Runnable example
 
 ```tsx
-<TextField className={fieldStyles.root} isInvalid>
-  <FieldLabel>Invoice reference</FieldLabel>
-  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-  <FieldDescription>Shown on the PDF.</FieldDescription>
-  <FieldError>Enter a full reference.</FieldError>
-</TextField>
+"use client";
+
+import { Input, TextField } from "react-aria-components";
+import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
+
+export default function InvalidReference() {
+  return (
+  <TextField className={fieldStyles.root + " w-(--size-step-72)"} defaultValue="INV-" isInvalid>
+    <FieldLabel>Invoice reference</FieldLabel>
+    <div className={fieldControlVariants()}>
+      <Input className={fieldInputClassName} />
+    </div>
+    <FieldDescription>Shown on the PDF.</FieldDescription>
+    <FieldError>Enter a full reference.</FieldError>
+  </TextField>
+  );
+}
 ```
 
 ## Tokens
@@ -65,8 +78,8 @@ Shows FieldError in the FieldLabel pattern. Use it when composing that part of F
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 - Slots: `children`
 

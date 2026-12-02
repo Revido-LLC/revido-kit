@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { ChecklistProgress } from "@revido-llc/kit";`
+- Import: `import { ChecklistProgress } from "@revido/kit";`
 - Live docs: /design/components/checklist-progress
 
 Slim segmented progress for an existing header; use with getChecklistSummary(items).
@@ -29,11 +29,15 @@ Slim segmented progress for an existing header; use with getChecklistSummary(ite
 | `done` (required) | `number` |  | Number of required items already complete; use it to show progress toward readiness. |
 | `total` (required) | `number` |  | Total required items; use it with done to show the completion ratio. |
 
+See [Callout](/design/components/callout.md) for the complete composition.
+
 ## Examples
 
 ### Transition requirements · collapsed
 
 Shows ChecklistProgress in the Callout pattern. Use it when composing that part of Callout.
+
+Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={false} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>
@@ -61,8 +65,8 @@ Shows ChecklistProgress in the Callout pattern. Use it when composing that part 
 ## Agent readiness
 
 - Readiness: **composable**
-- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
-- Component entry: `@revido-llc/kit`
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
 
 ### Props schema
 

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import type { NextConfig } from 'next';
 
 // Local development has no /api/* routes of its own, so `next dev` rewrites
@@ -9,9 +10,19 @@ import type { NextConfig } from 'next';
 // Production builds return no rewrites; `output: 'export'` never sees these.
 const studioOrigin = 'http://127.0.0.1:3123';
 
+const proof = process.env.KIT_SITE_PUBLIC === '1'
+  ? JSON.parse(readFileSync(new URL('./public/kit-release.json', import.meta.url), 'utf8')) as {
+    version: string; docsHash: string;
+  }
+  : undefined;
+
 const config: NextConfig = {
+  env: {
+    NEXT_PUBLIC_KIT_VERIFIED_VERSION: proof?.version ?? '',
+    NEXT_PUBLIC_KIT_DOCS_HASH: proof?.docsHash ?? '',
+  },
   output: 'export',
-  transpilePackages: ['@revido-llc/kit'],
+  transpilePackages: ['@revido/kit'],
   images: { unoptimized: true },
   devIndicators: false,
   allowedDevOrigins: ['127.0.0.1'],

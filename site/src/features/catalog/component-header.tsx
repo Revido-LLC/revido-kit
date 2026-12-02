@@ -2,6 +2,7 @@ import type {ReactNode} from 'react';
 import {Badge, Breadcrumbs, Icon, Link, PageHeader} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {categoryLabel, type BrowseComponent} from './browse';
+import {categoryIndexHref} from './component-jobs';
 
 /** Breadcrumb, title with status, description, and previous/next within the category. */
 export function ComponentHeader({component, prev, next, actions}: {component: BrowseComponent; prev: BrowseComponent | null; next: BrowseComponent | null; actions?: ReactNode}) {
@@ -9,7 +10,7 @@ export function ComponentHeader({component, prev, next, actions}: {component: Br
     <header data-component-header className="component-header">
       <Breadcrumbs items={[
         {label: 'Components', href: '/components'},
-        {label: categoryLabel(component.category), href: `/components#category-${component.category}`},
+        {label: categoryLabel(component.category), href: categoryIndexHref(component.category)},
         {label: component.component},
       ]} />
       <PageHeader

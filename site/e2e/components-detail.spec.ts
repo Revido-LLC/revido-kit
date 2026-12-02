@@ -14,7 +14,8 @@ test.describe('component detail header',()=>{
   await page.goto('/components/button');
   const crumbs=header(page).getByRole('navigation',{name:'Breadcrumbs'});
   await expect(crumbs.getByRole('link',{name:'Components',exact:true})).toBeVisible();
-  await expect(crumbs.getByRole('link',{name:'Actions',exact:true})).toBeVisible();
+  // The category crumb opens the index filtered to that category's job (there are no category anchors any more).
+  await expect(crumbs.getByRole('link',{name:'Actions',exact:true})).toHaveAttribute('href','/components?job=take-actions');
   await expect(header(page).getByRole('heading',{level:1,name:'Button',exact:true})).toBeVisible();
   await expect(header(page).locator('[data-slot="badge"]',{hasText:'stable'})).toBeVisible();
   const around=neighbors(all,'button')!;

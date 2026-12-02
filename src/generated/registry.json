@@ -24758,10 +24758,10 @@
         },
         {
           "name": "timeFormat",
-          "type": "\"relative\" | \"time\"",
+          "type": "\"relative\" | \"time\" | \"dateTime\"",
           "required": false,
           "default": "\"relative\"",
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day) for event lines, as in Timeline.",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day) or \"dateTime\" (date and time of day) for event lines, as in Timeline.",
           "source": "kit"
         },
         {
@@ -32531,6 +32531,11 @@
           "name": "Dutch labels (nl-NL)",
           "description": "Day titles and times follow the Kit locale (KitProvider locale). The strings the Kit cannot translate for you are props: pass each in your language.",
           "code": "<Timeline items={events} limit={1}\n  earlierLabel=\"Eerder\"\n  showMoreLabel={(hidden) => `Toon nog ${hidden}`}\n  showLessLabel=\"Toon minder\"\n  timeUnavailableLabel=\"Tijd onbekend\" />"
+        },
+        {
+          "name": "Date and time per row",
+          "description": "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.",
+          "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"dateTime\" />"
         }
       ],
       "props": [
@@ -32605,10 +32610,10 @@
         },
         {
           "name": "timeFormat",
-          "type": "\"relative\" | \"time\"",
+          "type": "\"relative\" | \"time\" | \"dateTime\"",
           "required": false,
           "default": "\"relative\"",
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
           "source": "kit"
         },
         {
@@ -32713,10 +32718,10 @@
         },
         {
           "name": "timeFormat",
-          "type": "\"relative\" | \"time\"",
+          "type": "\"relative\" | \"time\" | \"dateTime\"",
           "required": false,
           "default": "\"relative\"",
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading carries the date).",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
           "source": "kit"
         },
         {

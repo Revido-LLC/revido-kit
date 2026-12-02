@@ -105,7 +105,9 @@ describe("Timeline", () => {
     const time = document.querySelector("time")!;
     expect(time).toHaveTextContent("2 Dec 2026, 20:37");
     expect(time).toHaveAttribute("datetime", "2026-12-02T19:37:00.000Z");
-    expect(time.title).toBe("2 Dec 2026, 20:37");
+    // The visible text is the full date and time: no title or tooltip that repeats it.
+    expect(time).not.toHaveAttribute("title");
+    expect(time.closest("button")).toBeNull();
   });
   it("formats dateTime in the Kit locale", () => {
     render(<KitProvider locale="nl-NL" motion={false}><TimelineItem now={now} as="div" timeZone="Europe/Amsterdam" timeFormat="dateTime" event={{ id: "a", createdAt: "2026-12-02T19:37:00.000Z", action: "x" }} /></KitProvider>);

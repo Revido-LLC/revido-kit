@@ -80,7 +80,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   density?: "default" | "compact";
   /** IANA zone for the absolute and time-of-day text. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
-  /** "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, as the tooltip says it, for logs read item by item). @default "relative" */
+  /** "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, for logs read item by item; no tooltip, since the text is already complete). @default "relative" */
   timeFormat?: "relative" | "time" | "dateTime";
   /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
   timeUnavailableLabel?: string;
@@ -104,7 +104,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
         {event.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums text-body text-foreground">{event.trailing}</span> : null}
       </div>
       {event.details ? <div data-slot="timeline-details" className="flex flex-col gap-1 text-xs text-foreground-secondary">{event.details}</div> : null}
-      {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto self-start p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
+      {validDate && timeFormat === "dateTime" ? <time dateTime={event.createdAt} className="self-start text-xs text-foreground-tertiary">{shownTime}</time>
+        : validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto self-start p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
     </div>
   </Element>;
 }

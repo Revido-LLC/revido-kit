@@ -38,7 +38,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `now` | `Date` | `new Date()` | Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. |
 | `showLessLabel` | `string` | `"Show less"` | Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs. |
 | `showMoreLabel` | `((hidden: number) => string)` | `` (hidden) => `Show ${hidden} more` `` | Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. |
-| `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
+| `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day; the day heading already carries the date, for histories reviewed after the fact) or "dateTime" (date and time of day on each item, for logs where an item is read on its own). |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 
@@ -106,6 +106,16 @@ Usage fragment · Supply the application values shown below.
   showMoreLabel={(hidden) => `Toon nog ${hidden}`}
   showLessLabel="Toon minder"
   timeUnavailableLabel="Tijd onbekend" />
+```
+
+### Date and time per row
+
+Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="dateTime" />
 ```
 
 ## Tokens
@@ -315,9 +325,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "relative",
-        "time"
+        "time",
+        "dateTime"
       ],
-      "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+      "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
       "default": "relative"
     },
     "earlierLabel": {

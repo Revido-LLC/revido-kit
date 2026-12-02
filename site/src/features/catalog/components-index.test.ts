@@ -58,7 +58,7 @@ describe('ComponentsIndex',()=>{
  });
  it('narrows to one job from the chips and announces the count',()=>{
   const {container}=render_();
-  fireEvent.click(rank(/^Collect input/));
+  fireEvent.click(rank(/^Input \d+/));
   const sections=container.querySelectorAll('section[data-job]');
   expect(sections).toHaveLength(1);
   expect(sections[0]!.getAttribute('data-job')).toBe('collect-input');
@@ -84,7 +84,7 @@ describe('ComponentsIndex',()=>{
   window.history.replaceState(null,'','/components?job=collect-input&q=date');
   const {container}=render_();
   await waitFor(()=>expect(searchbox().value).toBe('date'));
-  expect(rank(/^Collect input/).getAttribute('aria-checked')).toBe('true');
+  expect(rank(/^Input \d+/).getAttribute('aria-checked')).toBe('true');
   expect(container.querySelectorAll('a[href^="/components/"]').length).toBeGreaterThan(0);
   for(const link of container.querySelectorAll('a[href^="/components/"]'))expect(real.concat(all).find(item=>`/components/${item.slug}`===link.getAttribute('href'))!.job).toBe('collect-input');
  });
@@ -95,7 +95,7 @@ describe('ComponentsIndex',()=>{
   await act(async()=>{});
   replace.mockClear();
   fireEvent.change(searchbox(),{target:{value:'date'}});
-  fireEvent.click(rank(/^Collect input/));
+  fireEvent.click(rank(/^Input \d+/));
   await waitFor(()=>expect(replace).toHaveBeenLastCalledWith(null,'','/components?q=date&job=collect-input'));
   expect(push).not.toHaveBeenCalled();
   fireEvent.click(rank(/^All \d+/));
@@ -104,12 +104,12 @@ describe('ComponentsIndex',()=>{
  it('leaves the query and job alone when a theme preset is chosen',()=>{
   const {container}=render_();
   fireEvent.change(searchbox(),{target:{value:'date'}});
-  fireEvent.click(rank(/^Collect input/));
+  fireEvent.click(rank(/^Input \d+/));
   const before=container.querySelectorAll('a[href^="/components/"]').length;
   fireEvent.click(screen.getByRole('button',{name:'Grove'}));
   expect(studio.setBrand).toHaveBeenCalledWith({...guideForDirection(brandDirections.find(option=>option.id==='grove')!,null),notes:''});
   expect(searchbox().value).toBe('date');
-  expect(rank(/^Collect input/).getAttribute('aria-checked')).toBe('true');
+  expect(rank(/^Input \d+/).getAttribute('aria-checked')).toBe('true');
   expect(container.querySelectorAll('a[href^="/components/"]').length).toBe(before);
  });
  it('says what the site is shown in',()=>{

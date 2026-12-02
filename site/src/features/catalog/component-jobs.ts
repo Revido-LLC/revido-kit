@@ -4,19 +4,19 @@
  * rail moves to jobs too.
  */
 export type JobId = 'take-actions' | 'collect-input' | 'show-records' | 'chart-and-measure' | 'chat-and-assistants' | 'navigate' | 'structure-a-page' | 'feedback-and-status' | 'layer-on-top';
-export interface Job {id: JobId; label: string; blurb: string}
+export interface Job {id: JobId; label: string; /** A shorter name for filter chips, where a row of ten has to fit. */ short: string; blurb: string}
 
 /** In the order people look for them. */
 export const JOBS: readonly Job[] = [
-  {id: 'take-actions', label: 'Take actions', blurb: 'Buttons and commands that do something when pressed.'},
-  {id: 'collect-input', label: 'Collect input', blurb: 'Fields, pickers and form parts for getting information from people.'},
-  {id: 'show-records', label: 'Show records', blurb: 'Tables, lists and details for the things your app keeps track of.'},
-  {id: 'chart-and-measure', label: 'Chart and measure', blurb: 'Charts, meters and stat cards that make numbers readable.'},
-  {id: 'chat-and-assistants', label: 'Chat and assistants', blurb: 'Conversations, messages and attachments for chat and AI features.'},
-  {id: 'navigate', label: 'Navigate', blurb: 'Tabs, menus and breadcrumbs that move people around the app.'},
-  {id: 'structure-a-page', label: 'Structure a page', blurb: 'Pages, cards and layout pieces that hold everything else.'},
-  {id: 'feedback-and-status', label: 'Give feedback and status', blurb: 'Empty states, loading and notices that say what is going on.'},
-  {id: 'layer-on-top', label: 'Layer on top', blurb: 'Dialogs, sheets, popovers and tooltips that appear over the page.'},
+  {id: 'take-actions', label: 'Take actions', short: 'Actions', blurb: 'Buttons and commands that do something when pressed.'},
+  {id: 'collect-input', label: 'Collect input', short: 'Input', blurb: 'Fields, pickers and form parts for getting information from people.'},
+  {id: 'show-records', label: 'Show records', short: 'Records', blurb: 'Tables, lists and details for the things your app keeps track of.'},
+  {id: 'chart-and-measure', label: 'Chart and measure', short: 'Charts', blurb: 'Charts, meters and stat cards that make numbers readable.'},
+  {id: 'chat-and-assistants', label: 'Chat and assistants', short: 'Chat & AI', blurb: 'Conversations, messages and attachments for chat and AI features.'},
+  {id: 'navigate', label: 'Navigate', short: 'Navigate', blurb: 'Tabs, menus and breadcrumbs that move people around the app.'},
+  {id: 'structure-a-page', label: 'Structure a page', short: 'Layout', blurb: 'Pages, cards and layout pieces that hold everything else.'},
+  {id: 'feedback-and-status', label: 'Give feedback and status', short: 'Feedback', blurb: 'Empty states, loading and notices that say what is going on.'},
+  {id: 'layer-on-top', label: 'Layer on top', short: 'Overlays', blurb: 'Dialogs, sheets, popovers and tooltips that appear over the page.'},
 ];
 
 /** A registry category's default job. */

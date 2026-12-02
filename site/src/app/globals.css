@@ -171,6 +171,7 @@
 .components-appearance-label{color:var(--site-muted);font-size:12px;font-weight:600}
 .components-appearance .site-appearance-presets,.components-appearance .site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}
 .components-jobs{flex:1 1 320px;min-inline-size:0;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:479px){.components-appearance-label{display:none}.components-appearance .appearance-name{display:none}}
 .components-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .components-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .components-start{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}
@@ -184,4 +185,5 @@
 .thumbnail:not([data-thumbnail=ready]){background-image:none}
 /* The preview keeps its natural size, then shrinks around its centre so it sits in the middle of the frame. */
 .thumbnail-stage{width:max-content;max-width:220%;padding:20px;transform:scale(var(--thumbnail-scale,.62));transform-origin:center;pointer-events:none}
+.thumbnail-stage[data-fluid]{min-inline-size:340px}
 .thumbnail-fallback{padding:14px;font-size:12px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}

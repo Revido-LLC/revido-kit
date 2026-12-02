@@ -78,4 +78,26 @@ describe('AppearancePanel',()=>{
   fireEvent.click(screen.getByRole('button',{name:'Fine-tune'}));
   expect(props.onFineTune).toHaveBeenCalledTimes(1);
  });
+ it('keeps every action reachable by name in compact mode, as icon-only buttons',()=>{
+  const props=setup({compact:true,brand:grove});
+  for(const name of ['Dark mode','Fine-tune','Reset style']){
+   const button=screen.getByRole('button',{name});
+   expect(button.textContent?.trim(),name).toBe('');
+   expect(button.getAttribute('title'),name).toBe(name);
+  }
+  fireEvent.click(screen.getByRole('button',{name:'Dark mode'}));
+  fireEvent.click(screen.getByRole('button',{name:'Fine-tune'}));
+  fireEvent.click(screen.getByRole('button',{name:'Reset style'}));
+  expect(props.toggleTheme).toHaveBeenCalledTimes(1);
+  expect(props.onFineTune).toHaveBeenCalledTimes(1);
+  expect(props.setBrand).toHaveBeenCalledWith(null);
+ });
+ it('disables the icon-only reset without a brand',()=>{
+  setup({compact:true});
+  expect((screen.getByRole('button',{name:'Reset style'}) as HTMLButtonElement).disabled).toBe(true);
+ });
+ it('names each preset by its title even when the visible name is hidden',()=>{
+  setup();
+  for(const option of brandDirections)expect(screen.getByRole('button',{name:option.title}).getAttribute('aria-label'),option.id).toBe(option.title);
+ });
 });

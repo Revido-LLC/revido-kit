@@ -56,17 +56,17 @@ export function ComponentsIndex({components}: {components: readonly IndexCompone
   const isDefault = !state.query.trim() && state.job === 'all' && state.status === 'all';
   const announcement = result.total === 0 ? `No components match "${state.query.trim()}"` : `${result.total} components`;
 
-  const jobOptions = [{value: 'all', label: `All ${counts.all}`}, ...JOBS.map(job => ({value: job.id, label: `${job.label} ${counts[job.id]}`}))];
+  const jobOptions = [{value: 'all', label: `All ${counts.all}`}, ...JOBS.map(job => ({value: job.id, label: `${job.short} ${counts[job.id]}`}))];
 
   return <>
     <div className="components-toolbar">
       <div className="components-toolbar-row">
         <div className="components-search" data-components-search>
-          <SearchField aria-label="Search components" placeholder="Search components, or press /" value={state.query} onChange={query => patch({query})} maxLength={80} />
+          <SearchField aria-label="Filter components" placeholder="Filter by name or what it does, or press /" value={state.query} onChange={query => patch({query})} maxLength={80} />
         </div>
         <div className="components-appearance">
           <span className="components-appearance-label">Showing in {appearanceLabel(brand)}</span>
-          <AppearancePanel brand={brand} setBrand={setBrand} theme={theme} toggleTheme={toggleTheme} onFineTune={() => setAdjusting(true)} />
+          <AppearancePanel compact brand={brand} setBrand={setBrand} theme={theme} toggleTheme={toggleTheme} onFineTune={() => setAdjusting(true)} />
         </div>
       </div>
       <div className="components-toolbar-row">

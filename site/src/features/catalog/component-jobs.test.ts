@@ -12,6 +12,9 @@ describe('JOBS',()=>{
   expect(jobIds.size).toBe(9);
   expect(JOBS.map(job=>job.label)).toEqual(['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top']);
   for(const job of JOBS)expect(job.blurb.length).toBeGreaterThan(10);
+  // Chips show the short name, so each must be present, distinct and no longer than the label.
+  expect(new Set(JOBS.map(job=>job.short)).size).toBe(9);
+  for(const job of JOBS){expect(job.short.length).toBeGreaterThan(0);expect(job.short.length).toBeLessThanOrEqual(job.label.length)}
  });
  it('maps every registry category to a real job',()=>{
   for(const [category,job] of Object.entries(CATEGORY_JOB))expect(jobIds.has(job),category).toBe(true);

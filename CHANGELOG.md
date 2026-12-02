@@ -1,5 +1,15 @@
 # @revido/kit
 
+## 0.16.0
+
+### Minor Changes
+
+- 6c24eba: Timeline and TimelineItem: `timeFormat="dateTime"` shows the date and time of day on each item ("2 Dec 2026, 20:37") for logs where an item is read on its own rather than under its day heading.
+
+### Patch Changes
+
+- 4ec7807: RecordCommentStream event lines take `timeFormat="dateTime"` too, as Timeline does. In dateTime mode Timeline, TimelineItem and the event lines show the full date and time without a tooltip or title that would repeat it. Timeline gains a "Date and time per row" example.
+
 ## 0.15.1
 
 ### Patch Changes

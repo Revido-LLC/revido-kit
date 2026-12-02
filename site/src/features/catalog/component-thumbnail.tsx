@@ -13,7 +13,7 @@ type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
  * viewport, is inert and hidden from assistive tech (the card's link carries the name), and never throws.
  * The box clips and contains fixed-position children, so an overlay-like preview cannot cover the page.
  */
-export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: string}) {
+export function ComponentThumbnail({slug, fallback, maxScale = .9}: {slug: string; fallback?: string; maxScale?: number}) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [state, setState] = useState<ThumbnailState>(ACTS_ON_MOUNT.has(slug) ? 'static' : 'pending');
   const [preview, setPreview] = useState<ReactNode>(null);
@@ -25,7 +25,7 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
     if (!stage || !frame) return;
     // Fit the natural preview with its padding before the transform is applied.
     const fit = () => {
-      const scale = Math.min(.62, frame.clientWidth / stage.offsetWidth, frame.clientHeight / stage.offsetHeight);
+      const scale = Math.min(maxScale, frame.clientWidth / stage.offsetWidth, frame.clientHeight / stage.offsetHeight);
       stage.style.setProperty('--thumbnail-scale', String(scale));
     };
     fit();
@@ -34,7 +34,7 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
     observer.observe(frame);
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [state]);
+  }, [state, maxScale]);
 
   useEffect(() => {
     if (!inView || ACTS_ON_MOUNT.has(slug)) return;

@@ -155,13 +155,17 @@
 .components-category-head{display:flex;align-items:baseline;gap:10px}
 .components-category-head h2{font:690 23px/1.1 var(--site-display-font);letter-spacing:-.03em;margin:0}
 .components-category-head span{color:var(--site-muted);font-size:12px}
-.components-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.components-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .components-card{position:relative;overflow:hidden}
 .components-card-body{padding:12px 14px}
 .components-card-link{display:flex;flex-direction:column;gap:2px;font-size:13px}
 .components-card-link span{color:var(--site-muted);font-size:12px}
+.components-card-link .components-card-part{font-weight:600}
+.components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;margin-block:2px}
+.components-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .components-card-link::after{content:"";position:absolute;inset:0}
-.thumbnail{position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;height:148px;overflow:hidden;contain:layout paint;pointer-events:none;background-color:var(--site-stage);border-block-end:1px solid var(--site-brand-border)}
+.thumbnail{position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;block-size:200px;--site-grid-ink:color-mix(in srgb,var(--primary-text) 5%,transparent);overflow:hidden;contain:layout paint;pointer-events:none;background-color:var(--site-stage);border-block-end:1px solid var(--site-brand-border)}
+.components-card[data-size=large] .thumbnail{block-size:260px}
 .thumbnail:not([data-thumbnail=ready]){background-image:none}
 /* The preview keeps its natural size, then shrinks around its centre so it sits in the middle of the frame. */
 .thumbnail-stage{width:max-content;max-width:220%;padding:20px;transform:scale(var(--thumbnail-scale,.62));transform-origin:center;pointer-events:none}

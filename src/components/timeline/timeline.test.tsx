@@ -100,6 +100,17 @@ describe("Timeline", () => {
     expect(time.title).toContain("Oct 12, 2026");
     expect(time.title).toContain("11:00 AM");
   });
+  it("timeFormat dateTime shows the date and time of day on the item", () => {
+    render(<KitProvider locale="en-GB" motion={false}><Timeline items={[{ id: "a", createdAt: "2026-12-02T19:37:00.000Z", action: "x" }]} now={now} timeZone="Europe/Amsterdam" timeFormat="dateTime" /></KitProvider>);
+    const time = document.querySelector("time")!;
+    expect(time).toHaveTextContent("2 Dec 2026, 20:37");
+    expect(time).toHaveAttribute("datetime", "2026-12-02T19:37:00.000Z");
+    expect(time.title).toBe("2 Dec 2026, 20:37");
+  });
+  it("formats dateTime in the Kit locale", () => {
+    render(<KitProvider locale="nl-NL" motion={false}><TimelineItem now={now} as="div" timeZone="Europe/Amsterdam" timeFormat="dateTime" event={{ id: "a", createdAt: "2026-12-02T19:37:00.000Z", action: "x" }} /></KitProvider>);
+    expect(document.querySelector("time")).toHaveTextContent("2 dec 2026, 20:37");
+  });
   it("defaults to relative time", () => {
     render(<Timeline items={[make("1")]} now={now} />);
     expect(screen.getByText("1 hour ago")).toBeInTheDocument();

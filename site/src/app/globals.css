@@ -163,6 +163,21 @@
 .components-card-link .components-card-part{font-weight:600}
 .components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;margin-block:2px}
 .components-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.components-toolbar{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);display:flex;flex-direction:column;gap:10px;padding-block:10px;background:var(--background);border-block-end:1px solid var(--site-brand-border)}
+@media(max-width:767px){.components-toolbar{position:static}}
+.components-toolbar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.components-search{flex:1 1 260px;max-inline-size:420px}
+.components-appearance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.components-appearance-label{color:var(--site-muted);font-size:12px;font-weight:600}
+.components-appearance .site-appearance-presets,.components-appearance .site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}
+.components-jobs{flex:1 1 320px;min-inline-size:0;overflow-x:auto;scrollbar-width:thin}
+.components-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.components-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.components-start{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}
+.components-grid-large{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.components-category-blurb{margin:0;color:var(--site-muted);font-size:13px}
+.components-empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-block:40px;color:var(--site-muted)}
+.components-empty-state p{margin:0}
 .components-card-link::after{content:"";position:absolute;inset:0}
 .thumbnail{position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;block-size:200px;--site-grid-ink:color-mix(in srgb,var(--primary-text) 5%,transparent);overflow:hidden;contain:layout paint;pointer-events:none;background-color:var(--site-stage);border-block-end:1px solid var(--site-brand-border)}
 .components-card[data-size=large] .thumbnail{block-size:260px}

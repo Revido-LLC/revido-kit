@@ -188,11 +188,6 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
 /** The components most people reach for first. Curated: the site has no usage data. */
 export const START_HERE: readonly string[] = ['button', 'data-table', 'input', 'select', 'date-picker', 'tabs', 'dialog', 'sheet', 'card', 'stat-card', 'conversation', 'bar-chart'];
 
-/** Where a registry category's breadcrumb leads: the index filtered to the job that category maps to. */
-export function categoryIndexHref(category: string): string {
-  return Object.hasOwn(CATEGORY_JOB, category) ? `/components?job=${CATEGORY_JOB[category]}` : '/components';
-}
-
 interface JobEntry {slug: string; component: string; category: string; composedWith?: string}
 
 const categoryJob = (category: string): JobId => (Object.hasOwn(CATEGORY_JOB, category) ? CATEGORY_JOB[category]! : 'show-records');

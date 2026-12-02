@@ -1,9 +1,9 @@
 import {existsSync} from 'node:fs';
 import {expect,test,type Locator,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
-import {neighbors,toBrowseComponents} from '../src/features/catalog/browse';
+import {jobNeighbors,toIndexComponents} from '../src/features/catalog/index-model';
 
-const all=toBrowseComponents(registry.components);
+const all=toIndexComponents(registry.components);
 const header=(page:Page)=>page.locator('[data-component-header]');
 const block=(page:Page,index:number)=>page.locator('[data-example-block]').nth(index);
 // Retry the click until the tab is selected: a click before hydration is silently ignored.
@@ -18,7 +18,7 @@ test.describe('component detail header',()=>{
   await expect(crumbs.getByRole('link',{name:'Actions',exact:true})).toHaveAttribute('href','/components?job=take-actions');
   await expect(header(page).getByRole('heading',{level:1,name:'Button',exact:true})).toBeVisible();
   await expect(header(page).locator('[data-slot="badge"]',{hasText:'stable'})).toBeVisible();
-  const around=neighbors(all,'button')!;
+  const around=jobNeighbors(all,'button')!;
   await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(around.prev?1:0);
   const next=header(page).getByRole('link',{name:`Next: ${around.next!.component}`});
   await expect(next).toHaveAttribute('href',`/components/${around.next!.slug}`);

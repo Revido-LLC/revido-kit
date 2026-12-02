@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
-import {groupByCategory,toBrowseComponents} from '../src/features/catalog/browse';
+import {railOrder,toIndexComponents} from '../src/features/catalog/index-model';
 
 const SECTIONS=['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays'];
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
@@ -71,8 +71,8 @@ test.describe('components browser sidebar',()=>{
  });
 
  test('a deep link to a component at the bottom of the list does not scroll the page',async({page})=>{
-  const groups=groupByCategory(toBrowseComponents(registry.components));
-  const last=groups[groups.length-1]!.components.at(-1)!;
+  const groups=railOrder(toIndexComponents(registry.components));
+  const last=groups.at(-1)!.entries.at(-1)!;
   await page.goto(`/components/${last.slug}`);
   await page.waitForTimeout(1200);
   expect(await page.evaluate(()=>scrollY)).toBe(0);

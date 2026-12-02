@@ -35,7 +35,7 @@ Run step 4 with `publish` false and download the reviewed artifact and
 with write access to `@revido` then stages those exact bytes:
 
 ```sh
-npm stage publish ./revido-kit-0.14.1.tgz --ignore-scripts --access public --tag latest
+npm stage publish ./revido-kit-0.15.1.tgz --ignore-scripts --access public --tag latest
 ```
 
 Use the staged package review to approve the first release with 2FA. Verify
@@ -142,8 +142,8 @@ they use. Moving npm's `latest` tag requires no site or builder deploy.
 Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido/kit@0.14.1
-pnpm add -E @revido/kit@0.14.1
+npm install --save-exact @revido/kit@0.15.1
+pnpm add -E @revido/kit@0.15.1
 ```
 
 The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)

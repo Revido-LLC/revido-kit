@@ -70,4 +70,14 @@ describe("Button examples", () => {
     expect(button).not.toBeDisabled();
     expect(button).toHaveAccessibleDescription("You can send another reminder in 5 hours.");
   });
+
+  it("shows full page navigation as plain anchors, one of them unreachable", () => {
+    render(examples.find((example) => example.name === "Full page navigation")!.render());
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(3);
+    expect(links.every((link) => link.tagName === "A")).toBe(true);
+    expect(links[0]).toHaveAttribute("href", "/design");
+    expect(links[1]).toHaveAttribute("rel", "noopener noreferrer");
+    expect(links[2]).not.toHaveAttribute("href");
+  });
 });

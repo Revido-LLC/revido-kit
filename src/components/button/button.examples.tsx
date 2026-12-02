@@ -56,6 +56,7 @@ export const { meta, examples } = defineExamples(
       "The main action of a view or dialog (one primary per area).",
       "Secondary actions next to a primary one (secondary, outline or ghost).",
       "Navigation that should look like an action — pass `href`.",
+      "A target that must be a real page load (an API route that sets a cookie and redirects, a download, a sign-out) — pass `href` with `reloadDocument`.",
     ],
     whenNotToUse: [
       "Inline navigation in text — use a link.",
@@ -249,6 +250,21 @@ export const { meta, examples } = defineExamples(
       code: `<Button loading>Saving</Button>
 <Button disabled>Disabled</Button>
 <Button href="/projects">Open projects</Button>`,
+    },
+    {
+      name: "Full page navigation",
+      description:
+        "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
+      render: () => (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button href="/design" reloadDocument>Connect Xero</Button>
+          <Button variant="outline" href="/design" reloadDocument target="_blank">Open in a new tab <ArrowUpRight /></Button>
+          <Button variant="outline" href="/design" reloadDocument disabled>Connect Xero</Button>
+        </div>
+      ),
+      code: `<Button href="/api/xero/connect" reloadDocument>Connect Xero</Button>
+<Button variant="outline" href="/exports/invoices.csv" reloadDocument download>Download CSV</Button>
+<Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>`,
     },
     {
       name: "Disabled with a reason",

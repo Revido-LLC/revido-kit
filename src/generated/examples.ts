@@ -36,6 +36,7 @@ import * as countChipExamples from "../components/count-chip/count-chip.examples
 import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
+import * as descriptionListExamples from "../components/description-list/description-list.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
 import * as disclosureExamples from "../components/disclosure/disclosure.examples";
 import * as displayOptionsExamples from "../components/display-options/display-options.examples";
@@ -212,6 +213,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "date-range-picker": subcomponentExamples(datePickerExamples.meta, datePickerExamples.examples, "DateRangePicker"),
+  "description-list": descriptionListExamples,
   "dialog": dialogExamples,
   "dialog-trigger": subcomponentExamples(dialogExamples.meta, dialogExamples.examples, "DialogTrigger"),
   "dialog-header": subcomponentExamples(dialogExamples.meta, dialogExamples.examples, "DialogHeader"),

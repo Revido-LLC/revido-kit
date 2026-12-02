@@ -56,11 +56,20 @@ export function ComponentsShell({components, children}: {components: readonly In
   }, [activeSlug]);
 
   const results = query.trim() ? searchComponents(query, components) : null;
-  const link = (entry: {slug: string; component: string}, extra: {count?: number; badgeLabel?: string} = {}) => (
-    <SidebarItem key={entry.slug} href={`/components/${entry.slug}`} isActive={entry.slug === activeSlug} {...extra}>{entry.component}</SidebarItem>
+  // A component with parts says how many: a quiet count for the eye, and the same words in the link's name for a screen
+  // reader (the Kit's own `count` is an attention pill meant for unread items, and its label never reaches the link).
+  const link = (entry: {slug: string; component: string}, partCount = 0) => (
+    <SidebarItem
+      key={entry.slug}
+      href={`/components/${entry.slug}`}
+      isActive={entry.slug === activeSlug}
+      badge={partCount > 0 ? <span className="catalog-part-count" aria-hidden="true">{partCount}</span> : undefined}
+    >
+      {entry.component}{partCount > 0 ? <span className="sr-only">, {partsLabel(partCount)}</span> : null}
+    </SidebarItem>
   );
   const realLink = (entry: IndexComponent) => <div key={entry.slug} className="catalog-item">
-    {link(entry, entry.parts.length > 0 ? {count: entry.parts.length, badgeLabel: partsLabel(entry.parts.length)} : {})}
+    {link(entry, entry.parts.length)}
     {entry.slug === disclosedParent && entry.parts.length > 0 && (
       <div className="catalog-part-links" role="group" aria-label={`Parts of ${entry.component}`}>
         {entry.parts.map(part => link({slug: part.slug, component: part.name}))}

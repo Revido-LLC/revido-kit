@@ -56,6 +56,19 @@ test.describe('components rail by job',()=>{
   await expect(current).toBeInViewport();
  });
 
+ test('a deep link to a part far down a job is revealed inside the rail without scrolling the page',async({page})=>{
+  // The part with the most components before it in its job: the furthest the rail has to scroll to reveal it.
+  const deepest=railOrder(items).flatMap(group=>group.entries.map((entry,index)=>({entry,index}))).filter(({entry})=>entry.isPart).sort((a,b)=>b.index-a.index)[0]!.entry;
+  expect(deepest.parent).toBeDefined();
+  await page.goto(`/components/${deepest.slug}`);
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(()=>scrollY)).toBe(0);
+  await expect(rail(page).getByRole('group',{name:`Parts of ${deepest.parent!.name}`})).toBeVisible();
+  const current=rail(page).locator(`a[href="/components/${deepest.slug}"]`);
+  await expect(current).toHaveAttribute('aria-current','page');
+  await expect(current).toBeInViewport();
+ });
+
  test('previous and next stay inside a job, from its first component to its last',async({page})=>{
   test.setTimeout(120000);
   for(const group of railOrder(items)){

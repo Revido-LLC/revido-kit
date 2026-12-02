@@ -6,6 +6,8 @@ const SECTIONS=['Take actions','Collect input','Show records','Chart and measure
 const items=toIndexComponents(registry.components);
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
 const section=(page:Page,name:string)=>rail(page).getByRole('button',{name,exact:true});
+// A component with parts is announced as "Button, 1 part", so rail links are found by destination, not by exact name.
+const railLink=(page:Page,slug:string)=>rail(page).locator(`a[href="/components/${slug}"]`);
 const search=(page:Page)=>rail(page).getByRole('searchbox',{name:'Search components'});
 
 test.describe('components browser sidebar',()=>{
@@ -13,14 +15,14 @@ test.describe('components browser sidebar',()=>{
   await page.goto('/components');
   for(const name of SECTIONS)await expect(section(page,name)).toBeVisible();
   await section(page,'Take actions').click();
-  await expect(rail(page).getByRole('link',{name:'Button',exact:true})).toBeVisible();
+  await expect(railLink(page,'button')).toBeVisible();
  });
 
  test('reveals the current component for a deep link',async({page})=>{
   await page.goto('/components/calendar');
   await expect(section(page,'Collect input')).toHaveAttribute('aria-expanded','true');
   await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','false');
-  const current=rail(page).getByRole('link',{name:'Calendar',exact:true});
+  const current=railLink(page,'calendar');
   await expect(current).toHaveAttribute('aria-current','page');
   await expect(current).toBeInViewport();
  });
@@ -33,7 +35,7 @@ test.describe('components browser sidebar',()=>{
   await expect(section(page,'Collect input')).toHaveCSS('font-family',headingFont);
   await expect(section(page,'Collect input').locator('svg[data-slot="icon"]')).toHaveCount(1);
   const accent=await section(page,'Collect input').locator('svg[data-slot="icon"]').evaluate(el=>getComputedStyle(el).color);
-  await expect(rail(page).getByRole('link',{name:'Calendar',exact:true})).toHaveCSS('color',accent);
+  await expect(railLink(page,'calendar')).toHaveCSS('color',accent);
   expect(await layout.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await header.evaluate(el=>getComputedStyle(el).backgroundColor));
  });
 
@@ -48,7 +50,7 @@ test.describe('components browser sidebar',()=>{
   // Typing before the page hydrates never reaches React, so retry the first search until the results appear.
   await expect(async()=>{
    await search(page).fill('badge');
-   await expect(rail(page).getByRole('link',{name:'Badge',exact:true})).toBeVisible({timeout:1500});
+   await expect(railLink(page,'badge')).toBeVisible({timeout:1500});
   }).toPass({timeout:20000});
   await expect(section(page,'Take actions')).toHaveCount(0);
   await search(page).fill('zzzzqq');
@@ -71,7 +73,7 @@ test.describe('components browser sidebar',()=>{
   await page.getByRole('link',{name:/^Next:/}).click();
   await expect(page).toHaveURL(new RegExp(`/components/${around.next!.slug}$`));
   await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','true');
-  await expect(rail(page).getByRole('link',{name:around.next!.component,exact:true})).toHaveAttribute('aria-current','page');
+  await expect(railLink(page,around.next!.slug)).toHaveAttribute('aria-current','page');
  });
 
  test('a deep link to a component at the bottom of the list does not scroll the page',async({page})=>{
@@ -80,7 +82,7 @@ test.describe('components browser sidebar',()=>{
   await page.goto(`/components/${last.slug}`);
   await page.waitForTimeout(1200);
   expect(await page.evaluate(()=>scrollY)).toBe(0);
-  const current=rail(page).getByRole('link',{name:last.component,exact:true});
+  const current=railLink(page,last.slug);
   await expect(current).toHaveAttribute('aria-current','page');
   await expect(current).toBeInViewport();
  });
@@ -103,10 +105,10 @@ test.describe('components browser sidebar',()=>{
  test('keeps the sidebar while moving between components',async({page})=>{
   await page.goto('/components');
   await section(page,'Take actions').click();
-  await rail(page).getByRole('link',{name:'Button',exact:true}).click();
+  await railLink(page,'button').click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(rail(page)).toBeVisible();
-  await expect(rail(page).getByRole('link',{name:'Button',exact:true})).toHaveAttribute('aria-current','page');
+  await expect(railLink(page,'button')).toHaveAttribute('aria-current','page');
  });
 });
 
@@ -119,7 +121,7 @@ test.describe('components browser on a phone',()=>{
   const sheet=page.getByRole('dialog');
   await expect(sheet).toBeVisible();
   await sheet.getByRole('button',{name:'Take actions',exact:true}).click();
-  await sheet.getByRole('link',{name:'Button',exact:true}).click();
+  await sheet.locator('a[href="/components/button"]').click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(sheet).toBeHidden();
  });

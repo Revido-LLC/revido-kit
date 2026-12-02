@@ -95,4 +95,21 @@ describe('ComponentsShell rail',()=>{
   for(const text of ['x'.repeat(300),'(*[\\','<script>alert(1)</script>'])fireEvent.change(screen.getByRole('searchbox',{name:'Search components'}),{target:{value:text}});
   expect(rail()).toBeTruthy();
  });
+ it('announces the number of parts to assistive technology and shows it as a quiet count, not a notification pill',()=>{
+  route.pathname='/components/avatar';
+  const {container}=shell();
+  expect(within(rail()).getByRole('link',{name:`Avatar, ${avatar.parts.length} parts`})).toBeTruthy();
+  expect(container.querySelector('[data-slot="count-chip"]')).toBeNull();
+  const visible=container.querySelector('.catalog-part-count');
+  expect(visible?.textContent).toBe(String(avatar.parts.length));
+  expect(visible?.getAttribute('aria-hidden')).toBe('true');
+ });
+ it('says "1 part" for a component with a single part',()=>{
+  route.pathname='/components/button';
+  shell();
+  const single=real.find(item=>item.parts.length===1)!;
+  const job=single.job;
+  for(const entry of JOBS)if(entry.id===job&&section(entry.label).getAttribute('aria-expanded')!=='true')fireEvent.click(section(entry.label));
+  expect(within(rail()).getByRole('link',{name:`${single.component}, 1 part`})).toBeTruthy();
+ });
 });

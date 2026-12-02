@@ -290,7 +290,9 @@ code content.
    handoff and share links.
 4. Site cleanup and the components pages: the Kit's restyle ESLint rules in the site's CI, and
    the components page redesign (`2026-12-02-components-page-design.md`). The components page
-   work is independent of phases 0 to 3 and can ship first.
+   work is independent of phases 0 to 3 and can ship first. **Status 2026-12-02:** the components
+   page shipped ahead of the rest, in two PRs (the index, #80; the rail, breadcrumbs and neighbours by
+   job, #82) and is live; the restyle-rules-in-CI half of this phase is still open.
 
 Each phase ships behind flags and independently. The showcase can only be produced once phase 1
 works.

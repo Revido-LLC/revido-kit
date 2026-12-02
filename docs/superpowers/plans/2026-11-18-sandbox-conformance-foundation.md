@@ -13,10 +13,10 @@
 ## Global Constraints
 
 - Branch off `staging`; all work in `Revido-LLC/revido-kit` under `site/` (plus `docs/`). No builder code. No new public Kit export: the validator lives in `site/src/features/conformance/` and imports nothing from the rest of the site, so it can be lifted into a package later.
-- Kit version lockstep: the sandbox runtime is built from the site's installed `@revido-llc/kit`; the frame reports its Kit version and the host rejects a mismatch.
+- Kit version lockstep: the sandbox runtime is built from the site's installed `@revido/kit`; the frame reports its Kit version and the host rejects a mismatch.
 - Sandbox: `sandbox="allow-scripts"` only, **never** `allow-same-origin`; CSP inside the frame `default-src 'none'`, scripts `'self' blob:`, `connect-src 'none'`, images `data:` only, no `unsafe-eval`; host and frame exchange only the typed messages in `protocol.ts`; frame checks `event.source === window.parent`, host checks `event.source === iframe.contentWindow`.
-- Imports allowed in generated code: `@revido-llc/kit`, `react`, `react/jsx-runtime`, `lucide-react`, `motion/react`. Nothing else.
-- Reuse, do not reimplement, the Kit's rules: `findRestyle`, `classifyClass`, `designRestrictions` from `@revido-llc/kit/eslint`; components and props from `@revido-llc/kit/registry.json`.
+- Imports allowed in generated code: `@revido/kit`, `react`, `react/jsx-runtime`, `lucide-react`, `motion/react`. Nothing else.
+- Reuse, do not reimplement, the Kit's rules: `findRestyle`, `classifyClass`, `designRestrictions` from `@revido/kit/eslint`; components and props from `@revido/kit/registry.json`.
 - No runtime Tailwind compiler in the sandbox: its CSS is compiled at build time from the Kit plus the closed safelist.
 - Pin new dependencies to exact versions (the repo pins exactly); use `pnpm view <pkg> version` and pick the current release.
 - Generated build output (`site/public/sandbox/`) is git-ignored and produced by the site's `prebuild` and `predev`.
@@ -54,12 +54,12 @@ Failure modes the tasks' main tests do not cover, each pinned by a test in the t
   - `type Violation = {code: ViolationCode; message: string; line: number; column: number}`; `type ViolationCode = 'parse-error' | 'disallowed-import' | 'unknown-component' | 'unknown-prop' | 'spread-props' | 'inline-style' | 'dynamic-class' | 'restricted-class' | 'class-not-allowed' | 'restyle'`.
   - `type ConformanceReport = {ok: boolean; violations: Violation[]; kitComponents: string[]}`.
   - `buildRegistryIndex(registry: {components: {component: string; props?: {name: string}[]; subcomponents?: unknown}[]}): RegistryIndex`; `RegistryIndex = {has(name: string): boolean; hasProp(name: string, prop: string): boolean}`. Component names plus subcomponent names are known; a component with no listed props accepts any prop (documented in a comment).
-  - `validatePage(source: string, options?: {registry?: RegistryIndex}): ConformanceReport` (default registry built from `@revido-llc/kit/registry.json`).
+  - `validatePage(source: string, options?: {registry?: RegistryIndex}): ConformanceReport` (default registry built from `@revido/kit/registry.json`).
 
 - [ ] **Step 1: Write the failing tests** in `validate.test.ts`. First assert the registry premise (`Button` exists in the index; read a real `Button` prop name from `registry.json` in the test so fixtures never hard-code a prop that may not exist). Then cases, each with the exact `code` and a 1-based `line`:
-  - a small valid page (`import {Button, Heading} from '@revido-llc/kit'`, a `Button` with a real prop, a `div`) → `ok: true`, `kitComponents` equals `['Button','Heading']`.
+  - a small valid page (`import {Button, Heading} from '@revido/kit'`, a `Button` with a real prop, a `div`) → `ok: true`, `kitComponents` equals `['Button','Heading']`.
   - `import fs from 'node:fs'` and `import x from 'https://evil.test/x.js'` → `disallowed-import`.
-  - `import {FancyButton} from '@revido-llc/kit'` used as `<FancyButton/>` → `unknown-component`.
+  - `import {FancyButton} from '@revido/kit'` used as `<FancyButton/>` → `unknown-component`.
   - `<Button notAProp="x"/>` → `unknown-prop`; `data-testid`, `aria-label`, `key`, `children`, `className`, `id` never flagged as unknown.
   - `<Button {...props}/>` → `spread-props` (a spread cannot be checked); a spread on a plain `div` is allowed.
   - `<div style={{color:'red'}}/>` and `<Button style={...}/>` → `inline-style`.
@@ -78,7 +78,7 @@ Failure modes the tasks' main tests do not cover, each pinned by a test in the t
 - Test: `site/src/features/conformance/classes.test.ts`
 
 **Interfaces:**
-- Consumes: `Violation`, `validatePage` internals from Task 1; from `@revido-llc/kit/eslint`: `findRestyle(component, classes)`, `designRestrictions` (`{pattern, message}[]`, regex source strings).
+- Consumes: `Violation`, `validatePage` internals from Task 1; from `@revido/kit/eslint`: `findRestyle(component, classes)`, `designRestrictions` (`{pattern, message}[]`, regex source strings).
 - Produces:
   - `SAFELIST_FAMILIES`: the declared families of plain-element utilities (layout `flex|grid|inline-flex|items-*|justify-*|gap-*|flex-*|grid-cols-*|col-span-*`, spacing `p*-*|m*-*|space-*`, sizing `w-*|h-*|min-*|max-*|size-*` over the Tailwind scale plus `full|screen|fit|auto|px`, and `max-w-*` named sizes, typography `text-xs…text-3xl|font-*|leading-*|tracking-*|truncate`, shape `rounded-*|border|border-*|overflow-*`, and the Kit's semantic colour utilities `bg-*|text-*|border-*` over semantic tokens only: `background|card|muted|primary|…` taken from the Kit's token names, never palette steps).
   - `safelistClasses(): string[]` (every concrete class, expanded) and `isSafelisted(token: string): boolean` (handles variant prefixes `sm: md: lg: dark: hover: focus-visible:`).
@@ -103,7 +103,7 @@ Failure modes the tasks' main tests do not cover, each pinned by a test in the t
 - Modify (only if needed): `safelist.ts`; create `site/src/features/conformance/example-exceptions.ts`
 
 **Interfaces:**
-- Consumes: `validatePage`; `@revido-llc/kit/registry.json` (`components[].examples[]`, read the field names that hold example source from the file) and the examples the Kit exposes for the site (`@revido-llc/kit/examples` if the registry's examples carry no source).
+- Consumes: `validatePage`; `@revido/kit/registry.json` (`components[].examples[]`, read the field names that hold example source from the file) and the examples the Kit exposes for the site (`@revido/kit/examples` if the registry's examples carry no source).
 - Produces: `EXAMPLE_EXCEPTIONS: Record<string, string>` mapping an example id to the reason it is exempt (starts empty).
 
 - [ ] **Step 1: Write the failing test.** For every registry example that has TSX source, wrap it into a default-exported page if it is a bare fragment, run `validatePage`, and assert `ok` unless the example id is in `EXAMPLE_EXCEPTIONS`; assert every exception still fails (so stale exceptions are removed) and that the count of validated examples is above 150. Report the violations by example id so failures are actionable.
@@ -154,14 +154,14 @@ Failure modes the tasks' main tests do not cover, each pinned by a test in the t
 - Modify: `site/package.json` (`build:sandbox` script; `prebuild` and `predev` run it; devDependencies `esbuild`, `postcss`), `site/public/_headers`, `site/next.config.ts`, `.gitignore`, `site/src/features/studio/security-headers.test.ts`
 
 **Interfaces:**
-- Consumes: `parseHostMessage`, `FONT_STACKS`, `ThemeValues`, `FrameMessage` (Task 4); `safelistClasses` (Task 2); `createTheme`, `renderThemeCss` from `@revido-llc/kit/tokens`.
-- Produces: files under `site/public/sandbox/`: `frame.html` (import map for `react`, `react/jsx-runtime`, `react-dom/client`, `@revido-llc/kit`, `lucide-react`, `motion/react`; CSP `<meta>`; a `kit-version` meta), `frame.js`, `vendor/*.js` (ESM), `kit.css`.
+- Consumes: `parseHostMessage`, `FONT_STACKS`, `ThemeValues`, `FrameMessage` (Task 4); `safelistClasses` (Task 2); `createTheme`, `renderThemeCss` from `@revido/kit/tokens`.
+- Produces: files under `site/public/sandbox/`: `frame.html` (import map for `react`, `react/jsx-runtime`, `react-dom/client`, `@revido/kit`, `lucide-react`, `motion/react`; CSP `<meta>`; a `kit-version` meta), `frame.js`, `vendor/*.js` (ESM), `kit.css`.
 
 Frame runtime behaviour (`entry.tsx`), in order: send `{type:'ready', kitVersion}`; on a valid `render`, import the module from a Blob URL, mount its default export inside an error boundary in a React root (replacing the previous one), send `rendered` or `error`; on a valid `theme`, build the theme with `createTheme` from the values (`brand` colour, `radius` scaling the control, card and dialog radii, `density`, `font` from `FONT_STACKS`), set one `<style id="kit-theme">` from `renderThemeCss`, and toggle the `dark` class for `mode`; a `ResizeObserver` on the root sends `resize`; messages whose `event.source` is not `window.parent` or that fail the parsers are ignored; an uncaught error or unhandled rejection becomes an `error` message.
 
-- [ ] **Step 1: Write the failing build test** (`build-sandbox.test.ts`, runs the build in a temp output directory via an exported `buildSandbox({outDir})`): the expected files exist; `frame.html` contains the CSP meta with `default-src 'none'`, `script-src 'self' blob:` plus one `'sha256-…'` source that equals the SHA-256 of the inline import map's exact text (an inline import map is blocked without it), `connect-src 'none'`, no `unsafe-eval` and no `unsafe-inline` script; its `kit-version` meta equals `@revido-llc/kit/package.json`'s version; every class from `safelistClasses()` appears as a selector in `kit.css`; no network-fetching string (`http://`, `https://`) in `frame.html`. Extend `security-headers.test.ts`: `/sandbox/*` has `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and an immutable cache for `/sandbox/vendor/*`.
+- [ ] **Step 1: Write the failing build test** (`build-sandbox.test.ts`, runs the build in a temp output directory via an exported `buildSandbox({outDir})`): the expected files exist; `frame.html` contains the CSP meta with `default-src 'none'`, `script-src 'self' blob:` plus one `'sha256-…'` source that equals the SHA-256 of the inline import map's exact text (an inline import map is blocked without it), `connect-src 'none'`, no `unsafe-eval` and no `unsafe-inline` script; its `kit-version` meta equals `@revido/kit/package.json`'s version; every class from `safelistClasses()` appears as a selector in `kit.css`; no network-fetching string (`http://`, `https://`) in `frame.html`. Extend `security-headers.test.ts`: `/sandbox/*` has `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and an immutable cache for `/sandbox/vendor/*`.
 - [ ] **Step 2: Run** them. Expected: FAIL.
-- [ ] **Step 3: Implement `buildSandbox`** in `build-sandbox.mjs`: esbuild bundles each vendor module as ESM from the site's installed packages and `frame.js` from `entry.tsx` (externals resolved by the import map, not bundled twice); compile `kit.css` with the PostCSS API and `@tailwindcss/postcss` from `@import "tailwindcss"; @import "@revido-llc/kit/css";` plus an `@source inline(...)` list generated from `safelistClasses()` and no other `@source` for site code; write `frame.html` from `frame.html.ts`. In `next.config.ts`, add dev-only `headers()` for `/sandbox/:path*` with `Access-Control-Allow-Origin: *` (production uses `_headers`). Add the `/sandbox/*` rules to `_headers`. Ignore `site/public/sandbox/` in git.
+- [ ] **Step 3: Implement `buildSandbox`** in `build-sandbox.mjs`: esbuild bundles each vendor module as ESM from the site's installed packages and `frame.js` from `entry.tsx` (externals resolved by the import map, not bundled twice); compile `kit.css` with the PostCSS API and `@tailwindcss/postcss` from `@import "tailwindcss"; @import "@revido/kit/css";` plus an `@source inline(...)` list generated from `safelistClasses()` and no other `@source` for site code; write `frame.html` from `frame.html.ts`. In `next.config.ts`, add dev-only `headers()` for `/sandbox/:path*` with `Access-Control-Allow-Origin: *` (production uses `_headers`). Add the `/sandbox/*` rules to `_headers`. Ignore `site/public/sandbox/` in git.
 - [ ] **Step 4: Run** `pnpm --filter @revido-kit/site exec vitest run src/features/sandbox src/features/studio/security-headers.test.ts`, then `pnpm --filter @revido-kit/site build:sandbox` and open `site/public/sandbox/frame.html` listing. Expected: PASS; the files exist.
 - [ ] **Step 5: Commit** `feat(site): prebuilt version-locked sandbox runtime`.
 

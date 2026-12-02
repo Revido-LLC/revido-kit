@@ -62,7 +62,7 @@ landing to first interaction.
 
 - Kit version lockstep and the generator design's sandbox rules apply unchanged: iframe with
   `sandbox="allow-scripts"`, no `allow-same-origin`, strict CSP, typed `postMessage` only.
-- What the Kit already provides at runtime (`@revido-llc/kit`, version in `KIT_VERSION`):
+- What the Kit already provides at runtime (`@revido/kit`, version in `KIT_VERSION`):
   `createTheme`, `renderThemeCss`, `contrastReport`, `contrastRatio`, `clampToSrgb`, `hexToOklch`
   (`/tokens`); `registry.json` (components and props); per-component Markdown `docs/<slug>.md` and
   `llms.txt`; `eslint/restyle` and `eslint/restrictions`; `compose/validate-spec`. Theming is pure
@@ -139,7 +139,7 @@ code.
   props, `llms.txt`, and the Kit rules from `site/AGENTS.md`, plus 2-3 gold examples (generator
   design).
 - **Conformance validator (server, before display), in addition to the generator design's
-  safety validation:** every JSX element imported from `@revido-llc/kit` must exist in
+  safety validation:** every JSX element imported from `@revido/kit` must exist in
   `registry.json`; every prop must exist and enum values must be valid; no inline `style`; no
   raw colours or pixel values; `className` limited to the safelist; the Kit's restyle and
   restriction rules apply, either by running the Kit's ESLint rules if they work inside a Worker
@@ -257,7 +257,7 @@ layout details, and how to stage the work.
   the site CI gate and by the builder at the same `KIT_VERSION`, so the two cannot drift. The
   builder keeps what is private: model calls, admission, quotas, URL lookup, the safety validator
   and the evaluation harness. Where the shared validator is published (a new subpath of
-  `@revido-llc/kit` versus a small separate public package) is the builder's call; a new public Kit
+  `@revido/kit` versus a small separate public package) is the builder's call; a new public Kit
   subpath adds to the package's API surface and needs an explicit review.
 - **Refresh, not regeneration, per release** (see Showcase): revalidate and regenerate only the
   pages that fail.

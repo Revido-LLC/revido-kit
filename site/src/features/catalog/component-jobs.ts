@@ -31,28 +31,55 @@ export const CATEGORY_JOB: Record<string, JobId> = {
 };
 
 /**
- * `data-display` holds 41 primary components that serve three different jobs, so each is placed by hand. A test keeps
- * this table equal to the registry's primary data-display components: a Kit release that adds one fails there instead
- * of landing in the wrong group.
+ * Every primary component's job, placed by hand: the registry's categories describe how the Kit is organised, and
+ * several of them mix jobs (`data-display` holds tables, charts and chat pieces; the chat and assistant components sit
+ * in six categories). A test keeps this table equal to the registry's primary components, so a Kit release that adds one
+ * fails there until it is placed, instead of landing in whatever its category implies.
  */
-export const DATA_DISPLAY_JOBS: Record<string, JobId> = {
-  'attachment-card': 'chat-and-assistants',
-  'attachment-chip': 'chat-and-assistants',
-  'chat-reply-preview': 'chat-and-assistants',
-  'chat-thread': 'chat-and-assistants',
-  'citation-marker': 'chat-and-assistants',
-  'context-meter': 'chat-and-assistants',
-  conversation: 'chat-and-assistants',
-  'file-preview': 'chat-and-assistants',
-  message: 'chat-and-assistants',
-  'message-preview': 'chat-and-assistants',
-  'bar-chart': 'chart-and-measure',
-  breakdown: 'chart-and-measure',
-  'grouped-bar-chart': 'chart-and-measure',
-  meter: 'chart-and-measure',
-  'stacked-bar-chart': 'chart-and-measure',
-  'stat-card': 'chart-and-measure',
-  'stat-group': 'chart-and-measure',
+export const PRIMARY_JOBS: Record<string, JobId> = {
+  // take-actions
+  button: 'take-actions',
+  'inline-add-row': 'take-actions',
+  'split-button': 'take-actions',
+  toolbar: 'take-actions',
+  // collect-input
+  'address-fields': 'collect-input',
+  calendar: 'collect-input',
+  checkbox: 'collect-input',
+  'checkbox-group': 'collect-input',
+  'checkbox-indicator': 'collect-input',
+  'color-picker': 'collect-input',
+  'combo-box': 'collect-input',
+  'date-picker': 'collect-input',
+  'date-range-picker': 'collect-input',
+  'editable-title': 'collect-input',
+  editor: 'collect-input',
+  'editor-provider': 'collect-input',
+  'editor-read-only': 'collect-input',
+  'field-description': 'collect-input',
+  'field-error': 'collect-input',
+  'field-label': 'collect-input',
+  'file-drop-zone': 'collect-input',
+  input: 'collect-input',
+  label: 'collect-input',
+  'multi-combo-box': 'collect-input',
+  'number-field': 'collect-input',
+  'one-time-code-field': 'collect-input',
+  'phone-field': 'collect-input',
+  'property-editor': 'collect-input',
+  'property-field': 'collect-input',
+  'property-link': 'collect-input',
+  'property-number': 'collect-input',
+  'property-select': 'collect-input',
+  'property-toggle': 'collect-input',
+  'radio-group': 'collect-input',
+  'search-field': 'collect-input',
+  select: 'collect-input',
+  slider: 'collect-input',
+  switch: 'collect-input',
+  textarea: 'collect-input',
+  'tier-stepper': 'collect-input',
+  // show-records
   amount: 'show-records',
   avatar: 'show-records',
   badge: 'show-records',
@@ -77,15 +104,99 @@ export const DATA_DISPLAY_JOBS: Record<string, JobId> = {
   table: 'show-records',
   timeline: 'show-records',
   'work-item-row': 'show-records',
+  // chart-and-measure
+  'bar-chart': 'chart-and-measure',
+  breakdown: 'chart-and-measure',
+  'grouped-bar-chart': 'chart-and-measure',
+  meter: 'chart-and-measure',
+  'stacked-bar-chart': 'chart-and-measure',
+  'stat-card': 'chart-and-measure',
+  'stat-group': 'chart-and-measure',
+  // chat-and-assistants
+  'attachment-card': 'chat-and-assistants',
+  'attachment-chip': 'chat-and-assistants',
+  'attachment-preview': 'chat-and-assistants',
+  'chat-message-actions': 'chat-and-assistants',
+  'chat-reaction-picker': 'chat-and-assistants',
+  'chat-reply-preview': 'chat-and-assistants',
+  'chat-thread': 'chat-and-assistants',
+  'citation-marker': 'chat-and-assistants',
+  'context-meter': 'chat-and-assistants',
+  conversation: 'chat-and-assistants',
+  'conversation-empty': 'chat-and-assistants',
+  'editor-composer': 'chat-and-assistants',
+  'file-preview': 'chat-and-assistants',
+  'launcher-button': 'chat-and-assistants',
+  message: 'chat-and-assistants',
+  'message-preview': 'chat-and-assistants',
+  'model-picker': 'chat-and-assistants',
+  'typing-indicator': 'chat-and-assistants',
+  'work-steps': 'chat-and-assistants',
+  // navigate
+  breadcrumbs: 'navigate',
+  command: 'navigate',
+  'command-trigger': 'navigate',
+  'display-options': 'navigate',
+  'filter-bar': 'navigate',
+  link: 'navigate',
+  'list-row-button': 'navigate',
+  pagination: 'navigate',
+  'segmented-control': 'navigate',
+  sidebar: 'navigate',
+  'sort-menu': 'navigate',
+  tabs: 'navigate',
+  // structure-a-page
+  'auth-layout': 'structure-a-page',
+  card: 'structure-a-page',
+  disclosure: 'structure-a-page',
+  'kanban-board': 'structure-a-page',
+  'kit-provider': 'structure-a-page',
+  'kit-theme-scope': 'structure-a-page',
+  page: 'structure-a-page',
+  'page-header': 'structure-a-page',
+  'property-grid': 'structure-a-page',
+  'record-section': 'structure-a-page',
+  'resizable-group': 'structure-a-page',
+  'responsive-panel': 'structure-a-page',
+  separator: 'structure-a-page',
+  slot: 'structure-a-page',
+  'view-toolbar': 'structure-a-page',
+  // feedback-and-status
+  callout: 'feedback-and-status',
+  'draft-status': 'feedback-and-status',
+  'empty-state': 'feedback-and-status',
+  notice: 'feedback-and-status',
+  'progress-pill': 'feedback-and-status',
+  reveal: 'feedback-and-status',
+  skeleton: 'feedback-and-status',
+  spinner: 'feedback-and-status',
+  toaster: 'feedback-and-status',
+  'top-progress-bar': 'feedback-and-status',
+  // layer-on-top
+  'alert-dialog': 'layer-on-top',
+  dialog: 'layer-on-top',
+  'hover-card': 'layer-on-top',
+  menu: 'layer-on-top',
+  'overlay-host': 'layer-on-top',
+  peek: 'layer-on-top',
+  popover: 'layer-on-top',
+  'record-drawer': 'layer-on-top',
+  sheet: 'layer-on-top',
+  tooltip: 'layer-on-top',
 };
 
 /** The components most people reach for first. Curated: the site has no usage data. */
 export const START_HERE: readonly string[] = ['button', 'data-table', 'input', 'select', 'date-picker', 'tabs', 'dialog', 'sheet', 'card', 'stat-card', 'conversation', 'bar-chart'];
 
+/** Where a registry category's breadcrumb leads: the index filtered to the job that category maps to. */
+export function categoryIndexHref(category: string): string {
+  return Object.hasOwn(CATEGORY_JOB, category) ? `/components?job=${CATEGORY_JOB[category]}` : '/components';
+}
+
 interface JobEntry {slug: string; component: string; category: string; composedWith?: string}
 
 const categoryJob = (category: string): JobId => (Object.hasOwn(CATEGORY_JOB, category) ? CATEGORY_JOB[category]! : 'show-records');
-const primaryJob = (entry: JobEntry): JobId => (entry.category === 'data-display' && Object.hasOwn(DATA_DISPLAY_JOBS, entry.slug) ? DATA_DISPLAY_JOBS[entry.slug]! : categoryJob(entry.category));
+const primaryJob = (entry: JobEntry): JobId => (Object.hasOwn(PRIMARY_JOBS, entry.slug) ? PRIMARY_JOBS[entry.slug]! : categoryJob(entry.category));
 
 /** Every entry's job: primaries by table, parts inherit their parent's, and anything unknown still gets a sensible one. */
 export function assignJobs(entries: readonly JobEntry[]): Map<string, JobId> {

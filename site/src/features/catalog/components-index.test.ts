@@ -117,4 +117,32 @@ describe('ComponentsIndex',()=>{
   render_();
   expect(screen.getByText('Showing in Grove')).toBeTruthy();
  });
+ it('keeps working when the browser refuses a history write (Safari rate-limits replaceState)',async()=>{
+  vi.spyOn(window.history,'replaceState').mockImplementation(()=>{throw new DOMException('Too many calls','SecurityError')});
+  render_();
+  await act(async()=>{});
+  expect(()=>fireEvent.change(searchbox(),{target:{value:'date'}})).not.toThrow();
+  await act(async()=>{await new Promise(resolve=>setTimeout(resolve,400))});
+  expect(searchbox().value).toBe('date');
+  expect(screen.getAllByRole('link').length).toBeGreaterThan(0);
+ });
+ it('writes the URL once after typing settles, not on every keystroke',async()=>{
+  const replace=vi.spyOn(window.history,'replaceState');
+  render_();
+  await act(async()=>{});
+  replace.mockClear();
+  for(const value of ['d','da','dat','date'])fireEvent.change(searchbox(),{target:{value}});
+  await waitFor(()=>expect(replace).toHaveBeenCalled());
+  await act(async()=>{await new Promise(resolve=>setTimeout(resolve,500))});
+  expect(replace).toHaveBeenCalledTimes(1);
+  expect(replace).toHaveBeenLastCalledWith(null,'','/components?q=date');
+ });
+ it('keeps the hash when it writes the URL',async()=>{
+  window.history.replaceState(null,'','/components#start-here');
+  const replace=vi.spyOn(window.history,'replaceState');
+  render_();
+  await act(async()=>{});
+  fireEvent.change(searchbox(),{target:{value:'date'}});
+  await waitFor(()=>expect(replace).toHaveBeenLastCalledWith(null,'','/components?q=date#start-here'));
+ });
 });

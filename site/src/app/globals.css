@@ -159,18 +159,19 @@
 .components-card{position:relative;overflow:hidden}
 .components-card-body{padding:12px 14px}
 .components-card-link{display:flex;flex-direction:column;gap:2px;font-size:13px}
-.components-card-link span{color:var(--site-muted);font-size:12px}
+.components-card-link span:not([data-slot=badge]){color:var(--site-muted);font-size:12px}
 .components-card-link .components-card-part{font-weight:600}
 .components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;margin-block:2px}
 .components-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.components-toolbar{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);display:flex;flex-direction:column;gap:10px;padding-block:10px;background:var(--background);border-block-end:1px solid var(--site-brand-border)}
-@media(max-width:767px){.components-toolbar{position:static}}
+.components-toolbar{display:flex;flex-direction:column;gap:10px;padding-block:10px;background:var(--background);border-block-end:1px solid var(--site-brand-border)}
+/* Sticky only where everything fits in two rows; narrower screens get a taller toolbar that scrolls away. A focused card link keeps clear of the nav and the toolbar through a scroll margin on the link itself: a scroll padding on the root would also act on the toolbar's own buttons, and focusing one would scroll the page. */
+@media(min-width:1440px){.components-toolbar{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky)}.components-card-link{scroll-margin-block-start:calc(var(--site-nav-height) + 136px)}}
 .components-toolbar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 .components-search{flex:1 1 260px;max-inline-size:420px}
 .components-appearance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .components-appearance-label{color:var(--site-muted);font-size:12px;font-weight:600}
 .components-appearance .site-appearance-presets,.components-appearance .site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}
-.components-jobs{flex:1 1 320px;min-inline-size:0;overflow-x:auto;scrollbar-width:thin}
+.components-jobs{flex:1 0 min(100%,804px);min-inline-size:0;overflow-x:auto;scrollbar-width:thin}
 @media(max-width:479px){.components-appearance-label{display:none}.components-appearance .appearance-name{display:none}}
 .components-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .components-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

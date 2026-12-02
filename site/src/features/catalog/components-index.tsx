@@ -31,10 +31,20 @@ export function ComponentsIndex({components}: {components: readonly IndexCompone
     setState(parseIndexState(window.location.search));
     setReady(true);
   }, []);
+  // The address bar follows the filters once typing settles. Safari throws a SecurityError after 100 history writes in
+  // 30 seconds, so a keystroke-by-keystroke write could take the page down; a refused write only leaves the URL stale.
   useEffect(() => {
     if (!ready) return;
     const search = serializeIndexState(state);
-    if (search !== window.location.search) window.history.replaceState(null, '', `${window.location.pathname}${search}`);
+    if (search === window.location.search) return;
+    const timer = setTimeout(() => {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${search}${window.location.hash}`);
+      } catch {
+        /* The view still works; only the shareable URL lags behind. */
+      }
+    }, 250);
+    return () => clearTimeout(timer);
   }, [state, ready]);
   // "/" jumps to the search field from anywhere that is not already a text field.
   useEffect(() => {

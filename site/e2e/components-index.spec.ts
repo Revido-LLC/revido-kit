@@ -64,6 +64,8 @@ test.describe('components index',()=>{
  });
 
  test('re-themes the previews from the toolbar without losing the filter or the scroll position, and persists',async({page})=>{
+  // The toolbar stays in view (sticky) from 1440px wide, which is what lets someone re-theme mid-scroll.
+  await page.setViewportSize({width:1440,height:900});
   await page.goto('/components');
   await jobChip(page,/^Input \d+/).click();
   await expect.poll(async()=>(await page.locator('[data-thumbnail="ready"]').count())).toBeGreaterThan(0);
@@ -71,6 +73,9 @@ test.describe('components index',()=>{
   expect(before).toBeTruthy();
   await page.evaluate(()=>window.scrollTo(0,700));
   const y=await page.evaluate(()=>window.scrollY);
+  // Focusing a toolbar control while scrolled must not move the page (a root scroll-padding would make it jump).
+  await page.getByRole('button',{name:'Grove',exact:true}).focus();
+  expect(Math.abs((await page.evaluate(()=>window.scrollY))-y)).toBeLessThanOrEqual(2);
   await page.getByRole('button',{name:'Grove',exact:true}).click();
   await expect.poll(()=>primary(page)).not.toBe(before);
   await expect(page.getByText('Showing in Grove')).toBeVisible();
@@ -151,6 +156,39 @@ test.describe('components index',()=>{
   await page.getByRole('button',{name:'Ember',exact:true}).click();
   await page.waitForTimeout(800);
   expect(problems).toEqual([]);
+ });
+
+ test('shows every job chip at common laptop widths instead of hiding some behind a scroll',async({page})=>{
+  for(const width of [1280,1440]){
+   await page.setViewportSize({width,height:800});
+   await page.goto('/components');
+   await expect(jobChip(page,/^Overlays/)).toBeVisible();
+   const fits=await page.locator('.components-jobs').evaluate(element=>element.scrollWidth<=element.clientWidth+1);
+   expect(fits,`${width}px`).toBe(true);
+  }
+ });
+
+ test('is sticky only where it stays two rows tall, and keeps focused cards clear of it',async({page})=>{
+  const toolbar=page.locator('.components-toolbar');
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('/components');
+  await expect(toolbar).toHaveCSS('position','static');
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/components');
+  await expect(toolbar).toHaveCSS('position','sticky');
+  await page.evaluate(()=>window.scrollTo(0,700));
+  // The margin sits on the card links, not on the root: a root scroll-padding would also act on the toolbar's own buttons.
+  const {margin,bottom,rootPadding}=await page.evaluate(()=>({margin:parseFloat(getComputedStyle(document.querySelector('section[data-job] .components-card-link')!).scrollMarginTop)||0,bottom:document.querySelector('.components-toolbar')!.getBoundingClientRect().bottom,rootPadding:getComputedStyle(document.documentElement).scrollPaddingTop}));
+  expect(margin).toBeGreaterThanOrEqual(bottom);
+  expect(rootPadding).toBe('auto');
+ });
+
+ test('keeps the Beta badge in its own warning colour',async({page})=>{
+  await page.goto('/components');
+  const badge=page.locator('section[data-job] .components-card-meta [data-slot="badge"]').first();
+  await expect(badge).toBeVisible();
+  const [own,around]=await badge.evaluate(element=>[getComputedStyle(element).color,getComputedStyle(element.parentElement!).color]);
+  expect(own).not.toBe(around);
  });
 
  test('keeps the toolbar usable on a phone without horizontal page scroll',async({page})=>{

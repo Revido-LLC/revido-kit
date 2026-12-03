@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
 import { ListRow, ListRowGroup, ListView } from "./list-view";
 
 afterEach(cleanup);
@@ -54,5 +55,97 @@ describe("ListView", () => {
     render(<ListRowGroup label="Done" count={4} />);
     expect(screen.getByText("Done")).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
+  });
+});
+
+describe("ListView reorder", () => {
+  const ABC = ["A", "B", "C"].map((id) => ({ id, title: id }));
+  const press = (el: HTMLElement) => {
+    fireEvent.pointerDown(el, { pointerType: "mouse", button: 0, pointerId: 1 });
+    fireEvent.pointerUp(el, { pointerType: "mouse", button: 0, pointerId: 1 });
+    fireEvent.click(el);
+  };
+  const list = (items: typeof ABC, props: Partial<React.ComponentProps<typeof ListView<(typeof ABC)[number]>>> = {}) => (
+    <ListView aria-label="Services" items={items} selectionMode="none" {...props}>
+      {(item) => <ListRow id={item.id} title={item.title} />}
+    </ListView>
+  );
+
+  it("adds nothing without onReorder", () => {
+    const { container } = render(list(ABC));
+    expect(container.querySelector('[data-slot="list-row-drag-handle"]')).toBeNull();
+    expect(container.querySelector('[data-slot="list-row-reorder"]')).toBeNull();
+    expect(container.querySelector("[data-allows-dragging]")).toBeNull();
+    expect(container.querySelector("[data-reorderable]")).toBeNull();
+  });
+
+  it("gives every row a drag handle and move buttons, disabled at the ends", () => {
+    const { container } = render(list(ABC, { onReorder: vi.fn() }));
+    expect(container.querySelectorAll('[data-slot="list-row-drag-handle"]')).toHaveLength(3);
+    expect(container.querySelectorAll('[data-slot="list-row-reorder"]')).toHaveLength(3);
+    expect(container.querySelectorAll("[data-allows-dragging]")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "Move A up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move A down" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move C down" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move C up" })).toBeEnabled();
+  });
+
+  it("reports a move up and a move down as positional calls, without activating the row", () => {
+    const onReorder = vi.fn();
+    const onAction = vi.fn();
+    render(list(ABC, { onReorder, onAction }));
+    press(screen.getByRole("button", { name: "Move B up" }));
+    expect(onReorder).toHaveBeenLastCalledWith(["B"], "A", "before");
+    press(screen.getByRole("button", { name: "Move B down" }));
+    expect(onReorder).toHaveBeenLastCalledWith(["B"], "C", "after");
+    expect(onAction).not.toHaveBeenCalled();
+  });
+
+  it("follows the new order for the disabled ends", () => {
+    const { rerender } = render(list(ABC, { onReorder: vi.fn() }));
+    rerender(list([ABC[2]!, ABC[0]!, ABC[1]!], { onReorder: vi.fn() }));
+    expect(screen.getByRole("button", { name: "Move C up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move B down" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move A up" })).toBeEnabled();
+  });
+
+  it("locks handles and buttons and explains why", () => {
+    const { container } = render(list(ABC, { onReorder: vi.fn(), isReorderDisabled: true, reorderDisabledReason: "Saving…" }));
+    for (const name of ["Move A down", "Move B up", "Move B down", "Move C up"]) {
+      const button = screen.getByRole("button", { name });
+      expect(button).toHaveAttribute("aria-disabled", "true");
+      expect(button).toHaveAccessibleDescription("Saving…");
+    }
+    expect(container.querySelector("[data-allows-dragging]")).toBeNull();
+    for (const handle of container.querySelectorAll('[data-slot="list-row-drag-handle"]')) expect(handle).toBeDisabled();
+  });
+
+  it("falls back to a default reason when locked without one", () => {
+    render(list(ABC, { onReorder: vi.fn(), isReorderDisabled: true }));
+    expect(screen.getByRole("button", { name: "Move B up" })).toHaveAccessibleDescription("Reordering is unavailable right now");
+  });
+
+  it("hands focus to the other move button when the pressed one reaches an end", () => {
+    const onReorder = vi.fn();
+    const { rerender } = render(list([ABC[1]!, ABC[0]!, ABC[2]!], { onReorder }));
+    // B is first only after the move; start with B second.
+    rerender(list([ABC[0]!, ABC[1]!, ABC[2]!], { onReorder }));
+    const up = screen.getByRole("button", { name: "Move B up" });
+    up.focus();
+    press(up);
+    rerender(list([ABC[1]!, ABC[0]!, ABC[2]!], { onReorder }));
+    expect(screen.getByRole("button", { name: "Move B up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move B down" })).toHaveFocus();
+  });
+
+  it("names the move buttons through KitProvider messages", () => {
+    render(<KitProvider messages={{ "Move {label} up": "Omhoog: {label}" }}>{list(ABC, { onReorder: vi.fn() })}</KitProvider>);
+    expect(screen.getByRole("button", { name: "Omhoog: B" })).toBeInTheDocument();
+  });
+
+  it("scopes the move buttons to their own row", () => {
+    render(list(ABC, { onReorder: vi.fn() }));
+    const row = screen.getByRole("row", { name: /B/ });
+    expect(within(row).getAllByRole("button", { name: /^Move B / })).toHaveLength(2);
   });
 });

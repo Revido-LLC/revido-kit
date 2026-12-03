@@ -9,3 +9,5 @@ export {
 } from "./list-view";
 
 export { ListRowButton, type ListRowButtonProps } from "./list-row-button";
+
+export { reorderListItems, type ListReorderPosition } from "./reorder";

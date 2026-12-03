@@ -8,8 +8,10 @@
 - Live docs: /design/components/list-view
 
 Work-item list built on React Aria GridList: keyboard navigation,
-single/multi selection, and optional drag. Pair each row with `ListRow`
-(title + trailing property slots).
+single/multi selection, and optional reordering. Pair each row with `ListRow`
+(title + trailing property slots). Pass `onReorder` for a sortable list: every
+row can be dragged anywhere (long press on touch) and also has a drag handle and move up / move down
+buttons (the keyboard and screen-reader way), with a drop line while dragging.
 
 Use for issues, tasks and leads. Data-heavy admin tables should use
 `DataTable`. Boards use the app kanban patterns.
@@ -18,6 +20,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 
 - Issue / task / lead lists with inline status and assignee.
 - Keyboard-navigable selectable rows (J/K in the app layer).
+- Lists the user puts in order (priority of services, steps) — pass `onReorder`.
 
 ## When not to use
 
@@ -29,6 +32,9 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
+- Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag
+- Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
+- Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 
 ## Props
 
@@ -37,6 +43,9 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | Content rendered inside the list view; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
+| `isReorderDisabled` | `boolean` | `false` | Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. |
+| `onReorder` | `((keys: Key[], target: Key, position: ListReorderPosition) => void)` |  | Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the moved keys, the row they were dropped on, and which side. The app reorders its items (see `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`; a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own. |
+| `reorderDisabledReason` | `string` |  | Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text). |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
@@ -99,6 +108,41 @@ Usage fragment · Supply the application values shown below.
 <ListView aria-label="In progress" items={inProgress}>…</ListView>
 ```
 
+### Sortable
+
+`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ListView
+  aria-label="Services"
+  items={services}
+  selectionMode="none"
+  onReorder={(keys, target, position) => setServices((items) => reorderListItems(items, keys, target, position))}
+>
+  {(item) => <ListRow id={item.id} title={item.title} />}
+</ListView>
+```
+
+### Locked while saving
+
+`isReorderDisabled` keeps the handles and buttons visible but disabled; `reorderDisabledReason` tells why.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ListView
+  aria-label="Services"
+  items={services}
+  onReorder={save}
+  isReorderDisabled={isSaving}
+  reorderDisabledReason="Saving the new order…"
+>
+  {(item) => <ListRow id={item.id} title={item.title} />}
+</ListView>
+```
+
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
@@ -115,6 +159,8 @@ Usage fragment · Supply the application values shown below.
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--size-step-1` — Kit inner-part size scale step 1 (4px). Parent layouts own component dimensions. (0.25rem)
 
 ## Related
 
@@ -162,6 +208,15 @@ Usage fragment · Supply the application values shown below.
       "description": "Dense 36px rows (default) matching DESIGN.md list density.",
       "default": "default"
     },
+    "isReorderDisabled": {
+      "type": "boolean",
+      "description": "Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users.",
+      "default": false
+    },
+    "reorderDisabledReason": {
+      "type": "string",
+      "description": "Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text)."
+    },
     "id": {
       "type": "string"
     },
@@ -208,6 +263,50 @@ Usage fragment · Supply the application values shown below.
 ```json
 [
   {
+    "name": "onReorder",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "before",
+            "after"
+          ]
+        }
+      },
+      "required": [
+        "keys",
+        "target",
+        "position"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onSelectionChange",
     "payload": {
       "anyOf": [
@@ -233,6 +332,7 @@ Usage fragment · Supply the application values shown below.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onReorder` — Event handlers are not settable props; use component events/actions with an app binding.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.

@@ -808,6 +808,7 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onReorder` — Event handlers are not settable props; use component events/actions with an app binding.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.

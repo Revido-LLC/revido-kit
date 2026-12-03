@@ -2146,6 +2146,11 @@
           "code": "<Breadcrumbs items={trail} maxItems={4} />"
         },
         {
+          "name": "Large",
+          "description": "`size=\"large\"` sets the whole trail to the page-title size. PageBar passes it for `titleSize=\"large\"`.",
+          "code": "<Breadcrumbs size=\"large\" items={trail} />"
+        },
+        {
           "name": "In-place parent record",
           "description": "Open a parent in the current drawer through onAction, without changing the route.",
           "code": "<Breadcrumbs items={[\n  { label: \"Acme\", href: \"/projects/acme\" },\n  { label: \"Messaging\", onAction: () => openFeature(featureId) },\n  { label: \"ACME-8\" },\n]} />"
@@ -2187,6 +2192,14 @@
           "required": false,
           "default": "4",
           "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\nwith more, it shows the first item, \"…\", and the last two.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "BreadcrumbsSize",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
           "source": "kit"
         }
       ]
@@ -15673,11 +15686,12 @@
       "category": "data-display",
       "status": "stable",
       "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
-      "docs": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row.",
+      "docs": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row. In a `ListView` with `onReorder` the row also shows a\ndrag handle and move up / move down buttons (give the row an `id`). The whole row is the drag source,\non mouse and on touch (long press); controls inside the row never start a drag.",
       "whenToUse": [
         "Use ListRow when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
-        "Keyboard-navigable selectable rows (J/K in the app layer)."
+        "Keyboard-navigable selectable rows (J/K in the app layer).",
+        "Lists the user puts in order (priority of services, steps) — pass `onReorder`."
       ],
       "whenNotToUse": [
         "Use ListView for the complete pattern rather than ListRow alone.",
@@ -15687,13 +15701,18 @@
       "keyboard": [
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
-        "Shift+↑ / ↓ — extend selection (multi)"
+        "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+        "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
         "h-row",
         "background-hover",
         "background-selected",
-        "radius-control"
+        "radius-control",
+        "primary",
+        "size-step-1"
       ],
       "related": [
         "ListRow",
@@ -16080,11 +16099,12 @@
       "category": "data-display",
       "status": "stable",
       "description": "Visual group heading above a block of `ListRow`s.",
-      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nnest rows as siblings under `ListView` and place this between them, or\nwrap static groups outside selection.",
+      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nplace it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).",
       "whenToUse": [
         "Use ListRowGroup when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
-        "Keyboard-navigable selectable rows (J/K in the app layer)."
+        "Keyboard-navigable selectable rows (J/K in the app layer).",
+        "Lists the user puts in order (priority of services, steps) — pass `onReorder`."
       ],
       "whenNotToUse": [
         "Use ListView for the complete pattern rather than ListRowGroup alone.",
@@ -16094,13 +16114,18 @@
       "keyboard": [
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
-        "Shift+↑ / ↓ — extend selection (multi)"
+        "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+        "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
         "h-row",
         "background-hover",
         "background-selected",
-        "radius-control"
+        "radius-control",
+        "primary",
+        "size-step-1"
       ],
       "related": [
         "ListRow",
@@ -16158,10 +16183,11 @@
       "category": "data-display",
       "status": "stable",
       "description": "Work-item list (GridList) with 36px rows and trailing property slots.",
-      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional drag. Pair each row with `ListRow`\n(title + trailing property slots).\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
+      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional reordering. Pair each row with `ListRow`\n(title + trailing property slots). Pass `onReorder` for a sortable list: every\nrow can be dragged anywhere (long press on touch) and also has a drag handle and move up / move down\nbuttons (the keyboard and screen-reader way), with a drop line while dragging.\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
       "whenToUse": [
         "Issue / task / lead lists with inline status and assignee.",
-        "Keyboard-navigable selectable rows (J/K in the app layer)."
+        "Keyboard-navigable selectable rows (J/K in the app layer).",
+        "Lists the user puts in order (priority of services, steps) — pass `onReorder`."
       ],
       "whenNotToUse": [
         "Dense multi-column data — use DataTable.",
@@ -16170,13 +16196,18 @@
       "keyboard": [
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
-        "Shift+↑ / ↓ — extend selection (multi)"
+        "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+        "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
         "h-row",
         "background-hover",
         "background-selected",
-        "radius-control"
+        "radius-control",
+        "primary",
+        "size-step-1"
       ],
       "related": [
         "ListRow",
@@ -16210,6 +16241,16 @@
           "code": "<ListRowGroup label=\"In progress\" count={3} />\n<ListView aria-label=\"In progress\" items={inProgress}>…</ListView>"
         },
         {
+          "name": "Sortable",
+          "description": "`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
+          "code": "<ListView\n  aria-label=\"Services\"\n  items={services}\n  selectionMode=\"none\"\n  onReorder={(keys, target, position) => setServices((items) => reorderListItems(items, keys, target, position))}\n>\n  {(item) => <ListRow id={item.id} title={item.title} />}\n</ListView>"
+        },
+        {
+          "name": "Locked while saving",
+          "description": "`isReorderDisabled` keeps the handles and buttons visible but disabled; `reorderDisabledReason` tells why.",
+          "code": "<ListView\n  aria-label=\"Services\"\n  items={services}\n  onReorder={save}\n  isReorderDisabled={isSaving}\n  reorderDisabledReason=\"Saving the new order…\"\n>\n  {(item) => <ListRow id={item.id} title={item.title} />}\n</ListView>"
+        },
+        {
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<ListView aria-label=\"Drafts\"><ListRow id=\"draft\" title=\"Draft proposal\" /></ListView>"
@@ -16236,6 +16277,28 @@
           "required": false,
           "default": "\"default\"",
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+          "source": "kit"
+        },
+        {
+          "name": "isReorderDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users.",
+          "source": "kit"
+        },
+        {
+          "name": "onReorder",
+          "type": "((keys: Key[], target: Key, position: ListReorderPosition) => void)",
+          "required": false,
+          "description": "Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the\nmoved keys, the row they were dropped on, and which side. The app reorders its items (see\n`reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;\na grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.",
+          "source": "kit"
+        },
+        {
+          "name": "reorderDisabledReason",
+          "type": "string",
+          "required": false,
+          "description": "Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text).",
           "source": "kit"
         },
         {
@@ -20019,6 +20082,11 @@
           "code": "<PageCount title=\"Drafts\" count={1} />"
         },
         {
+          "name": "Large page title",
+          "description": "`titleSize=\"large\"` sets the bar title and its ancestor trail to the page-title size, as one line.",
+          "code": "<PageProvider>\n  <PageBar titleSize=\"large\" crumbs={[{ label: \"Settings\", href: \"/settings\" }, { label: \"My details\" }]} />\n  <PageContent>{children}</PageContent>\n</PageProvider>"
+        },
+        {
           "name": "Long record title",
           "description": "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
           "code": "<PageProvider>\n  <PageBar crumbs={[{ label: \"Projects\", href: \"/projects\" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>"
@@ -20139,6 +20207,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Before the title, e.g. `<SidebarTrigger />` (shown below md).",
+          "source": "kit"
+        },
+        {
+          "name": "titleSize",
+          "type": "PageBarTitleSize",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
           "source": "kit"
         },
         {

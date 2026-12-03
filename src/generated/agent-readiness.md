@@ -151,7 +151,7 @@
 - **PageBar — composable:** No declared agent action or target adapter.
 - **PageContent — composable:** No declared agent action or target adapter.
 - **PageCount — composable:** No declared agent action or target adapter.
-- **PageEdge — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageEdge.
+- **PageEdge — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageEdge.; Child expression requires application code.
 - **PageHeader — composable:** No declared agent action or target adapter.
 - **PageInset — composable:** No declared agent action or target adapter.
 - **PageProvider — composable:** No declared agent action or target adapter.

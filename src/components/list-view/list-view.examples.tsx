@@ -5,6 +5,7 @@ import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { StatusLabel } from "../status-icon/status-icon";
 import { ListRow, ListRowGroup, ListView } from "./list-view";
+import { reorderListItems } from "./reorder";
 
 const ITEMS = [
   { id: "1", title: "Wire peek resize cookie", category: "in-progress" as const, assignee: "Rodrigo" },
@@ -44,6 +45,23 @@ function BasicDemo() {
   );
 }
 
+function SortableDemo({ locked = false }: { locked?: boolean }) {
+  const [items, setItems] = useState(ITEMS);
+  return (
+    <ListView
+      aria-label={locked ? "Services (saving)" : "Services"}
+      items={items}
+      selectionMode="none"
+      onReorder={(keys, target, position) => setItems((current) => reorderListItems(current, keys, target, position))}
+      isReorderDisabled={locked}
+      reorderDisabledReason={locked ? "Saving the new order…" : undefined}
+      className="w-full max-w-lg"
+    >
+      {(item) => <ListRow id={item.id} title={item.title} subtitle={item.assignee} />}
+    </ListView>
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
     preview: () => (
@@ -58,6 +76,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Issue / task / lead lists with inline status and assignee.",
       "Keyboard-navigable selectable rows (J/K in the app layer).",
+      "Lists the user puts in order (priority of services, steps) — pass `onReorder`.",
     ],
     whenNotToUse: [
       "Dense multi-column data — use DataTable.",
@@ -67,8 +86,11 @@ export const { meta, examples } = defineExamples(
       "↑ / ↓ — move between rows",
       "Enter / Space — activate the focused row",
       "Shift+↑ / ↓ — extend selection (multi)",
+      "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+      "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+      "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels",
     ],
-    tokens: ["h-row", "background-hover", "background-selected", "radius-control"],
+    tokens: ["h-row", "background-hover", "background-selected", "radius-control", "primary", "size-step-1"],
     related: ["ListRow", "DataTable", "StatusLabel", "Badge", "Peek"],
     subcomponents: ["ListRow", "ListRowGroup"],
     playground: () => <BasicDemo />,
@@ -120,6 +142,33 @@ export const { meta, examples } = defineExamples(
 <ListView aria-label="In progress" items={inProgress}>…</ListView>`,
     },
 
+    {
+      name: "Sortable",
+      description: "`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
+      render: () => <SortableDemo />,
+      code: `<ListView
+  aria-label="Services"
+  items={services}
+  selectionMode="none"
+  onReorder={(keys, target, position) => setServices((items) => reorderListItems(items, keys, target, position))}
+>
+  {(item) => <ListRow id={item.id} title={item.title} />}
+</ListView>`,
+    },
+    {
+      name: "Locked while saving",
+      description: "`isReorderDisabled` keeps the handles and buttons visible but disabled; `reorderDisabledReason` tells why.",
+      render: () => <SortableDemo locked />,
+      code: `<ListView
+  aria-label="Services"
+  items={services}
+  onReorder={save}
+  isReorderDisabled={isSaving}
+  reorderDisabledReason="Saving the new order…"
+>
+  {(item) => <ListRow id={item.id} title={item.title} />}
+</ListView>`,
+    },
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>), code: "<ListView aria-label=\"Drafts\"><ListRow id=\"draft\" title=\"Draft proposal\" /></ListView>" },
   ],
 );

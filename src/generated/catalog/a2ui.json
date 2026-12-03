@@ -1571,6 +1571,15 @@
           "description": "The last item is the current page (default). Pass false when the trail\nholds only ancestors and the page renders its own title (PageBar): every\nitem stays a link and a chevron follows the last one.",
           "default": true
         },
+        "size": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+          "default": "default"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -13990,6 +13999,15 @@
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
           "default": "default"
         },
+        "isReorderDisabled": {
+          "type": "boolean",
+          "description": "Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users.",
+          "default": false
+        },
+        "reorderDisabledReason": {
+          "type": "string",
+          "description": "Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text)."
+        },
         "id": {
           "type": "string"
         },
@@ -16556,6 +16574,15 @@
           ],
           "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
           "default": 1
+        },
+        "titleSize": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+          "default": "default"
         },
         "className": {
           "type": "string",

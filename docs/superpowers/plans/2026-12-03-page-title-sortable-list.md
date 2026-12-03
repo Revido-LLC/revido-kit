@@ -19,6 +19,14 @@ Done when: Kit PR open with docs, an example and tests for both, CI green.
 - RAC sets `pointer-events: none` on the drag slot button (the row itself is the pointer drag source); the handle is the visual cue + keyboard/SR drag entry.
 
 ## Evidence / open items
+- Round 2 (review 1215): ListView sets `keyboardNavigationBehavior="tab"` when `onReorder` is set (Tab walks row -> drag handle -> move buttons; docs line now accurate). Rows are keyed from `items` or static `id`s, looking through fragments; `ListRowGroup` is a plain div that cannot sit inside a ListView (examples use one ListView per group), JSDoc says so; a row without `id` warns once in dev. Drop indicator exported from list-view.tsx (not from index.ts) so it is testable.
+- Red proofs (round 2; tests pass with the fix, fail without):
+  - Base f9a28ca for list-view.tsx -> RED 4: "lets Tab walk into a row's own controls instead of leaving the list", "finds the move buttons of rows wrapped in a fragment", "warns once in development when a row has no id", "styles the dragging row and the drop line".
+  - Remove focus handoff (`if (false && pressedGone)`) -> "hands focus to the other move button when the pressed one reaches an end" fails (toHaveFocus).
+  - Swap prev/next (`before!` -> `after!`) -> "reports a move up and a move down as positional calls" fails.
+  - Drop `drop-target:bg-primary` / `dragging:opacity-50` -> "styles the dragging row and the drop line" fails (contain assertions).
+  - PageBar: remove `size={titleSize}` -> 3 "PageBar titleSize" tests fail (trail class, data-title-size, PageHeader title); heading map unused -> 2 fail (heading `text-xl font-semibold`).
+  - Focus test simplified (single render, then the reordered rerender).
 - Open: PR #74 `page-bar-title-skeleton` must use `PAGE_BAR_TITLE_TYPE[titleSize]` when it lands.
 
 ## For the evidence collector
@@ -28,5 +36,5 @@ Done when: Kit PR open with docs, an example and tests for both, CI green.
 
 ## For Caio's QA
 - Large page title: title and "Settings" trail both large; trail stays link-coloured.
-- Sortable: Tab to move buttons, Enter moves the row; first row's up and last row's down disabled; mouse drag shows a drop line.
+- Sortable: Tab from a row reaches its drag handle then the move buttons, Enter moves the row; first row's up and last row's down disabled; mouse drag shows a drop line.
 - Locked while saving: all buttons disabled; hover shows "Saving the new order…".

@@ -26,7 +26,7 @@ drag handle and move up / move down buttons (give the row an `id`).
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
-- Reorderable lists: Tab to a row's move up / move down buttons — Enter moves the row
+- Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
 - Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 
 ## Props

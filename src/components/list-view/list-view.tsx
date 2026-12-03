@@ -21,6 +21,9 @@ import { toReorderArgs, type ListReorderPosition } from "./reorder";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 
+// The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`; without a bundler the warning is skipped.
+declare const process: { env: { NODE_ENV?: string } };
+
 export interface ListViewProps<T extends object>
   extends Omit<GridListProps<T>, "className" | "layout" | "children"> {
   className?: string;
@@ -224,10 +227,13 @@ export function ListRow({
 }: ListRowProps) {
   const reorder = useContext(ListReorderContext);
   const label = typeof title === "string" ? title : undefined;
-  if (reorder && props.id == null && !warnedMissingRowId && typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
-    warnedMissingRowId = true;
-    console.warn("[kit] ListRow inside a ListView with onReorder needs an `id`; without it the row has no move up / move down buttons.");
-  }
+  const missingId = reorder != null && props.id == null;
+  useEffect(() => {
+    if (missingId && !warnedMissingRowId && typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
+      warnedMissingRowId = true;
+      console.warn("[kit] ListRow inside a ListView with onReorder needs an `id`; without it the row has no move up / move down buttons.");
+    }
+  }, [missingId]);
   return (
     <GridListItem
       data-slot="list-row"

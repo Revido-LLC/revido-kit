@@ -8,8 +8,7 @@
 - Live docs: /design/components/list-row-group
 
 Visual group heading above a block of `ListRow`s. Not a RAC section —
-nest rows as siblings under `ListView` and place this between them, or
-wrap static groups outside selection.
+place it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).
 
 ## When to use
 
@@ -24,7 +23,7 @@ wrap static groups outside selection.
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
-- Reorderable lists: Tab to a row's move up / move down buttons — Enter moves the row
+- Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
 - Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 
 ## Props

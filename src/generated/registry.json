@@ -15702,7 +15702,7 @@
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
         "Shift+↑ / ↓ — extend selection (multi)",
-        "Reorderable lists: Tab to a row's move up / move down buttons — Enter moves the row",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
         "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
@@ -16098,7 +16098,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "Visual group heading above a block of `ListRow`s.",
-      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nnest rows as siblings under `ListView` and place this between them, or\nwrap static groups outside selection.",
+      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nplace it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).",
       "whenToUse": [
         "Use ListRowGroup when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
@@ -16114,7 +16114,7 @@
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
         "Shift+↑ / ↓ — extend selection (multi)",
-        "Reorderable lists: Tab to a row's move up / move down buttons — Enter moves the row",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
         "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
@@ -16195,7 +16195,7 @@
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
         "Shift+↑ / ↓ — extend selection (multi)",
-        "Reorderable lists: Tab to a row's move up / move down buttons — Enter moves the row",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
         "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
@@ -16288,7 +16288,7 @@
           "name": "onReorder",
           "type": "((keys: Key[], target: Key, position: ListReorderPosition) => void)",
           "required": false,
-          "description": "Turns on reordering: a drag handle and move up / move down buttons on every row. Called with the\nmoved keys, the row they were dropped on, and which side. The app reorders its items (see\n`reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set.",
+          "description": "Turns on reordering: a drag handle and move up / move down buttons on every row. Called with the\nmoved keys, the row they were dropped on, and which side. The app reorders its items (see\n`reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;\na grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.",
           "source": "kit"
         },
         {

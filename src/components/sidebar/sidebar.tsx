@@ -342,7 +342,7 @@ function ItemContent({
   badge,
   badgeLabel,
   isActive,
-  trailing, trailingLabel, count,
+  trailing, trailingLabel, count, wrapLabel,
 }: {
   icon?: ReactNode;
   label: ReactNode;
@@ -352,6 +352,8 @@ function ItemContent({
   isActive?: boolean;
   trailing?: ReactNode;
   trailingLabel?: string;
+  /** Wrap a long label onto more lines instead of ending it with an ellipsis (section headers). */
+  wrapLabel?: boolean;
 }) {
   const { isRail } = useSidebar();
   return (
@@ -368,7 +370,7 @@ function ItemContent({
           {icon}
         </span>
       ) : null}
-      <span className="min-w-0 flex-1 truncate group-data-rail/sidebar:sr-only">{label}</span>
+      <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
       {count != null ? <CountChip count={count} tone="attention" overlay={isRail} /> : null}
       {badge != null ? (
         <span
@@ -599,6 +601,7 @@ export function SidebarSection({
           icon={icon}
           label={label}
           isActive={isActive}
+          wrapLabel
           trailing={
             <ChevronDown
               aria-hidden

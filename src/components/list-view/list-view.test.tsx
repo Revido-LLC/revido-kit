@@ -218,6 +218,23 @@ describe("ListView reorder", () => {
     expect(mark?.className).toContain("drop-target:bg-primary");
   });
 
+  it("shows the grab cursor only on rows that can really be dragged", () => {
+    // The cursor classes are variants of `data-allows-dragging` / `data-dragging`, which RAC sets only when dragging is on.
+    const grab = (container: HTMLElement) => container.querySelector('[data-slot="list-row"]') as HTMLElement;
+    const on = render(list(ABC, { onReorder: vi.fn() }));
+    expect(grab(on.container)).toHaveAttribute("data-allows-dragging");
+    expect(grab(on.container).className).toContain("allows-dragging:cursor-grab");
+    expect(grab(on.container).className).toContain("dragging:cursor-grabbing");
+    expect(on.container.querySelector('[data-slot="list-row-drag-handle"]')?.className).toContain("cursor-grab");
+    on.unmount();
+    const locked = render(list(ABC, { onReorder: vi.fn(), isReorderDisabled: true }));
+    expect(grab(locked.container)).not.toHaveAttribute("data-allows-dragging");
+    expect(locked.container.querySelector('[data-slot="list-row-drag-handle"]')?.className).toContain("disabled:cursor-default");
+    locked.unmount();
+    const plain = render(list(ABC));
+    expect(grab(plain.container)).not.toHaveAttribute("data-allows-dragging");
+  });
+
   it("names the move buttons through KitProvider messages", () => {
     render(<KitProvider messages={{ "Move {label} up": "Omhoog: {label}" }}>{list(ABC, { onReorder: vi.fn() })}</KitProvider>);
     expect(screen.getByRole("button", { name: "Omhoog: B" })).toBeInTheDocument();

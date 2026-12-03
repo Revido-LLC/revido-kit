@@ -39,3 +39,7 @@ Done when: Kit PR open with docs, an example and tests for both, CI green.
 - Large page title: title and "Settings" trail both large; trail stays link-coloured.
 - Sortable: Tab from a row reaches its drag handle then the move buttons, Enter moves the row; first row's up and last row's down disabled; mouse drag shows a drop line.
 - Locked while saving: all buttons disabled; hover shows "Saving the new order…".
+
+## Round 4 (orchestrator, after reviewer note: nothing on desktop shows a row can be grabbed)
+- ListRow: `allows-dragging:cursor-grab dragging:cursor-grabbing` on the row (RAC sets `data-allows-dragging` only when reordering is on and not locked), `cursor-grab` on the drag handle (`disabled:cursor-default` when locked). Kit Button keeps its own `cursor-pointer`; links keep the UA pointer, so inner controls keep their cursor.
+- Test: "shows the grab cursor only on rows that can really be dragged" (list-view.test.tsx): enabled row has data-allows-dragging + classes; locked and plain lists have no data-allows-dragging. Changeset and the examples `keyboard` line mention the grab cursor.

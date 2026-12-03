@@ -23,6 +23,7 @@ place it above a `ListView`, one `ListView` per group (each group reorders on it
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
+- Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag
 - Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
 - Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 

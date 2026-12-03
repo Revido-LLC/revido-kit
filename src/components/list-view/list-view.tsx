@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
-import { Children, createContext, isValidElement, useContext, useEffect, useRef, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { Children, createContext, isValidElement, useContext, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   DropIndicator,
@@ -32,7 +32,7 @@ export interface ListViewProps<T extends object>
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
   /**
-   * Turns on reordering: a drag handle and move up / move down buttons on every row. Called with the
+   * Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the
    * moved keys, the row they were dropped on, and which side. The app reorders its items (see
    * `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;
    * a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.
@@ -70,6 +70,37 @@ function staticRowKeys(children: ReactNode): Key[] {
 
 let warnedMissingRowId = false;
 
+/** Elements that keep their own pointer behavior: pressing one never starts a row drag. */
+const OWN_POINTER_BEHAVIOR =
+  'a[href], button, input, select, textarea, label, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="combobox"], [role="textbox"], [role="slider"]';
+
+/**
+ * The whole row is the drag source (React Aria makes the row `draggable`; touch starts with the browser's
+ * long press, so scrolling still works). The only addition: a press that starts on a link, button, input or
+ * other control inside the row never turns into a drag. The drag handle itself is exempt.
+ */
+function useRowDragFromBody(row: HTMLElement | null, enabled: boolean) {
+  useEffect(() => {
+    if (!enabled || !row) return;
+    let startedOnControl = false;
+    const onPointerDown = (event: PointerEvent) => {
+      const control = event.target instanceof Element ? event.target.closest(OWN_POINTER_BEHAVIOR) : null;
+      startedOnControl = control != null && control !== row && row.contains(control) && !control.closest('[data-slot="list-row-drag-handle"]');
+    };
+    const onDragStart = (event: DragEvent) => {
+      if (!startedOnControl) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    row.addEventListener("pointerdown", onPointerDown, true);
+    row.addEventListener("dragstart", onDragStart, true);
+    return () => {
+      row.removeEventListener("pointerdown", onPointerDown, true);
+      row.removeEventListener("dragstart", onDragStart, true);
+    };
+  }, [row, enabled]);
+}
+
 const ListReorderContext = createContext<ListReorder | null>(null);
 
 /** Drop line between rows while dragging; internal (not part of the public API). */
@@ -87,8 +118,8 @@ export function ListDropIndicator({ target }: { target: DropTarget }) {
  * Work-item list built on React Aria GridList: keyboard navigation,
  * single/multi selection, and optional reordering. Pair each row with `ListRow`
  * (title + trailing property slots). Pass `onReorder` for a sortable list: every
- * row gets a drag handle and move up / move down buttons (the keyboard and
- * screen-reader way), with a drop line while dragging.
+ * row can be dragged anywhere (long press on touch) and also has a drag handle and move up / move down
+ * buttons (the keyboard and screen-reader way), with a drop line while dragging.
  *
  * Use for issues, tasks and leads. Data-heavy admin tables should use
  * `DataTable`. Boards use the app kanban patterns.
@@ -214,7 +245,8 @@ function ListRowMoveButtons({ rowKey, label, reorder }: { rowKey: Key; label?: s
  * One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing
  * property slots. Interactive controls inside `trailing` / `leading` should
  * stop propagation so they don't activate the row. In a `ListView` with `onReorder` the row also shows a
- * drag handle and move up / move down buttons (give the row an `id`).
+ * drag handle and move up / move down buttons (give the row an `id`). The whole row is the drag source,
+ * on mouse and on touch (long press); controls inside the row never start a drag.
  */
 export function ListRow({
   title,
@@ -227,6 +259,8 @@ export function ListRow({
 }: ListRowProps) {
   const reorder = useContext(ListReorderContext);
   const label = typeof title === "string" ? title : undefined;
+  const [rowElement, setRowElement] = useState<HTMLDivElement | null>(null);
+  useRowDragFromBody(rowElement, reorder != null && !reorder.isDisabled);
   const missingId = reorder != null && props.id == null;
   useEffect(() => {
     if (missingId && !warnedMissingRowId && typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
@@ -236,6 +270,7 @@ export function ListRow({
   }, [missingId]);
   return (
     <GridListItem
+      ref={setRowElement}
       data-slot="list-row"
       textValue={typeof title === "string" ? title : undefined}
       data-lines={subtitle != null ? 2 : 1}

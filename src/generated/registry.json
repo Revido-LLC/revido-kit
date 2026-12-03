@@ -15686,7 +15686,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
-      "docs": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row. In a `ListView` with `onReorder` the row also shows a\ndrag handle and move up / move down buttons (give the row an `id`).",
+      "docs": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row. In a `ListView` with `onReorder` the row also shows a\ndrag handle and move up / move down buttons (give the row an `id`). The whole row is the drag source,\non mouse and on touch (long press); controls inside the row never start a drag.",
       "whenToUse": [
         "Use ListRow when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
@@ -15702,6 +15702,7 @@
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
         "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
         "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
         "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
@@ -16114,6 +16115,7 @@
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
         "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
         "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
         "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
@@ -16181,7 +16183,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "Work-item list (GridList) with 36px rows and trailing property slots.",
-      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional reordering. Pair each row with `ListRow`\n(title + trailing property slots). Pass `onReorder` for a sortable list: every\nrow gets a drag handle and move up / move down buttons (the keyboard and\nscreen-reader way), with a drop line while dragging.\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
+      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional reordering. Pair each row with `ListRow`\n(title + trailing property slots). Pass `onReorder` for a sortable list: every\nrow can be dragged anywhere (long press on touch) and also has a drag handle and move up / move down\nbuttons (the keyboard and screen-reader way), with a drop line while dragging.\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
       "whenToUse": [
         "Issue / task / lead lists with inline status and assignee.",
         "Keyboard-navigable selectable rows (J/K in the app layer).",
@@ -16195,6 +16197,7 @@
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
         "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
         "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
         "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
@@ -16239,7 +16242,7 @@
         },
         {
           "name": "Sortable",
-          "description": "`onReorder` adds a drag handle and move up / move down buttons to every row; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
+          "description": "`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
           "code": "<ListView\n  aria-label=\"Services\"\n  items={services}\n  selectionMode=\"none\"\n  onReorder={(keys, target, position) => setServices((items) => reorderListItems(items, keys, target, position))}\n>\n  {(item) => <ListRow id={item.id} title={item.title} />}\n</ListView>"
         },
         {
@@ -16288,7 +16291,7 @@
           "name": "onReorder",
           "type": "((keys: Key[], target: Key, position: ListReorderPosition) => void)",
           "required": false,
-          "description": "Turns on reordering: a drag handle and move up / move down buttons on every row. Called with the\nmoved keys, the row they were dropped on, and which side. The app reorders its items (see\n`reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;\na grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.",
+          "description": "Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the\nmoved keys, the row they were dropped on, and which side. The app reorders its items (see\n`reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;\na grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.",
           "source": "kit"
         },
         {

@@ -86,6 +86,7 @@ export const { meta, examples } = defineExamples(
       "↑ / ↓ — move between rows",
       "Enter / Space — activate the focused row",
       "Shift+↑ / ↓ — extend selection (multi)",
+      "Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
       "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
       "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels",
     ],
@@ -143,7 +144,7 @@ export const { meta, examples } = defineExamples(
 
     {
       name: "Sortable",
-      description: "`onReorder` adds a drag handle and move up / move down buttons to every row; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
+      description: "`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
       render: () => <SortableDemo />,
       code: `<ListView
   aria-label="Services"

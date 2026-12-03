@@ -228,4 +228,66 @@ describe("ListView reorder", () => {
     const row = screen.getByRole("row", { name: /B/ });
     expect(within(row).getAllByRole("button", { name: /^Move B / })).toHaveLength(2);
   });
+
+  describe("dragging from the whole row", () => {
+    const dataTransfer = () => ({ items: { add: vi.fn() }, clearData: vi.fn(), setData: vi.fn(), setDragImage: vi.fn(), effectAllowed: "", dropEffect: "" });
+    const rows = (props: Record<string, unknown>) =>
+      render(
+        <ListView aria-label="Tasks" selectionMode="none" {...props}>
+          <ListRow id="A" title="Alpha" trailing={<a href="#x">Open A</a>} />
+          <ListRow id="B" title="Beta" trailing={<input aria-label="Note B" />} />
+        </ListView>,
+      );
+    const rowOf = (name: string) => screen.getByRole("row", { name: new RegExp(name) });
+
+    it("makes the whole row draggable, not only the handle", () => {
+      rows({ onReorder: vi.fn() });
+      expect(rowOf("Alpha")).toHaveAttribute("draggable", "true");
+      fireEvent.pointerDown(screen.getByText("Alpha"));
+      fireEvent.dragStart(screen.getByText("Alpha"), { dataTransfer: dataTransfer() });
+      expect(rowOf("Alpha")).toHaveAttribute("data-dragging");
+    });
+
+    it("starts a drag from the row body (the row itself)", () => {
+      rows({ onReorder: vi.fn() });
+      fireEvent.pointerDown(rowOf("Beta"));
+      fireEvent.dragStart(rowOf("Beta"), { dataTransfer: dataTransfer() });
+      expect(rowOf("Beta")).toHaveAttribute("data-dragging");
+    });
+
+    it("never starts a drag from a link, a button or an input inside the row", () => {
+      rows({ onReorder: vi.fn() });
+      const cases: [string, HTMLElement][] = [
+        ["Alpha", screen.getByRole("link", { name: "Open A" })],
+        ["Alpha", screen.getByRole("button", { name: "Move Alpha down" })],
+        ["Beta", screen.getByRole("textbox", { name: "Note B" })],
+      ];
+      for (const [row, control] of cases) {
+        fireEvent.pointerDown(control);
+        const notPrevented = fireEvent.dragStart(rowOf(row), { dataTransfer: dataTransfer() });
+        expect(notPrevented).toBe(false);
+        expect(rowOf(row)).not.toHaveAttribute("data-dragging");
+      }
+    });
+
+    it("lets the drag handle start a drag", () => {
+      const { container } = rows({ onReorder: vi.fn() });
+      fireEvent.pointerDown(container.querySelector('[data-slot="list-row-drag-handle"]')!);
+      fireEvent.dragStart(rowOf("Alpha"), { dataTransfer: dataTransfer() });
+      expect(rowOf("Alpha")).toHaveAttribute("data-dragging");
+    });
+
+    it("does not drag from anywhere while reordering is disabled", () => {
+      rows({ onReorder: vi.fn(), isReorderDisabled: true });
+      expect(rowOf("Alpha")).not.toHaveAttribute("draggable", "true");
+      fireEvent.pointerDown(rowOf("Alpha"));
+      fireEvent.dragStart(rowOf("Alpha"), { dataTransfer: dataTransfer() });
+      expect(rowOf("Alpha")).not.toHaveAttribute("data-dragging");
+    });
+
+    it("does not make rows draggable without onReorder", () => {
+      rows({});
+      expect(rowOf("Alpha")).not.toHaveAttribute("draggable", "true");
+    });
+  });
 });

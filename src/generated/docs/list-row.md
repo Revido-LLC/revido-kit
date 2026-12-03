@@ -11,7 +11,8 @@ property slots.
 One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing
 property slots. Interactive controls inside `trailing` / `leading` should
 stop propagation so they don't activate the row. In a `ListView` with `onReorder` the row also shows a
-drag handle and move up / move down buttons (give the row an `id`).
+drag handle and move up / move down buttons (give the row an `id`). The whole row is the drag source,
+on mouse and on touch (long press); controls inside the row never start a drag.
 
 ## When to use
 
@@ -26,6 +27,7 @@ drag handle and move up / move down buttons (give the row an `id`).
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
+- Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag
 - Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
 - Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 

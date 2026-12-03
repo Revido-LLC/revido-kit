@@ -10,8 +10,8 @@
 Work-item list built on React Aria GridList: keyboard navigation,
 single/multi selection, and optional reordering. Pair each row with `ListRow`
 (title + trailing property slots). Pass `onReorder` for a sortable list: every
-row gets a drag handle and move up / move down buttons (the keyboard and
-screen-reader way), with a drop line while dragging.
+row can be dragged anywhere (long press on touch) and also has a drag handle and move up / move down
+buttons (the keyboard and screen-reader way), with a drop line while dragging.
 
 Use for issues, tasks and leads. Data-heavy admin tables should use
 `DataTable`. Boards use the app kanban patterns.
@@ -32,6 +32,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
+- Reorderable lists: press and drag anywhere on a row (touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag
 - Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
 - Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 
@@ -43,7 +44,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `isReorderDisabled` | `boolean` | `false` | Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. |
-| `onReorder` | `((keys: Key[], target: Key, position: ListReorderPosition) => void)` |  | Turns on reordering: a drag handle and move up / move down buttons on every row. Called with the moved keys, the row they were dropped on, and which side. The app reorders its items (see `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`; a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own. |
+| `onReorder` | `((keys: Key[], target: Key, position: ListReorderPosition) => void)` |  | Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the moved keys, the row they were dropped on, and which side. The app reorders its items (see `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`; a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own. |
 | `reorderDisabledReason` | `string` |  | Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text). |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
@@ -109,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Sortable
 
-`onReorder` adds a drag handle and move up / move down buttons to every row; the app only reorders its items. The buttons are the keyboard and screen-reader way.
+`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.
 
 Usage fragment · Supply the application values shown below.
 

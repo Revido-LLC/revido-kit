@@ -470,3 +470,26 @@ it("positions a count on the rail item without replacing its icon",()=>{
  const {container}=render(<SidebarProvider collapsed><Sidebar><SidebarContent><SidebarItem icon={<span>Icon</span>} count={8}>Inbox, 8 ready</SidebarItem></SidebarContent></Sidebar></SidebarProvider>);
  const count=container.querySelector('[data-slot="count-chip"]');expect(count).toHaveTextContent("8");expect(count).toHaveClass("absolute");expect(screen.getByRole("button",{name:"Inbox, 8 ready"})).toHaveTextContent("Icon");
 });
+
+describe("SidebarSection header label", () => {
+  // A long section name must wrap onto a second line instead of ending in an ellipsis; item labels keep truncating.
+  it("wraps a long section label rather than truncating it", () => {
+    render(
+      <SidebarProvider>
+        <Sidebar aria-label="Main">
+          <SidebarContent>
+            <SidebarGroup label="Feedback">
+              <SidebarSection label="Give feedback and status" icon={<svg />}>
+                <SidebarItem href="/feedback">Inbox</SidebarItem>
+              </SidebarSection>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>,
+    );
+    const header = screen.getByRole("button", { name: "Give feedback and status" });
+    const label = within(header).getByText("Give feedback and status");
+    expect(label).toHaveClass("break-words");
+    expect(label).not.toHaveClass("truncate");
+  });
+});

@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { DropIndicatorContext } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
-import { ListRow, ListRowGroup, ListView } from "./list-view";
+import { ListDropIndicator, ListRow, ListRowGroup, ListView } from "./list-view";
 
 afterEach(cleanup);
 
@@ -127,15 +128,91 @@ describe("ListView reorder", () => {
 
   it("hands focus to the other move button when the pressed one reaches an end", () => {
     const onReorder = vi.fn();
-    const { rerender } = render(list([ABC[1]!, ABC[0]!, ABC[2]!], { onReorder }));
-    // B is first only after the move; start with B second.
-    rerender(list([ABC[0]!, ABC[1]!, ABC[2]!], { onReorder }));
+    const { rerender } = render(list(ABC, { onReorder }));
     const up = screen.getByRole("button", { name: "Move B up" });
     up.focus();
     press(up);
     rerender(list([ABC[1]!, ABC[0]!, ABC[2]!], { onReorder }));
     expect(screen.getByRole("button", { name: "Move B up" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Move B down" })).toHaveFocus();
+  });
+
+  it("lets Tab walk into a row's own controls instead of jumping out of the list", () => {
+    render(list(ABC, { onReorder: vi.fn() }));
+    const row = screen.getByRole("row", { name: /B/ });
+    row.focus();
+    expect(row).toHaveFocus();
+    // Arrow mode would send focus to the list's last tabbable control (the browser then leaves the list);
+    // tab mode leaves focus on the row so the browser tabs to its drag handle / move buttons.
+    fireEvent.keyDown(row, { key: "Tab" });
+    expect(row).toHaveFocus();
+  });
+
+  it("keeps Tab jumping out of the list without onReorder", () => {
+    render(list(ABC, { onAction: vi.fn() }));
+    const row = screen.getByRole("row", { name: /B/ });
+    expect(row.closest('[data-slot="list-view"]')).not.toHaveAttribute("data-reorderable");
+  });
+
+  it("finds the move buttons of rows wrapped in a fragment", () => {
+    render(
+      <ListView aria-label="Static" selectionMode="none" onReorder={vi.fn()}>
+        <ListRow id="A" title="A" />
+        <>
+          <ListRow id="B" title="B" />
+          <ListRow id="C" title="C" />
+        </>
+      </ListView>,
+    );
+    expect(screen.getByRole("button", { name: "Move A up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move B up" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move B down" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move C down" })).toBeDisabled();
+  });
+
+  it("orders each grouped list on its own (one ListView per ListRowGroup)", () => {
+    render(
+      <>
+        <ListRowGroup label="Todo" />
+        <ListView aria-label="Todo" selectionMode="none" onReorder={vi.fn()}>
+          <ListRow id="A" title="A" />
+          <ListRow id="B" title="B" />
+        </ListView>
+        <ListRowGroup label="Done" />
+        <ListView aria-label="Done" selectionMode="none" onReorder={vi.fn()}>
+          <ListRow id="C" title="C" />
+          <ListRow id="D" title="D" />
+        </ListView>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Move B down" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move C up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move C down" })).toBeEnabled();
+  });
+
+  it("warns once in development when a row has no id", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(
+      <ListView aria-label="No ids" selectionMode="none" onReorder={vi.fn()}>
+        <ListRow title="A" />
+      </ListView>,
+    );
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("needs an `id`"));
+    warn.mockRestore();
+  });
+
+  it("styles the dragging row and the drop line", () => {
+    const { container } = render(list(ABC, { onReorder: vi.fn() }));
+    expect(container.querySelector('[data-slot="list-row"]')?.className).toContain("dragging:opacity-50");
+    expect(container.querySelector('[data-slot="list-row"]')?.className).toContain("drop-target:bg-background-hover");
+    const { container: line } = render(
+      <DropIndicatorContext.Provider value={{ render: (props) => <div data-slot={props["data-slot" as keyof typeof props] as string} className={props.className as string} /> }}>
+        <ListDropIndicator target={{ type: "item", key: "A", dropPosition: "before" }} />
+      </DropIndicatorContext.Provider>,
+    );
+    const mark = line.querySelector('[data-slot="list-drop-indicator"]');
+    expect(mark).not.toBeNull();
+    expect(mark?.className).toContain("drop-target:bg-primary");
   });
 
   it("names the move buttons through KitProvider messages", () => {

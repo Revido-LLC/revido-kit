@@ -31,7 +31,8 @@ export interface ListViewProps<T extends object>
   /**
    * Turns on reordering: a drag handle and move up / move down buttons on every row. Called with the
    * moved keys, the row they were dropped on, and which side. The app reorders its items (see
-   * `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set.
+   * `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;
+   * a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.
    */
   onReorder?: (keys: Key[], target: Key, position: ListReorderPosition) => void;
   /** Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. */
@@ -52,13 +53,24 @@ interface ListReorder {
 function rowKeys(items: Iterable<object> | undefined, children: ReactNode | ((item: never) => ReactNode)): Key[] {
   if (items) return [...items].map((item) => (item as { key?: Key; id?: Key }).key ?? (item as { id: Key }).id);
   if (typeof children === "function") return [];
-  return Children.toArray(children).flatMap((child) => (isValidElement<{ id?: Key }>(child) && child.props.id != null ? [child.props.id] : []));
+  return staticRowKeys(children);
 }
+
+/** `id` of each static row, looking through fragments (a `ListRowGroup` heading has none and is skipped). */
+function staticRowKeys(children: ReactNode): Key[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<{ id?: Key; children?: ReactNode }>(child)) return [];
+    if (child.props.id != null) return [child.props.id];
+    return staticRowKeys(child.props.children);
+  });
+}
+
+let warnedMissingRowId = false;
 
 const ListReorderContext = createContext<ListReorder | null>(null);
 
-/** Drop line between rows while dragging; internal. */
-function ListDropIndicator({ target }: { target: DropTarget }) {
+/** Drop line between rows while dragging; internal (not part of the public API). */
+export function ListDropIndicator({ target }: { target: DropTarget }) {
   return (
     <DropIndicator
       target={target}
@@ -98,6 +110,8 @@ export function ListView<T extends object>({
       data-slot="list-view"
       data-density={density}
       data-reorderable={onReorder ? "" : undefined}
+      // Tab (not only the arrows) walks from a row to its drag handle and move buttons.
+      keyboardNavigationBehavior={onReorder ? "tab" : undefined}
       dragAndDropHooks={onReorder ? (isReorderDisabled ? undefined : reorder.dragAndDropHooks) : dragAndDropHooks}
       selectionMode={selectionMode}
       className={cn(
@@ -210,6 +224,10 @@ export function ListRow({
 }: ListRowProps) {
   const reorder = useContext(ListReorderContext);
   const label = typeof title === "string" ? title : undefined;
+  if (reorder && props.id == null && !warnedMissingRowId && typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
+    warnedMissingRowId = true;
+    console.warn("[kit] ListRow inside a ListView with onReorder needs an `id`; without it the row has no move up / move down buttons.");
+  }
   return (
     <GridListItem
       data-slot="list-row"
@@ -268,8 +286,7 @@ export interface ListRowGroupProps extends HTMLAttributes<HTMLDivElement> {
 
 /**
  * Visual group heading above a block of `ListRow`s. Not a RAC section —
- * nest rows as siblings under `ListView` and place this between them, or
- * wrap static groups outside selection.
+ * place it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).
  */
 export function ListRowGroup({ label, count, className, ref, ...props }: ListRowGroupProps) {
   return (

@@ -86,7 +86,7 @@ export const { meta, examples } = defineExamples(
       "↑ / ↓ — move between rows",
       "Enter / Space — activate the focused row",
       "Shift+↑ / ↓ — extend selection (multi)",
-      "Reorderable lists: Tab to a row's move up / move down buttons — Enter moves the row",
+      "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
       "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels",
     ],
     tokens: ["h-row", "background-hover", "background-selected", "radius-control", "primary", "size-step-1"],

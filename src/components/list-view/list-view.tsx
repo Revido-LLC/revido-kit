@@ -235,7 +235,7 @@ export function ListRow({
             slot="drag"
             data-slot="list-row-drag-handle"
             isDisabled={reorder.isDisabled}
-            className="flex size-(--size-step-6) shrink-0 cursor-grab items-center justify-center rounded-control text-foreground-tertiary outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-default disabled:opacity-50"
+            className="flex size-(--size-step-6) shrink-0 items-center justify-center rounded-control text-foreground-tertiary outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:opacity-50"
           >
             <GripVertical aria-hidden className="size-(--size-step-4)" />
           </AriaButton>

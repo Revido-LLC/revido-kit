@@ -20,3 +20,13 @@ Done when: Kit PR open with docs, an example and tests for both, CI green.
 
 ## Evidence / open items
 - Open: PR #74 `page-bar-title-skeleton` must use `PAGE_BAR_TITLE_TYPE[titleSize]` when it lands.
+
+## For the evidence collector
+- `/components/page`: "Large page title" (PageBar titleSize large; PageBar's own docs page keeps "List page", the example attribution is automatic). `/components/breadcrumbs`: "Large". `/components/list-view`: "Sortable", "Locked while saving".
+- Tests: page.test.tsx "PageBar titleSize"; page.examples.test.tsx "Large page title example"; breadcrumbs.test.tsx "Breadcrumbs size"; list-view.test.tsx "ListView reorder"; reorder.test.ts; list-view.examples.test.tsx "ListView sortable example".
+- CI run: https://github.com/Revido-LLC/revido-kit/actions/runs/47125865616
+
+## For Caio's QA
+- Large page title: title and "Settings" trail both large; trail stays link-coloured.
+- Sortable: Tab to move buttons, Enter moves the row; first row's up and last row's down disabled; mouse drag shows a drop line.
+- Locked while saving: all buttons disabled; hover shows "Saving the new order…".

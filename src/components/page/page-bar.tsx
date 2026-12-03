@@ -10,6 +10,15 @@ import { Tooltip } from "../tooltip/tooltip";
 import { PageCount } from "./page-header";
 import { useActivePage, usePageContext } from "./page-context";
 
+/** Type of the page bar title and its ancestor trail. */
+export type PageBarTitleSize = "default" | "large";
+
+/** The heading type for each `titleSize`; the one place a title style lives. */
+const PAGE_BAR_TITLE_TYPE: Record<PageBarTitleSize, string> = {
+  default: "text-body font-medium",
+  large: "text-xl font-semibold",
+};
+
 export interface PageBarProps {
   /**
    * Where the page sits: ancestors first, the current page last. Usually built
@@ -23,6 +32,12 @@ export interface PageBarProps {
   trailing?: ReactNode;
   /** Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  /**
+   * Type of the page title and of the ancestor trail before it, as one line.
+   * `default` is the compact 13px bar title; `large` is the page-title size (as
+   * PageHeader's h1) for apps whose bar is the page's only visible title.
+   */
+  titleSize?: PageBarTitleSize;
   className?: string;
 }
 
@@ -38,7 +53,7 @@ export interface PageBarProps {
  * `group/page-bar`, so trailing controls can compact themselves while a page
  * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.
  */
-export function PageBar({ crumbs, leading, trailing, headingLevel = 1, className }: PageBarProps) {
+export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize = "default", className }: PageBarProps) {
   const t = useKitMessages();
   const context = usePageContext();
   const active = useActivePage();
@@ -60,6 +75,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, className
     <header
       role={headingLevel === 1 ? "banner" : "none"}
       data-slot="page-bar"
+      data-title-size={titleSize}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
       <div className="flex min-h-(--header-height) items-center justify-between gap-3 px-4 py-1 md:px-6">
@@ -75,12 +91,12 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, className
             ) : null}
             {ancestors.length > 0 ? (
               <>
-                <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label={t("Breadcrumb")} />
+                <Breadcrumbs items={ancestors} endsAtCurrent={false} size={titleSize} className="hidden md:block" aria-label={t("Breadcrumb")} />
               </>
             ) : null}
             {title ? (
               <div data-slot="page-bar-title-block" className={cn("flex min-w-0 items-center gap-2", active?.accessoryPlacement === "inline" ? "flex-1 flex-nowrap" : "@max-[40rem]/page-bar:flex-col @max-[40rem]/page-bar:items-start @max-[40rem]/page-bar:gap-0.5")}>
-                <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("max-w-full truncate text-body font-medium text-foreground", active?.accessoryPlacement === "inline" && "min-w-0 shrink")}>
+                <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize], active?.accessoryPlacement === "inline" && "min-w-0 shrink")}>
                   {title}
                 </Heading></Tooltip>
                 {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className={cn("flex items-center gap-2", active?.accessoryPlacement === "inline" ? "shrink-0 flex-nowrap whitespace-nowrap" : "min-w-0 flex-wrap")}>

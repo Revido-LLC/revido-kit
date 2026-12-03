@@ -205,6 +205,42 @@ describe("PageBar", () => {
   });
 });
 
+describe("PageBar titleSize", () => {
+  const CRUMBS = [{ label: "Settings", href: "/settings" }, { label: "My details" }];
+
+  it("keeps the compact bar type by default", () => {
+    render(<PageProvider><PageBar crumbs={CRUMBS} /></PageProvider>);
+    const heading = screen.getByRole("heading", { level: 1, name: "My details" });
+    expect(heading).toHaveClass("text-body", "font-medium");
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" }).querySelector("ol")).toHaveClass("text-body");
+    expect(screen.getByRole("banner")).toHaveAttribute("data-title-size", "default");
+  });
+
+  it("sets the title and the ancestor trail to the page-title size as one line", () => {
+    render(<PageProvider><PageBar titleSize="large" crumbs={CRUMBS} /></PageProvider>);
+    const heading = screen.getByRole("heading", { level: 1, name: "My details" });
+    expect(heading).toHaveClass("text-xl", "font-semibold");
+    expect(heading).not.toHaveClass("text-body");
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(nav.querySelector("ol")).toHaveClass("text-xl", "font-semibold");
+    expect(within(nav).getByRole("link", { name: "Settings" })).toHaveClass("h-(--size-step-8)");
+    expect(screen.getByRole("banner")).toHaveAttribute("data-title-size", "large");
+  });
+
+  it("keeps the large type when a PageHeader supplies the title", () => {
+    render(
+      <PageProvider>
+        <PageBar titleSize="large" crumbs={CRUMBS} />
+        <PageHeader title="Jane Doe" ancestors={[{ label: "People", href: "/people" }]} />
+      </PageProvider>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Jane Doe" })).toHaveClass("text-xl", "font-semibold");
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(nav.querySelector("ol")).toHaveClass("text-xl");
+    expect(within(nav).getByRole("link", { name: "People" })).toBeInTheDocument();
+  });
+});
+
 describe("PageHeader actions", () => {
   const actions = {
     primaryAction: { label: "New deal", onPress: () => {} },

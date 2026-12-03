@@ -112,3 +112,25 @@ describe("Breadcrumbs", () => {
     expect(link.parentElement?.querySelector("svg")).not.toBeNull();
   });
 });
+
+describe("Breadcrumbs size", () => {
+  it("defaults to the compact type", () => {
+    render(<Breadcrumbs items={SHORT} />);
+    const nav = screen.getByRole("navigation");
+    expect(nav).toHaveAttribute("data-size", "default");
+    expect(nav.querySelector("ol")).toHaveClass("text-body");
+  });
+
+  it("large sets the page-title type on the trail, with and without a current page", () => {
+    const { rerender } = render(<Breadcrumbs size="large" items={SHORT} />);
+    expect(screen.getByRole("navigation").querySelector("ol")).toHaveClass("text-xl", "font-semibold");
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveClass("h-(--size-step-8)");
+    rerender(<Breadcrumbs size="large" endsAtCurrent={false} items={SHORT} />);
+    expect(screen.getByRole("navigation").querySelector("ol")).toHaveClass("text-xl", "font-semibold");
+  });
+
+  it("large sizes the overflow button too", () => {
+    render(<Breadcrumbs size="large" items={LONG} />);
+    expect(screen.getByRole("button", { name: "Show hidden breadcrumbs" })).toHaveClass("size-(--size-step-8)");
+  });
+});

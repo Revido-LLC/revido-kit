@@ -225,11 +225,11 @@ describe("ListView reorder", () => {
     expect(grab(on.container)).toHaveAttribute("data-allows-dragging");
     expect(grab(on.container).className).toContain("allows-dragging:cursor-grab");
     expect(grab(on.container).className).toContain("dragging:cursor-grabbing");
-    expect(on.container.querySelector('[data-slot="list-row-drag-handle"]')?.className).toContain("cursor-grab");
+    expect(on.container.querySelector('[data-slot="list-row-drag-handle"]')?.className).toContain("enabled:cursor-grab");
     on.unmount();
     const locked = render(list(ABC, { onReorder: vi.fn(), isReorderDisabled: true }));
     expect(grab(locked.container)).not.toHaveAttribute("data-allows-dragging");
-    expect(locked.container.querySelector('[data-slot="list-row-drag-handle"]')?.className).toContain("disabled:cursor-default");
+    expect(locked.container.querySelector('[data-slot="list-row-drag-handle"]')).toBeDisabled(); // `enabled:cursor-grab` is inert on it
     locked.unmount();
     const plain = render(list(ABC));
     expect(grab(plain.container)).not.toHaveAttribute("data-allows-dragging");

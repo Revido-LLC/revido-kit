@@ -137,21 +137,24 @@ describe("ListView reorder", () => {
     expect(screen.getByRole("button", { name: "Move B down" })).toHaveFocus();
   });
 
-  it("lets Tab walk into a row's own controls instead of jumping out of the list", () => {
-    render(list(ABC, { onReorder: vi.fn() }));
+  it("lets Tab walk into a row's own controls instead of leaving the list", () => {
+    const outside = vi.fn();
+    render(<div onKeyDown={outside}>{list(ABC, { onReorder: vi.fn() })}</div>);
     const row = screen.getByRole("row", { name: /B/ });
     row.focus();
-    expect(row).toHaveFocus();
-    // Arrow mode would send focus to the list's last tabbable control (the browser then leaves the list);
-    // tab mode leaves focus on the row so the browser tabs to its drag handle / move buttons.
+    // keyboardNavigationBehavior="tab": the row keeps Tab for the browser (next stop: its drag handle / move
+    // buttons). In "arrow" mode Tab bubbles up to the list, which sends focus to its last control and out.
     fireEvent.keyDown(row, { key: "Tab" });
-    expect(row).toHaveFocus();
+    expect(outside).not.toHaveBeenCalled();
   });
 
-  it("keeps Tab jumping out of the list without onReorder", () => {
-    render(list(ABC, { onAction: vi.fn() }));
+  it("keeps the arrow keyboard behavior without onReorder", () => {
+    const outside = vi.fn();
+    render(<div onKeyDown={outside}>{list(ABC, { onAction: vi.fn() })}</div>);
     const row = screen.getByRole("row", { name: /B/ });
-    expect(row.closest('[data-slot="list-view"]')).not.toHaveAttribute("data-reorderable");
+    row.focus();
+    fireEvent.keyDown(row, { key: "Tab" });
+    expect(outside).toHaveBeenCalled();
   });
 
   it("finds the move buttons of rows wrapped in a fragment", () => {

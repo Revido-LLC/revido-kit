@@ -219,6 +219,8 @@
 - **SheetHeader — composable:** No declared agent action or target adapter.
 - **SheetTitle — composable:** No declared agent action or target adapter.
 - **Sidebar — composable:** No declared agent action or target adapter.
+- **SidebarAccount — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop collapsed is not a literal or binding.; Element div is outside the Kit catalog.; Prop icon is not a literal or binding.; Prop menu is not a literal or binding.; Parent example does not contain SidebarAccount.; Element p is outside the Kit catalog.
+- **SidebarAction — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop collapsed is not a literal or binding.; Element div is outside the Kit catalog.; Prop icon is not a literal or binding.; Prop menu is not a literal or binding.; Parent example does not contain SidebarAction.; Element p is outside the Kit catalog.
 - **SidebarContent — composable:** No declared agent action or target adapter.
 - **SidebarFooter — composable:** No declared agent action or target adapter.
 - **SidebarGroup — composable:** No declared agent action or target adapter.
@@ -236,7 +238,7 @@
 - **SplitButton — composable:** No declared agent action or target adapter.
 - **StackedBarChart — composable:** No declared agent action or target adapter.
 - **StatCard — composable:** No declared agent action or target adapter.
-- **StatCardAction — documented:** No valid candidate tree: Parent example does not contain StatCardAction.; Prop action is not a literal or binding.
+- **StatCardAction — documented:** No valid candidate tree: Prop action is not a literal or binding.; Parent example does not contain StatCardAction.
 - **StatGroup — composable:** No declared agent action or target adapter.
 - **StatusIcon — composable:** No declared agent action or target adapter.
 - **StatusLabel — composable:** No declared agent action or target adapter.

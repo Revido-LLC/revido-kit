@@ -25,6 +25,7 @@ Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page o
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `"default" \| "large"` | `"default"` | `default` (body size) for a small or dense card. `large` (16px) for a card that heads a section of a page, such as a dashboard card with a list ("Recent shipments"). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -107,6 +108,15 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "default",
+        "large"
+      ],
+      "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+      "default": "default"
+    },
     "children": {
       "x-kit": "node"
     },

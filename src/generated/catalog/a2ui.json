@@ -2276,6 +2276,15 @@
     "CardTitle": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+          "default": "default"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -13999,6 +14008,11 @@
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
           "default": "default"
         },
+        "divided": {
+          "type": "boolean",
+          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "default": false
+        },
         "isReorderDisabled": {
           "type": "boolean",
           "description": "Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users.",
@@ -23132,6 +23146,82 @@
       "x-kit-aria": true,
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
     },
+    "SidebarAccount": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The signed-in person: initials, the visible name and the tooltip in the rail."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "Optional second line under the name (company, role, email)."
+        },
+        "avatarSrc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional picture; initials show without it."
+        },
+        "menu": {
+          "x-kit": "node",
+          "description": "The `Menu` the row opens, above it (`placement=\"top start\"` by default)."
+        },
+        "isPending": {
+          "type": "boolean",
+          "description": "Something the menu started is on its way (sign-out): the row shows a spinner and is busy.",
+          "default": false
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "menu"
+      ],
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+    },
+    "SidebarAction": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node",
+          "description": "The action's name; the tooltip and accessible name in the rail."
+        },
+        "icon": {
+          "x-kit": "node",
+          "description": "Leading icon; the only visible part in the rail."
+        },
+        "href": {
+          "type": "string",
+          "description": "Navigate through the Kit router."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children",
+        "icon"
+      ],
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
+    },
     "SidebarContent": {
       "type": "object",
       "properties": {
@@ -24039,7 +24129,7 @@
         },
         "action": {
           "x-kit": "node",
-          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`."
+          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action."
         },
         "icon": {
           "anyOf": [
@@ -24087,6 +24177,11 @@
         "valueClassName": {
           "type": "string",
           "description": "Extra classes on the value (e.g. `text-success`)."
+        },
+        "pressable": {
+          "type": "boolean",
+          "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
+          "default": false
         },
         "children": {
           "x-kit": "node"

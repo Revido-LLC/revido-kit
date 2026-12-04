@@ -3547,6 +3547,14 @@
       ],
       "props": [
         {
+          "name": "size",
+          "type": "\"default\" | \"large\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+          "source": "kit"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": false,
@@ -15728,9 +15736,9 @@
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
-          "name": "Icon beside first line",
+          "name": "Divided in a card",
           "description": "Shows ListRow in the ListView pattern. Use it when composing that part of ListView.",
-          "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n    <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n  </CardHeader>\n  <ListView aria-label=\"Recent shipments\" divided>\n    <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n  </ListView>\n</Card>"
         }
       ],
       "props": [
@@ -16226,6 +16234,11 @@
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
+          "name": "Divided in a card",
+          "description": "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n    <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n  </CardHeader>\n  <ListView aria-label=\"Recent shipments\" divided>\n    <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n  </ListView>\n</Card>"
+        },
+        {
           "name": "Icon beside first line",
           "description": "A two-line row keeps its leading icon beside the title.",
           "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
@@ -16277,6 +16290,14 @@
           "required": false,
           "default": "\"default\"",
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+          "source": "kit"
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
           "source": "kit"
         },
         {
@@ -28570,6 +28591,8 @@
         "SidebarFooter",
         "SidebarGroup",
         "SidebarItem",
+        "SidebarAccount",
+        "SidebarAction",
         "SidebarSection",
         "SidebarToggle",
         "SidebarTrigger",
@@ -28607,6 +28630,16 @@
           "code": "// Link = your router's link component (Next, React Router, …)\n<SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith(\"/projects\")}>\n  <Link href=\"/projects\">Projects</Link>\n</SidebarItem>"
         },
         {
+          "name": "Primary action",
+          "description": "The app's one main action above the first group: a full-width primary button, an icon button in the rail.",
+          "code": "<SidebarContent>\n  <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n  <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n</SidebarContent>"
+        },
+        {
+          "name": "Account menu",
+          "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+        },
+        {
           "name": "Rev current, pinned, disabled and empty",
           "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
           "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
@@ -28632,6 +28665,197 @@
           "source": "dom"
         }
       ]
+    },
+    {
+      "slug": "sidebar-account",
+      "component": "SidebarAccount",
+      "category": "navigation",
+      "status": "stable",
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it.",
+      "docs": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it. In the\nrail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.\n\nUse it for the signed-in person's menu (switch account, language, sign out). Not for\nnavigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the\nmobile sheet on press, and that would close the menu it opens.",
+      "whenToUse": [
+        "Use SidebarAccount when composing Sidebar.",
+        "The primary navigation of an app shell (one per app).",
+        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+      ],
+      "whenNotToUse": [
+        "Use Sidebar for the complete pattern rather than SidebarAccount alone.",
+        "In-page navigation between views of one record — use segmented Tabs.",
+        "A list of records — use a list or table."
+      ],
+      "keyboard": [
+        "Tab — move through items (the rail shows the label as a tooltip on focus)",
+        "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
+        "Escape — close a peeking sidebar"
+      ],
+      "tokens": [
+        "sidebar",
+        "sidebar-foreground",
+        "sidebar-accent",
+        "sidebar-border",
+        "sidebar-width",
+        "sidebar-width-collapsed",
+        "size-control",
+        "shadow-popover"
+      ],
+      "related": [
+        "Tooltip",
+        "Breadcrumbs",
+        "Tabs"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/components/sidebar/sidebar.examples.tsx",
+      "examples": [
+        {
+          "name": "Account menu",
+          "description": "Shows SidebarAccount in the Sidebar pattern. Use it when composing that part of Sidebar.",
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+        }
+      ],
+      "props": [
+        {
+          "name": "menu",
+          "type": "ReactElement<unknown, JSXElementConstructor<any> | string>",
+          "required": true,
+          "description": "The `Menu` the row opens, above it (`placement=\"top start\"` by default).",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The signed-in person: initials, the visible name and the tooltip in the rail.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the row, such as \"Account menu for Ada\". Defaults to the name.",
+          "source": "kit"
+        },
+        {
+          "name": "avatarSrc",
+          "type": "string",
+          "required": false,
+          "description": "Optional picture; initials show without it.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional second line under the name (company, role, email).",
+          "source": "kit"
+        },
+        {
+          "name": "isPending",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Something the menu started is on its way (sign-out): the row shows a spinner and is busy.",
+          "source": "kit"
+        }
+      ],
+      "composedWith": "Sidebar"
+    },
+    {
+      "slug": "sidebar-action",
+      "component": "SidebarAction",
+      "category": "navigation",
+      "status": "stable",
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\".",
+      "docs": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\". A full-width primary button; in the rail an icon\nbutton with the name in a tooltip. Use at most one. Not for navigation to a list: that is a\n`SidebarItem`.",
+      "whenToUse": [
+        "Use SidebarAction when composing Sidebar.",
+        "The primary navigation of an app shell (one per app).",
+        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+      ],
+      "whenNotToUse": [
+        "Use Sidebar for the complete pattern rather than SidebarAction alone.",
+        "In-page navigation between views of one record — use segmented Tabs.",
+        "A list of records — use a list or table."
+      ],
+      "keyboard": [
+        "Tab — move through items (the rail shows the label as a tooltip on focus)",
+        "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
+        "Escape — close a peeking sidebar"
+      ],
+      "tokens": [
+        "sidebar",
+        "sidebar-foreground",
+        "sidebar-accent",
+        "sidebar-border",
+        "sidebar-width",
+        "sidebar-width-collapsed",
+        "size-control",
+        "shadow-popover"
+      ],
+      "related": [
+        "Tooltip",
+        "Breadcrumbs",
+        "Tabs"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/components/sidebar/sidebar.examples.tsx",
+      "examples": [
+        {
+          "name": "Primary action",
+          "description": "Shows SidebarAction in the Sidebar pattern. Use it when composing that part of Sidebar.",
+          "code": "<SidebarContent>\n  <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n  <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n</SidebarContent>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The action's name; the tooltip and accessible name in the rail.",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "ReactElement<unknown, JSXElementConstructor<any> | string>",
+          "required": true,
+          "description": "Leading icon; the only visible part in the rail.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Navigate through the Kit router.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Run an in-app action instead of navigating.",
+          "source": "kit"
+        }
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-content",
@@ -28743,9 +28967,9 @@
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
-          "name": "Rev current, pinned, disabled and empty",
+          "name": "Account menu",
           "description": "Shows SidebarFooter in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
         }
       ],
       "props": [
@@ -30338,12 +30562,12 @@
       "category": "data-display",
       "status": "stable",
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
-      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up; for a pressable whole card use `Card variant=\"interactive\"`.",
+      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up. With `pressable` the whole card goes where its action goes.",
       "whenToUse": [
         "PageSummary metrics, dashboard KPI strips, report headlines."
       ],
       "whenNotToUse": [
-        "Interactive cards that open a record — use Card variant=\"interactive\".",
+        "Interactive cards that open a record — use Card variant=\"interactive\". A metric that opens its list is a StatCard with `pressable`.",
         "Long prose or lists — StatCard is for one number.",
         "Primary page actions — use Button, not StatCardAction."
       ],
@@ -30386,6 +30610,11 @@
       "source": "src/components/stat-card/stat-card.examples.tsx",
       "examples": [
         {
+          "name": "Pressable cards",
+          "description": "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
+          "code": "<StatCard\n  pressable\n  label=\"Orders to process\"\n  value=\"13\"\n  action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n/>"
+        },
+        {
           "name": "Metrics row",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
@@ -30415,7 +30644,7 @@
           "name": "action",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`.",
+          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action.",
           "source": "kit"
         },
         {
@@ -30430,6 +30659,14 @@
           "type": "ComponentType<{ className?: string; \"aria-hidden\"?: boolean; }>",
           "required": false,
           "description": "Optional leading icon next to the label.",
+          "source": "kit"
+        },
+        {
+          "name": "pressable",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
           "source": "kit"
         },
         {
@@ -30467,7 +30704,7 @@
       ],
       "whenNotToUse": [
         "Use StatCard for the complete pattern rather than StatCardAction alone.",
-        "Interactive cards that open a record — use Card variant=\"interactive\".",
+        "Interactive cards that open a record — use Card variant=\"interactive\". A metric that opens its list is a StatCard with `pressable`.",
         "Long prose or lists — StatCard is for one number.",
         "Primary page actions — use Button, not StatCardAction."
       ],
@@ -30495,9 +30732,9 @@
       "source": "src/components/stat-card/stat-card.examples.tsx",
       "examples": [
         {
-          "name": "Aligned footer actions",
+          "name": "Pressable cards",
           "description": "Shows StatCardAction in the StatCard pattern. Use it when composing that part of StatCard.",
-          "code": "<StatCard\n  label=\"Receivables\"\n  value=\"$73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
+          "code": "<StatCard\n  pressable\n  label=\"Orders to process\"\n  value=\"13\"\n  action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n/>"
         }
       ],
       "props": [

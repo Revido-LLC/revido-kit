@@ -43,6 +43,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | Content rendered inside the list view; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
+| `divided` | `boolean` | `false` | Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a rule above its first row. Leave it off for a list that stands on the page. |
 | `isReorderDisabled` | `boolean` | `false` | Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. |
 | `onReorder` | `((keys: Key[], target: Key, position: ListReorderPosition) => void)` |  | Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the moved keys, the row they were dropped on, and which side. The app reorders its items (see `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`; a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own. |
 | `reorderDisabledReason` | `string` |  | Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text). |
@@ -68,6 +69,24 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `UNSTABLE_focusOnEntry` | `"first" \| "last"` |  | Which item in the collection to focus when tabbing into the collection. Overrides default roving tab index like behavior. |
 
 ## Examples
+
+### Divided in a card
+
+`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
+    <CardAction><Button variant="outline" size="sm" href="/shipments">All shipments</Button></CardAction>
+  </CardHeader>
+  <ListView aria-label="Recent shipments" divided>
+    <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD" href="/shipments/1" />
+  </ListView>
+</Card>
+```
 
 ### Icon beside first line
 
@@ -207,6 +226,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Dense 36px rows (default) matching DESIGN.md list density.",
       "default": "default"
+    },
+    "divided": {
+      "type": "boolean",
+      "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+      "default": false
     },
     "isReorderDisabled": {
       "type": "boolean",

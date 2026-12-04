@@ -267,6 +267,10 @@ plus **Clear filters**.
 - [Pagination](/design/components/pagination.md): A shared table and list footer with a range, page numbers and container-aware compact navigation.
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 - [Sidebar](/design/components/sidebar.md): App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.
+- [SidebarAccount](/design/components/sidebar-account.md): The account row at the foot of a sidebar: avatar, name (and an optional second line) and an
+up/down chevron, one full-width press target that opens the account menu above it.
+- [SidebarAction](/design/components/sidebar-action.md): The one primary action of an app, at the top of the sidebar's content, above the first
+group: "New shipment", "New invoice".
 - [SidebarContent](/design/components/sidebar-content.md): Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 - [SidebarFooter](/design/components/sidebar-footer.md): Pinned bottom area (settings, account).
 - [SidebarGroup](/design/components/sidebar-group.md): A titled run of items ("Workspace", "Revenue").

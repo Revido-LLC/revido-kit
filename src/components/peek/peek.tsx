@@ -384,7 +384,10 @@ export function Peek({
               data-expanded={expanded || undefined}
               data-inset=""
               className={cn(
-                `fixed z-modal flex max-w-full flex-col overflow-hidden ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+                // `overflow-clip`, not `overflow-hidden`: floating children (Popover, Select, Menu…) portal into this
+                // panel, and a hidden-overflow box is still a scroll container, so focus or scrollIntoView on an
+                // overlay reaching past the bottom edge scrolled the whole drawer away. A clipped box never scrolls.
+                `fixed z-modal flex max-w-full flex-col overflow-clip ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
                 "border border-border md:rounded-dialog",
 
                 // direction-exception: peek resizes from the physical left edge

@@ -36,6 +36,19 @@ describe("Peek", () => {
     expect(screen.queryByRole("separator", { name: "Resize peek" })).toBeNull();
   });
 
+  it("clips instead of hiding overflow, so overlays portaled into the panel can never scroll it", () => {
+    render(
+      <Peek isOpen aria-label="Record">
+        <PeekBody>Details</PeekBody>
+      </Peek>,
+    );
+    const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
+    // Popover, Select, Menu… portal into this panel (ModalPortalContext). `overflow: hidden` keeps it a scroll
+    // container, so their boxes let focus/scrollIntoView scroll the whole drawer (Select in Popover at 390 px).
+    expect(panel.className).toContain("overflow-clip");
+    expect(panel.className).not.toContain("overflow-hidden");
+  });
+
   it("exposes a resize handle when not expanded", () => {
     render(
       <Peek isOpen aria-label="Record">

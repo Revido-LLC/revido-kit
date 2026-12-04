@@ -109,7 +109,7 @@ import { SegmentedControl } from "../components/segmented-control/segmented-cont
 import { Select, SelectItem, SelectSection } from "../components/select/select";
 import { Separator } from "../components/separator/separator";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "../components/sheet/sheet";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
+import { Sidebar, SidebarAccount, SidebarAction, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
 import { Skeleton } from "../components/skeleton/skeleton";
 import { Slider } from "../components/slider/slider";
 import { SortMenu } from "../components/sort-menu/sort-menu";
@@ -175,7 +175,7 @@ export const componentMap: ComponentMap = Object.freeze({
   RecordFooter, RecordPropertyBarEnd, RecordSection, ResizableGroup, ResizableHandle,
   ResizablePanel, SearchField, SegmentedControl, Select, SelectItem,
   SelectSection, Separator, Sheet, SheetBody, SheetClose,
-  SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
+  SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarAccount, SidebarAction,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,

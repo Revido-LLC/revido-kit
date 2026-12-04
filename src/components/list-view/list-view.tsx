@@ -32,6 +32,12 @@ export interface ListViewProps<T extends object>
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
   /**
+   * Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a
+   * list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a
+   * rule above its first row. Leave it off for a list that stands on the page.
+   */
+  divided?: boolean;
+  /**
    * Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the
    * moved keys, the row they were dropped on, and which side. The app reorders its items (see
    * `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;
@@ -127,6 +133,7 @@ export function ListDropIndicator({ target }: { target: DropTarget }) {
 export function ListView<T extends object>({
   className,
   density = "default",
+  divided = false,
   selectionMode = "single",
   onReorder,
   isReorderDisabled = false,
@@ -143,14 +150,15 @@ export function ListView<T extends object>({
     <GridList
       data-slot="list-view"
       data-density={density}
+      data-divided={divided || undefined}
       data-reorderable={onReorder ? "" : undefined}
       // Tab (not only the arrows) walks from a row to its drag handle and move buttons.
       keyboardNavigationBehavior={onReorder ? "tab" : undefined}
       dragAndDropHooks={onReorder ? (isReorderDisabled ? undefined : reorder.dragAndDropHooks) : dragAndDropHooks}
       selectionMode={selectionMode}
       className={cn(
-        "flex flex-col outline-none",
-        density === "compact" ? "gap-0" : "gap-px",
+        "group/list-view flex flex-col outline-none",
+        divided ? "gap-0 border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px",
         className,
       )}
       {...props}
@@ -281,6 +289,10 @@ export function ListRow({
         subtitle != null ? "py-2" : "py-1",
         "transition-colors duration-(--duration-fast) ease-standard",
         "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+        // In a divided list the row spans the card: card inset, taller rows, a hairline between.
+        "group-data-divided/list-view:rounded-none group-data-divided/list-view:px-6 group-data-divided/list-view:py-3",
+        "group-data-divided/list-view:border-b group-data-divided/list-view:border-border-subtle group-data-divided/list-view:last:border-b-0",
+        "group-data-divided/list-view:focus-visible:ring-inset",
         "selected:bg-background-selected selected:hover:bg-background-selected",
         "disabled:opacity-50",
         // Grab cursor only while the row can really be dragged (`allows-dragging` is absent when locked).

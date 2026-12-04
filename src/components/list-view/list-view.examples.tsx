@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
 import { StatusLabel } from "../status-icon/status-icon";
 import { ListRow, ListRowGroup, ListView } from "./list-view";
 import { reorderListItems } from "./reorder";
@@ -96,6 +98,32 @@ export const { meta, examples } = defineExamples(
     playground: () => <BasicDemo />,
   },
   [
+    {
+      name: "Divided in a card",
+      description: "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
+      render: () => (
+        <Card className="w-full max-w-xl">
+          <CardHeader>
+            <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
+            <CardAction><Button variant="outline" size="sm">All shipments</Button></CardAction>
+          </CardHeader>
+          <ListView aria-label="Recent shipments" divided>
+            <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD · 05160332889641" trailing={<Badge tone="success">Label created</Badge>} />
+            <ListRow id="2" title="Noah Claes" subtitle="Brussels · DHL · 05163494282008" trailing={<Badge tone="success">Label created</Badge>} />
+            <ListRow id="3" title="Sem van Dijk" subtitle="Eindhoven · PostNL · 3SBUZ343103635" trailing={<Badge tone="warning">Needs attention</Badge>} />
+          </ListView>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader>
+    <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
+    <CardAction><Button variant="outline" size="sm" href="/shipments">All shipments</Button></CardAction>
+  </CardHeader>
+  <ListView aria-label="Recent shipments" divided>
+    <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD" href="/shipments/1" />
+  </ListView>
+</Card>`,
+    },
     { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
     {
       name: "With property slots",

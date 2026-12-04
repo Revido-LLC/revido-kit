@@ -1,10 +1,13 @@
 "use client";
 
-import { BarChart3, FolderKanban, Home, Inbox, Pin, Settings, Shield, Users } from "lucide-react";
+import { BarChart3, FolderKanban, Home, Inbox, Languages, LogOut, Pin, Plus, Settings, Shield, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
+import { Menu, MenuItem, MenuSeparator } from "../menu/menu";
 import {
   Sidebar,
+  SidebarAccount,
+  SidebarAction,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -46,6 +49,24 @@ function Brand() {
   );
 }
 
+/** The account row with its menu, as an app's sidebar foot holds it. */
+function Account() {
+  return (
+    <SidebarAccount
+      name="Ada Lovelace"
+      description="Acme Logistics"
+      aria-label="Account menu for Ada Lovelace"
+      menu={
+        <Menu>
+          <MenuItem id="language" leading={{ kind: "icon", icon: <Languages /> }}>Language</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="logout" tone="danger" leading={{ kind: "icon", icon: <LogOut /> }}>Log out</MenuItem>
+        </Menu>
+      }
+    />
+  );
+}
+
 function NavContents() {
   const [active, setActive] = useState("Home");
   return (
@@ -53,6 +74,7 @@ function NavContents() {
       <SidebarColumn><Sidebar aria-label="Main">
         <Brand />
         <SidebarContent>
+          <SidebarAction icon={<Plus />} onPress={() => setActive("New project")}>New project</SidebarAction>
           <SidebarGroup label="Workspace">
             <SidebarItem onPress={() => setActive("Home")} icon={<Home />} isActive={active === "Home"}>
               Home
@@ -82,6 +104,7 @@ function NavContents() {
           <SidebarItem onPress={() => setActive("Settings")} icon={<Settings />} isActive={active === "Settings"}>
             Settings
           </SidebarItem>
+          <Account />
         </SidebarFooter>
       </Sidebar></SidebarColumn>
       <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">{active} page content</div>
@@ -159,6 +182,8 @@ export const { meta, examples } = defineExamples(
       "SidebarFooter",
       "SidebarGroup",
       "SidebarItem",
+      "SidebarAccount",
+      "SidebarAction",
       "SidebarSection",
       "SidebarToggle",
       "SidebarTrigger",
@@ -268,6 +293,36 @@ export const { meta, examples } = defineExamples(
 <SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
   <Link href="/projects">Projects</Link>
 </SidebarItem>`,
+    },
+    {
+      name: "Primary action",
+      description: "The app's one main action above the first group: a full-width primary button, an icon button in the rail.",
+      render: () => (
+        <Frame>
+          <Nav />
+        </Frame>
+      ),
+      code: `<SidebarContent>
+  <SidebarAction href="/book" icon={<Plus />}>New shipment</SidebarAction>
+  <SidebarGroup label="Shipping">…</SidebarGroup>
+</SidebarContent>`,
+    },
+    {
+      name: "Account menu",
+      description: "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+      render: () => (
+        <Frame>
+          <Nav />
+        </Frame>
+      ),
+      code: `<SidebarFooter>
+  <SidebarAccount
+    name="Ada Lovelace"
+    description="Acme Logistics"
+    aria-label="Account menu for Ada Lovelace"
+    menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
+  />
+</SidebarFooter>`,
     },
 
     { name: "Rev current, pinned, disabled and empty", description: "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.", render: () => (

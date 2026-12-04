@@ -62,14 +62,22 @@ See [ListView](/design/components/list-view.md) for the complete composition.
 
 ## Examples
 
-### Icon beside first line
+### Divided in a card
 
 Shows ListRow in the ListView pattern. Use it when composing that part of ListView.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+<Card>
+  <CardHeader>
+    <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
+    <CardAction><Button variant="outline" size="sm" href="/shipments">All shipments</Button></CardAction>
+  </CardHeader>
+  <ListView aria-label="Recent shipments" divided>
+    <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD" href="/shipments/1" />
+  </ListView>
+</Card>
 ```
 
 ## Tokens

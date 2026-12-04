@@ -23,7 +23,7 @@ export const { meta, examples } = defineExamples(
     description: "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
     whenToUse: ["PageSummary metrics, dashboard KPI strips, report headlines."],
     whenNotToUse: [
-      "Interactive cards that open a record — use Card variant=\"interactive\".",
+      "Interactive cards that open a record — use Card variant=\"interactive\". A metric that opens its list is a StatCard with `pressable`.",
       "Long prose or lists — StatCard is for one number.",
       "Primary page actions — use Button, not StatCardAction.",
     ],
@@ -46,6 +46,23 @@ export const { meta, examples } = defineExamples(
     ),
   },
   [
+    {
+      name: "Pressable cards",
+      description: "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
+      render: () => (
+        <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
+          <StatCard pressable label="Orders to process" value="13" detail="6 need attention" action={<StatCardAction href="#orders">Process orders</StatCardAction>} />
+          <StatCard pressable label="Open quotes" value="3" detail="1 waits for your decision" action={<StatCardAction href="#quotes">View open quotes</StatCardAction>} />
+          <StatCard pressable label="Planned pickups" value="2" action={<StatCardAction href="#pickups">View pickups</StatCardAction>} />
+        </div>
+      ),
+      code: `<StatCard
+  pressable
+  label="Orders to process"
+  value="13"
+  action={<StatCardAction href="/orders">Process orders</StatCardAction>}
+/>`,
+    },
     {
       name: "Metrics row",
       description: "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",

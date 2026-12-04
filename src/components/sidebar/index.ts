@@ -1,5 +1,7 @@
 export {
   Sidebar,
+  SidebarAccount,
+  SidebarAction,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -11,6 +13,8 @@ export {
   SidebarTrigger,
   useSidebar,
   type SidebarContextValue,
+  type SidebarAccountProps,
+  type SidebarActionProps,
   type SidebarGroupProps,
   type SidebarItemProps,
   type SidebarProps,

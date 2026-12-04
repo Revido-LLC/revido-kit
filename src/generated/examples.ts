@@ -372,6 +372,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "sidebar-footer": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarFooter"),
   "sidebar-group": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarGroup"),
   "sidebar-item": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarItem"),
+  "sidebar-account": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarAccount"),
+  "sidebar-action": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarAction"),
   "sidebar-section": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarSection"),
   "sidebar-toggle": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarToggle"),
   "sidebar-trigger": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarTrigger"),

@@ -15710,6 +15710,14 @@
           "description": "Right-align the number (amount columns).",
           "default": "start"
         },
+        "startAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."
+        },
+        "endAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
+        },
         "id": {
           "type": "string"
         },
@@ -25327,6 +25335,14 @@
           ],
           "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "startAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only."
+        },
+        "endAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only."
         },
         "id": {
           "type": "string"

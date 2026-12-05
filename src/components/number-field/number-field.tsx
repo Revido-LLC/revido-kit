@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useMemo, type HTMLAttributes, type Ref } from "react";
+import { useMemo, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   Group,
@@ -13,6 +13,7 @@ import {
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlVariant } from "../../lib/control-styles";
 import {
+  FieldAdornment,
   FieldHelp,
   FieldLabel,
   fieldControlVariants,
@@ -47,6 +48,10 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   placeholder?: string;
   /** Right-align the number (amount columns). */
   align?: "start" | "end";
+  /** Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. */
+  startAdornment?: ReactNode;
+  /** Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. */
+  endAdornment?: ReactNode;
 }
 
 /**
@@ -69,6 +74,8 @@ export function NumberField({
   showStepper = false,
   placeholder,
   align = "start",
+  startAdornment,
+  endAdornment,
   label,
   description,
   errorMessage,
@@ -84,11 +91,13 @@ export function NumberField({
     <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       <Group className={cn(fieldControlVariants({ size, variant }), showStepper && "pe-1", controlClassName)}>
+        {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
         <Input
           placeholder={placeholder}
           inputMode={keyboard}
           className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
         />
+        {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
         {showStepper ? (
           <span className="flex shrink-0 items-center gap-0.5">
             <AriaButton slot="decrement" className={stepButtonClassName}>

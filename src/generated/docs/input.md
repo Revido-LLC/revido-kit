@@ -53,6 +53,16 @@ Usage fragment · Supply the application values shown below.
 <TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />
 ```
 
+### Units inside the field
+
+`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName="text-end"`. Single-line only. For parsed money use NumberField.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TextField label="Unit price" startAdornment="€" endAdornment="EUR" inputClassName="text-end" />
+```
+
 ### Bare input
 
 For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.

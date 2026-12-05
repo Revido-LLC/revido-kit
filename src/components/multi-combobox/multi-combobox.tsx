@@ -9,7 +9,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
-import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import { badgeVariants, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
@@ -79,7 +79,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
   placeholder, size = "md", variant = "default", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
   const t = useKitMessages();
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   const createLabel = createLabelMessageOverride === undefined ? t("Create") : createLabelMessageOverride;
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const [localKeys, setLocalKeys] = useState(defaultSelectedKeys);
@@ -154,7 +154,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}
-    <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+    <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
           className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none focus:bg-background-hover selected:bg-background-selected disabled:opacity-50">

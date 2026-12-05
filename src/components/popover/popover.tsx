@@ -8,23 +8,14 @@ import {
   type PopoverProps as AriaPopoverProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle, popoverSurface, useModalPortalContainer } from "../../lib/overlay";
+import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
 import { DialogTrigger, type DialogTriggerProps } from "../dialog/dialog";
 
 // Shared overlay styling lives in lib/overlay (Menu, Select, Tooltip… use it
 // without depending on Popover); re-exported here for existing imports.
 export { kitLayerStyle, popoverSurface } from "../../lib/overlay";
 
-const WIDTHS = {
-  auto: "max-w-(--popover-width-lg)",
-  xs: "w-(--popover-width-xs) max-w-(--popover-viewport-max)",
-  compact: "w-(--popover-width-compact) max-w-(--popover-viewport-max)",
-  sm: "w-(--popover-width-sm) max-w-(--popover-viewport-max)",
-  md: "w-(--popover-width-md) max-w-(--popover-viewport-max)",
-  lg: "w-(--popover-width-lg) max-w-(--popover-viewport-max)",
-  xl: "w-(--popover-width-xl) max-w-(--popover-viewport-max)",
-} as const;
-export type PopoverSize = keyof typeof WIDTHS;
+export type PopoverSize = keyof typeof popoverWidths;
 
 export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "className"> {
   /** Width from Kit layout tokens; auto follows content up to the wide limit. */
@@ -60,15 +51,15 @@ export function Popover({
   style,
   ...props
 }: PopoverProps) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   return (
     <AriaPopover
-      UNSTABLE_portalContainer={portalContainer}
+      {...placementProps}
       offset={offset}
       placement={placement}
       data-slot="popover"
       aria-label={preview ? ariaLabel : undefined}
-      className={cn(popoverSurface, WIDTHS[size], "p-3", className)}
+      className={cn(popoverSurface, popoverWidths[size], "p-3", className)}
       style={(values) => ({ ...kitLayerStyle, ...(typeof style === "function" ? style(values) : style) })}
       {...props}
       trigger={preview ? "PreviewTrigger" : trigger}

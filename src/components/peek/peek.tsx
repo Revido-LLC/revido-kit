@@ -17,7 +17,7 @@ import { createPortal } from "react-dom";
 import { Dialog as AriaDialog, OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { ModalPortalContext } from "../../lib/overlay";
+import { ModalPortalProvider } from "../../lib/modal-portal";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { getTabbables } from "../../lib/tabbable";
@@ -44,8 +44,8 @@ const WIDTHS = {
   record: "--record-drawer-width",
 } as const;
 
-/** Matches the app shell inset when `--shell-inset` is set; falls back for Kit demos. */
-const PEEK_INSET = "var(--peek-inset, var(--shell-inset, 0px))";
+/** The drawer inset (the app shell inset when one is set), so Peek floats like a Sheet; `--peek-inset` overrides it. */
+const PEEK_INSET = "var(--peek-inset, var(--drawer-inset))";
 
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
@@ -216,7 +216,10 @@ export function Peek({
     if (!state.isOpen || !panel) return;
     const measure = () => {
       setMeasuredWidth(panel.offsetWidth);
-      setFullWidth(panel.offsetWidth >= window.innerWidth - FULL_WIDTH_TOLERANCE_PX);
+      // Full width means as wide as the viewport allows: the panel floats inset from both edges, so that inset
+      // (`right`, a px value on a fixed box) is not available width.
+      const inset = Number.parseFloat(window.getComputedStyle(panel).right) || 0;
+      setFullWidth(panel.offsetWidth >= window.innerWidth - 2 * inset - FULL_WIDTH_TOLERANCE_PX);
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -388,16 +391,14 @@ export function Peek({
                 // panel, and a hidden-overflow box is still a scroll container, so focus or scrollIntoView on an
                 // overlay reaching past the bottom edge scrolled the whole drawer away. A clipped box never scrolls.
                 `fixed z-modal flex max-w-full flex-col overflow-clip ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
-                "border border-border md:rounded-dialog",
-
-                // direction-exception: peek resizes from the physical left edge
-                "max-md:border-l max-md:border-y-0 max-md:border-r-0 max-md:rounded-none",
+                // Always a floating panel (inset, border, dialog corners), on phones and expanded too.
+                "rounded-dialog border border-border",
                 className,
               )}
               style={style}
-              initial={{ x: "100%" }}
+              initial={{ x: "110%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: "110%" }}
               transition={transition}
             >
               {!expanded && !fullWidth ? (
@@ -431,7 +432,7 @@ export function Peek({
                   }}
                 />
               ) : null}
-              <ModalPortalContext.Provider value={portalHost}>
+              <ModalPortalProvider panel={portalHost}>
               <AriaDialog
                 aria-label={ariaLabel}
                 aria-describedby={describedBy}
@@ -439,7 +440,7 @@ export function Peek({
               >
                 {children}
               </AriaDialog>
-              </ModalPortalContext.Provider>
+              </ModalPortalProvider>
             </m.div>
           ) : null}
         </AnimatePresence>

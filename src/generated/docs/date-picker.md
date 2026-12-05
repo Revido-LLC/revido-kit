@@ -86,7 +86,7 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
 
 ### Display formats
 
-Shown when the field isn't being edited; focus it to type.
+The field keeps this format while you edit it: the day, month name and year segments stay in the same order with the same separators, so focusing it never reflows the date. The calendar button always sits at the far end.
 
 Usage fragment · Supply the application values shown below.
 

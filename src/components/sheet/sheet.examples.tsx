@@ -5,10 +5,43 @@ import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
+import { DatePicker } from "../date-picker/date-picker";
+import { FilterButton, type FilterValue } from "../filter-bar/filter-bar";
 import { TextField } from "../input/text-field";
+import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { NumberField } from "../number-field/number-field";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./sheet";
 
 const SIDES = ["right", "left", "bottom"] as const;
+
+const FILTER_FIELDS = [
+  { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "paid", label: "Paid" }, { value: "void", label: "Void" }] },
+  { id: "owner", label: "Owner", options: [{ value: "ana", label: "Ana" }, { value: "bo", label: "Bo" }] },
+];
+
+function DrawerPickers() {
+  const [filters, setFilters] = useState<FilterValue>({});
+  return (
+    <DialogTrigger>
+      <Button>Edit invoice</Button>
+      <Sheet size="lg">
+        <SheetHeader><SheetTitle>Invoice</SheetTitle></SheetHeader>
+        <SheetBody>
+          <div className="flex items-center justify-between gap-2">
+            <MenuTrigger>
+              <Button variant="secondary" size="sm">Add line</Button>
+              <Menu aria-label="Add line"><MenuItem id="service">Service</MenuItem><MenuItem id="expense">Expense</MenuItem><MenuItem id="discount">Discount</MenuItem></Menu>
+            </MenuTrigger>
+            <FilterButton fields={FILTER_FIELDS} value={filters} onChange={setFilters} />
+          </div>
+          <DatePicker label="Invoice date" displayFormat="day-month" />
+          <NumberField label="Amount" align="end" startAdornment="€" endAdornment="EUR" defaultValue={1234.5} />
+        </SheetBody>
+        <SheetFooter><SheetClose /></SheetFooter>
+      </Sheet>
+    </DialogTrigger>
+  );
+}
 const SIZES = ["sm", "md", "lg", "xl"] as const;
 
 export const { meta, examples } = defineExamples(
@@ -37,7 +70,7 @@ export const { meta, examples } = defineExamples(
       "Permanent navigation — use the sidebar.",
     ],
     keyboard: ["Escape — close", "Tab — cycle focus (trapped when modal)", "Swipe down on the bottom grabber — request close"],
-    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "z-overlay"],
+    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "drawer-inset", "z-overlay"],
     subcomponents: ["SheetHeader", "SheetTitle", "SheetDescription", "SheetBody", "SheetFooter", "SheetClose"],
     related: ["Dialog", "DialogTrigger", "ResizableGroup"],
     controls: {
@@ -122,6 +155,23 @@ export const { meta, examples } = defineExamples(
       <SheetClose />
       <Button type="submit">Create client</Button>
     </SheetFooter>
+  </Sheet>
+</DialogTrigger>`,
+    },
+    {
+      name: "Pickers in a drawer",
+      description: "Side sheets float inset from the viewport with rounded corners. Popovers, menus, calendars and the Filter popover opened inside flip and shift to stay inside the viewport and the drawer, and cap their width to the space available — a 34rem filter in a narrow drawer or on a phone shrinks instead of being clipped.",
+      render: () => <DrawerPickers />,
+      code: `<DialogTrigger>
+  <Button>Edit invoice</Button>
+  <Sheet size="lg">
+    <SheetHeader><SheetTitle>Invoice</SheetTitle></SheetHeader>
+    <SheetBody>
+      <FilterButton fields={fields} value={filters} onChange={setFilters} />
+      <DatePicker label="Invoice date" displayFormat="day-month" />
+      <NumberField label="Amount" align="end" endAdornment="EUR" />
+      <MenuTrigger><Button>Add line</Button><Menu>…</Menu></MenuTrigger>
+    </SheetBody>
   </Sheet>
 </DialogTrigger>`,
     },

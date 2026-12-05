@@ -4,7 +4,10 @@ import { domAnimation, LazyMotion, MotionGlobalConfig } from "motion/react";
 import type { ReactNode } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
+import { DatePicker } from "../date-picker/date-picker";
 import { DialogTrigger } from "../dialog/dialog";
+import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import { Select } from "../select/select";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./sheet";
 
@@ -76,7 +79,7 @@ describe("Sheet", () => {
     expect(body.contains(footer)).toBe(false);
     expect(footer).toHaveClass("shrink-0", "pb-[calc(0.75rem+env(safe-area-inset-bottom))]");
   });
-  it.each([["left", "border-r"], ["right", "border-l"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
+  it.each([["left", "border"], ["right", "border"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
     render(<Example side={side} />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("border-border", border);
@@ -84,6 +87,23 @@ describe("Sheet", () => {
     expect(overlay).toHaveClass("z-modal");
     expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("z-modal");
     expect(overlay).not.toHaveClass("z-50");
+  });
+
+  it.each(["left", "right"] as const)("floats the %s side panel inset from the viewport with rounded corners and a shadow", (side) => {
+    render(<Example side={side} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
+    // Inset on top, bottom and its own edge (token gap), at every size, rather than flush full-bleed.
+    expect(panel).toHaveClass("inset-y-(--drawer-inset)", `${side}-(--drawer-inset)`, "rounded-dialog", "border", "shadow-dialog");
+    expect(panel).not.toHaveClass("inset-y-0", "h-full");
+    expect(panel.style.maxWidth).toContain("--drawer-inset");
+  });
+
+  it("keeps the bottom sheet attached to the bottom edge", () => {
+    render(<Example side="bottom" />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
+    expect(panel).toHaveClass("inset-x-0", "bottom-0", "rounded-t-dialog");
   });
 
   it("opens as a modal dialog on the drawer layer with the token width", () => {
@@ -227,5 +247,54 @@ describe("Sheet", () => {
       expect(document.querySelector('[data-slot="sheet-panel"]')?.className).toContain("pointer-events-auto");
       expect(document.querySelector('[data-slot="sheet-overlay"]')?.className).toContain("pointer-events-auto");
     });
+  });
+});
+
+describe("Sheet overlay placement", () => {
+  function WithOverlays() {
+    return (
+      <Motion>
+        <DialogTrigger>
+          <Button>Open</Button>
+          <Sheet aria-label="Invoice" size="lg">
+            <SheetBody>
+              <PopoverTrigger>
+                <Button>Filter</Button>
+                <Popover aria-label="Add filter" size="xl"><p>Fields</p></Popover>
+              </PopoverTrigger>
+              <MenuTrigger>
+                <Button>Add line</Button>
+                <Menu aria-label="Add line"><MenuItem id="a">Service</MenuItem></Menu>
+              </MenuTrigger>
+              <DatePicker label="Invoice date" />
+            </SheetBody>
+          </Sheet>
+        </DialogTrigger>
+      </Motion>
+    );
+  }
+
+  it("opens popovers, menus and calendars in a viewport-origin host inside the panel", () => {
+    render(<WithOverlays />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    const panel = document.querySelector('[data-slot="sheet-panel"]')!;
+    const host = panel.querySelector('[data-slot="overlay-host"]')!;
+    expect(host).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
+    expect(host.contains(document.querySelector('[data-slot="popover"]'))).toBe(true);
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Add filter" }), { key: "Escape" });
+
+    fireEvent.click(screen.getByRole("button", { name: "Add line" }));
+    expect(host.contains(document.querySelector('[data-slot="menu-popover"]'))).toBe(true);
+  });
+
+  it("keeps a wide popover's width cap on the viewport token, which the host narrows to the drawer", () => {
+    render(<WithOverlays />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
+    const popover = document.querySelector('[data-slot="popover"]') as HTMLElement;
+    expect(popover).toHaveClass("w-(--popover-width-xl)", "max-w-(--popover-viewport-max)");
+    expect(popover.closest('[data-slot="overlay-host"]')).toBeTruthy();
   });
 });

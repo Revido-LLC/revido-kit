@@ -8913,7 +8913,7 @@
         },
         {
           "name": "Display formats",
-          "description": "Shown when the field isn't being edited; focus it to type.",
+          "description": "The field keeps this format while you edit it: the day, month name and year segments stay in the same order with the same separators, so focusing it never reflows the date. The calendar button always sits at the far end.",
           "code": "<DatePicker label=\"Due\" displayFormat=\"month-day\" defaultValue={parseDate(\"2026-09-26\")} />"
         },
         {
@@ -13949,6 +13949,11 @@
           "name": "TextField",
           "description": "Label, description and validation in one component — the default for new forms.",
           "code": "<TextField label=\"Project name\" description=\"Visible to the client.\" />\n<TextField label=\"Email\" type=\"email\" isRequired errorMessage=\"Enter a valid email.\" />"
+        },
+        {
+          "name": "Units inside the field",
+          "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
+          "code": "<TextField label=\"Unit price\" startAdornment=\"€\" endAdornment=\"EUR\" inputClassName=\"text-end\" />"
         },
         {
           "name": "Bare input",
@@ -19095,6 +19100,11 @@
           "code": "<NumberField label=\"Amount\" value={amount} onChange={setAmount}\n  formatOptions={{ style: \"currency\", currency: \"EUR\" }} />"
         },
         {
+          "name": "Units inside the field",
+          "description": "`startAdornment` / `endAdornment` show a symbol or code (`€`, `EUR`, `%`, `kg`) inside the field edge. The number keeps its `align`, so right-aligned amount columns stay aligned, and an end unit sits before the stepper.",
+          "code": "<NumberField label=\"Amount\" align=\"end\" startAdornment=\"€\" endAdornment=\"EUR\" value={amount} onChange={setAmount} />"
+        },
+        {
           "name": "Quantity with stepper",
           "description": "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
           "code": "<NumberField label=\"Seats\" showStepper minValue={1} maxValue={50} />"
@@ -19141,6 +19151,13 @@
           "source": "kit"
         },
         {
+          "name": "endAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper.",
+          "source": "kit"
+        },
+        {
           "name": "errorMessage",
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
@@ -19182,6 +19199,13 @@
           "required": false,
           "default": "\"md\"",
           "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+          "source": "kit"
+        },
+        {
+          "name": "startAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`.",
           "source": "kit"
         },
         {
@@ -27878,6 +27902,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -27931,6 +27956,11 @@
           "name": "Form drawer",
           "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
           "code": "<DialogTrigger>\n  <Button>New client</Button>\n  <Sheet>\n    <SheetHeader>\n      <SheetTitle>New client</SheetTitle>\n      <SheetDescription>You can add contacts after creating it.</SheetDescription>\n    </SheetHeader>\n    <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n    <SheetFooter>\n      <SheetClose />\n      <Button type=\"submit\">Create client</Button>\n    </SheetFooter>\n  </Sheet>\n</DialogTrigger>"
+        },
+        {
+          "name": "Pickers in a drawer",
+          "description": "Side sheets float inset from the viewport with rounded corners. Popovers, menus, calendars and the Filter popover opened inside flip and shift to stay inside the viewport and the drawer, and cap their width to the space available — a 34rem filter in a narrow drawer or on a phone shrinks instead of being clipped.",
+          "code": "<DialogTrigger>\n  <Button>Edit invoice</Button>\n  <Sheet size=\"lg\">\n    <SheetHeader><SheetTitle>Invoice</SheetTitle></SheetHeader>\n    <SheetBody>\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <DatePicker label=\"Invoice date\" displayFormat=\"day-month\" />\n      <NumberField label=\"Amount\" align=\"end\" endAdornment=\"EUR\" />\n      <MenuTrigger><Button>Add line</Button><Menu>…</Menu></MenuTrigger>\n    </SheetBody>\n  </Sheet>\n</DialogTrigger>"
         },
         {
           "name": "Sides",
@@ -28077,6 +28107,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28144,6 +28175,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28295,6 +28327,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28362,6 +28395,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28429,6 +28463,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28496,6 +28531,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -32439,6 +32475,13 @@
           "source": "kit"
         },
         {
+          "name": "endAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only.",
+          "source": "kit"
+        },
+        {
           "name": "errorMessage",
           "type": "ReactNode | ((validation: ValidationResult) => ReactNode)",
           "required": false,
@@ -32480,6 +32523,13 @@
           "required": false,
           "default": "\"md\"",
           "description": "Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets.",
+          "source": "kit"
+        },
+        {
+          "name": "startAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only.",
           "source": "kit"
         },
         {

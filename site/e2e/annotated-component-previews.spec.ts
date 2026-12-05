@@ -22,7 +22,7 @@ test('the range preview shows both dates and switches display formats', async ({
   await expect(range).toBeVisible();
   await expect(preview.getByRole('spinbutton').filter({visible:true})).toHaveCount(6);
   await preview.getByRole('radio', {name:'Month first',exact:true}).click();
-  const display = preview.locator('[data-slot="date-display"]');
+  const display = range.locator('[data-slot="date-segments"]');
   await expect(display).toHaveText(/Oct.*1.*Oct.*31/);
   await preview.getByRole('radio', {name:'Day first',exact:true}).click();
   await expect(display).toHaveText(/1 Oct.*31 Oct/);

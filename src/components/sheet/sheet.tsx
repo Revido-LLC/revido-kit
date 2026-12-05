@@ -22,7 +22,8 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { isInFloatingOverlay, ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { ModalPortalProvider } from "../../lib/modal-portal";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
 import {
@@ -39,13 +40,15 @@ import {
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
 
+// Side sheets float: inset from the viewport edges (--drawer-inset) with dialog corners, border and shadow, at every
+// width. `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
 const SIDES = {
   right:
   // direction-exception: sheet side names describe physical screen edges
-  "inset-y-0 right-0 h-full max-w-full border-l",
+  "inset-y-(--drawer-inset) right-(--drawer-inset) overflow-clip rounded-dialog border",
   left:
   // direction-exception: sheet side names describe physical screen edges
-  "inset-y-0 left-0 h-full max-w-full border-r",
+  "inset-y-(--drawer-inset) left-(--drawer-inset) overflow-clip rounded-dialog border",
   bottom: "inset-x-0 bottom-0 w-full rounded-t-dialog border-t",
 } as const;
 
@@ -57,9 +60,10 @@ const WIDTHS = {
   xl: "w-(--drawer-width-xl)",
 } as const;
 
+// Past the full width so the inset gap and shadow of a floating panel are off screen too.
 const OFFSCREEN = {
-  right: { x: "100%" },
-  left: { x: "-100%" },
+  right: { x: "110%" },
+  left: { x: "-110%" },
   bottom: { y: "100%" },
 } as const;
 
@@ -141,7 +145,7 @@ export function Sheet({
     side !== "bottom" && WIDTHS[size],
     className,
   );
-  const panelStyle = side === "bottom" ? { maxHeight } : undefined;
+  const panelStyle = side === "bottom" ? { maxHeight } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
   const requestSwipeClose = () => {
     if (onRequestClose?.() !== false) state.close();
   };
@@ -224,7 +228,7 @@ export function Sheet({
             exit={OFFSCREEN[side]}
             transition={transition}
           >
-            <ModalPortalContext.Provider value={portalHost}>{content}</ModalPortalContext.Provider>
+            <ModalPortalProvider panel={portalHost}>{content}</ModalPortalProvider>
           </MotionModal>
         </MotionModalOverlay>
       ) : null}

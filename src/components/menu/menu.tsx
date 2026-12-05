@@ -25,18 +25,9 @@ import {
 import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
-import { overlayStyle, popoverSurface, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
-const MENU_WIDTHS = {
-  auto: "max-w-(--popover-width-lg)",
-  xs: "w-(--popover-width-xs) max-w-(--popover-viewport-max)",
-  compact: "w-(--popover-width-compact) max-w-(--popover-viewport-max)",
-  sm: "w-(--popover-width-sm) max-w-(--popover-viewport-max)",
-  md: "w-(--popover-width-md) max-w-(--popover-viewport-max)",
-  lg: "w-(--popover-width-lg) max-w-(--popover-viewport-max)",
-  xl: "w-(--popover-width-xl) max-w-(--popover-viewport-max)",
-} as const;
 
 /* ------------------------------------------------------------------------- */
 /* Trigger                                                                    */
@@ -68,7 +59,7 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 
 export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className"> {
   /** Width from Kit layout tokens; auto follows content. */
-  size?: keyof typeof MENU_WIDTHS;
+  size?: keyof typeof popoverWidths;
   /** Anchor for a custom trigger, such as the overflow segment in a TabList. */
   triggerRef?: PopoverProps["triggerRef"];
   /** Controlled visibility when using a custom trigger instead of MenuTrigger. */
@@ -108,8 +99,8 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
       placement={placement ?? (isSubmenu ? undefined : "bottom start")}
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
-      className={cn(popoverSurface, MENU_WIDTHS[size], className)}
-      style={overlayStyle(size === "auto" ? "var(--popover-width-lg)" : undefined)}
+      className={cn(popoverSurface, popoverWidths[size], className)}
+      style={kitLayerStyle}
     >
       <AriaMenu data-slot="menu" className={menuListClass} {...props} />
     </AriaPopover>
@@ -303,7 +294,7 @@ export function ContextMenu<T extends object>({
         offset={2}
         data-slot="context-menu"
         className={cn(popoverSurface, className)}
-        style={overlayStyle()}
+        style={kitLayerStyle}
       >
         <AriaMenu aria-label={ariaLabel} autoFocus="first" onClose={onClose} className={menuListClass} {...props} />
       </AriaPopover>

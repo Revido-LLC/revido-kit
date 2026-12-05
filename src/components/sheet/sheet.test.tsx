@@ -289,12 +289,12 @@ describe("Sheet overlay placement", () => {
     expect(host.contains(document.querySelector('[data-slot="menu-popover"]'))).toBe(true);
   });
 
-  it("caps a wide popover to the space inside the drawer instead of its fixed size", () => {
+  it("keeps a wide popover's width cap on the viewport token, which the host narrows to the drawer", () => {
     render(<WithOverlays />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     fireEvent.click(screen.getByRole("button", { name: "Filter" }));
     const popover = document.querySelector('[data-slot="popover"]') as HTMLElement;
-    expect(popover).toHaveClass("w-(--popover-width-xl)");
-    expect(popover.style.maxWidth).toBe("var(--overlay-max-width, var(--popover-viewport-max))");
+    expect(popover).toHaveClass("w-(--popover-width-xl)", "max-w-(--popover-viewport-max)");
+    expect(popover.closest('[data-slot="overlay-host"]')).toBeTruthy();
   });
 });

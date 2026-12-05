@@ -54,8 +54,8 @@ export interface FieldAdornmentProps {
 /**
  * A quiet unit inside the edge of a field frame (`€`, `EUR`, `%`, `kg`, an icon), before or after the value.
  * Pressing it focuses the field's input, so the whole frame reads as one control. Interactive children (a unit
- * button) keep their own press. Used through the `startAdornment` / `endAdornment` props of TextField and
- * NumberField; it is not a button slot.
+ * button) keep their own press. The one adornment mechanism: TextField and NumberField render it through their
+ * `startAdornment` / `endAdornment` props inside the shared field frame. Not exported from the package. @internal
  */
 export function FieldAdornment({ children, className }: FieldAdornmentProps) {
   return (

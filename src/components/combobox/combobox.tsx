@@ -21,7 +21,7 @@ import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches } from "../option/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { overlayStyle, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -198,7 +198,7 @@ export function ComboBox({
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover {...placementProps} offset={4} style={overlayStyle()} className={listBoxPopoverClassName}>
+      <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
 import { meta } from "./date-picker.examples";
 import { parseDateTime, type CalendarDateTime } from "./index";
-import { ModalWidthContext } from "../../lib/overlay";
+import { ModalPortalContext } from "../../lib/overlay";
 import { PropertyRailContext } from "../property/property-field";
 
 afterEach(cleanup);
@@ -303,7 +303,7 @@ describe("DateRangePicker", () => {
   it("shows two months in a wide panel and one month in a narrow drawer, so the calendar is never clipped", () => {
     const range = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
     const open = (width: number) => {
-      render(<ModalWidthContext.Provider value={width}><DateRangePicker label="Period" value={range} /></ModalWidthContext.Provider>);
+      render(<ModalPortalContext.Provider value={{ host: null, width, padding: undefined }}><DateRangePicker label="Period" value={range} /></ModalPortalContext.Provider>);
       fireEvent.click(screen.getByRole("button"));
       const months = within(screen.getByRole("dialog")).getAllByRole("grid").length;
       cleanup();

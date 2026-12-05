@@ -15,8 +15,7 @@ function Probe() {
       data-testid="probe"
       data-container={container?.getAttribute("data-slot") ?? ""}
       data-width={width ?? ""}
-      data-flip={String(placement.shouldFlip)}
-      data-padding={placement.containerPadding}
+      data-padding={placement.containerPadding ?? ""}
     />
   );
 }
@@ -37,7 +36,6 @@ describe("ModalPortalProvider", () => {
     // pointer-events-none keeps the panel usable underneath, `*:pointer-events-auto` lets layers inside take clicks.
     expect(host).toHaveClass("fixed", "inset-0", "pointer-events-none", "*:pointer-events-auto");
     expect(screen.getByTestId("probe")).toHaveAttribute("data-container", "overlay-host");
-    expect(screen.getByTestId("probe")).toHaveAttribute("data-flip", "true");
     expect(screen.getByTestId("probe")).toHaveAttribute("data-padding", "12");
   });
 
@@ -46,8 +44,9 @@ describe("ModalPortalProvider", () => {
     panel.getBoundingClientRect = () => ({ width: 480, height: 600, x: 0, y: 0, top: 0, left: 0, right: 480, bottom: 600, toJSON: () => ({}) });
     render(<ModalPortalProvider panel={panel}><Probe /></ModalPortalProvider>);
     expect(screen.getByTestId("probe")).toHaveAttribute("data-width", "480");
-    // Panel width minus the 12px edge padding on both sides.
-    expect((document.querySelector('[data-slot="overlay-host"]') as HTMLElement).style.getPropertyValue("--overlay-max-width")).toBe("456px");
+    // The host narrows the viewport cap to the panel width minus the edge margin on both sides, so every layer's
+    // existing `max-w-(--popover-viewport-max)` shrinks to the drawer.
+    expect((document.querySelector('[data-slot="overlay-host"]') as HTMLElement).style.getPropertyValue("--popover-viewport-max")).toBe("456px");
   });
 
   it("keeps a layer's margin from a floating drawer's edge by adding the drawer's own inset", () => {
@@ -69,5 +68,6 @@ describe("ModalPortalProvider", () => {
     render(<Probe />);
     expect(screen.getByTestId("probe")).toHaveAttribute("data-container", "");
     expect(screen.getByTestId("probe")).toHaveAttribute("data-width", "");
+    expect(screen.getByTestId("probe")).toHaveAttribute("data-padding", "");
   });
 });

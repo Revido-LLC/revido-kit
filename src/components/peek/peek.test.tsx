@@ -133,7 +133,7 @@ describe("Peek", () => {
     expect(panel.className).not.toContain("max-md:");
     expect(panel.className).toContain("shadow-dialog");
     for (const edge of [panel.style.top, panel.style.right, panel.style.bottom]) {
-      expect(edge).toContain("shell-inset");
+      expect(edge).toContain("--peek-inset");
       expect(edge).toContain("--drawer-inset");
     }
   });

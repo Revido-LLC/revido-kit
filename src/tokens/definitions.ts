@@ -305,7 +305,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
     { name: "conversation-width", path: "layout.conversation.width", type: "dimension", light: "36rem", description: "Readable conversation column, shared by messages and composer." },
     { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
-    { name: "drawer-inset", path: "layout.drawer.inset", type: "dimension", light: "0.75rem", description: "Gap between a floating drawer (Sheet, Peek) and the viewport edge." },
+    { name: "drawer-inset", path: "layout.drawer.inset", type: "dimension", light: "var(--shell-inset, 0.75rem)", description: "Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set." },
     { name: "drawer-width-xs", path: "layout.drawer.xs", type: "dimension", light: "18rem", description: "Compact sidebar drawer." },
     { name: "peek-width-default", path: "layout.peek.default", type: "dimension", light: "480px", description: "Default Peek width before user resizing." },
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },

@@ -18,6 +18,21 @@ export const popoverSurface = cn(
 );
 
 /**
+ * Widths of Popover and Menu by `size`, from the Kit layout tokens. Every fixed width is capped by
+ * `--popover-viewport-max` (the viewport, or the drawer when the layer opens inside a Kit modal); `auto` follows its
+ * content up to the wide limit or that cap, whichever is smaller. @internal
+ */
+export const popoverWidths = {
+  auto: "max-w-[min(var(--popover-width-lg),var(--popover-viewport-max))]",
+  xs: "w-(--popover-width-xs) max-w-(--popover-viewport-max)",
+  compact: "w-(--popover-width-compact) max-w-(--popover-viewport-max)",
+  sm: "w-(--popover-width-sm) max-w-(--popover-viewport-max)",
+  md: "w-(--popover-width-md) max-w-(--popover-viewport-max)",
+  lg: "w-(--popover-width-lg) max-w-(--popover-viewport-max)",
+  xl: "w-(--popover-width-xl) max-w-(--popover-viewport-max)",
+} as const;
+
+/**
  * react-aria positions overlays with an inline `z-index: 100000`, which would
  * beat the Kit layer classes (`z-popover`, …). Spreading this as `style` drops
  * it so the token tiers decide stacking.
@@ -25,73 +40,40 @@ export const popoverSurface = cn(
  */
 export const kitLayerStyle: CSSProperties = { zIndex: undefined };
 
-/** Keeps floating children in their modal's stacking context. @internal */
-export const ModalPortalContext = createContext<Element | null>(null);
-
 /**
- * Width of the modal panel (Sheet, Dialog, Peek) that hosts floating children, in px; undefined outside a
- * modal. Lets a floating layer choose a layout that fits (one month instead of two). @internal
+ * What a Kit modal panel (Sheet, Dialog, Peek) offers the floating layers opened inside it: the portal `host`
+ * (see `ModalPortalProvider`), the panel's `width` in px and the `padding` to keep from the viewport edge.
+ * @internal
  */
-export const ModalWidthContext = createContext<number | undefined>(undefined);
+export interface ModalPortal {
+  host: Element | null;
+  width: number | undefined;
+  padding: number | undefined;
+}
+
+/** Keeps floating children in their modal's stacking context. @internal */
+export const ModalPortalContext = createContext<ModalPortal | null>(null);
 
 /** Portal host for a floating surface opened inside a Kit modal. @internal */
 export function useModalPortalContainer(): Element | undefined {
-  return useContext(ModalPortalContext) ?? undefined;
+  return useContext(ModalPortalContext)?.host ?? undefined;
 }
-
-/**
- * Edge padding, in px, for layers inside the modal: the base padding plus how far the panel itself is inset from
- * the viewport edge, so a layer keeps its margin from the panel's edge (a floating drawer inset 12px would otherwise
- * let a popover touch the drawer's border). undefined outside a modal. @internal
- */
-export const ModalPaddingContext = createContext<number | undefined>(undefined);
 
 /** Width of the enclosing modal panel in px, or undefined when not inside a Kit modal. @internal */
 export function useModalWidth(): number | undefined {
-  return useContext(ModalWidthContext);
+  return useContext(ModalPortalContext)?.width;
 }
 
-/** Space kept between a floating layer and the edge of the viewport or modal panel, in px. @internal */
-export const OVERLAY_EDGE_PADDING = 12;
-
 /**
- * CSS custom property the modal portal host sets: the widest a floating layer may be inside that panel
- * (panel width minus the edge padding on both sides). @internal
- */
-export const OVERLAY_MAX_WIDTH_VAR = "--overlay-max-width";
-
-/**
- * Placement props every Kit floating layer shares.
- *
- * - `shouldFlip` and `containerPadding` make React Aria flip to the side with room and shift along the edge so the
- *   layer never leaves the viewport (explicit here, not left to defaults that could change).
- * - Inside a Kit modal the layer portals into the modal's viewport-origin host (see `ModalPortalProvider`), which
- *   is what lets React Aria's shift maths see the real viewport edges instead of the panel's offset origin.
+ * Where every Kit floating layer (Popover, Menu, Select, ComboBox, DatePicker, Tooltip…) opens: inside the modal's
+ * portal host when there is one, keeping the modal's edge padding. Everything else (flip to the side with room,
+ * shift along the edge, the 12px margin) is React Aria's default, so the layers share one behaviour and no
+ * component sets its own. Width needs no prop: the host re-defines `--popover-viewport-max` for the panel.
  * @internal
  */
 export function useOverlayPlacement() {
-  return {
-    UNSTABLE_portalContainer: useModalPortalContainer(),
-    shouldFlip: true,
-    containerPadding: useContext(ModalPaddingContext) ?? OVERLAY_EDGE_PADDING,
-  } as const;
-}
-
-type OverlayStyle<V> = CSSProperties | ((values: V) => CSSProperties | undefined) | undefined;
-
-/**
- * Style for a floating layer: drops React Aria's inline `z-index` (see `kitLayerStyle`) and caps the width to the
- * space available — the modal panel when inside one, else the viewport — so a fixed-width layer shrinks instead of
- * being cut off. `cap` is an extra CSS length ceiling (a popover size token); `style` is the consumer's own. @internal
- */
-export function overlayStyle<V = unknown>(cap?: string, style?: OverlayStyle<V>): (values: V) => CSSProperties {
-  const available = `var(${OVERLAY_MAX_WIDTH_VAR}, var(--popover-viewport-max))`;
-  const maxWidth = cap ? `min(${cap}, ${available})` : available;
-  return (values) => ({
-    ...kitLayerStyle,
-    maxWidth,
-    ...(typeof style === "function" ? style(values) : style),
-  });
+  const modal = useContext(ModalPortalContext);
+  return { UNSTABLE_portalContainer: modal?.host ?? undefined, containerPadding: modal?.padding };
 }
 
 /**

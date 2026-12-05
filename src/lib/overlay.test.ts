@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { isInFloatingOverlay, overlayStyle, shouldCloseModalOnInteractOutside } from "./overlay";
+import { isInFloatingOverlay, popoverWidths, shouldCloseModalOnInteractOutside } from "./overlay";
 
 afterEach(() => {
   document.body.style.pointerEvents = "";
@@ -34,21 +34,15 @@ describe("shouldCloseModalOnInteractOutside", () => {
   });
 });
 
-describe("overlayStyle", () => {
-  it("drops React Aria's inline z-index and caps the width to the modal panel, else the viewport", () => {
-    const style = overlayStyle()({});
-    expect(style.zIndex).toBeUndefined();
-    expect(style.maxWidth).toBe("var(--overlay-max-width, var(--popover-viewport-max))");
+describe("popoverWidths", () => {
+  it("caps every fixed width by the viewport token, which a modal host narrows to its panel", () => {
+    for (const size of ["xs", "compact", "sm", "md", "lg", "xl"] as const) {
+      expect(popoverWidths[size]).toContain(`w-(--popover-width-${size})`);
+      expect(popoverWidths[size]).toContain("max-w-(--popover-viewport-max)");
+    }
   });
 
-  it("never lets a size token grow past the space available", () => {
-    expect(overlayStyle("var(--popover-width-lg)")({}).maxWidth).toBe(
-      "min(var(--popover-width-lg), var(--overlay-max-width, var(--popover-viewport-max)))",
-    );
-  });
-
-  it("merges the consumer's own style, object or function, over the defaults", () => {
-    expect(overlayStyle(undefined, { minHeight: 10 })({}).minHeight).toBe(10);
-    expect(overlayStyle(undefined, (values: { n: number }) => ({ minHeight: values.n }))({ n: 4 }).minHeight).toBe(4);
+  it("limits a content-sized layer to the wide limit or the space available, whichever is smaller", () => {
+    expect(popoverWidths.auto).toBe("max-w-[min(var(--popover-width-lg),var(--popover-viewport-max))]");
   });
 });

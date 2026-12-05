@@ -44,8 +44,8 @@ const WIDTHS = {
   record: "--record-drawer-width",
 } as const;
 
-/** Matches the app shell inset when `--shell-inset` is set; otherwise the Kit drawer inset, so Peek always floats. */
-const PEEK_INSET = "var(--peek-inset, var(--shell-inset, var(--drawer-inset)))";
+/** The drawer inset (the app shell inset when one is set), so Peek floats like a Sheet; `--peek-inset` overrides it. */
+const PEEK_INSET = "var(--peek-inset, var(--drawer-inset))";
 
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 

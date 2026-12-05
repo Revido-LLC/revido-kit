@@ -23,7 +23,7 @@ import {
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, controlVariants } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
-import { overlayStyle, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
@@ -37,7 +37,7 @@ import {
   type FieldChromeProps,
   type FieldSize,
 } from "../field/field";
-import { displayMonth, displayOrdinalSuffix, formatDisplayDate, type DisplayFormat } from "./format-display-date";
+import { displayField, displayLayout, formatDisplayDate, type DisplayFormat } from "./format-display-date";
 
 const segmentClassName = cn(
   "rounded-sm px-0.5 tabular-nums text-foreground outline-none caret-transparent",
@@ -46,12 +46,6 @@ const segmentClassName = cn(
   "focus:bg-primary focus:text-primary-foreground",
   "disabled:text-foreground-quaternary",
 );
-
-/** Segment order and separators of a formatted display, as `formatDisplayDate` writes it. */
-const FORMATTED_ORDER = {
-  "day-month": ["day", " ", "month", ", ", "year"],
-  "month-day": ["month", " ", "day", ", ", "year"],
-} as const;
 
 /**
  * The editable segments of a formatted field, laid out like the display text.
@@ -78,16 +72,12 @@ function FormattedSegments({ segment, format, locale }: {
   if (segments[0] !== segment) return null;
   return (
     <>
-      {FORMATTED_ORDER[format].map((part) => {
+      {displayLayout(format).map((part) => {
         if (part === " " || part === ", ") {
           return <span key={part} aria-hidden data-slot="date-separator" className="whitespace-pre text-foreground-tertiary">{part}</span>;
         }
         const entry = segments.find((candidate) => candidate.type === part)!;
-        const settled = !entry.isPlaceholder && entry.value != null;
-        const text = !settled ? entry.text
-          : part === "month" ? displayMonth(entry.value!, locale)
-          : part === "day" && format === "month-day" ? `${entry.text}${displayOrdinalSuffix(entry.value!, locale)}`
-          : entry.text;
+        const text = entry.isPlaceholder || entry.value == null ? entry.text : displayField(part, entry.value, format, locale);
         // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan, 2027") not as spaced chips.
         return <DateSegment key={part} segment={entry} className={cn(segmentClassName, "px-0")}>{text}</DateSegment>;
       })}
@@ -120,7 +110,7 @@ function CalendarButton() {
 // RAC caps the popover at the available viewport height; scroll inside it so the
 // Clear / Done footer never paints outside the card in short or crowded viewports.
 const popoverClassName = cn(
-  "z-popover overflow-y-auto overflow-x-auto overscroll-contain rounded-card border border-border-subtle bg-popover p-3 text-popover-foreground shadow-popover outline-none scrollbar-subtle",
+  "z-popover max-w-(--popover-viewport-max) overflow-y-auto overflow-x-auto overscroll-contain rounded-card border border-border-subtle bg-popover p-3 text-popover-foreground shadow-popover outline-none scrollbar-subtle",
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
 );
 
@@ -256,7 +246,7 @@ export function DatePicker<T extends DateValue>({
               <CalendarButton />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover {...placementProps} offset={4} style={overlayStyle()} placement="bottom start" className={popoverClassName}>
+            <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
                 <Calendar />
@@ -348,7 +338,7 @@ export function DateRangePicker<T extends DateValue>({
               <CalendarButton />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover {...placementProps} offset={4} style={overlayStyle()} placement="bottom start" className={popoverClassName}>
+            <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
                   <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>

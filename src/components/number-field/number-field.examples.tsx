@@ -124,6 +124,17 @@ export const { meta, examples } = defineExamples(
   formatOptions={{ style: "currency", currency: "EUR" }} />`,
     },
     {
+      name: "Units inside the field",
+      description: "`startAdornment` / `endAdornment` show a symbol or code (`€`, `EUR`, `%`, `kg`) inside the field edge. The number keeps its `align`, so right-aligned amount columns stay aligned, and an end unit sits before the stepper.",
+      render: () => (
+        <div className="flex w-(--size-step-48) flex-col gap-4">
+          <NumberField label="Amount" align="end" startAdornment="€" endAdornment="EUR" defaultValue={1234.5} />
+          <NumberField label="VAT rate" align="end" endAdornment="%" showStepper defaultValue={21} />
+        </div>
+      ),
+      code: `<NumberField label="Amount" align="end" startAdornment="€" endAdornment="EUR" value={amount} onChange={setAmount} />`,
+    },
+    {
       name: "Quantity with stepper",
       description: "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "./overlay";
+import { isInFloatingOverlay, overlayStyle, shouldCloseModalOnInteractOutside } from "./overlay";
 
 afterEach(() => {
   document.body.style.pointerEvents = "";
@@ -31,5 +31,24 @@ describe("shouldCloseModalOnInteractOutside", () => {
 
     document.body.style.pointerEvents = "none";
     expect(shouldCloseModalOnInteractOutside(document.documentElement)).toBe(false);
+  });
+});
+
+describe("overlayStyle", () => {
+  it("drops React Aria's inline z-index and caps the width to the modal panel, else the viewport", () => {
+    const style = overlayStyle()({});
+    expect(style.zIndex).toBeUndefined();
+    expect(style.maxWidth).toBe("var(--overlay-max-width, var(--popover-viewport-max))");
+  });
+
+  it("never lets a size token grow past the space available", () => {
+    expect(overlayStyle("var(--popover-width-lg)")({}).maxWidth).toBe(
+      "min(var(--popover-width-lg), var(--overlay-max-width, var(--popover-viewport-max)))",
+    );
+  });
+
+  it("merges the consumer's own style, object or function, over the defaults", () => {
+    expect(overlayStyle(undefined, { minHeight: 10 })({}).minHeight).toBe(10);
+    expect(overlayStyle(undefined, (values: { n: number }) => ({ minHeight: values.n }))({ n: 4 }).minHeight).toBe(4);
   });
 });

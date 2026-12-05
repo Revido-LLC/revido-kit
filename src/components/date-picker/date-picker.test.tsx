@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
 import { meta } from "./date-picker.examples";
 import { parseDateTime, type CalendarDateTime } from "./index";
+import { ModalWidthContext } from "../../lib/overlay";
 import { PropertyRailContext } from "../property/property-field";
 
 afterEach(cleanup);
@@ -53,7 +54,7 @@ describe("DatePicker", () => {
     render(<DatePicker aria-label="QA due" variant="ghost" />);
     fireEvent.click(screen.getByRole("button", { name: "QA due" }));
     const card = screen.getByRole("dialog").parentElement!;
-    expect(card).toHaveClass("overflow-y-auto", "overscroll-contain");
+    expect(card).toHaveClass("overflow-y-auto", "overflow-x-auto", "overscroll-contain");
   });
 
   it("does not commit an invalid ghost value when Escape closes editing", () => {
@@ -71,26 +72,70 @@ describe("DatePicker", () => {
     expect(suffix.parentElement?.querySelector('[data-slot="date-display"]')).toHaveTextContent("Add date");
     expect(suffix.closest("button")).toBeNull();
   });
-  it("shows the month-first display text for an unfocused value", () => {
+  const fieldText = () => document.querySelector('[data-slot="date-segments"]')!.textContent;
+
+  it("shows the month-first format as typeable segments that read the same before and after focus", () => {
     render(
       <I18nProvider locale="en-US">
         <DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
       </I18nProvider>,
     );
-    const display = document.querySelector('[data-slot="date-display"]');
-    expect(display?.textContent).toBe("Sep 26th, 2026");
-    expect(display?.getAttribute("aria-hidden")).toBe("true");
+    expect(fieldText()).toBe("Sep 26th, 2026");
+    expect(screen.getAllByRole("spinbutton").map((segment) => segment.textContent)).toEqual(["Sep", "26th", "2026"]);
+    act(() => screen.getAllByRole("spinbutton")[0]!.focus());
+    expect(fieldText()).toBe("Sep 26th, 2026");
+    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
   });
 
-  it("reveals the typeable segments on focus", () => {
+  it("keeps the day-first format and its order when a segment takes focus", () => {
     render(
       <I18nProvider locale="en-US">
-        <DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
+        <DatePicker label="Due" displayFormat="day-month" defaultValue={parseDate("2027-01-04")} />
       </I18nProvider>,
     );
-    expect(document.querySelector('[data-slot="date-display"]')).not.toBeNull();
-    act(() => screen.getAllByRole("spinbutton")[0]!.focus());
+    const before = fieldText();
+    expect(before).toBe("4 Jan, 2027");
+    // Document order is the visual order, so Tab and arrow keys walk day → month → year as the eye does.
+    const spinbuttons = screen.getAllByRole("spinbutton");
+    expect(spinbuttons.map((segment) => segment.textContent)).toEqual(["4", "Jan", "2027"]);
+    act(() => spinbuttons[1]!.focus());
+    expect(fieldText()).toBe(before);
+  });
+
+  it("edits the formatted day and month with the keyboard and shows the new text", () => {
+    const onChange = vi.fn();
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="Due" displayFormat="day-month" defaultValue={parseDate("2027-01-04")} onChange={onChange} />
+      </I18nProvider>,
+    );
+    const [day, month] = screen.getAllByRole("spinbutton");
+    act(() => day!.focus());
+    fireEvent.keyDown(day!, { key: "ArrowUp" });
+    expect(fieldText()).toBe("5 Jan, 2027");
+    act(() => month!.focus());
+    fireEvent.keyDown(month!, { key: "ArrowUp" });
+    expect(fieldText()).toBe("5 Feb, 2027");
+    expect(onChange).toHaveBeenLastCalledWith(parseDate("2027-02-05"));
+  });
+
+  it("keeps the placeholders in format order while empty and focused", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="Due" displayFormat="day-month" />
+      </I18nProvider>,
+    );
+    expect(screen.getAllByRole("spinbutton").map((segment) => segment.getAttribute("data-type"))).toEqual(["day", "month", "year"]);
     expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+  });
+
+  it("keeps the locale layout for a timestamp, which has a time of day", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="At" displayFormat="day-month" granularity="minute" hourCycle={24} defaultValue={parseDateTime("2026-10-10T14:30")} />
+      </I18nProvider>,
+    );
+    expect(screen.getAllByRole("spinbutton").map((segment) => segment.getAttribute("data-type"))).toEqual(["month", "day", "year", "hour", "minute"]);
   });
 
   it("keeps the default numeric display", () => {
@@ -100,15 +145,16 @@ describe("DatePicker", () => {
       </I18nProvider>,
     );
     expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+    expect(fieldText()).toBe("9/26/2026");
   });
 
-  it("does not show display text without a value", () => {
-    render(
-      <I18nProvider locale="en-US">
-        <DatePicker label="Due" displayFormat="day-month" />
-      </I18nProvider>,
-    );
-    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+  it("pins the calendar button to the far end of the field", () => {
+    render(<DatePicker label="Due" defaultValue={parseDate("2026-09-26")} />);
+    const group = screen.getByRole("group", { name: "Due" });
+    const button = screen.getByRole("button", { name: /Calendar/ });
+    // The segments take the free space (flex-1) so the button is the last item at any width.
+    expect(document.querySelector('[data-slot="date-segments"]')).toHaveClass("flex-1");
+    expect(group.lastElementChild).toBe(button);
   });
 
   it("renders locale-ordered segments for the value", () => {
@@ -254,6 +300,18 @@ describe("DateRangePicker", () => {
       expect(onChange).not.toHaveBeenCalled();
     } finally { vi.unstubAllGlobals(); }
   });
+  it("shows two months in a wide panel and one month in a narrow drawer, so the calendar is never clipped", () => {
+    const range = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
+    const open = (width: number) => {
+      render(<ModalWidthContext.Provider value={width}><DateRangePicker label="Period" value={range} /></ModalWidthContext.Provider>);
+      fireEvent.click(screen.getByRole("button"));
+      const months = within(screen.getByRole("dialog")).getAllByRole("grid").length;
+      cleanup();
+      return months;
+    };
+    expect(open(960)).toBe(2);
+    expect(open(480)).toBe(1);
+  });
   it("exposes the full ghost range on keyboard focus when its value is truncated", async () => {
     render(<DateRangePicker aria-label="Dates" variant="ghost" defaultValue={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} />);
     const trigger = screen.getByRole("button", { name: "Dates" });
@@ -272,9 +330,11 @@ describe("DateRangePicker", () => {
         />
       </I18nProvider>,
     );
-    const display = document.querySelector('[data-slot="date-display"]');
-    expect(display?.textContent).toBe("26 Sep, 2026 – 3 Oct, 2026");
-    expect(display?.getAttribute("aria-hidden")).toBe("true");
+    expect(document.querySelector('[data-slot="date-segments"]')!.textContent).toBe("26 Sep, 2026–3 Oct, 2026");
+    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+    // Same text once the field is being edited: no reflow on focus.
+    act(() => screen.getAllByRole("spinbutton")[0]!.focus());
+    expect(document.querySelector('[data-slot="date-segments"]')!.textContent).toBe("26 Sep, 2026–3 Oct, 2026");
   });
 
   it("shows start and end segments and picks a range", () => {

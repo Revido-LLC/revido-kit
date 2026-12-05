@@ -94,4 +94,50 @@ describe("TextField", () => {
     render(<TextField label="Notes" multiline />);
     expect(screen.getByRole("textbox", { name: "Notes" }).tagName).toBe("TEXTAREA");
   });
+
+  describe("adornments", () => {
+    it("keeps the bare input untouched without an adornment", () => {
+      render(<TextField label="Name" />);
+      expect(document.querySelector('[data-slot="input-group"]')).toBeNull();
+      expect(document.querySelector('[data-slot="field-adornment"]')).toBeNull();
+    });
+
+    it("puts a start and end unit inside one frame around the input", () => {
+      render(<TextField label="Price" startAdornment="€" endAdornment="EUR" />);
+      const input = screen.getByRole("textbox", { name: "Price" });
+      const group = document.querySelector('[data-slot="input-group"]')!;
+      const adornments = group.querySelectorAll('[data-slot="field-adornment"]');
+      expect(Array.from(adornments, (node) => node.textContent)).toEqual(["€", "EUR"]);
+      // Unit, input, unit in one row; the frame (border) is the group, not the input.
+      expect(Array.from(group.children)).toEqual([adornments[0], input, adornments[1]]);
+      expect(group).toHaveClass("border", "rounded-control", "flex");
+      expect(input).not.toHaveClass("border");
+      expect(input).toHaveClass("flex-1");
+    });
+
+    it("focuses the input when a unit is pressed, so the whole frame acts as the field", () => {
+      render(<TextField label="Price" endAdornment="EUR" />);
+      fireEvent.mouseDown(screen.getByText("EUR"));
+      expect(screen.getByRole("textbox", { name: "Price" })).toHaveFocus();
+    });
+
+    it("leaves an interactive unit its own press", () => {
+      render(<TextField label="Price" endAdornment={<button type="button">EUR</button>} />);
+      fireEvent.mouseDown(screen.getByRole("button", { name: "EUR" }));
+      expect(screen.getByRole("textbox", { name: "Price" })).not.toHaveFocus();
+    });
+
+    it("carries invalid and disabled state on the frame and still labels the input", () => {
+      const { rerender } = render(<TextField label="Price" endAdornment="EUR" isInvalid errorMessage="Too high" />);
+      expect(document.querySelector('[data-slot="input-group"]')).toHaveAttribute("data-invalid", "true");
+      expect(screen.getByRole("textbox", { name: "Price" })).toHaveAttribute("aria-invalid", "true");
+      rerender(<TextField label="Price" endAdornment="EUR" isDisabled />);
+      expect(document.querySelector('[data-slot="input-group"]')).toHaveAttribute("data-disabled", "true");
+    });
+
+    it("ignores adornments on a multi-line field", () => {
+      render(<TextField label="Notes" multiline startAdornment="€" />);
+      expect(document.querySelector('[data-slot="field-adornment"]')).toBeNull();
+    });
+  });
 });

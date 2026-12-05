@@ -8,7 +8,7 @@ import {
   type PopoverProps as AriaPopoverProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle, popoverSurface, useModalPortalContainer } from "../../lib/overlay";
+import { overlayStyle, popoverSurface, useOverlayPlacement } from "../../lib/overlay";
 import { DialogTrigger, type DialogTriggerProps } from "../dialog/dialog";
 
 // Shared overlay styling lives in lib/overlay (Menu, Select, Tooltip… use it
@@ -60,16 +60,16 @@ export function Popover({
   style,
   ...props
 }: PopoverProps) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   return (
     <AriaPopover
-      UNSTABLE_portalContainer={portalContainer}
+      {...placementProps}
       offset={offset}
       placement={placement}
       data-slot="popover"
       aria-label={preview ? ariaLabel : undefined}
       className={cn(popoverSurface, WIDTHS[size], "p-3", className)}
-      style={(values) => ({ ...kitLayerStyle, ...(typeof style === "function" ? style(values) : style) })}
+      style={overlayStyle(size === "auto" ? "var(--popover-width-lg)" : undefined, style)}
       {...props}
       trigger={preview ? "PreviewTrigger" : trigger}
     >

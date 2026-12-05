@@ -16735,6 +16735,14 @@
             "description": "Right-align the number (amount columns).",
             "default": "start"
           },
+          "startAdornment": {
+            "x-kit": "node",
+            "description": "Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."
+          },
+          "endAdornment": {
+            "x-kit": "node",
+            "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
+          },
           "id": {
             "type": "string"
           },
@@ -16765,7 +16773,9 @@
       },
       "slots": [
         "label",
-        "description"
+        "description",
+        "startAdornment",
+        "endAdornment"
       ],
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "events": []
@@ -27170,6 +27180,14 @@
             "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
             "default": "default"
           },
+          "startAdornment": {
+            "x-kit": "node",
+            "description": "Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only."
+          },
+          "endAdornment": {
+            "x-kit": "node",
+            "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only."
+          },
           "id": {
             "type": "string"
           },
@@ -27222,7 +27240,9 @@
       "slots": [
         "label",
         "description",
-        "errorMessage"
+        "errorMessage",
+        "startAdornment",
+        "endAdornment"
       ],
       "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria.",
       "events": []
@@ -44216,6 +44236,26 @@
               "type": "email",
               "isRequired": true,
               "errorMessage": "Enter a valid email."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "text-field/units-inside-the-field",
+      "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
+      "spec": {
+        "kitVersion": "0.18.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TextField",
+            "props": {
+              "label": "Unit price",
+              "startAdornment": "€",
+              "endAdornment": "EUR",
+              "inputClassName": "text-end"
             }
           }
         }

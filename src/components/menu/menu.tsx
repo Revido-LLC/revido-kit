@@ -25,7 +25,7 @@ import {
 import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
-import { kitLayerStyle, popoverSurface, useModalPortalContainer } from "../../lib/overlay";
+import { overlayStyle, popoverSurface, useOverlayPlacement } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
 const MENU_WIDTHS = {
@@ -94,14 +94,14 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * navigation lists (use links).
  */
 export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
   const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
   return (
     <AriaPopover
-      UNSTABLE_portalContainer={portalContainer}
+      {...placementProps}
       triggerRef={triggerRef}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
@@ -109,7 +109,7 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
       className={cn(popoverSurface, MENU_WIDTHS[size], className)}
-      style={kitLayerStyle}
+      style={overlayStyle(size === "auto" ? "var(--popover-width-lg)" : undefined)}
     >
       <AriaMenu data-slot="menu" className={menuListClass} {...props} />
     </AriaPopover>
@@ -271,7 +271,7 @@ export function ContextMenu<T extends object>({
   "aria-label": ariaLabelMessageOverride,
   ...props
 }: ContextMenuProps<T>) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const ariaLabel = ariaLabelMessageOverride === undefined ? t("Context menu") : ariaLabelMessageOverride;
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -293,7 +293,7 @@ export function ContextMenu<T extends object>({
         document.body,
       )}
       <AriaPopover
-        UNSTABLE_portalContainer={portalContainer}
+        {...placementProps}
         triggerRef={anchorRef}
         isOpen
         onOpenChange={(open) => {
@@ -303,7 +303,7 @@ export function ContextMenu<T extends object>({
         offset={2}
         data-slot="context-menu"
         className={cn(popoverSurface, className)}
-        style={kitLayerStyle}
+        style={overlayStyle()}
       >
         <AriaMenu aria-label={ariaLabel} autoFocus="first" onClose={onClose} className={menuListClass} {...props} />
       </AriaPopover>

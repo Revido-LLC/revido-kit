@@ -81,6 +81,27 @@ Usage fragment · Supply the application values shown below.
 </DialogTrigger>
 ```
 
+### Pickers in a drawer
+
+Side sheets float inset from the viewport with rounded corners. Popovers, menus, calendars and the Filter popover opened inside flip and shift to stay inside the viewport and the drawer, and cap their width to the space available — a 34rem filter in a narrow drawer or on a phone shrinks instead of being clipped.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DialogTrigger>
+  <Button>Edit invoice</Button>
+  <Sheet size="lg">
+    <SheetHeader><SheetTitle>Invoice</SheetTitle></SheetHeader>
+    <SheetBody>
+      <FilterButton fields={fields} value={filters} onChange={setFilters} />
+      <DatePicker label="Invoice date" displayFormat="day-month" />
+      <NumberField label="Amount" align="end" endAdornment="EUR" />
+      <MenuTrigger><Button>Add line</Button><Menu>…</Menu></MenuTrigger>
+    </SheetBody>
+  </Sheet>
+</DialogTrigger>
+```
+
 ### Sides
 
 Right is the default; bottom suits mobile-first flows.
@@ -136,6 +157,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
+- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge. (0.75rem)
 - `z-overlay`
 
 ## Related

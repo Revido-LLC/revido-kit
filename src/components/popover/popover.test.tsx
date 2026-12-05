@@ -55,4 +55,32 @@ describe("Popover", () => {
     expect(screen.getByRole("button", { name: "Estimate: 5 pts" })).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole("button", { name: "5" })).toBeNull());
   });
+
+  it("caps its width to the space available and keeps the default flip and edge padding", () => {
+    render(
+      <PopoverTrigger>
+        <Button>Filter</Button>
+        <Popover aria-label="Add filter" size="xl"><p>Fields</p></Popover>
+      </PopoverTrigger>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
+    const surface = document.querySelector('[data-slot="popover"]') as HTMLElement;
+    // The class sets the design width; the inline cap shrinks it inside a narrow drawer or a phone viewport.
+    expect(surface).toHaveClass("w-(--popover-width-xl)");
+    expect(surface.style.maxWidth).toBe("var(--overlay-max-width, var(--popover-viewport-max))");
+    expect(surface.style.zIndex).toBe("");
+  });
+
+  it("limits a content-sized popover to its design cap or the space available, whichever is smaller", () => {
+    render(
+      <PopoverTrigger>
+        <Button>Open</Button>
+        <Popover aria-label="Auto"><p>Fields</p></Popover>
+      </PopoverTrigger>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect((document.querySelector('[data-slot="popover"]') as HTMLElement).style.maxWidth).toBe(
+      "min(var(--popover-width-lg), var(--overlay-max-width, var(--popover-viewport-max)))",
+    );
+  });
 });

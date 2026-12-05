@@ -24,7 +24,7 @@ import type { ControlVariant } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
+import { overlayStyle, useOverlayPlacement } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -230,7 +230,7 @@ export function Select({
   errorMessage,
   ...props
 }: SelectProps) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const placeholder = placeholderMessageOverride === undefined ? t("Select…") : placeholderMessageOverride;
   return (
@@ -261,7 +261,7 @@ export function Select({
       <FieldHelp description={description} errorMessage={errorMessage} />
       {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
           that fights the parent modal (ComboBox already sets this via context). */}
-      <Popover UNSTABLE_portalContainer={portalContainer} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <Popover {...placementProps} isNonModal offset={4} style={overlayStyle()} className={listBoxPopoverClassName}>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}

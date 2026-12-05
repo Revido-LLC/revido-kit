@@ -45,6 +45,36 @@ export const fieldInputClassName =
 
 export type FieldSize = ControlSize;
 
+export interface FieldAdornmentProps {
+  /** Short, quiet content: a currency symbol or code, a unit, an icon. */
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * A quiet unit inside the edge of a field frame (`€`, `EUR`, `%`, `kg`, an icon), before or after the value.
+ * Pressing it focuses the field's input, so the whole frame reads as one control. Interactive children (a unit
+ * button) keep their own press. Used through the `startAdornment` / `endAdornment` props of TextField and
+ * NumberField; it is not a button slot.
+ */
+export function FieldAdornment({ children, className }: FieldAdornmentProps) {
+  return (
+    <span
+      data-slot="field-adornment"
+      className={cn("flex shrink-0 select-none items-center gap-1 text-foreground-tertiary tabular-nums", className)}
+      onMouseDown={(event) => {
+        if (event.target instanceof Element && event.target.closest("button, a, input, select, textarea, [role=button]")) return;
+        const input = event.currentTarget.parentElement?.querySelector("input");
+        if (!input) return;
+        event.preventDefault();
+        input.focus();
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
 export interface FieldLabelProps extends AriaLabelProps {}
 
 /**

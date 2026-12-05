@@ -85,7 +85,7 @@ test("the packed Kit exposes working component examples and shared controls", as
   await expect(demo.getByRole("textbox", {name: "Invoice reference"})).toHaveAccessibleDescription("Shown on the PDF.");
   await expect(demo.locator("[data-slot=date-range-picker]").getByRole("spinbutton")).toHaveCount(6);
   await demo.getByRole("radio", {name: "Month first"}).click();
-  await expect(demo.locator("[data-slot=date-display]")).toHaveText(/Oct.*1.*Oct.*31/);
+  await expect(demo.locator("[data-slot=date-range-picker] [data-slot=date-segments]")).toHaveText(/Oct.*1.*Oct.*31/);
   await demo.getByRole("button", {name: "Edit Delivery plan"}).click();
   await expect(demo.getByRole("textbox", {name: "Name…"})).toHaveCSS("text-align", "center");
   await page.keyboard.press("Enter");

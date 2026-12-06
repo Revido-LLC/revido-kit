@@ -187,6 +187,18 @@ Usage fragment · Supply the application values shown below.
 <Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>
 ```
 
+### Link button in a tooltip
+
+An icon-only link needs a name and a hint. Wrap any Button form in a `Tooltip`: `href`, `href` with `reloadDocument`, `asChild` around an `<a>`, or a plain `onPress` button. The tooltip's hover, focus and keyboard handlers, `tabIndex` and ref reach the rendered anchor, so it opens on hover and keyboard focus like any other trigger.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Tooltip content="Open PDF">
+  <Button variant="quiet" size="icon-xs" href={pdfUrl} reloadDocument target="_blank" aria-label="Open PDF"><ArrowUpRight /></Button>
+</Tooltip>
+```
+
 ### Disabled with a reason
 
 `disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.

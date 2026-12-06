@@ -2470,6 +2470,11 @@
           "code": "<Button href=\"/api/xero/connect\" reloadDocument>Connect Xero</Button>\n<Button variant=\"outline\" href=\"/exports/invoices.csv\" reloadDocument download>Download CSV</Button>\n<Button variant=\"outline\" href=\"https://login.xero.com\" reloadDocument target=\"_blank\">Open Xero <ArrowUpRight /></Button>"
         },
         {
+          "name": "Link button in a tooltip",
+          "description": "An icon-only link needs a name and a hint. Wrap any Button form in a `Tooltip`: `href`, `href` with `reloadDocument`, `asChild` around an `<a>`, or a plain `onPress` button. The tooltip's hover, focus and keyboard handlers, `tabIndex` and ref reach the rendered anchor, so it opens on hover and keyboard focus like any other trigger.",
+          "code": "<Tooltip content=\"Open PDF\">\n  <Button variant=\"quiet\" size=\"icon-xs\" href={pdfUrl} reloadDocument target=\"_blank\" aria-label=\"Open PDF\"><ArrowUpRight /></Button>\n</Tooltip>"
+        },
+        {
           "name": "Disabled with a reason",
           "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
           "code": "<Button disabled disabledReason=\"You can send another reminder in 5 hours.\">\n  Send reminder\n</Button>"

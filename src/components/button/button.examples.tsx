@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, ListFilter, MoreHorizontal, Plus, Share2, Sparkles, Trash2 } from "lucide-react";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
+import { Tooltip } from "../tooltip/tooltip";
 import { Button } from "./button";
 import { HoldToConfirmButton } from "./hold-to-confirm-button";
 
@@ -265,6 +266,20 @@ export const { meta, examples } = defineExamples(
       code: `<Button href="/api/xero/connect" reloadDocument>Connect Xero</Button>
 <Button variant="outline" href="/exports/invoices.csv" reloadDocument download>Download CSV</Button>
 <Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>`,
+    },
+    {
+      name: "Link button in a tooltip",
+      description: "An icon-only link needs a name and a hint. Wrap any Button form in a `Tooltip`: `href`, `href` with `reloadDocument`, `asChild` around an `<a>`, or a plain `onPress` button. The tooltip's hover, focus and keyboard handlers, `tabIndex` and ref reach the rendered anchor, so it opens on hover and keyboard focus like any other trigger.",
+      render: () => (
+        <div className="flex items-center gap-2">
+          <Tooltip content="Open PDF"><Button variant="quiet" size="icon-xs" href="/design" reloadDocument target="_blank" aria-label="Open PDF"><ArrowUpRight /></Button></Tooltip>
+          <Tooltip content="Open the design page"><Button variant="quiet" size="icon-xs" href="/design" aria-label="Open the design page"><ArrowRight /></Button></Tooltip>
+          <Tooltip content="Download"><Button variant="quiet" size="icon-xs" asChild aria-label="Download"><a href="/design" download><Download /></a></Button></Tooltip>
+        </div>
+      ),
+      code: `<Tooltip content="Open PDF">
+  <Button variant="quiet" size="icon-xs" href={pdfUrl} reloadDocument target="_blank" aria-label="Open PDF"><ArrowUpRight /></Button>
+</Tooltip>`,
     },
     {
       name: "Disabled with a reason",

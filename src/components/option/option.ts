@@ -10,6 +10,7 @@ export type OptionLeading =
   | { kind: "status"; category: StatusCategory; color?: string; progress?: number }
   | { kind: "avatar"; name: string; src?: string; shape?: "person" | "company" }
   | { kind: "color"; color: string }
+  | { kind: "flag"; country: string }
   | { kind: "priority"; level: "none" | "low" | "medium" | "high" | "urgent" };
 
 /** One choice or action. Its visual meaning is independent of the control. */

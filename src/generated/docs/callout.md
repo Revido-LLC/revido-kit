@@ -84,6 +84,16 @@ Usage fragment · Supply the application values shown below.
 <Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>
 ```
 
+### Title only · even padding
+
+A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Callout tone="info" title="We plan this shipment with the carrier." />
+```
+
 ### Long title in a narrow container
 
 Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.
@@ -328,6 +338,7 @@ Usage fragment · Supply the application values shown below.
 
 - `callout/tones` — Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
 - `callout/without-title-compact` — Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
+- `callout/title-only-even-padding` — A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.
 
 ## Unsupported props
 

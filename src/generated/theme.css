@@ -58,6 +58,14 @@
   --color-info-subtle: var(--info-subtle);
   --color-info-foreground: var(--info-foreground);
   --color-badge-info: var(--badge-info);
+  --color-category-1: var(--category-1);
+  --color-badge-category-1: var(--badge-category-1);
+  --color-category-2: var(--category-2);
+  --color-badge-category-2: var(--badge-category-2);
+  --color-category-3: var(--category-3);
+  --color-badge-category-3: var(--badge-category-3);
+  --color-category-4: var(--category-4);
+  --color-badge-category-4: var(--badge-category-4);
   --color-overlay: var(--overlay);
   --color-overlay-heavy: var(--overlay-heavy);
   --color-sidebar: var(--sidebar);

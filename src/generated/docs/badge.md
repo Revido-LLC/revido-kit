@@ -16,6 +16,8 @@ state with colour alone — the label must carry the meaning.
 ## When to use
 
 - Categories, tags and counts next to a title or in a table cell.
+- Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.
+- Using a status tone (success, warning, danger, info) to tell kinds apart: it reads as a state. Use category-1 to category-4.
 - A compact state that is not a work-item status (e.g. Draft, Overdue, Beta).
 
 ## When not to use
@@ -33,7 +35,7 @@ state with colour alone — the label must carry the meaning.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `"md" \| "sm"` | `"md"` | `sm` 20px (dense tables), `md` 24px (default). |
-| `tone` | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` |  | Colour role. Defaults to `neutral`. |
+| `tone` | `"category-1" \| "category-2" \| "category-3" \| "category-4" \| "danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` |  | Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`, `danger`, `info`) mean state; category tones (`category-1`�`category-4`) mean kind and carry no status meaning. The Kit does not name the categories: the app picks one tone per kind and keeps it stable. |
 | `variant` | `"dot" \| "outline" \| "soft"` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -75,6 +77,19 @@ Usage fragment · Supply the application values shown below.
 <Badge size="sm" tone="info"><Info aria-hidden />Sent</Badge>
 ```
 
+### Category tones
+
+Status tones (success, warning, danger, info) say what state something is in; category tones say what kind it is and carry no status. The Kit does not name the kinds: the app picks one tone per kind and keeps it. Pair each with an icon so colour is never the only signal.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Badge tone="category-1"><Package aria-hidden />Home delivery</Badge>
+<Badge tone="category-2"><Globe aria-hidden />Netherlands</Badge>
+<Badge tone="category-3"><Scale aria-hidden />Up to 10 kg</Badge>
+<Badge tone="category-4" variant="outline"><PenLine aria-hidden />Signature</Badge>
+```
+
 ### Notification counts
 
 Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.
@@ -107,6 +122,14 @@ Usage fragment · Supply the application values shown below.
 - `--badge-warning` — Opaque warning soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 70) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 70) 18%, oklch(0.165 0.005 75)))
 - `--badge-danger` — Opaque destructive soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 27) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 27) 18%, oklch(0.165 0.005 75)))
 - `--badge-info` — Opaque info soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 245) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 245) 18%, oklch(0.165 0.005 75)))
+- `--badge-category-1` — Opaque category 1 soft badge surface. (color-mix(in srgb, oklch(0.6 0.15 300) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 300) 18%, oklch(0.165 0.005 75)))
+- `--badge-category-2` — Opaque category 2 soft badge surface. (color-mix(in srgb, oklch(0.6 0.15 190) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 190) 18%, oklch(0.165 0.005 75)))
+- `--badge-category-3` — Opaque category 3 soft badge surface. (color-mix(in srgb, oklch(0.6 0.15 350) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 350) 18%, oklch(0.165 0.005 75)))
+- `--badge-category-4` — Opaque category 4 soft badge surface. (color-mix(in srgb, oklch(0.6 0.15 45) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 45) 18%, oklch(0.165 0.005 75)))
+- `--category-1` — Category 1 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.15 300) / dark oklch(0.78 0.13 300))
+- `--category-2` — Category 2 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.0863 190) / dark oklch(0.78 0.13 190))
+- `--category-3` — Category 3 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.15 350) / dark oklch(0.78 0.13 350))
+- `--category-4` — Category 4 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.1429 45) / dark oklch(0.78 0.13 45))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
@@ -149,6 +172,10 @@ Usage fragment · Supply the application values shown below.
         {
           "type": "string",
           "enum": [
+            "category-1",
+            "category-2",
+            "category-3",
+            "category-4",
             "danger",
             "info",
             "neutral",
@@ -161,7 +188,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Colour role. Defaults to `neutral`."
+      "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`�`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
     },
     "size": {
       "anyOf": [

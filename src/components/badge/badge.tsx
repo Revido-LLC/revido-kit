@@ -3,7 +3,16 @@ import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { labelSize, type LabelSize } from "../../lib/label-styles";
 
-export const BADGE_TONES = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+/** Status tones: they say what STATE something is in (done, due, failed…). */
+export const BADGE_STATUS_TONES = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+/**
+ * Category tones: they say what KIND of thing a chip is (delivery type, destination, option…)
+ * without implying a state. Four hues that are none of the status hues.
+ */
+export const BADGE_CATEGORY_TONES = ["category-1", "category-2", "category-3", "category-4"] as const;
+export const BADGE_TONES = [...BADGE_STATUS_TONES, ...BADGE_CATEGORY_TONES] as const;
+export type BadgeStatusTone = (typeof BADGE_STATUS_TONES)[number];
+export type BadgeCategoryTone = (typeof BADGE_CATEGORY_TONES)[number];
 export type BadgeTone = (typeof BADGE_TONES)[number];
 
 export const BADGE_VARIANTS = ["soft", "outline", "dot"] as const;
@@ -18,6 +27,10 @@ const SOFT: Record<BadgeTone, string> = {
   warning: "bg-badge-warning text-warning",
   danger: "bg-badge-danger text-destructive",
   info: "bg-badge-info text-info",
+  "category-1": "bg-badge-category-1 text-category-1",
+  "category-2": "bg-badge-category-2 text-category-2",
+  "category-3": "bg-badge-category-3 text-category-3",
+  "category-4": "bg-badge-category-4 text-category-4",
 };
 
 const OUTLINE: Record<BadgeTone, string> = {
@@ -27,6 +40,10 @@ const OUTLINE: Record<BadgeTone, string> = {
   warning: "border-warning/40 text-warning",
   danger: "border-destructive/40 text-destructive",
   info: "border-info/40 text-info",
+  "category-1": "border-category-1/40 text-category-1",
+  "category-2": "border-category-2/40 text-category-2",
+  "category-3": "border-category-3/40 text-category-3",
+  "category-4": "border-category-4/40 text-category-4",
 };
 
 const DOT: Record<BadgeTone, string> = {
@@ -36,6 +53,10 @@ const DOT: Record<BadgeTone, string> = {
   warning: "bg-warning",
   danger: "bg-destructive",
   info: "bg-info",
+  "category-1": "bg-category-1",
+  "category-2": "bg-category-2",
+  "category-3": "bg-category-3",
+  "category-4": "bg-category-4",
 };
 
 const badgeBase = cva(
@@ -87,7 +108,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
    * + neutral label).
    */
   variant?: BadgeVariant | null;
-  /** Colour role. Defaults to `neutral`. */
+  /**
+   * Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,
+   * `danger`, `info`) mean state; category tones (`category-1`…`category-4`) mean kind and carry no
+   * status meaning. The Kit does not name the categories: the app picks one tone per kind and keeps
+   * it stable.
+   */
   tone?: BadgeTone | null;
   /** `sm` 20px (dense tables), `md` 24px (default). */
   size?: BadgeSize | null;

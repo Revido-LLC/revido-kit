@@ -66,14 +66,15 @@ export function StatCardAction({
   const pressable = useContext(StatCardPressable);
   const classes = cn(
     buttonVariants({ variant: "ghost", size: "xs" }),
-    // Align the action text with the metric; cobalt signals “opens something”. No pill on
-    // hover: with the text flush to the metric, a pill would start at the letters. The
-    // underline says it is a link instead.
-    "px-0 text-primary-text hover:bg-transparent hover:text-primary-text hover:underline pressed:bg-transparent",
+    // Align the action text with the metric. Hierarchy is number, then label, then this action,
+    // so the action is the quietest text of the card: tertiary and underlined (the underline
+    // says it is a link) until hover or press, when it turns cobalt. No pill on hover: with
+    // the text flush to the metric, a pill would start at the letters.
+    "px-0 text-foreground-tertiary underline hover:bg-transparent hover:text-primary-text pressed:bg-transparent pressed:text-primary-text",
     pressable &&
       // position-exception: the action's hit area covers a pressable card (stretched link).
       "static after:absolute after:inset-0 after:rounded-card",
-    pressable && "group-hover/stat-card:underline",
+    pressable && "group-hover/stat-card:text-primary-text",
     className,
   );
 
@@ -110,6 +111,9 @@ export function StatCardAction({
  * overdue counts. Use in a `PageSummary` row or a metrics strip. Footer
  * actions go in `action` via `StatCardAction` and pin to the bottom so a grid
  * of cards lines up. With `pressable` the whole card goes where its action goes.
+ *
+ * Hierarchy: the value is primary, the label is secondary text, and the action is quieter than
+ * the label (tertiary, underlined; cobalt on hover or press).
  */
 export function StatCard({
   label,
@@ -134,7 +138,7 @@ export function StatCard({
       className={cn("flex min-w-0 flex-col gap-1 p-4", isPressable && "group/stat-card relative cursor-pointer", className)}
       {...props}
     >
-      <p className="flex items-center gap-1.5 text-sm text-foreground-tertiary">
+      <p className="flex items-center gap-1.5 text-sm font-medium text-foreground-secondary">
         {Icon ? <Icon aria-hidden className="size-(--size-step-4)" /> : null}
         {label}
       </p>

@@ -166,6 +166,10 @@ Usage fragment · Supply the application values shown below.
           "tone": {
             "type": "string",
             "enum": [
+              "category-1",
+              "category-2",
+              "category-3",
+              "category-4",
               "danger",
               "info",
               "neutral",

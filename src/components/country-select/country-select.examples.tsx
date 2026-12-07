@@ -16,6 +16,7 @@ function ControlledCountry() {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <CountrySelect className="w-(--size-step-72)" aria-label="Country" defaultValue="NL" countries={["NL", "BE", "DE", "FR"]} />,
     component: "CountrySelect",
     category: "forms",
     status: "beta",

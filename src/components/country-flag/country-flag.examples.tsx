@@ -8,6 +8,7 @@ const COUNTRIES = ["NL", "BE", "DE", "FR", "GB", "US", "CH", "NO"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <div className="flex items-center gap-2"><CountryFlag country="NL" size="md" /><CountryFlag country="GB" size="md" /><CountryFlag country="US" size="md" /></div>,
     component: "CountryFlag",
     category: "data-display",
     status: "beta",

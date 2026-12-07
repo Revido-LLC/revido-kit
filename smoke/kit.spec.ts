@@ -76,7 +76,7 @@ test("the packed Kit exposes working component examples and shared controls", as
   await country.scrollIntoViewIfNeeded();
   await country.focus();
   const france = page.getByRole("option", {name: "France"});
-  await expect(france).toContainText("🇫🇷");
+  await expect(france.locator("[data-slot=country-flag]")).toHaveAttribute("data-country", "FR");
   await country.fill("France");
   await country.press("ArrowDown");
   await country.press("Enter");

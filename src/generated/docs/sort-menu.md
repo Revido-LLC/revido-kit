@@ -40,6 +40,7 @@ table (the table owns that).
 | `value` (required) | `SortValue` |  | Controlled value displayed by the sort menu; provide it when the application owns the current value. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `label` | `string` |  | Accessible name for the sort menu; provide it when the control needs a clear label. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it. |
 
 ## Examples
 
@@ -387,6 +388,28 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "type": "string",
       "description": "Accessible name for the sort menu; provide it when the control needs a clear label."
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it.",
+      "default": "sm"
     },
     "className": {
       "type": "string",

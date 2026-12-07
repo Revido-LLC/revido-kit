@@ -89,7 +89,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Toolbar with pill fields
 
-Set shape="pill" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius. Forms keep the default control radius.
+Set shape="pill" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.
 
 Usage fragment · Supply the application values shown below.
 
@@ -98,7 +98,7 @@ Usage fragment · Supply the application values shown below.
   <Select shape="pill" aria-label="Order scope" items={scopes} defaultSelectedKey="open" />
   <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={tabs} />
   <SearchField shape="pill" aria-label="Search orders" />
-  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <FilterButton size="md" fields={fields} value={filters} onChange={setFilters} />
 </div>
 ```
 

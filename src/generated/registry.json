@@ -10938,6 +10938,14 @@
           "source": "kit"
         },
         {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "toggles",
           "type": "readonly DisplayChoice[]",
           "required": false,
@@ -13198,6 +13206,14 @@
           "type": "string",
           "required": false,
           "description": "Accessible name for the filter button; provide it when the control needs a clear label.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it.",
           "source": "kit"
         }
       ],
@@ -27306,8 +27322,8 @@
         },
         {
           "name": "Toolbar with pill fields",
-          "description": "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius. Forms keep the default control radius.",
-          "code": "<div role=\"toolbar\" aria-label=\"Orders toolbar\" className=\"flex items-center gap-2\">\n  <Select shape=\"pill\" aria-label=\"Order scope\" items={scopes} defaultSelectedKey=\"open\" />\n  <SegmentedControl aria-label=\"Owner\" value={tab} onChange={setTab} options={tabs} />\n  <SearchField shape=\"pill\" aria-label=\"Search orders\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</div>"
+          "description": "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.",
+          "code": "<div role=\"toolbar\" aria-label=\"Orders toolbar\" className=\"flex items-center gap-2\">\n  <Select shape=\"pill\" aria-label=\"Order scope\" items={scopes} defaultSelectedKey=\"open\" />\n  <SegmentedControl aria-label=\"Owner\" value={tab} onChange={setTab} options={tabs} />\n  <SearchField shape=\"pill\" aria-label=\"Search orders\" />\n  <FilterButton size=\"md\" fields={fields} value={filters} onChange={setFilters} />\n</div>"
         },
         {
           "name": "With label",
@@ -30568,6 +30584,14 @@
           "type": "string",
           "required": false,
           "description": "Accessible name for the sort menu; provide it when the control needs a clear label.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it.",
           "source": "kit"
         }
       ]

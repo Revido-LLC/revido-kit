@@ -33,3 +33,13 @@ describe("SearchField toolbar example", () => {
     expect(toolbar.querySelector("[data-slot=search-field] [role=group]")).toHaveClass("rounded-pill");
   });
 });
+
+describe("SearchField toolbar example heights", () => {
+  it("uses the md control height on fields and FilterButton, sm on the SegmentedControl (both 32px)", () => {
+    render(examples.find((example) => example.name === "Toolbar with pill fields")!.render());
+    const toolbar = screen.getByRole("toolbar", { name: "Orders toolbar" });
+    expect(toolbar.querySelector("[data-slot=select-trigger]")).toHaveClass("h-control-height-md");
+    expect(toolbar.querySelector("[data-slot=search-field] [role=group]")).toHaveClass("h-control-height-md");
+    expect(within(toolbar).getByRole("button", { name: "Filter" })).toHaveClass("h-control-height-md");
+  });
+});

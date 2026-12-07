@@ -46,6 +46,7 @@ Replaces the ERP's FormattedNumberInput.
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. |
@@ -211,6 +212,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the number field; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
     },
     "showStepper": {
       "type": "boolean",

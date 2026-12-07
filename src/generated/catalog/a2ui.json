@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.21.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.22.0:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",
@@ -3741,6 +3741,15 @@
           "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -5332,6 +5341,14 @@
           ],
           "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis."
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar."
+        },
         "value": {
           "anyOf": [
             {
@@ -6355,6 +6372,15 @@
           "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "default": "control"
+        },
         "emptyLabel": {
           "type": "string",
           "description": "Empty ghost trigger text; typing is available inside the popover."
@@ -6471,6 +6497,15 @@
           ],
           "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "default": "control"
         },
         "emptyLabel": {
           "type": "string",
@@ -13012,6 +13047,15 @@
           "description": "Visual treatment for the input; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -15822,6 +15866,15 @@
           "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "emptyState": {
           "type": "string",
           "description": "Content shown by multi combo box when there are no results; provide it to explain the next step."
@@ -16022,6 +16075,15 @@
           ],
           "description": "Visual treatment for the number field; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
         },
         "showStepper": {
           "type": "boolean",
@@ -22146,6 +22208,15 @@
           "description": "Visual treatment for the search field; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "placeholder": {
           "type": "string",
           "description": "Hint shown before a value is entered; use it to suggest the expected search field input."
@@ -22667,6 +22738,15 @@
           ],
           "description": "Visual treatment for the select; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
         },
         "id": {
           "type": "string"
@@ -25859,6 +25939,15 @@
           ],
           "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
         },
         "startAdornment": {
           "x-kit": "node",

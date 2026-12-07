@@ -87,3 +87,13 @@ describe("NumberField", () => {
     });
   });
 });
+
+describe("NumberField shape", () => {
+  it("frame and stepper buttons follow shape", () => {
+    const { container, rerender } = render(<NumberField aria-label="Qty" showStepper />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-control");
+    rerender(<NumberField aria-label="Qty" showStepper shape="pill" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+    expect(container.querySelector("button[slot=increment], button[aria-label*=ncrease]")).toHaveClass("rounded-pill");
+  });
+});

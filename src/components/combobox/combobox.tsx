@@ -16,7 +16,7 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import type { ControlVariant } from "../../lib/control-styles";
+import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches } from "../option/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
@@ -95,6 +95,8 @@ export interface ComboBoxProps
   size?: FieldSize;
   /** Visual treatment for the combo box; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
 }
 
 /**
@@ -120,6 +122,7 @@ export function ComboBox({
   placeholder,
   size = "md",
   variant = "default",
+  shape = "control",
   label,
   description,
   errorMessage,
@@ -186,13 +189,13 @@ export function ComboBox({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size, variant }), "pe-1", controlClassName)}
+        className={cn(fieldControlVariants({ size, variant, shape }), "pe-1", controlClassName)}
       >
         <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />
         {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
-          className={controlAffordanceVariants({ size })}
+          className={controlAffordanceVariants({ size, shape })}
         >
           <ChevronDown aria-hidden />
         </AriaButton>

@@ -37,6 +37,7 @@ owns the label and error rendering.
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected text field input. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `size` | `ControlSize` | `"md"` | Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the text field; choose the variant that matches its context and emphasis. |
@@ -175,6 +176,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
     },
     "startAdornment": {
       "x-kit": "node",

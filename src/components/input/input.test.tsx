@@ -141,3 +141,23 @@ describe("TextField", () => {
     });
   });
 });
+
+describe("Input and TextField shape", () => {
+  it("Input defaults to control and takes pill", () => {
+    render(<><Input aria-label="Default" /><Input aria-label="Pill" shape="pill" /></>);
+    expect(screen.getByLabelText("Default")).toHaveClass("rounded-control");
+    expect(screen.getByLabelText("Pill")).toHaveClass("rounded-pill");
+    expect(screen.getByLabelText("Pill")).not.toHaveClass("rounded-control");
+  });
+
+  it("TextField single line and adorned follow shape; multiline stays control", () => {
+    const { container, rerender } = render(<TextField aria-label="Name" shape="pill" />);
+    expect(container.querySelector("input")).toHaveClass("rounded-pill");
+    rerender(<TextField aria-label="Name" shape="pill" startAdornment="EUR" />);
+    expect(container.querySelector("[data-slot=input-group]")).toHaveClass("rounded-pill");
+    rerender(<TextField aria-label="Name" shape="pill" multiline />);
+    expect(container.querySelector("textarea")).toHaveClass("rounded-control");
+    rerender(<TextField aria-label="Name" />);
+    expect(container.querySelector("input")).toHaveClass("rounded-control");
+  });
+});

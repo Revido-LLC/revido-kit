@@ -12,7 +12,7 @@ import {
   type SearchFieldProps as AriaSearchFieldProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, type ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import {
   FieldHelp,
   FieldLabel,
@@ -33,6 +33,8 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
   size?: FieldSize;
   /** Visual treatment for the search field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
   /** @default "Search" */
   /** Hint shown before a value is entered; use it to suggest the expected search field input. */
   placeholder?: string;
@@ -52,6 +54,7 @@ export function SearchField({
   controlClassName,
   size = "md",
   variant = "default",
+  shape = "control",
   placeholder: placeholderMessageOverride,
   label,
   description,
@@ -75,12 +78,12 @@ export function SearchField({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size, variant }), "pe-1", controlClassName)}
+        className={cn(fieldControlVariants({ size, variant, shape }), "pe-1", controlClassName)}
       >
         <Search aria-hidden className="text-foreground-tertiary" />
         <Input placeholder={placeholder} className={fieldInputClassName} />
         <AriaButton
-          className={cn(controlAffordanceVariants({ size }), "group-data-[empty]/search:invisible")}
+          className={cn(controlAffordanceVariants({ size, shape }), "group-data-[empty]/search:invisible")}
         >
           <X aria-hidden />
         </AriaButton>

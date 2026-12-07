@@ -23,3 +23,13 @@ describe(`${meta.component} examples`, () => {
     expect(within(matrix).getAllByRole("searchbox")).toHaveLength(2);
   });
 });
+
+describe("SearchField toolbar example", () => {
+  it("renders pill fields next to the pill controls", () => {
+    render(examples.find((example) => example.name === "Toolbar with pill fields")!.render());
+    const toolbar = screen.getByRole("toolbar", { name: "Orders toolbar" });
+    expect(within(toolbar).getByRole("searchbox", { name: "Search orders" })).toBeInTheDocument();
+    expect(toolbar.querySelector("[data-slot=select-trigger]")).toHaveClass("rounded-pill");
+    expect(toolbar.querySelector("[data-slot=search-field] [role=group]")).toHaveClass("rounded-pill");
+  });
+});

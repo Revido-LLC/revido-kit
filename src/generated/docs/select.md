@@ -47,6 +47,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 | `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id. |
 | `placeholder` | `string` | `"Select…"` | Text shown while nothing is selected. |
 | `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). `null` = nothing selected. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables, filters and toolbars. |
 | `triggerClassName` | `string` |  | Classes for the trigger button. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the select; choose the variant that matches its context and emphasis. |
@@ -337,6 +338,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the select; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
     },
     "id": {
       "type": "string"

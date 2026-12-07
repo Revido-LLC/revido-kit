@@ -21,7 +21,7 @@ import {
   type DateValue,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, controlVariants } from "../../lib/control-styles";
+import { controlAffordanceVariants, controlVariants, type ControlShape } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
 import { kitLayerStyle, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
@@ -97,10 +97,10 @@ function Segments({ slot, className, format }: { slot?: "start" | "end"; classNa
   );
 }
 
-function CalendarButton() {
+function CalendarButton({ shape }: { shape?: ControlShape }) {
   return (
     <AriaButton
-      className={cn(controlAffordanceVariants(), "pressed:bg-background-active")}
+      className={cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active")}
     >
       <CalendarDays aria-hidden />
     </AriaButton>
@@ -178,6 +178,8 @@ export interface DatePickerProps<T extends DateValue>
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. */
+  shape?: ControlShape;
   /** Empty ghost trigger text; typing is available inside the popover. */
   emptyLabel?: string;
   /** Quiet context inside the control, before its calendar action (for example Auto). */
@@ -214,6 +216,7 @@ export function DatePicker<T extends DateValue>({
   size: sizeProp = "md",
   displayFormat = "numeric",
   variant = "default",
+  shape = "control",
   emptyLabel: emptyLabelMessageOverride,
   suffix,
   onCommit,
@@ -237,13 +240,13 @@ export function DatePicker<T extends DateValue>({
             {label ? <FieldLabel>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value == null} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
               {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
-            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
+            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               {/* flex-1 keeps the calendar button at the far end however wide the field is. */}
               <div data-slot="date-segments" className="flex min-w-0 flex-1 items-center">
                 <Segments format={displayFormat} />
               </div>
               {suffix}
-              <CalendarButton />
+              <CalendarButton shape={shape} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
             <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
@@ -271,6 +274,8 @@ export interface DateRangePickerProps<T extends DateValue>
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. */
+  shape?: ControlShape;
   /** Empty ghost trigger text; typing is available inside the popover. */
   emptyLabel?: string;
   /**
@@ -296,6 +301,7 @@ export function DateRangePicker<T extends DateValue>({
   size: sizeProp = "md",
   displayFormat = "numeric",
   variant = "default",
+  shape = "control",
   emptyLabel: emptyLabelMessageOverride,
   label,
   description,
@@ -326,7 +332,7 @@ export function DateRangePicker<T extends DateValue>({
             {label ? <FieldLabel>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value?.start == null || state.value.end == null} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
               {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
-            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
+            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               {/* flex-1 keeps the calendar button at the far end however wide the field is. */}
               <div data-slot="date-segments" className="flex min-w-0 flex-1 items-center">
                 <Segments slot="start" format={displayFormat} />
@@ -335,7 +341,7 @@ export function DateRangePicker<T extends DateValue>({
                 </span>
                 <Segments slot="end" format={displayFormat} />
               </div>
-              <CalendarButton />
+              <CalendarButton shape={shape} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
             <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>

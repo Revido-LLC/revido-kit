@@ -5,7 +5,7 @@ import { ArrowDown, ArrowDownUp, ArrowUp, RotateCcw } from "lucide-react";
 import { cn } from "../../lib/cn";
 import type { Option } from "../option/option";
 import { sameView, viewControlClass } from "../../lib/view-control";
-import { Button } from "../button/button";
+import { Button, type ButtonProps } from "../button/button";
 import { Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger } from "../menu/menu";
 
 export type SortDirection = "asc" | "desc";
@@ -31,6 +31,8 @@ export interface SortMenuProps {
   defaultValue: SortValue;
   /** Accessible name for the sort menu; provide it when the control needs a clear label. */
   label?: string;
+  /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it. */
+  size?: ButtonProps["size"];
   className?: string;
 }
 
@@ -43,7 +45,7 @@ export interface SortMenuProps {
  * `Toolbar` after the filter trigger. Not for column-header sorting in a data
  * table (the table owns that).
  */
-export function SortMenu({ options, value, onChange, defaultValue, label: labelMessageOverride, className }: SortMenuProps) {
+export function SortMenu({ options, value, onChange, defaultValue, label: labelMessageOverride, size = "sm", className }: SortMenuProps) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Sort") : labelMessageOverride;
   const current = options.find((o) => o.id === value.field) ?? options[0];
@@ -56,7 +58,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label: labelM
     <MenuTrigger>
       <Button
         variant="outline"
-        size="sm"
+        size={size}
         data-active={isCustom || undefined}
         aria-label={isCustom ? t("{label}: {field}, {direction}", { label, field: current?.label ?? "", direction: directionWord }) : t("{label}: default order", { label })}
         className={cn(viewControlClass(isCustom), className)}

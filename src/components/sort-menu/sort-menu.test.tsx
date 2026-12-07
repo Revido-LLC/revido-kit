@@ -77,3 +77,12 @@ describe("SortMenu", () => {
     expect(onChange).toHaveBeenLastCalledWith(DEFAULT);
   });
 });
+
+describe("SortMenu size", () => {
+  it("is sm by default and follows size", () => {
+    const { rerender } = render(<SortMenu options={OPTIONS} value={DEFAULT} defaultValue={DEFAULT} onChange={() => undefined} />);
+    expect(screen.getByRole("button", { name: /Sort/ })).toHaveClass("h-control-height-sm");
+    rerender(<SortMenu size="md" options={OPTIONS} value={DEFAULT} defaultValue={DEFAULT} onChange={() => undefined} />);
+    expect(screen.getByRole("button", { name: /Sort/ })).toHaveClass("h-control-height-md");
+  });
+});

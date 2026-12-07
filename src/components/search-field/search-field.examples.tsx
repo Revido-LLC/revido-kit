@@ -20,7 +20,7 @@ function PillToolbar() {
       <Select shape="pill" aria-label="Order scope" className="w-(--size-step-56)" items={TOOLBAR_SCOPES} defaultSelectedKey="open" />
       <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={TOOLBAR_TABS} />
       <SearchField shape="pill" aria-label="Search orders" placeholder="Search orders" className="w-(--size-step-56)" />
-      <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
+      <FilterButton size="md" fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
     </div>
   );
 }
@@ -65,13 +65,13 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Toolbar with pill fields",
-      description: "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius. Forms keep the default control radius.",
+      description: "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.",
       render: () => <PillToolbar />,
       code: `<div role="toolbar" aria-label="Orders toolbar" className="flex items-center gap-2">
   <Select shape="pill" aria-label="Order scope" items={scopes} defaultSelectedKey="open" />
   <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={tabs} />
   <SearchField shape="pill" aria-label="Search orders" />
-  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <FilterButton size="md" fields={fields} value={filters} onChange={setFilters} />
 </div>`,
     },
     {

@@ -265,3 +265,11 @@ describe("DisplayOptions", () => {
   });
 });
 
+describe("DisplayOptions size", () => {
+  it("is sm by default and follows size", () => {
+    const { rerender } = render(<Harness />);
+    expect(screen.getByRole("button", { name: /Display/ })).toHaveClass("h-control-height-sm");
+    rerender(<DisplayOptions size="md" value={DEFAULT} defaultValue={DEFAULT} onChange={() => undefined} />);
+    expect(screen.getByRole("button", { name: /Display/ })).toHaveClass("h-control-height-md");
+  });
+});

@@ -56,6 +56,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
 | `properties` | `readonly DisplayChoice[]` | `[]` | Row / card properties the user can show or hide. |
 | `settings` | `readonly DisplaySetting[]` | `[]` | Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom). |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. |
 | `toggles` | `readonly DisplayChoice[]` | `[]` | On/off view options, e.g. "Show archived". |
 
 ## Examples
@@ -300,6 +301,28 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "type": "string",
       "description": "Accessible name for the display options; provide it when the control needs a clear label."
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
+      "default": "sm"
     },
     "className": {
       "type": "string",

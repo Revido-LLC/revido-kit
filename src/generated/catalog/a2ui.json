@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.22.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.23.0:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",
@@ -7222,6 +7222,28 @@
           "type": "string",
           "description": "Accessible name for the display options; provide it when the control needs a clear label."
         },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
+          "default": "sm"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -12033,6 +12055,28 @@
         "label": {
           "type": "string",
           "description": "Accessible name for the filter button; provide it when the control needs a clear label."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it.",
+          "default": "sm"
         }
       },
       "additionalProperties": false,
@@ -24456,6 +24500,28 @@
         "label": {
           "type": "string",
           "description": "Accessible name for the sort menu; provide it when the control needs a clear label."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it.",
+          "default": "sm"
         },
         "className": {
           "type": "string",

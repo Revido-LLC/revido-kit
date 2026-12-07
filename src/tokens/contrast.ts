@@ -125,6 +125,11 @@ export const CONTRAST_PAIRS: ReadonlyArray<{ foreground: string; background: str
     background: `badge-${tone}`,
     minimum: 4.5,
   })),
+  ...([1, 2, 3, 4] as const).flatMap((n) => [
+    { foreground: `category-${n}`, background: `badge-category-${n}`, minimum: 4.5 },
+    { foreground: `category-${n}`, background: "background", minimum: 4.5 },
+    { foreground: `category-${n}`, background: "background-raised", minimum: 4.5 },
+  ]),
   { foreground: "muted-foreground", background: "muted", minimum: 4.5 },
   { foreground: "secondary-foreground", background: "secondary", minimum: 4.5 },
   ...(["background", "background-canvas"] as const).map((background) => ({ foreground: "border-graphic", background, minimum: 3 })),

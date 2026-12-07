@@ -1427,6 +1427,10 @@
             {
               "type": "string",
               "enum": [
+                "category-1",
+                "category-2",
+                "category-3",
+                "category-4",
                 "danger",
                 "info",
                 "neutral",
@@ -1439,7 +1443,7 @@
               "type": "null"
             }
           ],
-          "description": "Colour role. Defaults to `neutral`."
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
         },
         "size": {
           "anyOf": [
@@ -5772,7 +5776,7 @@
           "default": false
         },
         "readOnlyReason": {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared9"
         },
         "isDisabled": {
           "type": "boolean",
@@ -5780,7 +5784,7 @@
           "default": false
         },
         "disabledReason": {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared9"
         },
         "columnVisibility": {
           "type": "object",
@@ -5894,6 +5898,21 @@
             }
           ]
         },
+        "shared8": {
+          "type": "string",
+          "enum": [
+            "category-1",
+            "category-2",
+            "category-3",
+            "category-4",
+            "danger",
+            "info",
+            "neutral",
+            "primary",
+            "success",
+            "warning"
+          ]
+        },
         "shared7": {
           "type": "object",
           "properties": {
@@ -5904,15 +5923,7 @@
               "type": "string"
             },
             "tone": {
-              "type": "string",
-              "enum": [
-                "danger",
-                "info",
-                "neutral",
-                "primary",
-                "success",
-                "warning"
-              ]
+              "$ref": "#/definitions/shared8"
             },
             "description": {
               "type": "string"
@@ -5994,7 +6005,7 @@
           ],
           "additionalProperties": false
         },
-        "shared8": {
+        "shared9": {
           "type": "string",
           "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
         }
@@ -13348,6 +13359,10 @@
             {
               "type": "string",
               "enum": [
+                "category-1",
+                "category-2",
+                "category-3",
+                "category-4",
                 "danger",
                 "info",
                 "neutral",
@@ -13360,7 +13375,7 @@
               "type": "null"
             }
           ],
-          "description": "Colour role. Defaults to `neutral`."
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
         },
         "children": {
           "x-kit": "node"
@@ -15709,6 +15724,10 @@
               "tone": {
                 "type": "string",
                 "enum": [
+                  "category-1",
+                  "category-2",
+                  "category-3",
+                  "category-4",
                   "danger",
                   "info",
                   "neutral",

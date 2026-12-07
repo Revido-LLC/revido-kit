@@ -208,9 +208,9 @@ test("notification count surfaces are opaque and readable in both themes", async
         return { tone: badge.getAttribute("data-tone"), alpha: fill[3], contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05) };
       });
       });
-      return results.length === 6 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
+      return results.length === 10 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
     }).toBe(true);
-    expect(results).toHaveLength(6);
+    expect(results).toHaveLength(10);
     for (const result of results) {
       expect(result.alpha, `${dark ? "dark" : "light"} ${result.tone}`).toBe(255);
       expect(result.contrast, `${dark ? "dark" : "light"} ${result.tone}`).toBeGreaterThanOrEqual(4.5);

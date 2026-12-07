@@ -1824,6 +1824,8 @@
       "docs": "A pill-shaped label: tint + text for a category, count or state.\n\nUse one Badge for every chip-like label instead of local `*Badge` stylings.\nFor work-item status use StatusLabel (icon + text); never communicate\nstate with colour alone — the label must carry the meaning.",
       "whenToUse": [
         "Categories, tags and counts next to a title or in a table cell.",
+        "Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.",
+        "Using a status tone (success, warning, danger, info) to tell kinds apart: it reads as a state. Use category-1 to category-4.",
         "A compact state that is not a work-item status (e.g. Draft, Overdue, Beta)."
       ],
       "whenNotToUse": [
@@ -1842,6 +1844,14 @@
         "badge-warning",
         "badge-danger",
         "badge-info",
+        "badge-category-1",
+        "badge-category-2",
+        "badge-category-3",
+        "badge-category-4",
+        "category-1",
+        "category-2",
+        "category-3",
+        "category-4",
         "radius-pill"
       ],
       "related": [
@@ -1858,7 +1868,11 @@
             "success",
             "warning",
             "danger",
-            "info"
+            "info",
+            "category-1",
+            "category-2",
+            "category-3",
+            "category-4"
           ],
           "default": "neutral"
         },
@@ -1918,6 +1932,11 @@
           "code": "<Badge tone=\"success\"><Check aria-hidden />Approved</Badge>\n<Badge tone=\"warning\" variant=\"outline\"><AlertTriangle aria-hidden />Due soon</Badge>\n<Badge size=\"sm\" tone=\"info\"><Info aria-hidden />Sent</Badge>"
         },
         {
+          "name": "Category tones",
+          "description": "Status tones (success, warning, danger, info) say what state something is in; category tones say what kind it is and carry no status. The Kit does not name the kinds: the app picks one tone per kind and keeps it. Pair each with an icon so colour is never the only signal.",
+          "code": "<Badge tone=\"category-1\"><Package aria-hidden />Home delivery</Badge>\n<Badge tone=\"category-2\"><Globe aria-hidden />Netherlands</Badge>\n<Badge tone=\"category-3\"><Scale aria-hidden />Up to 10 kg</Badge>\n<Badge tone=\"category-4\" variant=\"outline\"><PenLine aria-hidden />Signature</Badge>"
+        },
+        {
           "name": "Notification counts",
           "description": "Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.",
           "code": "<Button variant=\"ghost\" size=\"icon-sm\" className=\"relative\" aria-label=\"Notifications (62 unread)\">\n  <Bell aria-hidden />\n  <Badge size=\"sm\" tone=\"primary\" className=\"absolute -top-1 -end-1\" aria-hidden=\"true\">62</Badge>\n</Button>"
@@ -1939,9 +1958,9 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
+          "type": "\"category-1\" | \"category-2\" | \"category-3\" | \"category-4\" | \"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
           "required": false,
-          "description": "Colour role. Defaults to `neutral`.",
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable.",
           "source": "kit"
         },
         {
@@ -14944,9 +14963,9 @@
       "props": [
         {
           "name": "tone",
-          "type": "\"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
+          "type": "\"category-1\" | \"category-2\" | \"category-3\" | \"category-4\" | \"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
           "required": false,
-          "description": "Colour role. Defaults to `neutral`.",
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable.",
           "source": "kit"
         },
         {
@@ -30970,7 +30989,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
-      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up. With `pressable` the whole card goes where its action goes.",
+      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up. With `pressable` the whole card goes where its action goes.\n\nHierarchy: the value is primary, the label is secondary text, and the action is quieter than\nthe label (tertiary, underlined; cobalt on hover or press).",
       "whenToUse": [
         "PageSummary metrics, dashboard KPI strips, report headlines."
       ],
@@ -30984,6 +31003,7 @@
       ],
       "tokens": [
         "card",
+        "foreground-secondary",
         "foreground-tertiary",
         "primary-text",
         "radius-card",
@@ -31121,6 +31141,7 @@
       ],
       "tokens": [
         "card",
+        "foreground-secondary",
         "foreground-tertiary",
         "primary-text",
         "radius-card",

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { BADGE_TONES, BADGE_VARIANTS, Badge, badgeVariants } from "./badge";
+import { BADGE_CATEGORY_TONES, BADGE_STATUS_TONES, BADGE_TONES, BADGE_VARIANTS, Badge, badgeVariants } from "./badge";
 
 afterEach(cleanup);
 
@@ -51,6 +51,22 @@ describe("Badge", () => {
     expect(badge).toHaveAttribute("aria-hidden", "true");
     expect(badgeVariants({ tone, variant: "outline" })).not.toContain("bg-badge-");
     expect(badgeVariants({ tone, variant: "dot" })).not.toContain("bg-badge-");
+  });
+
+  it.each(BADGE_CATEGORY_TONES)("%s is a category tone, not a status", (tone) => {
+    render(<Badge tone={tone}>Kind</Badge>);
+    const badge = screen.getByText("Kind");
+    expect(badge.getAttribute("data-tone")).toBe(tone);
+    expect(badge).toHaveClass(`bg-badge-${tone}`, `text-${tone}`);
+    expect(badgeVariants({ tone, variant: "outline" })).toContain(`border-${tone}/40`);
+    expect(badgeVariants({ tone, variant: "outline" })).not.toContain("bg-badge-");
+    for (const status of BADGE_STATUS_TONES) expect(status).not.toContain("category");
+    expect(BADGE_TONES).toEqual([...BADGE_STATUS_TONES, ...BADGE_CATEGORY_TONES]);
+  });
+
+  it("renders the dot of a category tone in its own colour", () => {
+    render(<Badge variant="dot" tone="category-2">Kind</Badge>);
+    expect(screen.getByText("Kind").querySelector('[data-slot="badge-dot"]')?.className).toContain("bg-category-2");
   });
 
   it("lets className override colours (legacy call sites)", () => {

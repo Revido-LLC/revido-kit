@@ -27,7 +27,7 @@ export const { meta, examples } = defineExamples(
       "Long prose or lists — StatCard is for one number.",
       "Primary page actions — use Button, not StatCardAction.",
     ],
-    tokens: ["card", "foreground-tertiary", "primary-text", "radius-card", "shadow-card"],
+    tokens: ["card", "foreground-secondary", "foreground-tertiary", "primary-text", "radius-card", "shadow-card"],
     related: ["Card", "PageSummary", "Badge", "Button", "StatCardAction"],
     controls: {
       label: { type: "text", default: "Pipeline" },

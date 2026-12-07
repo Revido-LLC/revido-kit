@@ -3,10 +3,10 @@ import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { labelSize, type LabelSize } from "../../lib/label-styles";
 
-/** Status tones: they say what STATE something is in (done, due, failed…). */
+/** Status tones: they say what STATE something is in (done, due, failed...). */
 export const BADGE_STATUS_TONES = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
 /**
- * Category tones: they say what KIND of thing a chip is (delivery type, destination, option…)
+ * Category tones: they say what KIND of thing a chip is (delivery type, destination, option...)
  * without implying a state. Four hues that are none of the status hues.
  */
 export const BADGE_CATEGORY_TONES = ["category-1", "category-2", "category-3", "category-4"] as const;
@@ -110,7 +110,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant | null;
   /**
    * Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,
-   * `danger`, `info`) mean state; category tones (`category-1`…`category-4`) mean kind and carry no
+   * `danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no
    * status meaning. The Kit does not name the categories: the app picks one tone per kind and keeps
    * it stable.
    */

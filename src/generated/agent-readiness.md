@@ -65,6 +65,8 @@
 - **ConversationOutlineButton — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineButton.; Element div is outside the Kit catalog.
 - **ConversationOutlineMenu — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineMenu.; Element div is outside the Kit catalog.
 - **CountChip — composable:** No declared agent action or target adapter.
+- **CountryFlag — composable:** No declared agent action or target adapter.
+- **CountrySelect — composable:** No declared agent action or target adapter.
 - **CursorPagination — documented:** No valid candidate tree: Prop page is not a literal or binding.; Parent example does not contain CursorPagination.; Prop selectedCount is not a literal or binding.; Prop total is not a literal or binding.; Prop hasPrevious is not a literal or binding.
 - **DataGrid — documented:** No valid candidate tree: Prop data is not a literal or binding.
 - **DataTable — agent-actionable:** dataTable.filter, dataTable.sort, dataTable.select.

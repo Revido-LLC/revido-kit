@@ -370,3 +370,57 @@ describe("Callout badge contrast", () => {
     expect(document.querySelector('[data-slot="callout"]')!.className).not.toContain("data-slot=badge");
   });
 });
+
+describe("Callout padding without controls", () => {
+  const header = () => document.querySelector('[data-slot="callout-header"]')!;
+  const icon = () => header().querySelector(".lucide-info")!.parentElement!;
+
+  it("gives a title-only callout the same space above and below the text as beside it", () => {
+    render(<Callout tone="info" title="We plan this shipment with the carrier." />);
+    const message = screen.getByRole("status");
+    // The same p-4 on all four sides, and no control-height rows adding extra space vertically.
+    expect(message).toHaveClass("p-4");
+    expect(message.className).not.toMatch(/\bp[xy]-/);
+    const title = screen.getByText("We plan this shipment with the carrier.");
+    expect(title).not.toHaveClass("py-1");
+    expect(icon()).toHaveClass("h-(--size-step-5)");
+    expect(icon()).not.toHaveClass("h-(--size-step-7)");
+    expect(document.querySelector('[data-slot="callout-panel"]')).toHaveClass("empty:hidden");
+  });
+
+  it("keeps the same padding with a description, and a small gap under the title", () => {
+    render(<Callout tone="warning" title="Requirements missing">Complete the handoff.</Callout>);
+    expect(screen.getByRole("status")).toHaveClass("p-4");
+    expect(screen.getByText("Requirements missing")).not.toHaveClass("py-1");
+    expect(document.querySelector('[data-slot="callout-panel"]')).toHaveClass("pt-1");
+  });
+
+  it("applies to a callout without a title too", () => {
+    render(<Callout tone="info" description="Preview link saved." />);
+    expect(screen.getByText("Preview link saved.")).not.toHaveClass("py-1");
+    expect(icon()).toHaveClass("h-(--size-step-5)");
+  });
+
+  it.each([
+    ["actions", { actions: <Button size="sm">Open</Button> }],
+    ["a dismiss button", { onDismiss: () => {} }],
+    ["a details toggle", { collapsible: true, children: "Details" }],
+    ["a summary", { summary: <Badge size="sm">View only</Badge> }],
+  ] as const)("keeps the control-height rows when there is %s, so text lines up with the controls", (_name, props) => {
+    render(<Callout tone="info" title="Bug or new scope?" {...props} />);
+    expect(screen.getByText("Bug or new scope?")).toHaveClass("py-1");
+    expect(icon()).toHaveClass("h-(--size-step-7)");
+  });
+
+  it("leaves compact density as it was", () => {
+    render(<Callout tone="info" density="compact" title="Saved." />);
+    expect(screen.getByRole("status")).toHaveClass("px-3", "py-1.5");
+    expect(screen.getByText("Saved.")).toHaveClass("py-1");
+    expect(icon()).toHaveClass("h-(--size-step-7)");
+  });
+
+  it("leaves the banner layout as it was", () => {
+    render(<Callout layout="banner" tone="info" title="Viewing as Petra" />);
+    expect(screen.getByRole("status")).toHaveClass("px-4", "py-3");
+  });
+});

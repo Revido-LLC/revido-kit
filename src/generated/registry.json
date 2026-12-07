@@ -2875,6 +2875,11 @@
           "code": "<Callout tone=\"info\" title=\"Preview available\" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>"
         },
         {
+          "name": "Title only · even padding",
+          "description": "A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.",
+          "code": "<Callout tone=\"info\" title=\"We plan this shipment with the carrier.\" />"
+        },
+        {
           "name": "Long title in a narrow container",
           "description": "Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.",
           "code": "<Callout tone=\"warning\" density=\"compact\" title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>} />"
@@ -8078,6 +8083,367 @@
           "required": false,
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "country-flag",
+      "component": "CountryFlag",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.",
+      "docs": "A small SVG country flag. Use it beside a country name (pickers, address and phone fields, tables).\nIt is SVG on purpose: emoji flags render as two letters on Windows. The flag is decorative\n(`aria-hidden`); the country name next to it is the accessible label. An unknown code renders an\nempty box of the same size so rows stay aligned. Not for a standalone image: it has no text alternative.",
+      "whenToUse": [
+        "Next to a country name in a table, a card or a summary line.",
+        "Anywhere a flag must show on Windows: emoji flags render there as two letters."
+      ],
+      "whenNotToUse": [
+        "Picking a country: use CountrySelect, which shows the flag on every option and on the selected value.",
+        "A language switcher: a flag is a country, not a language."
+      ],
+      "keyboard": [
+        "The flag has no focus stop or keyboard action; it is hidden from assistive technology and the country name beside it is read."
+      ],
+      "tokens": [
+        "border-subtle",
+        "background-sunken",
+        "radius-sm"
+      ],
+      "related": [
+        "CountrySelect",
+        "AddressFields",
+        "PhoneField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "country": {
+          "type": "select",
+          "options": [
+            "NL",
+            "BE",
+            "DE",
+            "FR",
+            "GB",
+            "US",
+            "CH",
+            "NO"
+          ],
+          "default": "NL"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "sm"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/country-flag/country-flag.examples.tsx",
+      "examples": [
+        {
+          "name": "Sizes",
+          "description": "16, 20 and 24 px wide; the height follows the 3:2 ratio.",
+          "code": "<CountryFlag country=\"NL\" size=\"md\" />"
+        },
+        {
+          "name": "Beside a country name",
+          "description": "The flag is hidden from assistive technology; the visible name is the accessible label.",
+          "code": "<span className=\"flex items-center gap-2\"><CountryFlag country=\"GB\" />United Kingdom</span>"
+        }
+      ],
+      "props": [
+        {
+          "name": "country",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2 code of the country to show, e.g. `\"NL\"`; case does not matter.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "`sm` 16px wide (default, matches option rows), `md` 20px, `lg` 24px.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "country-select",
+      "component": "CountrySelect",
+      "category": "forms",
+      "status": "beta",
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.",
+      "docs": "A searchable country picker: the flag shows on every option and before the selected name, the value\nis the ISO alpha-2 code and names are localized with `Intl.DisplayNames` in the Kit locale. Type to\nsearch by name or code. Use it for any \"country\" field outside a full address (customs country of\norigin, shipping destinations, filters). In a postal address use AddressFields; for a dialling\ncode use PhoneField.",
+      "whenToUse": [
+        "Any standalone country field: customs country of origin, shipping destinations, filters.",
+        "Restrict the list with `countries` and pin the usual ones with `preferredCountries`."
+      ],
+      "whenNotToUse": [
+        "A postal address: AddressFields has its own country picker with the same flags and changes the form to the country.",
+        "A dialling code: use PhoneField."
+      ],
+      "keyboard": [
+        "Type — search by country name or code",
+        "↓ / Alt+↓ — open the list; Enter — pick; Escape — close"
+      ],
+      "tokens": [
+        "background-control",
+        "input",
+        "ring",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "CountryFlag",
+        "ComboBox",
+        "AddressFields",
+        "PhoneField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "md",
+            "sm"
+          ],
+          "default": "md"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/country-select/country-select.examples.tsx",
+      "examples": [
+        {
+          "name": "Controlled ISO code",
+          "description": "The state holds the ISO alpha-2 code (`NL`); `onChange` reports `null` when the field is cleared.",
+          "code": "const [country, setCountry] = useState<string | null>(\"NL\");\n<CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />"
+        },
+        {
+          "name": "Restricted list with preferred countries",
+          "description": "Only the shipping countries are listed, in the given order; `preferredCountries` pins a group above the rest.",
+          "code": "<CountrySelect label=\"Ship to\" countries={[\"NL\", \"BE\", \"DE\", \"FR\", \"GB\", \"CH\", \"NO\", \"US\"]} preferredCountries={[\"NL\", \"BE\"]} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "controlClassName",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the bordered control.",
+          "source": "kit"
+        },
+        {
+          "name": "countries",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "The initially selected country code (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the control.",
+          "source": "kit"
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"No results\"",
+          "description": "Shown in the popover when nothing matches.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string | ((validation: ValidationResult) => string)",
+          "required": false,
+          "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows a spinner in the input while async results load.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label. Omit only when an `aria-label` names the field.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((country: string) => void)",
+          "required": false,
+          "description": "Called with the new ISO alpha-2 code (upper case), or `null` when cleared.",
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input.",
+          "source": "kit"
+        },
+        {
+          "name": "preferredCountries",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "ControlSize",
+          "required": false,
+          "description": "`md` 32px (default) or `compact` 28px.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The selected country as an ISO 3166-1 alpha-2 code (`\"NL\"`), or `null` for none (controlled).",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
+          "source": "kit"
+        },
+        {
+          "name": "allowsEmptyCollection",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the combo box allows the menu to be open when the collection is empty.",
+          "source": "react-aria"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the element should receive focus on render.",
+          "source": "react-aria"
+        },
+        {
+          "name": "disabledKeys",
+          "type": "Iterable<Key>",
+          "required": false,
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise\ninteracted with.",
+          "source": "react-aria"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "The `<form>` element to associate the input with.\nThe value of this attribute must be the id of a `<form>` in the same document.\nSee [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form).",
+          "source": "react-aria"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the input is disabled.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the input value is invalid.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the input can be selected but not changed by the user.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether user input is required on the input before form submission.",
+          "source": "react-aria"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "The name of the input element, used when submitting an HTML form. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname).",
+          "source": "react-aria"
+        },
+        {
+          "name": "render",
+          "type": "DOMRenderFunction<\"div\", ComboBoxRenderProps>",
+          "required": false,
+          "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
+          "source": "react-aria"
+        },
+        {
+          "name": "shouldFocusWrap",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether keyboard navigation is circular.",
+          "source": "react-aria"
+        },
+        {
+          "name": "validate",
+          "type": "((value: ComboBoxValidationValue<\"single\">) => ValidationError | true)",
+          "required": false,
+          "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
+          "source": "react-aria"
+        },
+        {
+          "name": "validationBehavior",
+          "type": "\"native\" | \"aria\"",
+          "required": false,
+          "default": "'native'",
+          "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
+          "source": "react-aria"
         }
       ]
     },
@@ -19625,6 +19991,7 @@
             "status",
             "avatar",
             "color",
+            "flag",
             "priority"
           ],
           "default": "status"
@@ -19660,7 +20027,7 @@
       "examples": [
         {
           "name": "Leading kinds across controls",
-          "description": "Icon, status, avatar, color and priority share the same leading box in each control. Changing a row updates all four values.",
+          "description": "Icon, status, avatar, color, flag and priority share the same leading box in each control. Changing a row updates all four values.",
           "code": "const statuses = [statusOption(\"todo\", \"Not started\", \"todo\"), statusOption(\"active\", \"In progress\", \"in-progress\"), statusOption(\"done\", \"Done\", \"done\")];\n<Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n<ComboBox label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n<Menu selectionMode=\"single\" selectedKeys={[status]} onAction={setStatus}>\n  {statuses.map((option) => <MenuItem key={option.id} id={option.id} leading={option.leading}>{option.label}</MenuItem>)}\n</Menu>\n<PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />"
         },
         {

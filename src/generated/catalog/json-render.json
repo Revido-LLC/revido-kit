@@ -3047,6 +3047,23 @@
                       "properties": {
                         "kind": {
                           "type": "string",
+                          "const": "flag"
+                        },
+                        "country": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "country"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
                           "const": "priority"
                         },
                         "level": {
@@ -3934,19 +3951,19 @@
                             "$ref": "#/definitions/shared5"
                           },
                           "shortcut": {
-                            "$ref": "#/definitions/shared14"
-                          },
-                          "isDisabled": {
                             "$ref": "#/definitions/shared15"
                           },
-                          "disabledReason": {
+                          "isDisabled": {
                             "$ref": "#/definitions/shared16"
                           },
-                          "tone": {
+                          "disabledReason": {
                             "$ref": "#/definitions/shared17"
                           },
-                          "keywords": {
+                          "tone": {
                             "$ref": "#/definitions/shared18"
+                          },
+                          "keywords": {
+                            "$ref": "#/definitions/shared19"
                           }
                         },
                         "required": [
@@ -4246,6 +4263,23 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "flag"
+              },
+              "country": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "country"
+            ],
+            "additionalProperties": false
+          },
+          "shared14": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "priority"
               },
               "level": {
@@ -4281,23 +4315,26 @@
               },
               {
                 "$ref": "#/definitions/shared13"
+              },
+              {
+                "$ref": "#/definitions/shared14"
               }
             ],
             "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
           },
-          "shared14": {
+          "shared15": {
             "type": "string",
             "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
           },
-          "shared15": {
+          "shared16": {
             "type": "boolean",
             "description": "Disable interaction with the option; use it when the action is unavailable."
           },
-          "shared16": {
+          "shared17": {
             "type": "string",
             "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
           },
-          "shared17": {
+          "shared18": {
             "type": "string",
             "enum": [
               "default",
@@ -4305,7 +4342,7 @@
             ],
             "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
           },
-          "shared18": {
+          "shared19": {
             "type": "array",
             "items": {
               "type": "string"
@@ -4328,19 +4365,19 @@
                 "$ref": "#/definitions/shared5"
               },
               "shortcut": {
-                "$ref": "#/definitions/shared14"
-              },
-              "isDisabled": {
                 "$ref": "#/definitions/shared15"
               },
-              "disabledReason": {
+              "isDisabled": {
                 "$ref": "#/definitions/shared16"
               },
-              "tone": {
+              "disabledReason": {
                 "$ref": "#/definitions/shared17"
               },
-              "keywords": {
+              "tone": {
                 "$ref": "#/definitions/shared18"
+              },
+              "keywords": {
+                "$ref": "#/definitions/shared19"
               },
               "id": {
                 "anyOf": [
@@ -4716,6 +4753,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -5654,6 +5708,174 @@
       "slots": [],
       "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.",
       "events": []
+    },
+    "CountryFlag": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code of the country to show, e.g. `\"NL\"`; case does not matter."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "lg",
+              "md",
+              "sm"
+            ],
+            "description": "`sm` 16px wide (default, matches option rows), `md` 20px, `lg` 24px.",
+            "default": "sm"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "country"
+        ]
+      },
+      "slots": [],
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.",
+      "events": []
+    },
+    "CountrySelect": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "controlClassName": {
+            "type": "string",
+            "description": "Classes for the bordered control."
+          },
+          "isLoading": {
+            "type": "boolean",
+            "description": "Shows a spinner in the input while async results load."
+          },
+          "emptyState": {
+            "x-kit": "node",
+            "description": "Shown in the popover when nothing matches.",
+            "default": "No results"
+          },
+          "placeholder": {
+            "type": "string",
+            "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "compact"
+            ],
+            "description": "`md` 32px (default) or `compact` 28px."
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "subtle",
+              "ghost"
+            ],
+            "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis."
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The selected country as an ISO 3166-1 alpha-2 code (`\"NL\"`), or `null` for none (controlled)."
+          },
+          "defaultValue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The initially selected country code (uncontrolled)."
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name."
+          },
+          "preferredCountries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
+          },
+          "label": {
+            "x-kit": "node",
+            "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "One short sentence of help under the control."
+          },
+          "errorMessage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              }
+            ],
+            "description": "Error text shown while the field is invalid (or a function of the validation result)."
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string"
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "isReadOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "emptyState",
+        "label",
+        "description"
+      ],
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.",
+      "events": [
+        "onChange",
+        "onOpenChange"
+      ]
     },
     "CursorPagination": {
       "props": {
@@ -7498,16 +7720,16 @@
                 "description": "Show groups that have no rows."
               },
               "ordering": {
-                "$ref": "#/definitions/shared22"
-              },
-              "properties": {
                 "$ref": "#/definitions/shared23"
               },
-              "options": {
+              "properties": {
                 "$ref": "#/definitions/shared24"
               },
-              "settings": {
+              "options": {
                 "$ref": "#/definitions/shared25"
+              },
+              "settings": {
+                "$ref": "#/definitions/shared26"
               }
             },
             "required": [
@@ -7532,16 +7754,16 @@
                 "description": "Show groups that have no rows."
               },
               "ordering": {
-                "$ref": "#/definitions/shared22"
-              },
-              "properties": {
                 "$ref": "#/definitions/shared23"
               },
-              "options": {
+              "properties": {
                 "$ref": "#/definitions/shared24"
               },
-              "settings": {
+              "options": {
                 "$ref": "#/definitions/shared25"
+              },
+              "settings": {
+                "$ref": "#/definitions/shared26"
               }
             },
             "required": [
@@ -7730,7 +7952,24 @@
             ],
             "additionalProperties": false
           },
-          "shared16": {
+          "shared15": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "flag"
+              },
+              "country": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "country"
+            ],
+            "additionalProperties": false
+          },
+          "shared17": {
             "type": "string",
             "enum": [
               "none",
@@ -7740,7 +7979,7 @@
               "urgent"
             ]
           },
-          "shared15": {
+          "shared16": {
             "type": "object",
             "properties": {
               "kind": {
@@ -7748,7 +7987,7 @@
                 "const": "priority"
               },
               "level": {
-                "$ref": "#/definitions/shared16"
+                "$ref": "#/definitions/shared17"
               }
             },
             "required": [
@@ -7773,23 +8012,26 @@
               },
               {
                 "$ref": "#/definitions/shared15"
+              },
+              {
+                "$ref": "#/definitions/shared16"
               }
             ],
             "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
           },
-          "shared17": {
+          "shared18": {
             "type": "string",
             "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
           },
-          "shared18": {
+          "shared19": {
             "type": "boolean",
             "description": "Disable interaction with the option; use it when the action is unavailable."
           },
-          "shared19": {
+          "shared20": {
             "type": "string",
             "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
           },
-          "shared20": {
+          "shared21": {
             "type": "string",
             "enum": [
               "default",
@@ -7797,7 +8039,7 @@
             ],
             "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
           },
-          "shared21": {
+          "shared22": {
             "type": "array",
             "items": {
               "type": "string"
@@ -7826,19 +8068,19 @@
                 "$ref": "#/definitions/shared7"
               },
               "shortcut": {
-                "$ref": "#/definitions/shared17"
-              },
-              "isDisabled": {
                 "$ref": "#/definitions/shared18"
               },
-              "disabledReason": {
+              "isDisabled": {
                 "$ref": "#/definitions/shared19"
               },
-              "tone": {
+              "disabledReason": {
                 "$ref": "#/definitions/shared20"
               },
-              "keywords": {
+              "tone": {
                 "$ref": "#/definitions/shared21"
+              },
+              "keywords": {
+                "$ref": "#/definitions/shared22"
               }
             },
             "required": [
@@ -7847,7 +8089,7 @@
             ],
             "additionalProperties": false
           },
-          "shared22": {
+          "shared23": {
             "type": "object",
             "properties": {
               "field": {
@@ -7868,21 +8110,21 @@
             "additionalProperties": false,
             "description": "Sort field (from `orderings`) and direction."
           },
-          "shared23": {
+          "shared24": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Property ids shown on each row / card, in display order."
           },
-          "shared24": {
+          "shared25": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Ids of the view options (`toggles`) that are on, e.g. \"archived\"."
           },
-          "shared25": {
+          "shared26": {
             "type": "object",
             "properties": {},
             "additionalProperties": {
@@ -11888,6 +12130,23 @@
                             "properties": {
                               "kind": {
                                 "type": "string",
+                                "const": "flag"
+                              },
+                              "country": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "country"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
                                 "const": "priority"
                               },
                               "level": {
@@ -12254,6 +12513,23 @@
                             "properties": {
                               "kind": {
                                 "type": "string",
+                                "const": "flag"
+                              },
+                              "country": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "country"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
                                 "const": "priority"
                               },
                               "level": {
@@ -12612,6 +12888,23 @@
                             "required": [
                               "kind",
                               "color"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "flag"
+                              },
+                              "country": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "country"
                             ],
                             "additionalProperties": false
                           },
@@ -14568,6 +14861,23 @@
                 "properties": {
                   "kind": {
                     "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
                     "const": "priority"
                   },
                   "level": {
@@ -15219,6 +15529,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -17043,6 +17370,23 @@
                 "properties": {
                   "kind": {
                     "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
                     "const": "priority"
                   },
                   "level": {
@@ -17254,6 +17598,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -17508,6 +17869,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -19295,7 +19673,7 @@
           "selectionMode": {
             "anyOf": [
               {
-                "$ref": "#/definitions/shared20"
+                "$ref": "#/definitions/shared21"
               },
               {
                 "type": "string",
@@ -19307,10 +19685,10 @@
           "value": {
             "anyOf": [
               {
-                "$ref": "#/definitions/shared21"
+                "$ref": "#/definitions/shared22"
               },
               {
-                "$ref": "#/definitions/shared22"
+                "$ref": "#/definitions/shared23"
               }
             ]
           }
@@ -19326,10 +19704,10 @@
             "type": "object",
             "properties": {
               "selectionMode": {
-                "$ref": "#/definitions/shared20"
+                "$ref": "#/definitions/shared21"
               },
               "value": {
-                "$ref": "#/definitions/shared21"
+                "$ref": "#/definitions/shared22"
               }
             },
             "required": [
@@ -19347,7 +19725,7 @@
                 "const": "multiple"
               },
               "value": {
-                "$ref": "#/definitions/shared22"
+                "$ref": "#/definitions/shared23"
               }
             },
             "required": [
@@ -19526,6 +19904,23 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "flag"
+              },
+              "country": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "country"
+            ],
+            "additionalProperties": false
+          },
+          "shared15": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "priority"
               },
               "level": {
@@ -19561,23 +19956,26 @@
               },
               {
                 "$ref": "#/definitions/shared14"
+              },
+              {
+                "$ref": "#/definitions/shared15"
               }
             ],
             "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
           },
-          "shared15": {
+          "shared16": {
             "type": "string",
             "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
           },
-          "shared16": {
+          "shared17": {
             "type": "boolean",
             "description": "Disable interaction with the option; use it when the action is unavailable."
           },
-          "shared17": {
+          "shared18": {
             "type": "string",
             "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
           },
-          "shared18": {
+          "shared19": {
             "type": "string",
             "enum": [
               "default",
@@ -19585,7 +19983,7 @@
             ],
             "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
           },
-          "shared19": {
+          "shared20": {
             "type": "array",
             "items": {
               "type": "string"
@@ -19611,19 +20009,19 @@
                 "$ref": "#/definitions/shared6"
               },
               "shortcut": {
-                "$ref": "#/definitions/shared15"
-              },
-              "isDisabled": {
                 "$ref": "#/definitions/shared16"
               },
-              "disabledReason": {
+              "isDisabled": {
                 "$ref": "#/definitions/shared17"
               },
-              "tone": {
+              "disabledReason": {
                 "$ref": "#/definitions/shared18"
               },
-              "keywords": {
+              "tone": {
                 "$ref": "#/definitions/shared19"
+              },
+              "keywords": {
+                "$ref": "#/definitions/shared20"
               }
             },
             "required": [
@@ -19632,13 +20030,13 @@
             ],
             "additionalProperties": false
           },
-          "shared20": {
+          "shared21": {
             "type": "string",
             "const": "single",
             "description": "single picks one value; multiple toggles values and keeps the popover open.",
             "default": "single"
           },
-          "shared21": {
+          "shared22": {
             "anyOf": [
               {
                 "type": "string"
@@ -19649,7 +20047,7 @@
             ],
             "description": "Selected id or null in single mode; string[] in multiple mode."
           },
-          "shared22": {
+          "shared23": {
             "type": "array",
             "items": {
               "type": "string"
@@ -19886,6 +20284,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -23428,6 +23843,23 @@
                       "properties": {
                         "kind": {
                           "type": "string",
+                          "const": "flag"
+                        },
+                        "country": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "country"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
                           "const": "priority"
                         },
                         "level": {
@@ -23644,19 +24076,19 @@
                             "$ref": "#/definitions/shared5"
                           },
                           "shortcut": {
-                            "$ref": "#/definitions/shared14"
-                          },
-                          "isDisabled": {
                             "$ref": "#/definitions/shared15"
                           },
-                          "disabledReason": {
+                          "isDisabled": {
                             "$ref": "#/definitions/shared16"
                           },
-                          "tone": {
+                          "disabledReason": {
                             "$ref": "#/definitions/shared17"
                           },
-                          "keywords": {
+                          "tone": {
                             "$ref": "#/definitions/shared18"
+                          },
+                          "keywords": {
+                            "$ref": "#/definitions/shared19"
                           }
                         },
                         "required": [
@@ -23922,6 +24354,23 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "flag"
+              },
+              "country": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "country"
+            ],
+            "additionalProperties": false
+          },
+          "shared14": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "priority"
               },
               "level": {
@@ -23957,23 +24406,26 @@
               },
               {
                 "$ref": "#/definitions/shared13"
+              },
+              {
+                "$ref": "#/definitions/shared14"
               }
             ],
             "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
           },
-          "shared14": {
+          "shared15": {
             "type": "string",
             "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
           },
-          "shared15": {
+          "shared16": {
             "type": "boolean",
             "description": "Disable interaction with the option; use it when the action is unavailable."
           },
-          "shared16": {
+          "shared17": {
             "type": "string",
             "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
           },
-          "shared17": {
+          "shared18": {
             "type": "string",
             "enum": [
               "default",
@@ -23981,7 +24433,7 @@
             ],
             "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
           },
-          "shared18": {
+          "shared19": {
             "type": "array",
             "items": {
               "type": "string"
@@ -24004,19 +24456,19 @@
                 "$ref": "#/definitions/shared5"
               },
               "shortcut": {
-                "$ref": "#/definitions/shared14"
-              },
-              "isDisabled": {
                 "$ref": "#/definitions/shared15"
               },
-              "disabledReason": {
+              "isDisabled": {
                 "$ref": "#/definitions/shared16"
               },
-              "tone": {
+              "disabledReason": {
                 "$ref": "#/definitions/shared17"
               },
-              "keywords": {
+              "tone": {
                 "$ref": "#/definitions/shared18"
+              },
+              "keywords": {
+                "$ref": "#/definitions/shared19"
               },
               "id": {
                 "anyOf": [
@@ -24203,6 +24655,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -25467,6 +25936,23 @@
                       "properties": {
                         "kind": {
                           "type": "string",
+                          "const": "flag"
+                        },
+                        "country": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "country"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
                           "const": "priority"
                         },
                         "level": {
@@ -26420,6 +26906,23 @@
                 "properties": {
                   "kind": {
                     "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
                     "const": "priority"
                   },
                   "level": {
@@ -26828,6 +27331,23 @@
                           "required": [
                             "kind",
                             "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "flag"
+                            },
+                            "country": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "country"
                           ],
                           "additionalProperties": false
                         },
@@ -28415,6 +28935,23 @@
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },
@@ -32029,6 +32566,24 @@
       }
     },
     {
+      "id": "callout/title-only-even-padding",
+      "description": "A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.",
+      "spec": {
+        "kitVersion": "0.19.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Callout",
+            "props": {
+              "tone": "info",
+              "title": "We plan this shipment with the carrier."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "card/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
@@ -34601,6 +35156,55 @@
             "type": "CountChip",
             "props": {
               "count": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "country-flag/sizes",
+      "description": "16, 20 and 24 px wide; the height follows the 3:2 ratio.",
+      "spec": {
+        "kitVersion": "0.19.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "CountryFlag",
+            "props": {
+              "country": "NL",
+              "size": "md"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "country-select/restricted-list-with-preferred-countries",
+      "description": "Only the shipping countries are listed, in the given order; `preferredCountries` pins a group above the rest.",
+      "spec": {
+        "kitVersion": "0.19.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "CountrySelect",
+            "props": {
+              "label": "Ship to",
+              "countries": [
+                "NL",
+                "BE",
+                "DE",
+                "FR",
+                "GB",
+                "CH",
+                "NO",
+                "US"
+              ],
+              "preferredCountries": [
+                "NL",
+                "BE"
+              ]
             }
           }
         }

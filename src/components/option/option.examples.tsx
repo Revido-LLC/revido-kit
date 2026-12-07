@@ -30,6 +30,10 @@ const MATRIX: { label: string; options: Option[]; initial?: string }[] = [
     { id: "primary", label: "Cobalt", leading: { kind: "color", color: "var(--primary)" } },
     { id: "success", label: "Emerald", leading: { kind: "color", color: "var(--success)" } },
   ] },
+  { label: "Flag", options: [
+    { id: "nl", label: "Netherlands", leading: { kind: "flag", country: "NL" } },
+    { id: "be", label: "Belgium", leading: { kind: "flag", country: "BE" } },
+  ] },
   { label: "Priority", options: PRIORITIES, initial: "high" },
 ];
 
@@ -76,12 +80,13 @@ function PresetsDemo() {
   </div>;
 }
 
-const KINDS = ["icon", "status", "avatar", "color", "priority"] as const;
+const KINDS = ["icon", "status", "avatar", "color", "flag", "priority"] as const;
 const LEADING: Record<(typeof KINDS)[number], OptionLeading> = {
   icon: { kind: "icon", icon: <FolderKanban /> },
   status: statusOption("active", "In progress", "in-progress").leading!,
   avatar: { kind: "avatar", name: "Ana Costa" },
   color: { kind: "color", color: "var(--primary)" },
+  flag: { kind: "flag", country: "NL" },
   priority: { kind: "priority", level: "high" },
 };
 
@@ -127,7 +132,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Leading kinds across controls",
-      description: "Icon, status, avatar, color and priority share the same leading box in each control. Changing a row updates all four values.",
+      description: "Icon, status, avatar, color, flag and priority share the same leading box in each control. Changing a row updates all four values.",
       render: () => <LeadingMatrix />,
       code: `const statuses = [statusOption("todo", "Not started", "todo"), statusOption("active", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 <Select label="Status" items={statuses} selectedKey={status} onSelectionChange={setStatus} />

@@ -9,7 +9,7 @@ test('the address preview uses the edge country and opens flagged choices on foc
   await country.focus();
   const france = page.getByRole('option', {name:'France',exact:true});
   await expect(france).toBeVisible();
-  await expect(france).toContainText('🇫🇷');
+  await expect(france.locator('[data-slot=country-flag]')).toHaveAttribute('data-country','FR');
   await france.click();
   await expect(country).toHaveValue('France');
   await expect(preview.locator('[data-slot="address-fields"]')).toHaveAttribute('data-country','FR');

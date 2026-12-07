@@ -213,19 +213,19 @@ Usage fragment · Supply the application values shown below.
                       "$ref": "#/definitions/shared5"
                     },
                     "shortcut": {
-                      "$ref": "#/definitions/shared14"
-                    },
-                    "isDisabled": {
                       "$ref": "#/definitions/shared15"
                     },
-                    "disabledReason": {
+                    "isDisabled": {
                       "$ref": "#/definitions/shared16"
                     },
-                    "tone": {
+                    "disabledReason": {
                       "$ref": "#/definitions/shared17"
                     },
-                    "keywords": {
+                    "tone": {
                       "$ref": "#/definitions/shared18"
+                    },
+                    "keywords": {
+                      "$ref": "#/definitions/shared19"
                     }
                   },
                   "required": [
@@ -525,6 +525,23 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "kind": {
           "type": "string",
+          "const": "flag"
+        },
+        "country": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "country"
+      ],
+      "additionalProperties": false
+    },
+    "shared14": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
           "const": "priority"
         },
         "level": {
@@ -560,23 +577,26 @@ Usage fragment · Supply the application values shown below.
         },
         {
           "$ref": "#/definitions/shared13"
+        },
+        {
+          "$ref": "#/definitions/shared14"
         }
       ],
       "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
     },
-    "shared14": {
+    "shared15": {
       "type": "string",
       "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
     },
-    "shared15": {
+    "shared16": {
       "type": "boolean",
       "description": "Disable interaction with the option; use it when the action is unavailable."
     },
-    "shared16": {
+    "shared17": {
       "type": "string",
       "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
     },
-    "shared17": {
+    "shared18": {
       "type": "string",
       "enum": [
         "default",
@@ -584,7 +604,7 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
     },
-    "shared18": {
+    "shared19": {
       "type": "array",
       "items": {
         "type": "string"
@@ -607,19 +627,19 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared5"
         },
         "shortcut": {
-          "$ref": "#/definitions/shared14"
-        },
-        "isDisabled": {
           "$ref": "#/definitions/shared15"
         },
-        "disabledReason": {
+        "isDisabled": {
           "$ref": "#/definitions/shared16"
         },
-        "tone": {
+        "disabledReason": {
           "$ref": "#/definitions/shared17"
         },
-        "keywords": {
+        "tone": {
           "$ref": "#/definitions/shared18"
+        },
+        "keywords": {
+          "$ref": "#/definitions/shared19"
         },
         "id": {
           "anyOf": [

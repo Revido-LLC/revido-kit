@@ -44,7 +44,7 @@ One choice or action. Its visual meaning is independent of the control.
 
 ### Leading kinds across controls
 
-Icon, status, avatar, color and priority share the same leading box in each control. Changing a row updates all four values.
+Icon, status, avatar, color, flag and priority share the same leading box in each control. Changing a row updates all four values.
 
 Usage fragment · Supply the application values shown below.
 
@@ -298,6 +298,23 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "kind": {
               "type": "string",
+              "const": "flag"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
               "const": "priority"
             },
             "level": {
@@ -358,4 +375,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option/leading-kinds-across-controls` — Icon, status, avatar, color and priority share the same leading box in each control. Changing a row updates all four values. (documented: Public data model has no runtime component to compose.)
+- `option/leading-kinds-across-controls` — Icon, status, avatar, color, flag and priority share the same leading box in each control. Changing a row updates all four values. (documented: Public data model has no runtime component to compose.)

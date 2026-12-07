@@ -384,6 +384,18 @@
         "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
       },
       {
+        "name": "country-flag",
+        "type": "registry:ui",
+        "title": "CountryFlag",
+        "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label."
+      },
+      {
+        "name": "country-select",
+        "type": "registry:ui",
+        "title": "CountrySelect",
+        "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
+      },
+      {
         "name": "cursor-pagination",
         "type": "registry:ui",
         "title": "CursorPagination",
@@ -3413,6 +3425,63 @@
         "status": "stable",
         "docs": "/design/components/count-chip",
         "import": "import { CountChip } from \"@revido/kit\";"
+      }
+    },
+    "country-flag": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "country-flag",
+      "type": "registry:ui",
+      "title": "CountryFlag",
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "country-select",
+        "address-fields",
+        "phone-field"
+      ],
+      "files": [
+        {
+          "path": "components/country-flag.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/country-flag\nimport { CountryFlag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CountryFlag country=\"NL\" size=\"md\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/country-flag",
+        "import": "import { CountryFlag } from \"@revido/kit\";"
+      }
+    },
+    "country-select": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "country-select",
+      "type": "registry:ui",
+      "title": "CountrySelect",
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "country-flag",
+        "combo-box",
+        "address-fields",
+        "phone-field"
+      ],
+      "files": [
+        {
+          "path": "components/country-select.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/country-select\nimport { CountrySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [country, setCountry] = useState<string | null>(\"NL\");\n    <CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/country-select",
+        "import": "import { CountrySelect } from \"@revido/kit\";"
       }
     },
     "cursor-pagination": {

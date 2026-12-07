@@ -20,7 +20,7 @@ describe("Option examples", () => {
   it("renders every leading kind consistently in four closed controls", () => {
     render(examples.find(({ name }) => name === "Leading kinds across controls")!.render());
     const table = screen.getByRole("table", { name: "Option leading consistency" });
-    for (const [label, kind] of [["Icon", "icon"], ["Status", "status"], ["Avatar", "avatar"], ["Color", "color"], ["Priority", "priority"]]) {
+    for (const [label, kind] of [["Icon", "icon"], ["Status", "status"], ["Avatar", "avatar"], ["Color", "color"], ["Flag", "flag"], ["Priority", "priority"]]) {
       const row = within(table).getByRole("rowheader", { name: label }).closest<HTMLElement>('[role="row"]')!;
       const leading = row.querySelectorAll('[data-slot="option-leading"]');
       expect(leading).toHaveLength(4);

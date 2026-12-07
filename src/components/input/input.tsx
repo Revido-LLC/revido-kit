@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
-import { controlInputVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { controlInputVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import type { FieldSize } from "../field/field";
 
 /**
@@ -25,6 +25,8 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   size?: FieldSize | number;
   /** Visual treatment for the input; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
 };
 
 /**
@@ -36,7 +38,7 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
  * Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
  * TextField (label, description and validation wired by React Aria).
  */
-export function Input({ className, type, size = "md", variant = "default", ...props }: InputProps) {
+export function Input({ className, type, size = "md", variant = "default", shape = "control", ...props }: InputProps) {
   const fieldSize: ControlSize = typeof size === "number" ? "md" : size;
   return (
     <input
@@ -44,7 +46,7 @@ export function Input({ className, type, size = "md", variant = "default", ...pr
       size={typeof size === "number" ? size : undefined}
       data-slot="input"
       data-size={fieldSize}
-      className={cn(controlInputVariants({ size: fieldSize, variant }), singleLineStyles, className)}
+      className={cn(controlInputVariants({ size: fieldSize, variant, shape }), singleLineStyles, className)}
       {...props}
     />
   );

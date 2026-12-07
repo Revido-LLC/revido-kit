@@ -13,3 +13,11 @@ it("uses a caller's accessible name and respects disabled state",()=>{
 });
 
 it("does not seed search from a focusable disabled trigger with an explanation",()=>{const typed=vi.fn();render(<CommandTrigger label="Search unavailable" disabled disabledReason="Loading permissions" onSearchText={typed}/>);fireEvent.keyDown(screen.getByRole("button",{name:"Search unavailable"}),{key:"a"});expect(typed).not.toHaveBeenCalled();});
+
+it("keeps the control radius by default and takes Button shape", () => {
+  const { rerender } = render(<CommandTrigger label="Search" />);
+  expect(screen.getByRole("button", { name: "Search" })).toHaveClass("rounded-control");
+  rerender(<CommandTrigger label="Search" shape="pill" />);
+  expect(screen.getByRole("button", { name: "Search" })).toHaveClass("rounded-pill");
+  expect(screen.getByRole("button", { name: "Search" })).not.toHaveClass("rounded-control");
+});

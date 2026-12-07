@@ -126,3 +126,13 @@ describe("MultiComboBox", () => {
     expect(requests[1]!.signal.aborted).toBe(true);
   });
 });
+
+describe("MultiComboBox shape", () => {
+  it("frame and show-options button follow shape", () => {
+    const { container, rerender } = render(<KitProvider motion={false}><MultiComboBox label="Owners" items={[]} /></KitProvider>);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-control");
+    rerender(<KitProvider motion={false}><MultiComboBox label="Owners" items={[]} shape="pill" /></KitProvider>);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+    expect(container.querySelector("[role=group] button:last-of-type")).toHaveClass("rounded-pill");
+  });
+});

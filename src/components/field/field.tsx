@@ -1,6 +1,6 @@
 "use client";
 
-import { controlVariants, type ControlSize } from "../../lib/control-styles";
+import { controlVariants, type ControlShape, type ControlSize } from "../../lib/control-styles";
 import type { ReactNode } from "react";
 import {
   FieldError as AriaFieldError,
@@ -34,10 +34,10 @@ export const fieldStyles = {
 /**
  * The input-like frame shared by text-entry controls (NumberField, SearchField,
  * ComboBox, DateField/DatePicker) and the Select trigger: 32px tall (28 compact),
- * 6px radius, `border-input` on `background-control`, cobalt focus-visible halo.
+ * 6px radius (`shape="pill"` for a fully rounded frame), `border-input` on `background-control`, cobalt focus-visible halo.
  */
-export const fieldControlVariants = ({ size, variant }: { size?: ControlSize; variant?: "default" | "subtle" | "ghost" } = {}) =>
-  `flex w-full items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${controlVariants({ size, variant })}`;
+export const fieldControlVariants = ({ size, variant, shape }: { size?: ControlSize; variant?: "default" | "subtle" | "ghost"; shape?: ControlShape } = {}) =>
+  `flex w-full items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${controlVariants({ size, variant, shape })}`;
 
 /** Classes for the bare `<input>` inside a field frame. */
 export const fieldInputClassName =

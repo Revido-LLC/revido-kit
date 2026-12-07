@@ -416,3 +416,14 @@ describe("DateRangePicker", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 });
+
+describe("DatePicker shape", () => {
+  it("DatePicker and DateRangePicker frames follow shape", () => {
+    const { container, rerender } = render(<DatePicker aria-label="Due" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-control");
+    rerender(<DatePicker aria-label="Due" shape="pill" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+    rerender(<DateRangePicker aria-label="Period" shape="pill" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+  });
+});

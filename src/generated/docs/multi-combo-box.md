@@ -53,6 +53,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `onSelectionChange` | `((keys: string[]) => void)` |  | Receive selection changes from the multi combo box; use it to synchronize controlled state. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected multi combo box input. |
 | `selectedKeys` | `string[]` |  | Controlled selected Keys for the multi combo box; provide it when the application owns this state. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `size` | `ControlSize` | `"md"` | Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
@@ -263,6 +264,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
     },
     "emptyState": {
       "type": "string",

@@ -6041,6 +6041,14 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
@@ -8352,6 +8360,13 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
@@ -9392,6 +9407,14 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
@@ -9616,6 +9639,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Visible label. Omit only when an `aria-label` names the field.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
           "source": "kit"
         },
         {
@@ -14367,6 +14398,14 @@
         }
       ],
       "props": [
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
         {
           "name": "size",
           "type": "ControlSize | number",
@@ -19194,6 +19233,14 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
@@ -19573,6 +19620,14 @@
           "type": "string",
           "required": false,
           "description": "Placeholder shown while empty.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
           "source": "kit"
         },
         {
@@ -27250,6 +27305,11 @@
           "code": "<SearchField aria-label=\"Search\" size=\"compact\" />"
         },
         {
+          "name": "Toolbar with pill fields",
+          "description": "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius. Forms keep the default control radius.",
+          "code": "<div role=\"toolbar\" aria-label=\"Orders toolbar\" className=\"flex items-center gap-2\">\n  <Select shape=\"pill\" aria-label=\"Order scope\" items={scopes} defaultSelectedKey=\"open\" />\n  <SegmentedControl aria-label=\"Owner\" value={tab} onChange={setTab} options={tabs} />\n  <SearchField shape=\"pill\" aria-label=\"Search orders\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</div>"
+        },
+        {
           "name": "With label",
           "description": "Shows with label with SearchField. Use it for filtering a list or table in place.",
           "code": "<SearchField label=\"Find a client\" description=\"Name, email or KvK number.\" />"
@@ -27296,6 +27356,14 @@
           "type": "string",
           "required": false,
           "description": "Hint shown before a value is entered; use it to suggest the expected search field input.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
           "source": "kit"
         },
         {
@@ -27785,6 +27853,14 @@
           "required": false,
           "description": "The selected option id (controlled). `null` = nothing selected.",
           "deprecated": "yes",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
           "source": "kit"
         },
         {
@@ -32908,6 +32984,14 @@
           "type": "string",
           "required": false,
           "description": "Hint shown before a value is entered; use it to suggest the expected text field input.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
           "source": "kit"
         },
         {

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, SidebarTrigger, useSidebar } from "@revido/kit";`
+- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarAccount, SidebarAction, SidebarSection, SidebarToggle, SidebarTrigger, useSidebar } from "@revido/kit";`
 - Live docs: /design/components/sidebar
 
 App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon
@@ -102,6 +102,36 @@ Usage fragment · Supply the application values shown below.
 <SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
   <Link href="/projects">Projects</Link>
 </SidebarItem>
+```
+
+### Primary action
+
+The app's one main action above the first group: a full-width primary button, an icon button in the rail.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SidebarContent>
+  <SidebarAction href="/book" icon={<Plus />}>New shipment</SidebarAction>
+  <SidebarGroup label="Shipping">…</SidebarGroup>
+</SidebarContent>
+```
+
+### Account menu
+
+The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SidebarFooter>
+  <SidebarAccount
+    name="Ada Lovelace"
+    description="Acme Logistics"
+    aria-label="Account menu for Ada Lovelace"
+    menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
+  />
+</SidebarFooter>
 ```
 
 ### Rev current, pinned, disabled and empty

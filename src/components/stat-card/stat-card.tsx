@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, HTMLAttributes, ReactNode, Ref } from "react";
+import { createContext, useContext, type ComponentType, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { buttonVariants } from "../button/button";
@@ -17,15 +17,24 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
   /**
    * Optional drill-down control pinned to the bottom of the card — typically a
    * `StatCardAction` (“View invoices”). Cards in a grid stretch to equal height
-   * so every action sits on the same baseline. For a whole-card open target,
-   * use `Card variant="interactive"`.
+   * so every action sits on the same baseline. Set `pressable` to make the
+   * whole card open the action.
    */
   action?: ReactNode;
   /** Optional leading icon next to the label. */
   icon?: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   /** Extra classes on the value (e.g. `text-success`). */
   valueClassName?: string;
+  /**
+   * The whole card presses its `StatCardAction`: a press anywhere on the card goes where the
+   * action goes, and the card shows a hover border. It stays one link for keyboards and screen
+   * readers (the action's), so there is no second tab stop. Needs an `action`.
+   */
+  pressable?: boolean;
 }
+
+/** True inside a `pressable` StatCard: the action stretches over the card. */
+const StatCardPressable = createContext(false);
 
 export interface StatCardActionProps {
   /** Content rendered inside the stat card action; provide it when composing its body or slots. */
@@ -54,10 +63,18 @@ export function StatCardAction({
   "aria-label": ariaLabel,
   isDisabled,
 }: StatCardActionProps) {
+  const pressable = useContext(StatCardPressable);
   const classes = cn(
     buttonVariants({ variant: "ghost", size: "xs" }),
-    // Align the action text with the metric; cobalt signals “opens something”.
-    "ps-0 text-primary-text hover:text-primary-text",
+    // Align the action text with the metric. Hierarchy is number, then label, then this action,
+    // so the action is the quietest text of the card: tertiary and underlined (the underline
+    // says it is a link) until hover or press, when it turns cobalt. No pill on hover: with
+    // the text flush to the metric, a pill would start at the letters.
+    "px-0 text-foreground-tertiary underline hover:bg-transparent hover:text-primary-text pressed:bg-transparent pressed:text-primary-text",
+    pressable &&
+      // position-exception: the action's hit area covers a pressable card (stretched link).
+      "static after:absolute after:inset-0 after:rounded-card",
+    pressable && "group-hover/stat-card:text-primary-text",
     className,
   );
 
@@ -93,7 +110,10 @@ export function StatCardAction({
  * A single labelled metric on a Card surface — pipeline totals, forecast,
  * overdue counts. Use in a `PageSummary` row or a metrics strip. Footer
  * actions go in `action` via `StatCardAction` and pin to the bottom so a grid
- * of cards lines up; for a pressable whole card use `Card variant="interactive"`.
+ * of cards lines up. With `pressable` the whole card goes where its action goes.
+ *
+ * Hierarchy: the value is primary, the label is secondary text, and the action is quieter than
+ * the label (tertiary, underlined; cobalt on hover or press).
  */
 export function StatCard({
   label,
@@ -102,22 +122,27 @@ export function StatCard({
   action,
   icon: Icon,
   valueClassName,
+  pressable = false,
   className,
   ref,
   ...props
 }: StatCardProps) {
+  const isPressable = pressable && action != null;
   return (
     <Card
       ref={ref}
       data-slot="stat-card"
-      className={cn("flex min-w-0 flex-col gap-1 p-4", className)}
+      data-pressable={isPressable || undefined}
+      variant={isPressable ? "interactive" : "default"}
+      // position-exception: a pressable card anchors its stretched action link.
+      className={cn("flex min-w-0 flex-col gap-1 p-4", isPressable && "group/stat-card relative cursor-pointer", className)}
       {...props}
     >
-      <p className="flex items-center gap-1.5 text-xs text-foreground-tertiary">
-        {Icon ? <Icon aria-hidden className="size-(--size-step-3-5)" /> : null}
+      <p className="flex items-center gap-1.5 text-sm font-medium text-foreground-secondary">
+        {Icon ? <Icon aria-hidden className="size-(--size-step-4)" /> : null}
         {label}
       </p>
-      <p className={cn("break-words text-xl font-semibold tabular-nums text-foreground", valueClassName)}>
+      <p className={cn("break-words text-2xl font-semibold tabular-nums text-foreground", valueClassName)}>
         {value}
       </p>
       {detail != null ? (
@@ -127,7 +152,7 @@ export function StatCard({
       ) : null}
       {action != null ? (
         <div data-slot="stat-card-action-row" className="flex grow items-end pt-2">
-          {action}
+          <StatCardPressable.Provider value={isPressable}>{action}</StatCardPressable.Provider>
         </div>
       ) : null}
     </Card>

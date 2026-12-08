@@ -18,7 +18,7 @@
     {
       "path": "components/stat-card-action.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      label=\"Receivables\"\n      value=\"$73.5k\"\n      detail=\"12 open\"\n      action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      pressable\n      label=\"Orders to process\"\n      value=\"13\"\n      action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n    />\n  );\n}\n"
     }
   ],
   "meta": {

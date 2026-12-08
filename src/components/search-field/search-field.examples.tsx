@@ -2,7 +2,28 @@
 
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
+import { useState } from "react";
+import { FilterButton, type FilterValue } from "../filter-bar/filter-bar";
+import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
+import { SegmentedControl } from "../segmented-control/segmented-control";
+import { Select } from "../select/select";
 import { SearchField } from "./search-field";
+
+const TOOLBAR_SCOPES = [{ id: "open", label: "All open orders" }, { id: "late", label: "Late orders" }];
+const TOOLBAR_TABS = [{ value: "all", label: "All" }, { value: "mine", label: "Mine" }] as const;
+
+function PillToolbar() {
+  const [tab, setTab] = useState<"all" | "mine">("all");
+  const [filters, setFilters] = useState<FilterValue>({});
+  return (
+    <div role="toolbar" aria-label="Orders toolbar" className="flex flex-wrap items-center gap-2">
+      <Select shape="pill" aria-label="Order scope" className="w-(--size-step-56)" items={TOOLBAR_SCOPES} defaultSelectedKey="open" />
+      <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={TOOLBAR_TABS} />
+      <SearchField shape="pill" aria-label="Search orders" placeholder="Search orders" className="w-(--size-step-56)" />
+      <FilterButton size="md" fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
+    </div>
+  );
+}
 
 const SIZES = ["md", "compact"] as const;
 
@@ -41,6 +62,17 @@ export const { meta, examples } = defineExamples(
           renderCell={(size) => <SearchField className="w-(--size-step-64)" aria-label={`Search ${size}`} size={size} />} />
       ),
       code: `<SearchField aria-label="Search" size="compact" />`,
+    },
+    {
+      name: "Toolbar with pill fields",
+      description: "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.",
+      render: () => <PillToolbar />,
+      code: `<div role="toolbar" aria-label="Orders toolbar" className="flex items-center gap-2">
+  <Select shape="pill" aria-label="Order scope" items={scopes} defaultSelectedKey="open" />
+  <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={tabs} />
+  <SearchField shape="pill" aria-label="Search orders" />
+  <FilterButton size="md" fields={fields} value={filters} onChange={setFilters} />
+</div>`,
     },
     {
       name: "With label",

@@ -275,6 +275,23 @@ Usage fragment · Supply the application values shown below.
                     "properties": {
                       "kind": {
                         "type": "string",
+                        "const": "flag"
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "country"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
                         "const": "priority"
                       },
                       "level": {

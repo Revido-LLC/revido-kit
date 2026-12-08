@@ -130,6 +130,7 @@ export const RESTYLE_HINTS = [
   { component: "Card", match: /^p-6$/, hint: 'padding="lg"' },
   { component: "Label", match: /^text-(?:muted-foreground|foreground-tertiary)$/, hint: 'tone="muted"' },
   { component: "Label", match: /^text-body$/, hint: 'size="md"' },
+  { component: "PageBar", match: /^text-(?:lg|xl|2xl)$/, hint: 'titleSize="large"' },
   { component: "Button", match: /^text-muted-foreground$/, hint: 'variant="quiet"' },
   { component: "Button", match: /^h-6$/, hint: 'size="xs" (or "icon-xs")' },
   { component: "Button", match: /^h-7$/, hint: 'size="sm" (or "icon-sm")' },

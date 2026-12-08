@@ -454,7 +454,7 @@ Usage fragment · Supply the application values shown below.
       "default": false
     },
     "readOnlyReason": {
-      "$ref": "#/definitions/shared8"
+      "$ref": "#/definitions/shared9"
     },
     "isDisabled": {
       "type": "boolean",
@@ -462,7 +462,7 @@ Usage fragment · Supply the application values shown below.
       "default": false
     },
     "disabledReason": {
-      "$ref": "#/definitions/shared8"
+      "$ref": "#/definitions/shared9"
     },
     "columnVisibility": {
       "type": "object",
@@ -576,6 +576,21 @@ Usage fragment · Supply the application values shown below.
         }
       ]
     },
+    "shared8": {
+      "type": "string",
+      "enum": [
+        "category-1",
+        "category-2",
+        "category-3",
+        "category-4",
+        "danger",
+        "info",
+        "neutral",
+        "primary",
+        "success",
+        "warning"
+      ]
+    },
     "shared7": {
       "type": "object",
       "properties": {
@@ -586,15 +601,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         "tone": {
-          "type": "string",
-          "enum": [
-            "danger",
-            "info",
-            "neutral",
-            "primary",
-            "success",
-            "warning"
-          ]
+          "$ref": "#/definitions/shared8"
         },
         "description": {
           "type": "string"
@@ -676,7 +683,7 @@ Usage fragment · Supply the application values shown below.
       ],
       "additionalProperties": false
     },
-    "shared8": {
+    "shared9": {
       "type": "string",
       "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
     }

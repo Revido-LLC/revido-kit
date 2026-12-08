@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation';
 import {WorkflowDemo} from '../../../features/examples/workflow-demo';
 import {workflowExamples} from '../../../features/examples/workflow-examples';
 import {kitStarterUrl} from '../../../features/home/agent-start';
+import {pageMetadata} from '../../../features/seo/metadata';
 import styles from '../examples.module.css';
 
 type WorkflowPageProps = {params: Promise<{workflow: string}>};
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({params}: WorkflowPageProps) {
   const {workflow} = await params;
   const example = workflowExamples.find(item => item.slug === workflow);
-  return example ? {title: `${example.title} · Revido Kit`, description: example.description} : {};
+  return example ? pageMetadata({path: `/examples/${example.slug}`, title: `${example.title} — working React example`, description: `${example.description} A working workflow built with Revido Kit components and sample data.`}) : {};
 }
 
 export default async function WorkflowPage({params}: WorkflowPageProps) {

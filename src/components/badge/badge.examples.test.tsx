@@ -28,6 +28,15 @@ describe("Badge examples", () => {
     expect(within(sizes).getByText("Small").querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
+  it("shows the four category tones as kinds, with an icon so colour is not the only signal", () => {
+    render(examples.find((example) => example.name === "Category tones")!.render());
+    const matrix = screen.getByRole("table", { name: "Badge category tones" });
+    expect(within(matrix).getAllByRole("cell")).toHaveLength(12);
+    expect(within(matrix).getAllByText("Home delivery")).toHaveLength(3);
+    expect(within(matrix).getAllByText("Home delivery")[0]).toHaveAttribute("data-tone", "category-1");
+    expect(within(matrix).getAllByText("Signature")[0]!.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("aligns both badge sizes with their labels", () => {
     render(examples.find((example) => example.name === "Sizes")!.render());
     const matrix = screen.getByRole("table", { name: "Badge sizes" });

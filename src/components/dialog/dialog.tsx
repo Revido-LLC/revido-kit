@@ -24,7 +24,8 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { ModalPortalProvider } from "../../lib/modal-portal";
 import { Button, type ButtonProps } from "../button/button";
 
 /* ------------------------------------------------------------------------- */
@@ -169,7 +170,7 @@ export function Dialog({
           "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
         )}
       >
-        <ModalPortalContext.Provider value={portalHost}>
+        <ModalPortalProvider panel={portalHost}>
         <DescriptionContext.Provider value={value}>
           <AriaDialog
             role={role}
@@ -186,7 +187,7 @@ export function Dialog({
             {children}
           </AriaDialog>
         </DescriptionContext.Provider>
-        </ModalPortalContext.Provider>
+        </ModalPortalProvider>
       </Modal>
     </ModalOverlay>
   );

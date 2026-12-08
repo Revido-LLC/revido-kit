@@ -39,6 +39,7 @@ picking one record from a known set (use ComboBox) and not for the global
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected search field input. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for toolbars. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the search field; choose the variant that matches its context and emphasis. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
@@ -84,6 +85,21 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SearchField aria-label="Search" size="compact" />
+```
+
+### Toolbar with pill fields
+
+Set shape="pill" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<div role="toolbar" aria-label="Orders toolbar" className="flex items-center gap-2">
+  <Select shape="pill" aria-label="Order scope" items={scopes} defaultSelectedKey="open" />
+  <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={tabs} />
+  <SearchField shape="pill" aria-label="Search orders" />
+  <FilterButton size="md" fields={fields} value={filters} onChange={setFilters} />
+</div>
 ```
 
 ### With label
@@ -171,6 +187,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the search field; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
     },
     "placeholder": {
       "type": "string",

@@ -33,6 +33,8 @@ import * as contextMeterExamples from "../components/context-meter/context-meter
 import * as conversationExamples from "../components/conversation/conversation.examples";
 import * as conversationEmptyExamples from "../components/conversation-empty/conversation-empty.examples";
 import * as countChipExamples from "../components/count-chip/count-chip.examples";
+import * as countryFlagExamples from "../components/country-flag/country-flag.examples";
+import * as countrySelectExamples from "../components/country-select/country-select.examples";
 import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
@@ -209,6 +211,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "conversation-outline-button": subcomponentExamples(conversationExamples.meta, conversationExamples.examples, "ConversationOutlineButton"),
   "conversation-empty": conversationEmptyExamples,
   "count-chip": countChipExamples,
+  "country-flag": countryFlagExamples,
+  "country-select": countrySelectExamples,
   "data-grid": dataGridExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
@@ -372,6 +376,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "sidebar-footer": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarFooter"),
   "sidebar-group": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarGroup"),
   "sidebar-item": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarItem"),
+  "sidebar-account": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarAccount"),
+  "sidebar-action": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarAction"),
   "sidebar-section": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarSection"),
   "sidebar-toggle": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarToggle"),
   "sidebar-trigger": subcomponentExamples(sidebarExamples.meta, sidebarExamples.examples, "SidebarTrigger"),

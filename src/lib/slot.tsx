@@ -10,6 +10,7 @@ import {
   type Ref,
 } from "react";
 import { mergeProps } from "react-aria/mergeProps";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { cn } from "./cn";
 
 /**
@@ -20,7 +21,7 @@ import { cn } from "./cn";
 export interface SlotProps extends HTMLAttributes<HTMLElement> {
   /** Single element receiving merged props; use it to avoid adding a wrapper around an interactive child. */
   children?: ReactNode;
-  /** Forwarded ref for the child when it does not supply one; use it for focus management. */
+  /** Forwarded ref, merged with the child's own, so a trigger's ref (Tooltip, Radix, focus management) reaches the element. */
   ref?: Ref<HTMLElement>;
 }
 
@@ -35,5 +36,5 @@ export function Slot({
   const childProps = element.props;
   const merged = mergeProps(props, childProps) as Record<string, unknown>;
   merged.className = cn(props.className, childProps.className as string | undefined);
-  return cloneElement(element, { ...merged, ref: (childProps.ref as Ref<HTMLElement>) ?? ref });
+  return cloneElement(element, { ...merged, ref: mergeRefs(ref, childProps.ref as Ref<HTMLElement> | undefined) });
 }

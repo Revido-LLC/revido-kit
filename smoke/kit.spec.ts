@@ -76,7 +76,7 @@ test("the packed Kit exposes working component examples and shared controls", as
   await country.scrollIntoViewIfNeeded();
   await country.focus();
   const france = page.getByRole("option", {name: "France"});
-  await expect(france).toContainText("🇫🇷");
+  await expect(france.locator("[data-slot=country-flag]")).toHaveAttribute("data-country", "FR");
   await country.fill("France");
   await country.press("ArrowDown");
   await country.press("Enter");
@@ -85,7 +85,7 @@ test("the packed Kit exposes working component examples and shared controls", as
   await expect(demo.getByRole("textbox", {name: "Invoice reference"})).toHaveAccessibleDescription("Shown on the PDF.");
   await expect(demo.locator("[data-slot=date-range-picker]").getByRole("spinbutton")).toHaveCount(6);
   await demo.getByRole("radio", {name: "Month first"}).click();
-  await expect(demo.locator("[data-slot=date-display]")).toHaveText(/Oct.*1.*Oct.*31/);
+  await expect(demo.locator("[data-slot=date-range-picker] [data-slot=date-segments]")).toHaveText(/Oct.*1.*Oct.*31/);
   await demo.getByRole("button", {name: "Edit Delivery plan"}).click();
   await expect(demo.getByRole("textbox", {name: "Name…"})).toHaveCSS("text-align", "center");
   await page.keyboard.press("Enter");
@@ -208,9 +208,9 @@ test("notification count surfaces are opaque and readable in both themes", async
         return { tone: badge.getAttribute("data-tone"), alpha: fill[3], contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05) };
       });
       });
-      return results.length === 6 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
+      return results.length === 10 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
     }).toBe(true);
-    expect(results).toHaveLength(6);
+    expect(results).toHaveLength(10);
     for (const result of results) {
       expect(result.alpha, `${dark ? "dark" : "light"} ${result.tone}`).toBe(255);
       expect(result.contrast, `${dark ? "dark" : "light"} ${result.tone}`).toBeGreaterThanOrEqual(4.5);

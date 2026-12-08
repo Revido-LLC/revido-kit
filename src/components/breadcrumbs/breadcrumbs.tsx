@@ -27,6 +27,9 @@ export interface BreadcrumbItem {
   onAction?: () => void;
 }
 
+/** Type of a breadcrumb trail: `default` is the compact 13px bar text, `large` matches a large page title. */
+export type BreadcrumbsSize = "default" | "large";
+
 export interface BreadcrumbsProps {
   /** Items rendered by the breadcrumbs; provide them when configuring its content. */
   items: BreadcrumbItem[];
@@ -43,6 +46,8 @@ export interface BreadcrumbsProps {
    * item stays a link and a chevron follows the last one.
    */
   endsAtCurrent?: boolean;
+  /** Type of the trail. `large` matches a large page title (PageBar `titleSize="large"`). Default `"default"`. */
+  size?: BreadcrumbsSize;
   className?: string;
 }
 
@@ -69,17 +74,36 @@ function textOf(item: BreadcrumbItem) {
  */
 /** Ghost-pill crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
 const CRUMB = cn(
-  "inline-flex h-(--size-step-6) min-w-0 cursor-pointer items-center truncate rounded-pill px-1.5 text-foreground-tertiary outline-none",
+  "inline-flex min-w-0 cursor-pointer items-center truncate rounded-pill text-foreground-tertiary outline-none",
   "transition-[background-color,color] duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
   "focus-visible:ring-3 focus-visible:ring-ring/35",
   "current:pointer-events-none current:font-medium current:text-foreground",
 );
 
-const SEPARATOR = "size-(--size-step-3-5) shrink-0 text-foreground-quaternary";
+const SEPARATOR = "shrink-0 text-foreground-quaternary";
 
-export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabelMessageOverride, endsAtCurrent = true }: BreadcrumbsProps) {
+/** Everything that changes with `size`, in one place. */
+const SIZES: Record<BreadcrumbsSize, { list: string; crumb: string; separator: string; overflow: string; ellipsis: string }> = {
+  default: {
+    list: "text-body",
+    crumb: "h-(--size-step-6) px-1.5",
+    separator: "size-(--size-step-3-5)",
+    overflow: "size-(--size-step-6)",
+    ellipsis: "size-(--size-step-4)",
+  },
+  large: {
+    list: "text-xl font-semibold",
+    crumb: "h-(--size-step-8) px-2",
+    separator: "size-(--size-step-5)",
+    overflow: "size-(--size-step-8)",
+    ellipsis: "size-(--size-step-5)",
+  },
+};
+
+export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabelMessageOverride, endsAtCurrent = true, size = "default" }: BreadcrumbsProps) {
   const t = useKitMessages();
+  const sizes = SIZES[size];
   const ariaLabel = ariaLabelMessageOverride === undefined ? t("Breadcrumbs") : ariaLabelMessageOverride;
   const currentAction = useContext(BreadcrumbCurrentActionContext);
   const keyed = items.map((item, index) => ({ ...item, id: keyOf(item, index) }));
@@ -95,8 +119,8 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
   const renderEntry = (entry: Entry) =>
     entry.kind === "overflow" ? (
       <MenuTrigger>
-        <AriaButton aria-label={t("Show hidden breadcrumbs")} className={cn(CRUMB, "size-(--size-step-6) shrink-0 justify-center px-0")}>
-          <Ellipsis className="size-(--size-step-4)" />
+        <AriaButton aria-label={t("Show hidden breadcrumbs")} className={cn(CRUMB, sizes.overflow, "shrink-0 justify-center px-0")}>
+          <Ellipsis className={sizes.ellipsis} />
         </AriaButton>
         <Menu items={entry.items}>
           {(item) => (
@@ -113,34 +137,34 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
         // RAC Link supplies role="link" for a missing href. Its render
         // API preserves press/focus handling while announcing an action.
         render={!entry.item.href && entry.item.onAction ? (domProps) => <span {...domProps} role="button" /> : undefined}
-        className={CRUMB}
+        className={cn(CRUMB, sizes.crumb)}
       >
         {entry.item.label}
       </AriaLink>
     );
 
   return (
-    <nav aria-label={ariaLabel} data-slot="breadcrumbs" className={cn("min-w-0", className)}>
+    <nav aria-label={ariaLabel} data-slot="breadcrumbs" data-size={size} className={cn("min-w-0", className)}>
       {endsAtCurrent ? (
-        <AriaBreadcrumbs items={entries} className="flex min-w-0 items-center gap-0.5 text-body">
+        <AriaBreadcrumbs items={entries} className={cn("flex min-w-0 items-center gap-0.5", sizes.list)}>
           {(entry) => (
             <AriaBreadcrumb id={entry.id} className="group flex min-w-0 items-center gap-0.5">
               <span title={entry.kind === "item" ? textOf(entry.item) || undefined : undefined} className="inline-flex min-w-0 items-center gap-0.5">
                 {renderEntry(entry)}
                 {entry === entries.at(-1) ? currentAction : null}
               </span>
-              <ChevronRight aria-hidden className={cn(SEPARATOR, "group-last:hidden")} />
+              <ChevronRight aria-hidden className={cn(SEPARATOR, sizes.separator, "group-last:hidden")} />
             </AriaBreadcrumb>
           )}
         </AriaBreadcrumbs>
       ) : (
         // Ancestors only: no item is the current page, so RAC's last-is-current rule doesn't apply.
-        <ol className="flex min-w-0 items-center gap-0.5 text-body">
+        <ol className={cn("flex min-w-0 items-center gap-0.5", sizes.list)}>
           {entries.map((entry) => (
             <li key={entry.id} className="flex min-w-0 items-center gap-0.5">
               {renderEntry(entry)}
               {entry === entries.at(-1) ? currentAction : null}
-              <ChevronRight aria-hidden className={SEPARATOR} />
+              <ChevronRight aria-hidden className={cn(SEPARATOR, sizes.separator)} />
             </li>
           ))}
         </ol>

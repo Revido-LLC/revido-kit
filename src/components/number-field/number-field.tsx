@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useMemo, type HTMLAttributes, type Ref } from "react";
+import { useMemo, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   Group,
@@ -11,8 +11,9 @@ import {
   useLocale,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, type ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import {
+  FieldAdornment,
   FieldHelp,
   FieldLabel,
   fieldControlVariants,
@@ -22,7 +23,6 @@ import {
   type FieldSize,
 } from "../field/field";
 
-const stepButtonClassName = cn(controlAffordanceVariants(), "pressed:bg-background-active");
 
 export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style">, FieldChromeProps {
   /**
@@ -41,12 +41,18 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   size?: FieldSize;
   /** Visual treatment for the number field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
   /** Show − / + buttons. Off by default; arrow keys and the wheel still step. */
   showStepper?: boolean;
   /** Placeholder shown while empty. */
   placeholder?: string;
   /** Right-align the number (amount columns). */
   align?: "start" | "end";
+  /** Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. */
+  startAdornment?: ReactNode;
+  /** Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. */
+  endAdornment?: ReactNode;
 }
 
 /**
@@ -66,9 +72,12 @@ export function NumberField({
   controlClassName,
   size = "md",
   variant = "default",
+  shape = "control",
   showStepper = false,
   placeholder,
   align = "start",
+  startAdornment,
+  endAdornment,
   label,
   description,
   errorMessage,
@@ -76,6 +85,7 @@ export function NumberField({
   ...props
 }: NumberFieldProps) {
   const { locale } = useLocale();
+  const stepButtonClassName = cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active");
   const keyboard = useMemo(
     () => inputMode ?? defaultInputMode(locale, props.formatOptions, props.minValue),
     [inputMode, locale, props.formatOptions, props.minValue],
@@ -83,12 +93,14 @@ export function NumberField({
   return (
     <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
-      <Group className={cn(fieldControlVariants({ size, variant }), showStepper && "pe-1", controlClassName)}>
+      <Group className={cn(fieldControlVariants({ size, variant, shape }), showStepper && "pe-1", controlClassName)}>
+        {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
         <Input
           placeholder={placeholder}
           inputMode={keyboard}
           className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
         />
+        {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
         {showStepper ? (
           <span className="flex shrink-0 items-center gap-0.5">
             <AriaButton slot="decrement" className={stepButtonClassName}>

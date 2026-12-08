@@ -3,6 +3,10 @@ import { cva } from "class-variance-authority";
 /** The three semantic control heights. `compact` remains an alias for existing consumers. */
 export type ControlSize = "sm" | "md" | "lg" | "compact";
 export type ControlVariant = "default" | "subtle" | "ghost";
+/** Corner radius of a field frame. Same names and meaning as Button's `shape`; `control` (6px) is the default. */
+export type ControlShape = "control" | "pill";
+
+const controlShapes = { control: "rounded-control", pill: "rounded-pill" } as const;
 
 export const controlHeight = {
   sm: "h-control-height-sm",
@@ -22,7 +26,7 @@ export const controlIconSize = {
 } as const;
 
 const common = [
-  "min-w-0 rounded-control border text-foreground",
+  "min-w-0 border text-foreground",
   "transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-standard",
   "outline-none hover:border-border-strong focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35",
   "[&:has(:focus-visible)]:border-ring [&:has(:focus-visible)]:ring-3 [&:has(:focus-visible)]:ring-ring/35",
@@ -47,8 +51,9 @@ export const controlVariants = cva(common, {
       compact: `${controlHeight.sm} px-2 text-xs ${controlIconSize.sm}`,
     },
     variant: surfaces,
+    shape: controlShapes,
   },
-  defaultVariants: { size: "md", variant: "default" },
+  defaultVariants: { size: "md", variant: "default", shape: "control" },
 });
 
 /** Bare text inputs use the same frame with placeholder and selection styling. */
@@ -64,13 +69,15 @@ export const controlInputVariants = cva([
       compact: `${controlHeight.sm} px-2 text-xs`,
     },
     variant: surfaces,
+    shape: controlShapes,
   },
-  defaultVariants: { size: "md", variant: "default" },
+  defaultVariants: { size: "md", variant: "default", shape: "control" },
 });
 
 /** Multiline text uses the same surface and type scale without a fixed single-line height. */
 export const controlMultilineVariants = cva([
   ...common,
+  "rounded-control",
   "w-full placeholder:text-foreground-quaternary selection:bg-primary selection:text-primary-foreground",
 ], {
   variants: {
@@ -86,11 +93,11 @@ export const controlMultilineVariants = cva([
 });
 
 export const controlAffordanceVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-foreground-tertiary outline-none hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
   { variants: { size: {
     sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
     md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",
     lg: "size-(--size-step-6) [&_svg]:size-(--size-step-4)",
     compact: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
-  } }, defaultVariants: { size: "md" } },
+  }, shape: controlShapes }, defaultVariants: { size: "md", shape: "control" } },
 );

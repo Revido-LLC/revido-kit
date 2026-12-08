@@ -32,6 +32,7 @@
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
+| `size` | `BreadcrumbsSize` | `"default"` | Type of the trail. `large` matches a large page title (PageBar `titleSize="large"`). Default `"default"`. |
 
 ## Examples
 
@@ -59,6 +60,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Breadcrumbs items={trail} maxItems={4} />
+```
+
+### Large
+
+`size="large"` sets the whole trail to the page-title size. PageBar passes it for `titleSize="large"`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Breadcrumbs size="large" items={trail} />
 ```
 
 ### In-place parent record
@@ -135,6 +146,15 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "The last item is the current page (default). Pass false when the trail\nholds only ancestors and the page renders its own title (PageBar): every\nitem stays a link and a chevron follows the last one.",
       "default": true
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "default",
+        "large"
+      ],
+      "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+      "default": "default"
     },
     "className": {
       "type": "string",

@@ -153,3 +153,13 @@ describe("Select", () => {
     expect(within(listbox).getByRole("option", { name: "In progress" }).querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
   });
 });
+
+describe("Select shape", () => {
+  it("trigger is control by default and pill on request", () => {
+    const { container, rerender } = render(<Select aria-label="Status" items={STATUSES} />);
+    expect(container.querySelector("[data-slot=select-trigger]")).toHaveClass("rounded-control");
+    rerender(<Select aria-label="Status" items={STATUSES} shape="pill" />);
+    expect(container.querySelector("[data-slot=select-trigger]")).toHaveClass("rounded-pill");
+    expect(container.querySelector("[data-slot=select-trigger]")).not.toHaveClass("rounded-control");
+  });
+});

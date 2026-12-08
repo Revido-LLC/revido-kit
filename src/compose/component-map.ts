@@ -76,6 +76,8 @@ import { ModelPicker } from "../components/model-picker/model-picker";
 import { NumberField } from "../components/number-field/number-field";
 import { OneTimeCodeField } from "../components/one-time-code-field/one-time-code-field";
 import { PhoneField } from "../components/phone-field/phone-field";
+import { CountryFlag } from "../components/country-flag/country-flag";
+import { CountrySelect } from "../components/country-select/country-select";
 import { AddressFields } from "../components/address-fields/address-fields";
 import { ProjectCard } from "../components/project-card/project-card";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
@@ -109,7 +111,7 @@ import { SegmentedControl } from "../components/segmented-control/segmented-cont
 import { Select, SelectItem, SelectSection } from "../components/select/select";
 import { Separator } from "../components/separator/separator";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "../components/sheet/sheet";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
+import { Sidebar, SidebarAccount, SidebarAction, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
 import { Skeleton } from "../components/skeleton/skeleton";
 import { Slider } from "../components/slider/slider";
 import { SortMenu } from "../components/sort-menu/sort-menu";
@@ -164,7 +166,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
-  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, AddressFields, OptionItemContent, OptionLeadingContent, Page,
+  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, CountryFlag, CountrySelect, AddressFields, OptionItemContent, OptionLeadingContent, Page,
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
@@ -175,7 +177,7 @@ export const componentMap: ComponentMap = Object.freeze({
   RecordFooter, RecordPropertyBarEnd, RecordSection, ResizableGroup, ResizableHandle,
   ResizablePanel, SearchField, SegmentedControl, Select, SelectItem,
   SelectSection, Separator, Sheet, SheetBody, SheetClose,
-  SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
+  SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarAccount, SidebarAction,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,

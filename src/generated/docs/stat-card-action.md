@@ -38,7 +38,7 @@ See [StatCard](/design/components/stat-card.md) for the complete composition.
 
 ## Examples
 
-### Aligned footer actions
+### Pressable cards
 
 Shows StatCardAction in the StatCard pattern. Use it when composing that part of StatCard.
 
@@ -46,16 +46,17 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatCard
-  label="Receivables"
-  value="$73.5k"
-  detail="12 open"
-  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
+  pressable
+  label="Orders to process"
+  value="13"
+  action={<StatCardAction href="/orders">Process orders</StatCardAction>}
 />
 ```
 
 ## Tokens
 
 - `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
@@ -130,7 +131,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `stat-card-action/metrics-row#pipeline` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines. (documented: Parent example does not contain StatCardAction.)
+- `stat-card-action/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list. (documented: Prop action is not a literal or binding.)
 
 ## Unsupported props
 

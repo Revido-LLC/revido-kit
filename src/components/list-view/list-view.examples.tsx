@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
 import { StatusLabel } from "../status-icon/status-icon";
 import { ListRow, ListRowGroup, ListView } from "./list-view";
+import { reorderListItems } from "./reorder";
 
 const ITEMS = [
   { id: "1", title: "Wire peek resize cookie", category: "in-progress" as const, assignee: "Rodrigo" },
@@ -44,6 +47,23 @@ function BasicDemo() {
   );
 }
 
+function SortableDemo({ locked = false }: { locked?: boolean }) {
+  const [items, setItems] = useState(ITEMS);
+  return (
+    <ListView
+      aria-label={locked ? "Services (saving)" : "Services"}
+      items={items}
+      selectionMode="none"
+      onReorder={(keys, target, position) => setItems((current) => reorderListItems(current, keys, target, position))}
+      isReorderDisabled={locked}
+      reorderDisabledReason={locked ? "Saving the new order…" : undefined}
+      className="w-full max-w-lg"
+    >
+      {(item) => <ListRow id={item.id} title={item.title} subtitle={item.assignee} />}
+    </ListView>
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
     preview: () => (
@@ -58,6 +78,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Issue / task / lead lists with inline status and assignee.",
       "Keyboard-navigable selectable rows (J/K in the app layer).",
+      "Lists the user puts in order (priority of services, steps) — pass `onReorder`.",
     ],
     whenNotToUse: [
       "Dense multi-column data — use DataTable.",
@@ -67,13 +88,42 @@ export const { meta, examples } = defineExamples(
       "↑ / ↓ — move between rows",
       "Enter / Space — activate the focused row",
       "Shift+↑ / ↓ — extend selection (multi)",
+      "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+      "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+      "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels",
     ],
-    tokens: ["h-row", "background-hover", "background-selected", "radius-control"],
+    tokens: ["h-row", "background-hover", "background-selected", "radius-control", "primary", "size-step-1"],
     related: ["ListRow", "DataTable", "StatusLabel", "Badge", "Peek"],
     subcomponents: ["ListRow", "ListRowGroup"],
     playground: () => <BasicDemo />,
   },
   [
+    {
+      name: "Divided in a card",
+      description: "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
+      render: () => (
+        <Card className="w-full max-w-xl">
+          <CardHeader>
+            <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
+            <CardAction><Button variant="outline" size="sm">All shipments</Button></CardAction>
+          </CardHeader>
+          <ListView aria-label="Recent shipments" divided>
+            <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD · 05160332889641" trailing={<Badge tone="success">Label created</Badge>} />
+            <ListRow id="2" title="Noah Claes" subtitle="Brussels · DHL · 05163494282008" trailing={<Badge tone="success">Label created</Badge>} />
+            <ListRow id="3" title="Sem van Dijk" subtitle="Eindhoven · PostNL · 3SBUZ343103635" trailing={<Badge tone="warning">Needs attention</Badge>} />
+          </ListView>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader>
+    <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
+    <CardAction><Button variant="outline" size="sm" href="/shipments">All shipments</Button></CardAction>
+  </CardHeader>
+  <ListView aria-label="Recent shipments" divided>
+    <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD" href="/shipments/1" />
+  </ListView>
+</Card>`,
+    },
     { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
     {
       name: "With property slots",
@@ -120,6 +170,33 @@ export const { meta, examples } = defineExamples(
 <ListView aria-label="In progress" items={inProgress}>…</ListView>`,
     },
 
+    {
+      name: "Sortable",
+      description: "`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
+      render: () => <SortableDemo />,
+      code: `<ListView
+  aria-label="Services"
+  items={services}
+  selectionMode="none"
+  onReorder={(keys, target, position) => setServices((items) => reorderListItems(items, keys, target, position))}
+>
+  {(item) => <ListRow id={item.id} title={item.title} />}
+</ListView>`,
+    },
+    {
+      name: "Locked while saving",
+      description: "`isReorderDisabled` keeps the handles and buttons visible but disabled; `reorderDisabledReason` tells why.",
+      render: () => <SortableDemo locked />,
+      code: `<ListView
+  aria-label="Services"
+  items={services}
+  onReorder={save}
+  isReorderDisabled={isSaving}
+  reorderDisabledReason="Saving the new order…"
+>
+  {(item) => <ListRow id={item.id} title={item.title} />}
+</ListView>`,
+    },
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>), code: "<ListView aria-label=\"Drafts\"><ListRow id=\"draft\" title=\"Draft proposal\" /></ListView>" },
   ],
 );

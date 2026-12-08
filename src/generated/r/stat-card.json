@@ -18,7 +18,7 @@
     {
       "path": "components/stat-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card\nimport { StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n    <StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card\nimport { StatCard, StatCardAction } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      pressable\n      label=\"Orders to process\"\n      value=\"13\"\n      action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n    />\n  );\n}\n"
     }
   ],
   "meta": {

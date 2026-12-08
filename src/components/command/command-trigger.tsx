@@ -14,8 +14,8 @@ export interface CommandTriggerProps extends Omit<ButtonProps, "children"> {
 }
 /** Visible, keyboard-accessible front door to a command palette. It owns no search data or routing. */
 export function CommandTrigger({ label, shortcut, onSearchText, onKeyDown, className, ...props }: CommandTriggerProps) {
-  return <Button {...props} size={props.size ?? "lg"} variant="outline" data-slot="command-trigger" aria-haspopup="dialog" aria-label={props["aria-label"] ?? label}
-    className={cn("min-w-0 justify-start gap-2 rounded-control border-border-strong px-3 text-foreground-secondary hover:bg-background-hover", surfaceTier.control, className)}
+  return <Button {...props} shape={props.shape ?? "control"} size={props.size ?? "lg"} variant="outline" data-slot="command-trigger" aria-haspopup="dialog" aria-label={props["aria-label"] ?? label}
+    className={cn("min-w-0 justify-start gap-2 border-border-strong px-3 text-foreground-secondary hover:bg-background-hover", surfaceTier.control, className)}
     onKeyDown={event => {
       onKeyDown?.(event);
       if (!props.disabled && !props.loading && props["aria-disabled"] !== true && props["aria-disabled"] !== "true" && !event.defaultPrevented && onSearchText && event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); onSearchText(event.key); }

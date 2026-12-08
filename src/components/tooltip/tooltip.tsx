@@ -9,7 +9,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 
 export interface TooltipProps {
   /** One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. */
@@ -63,7 +63,7 @@ export function Tooltip({
   onOpenChange,
   className,
 }: TooltipProps) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   const keys = shortcut === undefined ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
   const child = isValidElement<{ className?: string }>(children) ? children : <span>{children}</span>;
   return (
@@ -77,7 +77,7 @@ export function Tooltip({
     >
       <TooltipTarget>{child}</TooltipTarget>
       <AriaTooltip
-        UNSTABLE_portalContainer={portalContainer}
+        {...placementProps}
         placement={placement}
         crossOffset={crossOffset}
         offset={6}

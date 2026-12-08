@@ -48,6 +48,7 @@ fill that grows across the button while you hold.
 - [CheckboxIndicator](/design/components/checkbox-indicator.md): Check / dash glyph for a checkbox box — used by DataTable selection slots.
 - [ColorPicker](/design/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
 - [ComboBox](/design/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
+- [CountrySelect](/design/components/country-select.md) [beta]: Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.
 - [DatePicker](/design/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [DateRangePicker](/design/components/date-range-picker.md): Start and end date segments in one field with a range-calendar popover.
 - [EditableTitle](/design/components/editable-title.md): Inline record title — always-on input or click-to-edit for peek headers.
@@ -118,6 +119,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [ConversationOutlineButton](/design/components/conversation-outline-button.md) [beta]: Header control for a floating or docked panel with no outline gutter.
 - [ConversationOutlineMenu](/design/components/conversation-outline-menu.md) [beta]: Your questions as a submenu inside the page's single overflow Menu.
 - [CountChip](/design/components/count-chip.md): Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
+- [CountryFlag](/design/components/country-flag.md) [beta]: A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.
 - [DataGrid](/design/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [DescriptionList](/design/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
@@ -267,6 +269,10 @@ plus **Clear filters**.
 - [Pagination](/design/components/pagination.md): A shared table and list footer with a range, page numbers and container-aware compact navigation.
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 - [Sidebar](/design/components/sidebar.md): App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.
+- [SidebarAccount](/design/components/sidebar-account.md): The account row at the foot of a sidebar: avatar, name (and an optional second line) and an
+up/down chevron, one full-width press target that opens the account menu above it.
+- [SidebarAction](/design/components/sidebar-action.md): The one primary action of an app, at the top of the sidebar's content, above the first
+group: "New shipment", "New invoice".
 - [SidebarContent](/design/components/sidebar-content.md): Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 - [SidebarFooter](/design/components/sidebar-footer.md): Pinned bottom area (settings, account).
 - [SidebarGroup](/design/components/sidebar-group.md): A titled run of items ("Workspace", "Revenue").

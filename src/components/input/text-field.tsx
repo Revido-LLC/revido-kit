@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   FieldError,
+  Group,
   Input as AriaInput,
   Text,
   TextArea as AriaTextArea,
@@ -11,7 +12,8 @@ import {
   type ValidationResult,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlInputVariants, controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { FieldAdornment, fieldControlVariants, fieldInputClassName } from "../field/field";
 import { Label } from "../label/label";
 import { singleLineStyles } from "./input";
 
@@ -32,6 +34,12 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   size?: ControlSize;
   /** Visual treatment for the text field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
+  /** Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. */
+  startAdornment?: ReactNode;
+  /** Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. */
+  endAdornment?: ReactNode;
 }
 
 /**
@@ -51,19 +59,31 @@ export function TextField({
   inputClassName,
   size = "md",
   variant = "default",
+  shape = "control",
+  startAdornment,
+  endAdornment,
   ...props
 }: TextFieldProps) {
+  const adorned = !multiline && (startAdornment != null || endAdornment != null);
   return (
     <AriaTextField data-slot="text-field" className={cn("flex flex-col gap-1.5", className)} {...props}>
+      {({ isInvalid, isDisabled }) => <>
       {label != null && <Label isRequired={props.isRequired}>{label}</Label>}
-      {multiline ? (
+      {adorned ? (
+        // The frame (border, focus ring, invalid state) moves from the input to a Group so the unit sits inside it.
+        <Group data-slot="input-group" isInvalid={isInvalid} isDisabled={isDisabled} className={cn(fieldControlVariants({ size, variant, shape }), "cursor-text")}>
+          {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
+          <AriaInput data-slot="input" placeholder={placeholder} className={cn(fieldInputClassName, inputClassName)} />
+          {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
+        </Group>
+      ) : multiline ? (
         <AriaTextArea
           data-slot="textarea"
           placeholder={placeholder}
           className={cn(controlMultilineVariants({ size, variant }), "min-h-(--size-step-20) py-1.5", inputClassName)}
         />
       ) : (
-        <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant }), singleLineStyles, inputClassName)} />
+        <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant, shape }), singleLineStyles, inputClassName)} />
       )}
       {description != null && (
         <Text slot="description" className="text-xs text-foreground-tertiary">
@@ -71,6 +91,7 @@ export function TextField({
         </Text>
       )}
       <FieldError className="text-xs text-destructive">{errorMessage}</FieldError>
+      </>}
     </AriaTextField>
   );
 }

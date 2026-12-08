@@ -35,6 +35,7 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `size` | `ControlSize \| number` | `"md"` | `"sm"`, `"md"` (default), or `"lg"`, matching Button, Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the input; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -51,6 +52,16 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <TextField label="Project name" description="Visible to the client." />
 <TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />
+```
+
+### Units inside the field
+
+`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName="text-end"`. Single-line only. For parsed money use NumberField.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TextField label="Unit price" startAdornment="€" endAdornment="EUR" inputClassName="text-end" />
 ```
 
 ### Bare input
@@ -154,6 +165,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for the input; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
     },
     "children": {
       "x-kit": "node"

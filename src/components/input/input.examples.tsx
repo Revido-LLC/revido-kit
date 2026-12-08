@@ -60,6 +60,17 @@ export const { meta, examples } = defineExamples(
 <TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />`,
     },
     {
+      name: "Units inside the field",
+      description: "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
+      render: () => (
+        <div className="flex w-(--size-step-72) flex-col gap-4">
+          <TextField label="Unit price" startAdornment="€" endAdornment="EUR" defaultValue="1200.00" inputClassName="text-end" />
+          <TextField label="Discount" endAdornment="%" defaultValue="10" inputClassName="text-end" />
+        </div>
+      ),
+      code: `<TextField label="Unit price" startAdornment="€" endAdornment="EUR" inputClassName="text-end" />`,
+    },
+    {
       name: "Bare input",
       description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
       render: () => (

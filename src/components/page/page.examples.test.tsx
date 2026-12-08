@@ -4,7 +4,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { PageBar } from "./page-bar";
 import { PageProvider } from "./page-context";
-import { meta } from "./page.examples";
+import { examples, meta } from "./page.examples";
 
 afterEach(cleanup);
 
@@ -25,5 +25,15 @@ describe("Page preview title isolation", () => {
     render(<PageProvider><PageBar crumbs={[{ label: "Design" }]} />{meta.preview!()}</PageProvider>);
     expect(screen.getByRole("heading", { name: "Design", level: 1 })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Deals", level: 1 })).toBeInTheDocument();
+  });
+});
+
+describe("Large page title example", () => {
+  it("renders the title and its trail at the large size", () => {
+    const example = examples.find((entry) => entry.name === "Large page title");
+    expect(example).toBeDefined();
+    render(<>{example!.render()}</>);
+    expect(screen.getByRole("heading", { name: "My details", level: 1 })).toHaveClass("text-xl", "font-semibold");
+    expect(screen.getByRole("link", { name: "Settings" }).closest("ol")).toHaveClass("text-xl");
   });
 });

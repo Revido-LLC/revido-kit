@@ -382,6 +382,18 @@
       "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
     },
     {
+      "name": "country-flag",
+      "type": "registry:ui",
+      "title": "CountryFlag",
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label."
+    },
+    {
+      "name": "country-select",
+      "type": "registry:ui",
+      "title": "CountrySelect",
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
+    },
+    {
       "name": "cursor-pagination",
       "type": "registry:ui",
       "title": "CursorPagination",
@@ -1304,6 +1316,18 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
+    },
+    {
+      "name": "sidebar-account",
+      "type": "registry:ui",
+      "title": "SidebarAccount",
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+    },
+    {
+      "name": "sidebar-action",
+      "type": "registry:ui",
+      "title": "SidebarAction",
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
     },
     {
       "name": "sidebar-content",

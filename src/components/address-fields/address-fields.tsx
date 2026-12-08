@@ -250,7 +250,7 @@ export function AddressFields({
       id: code,
       label: countryNames?.of(code) ?? code,
       keywords: [code],
-      leading: {kind: "icon", icon: <span>{String.fromCodePoint(...Array.from(code, letter => 0x1f1e6 + letter.charCodeAt(0) - 65))}</span>},
+      leading: { kind: "flag", country: code },
     });
     const preferred = (preferredCountries ?? []).map((code) => code.toUpperCase()).filter((code, index, list) => listed.includes(code) && list.indexOf(code) === index);
     const pinned = new Set(preferred);

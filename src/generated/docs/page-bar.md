@@ -40,6 +40,7 @@ has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-b
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
+| `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title. |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
 
 See [Page](/design/components/page.md) for the complete composition.
@@ -151,6 +152,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
       "default": 1
+    },
+    "titleSize": {
+      "type": "string",
+      "enum": [
+        "default",
+        "large"
+      ],
+      "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+      "default": "default"
     },
     "className": {
       "type": "string",

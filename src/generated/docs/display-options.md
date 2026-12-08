@@ -56,6 +56,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
 | `properties` | `readonly DisplayChoice[]` | `[]` | Row / card properties the user can show or hide. |
 | `settings` | `readonly DisplaySetting[]` | `[]` | Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom). |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. |
 | `toggles` | `readonly DisplayChoice[]` | `[]` | On/off view options, e.g. "Show archived". |
 
 ## Examples
@@ -245,16 +246,16 @@ Usage fragment · Supply the application values shown below.
           "description": "Show groups that have no rows."
         },
         "ordering": {
-          "$ref": "#/definitions/shared22"
-        },
-        "properties": {
           "$ref": "#/definitions/shared23"
         },
-        "options": {
+        "properties": {
           "$ref": "#/definitions/shared24"
         },
-        "settings": {
+        "options": {
           "$ref": "#/definitions/shared25"
+        },
+        "settings": {
+          "$ref": "#/definitions/shared26"
         }
       },
       "required": [
@@ -279,16 +280,16 @@ Usage fragment · Supply the application values shown below.
           "description": "Show groups that have no rows."
         },
         "ordering": {
-          "$ref": "#/definitions/shared22"
-        },
-        "properties": {
           "$ref": "#/definitions/shared23"
         },
-        "options": {
+        "properties": {
           "$ref": "#/definitions/shared24"
         },
-        "settings": {
+        "options": {
           "$ref": "#/definitions/shared25"
+        },
+        "settings": {
+          "$ref": "#/definitions/shared26"
         }
       },
       "required": [
@@ -300,6 +301,28 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "type": "string",
       "description": "Accessible name for the display options; provide it when the control needs a clear label."
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
+      "default": "sm"
     },
     "className": {
       "type": "string",
@@ -477,7 +500,24 @@ Usage fragment · Supply the application values shown below.
       ],
       "additionalProperties": false
     },
-    "shared16": {
+    "shared15": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "flag"
+        },
+        "country": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "country"
+      ],
+      "additionalProperties": false
+    },
+    "shared17": {
       "type": "string",
       "enum": [
         "none",
@@ -487,7 +527,7 @@ Usage fragment · Supply the application values shown below.
         "urgent"
       ]
     },
-    "shared15": {
+    "shared16": {
       "type": "object",
       "properties": {
         "kind": {
@@ -495,7 +535,7 @@ Usage fragment · Supply the application values shown below.
           "const": "priority"
         },
         "level": {
-          "$ref": "#/definitions/shared16"
+          "$ref": "#/definitions/shared17"
         }
       },
       "required": [
@@ -520,23 +560,26 @@ Usage fragment · Supply the application values shown below.
         },
         {
           "$ref": "#/definitions/shared15"
+        },
+        {
+          "$ref": "#/definitions/shared16"
         }
       ],
       "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
     },
-    "shared17": {
+    "shared18": {
       "type": "string",
       "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
     },
-    "shared18": {
+    "shared19": {
       "type": "boolean",
       "description": "Disable interaction with the option; use it when the action is unavailable."
     },
-    "shared19": {
+    "shared20": {
       "type": "string",
       "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
     },
-    "shared20": {
+    "shared21": {
       "type": "string",
       "enum": [
         "default",
@@ -544,7 +587,7 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
     },
-    "shared21": {
+    "shared22": {
       "type": "array",
       "items": {
         "type": "string"
@@ -573,19 +616,19 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared7"
         },
         "shortcut": {
-          "$ref": "#/definitions/shared17"
-        },
-        "isDisabled": {
           "$ref": "#/definitions/shared18"
         },
-        "disabledReason": {
+        "isDisabled": {
           "$ref": "#/definitions/shared19"
         },
-        "tone": {
+        "disabledReason": {
           "$ref": "#/definitions/shared20"
         },
-        "keywords": {
+        "tone": {
           "$ref": "#/definitions/shared21"
+        },
+        "keywords": {
+          "$ref": "#/definitions/shared22"
         }
       },
       "required": [
@@ -594,7 +637,7 @@ Usage fragment · Supply the application values shown below.
       ],
       "additionalProperties": false
     },
-    "shared22": {
+    "shared23": {
       "type": "object",
       "properties": {
         "field": {
@@ -615,21 +658,21 @@ Usage fragment · Supply the application values shown below.
       "additionalProperties": false,
       "description": "Sort field (from `orderings`) and direction."
     },
-    "shared23": {
+    "shared24": {
       "type": "array",
       "items": {
         "type": "string"
       },
       "description": "Property ids shown on each row / card, in display order."
     },
-    "shared24": {
+    "shared25": {
       "type": "array",
       "items": {
         "type": "string"
       },
       "description": "Ids of the view options (`toggles`) that are on, e.g. \"archived\"."
     },
-    "shared25": {
+    "shared26": {
       "type": "object",
       "properties": {},
       "additionalProperties": {

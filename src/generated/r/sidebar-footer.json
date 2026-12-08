@@ -16,7 +16,7 @@
     {
       "path": "components/sidebar-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-footer\nimport { SidebarFooter, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n    <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-footer\nimport { SidebarFooter, SidebarAccount, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
     }
   ],
   "meta": {

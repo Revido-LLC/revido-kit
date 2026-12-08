@@ -141,6 +141,19 @@ Usage fragment · Supply the application values shown below.
 <PageCount title="Drafts" count={1} />
 ```
 
+### Large page title
+
+`titleSize="large"` sets the bar title and its ancestor trail to the page-title size, as one line.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PageProvider>
+  <PageBar titleSize="large" crumbs={[{ label: "Settings", href: "/settings" }, { label: "My details" }]} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+```
+
 ### Long record title
 
 A narrow record frame preserves the full title on pointer hover and keyboard focus.

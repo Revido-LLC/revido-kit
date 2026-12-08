@@ -1,9 +1,9 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type ReactNode, type Ref } from "react";
+import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
-import { Link as AriaLink } from "react-aria-components";
+import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
@@ -222,15 +222,21 @@ export function Button({
 
   if (asChild) {
     return (
-      <Slot data-slot="button" data-variant={variant ?? "primary"} className={classes} {...props} onClick={onClick}>
+      <Slot ref={objectRef} data-slot="button" data-variant={variant ?? "primary"} className={classes} {...props} onClick={onClick}>
         {children}
       </Slot>
     );
   }
 
+  // A link renders an <a>, not the <button> `props` were typed for. Everything else a parent hands this Button (a
+  // Tooltip's hover, focus and keyboard handlers, tabIndex, aria-describedby, data-*) and the ref belong on that <a>.
+  const { type: _buttonType, ...linkProps } = props;
+
   if (href && !blocksPress && reloadDocument) {
     return (
       <DocumentLink
+        {...(linkProps as DocumentLinkRest)}
+        ref={objectRef as Ref<HTMLAnchorElement>}
         href={href}
         isDisabled={isDisabled}
         className={classes}
@@ -239,8 +245,8 @@ export function Button({
         target={target}
         rel={rel}
         download={download}
-        aria-label={props["aria-label"]}
         onPress={onPress}
+        onClick={onClick as DocumentLinkProps["onClick"]}
       >
         {children}
       </DocumentLink>
@@ -250,12 +256,14 @@ export function Button({
   if (href && !blocksPress) {
     return (
       <AriaLink
+        {...(linkProps as Omit<AriaLinkProps, "children" | "className" | "style">)}
+        ref={objectRef as Ref<HTMLAnchorElement>}
         href={href}
         isDisabled={isDisabled}
         data-slot="button"
         className={classes}
-        aria-label={props["aria-label"]}
         onPress={onPress}
+        onClick={onClick as AriaLinkProps["onClick"]}
       >
         {children}
       </AriaLink>
@@ -307,7 +315,11 @@ export function Button({
   );
 }
 
-interface DocumentLinkProps {
+type DocumentLinkRest = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children" | "onClick" | "target" | "rel" | "download">;
+
+interface DocumentLinkProps extends DocumentLinkRest {
+  ref?: Ref<HTMLAnchorElement>;
+  onClick?: AnchorHTMLAttributes<HTMLAnchorElement>["onClick"];
   href: string;
   isDisabled: boolean;
   className: string;
@@ -316,7 +328,6 @@ interface DocumentLinkProps {
   target?: HTMLAttributeAnchorTarget;
   rel?: string;
   download?: boolean | string;
-  "aria-label"?: string;
   onPress?: () => void;
   children?: ReactNode;
 }
@@ -327,7 +338,7 @@ interface DocumentLinkProps {
  * handlers only draw the pressed state. Disabled, it drops the `href` and leaves the tab order, as
  * `<Button href disabled>` does.
  */
-function DocumentLink({ href, isDisabled, className, variant, size, target, rel, download, onPress, children, ...rest }: DocumentLinkProps) {
+function DocumentLink({ ref, href, isDisabled, className, variant, size, target, rel, download, onPress, onClick, children, ...rest }: DocumentLinkProps) {
   const t = useKitMessages();
   const [isPressed, setPressed] = useState(false);
   const opensNewTab = target === "_blank";
@@ -337,30 +348,32 @@ function DocumentLink({ href, isDisabled, className, variant, size, target, rel,
     relTokens.add("noreferrer");
   }
   const release = () => setPressed(false);
+  // The Button's own press-state handlers chain with the ones a parent injected (a Tooltip's pointer, focus and key
+  // handlers) instead of replacing them, so the pressed look and the parent's behaviour both keep working.
+  const own = {
+    href: isDisabled ? undefined : href,
+    target: isDisabled ? undefined : target,
+    rel: !isDisabled && relTokens.size ? [...relTokens].join(" ") : undefined,
+    download: isDisabled ? undefined : download,
+    role: isDisabled ? "link" : undefined,
+    "aria-disabled": isDisabled || undefined,
+    "data-slot": "button",
+    "data-variant": variant ?? "primary",
+    "data-size": size ?? "md",
+    "data-pressed": isPressed || undefined,
+    "data-disabled": isDisabled || undefined,
+    className,
+    onClick: isDisabled ? (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault() : (event: MouseEvent<HTMLAnchorElement>) => { onClick?.(event); onPress?.(); },
+    onPointerDown: (event: PointerEvent<HTMLAnchorElement>) => { if (!isDisabled && event.button === 0) setPressed(true); },
+    onPointerUp: release,
+    onPointerLeave: release,
+    onPointerCancel: release,
+    onKeyDown: (event: KeyboardEvent<HTMLAnchorElement>) => { if (!isDisabled && event.key === "Enter") setPressed(true); },
+    onKeyUp: release,
+    onBlur: release,
+  };
   return (
-    <a
-      {...rest}
-      href={isDisabled ? undefined : href}
-      target={isDisabled ? undefined : target}
-      rel={!isDisabled && relTokens.size ? [...relTokens].join(" ") : undefined}
-      download={isDisabled ? undefined : download}
-      role={isDisabled ? "link" : undefined}
-      aria-disabled={isDisabled || undefined}
-      data-slot="button"
-      data-variant={variant ?? "primary"}
-      data-size={size ?? "md"}
-      data-pressed={isPressed || undefined}
-      data-disabled={isDisabled || undefined}
-      className={className}
-      onClick={isDisabled ? (event) => event.preventDefault() : () => onPress?.()}
-      onPointerDown={(event) => { if (!isDisabled && event.button === 0) setPressed(true); }}
-      onPointerUp={release}
-      onPointerLeave={release}
-      onPointerCancel={release}
-      onKeyDown={(event) => { if (!isDisabled && event.key === "Enter") setPressed(true); }}
-      onKeyUp={release}
-      onBlur={release}
-    >
+    <a {...mergeProps(rest, own)} ref={ref}>
       {children}
       {opensNewTab && !isDisabled ? <span className="sr-only"> {t("(opens in a new tab)")}</span> : null}
     </a>

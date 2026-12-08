@@ -10,7 +10,9 @@
 An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
 or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
 and Select when there are more than about five choices. Arrow keys move
-between choices; Space and Enter select the focused choice.
+between choices; Space and Enter select the focused choice. When the options
+are wider than the room available, the track scrolls sideways with a fade at
+each edge that hides more, and keeps the selected choice in view.
 
 ## When to use
 
@@ -286,6 +288,23 @@ Usage fragment · Supply the application values shown below.
                 "required": [
                   "kind",
                   "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
                 ],
                 "additionalProperties": false
               },

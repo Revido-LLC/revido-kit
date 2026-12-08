@@ -50,6 +50,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
 | `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
@@ -86,7 +87,7 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
 
 ### Display formats
 
-Shown when the field isn't being edited; focus it to type.
+The field keeps this format while you edit it: the day, month name and year segments stay in the same order with the same separators, so focusing it never reflows the date. The calendar button always sits at the far end.
 
 Usage fragment · Supply the application values shown below.
 
@@ -226,6 +227,15 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+      "default": "control"
     },
     "emptyLabel": {
       "type": "string",

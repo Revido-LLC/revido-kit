@@ -44,6 +44,25 @@ describe("StatCard", () => {
     const action = screen.getByRole("link", { name: "View invoices" });
     expect(action).toHaveAttribute("href", "/dash/finance/invoices");
     expect(action.className).toMatch(/rounded-pill/);
-    expect(action.className).toMatch(/text-primary-text/);
+  });
+
+  it("ranks value, then label, then action: the label is secondary text and the action is quieter", () => {
+    render(
+      <StatCard
+        label="Invoices"
+        value="18"
+        action={<StatCardAction href="/dash/finance/invoices">View invoices</StatCardAction>}
+      />,
+    );
+
+    const label = screen.getByText("Invoices");
+    const action = screen.getByRole("link", { name: "View invoices" });
+    expect(label.className).toContain("text-foreground-secondary");
+    expect(label.className).not.toContain("text-foreground-tertiary");
+    expect(screen.getByText("18").className).toContain("text-foreground");
+    expect(action.className).toContain("text-foreground-tertiary");
+    expect(action.className).toContain("underline");
+    expect(action.className.split(" ")).not.toContain("text-primary-text");
+    expect(action.className).toContain("hover:text-primary-text");
   });
 });

@@ -908,7 +908,7 @@ export default function CompactControls() {
     "selectionMode": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared20"
+          "$ref": "#/definitions/shared21"
         },
         {
           "type": "string",
@@ -920,10 +920,10 @@ export default function CompactControls() {
     "value": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared21"
+          "$ref": "#/definitions/shared22"
         },
         {
-          "$ref": "#/definitions/shared22"
+          "$ref": "#/definitions/shared23"
         }
       ]
     }
@@ -939,10 +939,10 @@ export default function CompactControls() {
       "type": "object",
       "properties": {
         "selectionMode": {
-          "$ref": "#/definitions/shared20"
+          "$ref": "#/definitions/shared21"
         },
         "value": {
-          "$ref": "#/definitions/shared21"
+          "$ref": "#/definitions/shared22"
         }
       },
       "required": [
@@ -960,7 +960,7 @@ export default function CompactControls() {
           "const": "multiple"
         },
         "value": {
-          "$ref": "#/definitions/shared22"
+          "$ref": "#/definitions/shared23"
         }
       },
       "required": [
@@ -1139,6 +1139,23 @@ export default function CompactControls() {
       "properties": {
         "kind": {
           "type": "string",
+          "const": "flag"
+        },
+        "country": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "country"
+      ],
+      "additionalProperties": false
+    },
+    "shared15": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
           "const": "priority"
         },
         "level": {
@@ -1174,23 +1191,26 @@ export default function CompactControls() {
         },
         {
           "$ref": "#/definitions/shared14"
+        },
+        {
+          "$ref": "#/definitions/shared15"
         }
       ],
       "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
     },
-    "shared15": {
+    "shared16": {
       "type": "string",
       "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
     },
-    "shared16": {
+    "shared17": {
       "type": "boolean",
       "description": "Disable interaction with the option; use it when the action is unavailable."
     },
-    "shared17": {
+    "shared18": {
       "type": "string",
       "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
     },
-    "shared18": {
+    "shared19": {
       "type": "string",
       "enum": [
         "default",
@@ -1198,7 +1218,7 @@ export default function CompactControls() {
       ],
       "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
     },
-    "shared19": {
+    "shared20": {
       "type": "array",
       "items": {
         "type": "string"
@@ -1224,19 +1244,19 @@ export default function CompactControls() {
           "$ref": "#/definitions/shared6"
         },
         "shortcut": {
-          "$ref": "#/definitions/shared15"
-        },
-        "isDisabled": {
           "$ref": "#/definitions/shared16"
         },
-        "disabledReason": {
+        "isDisabled": {
           "$ref": "#/definitions/shared17"
         },
-        "tone": {
+        "disabledReason": {
           "$ref": "#/definitions/shared18"
         },
-        "keywords": {
+        "tone": {
           "$ref": "#/definitions/shared19"
+        },
+        "keywords": {
+          "$ref": "#/definitions/shared20"
         }
       },
       "required": [
@@ -1245,13 +1265,13 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared20": {
+    "shared21": {
       "type": "string",
       "const": "single",
       "description": "single picks one value; multiple toggles values and keeps the popover open.",
       "default": "single"
     },
-    "shared21": {
+    "shared22": {
       "anyOf": [
         {
           "type": "string"
@@ -1262,7 +1282,7 @@ export default function CompactControls() {
       ],
       "description": "Selected id or null in single mode; string[] in multiple mode."
     },
-    "shared22": {
+    "shared23": {
       "type": "array",
       "items": {
         "type": "string"

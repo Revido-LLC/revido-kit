@@ -8,8 +8,8 @@ import {
   ListBoxItem, Popover, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
-import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
+import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import { badgeVariants, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
@@ -61,6 +61,8 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   size?: ControlSize;
   /** Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
   /** Content shown by multi combo box when there are no results; provide it to explain the next step. */
   emptyState?: string;
 }
@@ -77,9 +79,9 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
  */
 export function MultiComboBox({ ref, className, items = [], selectedKeys, defaultSelectedKeys = [], onSelectionChange,
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
-  placeholder, size = "md", variant = "default", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
+  placeholder, size = "md", variant = "default", shape = "control", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
   const t = useKitMessages();
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   const createLabel = createLabelMessageOverride === undefined ? t("Create") : createLabelMessageOverride;
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const [localKeys, setLocalKeys] = useState(defaultSelectedKeys);
@@ -133,13 +135,13 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
     {label ? <FieldLabel>{label}</FieldLabel> : null}
-    <Group className={cn(fieldControlVariants({ size, variant }), "h-auto flex-wrap py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
+    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto flex-wrap py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
       {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
         <TagList items={selected} className="flex flex-wrap gap-1">
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
             className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35")}>
             <span>{item.label}</span>
-            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={controlAffordanceVariants({ size })}><X aria-hidden /></AriaButton> : null}
+            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={controlAffordanceVariants({ size, shape })}><X aria-hidden /></AriaButton> : null}
           </Tag>}
         </TagList>
       </TagGroup>}</ComboBoxValue> : null}
@@ -150,11 +152,11 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
           }
         }} />
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
-      <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size })}><ChevronDown aria-hidden /></AriaButton>
+      <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size, shape })}><ChevronDown aria-hidden /></AriaButton>
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}
-    <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+    <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
           className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none focus:bg-background-hover selected:bg-background-selected disabled:opacity-50">

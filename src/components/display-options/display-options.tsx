@@ -8,7 +8,7 @@ import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
 import { sameView, viewControlClass } from "../../lib/view-control";
-import { Button } from "../button/button";
+import { Button, type ButtonProps } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { Select } from "../select/select";
 import { Switch } from "../switch/switch";
@@ -74,6 +74,8 @@ export interface DisplayOptionsProps {
   defaultValue: DisplayValue;
   /** Accessible name for the display options; provide it when the control needs a clear label. */
   label?: string;
+  /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. */
+  size?: ButtonProps["size"];
   className?: string;
 }
 
@@ -135,6 +137,7 @@ export function DisplayOptions({
   onChange,
   defaultValue,
   label: labelMessageOverride,
+  size = "sm",
   className,
 }: DisplayOptionsProps) {
   const t = useKitMessages();
@@ -163,7 +166,7 @@ export function DisplayOptions({
     <PopoverTrigger>
       <Button
         variant="outline"
-        size="sm"
+        size={size}
         data-active={isCustom || undefined}
         aria-label={isCustom ? t("{label}, customised", { label }) : label}
         className={cn(viewControlClass(isCustom), className)}

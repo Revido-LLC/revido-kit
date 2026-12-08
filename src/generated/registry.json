@@ -1824,6 +1824,8 @@
       "docs": "A pill-shaped label: tint + text for a category, count or state.\n\nUse one Badge for every chip-like label instead of local `*Badge` stylings.\nFor work-item status use StatusLabel (icon + text); never communicate\nstate with colour alone — the label must carry the meaning.",
       "whenToUse": [
         "Categories, tags and counts next to a title or in a table cell.",
+        "Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.",
+        "Using a status tone (success, warning, danger, info) to tell kinds apart: it reads as a state. Use category-1 to category-4.",
         "A compact state that is not a work-item status (e.g. Draft, Overdue, Beta)."
       ],
       "whenNotToUse": [
@@ -1842,6 +1844,14 @@
         "badge-warning",
         "badge-danger",
         "badge-info",
+        "badge-category-1",
+        "badge-category-2",
+        "badge-category-3",
+        "badge-category-4",
+        "category-1",
+        "category-2",
+        "category-3",
+        "category-4",
         "radius-pill"
       ],
       "related": [
@@ -1858,7 +1868,11 @@
             "success",
             "warning",
             "danger",
-            "info"
+            "info",
+            "category-1",
+            "category-2",
+            "category-3",
+            "category-4"
           ],
           "default": "neutral"
         },
@@ -1918,6 +1932,11 @@
           "code": "<Badge tone=\"success\"><Check aria-hidden />Approved</Badge>\n<Badge tone=\"warning\" variant=\"outline\"><AlertTriangle aria-hidden />Due soon</Badge>\n<Badge size=\"sm\" tone=\"info\"><Info aria-hidden />Sent</Badge>"
         },
         {
+          "name": "Category tones",
+          "description": "Status tones (success, warning, danger, info) say what state something is in; category tones say what kind it is and carry no status. The Kit does not name the kinds: the app picks one tone per kind and keeps it. Pair each with an icon so colour is never the only signal.",
+          "code": "<Badge tone=\"category-1\"><Package aria-hidden />Home delivery</Badge>\n<Badge tone=\"category-2\"><Globe aria-hidden />Netherlands</Badge>\n<Badge tone=\"category-3\"><Scale aria-hidden />Up to 10 kg</Badge>\n<Badge tone=\"category-4\" variant=\"outline\"><PenLine aria-hidden />Signature</Badge>"
+        },
+        {
           "name": "Notification counts",
           "description": "Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.",
           "code": "<Button variant=\"ghost\" size=\"icon-sm\" className=\"relative\" aria-label=\"Notifications (62 unread)\">\n  <Bell aria-hidden />\n  <Badge size=\"sm\" tone=\"primary\" className=\"absolute -top-1 -end-1\" aria-hidden=\"true\">62</Badge>\n</Button>"
@@ -1939,9 +1958,9 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
+          "type": "\"category-1\" | \"category-2\" | \"category-3\" | \"category-4\" | \"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
           "required": false,
-          "description": "Colour role. Defaults to `neutral`.",
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable.",
           "source": "kit"
         },
         {
@@ -2146,6 +2165,11 @@
           "code": "<Breadcrumbs items={trail} maxItems={4} />"
         },
         {
+          "name": "Large",
+          "description": "`size=\"large\"` sets the whole trail to the page-title size. PageBar passes it for `titleSize=\"large\"`.",
+          "code": "<Breadcrumbs size=\"large\" items={trail} />"
+        },
+        {
           "name": "In-place parent record",
           "description": "Open a parent in the current drawer through onAction, without changing the route.",
           "code": "<Breadcrumbs items={[\n  { label: \"Acme\", href: \"/projects/acme\" },\n  { label: \"Messaging\", onAction: () => openFeature(featureId) },\n  { label: \"ACME-8\" },\n]} />"
@@ -2187,6 +2211,14 @@
           "required": false,
           "default": "4",
           "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\nwith more, it shows the first item, \"…\", and the last two.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "BreadcrumbsSize",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
           "source": "kit"
         }
       ]
@@ -2455,6 +2487,11 @@
           "name": "Full page navigation",
           "description": "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
           "code": "<Button href=\"/api/xero/connect\" reloadDocument>Connect Xero</Button>\n<Button variant=\"outline\" href=\"/exports/invoices.csv\" reloadDocument download>Download CSV</Button>\n<Button variant=\"outline\" href=\"https://login.xero.com\" reloadDocument target=\"_blank\">Open Xero <ArrowUpRight /></Button>"
+        },
+        {
+          "name": "Link button in a tooltip",
+          "description": "An icon-only link needs a name and a hint. Wrap any Button form in a `Tooltip`: `href`, `href` with `reloadDocument`, `asChild` around an `<a>`, or a plain `onPress` button. The tooltip's hover, focus and keyboard handlers, `tabIndex` and ref reach the rendered anchor, so it opens on hover and keyboard focus like any other trigger.",
+          "code": "<Tooltip content=\"Open PDF\">\n  <Button variant=\"quiet\" size=\"icon-xs\" href={pdfUrl} reloadDocument target=\"_blank\" aria-label=\"Open PDF\"><ArrowUpRight /></Button>\n</Tooltip>"
         },
         {
           "name": "Disabled with a reason",
@@ -2855,6 +2892,11 @@
           "name": "Actions and dismiss",
           "description": "Shows actions and dismiss with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
           "code": "<Callout tone=\"info\" title=\"Preview available\" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>"
+        },
+        {
+          "name": "Title only · even padding",
+          "description": "A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.",
+          "code": "<Callout tone=\"info\" title=\"We plan this shipment with the carrier.\" />"
         },
         {
           "name": "Long title in a narrow container",
@@ -3533,6 +3575,14 @@
         }
       ],
       "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"large\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -5991,6 +6041,14 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
@@ -8056,6 +8114,374 @@
       ]
     },
     {
+      "slug": "country-flag",
+      "component": "CountryFlag",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.",
+      "docs": "A small SVG country flag. Use it beside a country name (pickers, address and phone fields, tables).\nIt is SVG on purpose: emoji flags render as two letters on Windows. The flag is decorative\n(`aria-hidden`); the country name next to it is the accessible label. An unknown code renders an\nempty box of the same size so rows stay aligned. Not for a standalone image: it has no text alternative.",
+      "whenToUse": [
+        "Next to a country name in a table, a card or a summary line.",
+        "Anywhere a flag must show on Windows: emoji flags render there as two letters."
+      ],
+      "whenNotToUse": [
+        "Picking a country: use CountrySelect, which shows the flag on every option and on the selected value.",
+        "A language switcher: a flag is a country, not a language."
+      ],
+      "keyboard": [
+        "The flag has no focus stop or keyboard action; it is hidden from assistive technology and the country name beside it is read."
+      ],
+      "tokens": [
+        "border-subtle",
+        "background-sunken",
+        "radius-sm"
+      ],
+      "related": [
+        "CountrySelect",
+        "AddressFields",
+        "PhoneField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "country": {
+          "type": "select",
+          "options": [
+            "NL",
+            "BE",
+            "DE",
+            "FR",
+            "GB",
+            "US",
+            "CH",
+            "NO"
+          ],
+          "default": "NL"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "sm"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/country-flag/country-flag.examples.tsx",
+      "examples": [
+        {
+          "name": "Sizes",
+          "description": "16, 20 and 24 px wide; the height follows the 3:2 ratio.",
+          "code": "<CountryFlag country=\"NL\" size=\"md\" />"
+        },
+        {
+          "name": "Beside a country name",
+          "description": "The flag is hidden from assistive technology; the visible name is the accessible label.",
+          "code": "<span className=\"flex items-center gap-2\"><CountryFlag country=\"GB\" />United Kingdom</span>"
+        }
+      ],
+      "props": [
+        {
+          "name": "country",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2 code of the country to show, e.g. `\"NL\"`; case does not matter.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "`sm` 16px wide (default, matches option rows), `md` 20px, `lg` 24px.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "country-select",
+      "component": "CountrySelect",
+      "category": "forms",
+      "status": "beta",
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.",
+      "docs": "A searchable country picker: the flag shows on every option and before the selected name, the value\nis the ISO alpha-2 code and names are localized with `Intl.DisplayNames` in the Kit locale. Type to\nsearch by name or code. Use it for any \"country\" field outside a full address (customs country of\norigin, shipping destinations, filters). In a postal address use AddressFields; for a dialling\ncode use PhoneField.",
+      "whenToUse": [
+        "Any standalone country field: customs country of origin, shipping destinations, filters.",
+        "Restrict the list with `countries` and pin the usual ones with `preferredCountries`."
+      ],
+      "whenNotToUse": [
+        "A postal address: AddressFields has its own country picker with the same flags and changes the form to the country.",
+        "A dialling code: use PhoneField."
+      ],
+      "keyboard": [
+        "Type — search by country name or code",
+        "↓ / Alt+↓ — open the list; Enter — pick; Escape — close"
+      ],
+      "tokens": [
+        "background-control",
+        "input",
+        "ring",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "CountryFlag",
+        "ComboBox",
+        "AddressFields",
+        "PhoneField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "md",
+            "sm"
+          ],
+          "default": "md"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/country-select/country-select.examples.tsx",
+      "examples": [
+        {
+          "name": "Controlled ISO code",
+          "description": "The state holds the ISO alpha-2 code (`NL`); `onChange` reports `null` when the field is cleared.",
+          "code": "const [country, setCountry] = useState<string | null>(\"NL\");\n<CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />"
+        },
+        {
+          "name": "Restricted list with preferred countries",
+          "description": "Only the shipping countries are listed, in the given order; `preferredCountries` pins a group above the rest.",
+          "code": "<CountrySelect label=\"Ship to\" countries={[\"NL\", \"BE\", \"DE\", \"FR\", \"GB\", \"CH\", \"NO\", \"US\"]} preferredCountries={[\"NL\", \"BE\"]} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "controlClassName",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the bordered control.",
+          "source": "kit"
+        },
+        {
+          "name": "countries",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "The initially selected country code (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the control.",
+          "source": "kit"
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"No results\"",
+          "description": "Shown in the popover when nothing matches.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string | ((validation: ValidationResult) => string)",
+          "required": false,
+          "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows a spinner in the input while async results load.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label. Omit only when an `aria-label` names the field.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((country: string) => void)",
+          "required": false,
+          "description": "Called with the new ISO alpha-2 code (upper case), or `null` when cleared.",
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input.",
+          "source": "kit"
+        },
+        {
+          "name": "preferredCountries",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "ControlSize",
+          "required": false,
+          "description": "`md` 32px (default) or `compact` 28px.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The selected country as an ISO 3166-1 alpha-2 code (`\"NL\"`), or `null` for none (controlled).",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
+          "source": "kit"
+        },
+        {
+          "name": "allowsEmptyCollection",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the combo box allows the menu to be open when the collection is empty.",
+          "source": "react-aria"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the element should receive focus on render.",
+          "source": "react-aria"
+        },
+        {
+          "name": "disabledKeys",
+          "type": "Iterable<Key>",
+          "required": false,
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise\ninteracted with.",
+          "source": "react-aria"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "The `<form>` element to associate the input with.\nThe value of this attribute must be the id of a `<form>` in the same document.\nSee [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form).",
+          "source": "react-aria"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the input is disabled.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the input value is invalid.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the input can be selected but not changed by the user.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether user input is required on the input before form submission.",
+          "source": "react-aria"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "The name of the input element, used when submitting an HTML form. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname).",
+          "source": "react-aria"
+        },
+        {
+          "name": "render",
+          "type": "DOMRenderFunction<\"div\", ComboBoxRenderProps>",
+          "required": false,
+          "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
+          "source": "react-aria"
+        },
+        {
+          "name": "shouldFocusWrap",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether keyboard navigation is circular.",
+          "source": "react-aria"
+        },
+        {
+          "name": "validate",
+          "type": "((value: ComboBoxValidationValue<\"single\">) => ValidationError | true)",
+          "required": false,
+          "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
+          "source": "react-aria"
+        },
+        {
+          "name": "validationBehavior",
+          "type": "\"native\" | \"aria\"",
+          "required": false,
+          "default": "'native'",
+          "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
+          "source": "react-aria"
+        }
+      ]
+    },
+    {
       "slug": "cursor-pagination",
       "component": "CursorPagination",
       "category": "navigation",
@@ -8892,7 +9318,7 @@
         },
         {
           "name": "Display formats",
-          "description": "Shown when the field isn't being edited; focus it to type.",
+          "description": "The field keeps this format while you edit it: the day, month name and year segments stay in the same order with the same separators, so focusing it never reflows the date. The calendar button always sits at the far end.",
           "code": "<DatePicker label=\"Due\" displayFormat=\"month-day\" defaultValue={parseDate(\"2026-09-26\")} />"
         },
         {
@@ -8978,6 +9404,14 @@
           "type": "((value: DateValue) => void)",
           "required": false,
           "description": "Final value when ghost editing closes, including calendar selection and Clear.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
           "source": "kit"
         },
         {
@@ -9205,6 +9639,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Visible label. Omit only when an `aria-label` names the field.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
           "source": "kit"
         },
         {
@@ -10493,6 +10935,14 @@
           "required": false,
           "default": "[]",
           "description": "Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom).",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
           "source": "kit"
         },
         {
@@ -12757,6 +13207,14 @@
           "required": false,
           "description": "Accessible name for the filter button; provide it when the control needs a clear label.",
           "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it.",
+          "source": "kit"
         }
       ],
       "composedWith": "FilterBar"
@@ -13930,6 +14388,11 @@
           "code": "<TextField label=\"Project name\" description=\"Visible to the client.\" />\n<TextField label=\"Email\" type=\"email\" isRequired errorMessage=\"Enter a valid email.\" />"
         },
         {
+          "name": "Units inside the field",
+          "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
+          "code": "<TextField label=\"Unit price\" startAdornment=\"€\" endAdornment=\"EUR\" inputClassName=\"text-end\" />"
+        },
+        {
           "name": "Bare input",
           "description": "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
           "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" {...register(\"client\")} />"
@@ -13951,6 +14414,14 @@
         }
       ],
       "props": [
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
         {
           "name": "size",
           "type": "ControlSize | number",
@@ -14547,9 +15018,9 @@
       "props": [
         {
           "name": "tone",
-          "type": "\"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
+          "type": "\"category-1\" | \"category-2\" | \"category-3\" | \"category-4\" | \"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
           "required": false,
-          "description": "Colour role. Defaults to `neutral`.",
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable.",
           "source": "kit"
         },
         {
@@ -15673,11 +16144,12 @@
       "category": "data-display",
       "status": "stable",
       "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
-      "docs": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row.",
+      "docs": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row. In a `ListView` with `onReorder` the row also shows a\ndrag handle and move up / move down buttons (give the row an `id`). The whole row is the drag source,\non mouse and on touch (long press); controls inside the row never start a drag.",
       "whenToUse": [
         "Use ListRow when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
-        "Keyboard-navigable selectable rows (J/K in the app layer)."
+        "Keyboard-navigable selectable rows (J/K in the app layer).",
+        "Lists the user puts in order (priority of services, steps) — pass `onReorder`."
       ],
       "whenNotToUse": [
         "Use ListView for the complete pattern rather than ListRow alone.",
@@ -15687,13 +16159,18 @@
       "keyboard": [
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
-        "Shift+↑ / ↓ — extend selection (multi)"
+        "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+        "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
         "h-row",
         "background-hover",
         "background-selected",
-        "radius-control"
+        "radius-control",
+        "primary",
+        "size-step-1"
       ],
       "related": [
         "ListRow",
@@ -15709,9 +16186,9 @@
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
-          "name": "Icon beside first line",
+          "name": "Divided in a card",
           "description": "Shows ListRow in the ListView pattern. Use it when composing that part of ListView.",
-          "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n    <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n  </CardHeader>\n  <ListView aria-label=\"Recent shipments\" divided>\n    <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n  </ListView>\n</Card>"
         }
       ],
       "props": [
@@ -16080,11 +16557,12 @@
       "category": "data-display",
       "status": "stable",
       "description": "Visual group heading above a block of `ListRow`s.",
-      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nnest rows as siblings under `ListView` and place this between them, or\nwrap static groups outside selection.",
+      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nplace it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).",
       "whenToUse": [
         "Use ListRowGroup when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
-        "Keyboard-navigable selectable rows (J/K in the app layer)."
+        "Keyboard-navigable selectable rows (J/K in the app layer).",
+        "Lists the user puts in order (priority of services, steps) — pass `onReorder`."
       ],
       "whenNotToUse": [
         "Use ListView for the complete pattern rather than ListRowGroup alone.",
@@ -16094,13 +16572,18 @@
       "keyboard": [
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
-        "Shift+↑ / ↓ — extend selection (multi)"
+        "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+        "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
         "h-row",
         "background-hover",
         "background-selected",
-        "radius-control"
+        "radius-control",
+        "primary",
+        "size-step-1"
       ],
       "related": [
         "ListRow",
@@ -16158,10 +16641,11 @@
       "category": "data-display",
       "status": "stable",
       "description": "Work-item list (GridList) with 36px rows and trailing property slots.",
-      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional drag. Pair each row with `ListRow`\n(title + trailing property slots).\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
+      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional reordering. Pair each row with `ListRow`\n(title + trailing property slots). Pass `onReorder` for a sortable list: every\nrow can be dragged anywhere (long press on touch) and also has a drag handle and move up / move down\nbuttons (the keyboard and screen-reader way), with a drop line while dragging.\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
       "whenToUse": [
         "Issue / task / lead lists with inline status and assignee.",
-        "Keyboard-navigable selectable rows (J/K in the app layer)."
+        "Keyboard-navigable selectable rows (J/K in the app layer).",
+        "Lists the user puts in order (priority of services, steps) — pass `onReorder`."
       ],
       "whenNotToUse": [
         "Dense multi-column data — use DataTable.",
@@ -16170,13 +16654,18 @@
       "keyboard": [
         "↑ / ↓ — move between rows",
         "Enter / Space — activate the focused row",
-        "Shift+↑ / ↓ — extend selection (multi)"
+        "Shift+↑ / ↓ — extend selection (multi)",
+        "Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag",
+        "Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row",
+        "Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels"
       ],
       "tokens": [
         "h-row",
         "background-hover",
         "background-selected",
-        "radius-control"
+        "radius-control",
+        "primary",
+        "size-step-1"
       ],
       "related": [
         "ListRow",
@@ -16195,6 +16684,11 @@
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
+          "name": "Divided in a card",
+          "description": "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n    <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n  </CardHeader>\n  <ListView aria-label=\"Recent shipments\" divided>\n    <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n  </ListView>\n</Card>"
+        },
+        {
           "name": "Icon beside first line",
           "description": "A two-line row keeps its leading icon beside the title.",
           "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
@@ -16208,6 +16702,16 @@
           "name": "Grouped",
           "description": "Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.",
           "code": "<ListRowGroup label=\"In progress\" count={3} />\n<ListView aria-label=\"In progress\" items={inProgress}>…</ListView>"
+        },
+        {
+          "name": "Sortable",
+          "description": "`onReorder` makes every row draggable from anywhere on it (long press on touch), and adds a drag handle and move up / move down buttons; the app only reorders its items. The buttons are the keyboard and screen-reader way.",
+          "code": "<ListView\n  aria-label=\"Services\"\n  items={services}\n  selectionMode=\"none\"\n  onReorder={(keys, target, position) => setServices((items) => reorderListItems(items, keys, target, position))}\n>\n  {(item) => <ListRow id={item.id} title={item.title} />}\n</ListView>"
+        },
+        {
+          "name": "Locked while saving",
+          "description": "`isReorderDisabled` keeps the handles and buttons visible but disabled; `reorderDisabledReason` tells why.",
+          "code": "<ListView\n  aria-label=\"Services\"\n  items={services}\n  onReorder={save}\n  isReorderDisabled={isSaving}\n  reorderDisabledReason=\"Saving the new order…\"\n>\n  {(item) => <ListRow id={item.id} title={item.title} />}\n</ListView>"
         },
         {
           "name": "Literal anatomy",
@@ -16236,6 +16740,36 @@
           "required": false,
           "default": "\"default\"",
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+          "source": "kit"
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "source": "kit"
+        },
+        {
+          "name": "isReorderDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users.",
+          "source": "kit"
+        },
+        {
+          "name": "onReorder",
+          "type": "((keys: Key[], target: Key, position: ListReorderPosition) => void)",
+          "required": false,
+          "description": "Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the\nmoved keys, the row they were dropped on, and which side. The app reorders its items (see\n`reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`;\na grouped list is one `ListView` per `ListRowGroup`, each reordering on its own.",
+          "source": "kit"
+        },
+        {
+          "name": "reorderDisabledReason",
+          "type": "string",
+          "required": false,
+          "description": "Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text).",
           "source": "kit"
         },
         {
@@ -18715,6 +19249,14 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
@@ -19011,6 +19553,11 @@
           "code": "<NumberField label=\"Amount\" value={amount} onChange={setAmount}\n  formatOptions={{ style: \"currency\", currency: \"EUR\" }} />"
         },
         {
+          "name": "Units inside the field",
+          "description": "`startAdornment` / `endAdornment` show a symbol or code (`€`, `EUR`, `%`, `kg`) inside the field edge. The number keeps its `align`, so right-aligned amount columns stay aligned, and an end unit sits before the stepper.",
+          "code": "<NumberField label=\"Amount\" align=\"end\" startAdornment=\"€\" endAdornment=\"EUR\" value={amount} onChange={setAmount} />"
+        },
+        {
           "name": "Quantity with stepper",
           "description": "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
           "code": "<NumberField label=\"Seats\" showStepper minValue={1} maxValue={50} />"
@@ -19057,6 +19604,13 @@
           "source": "kit"
         },
         {
+          "name": "endAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper.",
+          "source": "kit"
+        },
+        {
           "name": "errorMessage",
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
@@ -19085,6 +19639,14 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "showStepper",
           "type": "boolean",
           "required": false,
@@ -19098,6 +19660,13 @@
           "required": false,
           "default": "\"md\"",
           "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+          "source": "kit"
+        },
+        {
+          "name": "startAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`.",
           "source": "kit"
         },
         {
@@ -19512,6 +20081,7 @@
             "status",
             "avatar",
             "color",
+            "flag",
             "priority"
           ],
           "default": "status"
@@ -19547,7 +20117,7 @@
       "examples": [
         {
           "name": "Leading kinds across controls",
-          "description": "Icon, status, avatar, color and priority share the same leading box in each control. Changing a row updates all four values.",
+          "description": "Icon, status, avatar, color, flag and priority share the same leading box in each control. Changing a row updates all four values.",
           "code": "const statuses = [statusOption(\"todo\", \"Not started\", \"todo\"), statusOption(\"active\", \"In progress\", \"in-progress\"), statusOption(\"done\", \"Done\", \"done\")];\n<Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n<ComboBox label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n<Menu selectionMode=\"single\" selectedKeys={[status]} onAction={setStatus}>\n  {statuses.map((option) => <MenuItem key={option.id} id={option.id} leading={option.leading}>{option.label}</MenuItem>)}\n</Menu>\n<PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />"
         },
         {
@@ -20019,6 +20589,11 @@
           "code": "<PageCount title=\"Drafts\" count={1} />"
         },
         {
+          "name": "Large page title",
+          "description": "`titleSize=\"large\"` sets the bar title and its ancestor trail to the page-title size, as one line.",
+          "code": "<PageProvider>\n  <PageBar titleSize=\"large\" crumbs={[{ label: \"Settings\", href: \"/settings\" }, { label: \"My details\" }]} />\n  <PageContent>{children}</PageContent>\n</PageProvider>"
+        },
+        {
           "name": "Long record title",
           "description": "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
           "code": "<PageProvider>\n  <PageBar crumbs={[{ label: \"Projects\", href: \"/projects\" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>"
@@ -20139,6 +20714,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Before the title, e.g. `<SidebarTrigger />` (shown below md).",
+          "source": "kit"
+        },
+        {
+          "name": "titleSize",
+          "type": "PageBarTitleSize",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
           "source": "kit"
         },
         {
@@ -26738,6 +27321,11 @@
           "code": "<SearchField aria-label=\"Search\" size=\"compact\" />"
         },
         {
+          "name": "Toolbar with pill fields",
+          "description": "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.",
+          "code": "<div role=\"toolbar\" aria-label=\"Orders toolbar\" className=\"flex items-center gap-2\">\n  <Select shape=\"pill\" aria-label=\"Order scope\" items={scopes} defaultSelectedKey=\"open\" />\n  <SegmentedControl aria-label=\"Owner\" value={tab} onChange={setTab} options={tabs} />\n  <SearchField shape=\"pill\" aria-label=\"Search orders\" />\n  <FilterButton size=\"md\" fields={fields} value={filters} onChange={setFilters} />\n</div>"
+        },
+        {
           "name": "With label",
           "description": "Shows with label with SearchField. Use it for filtering a list or table in place.",
           "code": "<SearchField label=\"Find a client\" description=\"Name, email or KvK number.\" />"
@@ -26784,6 +27372,14 @@
           "type": "string",
           "required": false,
           "description": "Hint shown before a value is entered; use it to suggest the expected search field input.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
           "source": "kit"
         },
         {
@@ -26966,7 +27562,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
-      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice.",
+      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice. When the options\nare wider than the room available, the track scrolls sideways with a fade at\neach edge that hides more, and keeps the selected choice in view.",
       "whenToUse": [
         "Switching Board and List views of one collection.",
         "Switching a calendar period or chart type."
@@ -27273,6 +27869,14 @@
           "required": false,
           "description": "The selected option id (controlled). `null` = nothing selected.",
           "deprecated": "yes",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
           "source": "kit"
         },
         {
@@ -27781,6 +28385,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -27834,6 +28439,11 @@
           "name": "Form drawer",
           "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
           "code": "<DialogTrigger>\n  <Button>New client</Button>\n  <Sheet>\n    <SheetHeader>\n      <SheetTitle>New client</SheetTitle>\n      <SheetDescription>You can add contacts after creating it.</SheetDescription>\n    </SheetHeader>\n    <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n    <SheetFooter>\n      <SheetClose />\n      <Button type=\"submit\">Create client</Button>\n    </SheetFooter>\n  </Sheet>\n</DialogTrigger>"
+        },
+        {
+          "name": "Pickers in a drawer",
+          "description": "Side sheets float inset from the viewport with rounded corners. Popovers, menus, calendars and the Filter popover opened inside flip and shift to stay inside the viewport and the drawer, and cap their width to the space available — a 34rem filter in a narrow drawer or on a phone shrinks instead of being clipped.",
+          "code": "<DialogTrigger>\n  <Button>Edit invoice</Button>\n  <Sheet size=\"lg\">\n    <SheetHeader><SheetTitle>Invoice</SheetTitle></SheetHeader>\n    <SheetBody>\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <DatePicker label=\"Invoice date\" displayFormat=\"day-month\" />\n      <NumberField label=\"Amount\" align=\"end\" endAdornment=\"EUR\" />\n      <MenuTrigger><Button>Add line</Button><Menu>…</Menu></MenuTrigger>\n    </SheetBody>\n  </Sheet>\n</DialogTrigger>"
         },
         {
           "name": "Sides",
@@ -27980,6 +28590,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28047,6 +28658,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28198,6 +28810,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28265,6 +28878,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28332,6 +28946,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28399,6 +29014,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
+        "drawer-inset",
         "z-overlay"
       ],
       "related": [
@@ -28494,6 +29110,8 @@
         "SidebarFooter",
         "SidebarGroup",
         "SidebarItem",
+        "SidebarAccount",
+        "SidebarAction",
         "SidebarSection",
         "SidebarToggle",
         "SidebarTrigger",
@@ -28531,6 +29149,16 @@
           "code": "// Link = your router's link component (Next, React Router, …)\n<SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith(\"/projects\")}>\n  <Link href=\"/projects\">Projects</Link>\n</SidebarItem>"
         },
         {
+          "name": "Primary action",
+          "description": "The app's one main action above the first group: a full-width primary button, an icon button in the rail.",
+          "code": "<SidebarContent>\n  <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n  <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n</SidebarContent>"
+        },
+        {
+          "name": "Account menu",
+          "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+        },
+        {
           "name": "Rev current, pinned, disabled and empty",
           "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
           "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
@@ -28556,6 +29184,197 @@
           "source": "dom"
         }
       ]
+    },
+    {
+      "slug": "sidebar-account",
+      "component": "SidebarAccount",
+      "category": "navigation",
+      "status": "stable",
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it.",
+      "docs": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it. In the\nrail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.\n\nUse it for the signed-in person's menu (switch account, language, sign out). Not for\nnavigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the\nmobile sheet on press, and that would close the menu it opens.",
+      "whenToUse": [
+        "Use SidebarAccount when composing Sidebar.",
+        "The primary navigation of an app shell (one per app).",
+        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+      ],
+      "whenNotToUse": [
+        "Use Sidebar for the complete pattern rather than SidebarAccount alone.",
+        "In-page navigation between views of one record — use segmented Tabs.",
+        "A list of records — use a list or table."
+      ],
+      "keyboard": [
+        "Tab — move through items (the rail shows the label as a tooltip on focus)",
+        "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
+        "Escape — close a peeking sidebar"
+      ],
+      "tokens": [
+        "sidebar",
+        "sidebar-foreground",
+        "sidebar-accent",
+        "sidebar-border",
+        "sidebar-width",
+        "sidebar-width-collapsed",
+        "size-control",
+        "shadow-popover"
+      ],
+      "related": [
+        "Tooltip",
+        "Breadcrumbs",
+        "Tabs"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/components/sidebar/sidebar.examples.tsx",
+      "examples": [
+        {
+          "name": "Account menu",
+          "description": "Shows SidebarAccount in the Sidebar pattern. Use it when composing that part of Sidebar.",
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+        }
+      ],
+      "props": [
+        {
+          "name": "menu",
+          "type": "ReactElement<unknown, JSXElementConstructor<any> | string>",
+          "required": true,
+          "description": "The `Menu` the row opens, above it (`placement=\"top start\"` by default).",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The signed-in person: initials, the visible name and the tooltip in the rail.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the row, such as \"Account menu for Ada\". Defaults to the name.",
+          "source": "kit"
+        },
+        {
+          "name": "avatarSrc",
+          "type": "string",
+          "required": false,
+          "description": "Optional picture; initials show without it.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional second line under the name (company, role, email).",
+          "source": "kit"
+        },
+        {
+          "name": "isPending",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Something the menu started is on its way (sign-out): the row shows a spinner and is busy.",
+          "source": "kit"
+        }
+      ],
+      "composedWith": "Sidebar"
+    },
+    {
+      "slug": "sidebar-action",
+      "component": "SidebarAction",
+      "category": "navigation",
+      "status": "stable",
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\".",
+      "docs": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\". A full-width primary button; in the rail an icon\nbutton with the name in a tooltip. Use at most one. Not for navigation to a list: that is a\n`SidebarItem`.",
+      "whenToUse": [
+        "Use SidebarAction when composing Sidebar.",
+        "The primary navigation of an app shell (one per app).",
+        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+      ],
+      "whenNotToUse": [
+        "Use Sidebar for the complete pattern rather than SidebarAction alone.",
+        "In-page navigation between views of one record — use segmented Tabs.",
+        "A list of records — use a list or table."
+      ],
+      "keyboard": [
+        "Tab — move through items (the rail shows the label as a tooltip on focus)",
+        "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
+        "Escape — close a peeking sidebar"
+      ],
+      "tokens": [
+        "sidebar",
+        "sidebar-foreground",
+        "sidebar-accent",
+        "sidebar-border",
+        "sidebar-width",
+        "sidebar-width-collapsed",
+        "size-control",
+        "shadow-popover"
+      ],
+      "related": [
+        "Tooltip",
+        "Breadcrumbs",
+        "Tabs"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/components/sidebar/sidebar.examples.tsx",
+      "examples": [
+        {
+          "name": "Primary action",
+          "description": "Shows SidebarAction in the Sidebar pattern. Use it when composing that part of Sidebar.",
+          "code": "<SidebarContent>\n  <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n  <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n</SidebarContent>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The action's name; the tooltip and accessible name in the rail.",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "ReactElement<unknown, JSXElementConstructor<any> | string>",
+          "required": true,
+          "description": "Leading icon; the only visible part in the rail.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Navigate through the Kit router.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Run an in-app action instead of navigating.",
+          "source": "kit"
+        }
+      ],
+      "composedWith": "Sidebar"
     },
     {
       "slug": "sidebar-content",
@@ -28667,9 +29486,9 @@
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
-          "name": "Rev current, pinned, disabled and empty",
+          "name": "Account menu",
           "description": "Shows SidebarFooter in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
         }
       ],
       "props": [
@@ -29766,6 +30585,14 @@
           "required": false,
           "description": "Accessible name for the sort menu; provide it when the control needs a clear label.",
           "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it.",
+          "source": "kit"
         }
       ]
     },
@@ -30262,12 +31089,12 @@
       "category": "data-display",
       "status": "stable",
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
-      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up; for a pressable whole card use `Card variant=\"interactive\"`.",
+      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up. With `pressable` the whole card goes where its action goes.\n\nHierarchy: the value is primary, the label is secondary text, and the action is quieter than\nthe label (tertiary, underlined; cobalt on hover or press).",
       "whenToUse": [
         "PageSummary metrics, dashboard KPI strips, report headlines."
       ],
       "whenNotToUse": [
-        "Interactive cards that open a record — use Card variant=\"interactive\".",
+        "Interactive cards that open a record — use Card variant=\"interactive\". A metric that opens its list is a StatCard with `pressable`.",
         "Long prose or lists — StatCard is for one number.",
         "Primary page actions — use Button, not StatCardAction."
       ],
@@ -30276,6 +31103,7 @@
       ],
       "tokens": [
         "card",
+        "foreground-secondary",
         "foreground-tertiary",
         "primary-text",
         "radius-card",
@@ -30310,6 +31138,11 @@
       "source": "src/components/stat-card/stat-card.examples.tsx",
       "examples": [
         {
+          "name": "Pressable cards",
+          "description": "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
+          "code": "<StatCard\n  pressable\n  label=\"Orders to process\"\n  value=\"13\"\n  action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n/>"
+        },
+        {
           "name": "Metrics row",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
@@ -30339,7 +31172,7 @@
           "name": "action",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`.",
+          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action.",
           "source": "kit"
         },
         {
@@ -30354,6 +31187,14 @@
           "type": "ComponentType<{ className?: string; \"aria-hidden\"?: boolean; }>",
           "required": false,
           "description": "Optional leading icon next to the label.",
+          "source": "kit"
+        },
+        {
+          "name": "pressable",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
           "source": "kit"
         },
         {
@@ -30391,7 +31232,7 @@
       ],
       "whenNotToUse": [
         "Use StatCard for the complete pattern rather than StatCardAction alone.",
-        "Interactive cards that open a record — use Card variant=\"interactive\".",
+        "Interactive cards that open a record — use Card variant=\"interactive\". A metric that opens its list is a StatCard with `pressable`.",
         "Long prose or lists — StatCard is for one number.",
         "Primary page actions — use Button, not StatCardAction."
       ],
@@ -30400,6 +31241,7 @@
       ],
       "tokens": [
         "card",
+        "foreground-secondary",
         "foreground-tertiary",
         "primary-text",
         "radius-card",
@@ -30419,9 +31261,9 @@
       "source": "src/components/stat-card/stat-card.examples.tsx",
       "examples": [
         {
-          "name": "Aligned footer actions",
+          "name": "Pressable cards",
           "description": "Shows StatCardAction in the StatCard pattern. Use it when composing that part of StatCard.",
-          "code": "<StatCard\n  label=\"Receivables\"\n  value=\"$73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
+          "code": "<StatCard\n  pressable\n  label=\"Orders to process\"\n  value=\"13\"\n  action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n/>"
         }
       ],
       "props": [
@@ -32126,6 +32968,13 @@
           "source": "kit"
         },
         {
+          "name": "endAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only.",
+          "source": "kit"
+        },
+        {
           "name": "errorMessage",
           "type": "ReactNode | ((validation: ValidationResult) => ReactNode)",
           "required": false,
@@ -32162,11 +33011,26 @@
           "source": "kit"
         },
         {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
           "description": "Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets.",
+          "source": "kit"
+        },
+        {
+          "name": "startAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only.",
           "source": "kit"
         },
         {

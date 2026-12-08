@@ -65,6 +65,8 @@
 - **ConversationOutlineButton — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineButton.; Element div is outside the Kit catalog.
 - **ConversationOutlineMenu — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineMenu.; Element div is outside the Kit catalog.
 - **CountChip — composable:** No declared agent action or target adapter.
+- **CountryFlag — composable:** No declared agent action or target adapter.
+- **CountrySelect — composable:** No declared agent action or target adapter.
 - **CursorPagination — documented:** No valid candidate tree: Prop page is not a literal or binding.; Parent example does not contain CursorPagination.; Prop selectedCount is not a literal or binding.; Prop total is not a literal or binding.; Prop hasPrevious is not a literal or binding.
 - **DataGrid — documented:** No valid candidate tree: Prop data is not a literal or binding.
 - **DataTable — agent-actionable:** dataTable.filter, dataTable.sort, dataTable.select.
@@ -151,7 +153,7 @@
 - **PageBar — composable:** No declared agent action or target adapter.
 - **PageContent — composable:** No declared agent action or target adapter.
 - **PageCount — composable:** No declared agent action or target adapter.
-- **PageEdge — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageEdge.
+- **PageEdge — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageEdge.; Child expression requires application code.
 - **PageHeader — composable:** No declared agent action or target adapter.
 - **PageInset — composable:** No declared agent action or target adapter.
 - **PageProvider — composable:** No declared agent action or target adapter.
@@ -219,6 +221,8 @@
 - **SheetHeader — composable:** No declared agent action or target adapter.
 - **SheetTitle — composable:** No declared agent action or target adapter.
 - **Sidebar — composable:** No declared agent action or target adapter.
+- **SidebarAccount — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop collapsed is not a literal or binding.; Element div is outside the Kit catalog.; Prop icon is not a literal or binding.; Prop menu is not a literal or binding.; Parent example does not contain SidebarAccount.; Element p is outside the Kit catalog.
+- **SidebarAction — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop collapsed is not a literal or binding.; Element div is outside the Kit catalog.; Prop icon is not a literal or binding.; Prop menu is not a literal or binding.; Parent example does not contain SidebarAction.; Element p is outside the Kit catalog.
 - **SidebarContent — composable:** No declared agent action or target adapter.
 - **SidebarFooter — composable:** No declared agent action or target adapter.
 - **SidebarGroup — composable:** No declared agent action or target adapter.
@@ -236,7 +240,7 @@
 - **SplitButton — composable:** No declared agent action or target adapter.
 - **StackedBarChart — composable:** No declared agent action or target adapter.
 - **StatCard — composable:** No declared agent action or target adapter.
-- **StatCardAction — documented:** No valid candidate tree: Parent example does not contain StatCardAction.; Prop action is not a literal or binding.
+- **StatCardAction — documented:** No valid candidate tree: Prop action is not a literal or binding.; Parent example does not contain StatCardAction.
 - **StatGroup — composable:** No declared agent action or target adapter.
 - **StatusIcon — composable:** No declared agent action or target adapter.
 - **StatusLabel — composable:** No declared agent action or target adapter.

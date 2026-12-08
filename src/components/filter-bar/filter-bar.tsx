@@ -8,7 +8,7 @@ import { cn } from "../../lib/cn";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { viewControlClass } from "../../lib/view-control";
-import { Button } from "../button/button";
+import { Button, type ButtonProps } from "../button/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../command/command";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { Popover, PopoverTrigger } from "../popover/popover";
@@ -538,10 +538,13 @@ export function FilterButton({
   onChange,
   isDisabled = false,
   label: labelMessageOverride,
+  size = "sm",
   className,
 }: FilterControlProps & {
   /** Accessible name for the filter button; provide it when the control needs a clear label. */
-  label?: string }) {
+  label?: string;
+  /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it. */
+  size?: ButtonProps["size"] }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Filter") : labelMessageOverride;
   const count = fields.filter((f) => isFieldActive(f, value[f.id])).length;
@@ -551,14 +554,14 @@ export function FilterButton({
       <Button
         disabled={isDisabled}
         variant="outline"
-        size="sm"
+        size={size}
         data-active={count > 0 || undefined}
         aria-label={count ? t("{label}, {count} active", { label, count }) : label}
         className={cn(viewControlClass(count > 0), className)}
       >
         <ListFilter /> <span className="max-sm:sr-only">{label}</span>
         {count > 0 ? (
-          <span aria-hidden className="rounded-pill bg-primary px-1.5 text-2xs leading-4 text-primary-foreground tabular-nums">
+          <span aria-hidden className={cn("rounded-pill bg-primary text-primary-foreground tabular-nums", size === "md" || size === "lg" ? "px-2 text-xs leading-5" : "px-1.5 text-2xs leading-4")}>
             {count}
           </span>
         ) : null}

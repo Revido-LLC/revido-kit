@@ -67,6 +67,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | kanban/kanban-card | `Card actions` |
 | kbd/kbd | `Alt`; `Backspace`; `Ctrl`; `Del`; `Enter`; `Esc`; `Shift`; `Space`; `Tab`; `Win` |
 | link/link | `(opens in a new tab)` |
+| list-view/list-view | `Move up`; `Move down`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
 | menu/menu | `Context menu` |
 | meter/meter | `Not started`; `Remaining`; `projected` |
 | multi-combobox/multi-combobox | `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |

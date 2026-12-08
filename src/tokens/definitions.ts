@@ -21,6 +21,8 @@ const FEEDBACK = {
   info: { scale: "info", hue: 245, darkLightness: 0.76 },
 } as const;
 
+/** Hues of the Badge category tones: none is a status hue (27 red, 70 amber, 150 green, 245 info, 269 primary). */
+const BADGE_CATEGORY_HUES = [300, 190, 350, 45] as const;
 const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
 
 const DENSITY = {
@@ -199,6 +201,18 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     );
   }
 
+  BADGE_CATEGORY_HUES.forEach((hue, i) => {
+    const n1 = i + 1;
+    tokens.push(
+      color(`category-${n1}`, `color.category.${n1}.default`, hued(0.5, 0.15, hue), hued(0.78, 0.13, hue),
+        `Category ${n1} text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status.`),
+      color(`badge-category-${n1}`, `color.badge.category.${n1}`,
+        `color-mix(in srgb, ${hued(0.6, 0.15, hue)} 10%, ${n(25)})`,
+        `color-mix(in srgb, ${hued(0.65, 0.15, hue)} 18%, ${n(950)})`,
+        `Opaque category ${n1} soft badge surface.`),
+    );
+  });
+
   tokens.push(
     { name: "layer-raised", path: "layer.raised", type: "number", light: "10", description: "In-flow overlap such as chat actions, resize handles and focused calendar cells." },
     { name: "layer-sticky", path: "layer.sticky", type: "number", light: "20", description: "Sticky table or grid rows and columns." },
@@ -305,6 +319,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
     { name: "conversation-width", path: "layout.conversation.width", type: "dimension", light: "36rem", description: "Readable conversation column, shared by messages and composer." },
     { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
+    { name: "drawer-inset", path: "layout.drawer.inset", type: "dimension", light: "var(--shell-inset, 0.75rem)", description: "Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set." },
     { name: "drawer-width-xs", path: "layout.drawer.xs", type: "dimension", light: "18rem", description: "Compact sidebar drawer." },
     { name: "peek-width-default", path: "layout.peek.default", type: "dimension", light: "480px", description: "Default Peek width before user resizing." },
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },

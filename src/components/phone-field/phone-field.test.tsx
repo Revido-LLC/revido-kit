@@ -153,6 +153,15 @@ describe("PhoneField", () => {
     expect(onChange).toHaveBeenLastCalledWith("+32470123456", { country: "BE", isValid: true });
   });
 
+  it("shows the flag of the country on the picker and on every option, keeping the country name as the description", () => {
+    const { container } = render(<PhoneField label="Phone" countries={["NL", "BE"]} defaultCountry="NL" />);
+    expect(container.querySelector('[data-slot="country-flag"]')).toHaveAttribute("data-country", "NL");
+    fireEvent.click(within(screen.getByText("Phone").closest("[data-slot=phone-field]") as HTMLElement).getAllByRole("button")[0]!);
+    const options = screen.getAllByRole("option");
+    expect(options.map((option) => option.querySelector('[data-slot="country-flag"]')?.getAttribute("data-country"))).toEqual(["NL", "BE"]);
+    expect(screen.getByRole("option", { name: "+32", description: "Belgium" })).toBeInTheDocument();
+  });
+
   it("filters countries by name and pins preferred ones on top", () => {
     render(<PhoneField label="Phone" countries={["NL", "BE", "BY", "BZ", "DE"]} preferredCountries={["DE", "BE"]} />);
     fireEvent.click(within(screen.getByText("Phone").closest("[data-slot=phone-field]") as HTMLElement).getAllByRole("button")[0]!);

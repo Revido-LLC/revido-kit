@@ -22,6 +22,8 @@ const nl = {
 
 Visible app labels, option labels, record/document content, extra slash commands and application errors remain app-owned. Existing explicit label props keep precedence. Defaults in shared controls use the catalog so nested controls inherit translations; translate app-owned props alongside it. `priorityOptions(messages)`, `shortcutKeys(shortcut, { messages })` and `formatShortcut(shortcut, { messages })` accept the same catalog outside React; KbdGroup inherits it from the provider. Pure internal formatting helpers also receive the current formatter.
 
+`{row}` in `Select {row}` (DataTable's row selection checkbox) is the row `id` unless the table gets `getRowLabel`. Pass `getRowLabel={(row) => row.invoiceNumber}` so assistive technology announces a readable name instead of a technical id; an empty result falls back to the `id`. The translated template is unchanged: `{row}` is filled with the label.
+
 KitRenderer's `renderPlaceholder(type, diagnostics)` replaces the entire fallback, including loading states and developer diagnostics. Use it to render localized app copy instead of exposing validation messages:
 
 ```tsx

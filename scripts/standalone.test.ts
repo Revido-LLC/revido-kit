@@ -21,6 +21,15 @@ describe('standalone distribution', () => {
     expect(JSON.stringify(pkg.devDependencies)).not.toContain('workspace:');
     expect(read('tsconfig.json')).not.toContain('@revido/tsconfig');
   });
+  it('points the npm page at the public docs site, not the private repository', () => {
+    // Without `homepage`, npm links the private GitHub repository, which 404s for visitors and crawlers.
+    expect(pkg.homepage).toBe('https://kit.revido.co');
+    expect(pkg.keywords).toEqual(expect.arrayContaining(['react', 'components', 'design-system', 'tailwind', 'react-aria']));
+    const readme = read('README.md');
+    expect(readme.split('\n').slice(0, 6).join('\n')).toContain('https://kit.revido.co');
+    // The README is the npm page; a pinned version goes stale between releases.
+    expect(readme).not.toMatch(/@revido\/kit@\d/);
+  });
   it('requires deliberate protected public release dispatch after validation', () => {
     const workflow = read('.github/workflows/release.yml');
     expect(workflow).toContain('workflow_dispatch:');

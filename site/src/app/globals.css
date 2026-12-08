@@ -53,7 +53,12 @@
 .site-appearance-content p{font-size:13px;color:var(--foreground-secondary)}
 .site-appearance-presets,.site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px}
 .site-appearance-presets [aria-pressed=true]{border-color:var(--ring);background:var(--site-brand-paper)}
-.appearance-swatch{inline-size:12px;block-size:12px;flex:none;border-radius:var(--radius-sm);background:var(--swatch)}
+/* In the navigation popover the presets sit in an even grid; the toolbar keeps them in a row. */
+.site-appearance-content .site-appearance-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.site-appearance-content .site-appearance-presets>*{justify-content:flex-start}
+/* A preview tile: the neutral as a frame, accent and stage split on the diagonal, corners at half the preset's card radius so sharp and soft presets read differently. */
+.appearance-swatch{inline-size:18px;block-size:14px;flex:none;border-radius:calc(var(--swatch-radius,8px) / 2);background:linear-gradient(135deg,var(--swatch) 0 52%,var(--swatch-stage,var(--swatch)) 52% 100%);box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px color-mix(in oklch,var(--foreground) 14%,transparent)}
+.site-appearance-presets [aria-pressed=true] .appearance-swatch{box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px var(--ring)}
 .site-appearance-actions{border-block-start:1px solid var(--site-brand-border);padding-block-start:8px}
 .site-footer{border-block-start:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
 .site-footer-inner{max-inline-size:var(--site-frame-width);margin-inline:auto;padding-block:28px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;color:var(--site-muted);font-size:12px}
@@ -176,8 +181,12 @@
 .components-appearance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .components-appearance-label{color:var(--site-muted);font-size:12px;font-weight:600}
 .components-appearance .site-appearance-presets,.components-appearance .site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}
-.components-jobs{flex:1 0 min(100%,804px);min-inline-size:0;overflow-x:auto;scrollbar-width:thin}
+/* On narrow screens the job chips scroll sideways inside the Kit SegmentedControl, which fades the edges that hide more.
+   The control measures that after hydration, so until then this clip keeps the chips from widening the page; the margin
+   leaves room for the focus ring. */
+.components-jobs{flex:1 0 min(100%,804px);min-inline-size:0;overflow:clip;overflow-clip-margin:4px}
 @media(max-width:479px){.components-appearance-label{display:none}.components-appearance .appearance-name{display:none}}
+@media(max-width:719px){.components-appearance .appearance-action-label{display:none}}
 .components-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .components-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .components-start{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}

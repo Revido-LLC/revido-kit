@@ -74,7 +74,7 @@ test('site presets persist across routes, reach Spotlight, and reset on a phone'
 
   await styleButton.click();
   await appearance.getByRole('button',{name:'Light mode'}).click();
-  await appearance.getByRole('button',{name:'Reset style'}).click();
+  await appearance.getByRole('button',{name:'Kit default'}).click();
   await expect.poll(() => accent(header)).toBe(initial);
   await expect(header).toHaveCSS('background-color',paper);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { examples, meta } from "./avatar.examples";
 
 afterEach(cleanup);
@@ -21,5 +21,27 @@ describe("Avatar examples", () => {
     expect(within(matrix).getAllByRole("cell")).toHaveLength(10);
     expect(within(matrix).getAllByRole("img", { name: "Ada Lovelace" })).toHaveLength(5);
     expect(within(matrix).getAllByRole("img", { name: "Acme Corp" })).toHaveLength(5);
+  });
+
+  // Docs sites, the agent docs and the component previews all render this example. A real missing file would send a
+  // failing request from every one of them; an undecodable inline image fails the same way without leaving the page.
+  it("shows the broken-image fallback without requesting a missing file", () => {
+    const requested: string[] = [];
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src")!;
+    vi.spyOn(HTMLImageElement.prototype, "src", "set").mockImplementation(function (this: HTMLImageElement, value: string) {
+      requested.push(value);
+      descriptor.set!.call(this, value);
+    });
+    const setAttribute = HTMLImageElement.prototype.setAttribute;
+    vi.spyOn(HTMLImageElement.prototype, "setAttribute").mockImplementation(function (this: HTMLImageElement, name: string, value: string) {
+      if (name === "src") requested.push(value);
+      setAttribute.call(this, name, value);
+    });
+    const example = examples.find((item) => item.name.toLowerCase().includes("fallback"))!;
+    expect(example).toBeDefined();
+    render(<>{example.render()}</>);
+    expect(requested.length).toBeGreaterThan(0);
+    for (const url of requested) expect(url, url).toMatch(/^data:/);
+    vi.restoreAllMocks();
   });
 });

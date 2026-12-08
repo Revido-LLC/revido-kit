@@ -5,6 +5,8 @@ import registry from '@revido/kit/registry.json';
 import {ExampleCanvas} from '../../../../features/examples/example-canvas';
 import {revDraftSlugs} from '../../../../features/examples/rev-draft-slugs';
 
+// A full-screen copy of one example: useful to open, but it should not compete with the component page in search.
+export const metadata={robots:{index:false,follow:true}};
 export const dynamicParams=false;
 export function generateStaticParams(){return registry.components.filter(entry=>revDraftSlugs.has(entry.slug)).flatMap(entry=>entry.examples.map((_,index)=>({slug:entry.slug,index:String(index)})));}
 

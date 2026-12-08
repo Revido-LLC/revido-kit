@@ -86,7 +86,7 @@ test.describe('components index',()=>{
   const themed=await primary(page);
   await page.reload();
   await expect.poll(()=>primary(page)).toBe(themed);
-  await page.getByRole('button',{name:'Reset style'}).click();
+  await page.getByRole('button',{name:'Kit default'}).click();
   await expect.poll(()=>primary(page)).toBe(before);
   await expect(page.getByText('Showing in Kit default')).toBeVisible();
  });

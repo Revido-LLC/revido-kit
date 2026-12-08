@@ -67,10 +67,13 @@ describe("SegmentedControl", () => {
         <SegmentedControl aria-label="View" value="board" onChange={vi.fn()} options={options} size={size} />
       </>,
     );
-    // The only addition is the positioning that anchors the sliding pill.
-    const segmentedTrack = screen.getByRole("radiogroup", { name: "View" }).className.split(" ").filter((c) => c !== "relative" && c !== "isolate" && c !== "group/segments");
+    // The only additions are the positioning that anchors the sliding pill and the scroll treatment for a track
+    // whose options do not fit (inert until the track carries data-overflow).
+    const overflowOnly = (c: string) => c.startsWith("data-overflow:") || c === "group-data-overflow/segments:focus-visible:ring-inset";
+    const segmentedTrack = screen.getByRole("radiogroup", { name: "View" }).className.split(" ").filter((c) => c !== "relative" && c !== "isolate" && c !== "group/segments" && !overflowOnly(c));
     expect(segmentedTrack.join(" ")).toBe(screen.getByRole("tablist", { name: "Tabs" }).className);
-    expect(screen.getByRole("radio", { name: "Board" }).className).toBe(screen.getByRole("tab", { name: "Board" }).className);
+    const segment = screen.getByRole("radio", { name: "Board" }).className.split(" ").filter((c) => !overflowOnly(c)).join(" ");
+    expect(segment).toBe(screen.getByRole("tab", { name: "Board" }).className);
   });
   it("hides labels visually below a breakpoint but keeps them as accessible names", () => {
     render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={options} hideLabelsBelow="sm" />);
@@ -151,4 +154,67 @@ describe("SegmentedControl", () => {
 it("supports a prominent primary view switch without changing radio semantics", () => {
  const {container}=render(<SegmentedControl emphasis="primary" size="lg" aria-label="Views" value="board" onChange={vi.fn()} options={options} />);
  expect(screen.getByRole("radiogroup",{name:"Views"})).toHaveAttribute("data-emphasis","primary"); expect(screen.getByRole("radio",{name:"Board"})).toHaveClass("h-control-height-lg","selected:text-primary-foreground"); expect(container.firstElementChild).toHaveClass("border-border","rounded-control");
+});
+
+describe("SegmentedControl overflow", () => {
+  const many = ["All", "Actions", "Input", "Records", "Charts", "Chat", "Navigate", "Layout"].map((label) => ({ value: label.toLowerCase(), label }));
+  const scroll = new WeakMap<Element, number>();
+  let layout: { scrollWidth: number; clientWidth: number; selectedLeft: number; selectedWidth: number };
+
+  function mockLayout(next: typeof layout) {
+    layout = next;
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(function (this: HTMLElement) { return this.dataset.slot === "segmented-control" ? layout.scrollWidth : 0; });
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) { return this.dataset.slot === "segmented-control" ? layout.clientWidth : 0; });
+    vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) { return this.getAttribute("data-selected") === "true" ? layout.selectedLeft : 0; });
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) { return this.getAttribute("data-selected") === "true" ? layout.selectedWidth : 0; });
+    Object.defineProperty(HTMLElement.prototype, "scrollLeft", { configurable: true, get(this: Element) { return scroll.get(this) ?? 0; }, set(this: Element, value: number) { scroll.set(this, value); } });
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    delete (HTMLElement.prototype as { scrollLeft?: number }).scrollLeft;
+  });
+
+  it("stays a plain track when every option fits", () => {
+    mockLayout({ scrollWidth: 200, clientWidth: 200, selectedLeft: 0, selectedWidth: 40 });
+    render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track).not.toHaveAttribute("data-overflow");
+    expect(track).not.toHaveAttribute("data-overflow-start");
+    expect(track).not.toHaveAttribute("data-overflow-end");
+  });
+
+  it("scrolls sideways when the options do not fit, and marks only the edges that hide more", () => {
+    mockLayout({ scrollWidth: 600, clientWidth: 200, selectedLeft: 0, selectedWidth: 40 });
+    render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track).toHaveAttribute("data-overflow");
+    expect(track).not.toHaveAttribute("data-overflow-start");
+    expect(track).toHaveAttribute("data-overflow-end");
+    track.scrollLeft = 400;
+    fireEvent.scroll(track);
+    expect(track).toHaveAttribute("data-overflow-start");
+    expect(track).not.toHaveAttribute("data-overflow-end");
+    track.scrollLeft = 150;
+    fireEvent.scroll(track);
+    expect(track).toHaveAttribute("data-overflow-start");
+    expect(track).toHaveAttribute("data-overflow-end");
+  });
+
+  it("brings the selected option into view inside the track, clear of the edge fade, without scrolling the page", () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    const pageScroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    mockLayout({ scrollWidth: 600, clientWidth: 200, selectedLeft: 400, selectedWidth: 60 });
+    render(<SegmentedControl aria-label="Job" value="navigate" onChange={vi.fn()} options={many} />);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track.scrollLeft).toBe(400 + 60 - 200 + 24);
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(pageScroll).not.toHaveBeenCalled();
+  });
+
+  it("draws focus rings inside the track while it scrolls, so the scroll edge cannot clip them", () => {
+    render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    expect(screen.getByRole("radio", { name: "All" }).className).toContain("group-data-overflow/segments:focus-visible:ring-inset");
+  });
 });

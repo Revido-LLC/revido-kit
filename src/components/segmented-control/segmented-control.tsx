@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { Tooltip } from "../tooltip/tooltip";
@@ -41,11 +42,74 @@ const SEGMENT_SELECTOR = '[data-slot="segmented-control-option"]';
 
 const HIDDEN_LABEL = { sm: "max-sm:sr-only", md: "max-md:sr-only" } as const;
 
+/** Width of the fade at an edge that hides more options; the selected option is kept this far clear of it. */
+const EDGE_FADE = 24;
+
+interface TrackOverflow { overflow: boolean; start: boolean; end: boolean; rtl: boolean }
+const FITS: TrackOverflow = { overflow: false, start: false, end: false, rtl: false };
+
+/**
+ * When the options are wider than the room the track has, the track scrolls sideways instead of spilling out. Each
+ * edge that hides options fades out, and the selected option is scrolled clear of the fade. The scroll treatment is
+ * applied only while the track overflows: a scroll container clips on both axes, so a track that fits keeps its focus
+ * rings unclipped. Scrolling sets the track's own scrollLeft, never scrollIntoView, so the page does not move.
+ */
+function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string, deps: ReadonlyArray<unknown>): TrackOverflow {
+  const [state, setState] = useState<TrackOverflow>(FITS);
+
+  useIsomorphicLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const update = () => {
+      const hidden = track.scrollWidth - track.clientWidth;
+      const overflow = hidden > 1;
+      // RTL tracks report a negative scrollLeft that grows towards the inline end.
+      const offset = Math.abs(track.scrollLeft);
+      const next: TrackOverflow = overflow
+        ? { overflow, start: offset > 1, end: offset < hidden - 1, rtl: getComputedStyle(track).direction === "rtl" }
+        : FITS;
+      setState((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end && prev.rtl === next.rtl ? prev : next));
+    };
+    update();
+    track.addEventListener("scroll", update, { passive: true });
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    resizeObserver?.observe(track);
+    return () => {
+      track.removeEventListener("scroll", update);
+      resizeObserver?.disconnect();
+    };
+  }, deps);
+
+  useIsomorphicLayoutEffect(() => {
+    const track = trackRef.current;
+    // Physical offsets only map onto scrollLeft directly in left-to-right tracks.
+    if (!track || !state.overflow || state.rtl) return;
+    const selected = track.querySelector<HTMLElement>(`${SEGMENT_SELECTOR}[data-selected="true"]`);
+    if (!selected) return;
+    const left = selected.offsetLeft;
+    const right = left + selected.offsetWidth;
+    if (left - EDGE_FADE < track.scrollLeft) track.scrollLeft = Math.max(0, left - EDGE_FADE);
+    else if (right + EDGE_FADE > track.scrollLeft + track.clientWidth) track.scrollLeft = right + EDGE_FADE - track.clientWidth;
+  }, [value, state.overflow, state.rtl]);
+
+  return state;
+}
+
+function edgeMask({ overflow, start, end, rtl }: TrackOverflow): CSSProperties | undefined {
+  if (!overflow) return undefined;
+  const from = start ? `transparent 0, #000 ${EDGE_FADE}px` : "#000 0";
+  const to = end ? `#000 calc(100% - ${EDGE_FADE}px), transparent 100%` : "#000 100%";
+  const maskImage = `linear-gradient(to ${rtl ? "left" : "right"}, ${from}, ${to})`;
+  return { maskImage, WebkitMaskImage: maskImage };
+}
+
 /**
  * An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
  * or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
  * and Select when there are more than about five choices. Arrow keys move
- * between choices; Space and Enter select the focused choice.
+ * between choices; Space and Enter select the focused choice. When the options
+ * are wider than the room available, the track scrolls sideways with a fade at
+ * each edge that hides more, and keeps the selected choice in view.
  */
 export function SegmentedControl<T extends string>({
   value,
@@ -60,6 +124,7 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   const trackRef = useRef<HTMLDivElement>(null);
   const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [value, options.length, size, iconOnly, hideLabelsBelow]);
+  const overflow = useTrackOverflow(trackRef, value, [options.length, size, iconOnly, hideLabelsBelow]);
 
   return (
     <ToggleButtonGroup
@@ -76,7 +141,17 @@ export function SegmentedControl<T extends string>({
       }}
       // `relative isolate` anchors the sliding pill; `data-pill` tells the options it now paints the raised surface.
       data-pill={box ? "" : undefined}
-      className={cn(segmentStyles.track, "group/segments relative isolate", emphasis === "primary" && "gap-1 rounded-control border border-border p-1", className)}
+      data-overflow={overflow.overflow ? "" : undefined}
+      data-overflow-start={overflow.start ? "" : undefined}
+      data-overflow-end={overflow.end ? "" : undefined}
+      style={edgeMask(overflow)}
+      className={cn(
+        segmentStyles.track,
+        "group/segments relative isolate",
+        "data-overflow:overflow-x-auto data-overflow:overscroll-x-contain data-overflow:[scrollbar-width:none] data-overflow:[&::-webkit-scrollbar]:hidden",
+        emphasis === "primary" && "gap-1 rounded-control border border-border p-1",
+        className,
+      )}
     >
       <SegmentIndicator box={box} animated={animated} slot="segmented-control-indicator" className={emphasis === "primary" ? "rounded-control bg-primary" : undefined} />
       {options.map((option) => {
@@ -87,7 +162,7 @@ export function SegmentedControl<T extends string>({
             aria-label={iconOnly ? option.label : undefined}
             isDisabled={option.isDisabled}
             data-slot="segmented-control-option"
-            className={cn(...segmentStyles.segment, segmentStyles.sizes[size], emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
+            className={cn(...segmentStyles.segment, segmentStyles.sizes[size], "group-data-overflow/segments:focus-visible:ring-inset", emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
           >
             <OptionItemContent inheritIconColor={emphasis === "primary"} presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />
           </ToggleButton>

@@ -200,6 +200,12 @@ test.describe('components index',()=>{
   await expect(jobChip(page,/^Navigate/)).toBeChecked();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  });
+ test('the filter toolbar sits on the page surface rather than a box of its own',async({page})=>{
+  await page.goto('/components');
+  await expect(page.locator('.components-toolbar')).toBeVisible();
+  const [toolbar,surface]=await page.evaluate(()=>[getComputedStyle(document.querySelector('.components-toolbar')!).backgroundColor,getComputedStyle(document.querySelector('.site')!).backgroundColor]);
+  expect(toolbar).toBe(surface);
+ });
 });
 
 test('the production page lists every real component without JavaScript',async({browser})=>{

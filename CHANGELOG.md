@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.23.2
+
+### Patch Changes
+
+- e08a2b7: The npm page now links to kit.revido.co instead of the private repository, lists search keywords, and the README install commands no longer pin an old version.
+
 ## 0.23.1
 
 ### Patch Changes

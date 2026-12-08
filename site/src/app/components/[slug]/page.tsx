@@ -12,8 +12,21 @@ import { ComponentHeader } from '../../../features/catalog/component-header';
 import { ExampleBlocks } from '../../../features/catalog/example-blocks';
 import { PropsTable } from '../../../features/catalog/props-table';
 import { StructuredData } from '../../../features/seo/json-ld';
-import { componentMetadata } from '../../../features/seo/metadata';
+import { componentDescription, componentMetadata } from '../../../features/seo/metadata';
 import { breadcrumbJsonLd, componentPageJsonLd } from '../../../features/seo/structured-data';
+
+type RegistryComponent = (typeof registry.components)[number];
+
+/** What the meta description and the structured data both describe the page from. */
+function snippetSource(component: RegistryComponent) {
+  return {
+    component: component.component,
+    description: component.description,
+    docs: 'docs' in component ? component.docs : undefined,
+    whenToUse: component.whenToUse,
+    composedWith: 'composedWith' in component ? String(component.composedWith) : undefined,
+  };
+}
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -23,7 +36,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const component = registry.components.find(item => item.slug === slug);
-  return component ? componentMetadata({ slug, component: component.component, description: component.description }) : {};
+  return component ? componentMetadata({ slug, ...snippetSource(component) }) : {};
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,7 +51,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const parentPath = parent && relatedComponentPath(parent, registry.components);
   return <main id="main-content" tabIndex={-1} className="component-detail">
     <StructuredData data={[
-      componentPageJsonLd({ slug, component: component.component, description: component.description, parentName: parent }),
+      componentPageJsonLd({ slug, component: component.component, description: componentDescription(snippetSource(component)), parentName: parent }),
       breadcrumbJsonLd([{ name: 'Components', path: '/components' }, { name: component.component, path: `/components/${slug}` }]),
     ]} />
     <Page>

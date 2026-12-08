@@ -36,11 +36,21 @@ describe('sitemap lastmod', () => {
     expect(sitemapLastModified({shallow: true, log: LOG, componentSources: {}})).toBeUndefined();
   });
 
-  it('matches git for a real component folder', () => {
-    const run = (...args: string[]) => execFileSync('git', args, {encoding: 'utf8'}).trim();
-    if (run('rev-parse', '--is-shallow-repository') === 'true') return; // CI checks out one commit.
+  it('matches git for a real component folder, or gives no dates where git cannot be trusted', () => {
+    const run = (...args: string[]) => execFileSync('git', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim();
     const button = registry.components.find(component => component.slug === 'button')!;
     const dated = sitemapLastModified({componentSources: {button: button.source}});
+    let shallow: string;
+    try {
+      shallow = run('rev-parse', '--is-shallow-repository');
+    } catch {
+      shallow = 'unusable'; // CI's container refuses the checkout as "dubious ownership".
+    }
+    if (shallow !== 'false') {
+      // CI checks out one commit, or git refuses the checkout: the sitemap must then carry no dates at all.
+      expect(dated).toBeUndefined();
+      return;
+    }
     // `:/` anchors the pathspec at the repository root; vitest runs from site/.
     expect(dated?.('/components/button')).toBe(run('log', '-1', '--format=%cI', '--', ':/src/components/button'));
   });

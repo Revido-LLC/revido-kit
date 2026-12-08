@@ -5,6 +5,7 @@ import registry from '@revido/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
 import { ComponentPreview } from '../../../features/examples/component-preview';
 import { revDraftSlugs } from '../../../features/examples/rev-draft-slugs';
+import { examplesUsing } from '../../../features/examples/workflow-examples';
 import { jobNeighbors, toIndexComponents } from '../../../features/catalog/index-model';
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
 import { AgentMenu } from '../../../features/catalog/agent-menu';
@@ -49,6 +50,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
   const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
   const parentPath = parent && relatedComponentPath(parent, registry.components);
+  const usedIn = examplesUsing(component.component);
   return <main id="main-content" tabIndex={-1} className="component-detail">
     <StructuredData data={[
       componentPageJsonLd({ slug, component: component.component, description: componentDescription(snippetSource(component)), parentName: parent }),
@@ -67,6 +69,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       <Prose>
         <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}>{item}</li>)}</ul>
         {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}>{item}</li>)}</ul></>}
+        {usedIn.length > 0 && <section aria-labelledby="used-in-examples" className="flex flex-col gap-2">
+          <h2 id="used-in-examples">See it in a working example</h2>
+          <ul>{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link>: {example.description}</li>)}</ul>
+        </section>}
         <h2>Import</h2><pre><code>{componentImport(component)}</code></pre>
         {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}>{item}</li>)}</ul></>}
         {component.props.length > 0 && <><h2>Props</h2><p>Props documented by the Kit. Refer to the TypeScript types for the complete interface, including inherited props.</p><PropsTable rows={component.props.map(prop => ({id:prop.name,name:prop.name+(prop.required?' (required)':''),type:prop.type,defaultValue:'default' in prop && prop.default != null ? String(prop.default) : '—',description:'description' in prop ? String(prop.description ?? '') : ''}))} /></>}

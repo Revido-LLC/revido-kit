@@ -1,14 +1,22 @@
 import {Badge, Button, Card, Link} from '@revido/kit';
+import registry from '@revido/kit/registry.json';
 import {notFound} from 'next/navigation';
+import {relatedComponentPath} from '../../../features/catalog/documentation';
 import {WorkflowDemo} from '../../../features/examples/workflow-demo';
 import {workflowExamples} from '../../../features/examples/workflow-examples';
 import {kitStarterUrl} from '../../../features/home/agent-start';
 import {StructuredData} from '../../../features/seo/json-ld';
-import {pageMetadata} from '../../../features/seo/metadata';
+import {pageMetadata, trimDescription} from '../../../features/seo/metadata';
 import {breadcrumbJsonLd, examplePageJsonLd} from '../../../features/seo/structured-data';
 import styles from '../examples.module.css';
 
 type WorkflowPageProps = {params: Promise<{workflow: string}>};
+
+/** A component's catalog summary, cut to its first sentence so the list stays scannable. */
+function summary(description: string): string {
+  const flat = description.replace(/[`*]/g, '').replace(/\s+/g, ' ').trim();
+  return trimDescription(flat.match(/^.+?[.:](?=\s|$)/)?.[0].replace(/:$/, '.') ?? flat, 120);
+}
 
 export function generateStaticParams() {
   return workflowExamples.map(example => ({workflow: example.slug}));
@@ -41,6 +49,14 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
         </header>
         <div className={styles.workflowBody}><WorkflowDemo workflow={example.slug} /></div>
       </Card>
+    </section>
+    <section className={styles.workflowComponents} aria-labelledby="built-with">
+      <h2 id="built-with">Components in this example</h2>
+      <ul>{example.components.map(name => {
+        const entry = registry.components.find(component => component.component === name);
+        const path = relatedComponentPath(name, registry.components);
+        return entry && path ? <li key={name}><Link href={path}>{name}</Link><span>{summary(entry.description)}</span></li> : null;
+      })}</ul>
     </section>
     <footer className={styles.workflowFooter}>
       <Button href={kitStarterUrl} shape="control">Get the Next.js starter</Button>

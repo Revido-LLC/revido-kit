@@ -11,10 +11,19 @@ import { AgentMenu } from '../../../features/catalog/agent-menu';
 import { ComponentHeader } from '../../../features/catalog/component-header';
 import { ExampleBlocks } from '../../../features/catalog/example-blocks';
 import { PropsTable } from '../../../features/catalog/props-table';
+import { StructuredData } from '../../../features/seo/json-ld';
+import { componentMetadata } from '../../../features/seo/metadata';
+import { breadcrumbJsonLd, componentPageJsonLd } from '../../../features/seo/structured-data';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
   return registry.components.map(component => ({ slug: component.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const component = registry.components.find(item => item.slug === slug);
+  return component ? componentMetadata({ slug, component: component.component, description: component.description }) : {};
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,6 +37,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
   const parentPath = parent && relatedComponentPath(parent, registry.components);
   return <main id="main-content" tabIndex={-1} className="component-detail">
+    <StructuredData data={[
+      componentPageJsonLd({ slug, component: component.component, description: component.description, parentName: parent }),
+      breadcrumbJsonLd([{ name: 'Components', path: '/components' }, { name: component.component, path: `/components/${slug}` }]),
+    ]} />
     <Page>
       <ComponentHeader
         component={items.find(item => item.slug === slug)!}

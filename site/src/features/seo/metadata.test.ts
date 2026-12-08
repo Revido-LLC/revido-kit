@@ -43,10 +43,18 @@ describe('page metadata',()=>{
   expect(meta.alternates).toEqual({canonical:'/docs'});
   expect(meta.openGraph).toMatchObject({type:'website',title:'Quickstart | Revido Kit',description:'Install Kit in your React app.',url:'/docs'});
  });
- it('keeps the social card image on pages that set their own Open Graph data',()=>{
-  for(const meta of [pageMetadata({path:'/docs',title:'Quickstart',description:'Install.'}),componentMetadata({slug:'button',component:'Button',description:'Action'})]){
-   expect(meta.openGraph.images).toEqual([{url:'/opengraph-image.png',width:1200,height:630,alt:expect.stringMatching(/\S/)}]);
-   expect(meta.twitter.images).toEqual([{url:'/twitter-image.png',width:1200,height:630,alt:expect.stringMatching(/\S/)}]);
+ it('keeps the brand card on pages that set their own Open Graph data but have no card',()=>{
+  const meta=pageMetadata({path:'/somewhere',title:'Somewhere',description:'Text.'});
+  expect(meta.openGraph.images).toEqual([{url:'/opengraph-image.png',width:1200,height:630,alt:expect.stringMatching(/\S/)}]);
+  expect(meta.twitter.images).toEqual([{url:'/twitter-image.png',width:1200,height:630,alt:expect.stringMatching(/\S/)}]);
+ });
+ it('gives a page with a card that card for both Open Graph and Twitter',()=>{
+  for(const [meta,url] of [[componentMetadata({slug:'button',component:'Button',description:'Action'}),'/og/components-button.png'],[pageMetadata({path:'/docs',title:'Quickstart',description:'Install.',card:'docs'}),'/og/docs.png']] as const){
+   expect(meta.openGraph.images).toEqual([{url,width:1200,height:630,alt:expect.stringContaining('kit.revido.co')}]);
+   expect(meta.twitter.images).toEqual(meta.openGraph.images);
   }
+ });
+ it('refuses a card id with no card, so a typo cannot ship a broken image link',()=>{
+  expect(()=>pageMetadata({path:'/docs',title:'Quickstart',description:'Install.',card:'doc'})).toThrow(/No share card "doc"/);
  });
 });

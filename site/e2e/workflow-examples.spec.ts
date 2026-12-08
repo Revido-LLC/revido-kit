@@ -55,3 +55,20 @@ test('monitor settings updates an interval and pauses a sample monitor', async (
   await expect(monitor.getByRole('gridcell',{name:'Paused'})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('an example links to the components it is built with, and those pages link back', async ({page}) => {
+  await page.goto('/examples/event-explorer');
+  const builtWith = page.getByRole('region',{name:'Components in this example'});
+  await expect(builtWith.getByRole('link')).toHaveText(['DataTable','SearchField','Sheet','Badge']);
+  await builtWith.getByRole('link',{name:'SearchField'}).click();
+  await expect(page).toHaveURL(/\/components\/search-field$/);
+  const usedIn = page.getByRole('region',{name:'See it in a working example'});
+  await expect(usedIn.getByRole('link')).toHaveText(['Event explorer']);
+  await expect(usedIn.getByRole('link',{name:'Event explorer'})).toHaveAttribute('href','/examples/event-explorer');
+});
+
+test('components no example uses do not get an empty examples section', async ({page}) => {
+  await page.goto('/components/popover');
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  await expect(page.getByRole('region',{name:'See it in a working example'})).toHaveCount(0);
+});

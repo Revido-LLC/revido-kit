@@ -1,9 +1,9 @@
 import type {Metadata} from 'next';
 import {shareCardAlt, shareCardPath, shareCards, SHARE_CARD_SIZE} from './share-card/cards';
-import {trimDescription} from './metadata-text';
+import {componentDescription, trimDescription} from './metadata-text';
 import {SITE_NAME} from './site';
 
-export {trimDescription};
+export {componentDescription, trimDescription};
 
 export interface PageMeta {
   title: string;
@@ -50,11 +50,11 @@ export function pageMetadata({path, title, description, card, type}: {path: stri
   return buildMeta({path, title: `${title} | ${SITE_NAME}`, description, card, type});
 }
 
-export function componentMetadata({slug, component, description}: {slug: string; component: string; description: string}): PageMeta {
+export function componentMetadata({slug, component, description, docs, composedWith, whenToUse}: {slug: string; component: string; description: string; docs?: string; composedWith?: string; whenToUse?: readonly string[]}): PageMeta {
   return buildMeta({
     path: `/components/${slug}`,
     title: `${component} — React component | ${SITE_NAME}`,
-    description,
+    description: componentDescription({component, description, docs, composedWith, whenToUse}),
     type: 'article',
     markdown: `/components/${slug}.md`,
     card: `components-${slug}`,

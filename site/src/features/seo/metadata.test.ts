@@ -1,12 +1,47 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {componentMetadata,componentsIndexMetadata,homeMetadata,pageMetadata,trimDescription} from './metadata';
+import {componentDescription,componentMetadata,componentsIndexMetadata,homeMetadata,pageMetadata,trimDescription} from './metadata';
+
+const LONG='Action or styled navigation: bind onPress for actions, href for navigation, and loading while a save blocks the screen.';
+
+describe('component descriptions',()=>{
+ it('names a terse part, its parent and the library, then uses the fuller docs sentence',()=>{
+  expect(componentDescription({component:'CommandItem',description:'One result.',docs:'One result. `onSelect` runs on click or Enter; `keywords` widen matching.\n\nMore detail.',composedWith:'Command'}))
+   .toBe('CommandItem is part of Command in Revido Kit, an accessible React component library. One result. onSelect runs on click or Enter; keywords widen matching.');
+ });
+ it('names a terse standalone component as a React component',()=>{
+  expect(componentDescription({component:'Kbd',description:'A keyboard key.',docs:'A keyboard key.'}))
+   .toBe('Kbd is an accessible React component in Revido Kit. A keyboard key.');
+ });
+ it('keeps the summary rather than docs that say something else',()=>{
+  expect(componentDescription({component:'Tab',description:'One segment.',docs:'Tabs switch between panels.',composedWith:'Tabs'}))
+   .toBe('Tab is part of Tabs in Revido Kit, an accessible React component library. One segment.');
+ });
+ it('replaces a generated "X is a part of Y" summary with the use case instead of repeating it',()=>{
+  expect(componentDescription({component:'PeekBody',description:'PeekBody is a part of Peek.',composedWith:'Peek',whenToUse:['Use PeekBody when composing Peek.','Space-to-peek on a list row (details beside the list).']}))
+   .toBe('PeekBody is part of Peek in Revido Kit, an accessible React component library. Use it for space-to-peek on a list row (details beside the list).');
+ });
+ it('leaves a description that is already long enough alone',()=>{
+  expect(componentDescription({component:'Button',description:LONG,docs:'Other text.'})).toBe(LONG);
+ });
+ it('gives every registry component a snippet that names it and fills the search result',()=>{
+  for(const entry of registry.components){
+   const text=componentDescription({component:entry.component,description:entry.description,docs:entry.docs,whenToUse:entry.whenToUse,composedWith:'composedWith' in entry?String(entry.composedWith):undefined});
+   expect(text.split(`${entry.component} is`).length,`${entry.slug} names itself twice`).toBeLessThanOrEqual(2);
+   expect(text.length,entry.slug).toBeGreaterThanOrEqual(70);
+   expect(text.length,entry.slug).toBeLessThanOrEqual(160);
+   // Long summaries stay as written (the page title already names the component); expanded ones must name it.
+   if(entry.description.length<100) expect(text,entry.slug).toContain(entry.component);
+   expect(text,entry.slug).not.toMatch(/`|\n/);
+  }
+ });
+});
 
 describe('page metadata',()=>{
  it('gives a component page its own title, canonical URL and Markdown alternate',()=>{
-  const meta=componentMetadata({slug:'button',component:'Button',description:'Action or styled navigation'});
+  const meta=componentMetadata({slug:'button',component:'Button',description:LONG});
   expect(meta.title).toBe('Button — React component | Revido Kit');
-  expect(meta.description).toBe('Action or styled navigation');
+  expect(meta.description).toBe(LONG);
   expect(meta.alternates).toEqual({canonical:'/components/button',types:{'text/markdown':'/components/button.md'}});
   expect(meta.openGraph).toMatchObject({type:'article',title:'Button — React component | Revido Kit',url:'/components/button'});
  });

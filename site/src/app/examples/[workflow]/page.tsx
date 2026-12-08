@@ -3,7 +3,9 @@ import {notFound} from 'next/navigation';
 import {WorkflowDemo} from '../../../features/examples/workflow-demo';
 import {workflowExamples} from '../../../features/examples/workflow-examples';
 import {kitStarterUrl} from '../../../features/home/agent-start';
+import {StructuredData} from '../../../features/seo/json-ld';
 import {pageMetadata} from '../../../features/seo/metadata';
+import {breadcrumbJsonLd, examplePageJsonLd} from '../../../features/seo/structured-data';
 import styles from '../examples.module.css';
 
 type WorkflowPageProps = {params: Promise<{workflow: string}>};
@@ -15,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({params}: WorkflowPageProps) {
   const {workflow} = await params;
   const example = workflowExamples.find(item => item.slug === workflow);
-  return example ? pageMetadata({path: `/examples/${example.slug}`, title: `${example.title} — working React example`, description: `${example.description} A working workflow built with Revido Kit components and sample data.`}) : {};
+  return example ? pageMetadata({path: `/examples/${example.slug}`, title: `${example.title} — working React example`, description: `${example.description} A working workflow built with Revido Kit components and sample data.`, card: `examples-${example.slug}`, type: 'article'}) : {};
 }
 
 export default async function WorkflowPage({params}: WorkflowPageProps) {
@@ -24,6 +26,7 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
   if (!example) notFound();
 
   return <main id="main-content" tabIndex={-1} className={styles.page}>
+    <StructuredData data={[examplePageJsonLd(example), breadcrumbJsonLd([{name: 'Examples', path: '/examples'}, {name: example.title, path: `/examples/${example.slug}`}])]} />
     <Link href="/examples" variant="subtle" className={styles.workflowBack}>All examples</Link>
     <header className={styles.workflowHeading}>
       <p>Independent example inspired by {example.inspiration}</p>

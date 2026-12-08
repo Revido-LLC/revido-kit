@@ -13,4 +13,7 @@ export default [
     },
   },
   ...kitEslint({ tailwindEntry: 'src/app/globals.css', restyle: 'error' }),
+  // Share cards are PNGs drawn at build time by next/og, which reads only inline styles and fixed colours: no CSS,
+  // no tokens, no themes. The token rules guard the live UI, which this file never renders.
+  { files: ['src/features/seo/share-card/render.tsx'], rules: { 'no-restricted-syntax': 'off' } },
 ];

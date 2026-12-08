@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {breadcrumbJsonLd,componentPageJsonLd,componentsIndexJsonLd,jsonLdScript,webSiteJsonLd} from './structured-data';
+import {breadcrumbJsonLd,builderJsonLd,componentPageJsonLd,componentsIndexJsonLd,docsPageJsonLd,examplePageJsonLd,examplesIndexJsonLd,jsonLdScript,kitPackageJsonLd,webSiteJsonLd} from './structured-data';
 
 describe('structured data',()=>{
  it('describes the components index as a collection of real components with absolute URLs',()=>{
@@ -41,5 +41,21 @@ describe('structured data',()=>{
   expect(script).not.toContain('</script');
   expect(script).not.toContain('<script');
   expect(JSON.parse(script)).toEqual({name:'</script><script>alert(1)</script>'});
+ });
+
+ it('ties the site to the npm package it documents',()=>{
+  expect(kitPackageJsonLd('0.23.1')).toMatchObject({'@type':'SoftwareSourceCode',name:'@revido/kit',version:'0.23.1',sameAs:['https://www.npmjs.com/package/@revido/kit'],license:'https://opensource.org/licenses/MIT',publisher:{'@type':'Organization',name:'Revido',logo:'https://kit.revido.co/apple-icon.png'}});
+ });
+
+ it('gives component, docs and example articles their own share card as the article image',()=>{
+  expect(componentPageJsonLd({slug:'button',component:'Button',description:'Action'}).image).toBe('https://kit.revido.co/og/components-button.png');
+  expect(docsPageJsonLd()).toMatchObject({'@type':'TechArticle',url:'https://kit.revido.co/docs',image:'https://kit.revido.co/og/docs.png',about:{name:'@revido/kit'}});
+  expect(examplePageJsonLd({slug:'invoice-review',title:'Invoice review',description:'Review an invoice.'})).toMatchObject({'@type':'TechArticle',url:'https://kit.revido.co/examples/invoice-review',image:'https://kit.revido.co/og/examples-invoice-review.png'});
+ });
+
+ it('lists the examples and describes the builder as a free web app',()=>{
+  const examples=examplesIndexJsonLd([{slug:'invoice-review',title:'Invoice review',description:'Review an invoice.'}]);
+  expect(examples).toMatchObject({'@type':'CollectionPage',url:'https://kit.revido.co/examples',mainEntity:{numberOfItems:1,itemListElement:[{name:'Invoice review',url:'https://kit.revido.co/examples/invoice-review'}]}});
+  expect(builderJsonLd()).toMatchObject({'@type':'WebApplication',applicationCategory:'DeveloperApplication',url:'https://kit.revido.co/build',offers:{price:'0'}});
  });
 });

@@ -38,6 +38,7 @@
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
+| `getRowLabel` | `((row: TData) => string)` |  | Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
 | `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
@@ -97,12 +98,12 @@ const columns = helper.columns([
 
 ### Selectable
 
-Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.
+Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data. Each row checkbox is named "Select {row}"; getRowLabel supplies a readable name (here the email) so a screen reader never announces a technical row id such as a UUID. Without it the row id is used.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
+<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
 
 ### Sticky totals, row presses and loading
@@ -439,6 +440,10 @@ const columns = helper.columns([
       "description": "Placeholder row count while loading.",
       "default": 5
     },
+    "getRowLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+    },
     "isRowDisabled": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
       "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
@@ -770,6 +775,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
 - `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
 - `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `getRowLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
 - `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.

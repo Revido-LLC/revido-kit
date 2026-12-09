@@ -413,6 +413,7 @@ Runtime export gaps: none.
 - `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
 - `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
 - `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `getRowLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
 - `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.

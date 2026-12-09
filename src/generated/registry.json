@@ -8928,8 +8928,8 @@
         },
         {
           "name": "Selectable",
-          "description": "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
-          "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
+          "description": "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data. Each row checkbox is named \"Select {row}\"; getRowLabel supplies a readable name (here the email) so a screen reader never announces a technical row id such as a UUID. Without it the row id is used.",
+          "code": "<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
           "name": "Sticky totals, row presses and loading",
@@ -9018,6 +9018,13 @@
           "type": "DataTableDataAttributes",
           "required": false,
           "description": "Domain metadata on the totals row.",
+          "source": "kit"
+        },
+        {
+          "name": "getRowLabel",
+          "type": "((row: TData) => string)",
+          "required": false,
+          "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`.",
           "source": "kit"
         },
         {

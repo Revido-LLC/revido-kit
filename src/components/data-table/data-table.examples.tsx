@@ -58,6 +58,7 @@ function SelectableDemo() {
         data={PEOPLE}
         columns={columns}
         selectable
+        getRowLabel={(person) => person.email}
         rowSelection={selection}
         onRowSelectionChange={setSelection}
         pageSize={3}
@@ -181,9 +182,9 @@ const columns = helper.columns([
     },
     {
       name: "Selectable",
-      description: "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
+      description: "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data. Each row checkbox is named \"Select {row}\"; getRowLabel supplies a readable name (here the email) so a screen reader never announces a technical row id such as a UUID. Without it the row id is used.",
       render: () => <SelectableDemo />,
-      code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
+      code: `<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },
     {
       name: "Sticky totals, row presses and loading",

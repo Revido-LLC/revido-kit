@@ -40,7 +40,7 @@
 .brand{color:var(--foreground);display:flex;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;flex:none}
 .brand b{color:var(--foreground-secondary);font-weight:550}
 .brand[data-hovered]{color:var(--primary-text)}
-.brand-mark{color:var(--primary-text);flex:none}
+.brand-mark{flex:none}
 .theme-toggle,.appearance-toggle{color:var(--foreground);flex:none}
 .nav .site-search-trigger{gap:8px;padding-inline:9px;border-color:var(--border);min-block-size:32px}
 .site-spotlight{--background-hover:color-mix(in srgb,var(--primary-text) 11%,var(--popover))}

@@ -30,7 +30,7 @@ export function SiteShell({children,searchIndex}:{children:React.ReactNode;searc
     <div className="site-skip"><Button variant="outline" shape="control" asChild><a href="#main-content">Skip to content</a></Button></div>
     <header className="nav" aria-label="Revido Kit">
       <PageInset className="nav-inner">
-        <Link variant="subtle" underline={false} className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" /><span>Revido <b>Kit</b></span></Link>
+        <Link variant="subtle" underline={false} className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link>
         <div className="nav-content">
           <nav aria-label="Main navigation">{navLinks}</nav>
           <div className="nav-end">
@@ -52,6 +52,6 @@ export function SiteShell({children,searchIndex}:{children:React.ReactNode;searc
       </PageInset>
     </header>
     {children}
-    <footer className="site-footer"><PageInset className="site-footer-inner"><Link variant="subtle" underline={false} href="/" className="brand"><RevidoMark size={20} className="brand-mark" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></PageInset></footer>
+    <footer className="site-footer"><PageInset className="site-footer-inner"><Link variant="subtle" underline={false} href="/" className="brand"><RevidoMark size={20} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></PageInset></footer>
   </div>;
 }

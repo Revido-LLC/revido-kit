@@ -6,6 +6,8 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AVATAR_SIZES, type Av
 
 const SHAPES = ["person", "company"] as const;
 const TEAM = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Linus Torvalds", "Margaret Hamilton"];
+/** An image that fails to decode: shows the fallback without a failing request from every page that renders the example. */
+const BROKEN_IMAGE = "data:image/png;base64,AA==";
 
 export const { meta, examples } = defineExamples(
   {
@@ -56,9 +58,9 @@ export const { meta, examples } = defineExamples(
       description: "Initials show while the image loads and when it fails.",
       render: () => (
         <div className="flex items-center gap-3">
-          <Avatar name="Broken image" src="/nonexistent.jpg" />
+          <Avatar name="Broken image" src={BROKEN_IMAGE} />
           <Avatar>
-            <AvatarImage src="/nonexistent.jpg" alt="Grace Hopper" />
+            <AvatarImage src={BROKEN_IMAGE} alt="Grace Hopper" />
             <AvatarFallback>GH</AvatarFallback>
           </Avatar>
         </div>

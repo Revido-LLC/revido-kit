@@ -5,16 +5,39 @@ import registry from '@revido/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
 import { ComponentPreview } from '../../../features/examples/component-preview';
 import { revDraftSlugs } from '../../../features/examples/rev-draft-slugs';
+import { examplesUsing } from '../../../features/examples/workflow-examples';
 import { jobNeighbors, toIndexComponents } from '../../../features/catalog/index-model';
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
 import { AgentMenu } from '../../../features/catalog/agent-menu';
 import { ComponentHeader } from '../../../features/catalog/component-header';
 import { ExampleBlocks } from '../../../features/catalog/example-blocks';
 import { PropsTable } from '../../../features/catalog/props-table';
+import { StructuredData } from '../../../features/seo/json-ld';
+import { componentDescription, componentMetadata } from '../../../features/seo/metadata';
+import { breadcrumbJsonLd, componentPageJsonLd } from '../../../features/seo/structured-data';
+
+type RegistryComponent = (typeof registry.components)[number];
+
+/** What the meta description and the structured data both describe the page from. */
+function snippetSource(component: RegistryComponent) {
+  return {
+    component: component.component,
+    description: component.description,
+    docs: 'docs' in component ? component.docs : undefined,
+    whenToUse: component.whenToUse,
+    composedWith: 'composedWith' in component ? String(component.composedWith) : undefined,
+  };
+}
 
 export const dynamicParams = false;
 export function generateStaticParams() {
   return registry.components.map(component => ({ slug: component.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const component = registry.components.find(item => item.slug === slug);
+  return component ? componentMetadata({ slug, ...snippetSource(component) }) : {};
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,7 +50,12 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
   const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
   const parentPath = parent && relatedComponentPath(parent, registry.components);
+  const usedIn = examplesUsing(component.component);
   return <main id="main-content" tabIndex={-1} className="component-detail">
+    <StructuredData data={[
+      componentPageJsonLd({ slug, component: component.component, description: componentDescription(snippetSource(component)), parentName: parent }),
+      breadcrumbJsonLd([{ name: 'Components', path: '/components' }, { name: component.component, path: `/components/${slug}` }]),
+    ]} />
     <Page>
       <ComponentHeader
         component={items.find(item => item.slug === slug)!}
@@ -41,6 +69,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       <Prose>
         <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}>{item}</li>)}</ul>
         {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}>{item}</li>)}</ul></>}
+        {usedIn.length > 0 && <section aria-labelledby="used-in-examples" className="flex flex-col gap-2">
+          <h2 id="used-in-examples">See it in a working example</h2>
+          <ul>{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link>: {example.description}</li>)}</ul>
+        </section>}
         <h2>Import</h2><pre><code>{componentImport(component)}</code></pre>
         {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}>{item}</li>)}</ul></>}
         {component.props.length > 0 && <><h2>Props</h2><p>Props documented by the Kit. Refer to the TypeScript types for the complete interface, including inherited props.</p><PropsTable rows={component.props.map(prop => ({id:prop.name,name:prop.name+(prop.required?' (required)':''),type:prop.type,defaultValue:'default' in prop && prop.default != null ? String(prop.default) : '—',description:'description' in prop ? String(prop.description ?? '') : ''}))} /></>}

@@ -27569,7 +27569,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
-      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice.",
+      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice. When the options\nare wider than the room available, the track scrolls sideways with a fade at\neach edge that hides more, and keeps the selected choice in view.",
       "whenToUse": [
         "Switching Board and List views of one collection.",
         "Switching a calendar period or chart type."

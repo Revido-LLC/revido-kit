@@ -1,4 +1,4 @@
-// Regenerates the Revido brand images in src/app (favicon, Apple touch icon, social share card)
+// Regenerates the Revido brand images in src/app (SVG icon, favicon.ico, Apple touch icon, social share card)
 // from the official Revido "R" mark. Run: pnpm exec node scripts/generate-brand-assets.mjs
 // Uses the Chromium installed for the e2e tests and the same fonts as the site.
 import {readFileSync, writeFileSync, copyFileSync} from 'node:fs';
@@ -48,6 +48,31 @@ async function shot(html, width, height, file) {
   await page.close();
 }
 await shot(appleIcon, 180, 180, 'apple-icon.png');
+// favicon.ico for clients that ask for that exact path (Bing, feed readers, many crawlers) instead of reading <link rel=icon>.
+// An ICO file can hold PNG images directly: a 6-byte header, a 16-byte entry per image, then the PNG bytes.
+const iconSizes = [16, 32, 48];
+const pngs = [];
+for (const size of iconSizes) {
+  const page = await browser.newPage({viewport: {width: size, height: size}, deviceScaleFactor: 1});
+  await page.setContent(`<style>${base}body{width:${size}px;height:${size}px;background:transparent}</style>${mark(size, BLUE, 'white')}`);
+  pngs.push(await page.screenshot({clip: {x: 0, y: 0, width: size, height: size}, omitBackground: true}));
+  await page.close();
+}
+const header = Buffer.alloc(6 + 16 * pngs.length);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(pngs.length, 4);
+let offset = header.length;
+pngs.forEach((png, index) => {
+  const entry = 6 + 16 * index;
+  header.writeUInt8(iconSizes[index] % 256, entry);
+  header.writeUInt8(iconSizes[index] % 256, entry + 1);
+  header.writeUInt16LE(1, entry + 4);
+  header.writeUInt16LE(32, entry + 6);
+  header.writeUInt32LE(png.length, entry + 8);
+  header.writeUInt32LE(offset, entry + 12);
+  offset += png.length;
+});
+writeFileSync(new URL('favicon.ico', app), Buffer.concat([header, ...pngs]));
 await shot(card, 1200, 630, 'opengraph-image.png');
 await browser.close();
 copyFileSync(new URL('opengraph-image.png', app), new URL('twitter-image.png', app));

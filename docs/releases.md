@@ -105,7 +105,9 @@ docs hash to catch different artifacts that claim the same version.
    npm tarball integrity and matches the manifest, registry, and docs against
    the checkout. The docs bind to the Kit source used in the demos. The build
    stops if they differ. Use this export for production. A normal build is a
-   preview and its AI prompts identify it as such.
+   preview and its AI prompts identify it as such. Build from a full clone: the
+   sitemap dates each page from git history, and a shallow clone omits those
+   dates rather than publish wrong ones.
 2. Record both active Cloudflare deployments and Worker version IDs. Upload the
    reviewed builder candidate and its immutable Studio asset. Preserve the active
    production bindings and generation controls. The builder's current production

@@ -272,7 +272,10 @@ describe("DataTable", () => {
       <DataTable aria-label="People" data={[]} columns={columns} emptyState={<p>Nothing here</p>} />,
     );
     expect(screen.getByText("Nothing here")).toBeTruthy();
+    // No "0–0 of 0" pager under an empty state.
+    expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
   });
+
 
   it("pins the first data header and cells only when requested and truncates full text", () => {
     const view = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyFirstColumn firstColumnWidth="12rem" />);

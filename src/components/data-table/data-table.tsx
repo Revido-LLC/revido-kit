@@ -574,7 +574,7 @@ export function DataTable<TData extends { id: string }>({
           </TableFooter> : null}
         </Table>
       </div>
-      {!hidePagination && !loading ? <Pagination
+      {!hidePagination && !loading && totalRows > 0 ? <Pagination
         total={totalRows}
         page={currentPagination.pageIndex + 1}
         pageSize={effectivePageSize}

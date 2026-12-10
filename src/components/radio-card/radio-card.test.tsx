@@ -1,0 +1,60 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { RadioCard, RadioCardGroup } from "./radio-card";
+
+afterEach(cleanup);
+
+function Carriers({ onChange }: { onChange?: (value: string) => void }) {
+  const [value, setValue] = useState("dpd");
+  return (
+    <RadioCardGroup
+      label="Carrier"
+      value={value}
+      onChange={(next) => {
+        setValue(next);
+        onChange?.(next);
+      }}
+    >
+      <RadioCard value="dpd" title="DPD Classic" description="1-2 days" leading={<span data-testid="logo">D</span>} trailing="€6.20" />
+      <RadioCard value="ups" title="UPS Standard" description="2-3 days" trailing="€7.10" />
+    </RadioCardGroup>
+  );
+}
+
+describe("RadioCard", () => {
+  it("is a radio group of cards named by title and description", () => {
+    render(<Carriers />);
+    expect(screen.getByRole("radiogroup", { name: "Carrier" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: /DPD Classic/ })).toBeChecked();
+    expect(screen.getByRole("radio", { name: /UPS Standard/ })).not.toBeChecked();
+    expect(screen.getByTestId("logo")).toBeInTheDocument();
+    expect(screen.getByText("€7.10")).toBeInTheDocument();
+  });
+
+  it("selects on click and reports the value", () => {
+    const onChange = vi.fn();
+    render(<Carriers onChange={onChange} />);
+    fireEvent.click(screen.getByRole("radio", { name: /UPS Standard/ }));
+    expect(onChange).toHaveBeenCalledWith("ups");
+    expect(screen.getByRole("radio", { name: /UPS Standard/ })).toBeChecked();
+  });
+
+  it("marks the selected card for styling", () => {
+    const { container } = render(<Carriers />);
+    const cards = container.querySelectorAll('[data-slot="radio-card"]');
+    expect(cards).toHaveLength(2);
+    expect(cards[0]).toHaveAttribute("data-selected", "true");
+    expect(cards[1]).not.toHaveAttribute("data-selected");
+  });
+
+  it("moves selection with the arrow keys", () => {
+    const onChange = vi.fn();
+    render(<Carriers onChange={onChange} />);
+    const first = screen.getByRole("radio", { name: /DPD Classic/ });
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowDown" });
+    expect(onChange).toHaveBeenCalledWith("ups");
+  });
+});

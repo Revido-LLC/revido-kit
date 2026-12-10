@@ -1300,6 +1300,12 @@
       "description": "A 1px legible rule between groups of content, horizontal or vertical."
     },
     {
+      "name": "setup-checklist",
+      "type": "registry:ui",
+      "title": "SetupChecklist",
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips."
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",

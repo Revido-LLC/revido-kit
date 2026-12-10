@@ -60,6 +60,7 @@ export * from "./search-field";
 export * from "./segmented-control";
 export * from "./select";
 export * from "./separator";
+export * from "./setup-checklist";
 export * from "./sheet";
 export * from "./sidebar";
 export * from "./skeleton";

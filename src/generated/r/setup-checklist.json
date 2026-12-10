@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "setup-checklist",
+  "type": "registry:ui",
+  "title": "SetupChecklist",
+  "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "collapsible-card",
+    "checklist",
+    "checklist-progress",
+    "callout"
+  ],
+  "files": [
+    {
+      "path": "components/setup-checklist.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/setup-checklist\nimport { SetupChecklist } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SetupChecklist\n      title=\"Billing setup\"\n      description=\"Complete these steps to activate automated invoicing.\"\n      steps={[\n        { id: \"bank\", title: \"Connect bank feed\", done: true },\n        {\n          id: \"clients\",\n          title: \"Link client accounts\",\n          description: \"Map active workspaces to invoicing contacts.\",\n          done: false,\n          actionLabel: \"Review clients\",\n          href: \"/clients\",\n          pendingLabel: \"Still to link\",\n          pending: [\n            { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n            { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n            { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n            { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n          ],\n        },\n        { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "beta",
+    "docs": "/design/components/setup-checklist",
+    "import": "import { SetupChecklist } from \"@revido/kit\";"
+  }
+}

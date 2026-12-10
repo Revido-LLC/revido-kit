@@ -218,6 +218,7 @@
 - **SelectItem — composable:** No declared agent action or target adapter.
 - **SelectSection — composable:** No declared agent action or target adapter.
 - **Separator — composable:** No declared agent action or target adapter.
+- **SetupChecklist — composable:** No declared agent action or target adapter.
 - **Sheet — composable:** No declared agent action or target adapter.
 - **SheetBody — composable:** No declared agent action or target adapter.
 - **SheetClose — composable:** No declared agent action or target adapter.

@@ -112,6 +112,7 @@ import { SearchField } from "../components/search-field/search-field";
 import { SegmentedControl } from "../components/segmented-control/segmented-control";
 import { Select, SelectItem, SelectSection } from "../components/select/select";
 import { Separator } from "../components/separator/separator";
+import { SetupChecklist } from "../components/setup-checklist/setup-checklist";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "../components/sheet/sheet";
 import { Sidebar, SidebarAccount, SidebarAction, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
 import { Skeleton } from "../components/skeleton/skeleton";
@@ -182,7 +183,7 @@ export const componentMap: ComponentMap = Object.freeze({
   RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,
   RecordFooter, RecordPropertyBarEnd, RecordSection, ResizableGroup, ResizableHandle,
   ResizablePanel, SearchField, SegmentedControl, Select, SelectItem,
-  SelectSection, Separator, Sheet, SheetBody, SheetClose,
+  SelectSection, Separator, SetupChecklist, Sheet, SheetBody, SheetClose,
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarAccount, SidebarAction,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,

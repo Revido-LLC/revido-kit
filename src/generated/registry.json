@@ -29149,6 +29149,177 @@
       ]
     },
     {
+      "slug": "setup-checklist",
+      "component": "SetupChecklist",
+      "category": "feedback",
+      "status": "beta",
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.",
+      "docs": "Reusable onboarding or setup checklist card built on CollapsibleCard and ChecklistProgress.\nHighlights the first incomplete step with a primary action button and surfaces optional\nlinked pending-item chips under incomplete steps.",
+      "whenToUse": [
+        "Module or workspace onboarding where users complete a short ordered sequence of setup tasks.",
+        "Operational readiness cards that surface specific unlinked records as clickable chips under an incomplete step."
+      ],
+      "whenNotToUse": [
+        "Inline warning banners with requirement checks inside a drawer — use Callout with Checklist.",
+        "Editable user-owned task lists — use Checkbox or WorkItemList."
+      ],
+      "keyboard": [
+        "Tab — move between the collapse chevron, pending item links, and step action buttons",
+        "Enter / Space — collapse or expand the checklist, or trigger a step action"
+      ],
+      "tokens": [
+        "card",
+        "border",
+        "border-subtle",
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "success",
+        "primary"
+      ],
+      "related": [
+        "CollapsibleCard",
+        "Checklist",
+        "ChecklistProgress",
+        "Callout"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Billing setup"
+        },
+        "maxPending": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        "doneLabel": {
+          "type": "text",
+          "default": "Done"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/setup-checklist/setup-checklist.examples.tsx",
+      "examples": [
+        {
+          "name": "Onboarding checklist with pending chips",
+          "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  description=\"Complete these steps to activate automated invoicing.\"\n  steps={[\n    { id: \"bank\", title: \"Connect bank feed\", done: true },\n    {\n      id: \"clients\",\n      title: \"Link client accounts\",\n      description: \"Map active workspaces to invoicing contacts.\",\n      done: false,\n      actionLabel: \"Review clients\",\n      href: \"/clients\",\n      pendingLabel: \"Still to link\",\n      pending: [\n        { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n        { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n        { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n        { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n      ],\n    },\n    { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n  ]}\n/>"
+        },
+        {
+          "name": "Interactive completion",
+          "description": "Updates step completion via onAction and advances primary emphasis to the next incomplete step.",
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  steps={steps}\n/>"
+        },
+        {
+          "name": "Collapsed by default",
+          "description": "Starts collapsed while keeping ChecklistProgress visible in the card header.",
+          "code": "<SetupChecklist\n  title=\"Workspace readiness\"\n  description=\"All core integrations configured.\"\n  defaultExpanded={false}\n  steps={[\n    { id: \"sso\", title: \"Enable SSO\", done: true },\n    { id: \"domain\", title: \"Verify sending domain\", done: true },\n  ]}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "type": "readonly SetupChecklistStep[]",
+          "required": true,
+          "description": "Ordered setup steps rendered inside the card body.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Visible heading rendered in the collapsible card header.",
+          "source": "kit"
+        },
+        {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the toggle button while expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Initial uncontrolled expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting line rendered below the title.",
+          "source": "kit"
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Done\"",
+          "description": "Badge label shown for completed steps.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled expanded state; provide when the application owns disclosure state.",
+          "source": "kit"
+        },
+        {
+          "name": "maxPending",
+          "type": "number",
+          "required": false,
+          "default": "3",
+          "description": "Maximum number of pending item chips shown before collapsing into a \"+N more\" badge.",
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "description": "Called when the user toggles the checklist's expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "sheet",
       "component": "Sheet",
       "category": "overlays",

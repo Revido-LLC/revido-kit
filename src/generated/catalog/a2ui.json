@@ -23849,6 +23849,139 @@
       "x-kit-aria": true,
       "description": "A 1px legible rule between groups of content, horizontal or vertical."
     },
+    "SetupChecklist": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "Visible heading rendered in the collapsible card header."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "Optional supporting line rendered below the title."
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable identifier for the step."
+              },
+              "title": {
+                "type": "string",
+                "description": "Short title describing the step."
+              },
+              "description": {
+                "type": "string",
+                "description": "Optional supporting explanation rendered below the step title."
+              },
+              "done": {
+                "type": "boolean",
+                "description": "Whether the step is complete."
+              },
+              "actionLabel": {
+                "type": "string",
+                "description": "Action button label rendered when the step is incomplete."
+              },
+              "href": {
+                "type": "string",
+                "description": "Destination URL for the step action button."
+              },
+              "pendingLabel": {
+                "type": "string",
+                "description": "Quiet label shown before pending item chips."
+              },
+              "pending": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Stable identifier for the pending item."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Visible label shown inside the chip."
+                    },
+                    "href": {
+                      "type": "string",
+                      "description": "Destination URL to resolve this item."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "href"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Unresolved items rendered as linked chips while the step is incomplete."
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "done"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Ordered setup steps rendered inside the card body."
+        },
+        "maxPending": {
+          "type": "number",
+          "description": "Maximum number of pending item chips shown before collapsing into a \"+N more\" badge.",
+          "default": 3
+        },
+        "doneLabel": {
+          "type": "string",
+          "description": "Badge label shown for completed steps.",
+          "default": "Done"
+        },
+        "defaultExpanded": {
+          "type": "boolean",
+          "description": "Initial uncontrolled expanded state.",
+          "default": true
+        },
+        "isExpanded": {
+          "type": "boolean",
+          "description": "Controlled expanded state; provide when the application owns disclosure state."
+        },
+        "persistenceKey": {
+          "type": "string",
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."
+        },
+        "expandLabel": {
+          "type": "string",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "default": "Show details"
+        },
+        "collapseLabel": {
+          "type": "string",
+          "description": "Accessible name of the toggle button while expanded.",
+          "default": "Hide details"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title",
+        "steps"
+      ],
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips."
+    },
     "Sheet": {
       "type": "object",
       "properties": {

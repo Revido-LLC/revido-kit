@@ -193,6 +193,7 @@ property slots.
 - [Notice](/design/components/notice.md): Compact regional icon-and-text notice with an optional action for record rails.
 - [ProgressPill](/design/components/progress-pill.md): Compact tabular percentage and progress track with detail available on hover or focus.
 - [Reveal](/design/components/reveal.md): CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run.
+- [SetupChecklist](/design/components/setup-checklist.md) [beta]: Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.
 - [Skeleton](/design/components/skeleton.md): Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 - [Spinner](/design/components/spinner.md): Indeterminate activity indicator for buttons and tiny inline waits.
 - [Toaster](/design/components/toaster.md): Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.

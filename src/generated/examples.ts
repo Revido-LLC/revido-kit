@@ -112,6 +112,7 @@ import * as searchFieldExamples from "../components/search-field/search-field.ex
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
+import * as setupChecklistExamples from "../components/setup-checklist/setup-checklist.examples";
 import * as sheetExamples from "../components/sheet/sheet.examples";
 import * as sidebarExamples from "../components/sidebar/sidebar.examples";
 import * as skeletonExamples from "../components/skeleton/skeleton.examples";
@@ -373,6 +374,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "select-item": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectItem"),
   "select-section": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectSection"),
   "separator": separatorExamples,
+  "setup-checklist": setupChecklistExamples,
   "sheet": sheetExamples,
   "sheet-header": subcomponentExamples(sheetExamples.meta, sheetExamples.examples, "SheetHeader"),
   "sheet-title": subcomponentExamples(sheetExamples.meta, sheetExamples.examples, "SheetTitle"),

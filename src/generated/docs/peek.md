@@ -138,7 +138,7 @@ Usage fragment · Supply the application values shown below.
     },
     "widthCookie": {
       "type": "string",
-      "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
+      "description": "Cookie name used to remember the peek width across sessions\r\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
     },
     "size": {
       "type": "string",

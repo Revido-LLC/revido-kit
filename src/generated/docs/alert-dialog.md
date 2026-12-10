@@ -190,7 +190,7 @@ Usage fragment · Supply the application values shown below.
         "click",
         "hold"
       ],
-      "description": "How the confirm button is activated. `click` (default) is a normal press;\n`hold` requires pressing and holding it for `holdDurationMs` while a fill\nshows progress (or holding Space/Enter) — for irreversible actions like\nDelete. Releasing early cancels. Screen-reader activation (no hold possible)\nconfirms immediately.",
+      "description": "How the confirm button is activated. `click` (default) is a normal press;\r\n`hold` requires pressing and holding it for `holdDurationMs` while a fill\r\nshows progress (or holding Space/Enter) — for irreversible actions like\r\nDelete. Releasing early cancels. Screen-reader activation (no hold possible)\r\nconfirms immediately.",
       "default": "click"
     },
     "holdDurationMs": {

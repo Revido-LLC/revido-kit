@@ -73,7 +73,7 @@ Usage fragment · Supply the application values shown below.
     },
     "navigate": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
+      "description": "Client-side navigation for every Kit link and `href` button.\r\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
     },
     "useHref": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -92,7 +92,7 @@ Usage fragment · Supply the application values shown below.
     },
     "motion": {
       "type": "boolean",
-      "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+      "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\r\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\r\nanimate with motion's `m` components, which only move inside LazyMotion;\r\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\r\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
       "default": true
     }
   },

@@ -1,5 +1,18 @@
 # @revido/kit
 
+## 0.24.1
+
+### Patch Changes
+
+- 6e6a153: Overlay the spinner cleanly over icon-only buttons (`size="icon*"`) when `pending` is set, hiding the underlying icon instead of rendering both side by side while keeping `aria-disabled` focus retention.
+
+## 0.24.0
+
+### Minor Changes
+
+- 6433df1: Add `BulkActionBar` (floating selection bar with count, Clear, actions and a ⋯ menu, plus `useBulkActionBarInset()` so the last row stays visible), `Steps` (horizontal wizard progress, ported from the beta StepIndicator of #74 gap 7), `TagField` (free-text tags from Enter, comma, Tab or paste) and `RadioCard` / `RadioCardGroup` (radio options as cards with a leading logo and a trailing price). `DataTable` no longer renders its pager when there are no rows, so an `emptyState` is not followed by "0–0 of 0". `CommandDialog` and `CommandList` get a `size` prop (`lg` = up to 60% of the viewport). New Kit messages: `Bulk actions`, `Remove {tag}`, `Step {current} of {total}`.
+- 1dd5f01: Add an optional `getRowLabel` to `DataTable`: a readable name for each row that fills `{row}` in the row selection checkbox's `Select {row}` message, so a screen reader announces "Select Invoice INV-204" instead of a technical row id such as `3f2a…:EUR`. An empty or blank result, or omitting the prop, keeps the row `id`, so existing screens do not change. Selection stays keyed by `id`. No new message key; `LOCALIZATION.md` notes how `{row}` is filled.
+
 ## 0.23.2
 
 ### Patch Changes

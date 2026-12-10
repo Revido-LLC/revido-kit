@@ -3,7 +3,7 @@
   "name": "range-calendar",
   "type": "registry:ui",
   "title": "RangeCalendar",
-  "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).",
+  "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\r\nby a soft cobalt band (previewed while you hover after the first click).",
   "dependencies": [
     "@revido/kit"
   ],

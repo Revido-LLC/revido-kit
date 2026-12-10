@@ -139,12 +139,12 @@ Usage fragment · Supply the application values shown below.
     },
     "maxItems": {
       "type": "number",
-      "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\nwith more, it shows the first item, \"…\", and the last two.",
+      "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\r\nwith more, it shows the first item, \"…\", and the last two.",
       "default": 4
     },
     "endsAtCurrent": {
       "type": "boolean",
-      "description": "The last item is the current page (default). Pass false when the trail\nholds only ancestors and the page renders its own title (PageBar): every\nitem stays a link and a chevron follows the last one.",
+      "description": "The last item is the current page (default). Pass false when the trail\r\nholds only ancestors and the page renders its own title (PageBar): every\r\nitem stays a link and a chevron follows the last one.",
       "default": true
     },
     "size": {

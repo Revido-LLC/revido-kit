@@ -199,7 +199,7 @@ Usage fragment · Supply the application values shown below.
         },
         "state": {
           "type": "string",
-          "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\nwhere the country has no list (or with `stateList: false`)."
+          "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\r\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\r\nwhere the country has no list (or with `stateList: false`)."
         },
         "postalCode": {
           "type": "string",
@@ -258,11 +258,11 @@ Usage fragment · Supply the application values shown below.
         }
       },
       "additionalProperties": false,
-      "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
+      "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\r\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
     },
     "errorMessage": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
+      "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\r\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\r\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
     },
     "countries": {
       "type": "array",
@@ -295,7 +295,7 @@ Usage fragment · Supply the application values shown below.
         2,
         3
       ],
-      "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`."
+      "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\r\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`."
     },
     "addressLine2": {
       "type": "boolean",
@@ -336,7 +336,7 @@ Usage fragment · Supply the application values shown below.
         }
       },
       "additionalProperties": false,
-      "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`."
+      "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\r\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\r\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`."
     },
     "optionalFields": {
       "type": "string",
@@ -517,7 +517,7 @@ Usage fragment · Supply the application values shown below.
     },
     "shared4": {
       "type": "boolean",
-      "description": "`true` leaves the field out even where the country has it; `false` keeps an optional field that\n`optionalFields: \"hide\"` would drop. It never adds a field the country's form doesn't have."
+      "description": "`true` leaves the field out even where the country has it; `false` keeps an optional field that\r\n`optionalFields: \"hide\"` would drop. It never adds a field the country's form doesn't have."
     },
     "shared1": {
       "type": "object",
@@ -584,7 +584,7 @@ Usage fragment · Supply the application values shown below.
             },
             "state": {
               "type": "string",
-              "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\nwhere the country has no list (or with `stateList: false`)."
+              "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\r\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\r\nwhere the country has no list (or with `stateList: false`)."
             },
             "postalCode": {
               "type": "string",
@@ -635,7 +635,7 @@ Usage fragment · Supply the application values shown below.
                       "invalid",
                       "tooLong"
                     ],
-                    "description": "`required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more\ncharacters than the field's `maxLength` (from `AddressFormatOptions.fields`)."
+                    "description": "`required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more\r\ncharacters than the field's `maxLength` (from `AddressFormatOptions.fields`)."
                   },
                   "maxLength": {
                     "type": "number",

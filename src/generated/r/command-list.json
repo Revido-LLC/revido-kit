@@ -3,7 +3,7 @@
   "name": "command-list",
   "type": "registry:ui",
   "title": "CommandList",
-  "description": "Scrollable results area (max 320px).",
+  "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport).",
   "dependencies": [
     "@revido/kit"
   ],

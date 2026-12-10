@@ -97,7 +97,7 @@ Usage fragment · Supply the application values shown below.
         },
         "trailing": {
           "x-kit": "node",
-          "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
+          "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\r\nRead by screen readers right after the sentence. Keep it short: it never wraps.\r\nRecordCommentStream event lines show it too, before the time."
         },
         "leading": {
           "oneOf": [

@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.23.2:manifest:1",
+  "catalogId": "urn:revido-kit:0.24.0:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",
@@ -45,7 +45,7 @@
             },
             "state": {
               "type": "string",
-              "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\nwhere the country has no list (or with `stateList: false`)."
+              "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\r\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\r\nwhere the country has no list (or with `stateList: false`)."
             },
             "postalCode": {
               "type": "string",
@@ -104,11 +104,11 @@
             }
           },
           "additionalProperties": false,
-          "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
+          "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\r\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
         },
         "errorMessage": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
+          "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\r\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\r\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
         },
         "countries": {
           "type": "array",
@@ -141,7 +141,7 @@
             2,
             3
           ],
-          "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`."
+          "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\r\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`."
         },
         "addressLine2": {
           "type": "boolean",
@@ -182,7 +182,7 @@
             }
           },
           "additionalProperties": false,
-          "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`."
+          "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\r\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\r\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`."
         },
         "optionalFields": {
           "type": "string",
@@ -363,7 +363,7 @@
         },
         "shared4": {
           "type": "boolean",
-          "description": "`true` leaves the field out even where the country has it; `false` keeps an optional field that\n`optionalFields: \"hide\"` would drop. It never adds a field the country's form doesn't have."
+          "description": "`true` leaves the field out even where the country has it; `false` keeps an optional field that\r\n`optionalFields: \"hide\"` would drop. It never adds a field the country's form doesn't have."
         },
         "shared1": {
           "type": "object",
@@ -417,7 +417,7 @@
             "click",
             "hold"
           ],
-          "description": "How the confirm button is activated. `click` (default) is a normal press;\n`hold` requires pressing and holding it for `holdDurationMs` while a fill\nshows progress (or holding Space/Enter) — for irreversible actions like\nDelete. Releasing early cancels. Screen-reader activation (no hold possible)\nconfirms immediately.",
+          "description": "How the confirm button is activated. `click` (default) is a normal press;\r\n`hold` requires pressing and holding it for `holdDurationMs` while a fill\r\nshows progress (or holding Space/Enter) — for irreversible actions like\r\nDelete. Releasing early cancels. Screen-reader activation (no hold possible)\r\nconfirms immediately.",
           "default": "click"
         },
         "holdDurationMs": {
@@ -562,7 +562,7 @@
             "danger",
             "sign"
           ],
-          "description": "Text colour. \"sign\" follows the value's sign after rounding: success above zero, danger below, secondary for\na value that rounds to zero. It does not follow `signDisplay`, so `signDisplay=\"never\"` with `tone=\"sign\"`\nshows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers).",
+          "description": "Text colour. \"sign\" follows the value's sign after rounding: success above zero, danger below, secondary for\r\na value that rounds to zero. It does not follow `signDisplay`, so `signDisplay=\"never\"` with `tone=\"sign\"`\r\nshows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers).",
           "default": "default"
         },
         "unit": {
@@ -1420,7 +1420,7 @@
               "type": "null"
             }
           ],
-          "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label)."
+          "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\r\n+ neutral label)."
         },
         "tone": {
           "anyOf": [
@@ -1443,7 +1443,7 @@
               "type": "null"
             }
           ],
-          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\r\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\r\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\r\nit stable."
         },
         "size": {
           "anyOf": [
@@ -1567,12 +1567,12 @@
         },
         "maxItems": {
           "type": "number",
-          "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\nwith more, it shows the first item, \"…\", and the last two.",
+          "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\r\nwith more, it shows the first item, \"…\", and the last two.",
           "default": 4
         },
         "endsAtCurrent": {
           "type": "boolean",
-          "description": "The last item is the current page (default). Pass false when the trail\nholds only ancestors and the page renders its own title (PageBar): every\nitem stays a link and a chevron follows the last one.",
+          "description": "The last item is the current page (default). Pass false when the trail\r\nholds only ancestors and the page renders its own title (PageBar): every\r\nitem stays a link and a chevron follows the last one.",
           "default": true
         },
         "size": {
@@ -1759,6 +1759,42 @@
       },
       "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
     },
+    "BulkActionBar": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "Number of selected rows. The bar is open while this is above 0, unless `isOpen` says otherwise."
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "The visible actions: `Button`s. Keep to two or three; put the rest in `overflowActions`."
+        },
+        "overflowActions": {
+          "x-kit": "node",
+          "description": "`MenuItem`s for the ⋯ menu. The menu button only shows when this is set."
+        },
+        "isOpen": {
+          "type": "boolean",
+          "description": "Controlled visibility. Defaults to `count > 0`."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu."
+    },
     "Button": {
       "type": "object",
       "properties": {
@@ -1832,7 +1868,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target.",
           "default": false
         },
         "loading": {
@@ -1842,12 +1878,12 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`.",
           "default": false
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
           "x-kit": "node"
@@ -2058,7 +2094,7 @@
             "stack",
             "banner"
           ],
-          "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+          "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\r\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\r\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
           "default": "stack"
         },
         "children": {
@@ -2286,7 +2322,7 @@
             "default",
             "large"
           ],
-          "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+          "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\r\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
           "default": "default"
         },
         "children": {
@@ -3675,7 +3711,7 @@
             "startsWith",
             "none"
           ],
-          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\r\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\r\nfrom `onInputChange`) for async search.",
           "default": "contains"
         },
         "selectedKey": {
@@ -4132,6 +4168,15 @@
           "type": "string",
           "description": "Accessible name of the dialog and the search. Default \"Command palette\"."
         },
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
+          "default": "md"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -4256,7 +4301,7 @@
         },
         "closeOnSelect": {
           "type": "boolean",
-          "description": "Inside `CommandDialog`: close the palette after `onSelect` runs (default\ntrue, like every ⌘K palette). Pass `false` for an item that drills into\nmore choices.",
+          "description": "Inside `CommandDialog`: close the palette after `onSelect` runs (default\r\ntrue, like every ⌘K palette). Pass `false` for an item that drills into\r\nmore choices.",
           "default": true
         },
         "description": {
@@ -4498,6 +4543,14 @@
     "CommandList": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Overrides the size the surrounding `CommandDialog` sets."
+        },
         "children": {
           "x-kit": "node"
         },
@@ -4511,7 +4564,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Scrollable results area (max 320px)."
+      "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport)."
     },
     "CommandLoading": {
       "type": "object",
@@ -4622,7 +4675,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -4630,11 +4683,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "label": {
           "type": "string",
@@ -6219,7 +6272,7 @@
               "end"
             ]
           },
-          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\r\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\r\nuse it for numbers and amounts.",
           "default": "start"
         },
         "maxHeight": {
@@ -6240,7 +6293,7 @@
               "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
             }
           ],
-          "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\"."
+          "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\r\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\r\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\"."
         },
         "scrollClassName": {
           "type": "string",
@@ -6315,7 +6368,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\na cell that spans past them is not pinned and scrolls with the rest of the row."
+          "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\r\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\r\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\r\na cell that spans past them is not pinned and scrolls with the rest of the row."
         },
         "footerDataAttributes": {
           "x-kit-unsupported": "DataTableDataAttributes has no expressible JSON fields.",
@@ -6400,7 +6453,7 @@
             "month-day",
             "day-month"
           ],
-          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+          "description": "How the chosen date reads when the field isn't being edited.\r\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\r\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\r\n`day-month`: \"26 Sep, 2026\".\r\nOutline fields expose segments on focus; ghost controls open a popover\r\ncontaining the typeable segments.",
           "default": "numeric"
         },
         "label": {
@@ -6522,7 +6575,7 @@
             "month-day",
             "day-month"
           ],
-          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+          "description": "How the chosen date reads when the field isn't being edited.\r\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\r\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\r\n`day-month`: \"26 Sep, 2026\".\r\nOutline fields expose segments on focus; ghost controls open a popover\r\ncontaining the typeable segments.",
           "default": "numeric"
         },
         "label": {
@@ -6818,7 +6871,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -6826,11 +6879,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
           "x-kit": "node"
@@ -6881,7 +6934,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover."
+      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\r\nSheet or Popover."
     },
     "DialogDescription": {
       "type": "object",
@@ -6973,7 +7026,7 @@
       "required": [
         "children"
       ],
-      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\ntrigger (a Kit `Button` or any React Aria pressable)."
+      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\r\ntrigger (a Kit `Button` or any React Aria pressable)."
     },
     "Disclosure": {
       "type": "object",
@@ -7047,12 +7100,12 @@
             "section",
             "none"
           ],
-          "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\npadded content or nested in another one. Vertical rhythm is the same either way.",
+          "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\r\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\r\npadded content or nested in another one. Vertical rhythm is the same either way.",
           "default": "section"
         },
         "description": {
           "x-kit": "node",
-          "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
+          "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\r\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
         },
         "children": {
           "x-kit": "node",
@@ -7261,7 +7314,7 @@
       "definitions": {
         "shared2": {
           "type": "boolean",
-          "description": "Orderings only: `false` when the choice already fixes the order (\"Manual\norder\", \"Priority\") — no direction button then. Default `true`."
+          "description": "Orderings only: `false` when the choice already fixes the order (\"Manual\r\norder\", \"Priority\") — no direction button then. Default `true`."
         },
         "shared3": {
           "type": "string",
@@ -8908,7 +8961,7 @@
             }
           },
           "additionalProperties": false,
-          "description": "Replaces the send button while a response can be stopped.\nTakes precedence over `sendAction`. Remove it when there is nothing to stop."
+          "description": "Replaces the send button while a response can be stopped.\r\nTakes precedence over `sendAction`. Remove it when there is nothing to stop."
         },
         "attachments": {
           "type": "object",
@@ -11619,7 +11672,7 @@
               },
               "renderValueControl": {
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
+                "description": "A free value instead of an option list (a number, a date): renders this\r\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -11996,7 +12049,7 @@
               },
               "renderValueControl": {
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
+                "description": "A free value instead of an option list (a number, a date): renders this\r\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -12395,7 +12448,7 @@
               },
               "renderValueControl": {
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
+                "description": "A free value instead of an option list (a number, a date): renders this\r\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
                 "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -12461,7 +12514,7 @@
         "fields",
         "value"
       ],
-      "description": "The active filters as editable chips — field · operator · values · remove —\nplus **Clear filters**."
+      "description": "The active filters as editable chips — field · operator · values · remove —\r\nplus **Clear filters**."
     },
     "GroupedBarChart": {
       "type": "object",
@@ -12497,7 +12550,7 @@
             "properties": {
               "id": {
                 "type": "string",
-                "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+                "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\r\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\r\nspec could not set it."
               },
               "label": {
                 "type": "string",
@@ -12620,7 +12673,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -12629,11 +12682,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "holdDurationMs": {
           "type": "number",
@@ -12642,7 +12695,7 @@
         },
         "holdHint": {
           "type": "string",
-          "description": "Screen-reader instruction, linked with `aria-describedby`. Default:\n\"Press and hold for 1.2 seconds to confirm.\" Translate it when you localise."
+          "description": "Screen-reader instruction, linked with `aria-describedby`. Default:\r\n\"Press and hold for 1.2 seconds to confirm.\" Translate it when you localise."
         },
         "children": {
           "x-kit": "node",
@@ -12694,7 +12747,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A button that only fires `onConfirm` after being pressed and held, with a\nfill that grows across the button while you hold."
+      "description": "A button that only fires `onConfirm` after being pressed and held, with a\r\nfill that grows across the button while you hold."
     },
     "HoverCard": {
       "type": "object",
@@ -13007,7 +13060,7 @@
         },
         "resolveHref": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
+          "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\r\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
         },
         "linkVariant": {
           "type": "string",
@@ -13082,7 +13135,7 @@
               "type": "number"
             }
           ],
-          "description": "`\"sm\"`, `\"md\"` (default), or `\"lg\"`, matching Button, Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+          "description": "`\"sm\"`, `\"md\"` (default), or `\"lg\"`, matching Button, Select and SearchField.\r\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\r\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
           "default": "md"
         },
         "variant": {
@@ -13374,7 +13427,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -13382,11 +13435,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "label": {
           "type": "string",
@@ -13467,7 +13520,7 @@
               "type": "null"
             }
           ],
-          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\r\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\r\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\r\nit stable."
         },
         "children": {
           "x-kit": "node"
@@ -13706,7 +13759,7 @@
         },
         "navigate": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
+          "description": "Client-side navigation for every Kit link and `href` button.\r\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
         },
         "useHref": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -13725,7 +13778,7 @@
         },
         "motion": {
           "type": "boolean",
-          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\r\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\r\nanimate with motion's `m` components, which only move inside LazyMotion;\r\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\r\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
           "default": true
         }
       },
@@ -13785,7 +13838,7 @@
       "properties": {
         "isRequired": {
           "type": "boolean",
-          "description": "Marks the field as required: appends a destructive `*`. Visual only — set\n`isRequired` on the control (TextField, Select, …) for `aria-required` and\nvalidation; TextField forwards its own `isRequired` here."
+          "description": "Marks the field as required: appends a destructive `*`. Visual only — set\r\n`isRequired` on the control (TextField, Select, …) for `aria-required` and\r\nvalidation; TextField forwards its own `isRequired` here."
         },
         "required": {
           "type": "boolean",
@@ -13797,7 +13850,7 @@
             "default",
             "muted"
           ],
-          "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
+          "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\r\ntoken, which resolves to the same colour as the old `text-muted-foreground`\r\noverride in light and dark.",
           "default": "default"
         },
         "size": {
@@ -13905,7 +13958,7 @@
         },
         "external": {
           "type": "boolean",
-          "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\nDefaults to true for absolute `http(s)://` hrefs."
+          "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\r\nDefaults to true for absolute `http(s)://` hrefs."
         },
         "className": {
           "type": "string",
@@ -14166,7 +14219,7 @@
       "required": [
         "title"
       ],
-      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots."
+      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\r\nproperty slots."
     },
     "ListRowButton": {
       "type": "object",
@@ -14237,7 +14290,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -14245,11 +14298,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "data-slot": {
           "type": "string",
@@ -14412,7 +14465,7 @@
         },
         "divided": {
           "type": "boolean",
-          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\r\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\r\nrule above its first row. Leave it off for a list that stands on the page.",
           "default": false
         },
         "isReorderDisabled": {
@@ -14903,7 +14956,7 @@
       "required": [
         "children"
       ],
-      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown."
+      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\r\nSpace or ArrowDown."
     },
     "Message": {
       "type": "object",
@@ -15428,7 +15481,7 @@
         },
         "max": {
           "type": "number",
-          "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
+          "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\r\nthe largest of target, value, segment total and markers, so progress past the target never throws.\r\nAn explicit max still throws on overflow.",
           "default": 100
         },
         "target": {
@@ -15480,7 +15533,7 @@
         },
         "showMarkLabels": {
           "type": "boolean",
-          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
+          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\r\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\r\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
           "default": false
         },
         "showScaleLabels": {
@@ -15504,7 +15557,7 @@
         },
         "valueOfLabel": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
+          "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\r\nnon-English UIs."
         },
         "valueText": {
           "type": "string",
@@ -15546,7 +15599,7 @@
                   "solid",
                   "projected"
                 ],
-                "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
+                "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\r\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\r\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
               }
             },
             "required": [
@@ -16093,7 +16146,7 @@
             "decimal",
             "search"
           ],
-          "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks)."
+          "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\r\nfractions, else `numeric` — chosen from the format, never the device, so the\r\nserver and the browser render the same attribute (React Aria's device-based\r\nchoice breaks hydration on phones and then sticks)."
         },
         "className": {
           "type": "string",
@@ -17009,17 +17062,17 @@
             "full",
             "narrow"
           ],
-          "description": "`full` (default): use all available width inside the shell gutter.\n`narrow`: forms, settings, documents — centered, readable width.",
+          "description": "`full` (default): use all available width inside the shell gutter.\r\n`narrow`: forms, settings, documents — centered, readable width.",
           "default": "full"
         },
         "bleed": {
           "type": "boolean",
-          "description": "Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,\nor a Kanban board — break out to the horizontal panel edges. The page itself\nkeeps the shell padding, so headers, tables, cards and custom rows need no\nspacing of their own. Ignored with narrow or after another Page / Tabs has\nconsumed the nearest gutter.",
+          "description": "Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,\r\nor a Kanban board — break out to the horizontal panel edges. The page itself\r\nkeeps the shell padding, so headers, tables, cards and custom rows need no\r\nspacing of their own. Ignored with narrow or after another Page / Tabs has\r\nconsumed the nearest gutter.",
           "default": false
         },
         "fill": {
           "type": "boolean",
-          "description": "Fill the panel height and let the content scroll inside (boards, split\nviews). Default: the page grows and the shell scrolls.",
+          "description": "Fill the panel height and let the content scroll inside (boards, split\r\nviews). Default: the page grows and the shell scrolls.",
           "default": false
         },
         "className": {
@@ -17066,7 +17119,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Where the page sits: ancestors first, the current page last. Usually built\nfrom the route. The last item is the fallback title; a `PageHeader` title\nreplaces it (e.g. a record's name instead of \"Details\")."
+          "description": "Where the page sits: ancestors first, the current page last. Usually built\r\nfrom the route. The last item is the fallback title; a `PageHeader` title\r\nreplaces it (e.g. a record's name instead of \"Details\")."
         },
         "leading": {
           "x-kit": "node",
@@ -17095,7 +17148,7 @@
             "default",
             "large"
           ],
-          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\r\n`default` is the compact 13px bar title; `large` is the page-title size (as\r\nPageHeader's h1) for apps whose bar is the page's only visible title.",
           "default": "default"
         },
         "className": {
@@ -17107,7 +17160,7 @@
       "required": [
         "crumbs"
       ],
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\r\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\r\n`md` up, where the sidebar shows) and app-wide controls on the right."
     },
     "PageContent": {
       "type": "object",
@@ -17125,7 +17178,7 @@
       "required": [
         "children"
       ],
-      "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app."
+      "description": "The scrolling, padded area under the `PageBar` that holds every route's\r\n`<Page>` — one inset (16px, 24px from md) for the whole app."
     },
     "PageCount": {
       "type": "object",
@@ -17162,7 +17215,7 @@
       "required": [
         "children"
       ],
-      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges."
+      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\r\nthat breaks out of the page padding to reach the panel edges."
     },
     "PageHeader": {
       "type": "object",
@@ -17205,11 +17258,11 @@
             ],
             "additionalProperties": false
           },
-          "description": "The trail before the title when the route can't name it (folders, parent\nrecords): replaces the PageBar's route-derived ancestors."
+          "description": "The trail before the title when the route can't name it (folders, parent\r\nrecords): replaces the PageBar's route-derived ancestors."
         },
         "description": {
           "x-kit": "node",
-          "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body."
+          "description": "One line under the title — only shown without a PageBar (standalone\r\nheader). Inside an app shell the bar has no description line: put\r\nessential context in the page body."
         },
         "primaryAction": {
           "type": "object",
@@ -17234,7 +17287,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "The page's main action (\"New deal\"). A labelled button on the right of the\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button after app controls (tooltip\nand accessible name = label). Never an extra row."
+          "description": "The page's main action (\"New deal\"). A labelled button on the right of the\r\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button after app controls (tooltip\r\nand accessible name = label). Never an extra row."
         },
         "secondaryActions": {
           "type": "array",
@@ -17267,7 +17320,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Custom page actions that can't be a `PageAction` (a dropdown trigger).\nPrefer `primaryAction` / `secondaryActions`: custom actions need their own\nrow below `md`. View switches and filters belong in the `ViewToolbar`."
+          "description": "Custom page actions that can't be a `PageAction` (a dropdown trigger).\r\nPrefer `primaryAction` / `secondaryActions`: custom actions need their own\r\nrow below `md`. View switches and filters belong in the `ViewToolbar`."
         },
         "className": {
           "type": "string",
@@ -17334,7 +17387,7 @@
       "required": [
         "children"
       ],
-      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge."
+      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\r\nreadable split-view pane or a row inside a PageEdge."
     },
     "PageProvider": {
       "type": "object",
@@ -17348,7 +17401,7 @@
       "required": [
         "children"
       ],
-      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\nheader owns the title, count and actions; unmounting restores the previous\none (a layout's header under a page's header)."
+      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\r\nheader owns the title, count and actions; unmounting restores the previous\r\none (a layout's header under a page's header)."
     },
     "PageSummary": {
       "type": "object",
@@ -17398,7 +17451,7 @@
       "required": [
         "items"
       ],
-      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\"."
+      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\r\n\"€48k pipeline · €21k forecast · 2 overdue\"."
     },
     "PageTitle": {
       "type": "object",
@@ -17448,7 +17501,7 @@
       "required": [
         "title"
       ],
-      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero)."
+      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\r\nrenders nothing — for record pages whose body shows its own record heading\r\n(an editable title, a hero)."
     },
     "Pagination": {
       "type": "object",
@@ -17527,7 +17580,7 @@
         },
         "widthCookie": {
           "type": "string",
-          "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
+          "description": "Cookie name used to remember the peek width across sessions\r\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
         },
         "size": {
           "type": "string",
@@ -17651,7 +17704,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -17659,11 +17712,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
           "x-kit": "node"
@@ -17813,7 +17866,7 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ],
-          "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
+          "description": "Error text while invalid. A string replaces every message; a function receives why the field is\r\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\r\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
         },
         "value": {
           "type": "string",
@@ -17844,7 +17897,7 @@
         },
         "validate": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
+          "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\r\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
         },
         "isRequired": {
           "type": "boolean",
@@ -19248,7 +19301,131 @@
       "required": [
         "value"
       ],
-      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
+      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\r\nwhen selected."
+    },
+    "RadioCard": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "What the option is called."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short line under the title."
+        },
+        "leading": {
+          "x-kit": "node",
+          "description": "Before the title: a logo, icon or avatar."
+        },
+        "trailing": {
+          "x-kit": "node",
+          "description": "After the title, at the end of the card: a price or a badge."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title",
+        "value"
+      ],
+      "description": "Radio options as cards with a leading logo, a title, a description and a trailing price."
+    },
+    "RadioCardGroup": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the control."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text shown while the field is invalid (or a function of the validation result)."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "`Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`)."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The selected value (controlled)."
+        },
+        "defaultValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The initially selected value (uncontrolled)."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Radix compatibility: prefer `isDisabled`."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Radix compatibility: prefer `isRequired`."
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "isRequired": {
+          "type": "boolean"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
     },
     "RadioGroup": {
       "type": "object",
@@ -19376,7 +19553,7 @@
       "required": [
         "value"
       ],
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\r\npaired with a sibling `<label htmlFor>`)."
     },
     "RangeCalendar": {
       "type": "object",
@@ -19435,7 +19612,7 @@
               }
             }
           ],
-          "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\nbuilt-in labels use the Kit message catalog; custom list labels remain app owned."
+          "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\r\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\r\nbuilt-in labels use the Kit message catalog; custom list labels remain app owned."
         },
         "id": {
           "type": "string"
@@ -19493,7 +19670,7 @@
           ]
         }
       },
-      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click)."
+      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\r\nby a soft cobalt band (previewed while you hover after the first click)."
     },
     "RecordCard": {
       "type": "object",
@@ -19807,7 +19984,7 @@
                   },
                   "trailing": {
                     "x-kit": "node",
-                    "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
+                    "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\r\nRead by screen readers right after the sentence. Keep it short: it never wraps.\r\nRecordCommentStream event lines show it too, before the time."
                   },
                   "leading": {
                     "oneOf": [
@@ -21595,12 +21772,12 @@
             "section",
             "none"
           ],
-          "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\npadded content or nested in another one. Vertical rhythm is the same either way.",
+          "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\r\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\r\npadded content or nested in another one. Vertical rhythm is the same either way.",
           "default": "section"
         },
         "description": {
           "x-kit": "node",
-          "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
+          "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\r\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
         },
         "children": {
           "x-kit": "node",
@@ -21670,7 +21847,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo."
+      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\r\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\r\nhalo."
     },
     "ResizablePanel": {
       "type": "object",
@@ -22096,7 +22273,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -22104,11 +22281,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
           "x-kit": "node"
@@ -22577,7 +22754,7 @@
             "sm",
             "md"
           ],
-          "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
+          "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\r\nthe accessible name). For view switches in tight toolbars on small screens.\r\nEvery option needs a `leading` visual."
         },
         "className": {
           "type": "string",
@@ -23462,7 +23639,7 @@
         },
         "modal": {
           "type": "boolean",
-          "description": "`true` (default): blocks the page with a backdrop and traps focus.\n`false`: a non-modal panel — the page stays usable, focus is not trapped,\nEscape inside the panel still closes it. Prefer `Peek` for record peeks\n(resize + cookie width + Enter expand).",
+          "description": "`true` (default): blocks the page with a backdrop and traps focus.\r\n`false`: a non-modal panel — the page stays usable, focus is not trapped,\r\nEscape inside the panel still closes it. Prefer `Peek` for record peeks\r\n(resize + cookie width + Enter expand).",
           "default": true
         },
         "isDismissable": {
@@ -23599,7 +23776,7 @@
         },
         "reloadDocument": {
           "type": "boolean",
-          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
+          "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target."
         },
         "loading": {
           "type": "boolean",
@@ -23607,11 +23784,11 @@
         },
         "pending": {
           "type": "boolean",
-          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
           "x-kit": "node"
@@ -23802,7 +23979,7 @@
         "name",
         "menu"
       ],
-      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\r\nup/down chevron, one full-width press target that opens the account menu above it."
     },
     "SidebarAction": {
       "type": "object",
@@ -23829,7 +24006,7 @@
         "children",
         "icon"
       ],
-      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\r\ngroup: \"New shipment\", \"New invoice\"."
     },
     "SidebarContent": {
       "type": "object",
@@ -23961,7 +24138,7 @@
         },
         "asChild": {
           "type": "boolean",
-          "description": "Render your own link (e.g. Next's `<Link>` for prefetching) with item\nstyles: `<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
+          "description": "Render your own link (e.g. Next's `<Link>` for prefetching) with item\r\nstyles: `<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
         },
         "className": {
           "type": "string",
@@ -24698,7 +24875,7 @@
             "properties": {
               "id": {
                 "type": "string",
-                "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+                "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\r\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\r\nspec could not set it."
               },
               "label": {
                 "type": "string",
@@ -24777,7 +24954,7 @@
         },
         "action": {
           "x-kit": "node",
-          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action."
+          "description": "Optional drill-down control pinned to the bottom of the card — typically a\r\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\r\nso every action sits on the same baseline. Set `pressable` to make the\r\nwhole card open the action."
         },
         "icon": {
           "anyOf": [
@@ -24828,7 +25005,7 @@
         },
         "pressable": {
           "type": "boolean",
-          "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
+          "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\r\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\r\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
           "default": false
         },
         "children": {
@@ -24971,7 +25148,7 @@
         },
         "progress": {
           "type": "number",
-          "description": "Filled fraction (0–1) within an active category, in workflow position order.\nMay also be inherited from --status-progress on a containing board lane."
+          "description": "Filled fraction (0–1) within an active category, in workflow position order.\r\nMay also be inherited from --status-progress on a containing board lane."
         },
         "size": {
           "type": "number",
@@ -25056,6 +25233,56 @@
       ],
       "description": "Status icon + status name — the standard way to show a work item's status."
     },
+    "Steps": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable id; `currentStep` and `onStepPress` use it."
+              },
+              "label": {
+                "type": "string",
+                "description": "Short step name: \"Addresses\", \"Parcels\", \"Carrier\", \"Review\"."
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The wizard's steps, in order. Steps before `currentStep` are done, steps after it are next."
+        },
+        "currentStep": {
+          "type": "string",
+          "description": "Id of the step the person is on."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "currentStep"
+      ],
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+    },
     "SubmenuTrigger": {
       "type": "object",
       "properties": {
@@ -25070,7 +25297,7 @@
       "required": [
         "children"
       ],
-      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\nadded automatically), the second the nested `Menu`."
+      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\r\nadded automatically), the second the nested `Menu`."
     },
     "Switch": {
       "type": "object",
@@ -25858,6 +26085,84 @@
       "x-kit-aria": true,
       "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange."
     },
+    "TagField": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The tags, in order."
+        },
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only with an `aria-label`."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the field."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Error from the form. Shown instead of the description, and wins over a `validate` message."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "compact"
+          ],
+          "description": "Control size, like TextField.",
+          "default": "md"
+        },
+        "maxTags": {
+          "type": "number",
+          "description": "No more than this many tags; further ones are ignored."
+        },
+        "validate": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown in the empty input while there are no tags."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables typing and hides the remove buttons."
+        },
+        "isRequired": {
+          "type": "boolean",
+          "description": "Marks the label as required with the Kit asterisk."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the text input, for forms that read it."
+        },
+        "id": {
+          "type": "string",
+          "description": "Id of the text input; the label points at it."
+        },
+        "className": {
+          "type": "string",
+          "description": "Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags."
+    },
     "Textarea": {
       "type": "object",
       "properties": {
@@ -26075,7 +26380,7 @@
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       },
-      "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
+      "description": "A complete text field: Label + Input (or TextArea) + description +\r\nFieldError, wired for accessibility and validation by React Aria."
     },
     "TierStepper": {
       "type": "object",
@@ -26185,7 +26490,7 @@
               },
               "trailing": {
                 "x-kit": "node",
-                "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
+                "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\r\nRead by screen readers right after the sentence. Keep it short: it never wraps.\r\nRecordCommentStream event lines show it too, before the time."
               },
               "leading": {
                 "oneOf": [
@@ -26406,7 +26711,7 @@
             },
             "trailing": {
               "x-kit": "node",
-              "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
+              "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\r\nRead by screen readers right after the sentence. Keep it short: it never wraps.\r\nRecordCommentStream event lines show it too, before the time."
             },
             "leading": {
               "oneOf": [
@@ -26829,15 +27134,15 @@
         },
         "display": {
           "x-kit": "node",
-          "description": "The view control: one `DisplayOptions` (layout, grouping, ordering,\nproperties, options). Sits right after the Filter button — Filter and\nDisplay are one cluster on the left — and never wraps apart from it."
+          "description": "The view control: one `DisplayOptions` (layout, grouping, ordering,\r\nproperties, options). Sits right after the Filter button — Filter and\r\nDisplay are one cluster on the left — and never wraps apart from it."
         },
         "actions": {
           "x-kit": "node",
-          "description": "Trailing extras on the same line, pushed to the right edge: toolbar-level\nactions that are not about the view itself (Export, Refresh, \"Log time\").\nNever wraps. Omit it on most pages — page actions belong in `PageHeader`."
+          "description": "Trailing extras on the same line, pushed to the right edge: toolbar-level\r\nactions that are not about the view itself (Export, Refresh, \"Log time\").\r\nNever wraps. Omit it on most pages — page actions belong in `PageHeader`."
         },
         "filters": {
           "x-kit": "node",
-          "description": "Active filters (`FilterChips`): their own line under the toolbar, across\nits whole width. Renders nothing when empty."
+          "description": "Active filters (`FilterChips`): their own line under the toolbar, across\r\nits whole width. Renders nothing when empty."
         },
         "className": {
           "type": "string",

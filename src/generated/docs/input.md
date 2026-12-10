@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
           "type": "number"
         }
       ],
-      "description": "`\"sm\"`, `\"md\"` (default), or `\"lg\"`, matching Button, Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+      "description": "`\"sm\"`, `\"md\"` (default), or `\"lg\"`, matching Button, Select and SearchField.\r\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\r\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
       "default": "md"
     },
     "variant": {

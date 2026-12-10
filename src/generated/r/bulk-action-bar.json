@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bulk-action-bar",
+  "type": "registry:ui",
+  "title": "BulkActionBar",
+  "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "pagination",
+    "menu"
+  ],
+  "files": [
+    {
+      "path": "components/bulk-action-bar.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/bulk-action-bar\nimport { BulkActionBar, Button, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "beta",
+    "docs": "/design/components/bulk-action-bar",
+    "import": "import { BulkActionBar } from \"@revido/kit\";"
+  }
+}

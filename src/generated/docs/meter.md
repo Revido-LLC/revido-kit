@@ -192,7 +192,7 @@ Usage fragment · Supply the application values shown below.
     },
     "max": {
       "type": "number",
-      "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
+      "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\r\nthe largest of target, value, segment total and markers, so progress past the target never throws.\r\nAn explicit max still throws on overflow.",
       "default": 100
     },
     "target": {
@@ -244,7 +244,7 @@ Usage fragment · Supply the application values shown below.
     },
     "showMarkLabels": {
       "type": "boolean",
-      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
+      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\r\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\r\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
       "default": false
     },
     "showScaleLabels": {
@@ -268,7 +268,7 @@ Usage fragment · Supply the application values shown below.
     },
     "valueOfLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
+      "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\r\nnon-English UIs."
     },
     "valueText": {
       "type": "string",
@@ -310,7 +310,7 @@ Usage fragment · Supply the application values shown below.
               "solid",
               "projected"
             ],
-            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
+            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\r\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\r\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
           }
         },
         "required": [

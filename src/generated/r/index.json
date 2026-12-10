@@ -100,6 +100,12 @@
       "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
     },
     {
+      "name": "bulk-action-bar",
+      "type": "registry:ui",
+      "title": "BulkActionBar",
+      "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu."
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -307,7 +313,7 @@
       "name": "command-list",
       "type": "registry:ui",
       "title": "CommandList",
-      "description": "Scrollable results area (max 320px)."
+      "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport)."
     },
     {
       "name": "command-loading",
@@ -445,7 +451,7 @@
       "name": "dialog-close",
       "type": "registry:ui",
       "title": "DialogClose",
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover."
+      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\r\nSheet or Popover."
     },
     {
       "name": "dialog-description",
@@ -475,7 +481,7 @@
       "name": "dialog-trigger",
       "type": "registry:ui",
       "title": "DialogTrigger",
-      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\ntrigger (a Kit `Button` or any React Aria pressable)."
+      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\r\ntrigger (a Kit `Button` or any React Aria pressable)."
     },
     {
       "name": "disclosure",
@@ -577,7 +583,7 @@
       "name": "filter-chips",
       "type": "registry:ui",
       "title": "FilterChips",
-      "description": "The active filters as editable chips — field · operator · values · remove —\nplus **Clear filters**."
+      "description": "The active filters as editable chips — field · operator · values · remove —\r\nplus **Clear filters**."
     },
     {
       "name": "grouped-bar-chart",
@@ -589,7 +595,7 @@
       "name": "hold-to-confirm-button",
       "type": "registry:ui",
       "title": "HoldToConfirmButton",
-      "description": "A button that only fires `onConfirm` after being pressed and held, with a\nfill that grows across the button while you hold."
+      "description": "A button that only fires `onConfirm` after being pressed and held, with a\r\nfill that grows across the button while you hold."
     },
     {
       "name": "hover-card",
@@ -739,7 +745,7 @@
       "name": "list-row",
       "type": "registry:ui",
       "title": "ListRow",
-      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots."
+      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\r\nproperty slots."
     },
     {
       "name": "list-row-button",
@@ -787,7 +793,7 @@
       "name": "menu-trigger",
       "type": "registry:ui",
       "title": "MenuTrigger",
-      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown."
+      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\r\nSpace or ArrowDown."
     },
     {
       "name": "message",
@@ -895,13 +901,13 @@
       "name": "page-bar",
       "type": "registry:ui",
       "title": "PageBar",
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\r\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\r\n`md` up, where the sidebar shows) and app-wide controls on the right."
     },
     {
       "name": "page-content",
       "type": "registry:ui",
       "title": "PageContent",
-      "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app."
+      "description": "The scrolling, padded area under the `PageBar` that holds every route's\r\n`<Page>` — one inset (16px, 24px from md) for the whole app."
     },
     {
       "name": "page-count",
@@ -913,7 +919,7 @@
       "name": "page-edge",
       "type": "registry:ui",
       "title": "PageEdge",
-      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges."
+      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\r\nthat breaks out of the page padding to reach the panel edges."
     },
     {
       "name": "page-header",
@@ -925,25 +931,25 @@
       "name": "page-inset",
       "type": "registry:ui",
       "title": "PageInset",
-      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge."
+      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\r\nreadable split-view pane or a row inside a PageEdge."
     },
     {
       "name": "page-provider",
       "type": "registry:ui",
       "title": "PageProvider",
-      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\nheader owns the title, count and actions; unmounting restores the previous\none (a layout's header under a page's header)."
+      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\r\nheader owns the title, count and actions; unmounting restores the previous\r\none (a layout's header under a page's header)."
     },
     {
       "name": "page-summary",
       "type": "registry:ui",
       "title": "PageSummary",
-      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\"."
+      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\r\n\"€48k pipeline · €21k forecast · 2 overdue\"."
     },
     {
       "name": "page-title",
       "type": "registry:ui",
       "title": "PageTitle",
-      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero)."
+      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\r\nrenders nothing — for record pages whose body shows its own record heading\r\n(an editable title, a hero)."
     },
     {
       "name": "pagination",
@@ -1087,7 +1093,19 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio",
-      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
+      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\r\nwhen selected."
+    },
+    {
+      "name": "radio-card",
+      "type": "registry:ui",
+      "title": "RadioCard",
+      "description": "Radio options as cards with a leading logo, a title, a description and a trailing price."
+    },
+    {
+      "name": "radio-card-group",
+      "type": "registry:ui",
+      "title": "RadioCardGroup",
+      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
     },
     {
       "name": "radio-group",
@@ -1099,13 +1117,13 @@
       "name": "radio-group-item",
       "type": "registry:ui",
       "title": "RadioGroupItem",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\r\npaired with a sibling `<label htmlFor>`)."
     },
     {
       "name": "range-calendar",
       "type": "registry:ui",
       "title": "RangeCalendar",
-      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click)."
+      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\r\nby a soft cobalt band (previewed while you hover after the first click)."
     },
     {
       "name": "record-card",
@@ -1195,7 +1213,7 @@
       "name": "resizable-handle",
       "type": "registry:ui",
       "title": "ResizableHandle",
-      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo."
+      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\r\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\r\nhalo."
     },
     {
       "name": "resizable-panel",
@@ -1321,13 +1339,13 @@
       "name": "sidebar-account",
       "type": "registry:ui",
       "title": "SidebarAccount",
-      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\r\nup/down chevron, one full-width press target that opens the account menu above it."
     },
     {
       "name": "sidebar-action",
       "type": "registry:ui",
       "title": "SidebarAction",
-      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\r\ngroup: \"New shipment\", \"New invoice\"."
     },
     {
       "name": "sidebar-content",
@@ -1456,10 +1474,16 @@
       "description": "Status icon + status name — the standard way to show a work item's status."
     },
     {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+    },
+    {
       "name": "submenu-trigger",
       "type": "registry:ui",
       "title": "SubmenuTrigger",
-      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\nadded automatically), the second the nested `Menu`."
+      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\r\nadded automatically), the second the nested `Menu`."
     },
     {
       "name": "switch",
@@ -1534,6 +1558,12 @@
       "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange."
     },
     {
+      "name": "tag-field",
+      "type": "registry:ui",
+      "title": "TagField",
+      "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags."
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -1543,7 +1573,7 @@
       "name": "text-field",
       "type": "registry:ui",
       "title": "TextField",
-      "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
+      "description": "A complete text field: Label + Input (or TextArea) + description +\r\nFieldError, wired for accessibility and validation by React Aria."
     },
     {
       "name": "tier-stepper",

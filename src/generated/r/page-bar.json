@@ -3,7 +3,7 @@
   "name": "page-bar",
   "type": "registry:ui",
   "title": "PageBar",
-  "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
+  "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\r\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\r\n`md` up, where the sidebar shows) and app-wide controls on the right.",
   "dependencies": [
     "@revido/kit"
   ],

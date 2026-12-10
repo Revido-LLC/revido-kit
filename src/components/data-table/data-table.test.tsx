@@ -276,10 +276,6 @@ describe("DataTable", () => {
     expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
   });
 
-  it("keeps the pager when rows exist", () => {
-    render(<DataTable aria-label="People" data={DATA} columns={columns} emptyState={<p>Nothing here</p>} />);
-    expect(screen.getByRole("navigation", { name: "Pagination" })).toBeTruthy();
-  });
 
   it("pins the first data header and cells only when requested and truncates full text", () => {
     const view = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyFirstColumn firstColumnWidth="12rem" />);

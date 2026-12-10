@@ -85,17 +85,17 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
     // The bar floats over the viewport bottom; the wrapper ignores pointer events so only the panel is hit.
     <div
       ref={ref}
-      data-slot="bulk-action-bar"
-      data-state={open ? "open" : "closed"}
+      data-slot="bulk-action-bar-layer"
       className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-sticky-header flex justify-center p-3", className)}
     >
       <div
         ref={innerRef}
         role="region"
         aria-label={ariaLabel ?? t("Bulk actions")}
-        data-slot="bulk-action-bar-panel"
+        data-slot="bulk-action-bar"
+        data-state={open ? "open" : "closed"}
         className={cn(
-          "pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-2 rounded-card border border-border bg-background-raised p-2 shadow-popover",
+          "pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-border bg-background-raised p-2 shadow-popover",
           "duration-(--duration-base) motion-reduce:animate-none",
           open ? "animate-in fade-in-0 slide-in-from-bottom-2" : "animate-out fade-out-0 slide-out-to-bottom-2",
         )}

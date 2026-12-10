@@ -9,6 +9,7 @@ import { Badge } from "../badge/badge";
 import { fieldStyles, type FieldSize } from "../field/field";
 
 export interface TagFieldProps {
+  /** Ref to the text input. */
   ref?: Ref<HTMLInputElement>;
   /** The tags, in order. */
   value: string[];
@@ -26,12 +27,19 @@ export interface TagFieldProps {
   maxTags?: number;
   /** Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine. */
   validate?: (tag: string) => string | null;
+  /** Hint shown in the empty input while there are no tags. */
   placeholder?: string;
+  /** Disables typing and hides the remove buttons. */
   isDisabled?: boolean;
+  /** Marks the label as required with the Kit asterisk. */
   isRequired?: boolean;
+  /** Name of the text input, for forms that read it. */
   name?: string;
+  /** Id of the text input; the label points at it. */
   id?: string;
+  /** Accessible name when there is no visible `label`. */
   "aria-label"?: string;
+  /** Classes for the field root. */
   className?: string;
 }
 

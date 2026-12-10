@@ -45,7 +45,7 @@ export function RadioCard({ ref, title, description, leading, trailing, classNam
         data-slot="radio-card"
         className={(state) =>
           cn(
-            "flex w-full cursor-pointer items-center gap-3 rounded-card border p-3 text-start text-body text-foreground",
+            "flex cursor-pointer items-center gap-3 rounded-card border p-3 text-start text-body text-foreground",
             "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
             state.isSelected ? "border-primary bg-primary-subtle" : cn("border-border bg-background-raised", state.isHovered && "border-border-strong bg-background-hover"),
             state.isFocusVisible && "ring-3 ring-ring/35",

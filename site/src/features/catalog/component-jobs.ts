@@ -39,6 +39,7 @@ export const CATEGORY_JOB: Record<string, JobId> = {
 export const PRIMARY_JOBS: Record<string, JobId> = {
   // take-actions
   button: 'take-actions',
+  'bulk-action-bar': 'take-actions',
   'inline-add-row': 'take-actions',
   'split-button': 'take-actions',
   toolbar: 'take-actions',
@@ -74,6 +75,9 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'property-select': 'collect-input',
   'property-toggle': 'collect-input',
   'radio-group': 'collect-input',
+  'radio-card': 'collect-input',
+  steps: 'navigate',
+  'tag-field': 'collect-input',
   'search-field': 'collect-input',
   select: 'collect-input',
   slider: 'collect-input',

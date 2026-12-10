@@ -43,7 +43,7 @@ describe("BulkActionBar", () => {
     const { rerender } = render(<BulkActionBar count={1} onClear={() => {}} />);
     expect(document.documentElement.style.getPropertyValue(BULK_ACTION_BAR_HEIGHT_VAR)).toBe("0px");
     rerender(<BulkActionBar count={0} onClear={() => {}} />);
-    expect(screen.getByRole("region").closest("[data-slot=bulk-action-bar]")).toHaveAttribute("data-state", "closed");
+    expect(screen.getByRole("region")).toHaveAttribute("data-state", "closed");
     expect(document.documentElement.style.getPropertyValue(BULK_ACTION_BAR_HEIGHT_VAR)).toBe("");
     act(() => {
       vi.advanceTimersByTime(300);

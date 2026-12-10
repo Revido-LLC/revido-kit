@@ -25,6 +25,7 @@ export const { meta, examples } = defineExamples(
     description: "Radio options as cards with a leading logo, a title, a description and a trailing price.",
     whenToUse: ["Choosing one option that needs a logo, a description or a price: carrier, plan, delivery method."],
     whenNotToUse: ["Short text-only options — use RadioGroup.", "Many options — use Select."],
+    subcomponents: ["RadioCardGroup"],
     keyboard: ["Arrow keys — move and select", "Tab — enter and leave the group"],
     tokens: ["primary", "primary-subtle", "border", "radius-card"],
     related: ["RadioGroup", "Select"],

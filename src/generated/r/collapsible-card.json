@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-card",
+  "type": "registry:ui",
+  "title": "CollapsibleCard",
+  "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "card",
+    "disclosure",
+    "callout"
+  ],
+  "files": [
+    {
+      "path": "components/collapsible-card.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/collapsible-card\nimport { CollapsibleCard, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CollapsibleCard\n      title=\"QA readiness\"\n      description=\"Release 2.4\"\n      summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n    >\n      <p>One acceptance check remains before handoff.</p>\n    </CollapsibleCard>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/collapsible-card",
+    "import": "import { CollapsibleCard } from \"@revido/kit\";"
+  }
+}

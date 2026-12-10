@@ -28,6 +28,7 @@ import { Amount } from "../components/amount/amount";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { BarChart } from "../components/bar-chart/bar-chart";
+import { ComboChart } from "../components/combo-chart/combo-chart";
 import { GroupedBarChart } from "../components/grouped-bar-chart/grouped-bar-chart";
 import { StackedBarChart } from "../components/stacked-bar-chart/stacked-bar-chart";
 import { Breadcrumbs } from "../components/breadcrumbs/breadcrumbs";
@@ -38,6 +39,7 @@ import { Calendar, RangeCalendar } from "../components/calendar/calendar";
 import { Callout } from "../components/callout/callout";
 import { Checklist, ChecklistProgress } from "../components/callout/checklist";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/card/card";
+import { CollapsibleCard } from "../components/card/collapsible-card";
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "../components/checkbox/checkbox";
 import { ColorPicker } from "../components/color-picker/color-picker";
 import { ComboBox } from "../components/combobox/combobox";
@@ -154,10 +156,10 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
   AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
-  Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
+  Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
-  CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,
+  CheckboxIndicator, Checklist, ChecklistProgress, CollapsibleCard, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,

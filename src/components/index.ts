@@ -10,6 +10,7 @@ export * from "./avatar";
 export * from "./badge";
 export * from "./bulk-action-bar";
 export * from "./bar-chart";
+export * from "./combo-chart";
 export * from "./grouped-bar-chart";
 export * from "./stacked-bar-chart";
 export * from "./breadcrumbs";

@@ -3856,6 +3856,89 @@
         "onOpen"
       ]
     },
+    "CollapsibleCard": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "x-kit": "node",
+            "description": "Visible heading rendered in the card header."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "Optional supporting line rendered below the title."
+          },
+          "summary": {
+            "x-kit": "node",
+            "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+          },
+          "defaultExpanded": {
+            "type": "boolean",
+            "description": "Initial uncontrolled expanded state.",
+            "default": true
+          },
+          "isExpanded": {
+            "type": "boolean",
+            "description": "Controlled expanded state; provide when the application owns disclosure state."
+          },
+          "persistenceKey": {
+            "type": "string",
+            "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."
+          },
+          "expandLabel": {
+            "type": "string",
+            "description": "Accessible name of the toggle button while collapsed.",
+            "default": "Show details"
+          },
+          "collapseLabel": {
+            "type": "string",
+            "description": "Accessible name of the toggle button while expanded.",
+            "default": "Hide details"
+          },
+          "titleSize": {
+            "type": "string",
+            "enum": [
+              "default",
+              "large"
+            ],
+            "description": "Heading size forwarded to `CardTitle`.",
+            "default": "default"
+          },
+          "divided": {
+            "type": "boolean",
+            "description": "Renders a hairline divider between header and content when expanded.",
+            "default": true
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "title",
+          "children"
+        ]
+      },
+      "slots": [
+        "title",
+        "description",
+        "summary",
+        "default"
+      ],
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+      "events": [
+        "onExpandedChange"
+      ]
+    },
     "ColorPicker": {
       "props": {
         "type": "object",
@@ -4465,6 +4548,123 @@
       "events": [
         "onSelectionChange",
         "onOpenChange"
+      ]
+    },
+    "ComboChart": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "values"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Categories in axis order. Each holds one numeric value per series `id`."
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Legend, tooltip, and accessible table column label."
+                },
+                "mark": {
+                  "type": "string",
+                  "enum": [
+                    "bar",
+                    "line",
+                    "both"
+                  ],
+                  "description": "Visual representation for this series."
+                },
+                "tone": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "description": "Maps to `chart-{n}` color tokens. Defaults by series order (1–5)."
+                },
+                "dashed": {
+                  "type": "boolean",
+                  "description": "Draws a dashed stroke for line marks to improve colorblind legibility."
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis."
+          },
+          "valueFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats axis ticks, tooltip values, and accessible table cells."
+          },
+          "deltaFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Optional delta formatter shown beside each series value in the category tooltip."
+          },
+          "highlight": {
+            "type": "string",
+            "description": "Category label to emphasize. Defaults to none."
+          },
+          "interactiveLegend": {
+            "type": "boolean",
+            "description": "Allows clicking legend items to toggle series visibility (keeps at least one visible).",
+            "default": true
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "data",
+          "series"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.",
+      "events": [
+        "onCategoryPress"
       ]
     },
     "Command": {

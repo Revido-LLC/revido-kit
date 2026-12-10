@@ -264,6 +264,12 @@
         "description": "A numbered source button with a quoted HoverCard preview and an open action."
       },
       {
+        "name": "collapsible-card",
+        "type": "registry:ui",
+        "title": "CollapsibleCard",
+        "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer."
+      },
+      {
         "name": "color-picker",
         "type": "registry:ui",
         "title": "ColorPicker",
@@ -274,6 +280,12 @@
         "type": "registry:ui",
         "title": "ComboBox",
         "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode."
+      },
+      {
+        "name": "combo-chart",
+        "type": "registry:ui",
+        "title": "ComboChart",
+        "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips."
       },
       {
         "name": "command",
@@ -2877,6 +2889,34 @@
         "import": "import { CitationMarker } from \"@revido/kit\";"
       }
     },
+    "collapsible-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible-card",
+      "type": "registry:ui",
+      "title": "CollapsibleCard",
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "card",
+        "disclosure",
+        "callout"
+      ],
+      "files": [
+        {
+          "path": "components/collapsible-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/collapsible-card\nimport { CollapsibleCard, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CollapsibleCard\n      title=\"QA readiness\"\n      description=\"Release 2.4\"\n      summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n    >\n      <p>One acceptance check remains before handoff.</p>\n    </CollapsibleCard>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/collapsible-card",
+        "import": "import { CollapsibleCard } from \"@revido/kit\";"
+      }
+    },
     "color-picker": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "color-picker",
@@ -2930,6 +2970,35 @@
         "status": "stable",
         "docs": "/design/components/combo-box",
         "import": "import { ComboBox } from \"@revido/kit\";"
+      }
+    },
+    "combo-chart": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combo-chart",
+      "type": "registry:ui",
+      "title": "ComboChart",
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "bar-chart",
+        "grouped-bar-chart",
+        "stacked-bar-chart",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/combo-chart.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/combo-chart\nimport { ComboChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboChart\n      data={months}\n      series={[\n        { id: \"revenue\", label: \"Revenue\", mark: \"bar\", tone: 1 },\n        { id: \"net\", label: \"Net cash flow\", mark: \"both\", tone: 2 },\n        { id: \"target\", label: \"Target\", mark: \"line\", tone: 3, dashed: true },\n      ]}\n      valueFormat={money}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/combo-chart",
+        "import": "import { ComboChart } from \"@revido/kit\";"
       }
     },
     "command": {

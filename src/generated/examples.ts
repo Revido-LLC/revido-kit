@@ -26,8 +26,10 @@ import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview
 import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as citationMarkerExamples from "../components/citation-marker/citation-marker.examples";
+import * as collapsibleCardExamples from "../components/card/collapsible-card.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
+import * as comboChartExamples from "../components/combo-chart/combo-chart.examples";
 import * as commandExamples from "../components/command/command.examples";
 import * as commandTriggerExamples from "../components/command/command-trigger.examples";
 import * as contextMeterExamples from "../components/context-meter/context-meter.examples";
@@ -197,8 +199,10 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "checkbox-group": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxGroup"),
   "checkbox-indicator": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxIndicator"),
   "citation-marker": citationMarkerExamples,
+  "collapsible-card": collapsibleCardExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
+  "combo-chart": comboChartExamples,
   "command": commandExamples,
   "command-dialog": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandDialog"),
   "command-input": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandInput"),

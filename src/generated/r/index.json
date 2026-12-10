@@ -262,6 +262,12 @@
       "description": "A numbered source button with a quoted HoverCard preview and an open action."
     },
     {
+      "name": "collapsible-card",
+      "type": "registry:ui",
+      "title": "CollapsibleCard",
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer."
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
@@ -272,6 +278,12 @@
       "type": "registry:ui",
       "title": "ComboBox",
       "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode."
+    },
+    {
+      "name": "combo-chart",
+      "type": "registry:ui",
+      "title": "ComboChart",
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips."
     },
     {
       "name": "command",

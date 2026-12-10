@@ -346,6 +346,15 @@ describe("Button pending", () => {
     rerender(<Button loading pending>Save</Button>);
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
   });
+
+  it("hides the icon beneath the centered spinner on icon-only pending buttons", () => {
+    render(<Button size="icon" aria-label="Send" pending><span data-testid="arrow">↑</span></Button>);
+    const button = screen.getByRole("button", { name: "Send" });
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button.querySelector('[data-slot="spinner"]')).not.toBeNull();
+    expect(screen.getByTestId("arrow").parentElement).toHaveClass("invisible");
+  });
 });
 
 describe("Button reloadDocument", () => {

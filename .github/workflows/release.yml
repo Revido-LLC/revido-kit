@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validate:
     if: github.ref == 'refs/heads/staging'
-    runs-on: boat-large
+    runs-on: [self-hosted, celesto-large]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4

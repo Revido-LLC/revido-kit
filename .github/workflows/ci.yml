@@ -25,7 +25,7 @@ jobs:
         run: node --test scripts/ci-policy.test.mjs
   package:
     if: github.event_name == 'push'
-    runs-on: boat-large
+    runs-on: [self-hosted, celesto-large]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4

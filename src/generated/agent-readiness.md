@@ -18,6 +18,7 @@
 - **BarChart — composable:** No declared agent action or target adapter.
 - **Breadcrumbs — composable:** No declared agent action or target adapter.
 - **Breakdown — documented:** No valid candidate tree: Prop lines is not a literal or binding.
+- **BulkActionBar — documented:** No valid candidate tree: Element div is outside the Kit catalog.; Prop count is not a literal or binding.
 - **Button — composable:** No declared agent action or target adapter.
 - **Calendar — composable:** No declared agent action or target adapter.
 - **Callout — composable:** No declared agent action or target adapter.
@@ -183,6 +184,8 @@
 - **PropertyValue — composable:** No declared agent action or target adapter.
 - **Prose — documented:** No valid candidate tree: Element h1 is outside the Kit catalog.; Element h2 is outside the Kit catalog.; Prop dangerouslySetInnerHTML is not settable; use component events/actions.; Element p is outside the Kit catalog.
 - **Radio — composable:** No declared agent action or target adapter.
+- **RadioCard — documented:** No valid candidate tree: Prop value is not a literal or binding.
+- **RadioCardGroup — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **RadioGroup — composable:** No declared agent action or target adapter.
 - **RadioGroupItem — composable:** No declared agent action or target adapter.
 - **RangeCalendar — composable:** No declared agent action or target adapter.
@@ -244,6 +247,7 @@
 - **StatGroup — composable:** No declared agent action or target adapter.
 - **StatusIcon — composable:** No declared agent action or target adapter.
 - **StatusLabel — composable:** No declared agent action or target adapter.
+- **Steps — documented:** No valid candidate tree: Prop steps is not a literal or binding.
 - **SubmenuTrigger — composable:** No declared agent action or target adapter.
 - **Switch — composable:** No declared agent action or target adapter.
 - **Tab — composable:** No declared agent action or target adapter.
@@ -257,6 +261,7 @@
 - **TabList — composable:** No declared agent action or target adapter.
 - **TabPanel — composable:** No declared agent action or target adapter.
 - **Tabs — agent-actionable:** tabs.select.
+- **TagField — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **Textarea — composable:** No declared agent action or target adapter.
 - **TextField — composable:** No declared agent action or target adapter.
 - **TierStepper — documented:** No valid candidate tree: Prop options is not a literal or binding.

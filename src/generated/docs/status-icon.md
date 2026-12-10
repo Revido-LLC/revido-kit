@@ -132,7 +132,7 @@ Usage fragment · Supply the application values shown below.
     },
     "progress": {
       "type": "number",
-      "description": "Filled fraction (0–1) within an active category, in workflow position order.\nMay also be inherited from --status-progress on a containing board lane."
+      "description": "Filled fraction (0–1) within an active category, in workflow position order.\r\nMay also be inherited from --status-progress on a containing board lane."
     },
     "size": {
       "type": "number",

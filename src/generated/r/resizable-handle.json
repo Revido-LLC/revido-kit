@@ -3,7 +3,7 @@
   "name": "resizable-handle",
   "type": "registry:ui",
   "title": "ResizableHandle",
-  "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo.",
+  "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\r\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\r\nhalo.",
   "dependencies": [
     "@revido/kit"
   ],

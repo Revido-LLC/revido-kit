@@ -3,7 +3,7 @@
   "name": "sidebar-account",
   "type": "registry:ui",
   "title": "SidebarAccount",
-  "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it.",
+  "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\r\nup/down chevron, one full-width press target that opens the account menu above it.",
   "dependencies": [
     "@revido/kit"
   ],

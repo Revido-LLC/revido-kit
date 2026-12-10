@@ -3,7 +3,7 @@
   "name": "menu-trigger",
   "type": "registry:ui",
   "title": "MenuTrigger",
-  "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown.",
+  "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\r\nSpace or ArrowDown.",
   "dependencies": [
     "@revido/kit"
   ],

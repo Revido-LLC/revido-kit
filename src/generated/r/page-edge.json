@@ -3,7 +3,7 @@
   "name": "page-edge",
   "type": "registry:ui",
   "title": "PageEdge",
-  "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges.",
+  "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\r\nthat breaks out of the page padding to reach the panel edges.",
   "dependencies": [
     "@revido/kit"
   ],

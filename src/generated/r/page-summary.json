@@ -3,7 +3,7 @@
   "name": "page-summary",
   "type": "registry:ui",
   "title": "PageSummary",
-  "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\".",
+  "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\r\n\"€48k pipeline · €21k forecast · 2 overdue\".",
   "dependencies": [
     "@revido/kit"
   ],

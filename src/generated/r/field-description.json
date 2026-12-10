@@ -17,7 +17,7 @@
     {
       "path": "components/field-description.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+      "content": "\"use client\";\r\n\r\nimport { Input, TextField } from \"react-aria-components\";\r\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\r\n\r\nexport default function InvoiceReference() {\r\n  return (\r\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\r\n    <FieldLabel>Invoice reference</FieldLabel>\r\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\r\n    <FieldDescription>Shown on the PDF.</FieldDescription>\r\n  </TextField>\r\n  );\r\n}"
     }
   ],
   "meta": {

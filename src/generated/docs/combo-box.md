@@ -254,7 +254,7 @@ Usage fragment · Supply the application values shown below.
         "startsWith",
         "none"
       ],
-      "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+      "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\r\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\r\nfrom `onInputChange`) for async search.",
       "default": "contains"
     },
     "selectedKey": {

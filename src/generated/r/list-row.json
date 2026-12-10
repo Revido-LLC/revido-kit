@@ -3,7 +3,7 @@
   "name": "list-row",
   "type": "registry:ui",
   "title": "ListRow",
-  "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
+  "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\r\nproperty slots.",
   "dependencies": [
     "@revido/kit"
   ],

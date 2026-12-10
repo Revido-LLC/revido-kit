@@ -204,7 +204,7 @@ export default function ProjectComment() {
         }
       },
       "additionalProperties": false,
-      "description": "Replaces the send button while a response can be stopped.\nTakes precedence over `sendAction`. Remove it when there is nothing to stop."
+      "description": "Replaces the send button while a response can be stopped.\r\nTakes precedence over `sendAction`. Remove it when there is nothing to stop."
     },
     "attachments": {
       "type": "object",

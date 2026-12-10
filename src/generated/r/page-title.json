@@ -3,7 +3,7 @@
   "name": "page-title",
   "type": "registry:ui",
   "title": "PageTitle",
-  "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero).",
+  "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\r\nrenders nothing — for record pages whose body shows its own record heading\r\n(an editable title, a hero).",
   "dependencies": [
     "@revido/kit"
   ],

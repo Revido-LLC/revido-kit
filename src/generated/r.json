@@ -102,6 +102,12 @@
         "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
       },
       {
+        "name": "bulk-action-bar",
+        "type": "registry:ui",
+        "title": "BulkActionBar",
+        "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu."
+      },
+      {
         "name": "button",
         "type": "registry:ui",
         "title": "Button",
@@ -309,7 +315,7 @@
         "name": "command-list",
         "type": "registry:ui",
         "title": "CommandList",
-        "description": "Scrollable results area (max 320px)."
+        "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport)."
       },
       {
         "name": "command-loading",
@@ -447,7 +453,7 @@
         "name": "dialog-close",
         "type": "registry:ui",
         "title": "DialogClose",
-        "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover."
+        "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\r\nSheet or Popover."
       },
       {
         "name": "dialog-description",
@@ -477,7 +483,7 @@
         "name": "dialog-trigger",
         "type": "registry:ui",
         "title": "DialogTrigger",
-        "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\ntrigger (a Kit `Button` or any React Aria pressable)."
+        "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\r\ntrigger (a Kit `Button` or any React Aria pressable)."
       },
       {
         "name": "disclosure",
@@ -579,7 +585,7 @@
         "name": "filter-chips",
         "type": "registry:ui",
         "title": "FilterChips",
-        "description": "The active filters as editable chips — field · operator · values · remove —\nplus **Clear filters**."
+        "description": "The active filters as editable chips — field · operator · values · remove —\r\nplus **Clear filters**."
       },
       {
         "name": "grouped-bar-chart",
@@ -591,7 +597,7 @@
         "name": "hold-to-confirm-button",
         "type": "registry:ui",
         "title": "HoldToConfirmButton",
-        "description": "A button that only fires `onConfirm` after being pressed and held, with a\nfill that grows across the button while you hold."
+        "description": "A button that only fires `onConfirm` after being pressed and held, with a\r\nfill that grows across the button while you hold."
       },
       {
         "name": "hover-card",
@@ -741,7 +747,7 @@
         "name": "list-row",
         "type": "registry:ui",
         "title": "ListRow",
-        "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots."
+        "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\r\nproperty slots."
       },
       {
         "name": "list-row-button",
@@ -789,7 +795,7 @@
         "name": "menu-trigger",
         "type": "registry:ui",
         "title": "MenuTrigger",
-        "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown."
+        "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\r\nSpace or ArrowDown."
       },
       {
         "name": "message",
@@ -897,13 +903,13 @@
         "name": "page-bar",
         "type": "registry:ui",
         "title": "PageBar",
-        "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+        "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\r\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\r\n`md` up, where the sidebar shows) and app-wide controls on the right."
       },
       {
         "name": "page-content",
         "type": "registry:ui",
         "title": "PageContent",
-        "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app."
+        "description": "The scrolling, padded area under the `PageBar` that holds every route's\r\n`<Page>` — one inset (16px, 24px from md) for the whole app."
       },
       {
         "name": "page-count",
@@ -915,7 +921,7 @@
         "name": "page-edge",
         "type": "registry:ui",
         "title": "PageEdge",
-        "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges."
+        "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\r\nthat breaks out of the page padding to reach the panel edges."
       },
       {
         "name": "page-header",
@@ -927,25 +933,25 @@
         "name": "page-inset",
         "type": "registry:ui",
         "title": "PageInset",
-        "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge."
+        "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\r\nreadable split-view pane or a row inside a PageEdge."
       },
       {
         "name": "page-provider",
         "type": "registry:ui",
         "title": "PageProvider",
-        "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\nheader owns the title, count and actions; unmounting restores the previous\none (a layout's header under a page's header)."
+        "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\r\nheader owns the title, count and actions; unmounting restores the previous\r\none (a layout's header under a page's header)."
       },
       {
         "name": "page-summary",
         "type": "registry:ui",
         "title": "PageSummary",
-        "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\"."
+        "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\r\n\"€48k pipeline · €21k forecast · 2 overdue\"."
       },
       {
         "name": "page-title",
         "type": "registry:ui",
         "title": "PageTitle",
-        "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero)."
+        "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\r\nrenders nothing — for record pages whose body shows its own record heading\r\n(an editable title, a hero)."
       },
       {
         "name": "pagination",
@@ -1089,7 +1095,19 @@
         "name": "radio",
         "type": "registry:ui",
         "title": "Radio",
-        "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
+        "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\r\nwhen selected."
+      },
+      {
+        "name": "radio-card",
+        "type": "registry:ui",
+        "title": "RadioCard",
+        "description": "Radio options as cards with a leading logo, a title, a description and a trailing price."
+      },
+      {
+        "name": "radio-card-group",
+        "type": "registry:ui",
+        "title": "RadioCardGroup",
+        "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
       },
       {
         "name": "radio-group",
@@ -1101,13 +1119,13 @@
         "name": "radio-group-item",
         "type": "registry:ui",
         "title": "RadioGroupItem",
-        "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+        "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\r\npaired with a sibling `<label htmlFor>`)."
       },
       {
         "name": "range-calendar",
         "type": "registry:ui",
         "title": "RangeCalendar",
-        "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click)."
+        "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\r\nby a soft cobalt band (previewed while you hover after the first click)."
       },
       {
         "name": "record-card",
@@ -1197,7 +1215,7 @@
         "name": "resizable-handle",
         "type": "registry:ui",
         "title": "ResizableHandle",
-        "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo."
+        "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\r\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\r\nhalo."
       },
       {
         "name": "resizable-panel",
@@ -1323,13 +1341,13 @@
         "name": "sidebar-account",
         "type": "registry:ui",
         "title": "SidebarAccount",
-        "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+        "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\r\nup/down chevron, one full-width press target that opens the account menu above it."
       },
       {
         "name": "sidebar-action",
         "type": "registry:ui",
         "title": "SidebarAction",
-        "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
+        "description": "The one primary action of an app, at the top of the sidebar's content, above the first\r\ngroup: \"New shipment\", \"New invoice\"."
       },
       {
         "name": "sidebar-content",
@@ -1458,10 +1476,16 @@
         "description": "Status icon + status name — the standard way to show a work item's status."
       },
       {
+        "name": "steps",
+        "type": "registry:ui",
+        "title": "Steps",
+        "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+      },
+      {
         "name": "submenu-trigger",
         "type": "registry:ui",
         "title": "SubmenuTrigger",
-        "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\nadded automatically), the second the nested `Menu`."
+        "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\r\nadded automatically), the second the nested `Menu`."
       },
       {
         "name": "switch",
@@ -1536,6 +1560,12 @@
         "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange."
       },
       {
+        "name": "tag-field",
+        "type": "registry:ui",
+        "title": "TagField",
+        "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags."
+      },
+      {
         "name": "textarea",
         "type": "registry:ui",
         "title": "Textarea",
@@ -1545,7 +1575,7 @@
         "name": "text-field",
         "type": "registry:ui",
         "title": "TextField",
-        "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
+        "description": "A complete text field: Label + Input (or TextArea) + description +\r\nFieldError, wired for accessibility and validation by React Aria."
       },
       {
         "name": "tier-stepper",
@@ -2083,6 +2113,34 @@
         "status": "beta",
         "docs": "/design/components/breakdown",
         "import": "import { Breakdown } from \"@revido/kit\";"
+      }
+    },
+    "bulk-action-bar": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bulk-action-bar",
+      "type": "registry:ui",
+      "title": "BulkActionBar",
+      "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "data-table",
+        "pagination",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "components/bulk-action-bar.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/bulk-action-bar\nimport { BulkActionBar, Button, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/bulk-action-bar",
+        "import": "import { BulkActionBar } from \"@revido/kit\";"
       }
     },
     "button": {
@@ -2670,7 +2728,7 @@
         {
           "path": "components/checkbox.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\r\n\r\nexport default function NotificationChannels() {\r\n  const [channels, setChannels] = useState([\"email\"]);\r\n  return (\r\n    <div className=\"flex flex-col gap-3\">\r\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\r\n        description=\"You can change this later.\">\r\n        <Checkbox value=\"email\">Email</Checkbox>\r\n        <Checkbox value=\"slack\">Slack</Checkbox>\r\n        <Checkbox value=\"push\">Push</Checkbox>\r\n      </CheckboxGroup>\r\n      <output className=\"text-body text-foreground-secondary\">\r\n        Selected channels: {channels.join(\", \") || \"none\"}\r\n      </output>\r\n    </div>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -2697,7 +2755,7 @@
         {
           "path": "components/checkbox-group.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\r\n\r\nexport default function NotificationChannels() {\r\n  const [channels, setChannels] = useState([\"email\"]);\r\n  return (\r\n    <div className=\"flex flex-col gap-3\">\r\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\r\n        description=\"You can change this later.\">\r\n        <Checkbox value=\"email\">Email</Checkbox>\r\n        <Checkbox value=\"slack\">Slack</Checkbox>\r\n        <Checkbox value=\"push\">Push</Checkbox>\r\n      </CheckboxGroup>\r\n      <output className=\"text-body text-foreground-secondary\">\r\n        Selected channels: {channels.join(\", \") || \"none\"}\r\n      </output>\r\n    </div>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -3053,7 +3111,7 @@
       "name": "command-list",
       "type": "registry:ui",
       "title": "CommandList",
-      "description": "Scrollable results area (max 320px).",
+      "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3588,7 +3646,7 @@
         {
           "path": "components/date-picker.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
+          "content": "\"use client\";\r\n\r\nimport { parseDate } from \"@internationalized/date\";\r\nimport { useState } from \"react\";\r\nimport { I18nProvider } from \"react-aria-components\";\r\nimport { DateRangePicker, SegmentedControl } from \"@revido/kit\";\r\n\r\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\r\nconst RANGE_FORMATS = [\r\n  {value: \"numeric\", label: \"Numeric\"},\r\n  {value: \"month-day\", label: \"Month first\"},\r\n  {value: \"day-month\", label: \"Day first\"},\r\n] as const;\r\n\r\nexport default function RangeFormats() {\r\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\r\n  return <I18nProvider locale=\"en-US\">\r\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\r\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\r\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\r\n    </div>\r\n  </I18nProvider>;\r\n}"
         }
       ],
       "meta": {
@@ -3615,7 +3673,7 @@
         {
           "path": "components/date-range-picker.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { parseDate } from \"@internationalized/date\";\nimport { useState } from \"react\";\nimport { I18nProvider } from \"react-aria-components\";\nimport { DateRangePicker, SegmentedControl } from \"@revido/kit\";\n\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\nconst RANGE_FORMATS = [\n  {value: \"numeric\", label: \"Numeric\"},\n  {value: \"month-day\", label: \"Month first\"},\n  {value: \"day-month\", label: \"Day first\"},\n] as const;\n\nexport default function RangeFormats() {\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\n  return <I18nProvider locale=\"en-US\">\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\n    </div>\n  </I18nProvider>;\n}"
+          "content": "\"use client\";\r\n\r\nimport { parseDate } from \"@internationalized/date\";\r\nimport { useState } from \"react\";\r\nimport { I18nProvider } from \"react-aria-components\";\r\nimport { DateRangePicker, SegmentedControl } from \"@revido/kit\";\r\n\r\nconst PERIOD = { start: parseDate(\"2026-10-01\"), end: parseDate(\"2026-10-31\") };\r\nconst RANGE_FORMATS = [\r\n  {value: \"numeric\", label: \"Numeric\"},\r\n  {value: \"month-day\", label: \"Month first\"},\r\n  {value: \"day-month\", label: \"Day first\"},\r\n] as const;\r\n\r\nexport default function RangeFormats() {\r\n  const [format, setFormat] = useState<(typeof RANGE_FORMATS)[number][\"value\"]>(\"numeric\");\r\n  return <I18nProvider locale=\"en-US\">\r\n    <div className=\"flex max-w-full flex-col items-start gap-3\">\r\n      <DateRangePicker label=\"Reporting period\" defaultValue={PERIOD} displayFormat={format} />\r\n      <SegmentedControl aria-label=\"Date display format\" value={format} onChange={setFormat} options={RANGE_FORMATS} />\r\n    </div>\r\n  </I18nProvider>;\r\n}"
         }
       ],
       "meta": {
@@ -3717,7 +3775,7 @@
       "name": "dialog-close",
       "type": "registry:ui",
       "title": "DialogClose",
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover.",
+      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\r\nSheet or Popover.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3862,7 +3920,7 @@
       "name": "dialog-trigger",
       "type": "registry:ui",
       "title": "DialogTrigger",
-      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\ntrigger (a Kit `Button` or any React Aria pressable).",
+      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\r\ntrigger (a Kit `Button` or any React Aria pressable).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3987,7 +4045,7 @@
         {
           "path": "components/editable-title.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
+          "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { EditableTitle } from \"@revido/kit\";\r\n\r\nexport default function PreviewTitle() {\r\n  const [value, setValue] = useState(\"Acme rollout\");\r\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\r\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\r\n  </div>;\r\n}"
         }
       ],
       "meta": {
@@ -4019,7 +4077,7 @@
         {
           "path": "components/editor.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Editor, type ReferenceSource } from \"@revido/kit/editor\";\n\nconst people: ReferenceSource = {\n  id: \"user\",\n  label: \"People\",\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\n};\n\nexport default function DeliveryBrief() {\n  return <div className=\"w-full max-w-(--size-step-160)\">\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\n    } />\n  </div>;\n}"
+          "content": "\"use client\";\r\n\r\nimport { Editor, type ReferenceSource } from \"@revido/kit/editor\";\r\n\r\nconst people: ReferenceSource = {\r\n  id: \"user\",\r\n  label: \"People\",\r\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\r\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\r\n};\r\n\r\nexport default function DeliveryBrief() {\r\n  return <div className=\"w-full max-w-(--size-step-160)\">\r\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\r\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\r\n    } />\r\n  </div>;\r\n}"
         }
       ],
       "meta": {
@@ -4051,7 +4109,7 @@
         {
           "path": "components/editor-composer.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { EditorComposer, type EditorHandle, type ReferenceSource } from \"@revido/kit/editor\";\n\nconst people = [{ id: \"ana\", label: \"Ana Torres\" }, { id: \"marco\", label: \"Marco Silva\" }];\nconst sources: ReferenceSource[] = [{\n  id: \"user\",\n  label: \"People\",\n  search: async (query, { signal }) => {\n    signal.throwIfAborted();\n    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));\n  },\n}];\n\nexport default function ProjectComment() {\n  const editor = useRef<EditorHandle>(null);\n  const [sent, setSent] = useState(\"\");\n  const send = () => setSent(editor.current?.getText().trim() ?? \"\");\n  return (\n    <div className=\"flex w-full max-w-(--size-step-160) flex-col gap-3\">\n      <EditorComposer ref={editor} aria-label=\"Project comment\"\n        placeholder=\"Write a comment. Type @ to mention someone.\" sources={sources}\n        submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />\n      {sent && <p role=\"status\" className=\"text-body text-foreground-secondary\">Sent in this demo. {sent}</p>}\n    </div>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { useRef, useState } from \"react\";\r\nimport { EditorComposer, type EditorHandle, type ReferenceSource } from \"@revido/kit/editor\";\r\n\r\nconst people = [{ id: \"ana\", label: \"Ana Torres\" }, { id: \"marco\", label: \"Marco Silva\" }];\r\nconst sources: ReferenceSource[] = [{\r\n  id: \"user\",\r\n  label: \"People\",\r\n  search: async (query, { signal }) => {\r\n    signal.throwIfAborted();\r\n    return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));\r\n  },\r\n}];\r\n\r\nexport default function ProjectComment() {\r\n  const editor = useRef<EditorHandle>(null);\r\n  const [sent, setSent] = useState(\"\");\r\n  const send = () => setSent(editor.current?.getText().trim() ?? \"\");\r\n  return (\r\n    <div className=\"flex w-full max-w-(--size-step-160) flex-col gap-3\">\r\n      <EditorComposer ref={editor} aria-label=\"Project comment\"\r\n        placeholder=\"Write a comment. Type @ to mention someone.\" sources={sources}\r\n        submitShortcut=\"mod-enter\" onSubmit={send} sendAction={{ onPress: send }} />\r\n      {sent && <p role=\"status\" className=\"text-body text-foreground-secondary\">Sent in this demo. {sent}</p>}\r\n    </div>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -4115,7 +4173,7 @@
         {
           "path": "components/editor-read-only.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { EditorReadOnly, type ReferenceSource } from \"@revido/kit/editor\";\n\nconst sources: ReferenceSource[] = [\n  {\n    id: \"user\",\n    label: \"People\",\n    search: async () => [{ id: \"ana\", label: \"Ana Torres\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Design lead</span>\n    </div>,\n  },\n  {\n    id: \"doc\",\n    label: \"Docs\",\n    search: async () => [{ id: \"spec\", label: \"Delivery spec\" }],\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\n      <strong className=\"text-body\">{label}</strong>\n      <span className=\"text-body text-foreground-secondary\">Website launch</span>\n    </div>,\n  },\n];\n\nexport default function DeliveryDecision() {\n  return <EditorReadOnly\n    markdown={\"## Decision\\n\\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]].\"}\n    sources={sources} commentAnchors={{ anchors: [{ id: \"comment-1\", from: 12, to: 13 }] }}\n  />;\n}"
+          "content": "\"use client\";\r\n\r\nimport { EditorReadOnly, type ReferenceSource } from \"@revido/kit/editor\";\r\n\r\nconst sources: ReferenceSource[] = [\r\n  {\r\n    id: \"user\",\r\n    label: \"People\",\r\n    search: async () => [{ id: \"ana\", label: \"Ana Torres\" }],\r\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\r\n      <strong className=\"text-body\">{label}</strong>\r\n      <span className=\"text-body text-foreground-secondary\">Design lead</span>\r\n    </div>,\r\n  },\r\n  {\r\n    id: \"doc\",\r\n    label: \"Docs\",\r\n    search: async () => [{ id: \"spec\", label: \"Delivery spec\" }],\r\n    renderPreview: ({ label }) => <div className=\"flex flex-col gap-1\">\r\n      <strong className=\"text-body\">{label}</strong>\r\n      <span className=\"text-body text-foreground-secondary\">Website launch</span>\r\n    </div>,\r\n  },\r\n];\r\n\r\nexport default function DeliveryDecision() {\r\n  return <EditorReadOnly\r\n    markdown={\"## Decision\\n\\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]].\"}\r\n    sources={sources} commentAnchors={{ anchors: [{ id: \"comment-1\", from: 12, to: 13 }] }}\r\n  />;\r\n}"
         }
       ],
       "meta": {
@@ -4172,7 +4230,7 @@
         {
           "path": "components/field-description.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { Input, TextField } from \"react-aria-components\";\r\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\r\n\r\nexport default function InvoiceReference() {\r\n  return (\r\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\r\n    <FieldLabel>Invoice reference</FieldLabel>\r\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\r\n    <FieldDescription>Shown on the PDF.</FieldDescription>\r\n  </TextField>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -4201,7 +4259,7 @@
         {
           "path": "components/field-error.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { Input, TextField } from \"react-aria-components\";\r\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\r\n\r\nexport default function InvalidReference() {\r\n  return (\r\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\r\n    <FieldLabel>Invoice reference</FieldLabel>\r\n    <div className={fieldControlVariants()}>\r\n      <Input className={fieldInputClassName} />\r\n    </div>\r\n    <FieldDescription>Shown on the PDF.</FieldDescription>\r\n    <FieldError>Enter a full reference.</FieldError>\r\n  </TextField>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -4230,7 +4288,7 @@
         {
           "path": "components/field-label.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { Input, TextField } from \"react-aria-components\";\r\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\r\n\r\nexport default function InvoiceReference() {\r\n  return (\r\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\r\n    <FieldLabel>Invoice reference</FieldLabel>\r\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\r\n    <FieldDescription>Shown on the PDF.</FieldDescription>\r\n  </TextField>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -4356,7 +4414,7 @@
       "name": "filter-chips",
       "type": "registry:ui",
       "title": "FilterChips",
-      "description": "The active filters as editable chips — field · operator · values · remove —\nplus **Clear filters**.",
+      "description": "The active filters as editable chips — field · operator · values · remove —\r\nplus **Clear filters**.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -4414,7 +4472,7 @@
       "name": "hold-to-confirm-button",
       "type": "registry:ui",
       "title": "HoldToConfirmButton",
-      "description": "A button that only fires `onConfirm` after being pressed and held, with a\nfill that grows across the button while you hold.",
+      "description": "A button that only fires `onConfirm` after being pressed and held, with a\r\nfill that grows across the button while you hold.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5025,7 +5083,7 @@
         {
           "path": "components/kit-theme-scope.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from \"@revido/kit\";\nimport { createKitThemeSnapshot, createTheme } from \"@revido/kit/tokens\";\n\nconst theme = createKitThemeSnapshot(createTheme({ name: \"forest\", colors: { brand: \"#136F53\" } }), \"dark\");\n\nexport default function ThemedDrawer() {\n  const [open, setOpen] = useState(false);\n  return (\n    <KitThemeScope theme={theme} className=\"rounded-card bg-background p-4 text-foreground\">\n      <Button onPress={() => setOpen(true)}>Open themed drawer</Button>\n      <Sheet isOpen={open} onOpenChange={setOpen}>\n        <SheetHeader><SheetTitle>Delivery details</SheetTitle></SheetHeader>\n        <SheetBody>Controls in the drawer use the same theme as its trigger.</SheetBody>\n      </Sheet>\n    </KitThemeScope>\n  );\n}"
+          "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { Button, KitThemeScope, Sheet, SheetBody, SheetHeader, SheetTitle } from \"@revido/kit\";\r\nimport { createKitThemeSnapshot, createTheme } from \"@revido/kit/tokens\";\r\n\r\nconst theme = createKitThemeSnapshot(createTheme({ name: \"forest\", colors: { brand: \"#136F53\" } }), \"dark\");\r\n\r\nexport default function ThemedDrawer() {\r\n  const [open, setOpen] = useState(false);\r\n  return (\r\n    <KitThemeScope theme={theme} className=\"rounded-card bg-background p-4 text-foreground\">\r\n      <Button onPress={() => setOpen(true)}>Open themed drawer</Button>\r\n      <Sheet isOpen={open} onOpenChange={setOpen}>\r\n        <SheetHeader><SheetTitle>Delivery details</SheetTitle></SheetHeader>\r\n        <SheetBody>Controls in the drawer use the same theme as its trigger.</SheetBody>\r\n      </Sheet>\r\n    </KitThemeScope>\r\n  );\r\n}"
         }
       ],
       "meta": {
@@ -5122,7 +5180,7 @@
       "name": "list-row",
       "type": "registry:ui",
       "title": "ListRow",
-      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
+      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\r\nproperty slots.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5280,7 +5338,7 @@
         {
           "path": "components/menu-item.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/menu-item\nimport { MenuItem, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/menu-item\nimport { MenuItem, BulkActionBar, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5351,7 +5409,7 @@
       "name": "menu-trigger",
       "type": "registry:ui",
       "title": "MenuTrigger",
-      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown.",
+      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\r\nSpace or ArrowDown.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5602,7 +5660,7 @@
         {
           "path": "components/model-picker.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Card, ModelPicker, type ModelOption } from \"@revido/kit\";\n\nexport const models: ModelOption[] = [\n  { id: \"sonnet\", label: \"Claude Sonnet 5 (2026-11)\", shortLabel: \"Claude Sonnet 5\", vendor: \"Anthropic\", description: \"Balanced speed and depth\", contextLength: 200000, pricing: { inputPerMillion: 3, outputPerMillion: 15 } },\n  { id: \"opus\", label: \"Claude Opus\", vendor: \"Anthropic\", contextLength: 200000, pricing: { inputPerMillion: 15, outputPerMillion: 75 } },\n  { id: \"gpt\", label: \"GPT\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 8 } },\n  { id: \"gpt-mini\", label: \"GPT mini\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .8 } },\n  { id: \"gemini\", label: \"Gemini Pro\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: 2, outputPerMillion: 10 } },\n  { id: \"flash\", label: \"Gemini Flash\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: .3, outputPerMillion: 1 } },\n  { id: \"mistral\", label: \"Mistral Large\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 6 } },\n  { id: \"small\", label: \"Mistral Small\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .6 } },\n];\n\nexport function Choice({ initial = \"sonnet\", size = \"sm\" }: { initial?: string; size?: \"sm\" | \"md\" }) {\n  const [value, setValue] = useState(initial);\n  return <ModelPicker models={models} value={value} onChange={setValue} defaultModel=\"sonnet\" size={size} />;\n}\n\n\nexport default function ModelChoice() {\n  return <Card padding=\"sm\"><Choice /></Card>;\n}"
+          "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { Card, ModelPicker, type ModelOption } from \"@revido/kit\";\r\n\r\nexport const models: ModelOption[] = [\r\n  { id: \"sonnet\", label: \"Claude Sonnet 5 (2026-11)\", shortLabel: \"Claude Sonnet 5\", vendor: \"Anthropic\", description: \"Balanced speed and depth\", contextLength: 200000, pricing: { inputPerMillion: 3, outputPerMillion: 15 } },\r\n  { id: \"opus\", label: \"Claude Opus\", vendor: \"Anthropic\", contextLength: 200000, pricing: { inputPerMillion: 15, outputPerMillion: 75 } },\r\n  { id: \"gpt\", label: \"GPT\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 8 } },\r\n  { id: \"gpt-mini\", label: \"GPT mini\", vendor: \"OpenAI\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .8 } },\r\n  { id: \"gemini\", label: \"Gemini Pro\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: 2, outputPerMillion: 10 } },\r\n  { id: \"flash\", label: \"Gemini Flash\", vendor: \"Google\", contextLength: 1000000, pricing: { inputPerMillion: .3, outputPerMillion: 1 } },\r\n  { id: \"mistral\", label: \"Mistral Large\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: 2, outputPerMillion: 6 } },\r\n  { id: \"small\", label: \"Mistral Small\", vendor: \"Mistral\", contextLength: 128000, pricing: { inputPerMillion: .2, outputPerMillion: .6 } },\r\n];\r\n\r\nexport function Choice({ initial = \"sonnet\", size = \"sm\" }: { initial?: string; size?: \"sm\" | \"md\" }) {\r\n  const [value, setValue] = useState(initial);\r\n  return <ModelPicker models={models} value={value} onChange={setValue} defaultModel=\"sonnet\" size={size} />;\r\n}\r\n\r\n\r\nexport default function ModelChoice() {\r\n  return <Card padding=\"sm\"><Choice /></Card>;\r\n}"
         }
       ],
       "meta": {
@@ -5881,7 +5939,7 @@
       "name": "page-bar",
       "type": "registry:ui",
       "title": "PageBar",
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\r\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\r\n`md` up, where the sidebar shows) and app-wide controls on the right.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5910,7 +5968,7 @@
       "name": "page-content",
       "type": "registry:ui",
       "title": "PageContent",
-      "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app.",
+      "description": "The scrolling, padded area under the `PageBar` that holds every route's\r\n`<Page>` — one inset (16px, 24px from md) for the whole app.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5968,7 +6026,7 @@
       "name": "page-edge",
       "type": "registry:ui",
       "title": "PageEdge",
-      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges.",
+      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\r\nthat breaks out of the page padding to reach the panel edges.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6027,7 +6085,7 @@
       "name": "page-inset",
       "type": "registry:ui",
       "title": "PageInset",
-      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge.",
+      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\r\nreadable split-view pane or a row inside a PageEdge.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6056,7 +6114,7 @@
       "name": "page-provider",
       "type": "registry:ui",
       "title": "PageProvider",
-      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\nheader owns the title, count and actions; unmounting restores the previous\none (a layout's header under a page's header).",
+      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\r\nheader owns the title, count and actions; unmounting restores the previous\r\none (a layout's header under a page's header).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6085,7 +6143,7 @@
       "name": "page-summary",
       "type": "registry:ui",
       "title": "PageSummary",
-      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\".",
+      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\r\n\"€48k pipeline · €21k forecast · 2 overdue\".",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6114,7 +6172,7 @@
       "name": "page-title",
       "type": "registry:ui",
       "title": "PageTitle",
-      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero).",
+      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\r\nrenders nothing — for record pages whose body shows its own record heading\r\n(an editable title, a hero).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6798,7 +6856,7 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio",
-      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected.",
+      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\r\nwhen selected.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6818,6 +6876,60 @@
         "status": "stable",
         "docs": "/design/components/radio",
         "import": "import { Radio } from \"@revido/kit\";"
+      }
+    },
+    "radio-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-card",
+      "type": "registry:ui",
+      "title": "RadioCard",
+      "description": "Radio options as cards with a leading logo, a title, a description and a trailing price.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "radio-group",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/radio-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/radio-card\nimport { RadioCard, RadioCardGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/radio-card",
+        "import": "import { RadioCard } from \"@revido/kit\";"
+      }
+    },
+    "radio-card-group": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-card-group",
+      "type": "registry:ui",
+      "title": "RadioCardGroup",
+      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "radio-group",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/radio-card-group.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/radio-card-group\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/radio-card-group",
+        "import": "import { RadioCardGroup } from \"@revido/kit\";"
       }
     },
     "radio-group": {
@@ -6852,7 +6964,7 @@
       "name": "radio-group-item",
       "type": "registry:ui",
       "title": "RadioGroupItem",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\r\npaired with a sibling `<label htmlFor>`).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6879,7 +6991,7 @@
       "name": "range-calendar",
       "type": "registry:ui",
       "title": "RangeCalendar",
-      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).",
+      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\r\nby a soft cobalt band (previewed while you hover after the first click).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7315,7 +7427,7 @@
       "name": "resizable-handle",
       "type": "registry:ui",
       "title": "ResizableHandle",
-      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo.",
+      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\r\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\r\nhalo.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7893,7 +8005,7 @@
       "name": "sidebar-account",
       "type": "registry:ui",
       "title": "SidebarAccount",
-      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it.",
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\r\nup/down chevron, one full-width press target that opens the account menu above it.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7921,7 +8033,7 @@
       "name": "sidebar-action",
       "type": "registry:ui",
       "title": "SidebarAction",
-      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\".",
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\r\ngroup: \"New shipment\", \"New invoice\".",
       "dependencies": [
         "@revido/kit"
       ],
@@ -8528,12 +8640,40 @@
         "import": "import { StatusLabel } from \"@revido/kit\";"
       }
     },
+    "steps": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "work-steps",
+        "breadcrumbs",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "components/steps.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/steps\nimport { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "beta",
+        "docs": "/design/components/steps",
+        "import": "import { Steps } from \"@revido/kit\";"
+      }
+    },
     "submenu-trigger": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "submenu-trigger",
       "type": "registry:ui",
       "title": "SubmenuTrigger",
-      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\nadded automatically), the second the nested `Menu`.",
+      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\r\nadded automatically), the second the nested `Menu`.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -8883,6 +9023,34 @@
         "import": "import { Tabs } from \"@revido/kit\";"
       }
     },
+    "tag-field": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tag-field",
+      "type": "registry:ui",
+      "title": "TagField",
+      "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "multi-combo-box",
+        "text-field",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "components/tag-field.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/tag-field\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/tag-field",
+        "import": "import { TagField } from \"@revido/kit\";"
+      }
+    },
     "textarea": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "textarea",
@@ -8915,7 +9083,7 @@
       "name": "text-field",
       "type": "registry:ui",
       "title": "TextField",
-      "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria.",
+      "description": "A complete text field: Label + Input (or TextArea) + description +\r\nFieldError, wired for accessibility and validation by React Aria.",
       "dependencies": [
         "@revido/kit"
       ],

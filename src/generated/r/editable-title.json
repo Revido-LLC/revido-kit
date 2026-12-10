@@ -16,7 +16,7 @@
     {
       "path": "components/editable-title.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
+      "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { EditableTitle } from \"@revido/kit\";\r\n\r\nexport default function PreviewTitle() {\r\n  const [value, setValue] = useState(\"Acme rollout\");\r\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\r\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\r\n  </div>;\r\n}"
     }
   ],
   "meta": {

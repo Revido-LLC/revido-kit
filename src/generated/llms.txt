@@ -29,6 +29,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 ### Actions
 
+- [BulkActionBar](/design/components/bulk-action-bar.md) [beta]: Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.
 - [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 - [ChatMessageActions](/design/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [HoldToConfirmButton](/design/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
@@ -75,6 +76,8 @@ fill that grows across the button while you hold.
 - [PropertyToggle](/design/components/property-toggle.md): Bordered 28px pressed-pill or a Switch inside PropertyField for an immediate boolean record property, with an optional icon and focusable disabled explanation.
 - [Radio](/design/components/radio.md): One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
 when selected.
+- [RadioCard](/design/components/radio-card.md) [beta]: Radio options as cards with a leading logo, a title, a description and a trailing price.
+- [RadioCardGroup](/design/components/radio-card-group.md) [beta]: A RadioGroup whose options are full-width cards (`RadioCard`).
 - [RadioGroup](/design/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
 - [RadioGroupItem](/design/components/radio-group-item.md): Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
 paired with a sibling `<label htmlFor>`).
@@ -86,6 +89,7 @@ by a soft cobalt band (previewed while you hover after the first click).
 - [SelectSection](/design/components/select-section.md): A titled group of SelectItems.
 - [Slider](/design/components/slider.md): Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
 - [Switch](/design/components/switch.md): 32×18 pill toggle that turns cobalt when on, for settings that apply immediately.
+- [TagField](/design/components/tag-field.md) [beta]: Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.
 - [Textarea](/design/components/textarea.md): Multi-line native text input styled like Input; grows with its content.
 - [TextField](/design/components/text-field.md): A complete text field: Label + Input (or TextArea) + description +
 FieldError, wired for accessibility and validation by React Aria.
@@ -254,7 +258,7 @@ added automatically), the second the nested `Menu`.
 - [CommandGroup](/design/components/command-group.md): A titled group of items (`heading` renders small uppercase).
 - [CommandInput](/design/components/command-input.md): The search field (36px row with a search icon).
 - [CommandItem](/design/components/command-item.md): One result.
-- [CommandList](/design/components/command-list.md): Scrollable results area (max 320px).
+- [CommandList](/design/components/command-list.md): Scrollable results area (max 320px; `size="lg"` or `CommandDialog size="lg"` allows up to 60% of the viewport).
 - [CommandLoading](/design/components/command-loading.md): Shown while results load (async search).
 - [CommandSeparator](/design/components/command-separator.md): A hairline between groups.
 - [CommandTrigger](/design/components/command-trigger.md) [beta]: A visible, accessible front door to a command palette.
@@ -283,6 +287,7 @@ group: "New shipment", "New invoice".
 - [SidebarToggle](/design/components/sidebar-toggle.md): Collapse to the icon rail / expand to full width.
 - [SidebarTrigger](/design/components/sidebar-trigger.md): Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
+- [Steps](/design/components/steps.md) [beta]: Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.
 - [Tab](/design/components/tab.md): One segment.
 - [TabList](/design/components/tab-list.md): The track holding the `Tab`s.
 - [TabPanel](/design/components/tab-panel.md): Content for the `Tab` with the same `id`.

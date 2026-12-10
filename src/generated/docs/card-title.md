@@ -114,7 +114,7 @@ Usage fragment · Supply the application values shown below.
         "default",
         "large"
       ],
-      "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+      "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\r\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
       "default": "default"
     },
     "children": {

@@ -202,11 +202,11 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "The trail before the title when the route can't name it (folders, parent\nrecords): replaces the PageBar's route-derived ancestors."
+      "description": "The trail before the title when the route can't name it (folders, parent\r\nrecords): replaces the PageBar's route-derived ancestors."
     },
     "description": {
       "x-kit": "node",
-      "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body."
+      "description": "One line under the title — only shown without a PageBar (standalone\r\nheader). Inside an app shell the bar has no description line: put\r\nessential context in the page body."
     },
     "primaryAction": {
       "type": "object",
@@ -231,7 +231,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "The page's main action (\"New deal\"). A labelled button on the right of the\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button after app controls (tooltip\nand accessible name = label). Never an extra row."
+      "description": "The page's main action (\"New deal\"). A labelled button on the right of the\r\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button after app controls (tooltip\r\nand accessible name = label). Never an extra row."
     },
     "secondaryActions": {
       "type": "array",
@@ -264,7 +264,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Custom page actions that can't be a `PageAction` (a dropdown trigger).\nPrefer `primaryAction` / `secondaryActions`: custom actions need their own\nrow below `md`. View switches and filters belong in the `ViewToolbar`."
+      "description": "Custom page actions that can't be a `PageAction` (a dropdown trigger).\r\nPrefer `primaryAction` / `secondaryActions`: custom actions need their own\r\nrow below `md`. View switches and filters belong in the `ViewToolbar`."
     },
     "className": {
       "type": "string",

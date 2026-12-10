@@ -1,3 +1,4 @@
+export { type CommandSize } from "./command";
 export {
   Command,
   CommandDialog,

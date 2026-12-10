@@ -248,4 +248,18 @@ describe("CommandDialog", () => {
     fireEvent.click(screen.getByText("open"));
     expect(await screen.findByRole("combobox")).toHaveValue("");
   });
+
+  it("lets a CommandDialog grow its results list with size lg", () => {
+    render(
+      <CommandDialog isOpen size="lg" label="Search">
+        <CommandInput />
+        <CommandList>
+          <CommandItem>One</CommandItem>
+        </CommandList>
+      </CommandDialog>,
+    );
+    const list = document.querySelector('[data-slot="command-list"]')!;
+    expect(list).toHaveAttribute("data-size", "lg");
+    expect(list.className).toContain("max-h-[60vh]");
+  });
 });

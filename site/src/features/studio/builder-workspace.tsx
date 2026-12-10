@@ -1,7 +1,7 @@
 'use client';
 
 import {Fragment, useMemo, useRef, useState, type CSSProperties} from 'react';
-import {ArrowUp, ArrowUpRight, LayoutDashboard, MessageSquare, Plus, SwatchBook} from 'lucide-react';
+import {ArrowUp, ArrowUpRight, Database, LayoutDashboard, MessageSquare, Plus, SwatchBook} from 'lucide-react';
 import {Badge, Button, Card, CardDescription, CardHeader, CardTitle, ChatComposerShell, Conversation, Icon, InlineStatus, Label, Link, Message, SegmentedControl, Textarea, TypingIndicator} from '@revido/kit';
 import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {StudioSlot, useStudio} from './provider';
@@ -26,7 +26,7 @@ const workspaceViews: {value: WorkspaceView; label: string}[] = [
 ];
 
 export function BuilderWorkspace({home = false}: {home?: boolean}) {
-  const {mounted, generationAvailable, prompt, setPrompt, submit, submitting, turns, starter, startFresh, error, brand, setBrand, theme} = useStudio();
+  const {mounted, generationAvailable, prompt, setPrompt, submit, submitting, turns, starter, startFresh, error, brand, setBrand, theme, openLiveData} = useStudio();
   const [brandOpen, setBrandOpen] = useState(false);
   const [view, setView] = useState<WorkspaceView>('chat');
   const composer = useRef<HTMLTextAreaElement>(null);
@@ -71,6 +71,9 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
           <div className={styles.toolbar}>
             <h2><Icon as={MessageSquare} size="sm" /> Chat</h2>
             <div className={styles.toolbarActions}>
+              {!home && mounted && <Button aria-label="Live npm data" title="Live npm data" variant="ghost" size="icon" shape="control" onPress={openLiveData}>
+                <Icon as={Database} size="sm"/>
+              </Button>}
               <Button aria-label="Change brand style" title="Change brand style" variant="ghost" size="icon" shape="control"
                 href={home ? '#brand-studio' : undefined} onPress={home ? undefined : () => setBrandOpen(true)}>
                 <Icon as={SwatchBook} size="sm"/>

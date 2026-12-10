@@ -191,6 +191,8 @@ export function Button({
   const isPending = Boolean(pending && !isDisabled && !asChild);
   // Presses are swallowed by the Kit, not by the browser, so the button stays focusable.
   const blocksPress = explainsDisabled || isPending;
+  const isIconButton = size === "icon-xs" || size === "icon-sm" || size === "icon" || size === "icon-lg";
+  const overlaySpinner = loading || (isPending && isIconButton);
   const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
     buttonVariants({ variant, size, shape }),
@@ -289,11 +291,11 @@ export function Button({
         : null)}
       className={classes}
     >
-      {isPending ? <Spinner size="sm" label="" /> : null}
-      {loading ? (
+      {isPending && !isIconButton ? <Spinner size="sm" label="" /> : null}
+      {overlaySpinner ? (
         <>
           <Spinner size="sm" label="" className={
-            // position-exception: loading spinner overlays the reserved button label
+            // position-exception: loading/icon-pending spinner overlays the reserved button label
             "absolute"
           } />
           {/* Keeps the label's width while hidden, so the button doesn't jump. */}

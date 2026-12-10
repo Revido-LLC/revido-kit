@@ -30,6 +30,7 @@ type StudioContextValue = {
   submit: () => boolean;
   attach: (slot: HTMLElement, mode: Mode, initialSeed?: StudioSeed) => void;
   setPreviewTheme: (theme: KitThemeSnapshot) => void;
+  openLiveData: () => void;
   park: (slot: HTMLElement) => void;
   brand: BrandGuide | null;
   setBrand: (brand: BrandGuide | null) => void;
@@ -41,6 +42,9 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  const setPreviewTheme=useCallback((value:KitThemeSnapshot)=>{
   previewTheme.current=value;
   controller.current?.setTheme?.(value);
+ },[]);
+ const openLiveData=useCallback(()=>{
+  controller.current?.openLiveData?.();
  },[]);
  const [theme,setTheme]=useState<'light'|'dark'>('light');
  const toggleTheme=useCallback(()=>setTheme(previous=>{const next=previous==='light'?'dark':'light';try{localStorage.setItem('revido-kit-theme',next)}catch{}return next}),[]);
@@ -200,7 +204,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
   }
   void init();return ()=>{abort.abort();container.removeEventListener('revido:fork',fork);if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
  },[applyStarter,router,setPrompt]);
- return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand,setPreviewTheme}}>{children}<div ref={parking} hidden/></Context.Provider>;
+ return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand,setPreviewTheme,openLiveData}}>{children}<div ref={parking} hidden/></Context.Provider>;
 }
 export function useStudio(){const value=useContext(Context);if(!value)throw new Error('StudioProvider is required');return value}
 export function StudioSlot({mode,initialSeed,previewTheme}:{mode:Mode;initialSeed?:StudioSeed;previewTheme?:KitThemeSnapshot}){

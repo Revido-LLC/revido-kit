@@ -35,6 +35,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Carrier choice",
+      description: "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
       render: () => <Carriers />,
       code: `<RadioCardGroup label="Carrier" value={value} onChange={setValue}>
   <RadioCard value="dpd" title="DPD Classic" description="1-2 days" leading={<Logo />} trailing="€6.20" />

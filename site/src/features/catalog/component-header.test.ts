@@ -44,9 +44,9 @@ describe('ComponentHeader',()=>{
   expect(within(nav).getByRole('link',{name:`Next: ${around.next!.component}`}).getAttribute('href')).toBe(`/components/${around.next!.slug}`);
   expect(within(nav).getByRole('link',{name:`Previous: ${around.prev!.component}`}).getAttribute('href')).toBe(`/components/${around.prev!.slug}`);
   cleanup();
-  const first=jobNeighbors(all,'button')!;
+  const first=jobNeighbors(all,'bulk-action-bar')!;
   expect(first.prev).toBeNull();
-  draw('button');
+  draw('bulk-action-bar');
   expect(screen.queryByRole('link',{name:/^Previous:/})).toBeNull();
  });
  it('shows the status badge and the title',()=>{

@@ -40,6 +40,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Keywords",
+      description: "Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one.",
       render: () => <Keywords initial={["roses", "tulips", "orchids"]} />,
       code: `<TagField label="Keywords" value={keywords} onChange={setKeywords} />`,
     },

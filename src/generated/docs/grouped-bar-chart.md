@@ -159,7 +159,7 @@ Usage fragment · Supply the application values shown below.
         "properties": {
           "id": {
             "type": "string",
-            "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+            "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\r\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\r\nspec could not set it."
           },
           "label": {
             "type": "string",

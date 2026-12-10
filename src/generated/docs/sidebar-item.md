@@ -146,7 +146,7 @@ const [active, setActive] = useState("home");
     },
     "asChild": {
       "type": "boolean",
-      "description": "Render your own link (e.g. Next's `<Link>` for prefetching) with item\nstyles: `<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
+      "description": "Render your own link (e.g. Next's `<Link>` for prefetching) with item\r\nstyles: `<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
     },
     "className": {
       "type": "string",

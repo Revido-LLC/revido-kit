@@ -15,6 +15,7 @@ import * as badgeExamples from "../components/badge/badge.examples";
 import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
 import * as breadcrumbsExamples from "../components/breadcrumbs/breadcrumbs.examples";
 import * as breakdownExamples from "../components/breakdown/breakdown.examples";
+import * as bulkActionBarExamples from "../components/bulk-action-bar/bulk-action-bar.examples";
 import * as buttonExamples from "../components/button/button.examples";
 import * as calendarExamples from "../components/calendar/calendar.examples";
 import * as calloutExamples from "../components/callout/callout.examples";
@@ -94,6 +95,7 @@ import * as propertySelectExamples from "../components/property/property.example
 import * as propertyToggleExamples from "../components/property/property-toggle.examples";
 import * as propertyValueExamples from "../components/property/property-value.examples";
 import * as proseExamples from "../components/prose/prose.examples";
+import * as radioCardExamples from "../components/radio-card/radio-card.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as recordChipExamples from "../components/records/record-chip.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
@@ -120,9 +122,11 @@ import * as stackedBarChartExamples from "../components/stacked-bar-chart/stacke
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
+import * as stepsExamples from "../components/steps/steps.examples";
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tableExamples from "../components/table/table.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
+import * as tagFieldExamples from "../components/tag-field/tag-field.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
 import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
 import * as timelineExamples from "../components/timeline/timeline.examples";
@@ -164,6 +168,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "bar-chart": barChartExamples,
   "breadcrumbs": breadcrumbsExamples,
   "breakdown": breakdownExamples,
+  "bulk-action-bar": bulkActionBarExamples,
   "button": buttonExamples,
   "hold-to-confirm-button": subcomponentExamples(buttonExamples.meta, buttonExamples.examples, "HoldToConfirmButton"),
   "calendar": calendarExamples,
@@ -331,6 +336,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "property-toggle": propertyToggleExamples,
   "property-value": propertyValueExamples,
   "prose": proseExamples,
+  "radio-card": radioCardExamples,
+  "radio-card-group": subcomponentExamples(radioCardExamples.meta, radioCardExamples.examples, "RadioCardGroup"),
   "radio-group": radioGroupExamples,
   "radio": subcomponentExamples(radioGroupExamples.meta, radioGroupExamples.examples, "Radio"),
   "radio-group-item": subcomponentExamples(radioGroupExamples.meta, radioGroupExamples.examples, "RadioGroupItem"),
@@ -393,6 +400,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
   "status-label": subcomponentExamples(statusIconExamples.meta, statusIconExamples.examples, "StatusLabel"),
+  "steps": stepsExamples,
   "switch": switchExamples,
   "table": tableExamples,
   "table-header": subcomponentExamples(tableExamples.meta, tableExamples.examples, "TableHeader"),
@@ -405,6 +413,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "tab-list": subcomponentExamples(tabsExamples.meta, tabsExamples.examples, "TabList"),
   "tab": subcomponentExamples(tabsExamples.meta, tabsExamples.examples, "Tab"),
   "tab-panel": subcomponentExamples(tabsExamples.meta, tabsExamples.examples, "TabPanel"),
+  "tag-field": tagFieldExamples,
   "textarea": textareaExamples,
   "tier-stepper": tierStepperExamples,
   "timeline": timelineExamples,

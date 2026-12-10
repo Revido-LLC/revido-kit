@@ -3,7 +3,7 @@
   "name": "filter-chips",
   "type": "registry:ui",
   "title": "FilterChips",
-  "description": "The active filters as editable chips — field · operator · values · remove —\nplus **Clear filters**.",
+  "description": "The active filters as editable chips — field · operator · values · remove —\r\nplus **Clear filters**.",
   "dependencies": [
     "@revido/kit"
   ],

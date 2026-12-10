@@ -1,0 +1,204 @@
+# TagField
+
+> Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { TagField } from "@revido/kit";`
+- Live docs: /design/components/tag-field
+
+Free-text list of short values shown as removable chips. Type a value and
+press Enter, comma or Tab (or leave the field) to turn it into a tag; paste
+text with commas or new lines to add several at once; Backspace in the empty
+input removes the last tag. Tags are trimmed, duplicates are ignored without
+looking at case, `maxTags` caps the list and `validate` can refuse a tag with
+a message. The value is a plain `string[]`.
+
+Use for open-ended keywords, labels or e-mail recipients. When the choices
+come from a fixed list use MultiComboBox; for one value use TextField.
+
+## When to use
+
+- Keywords, labels or recipients the person types freely.
+
+## When not to use
+
+- Choosing from a fixed list — use MultiComboBox.
+- One value — use TextField.
+
+## Keyboard
+
+- Enter, comma or Tab — turn the typed text into a tag
+- Backspace in the empty input — remove the last tag
+- Paste — commas and new lines split into several tags
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `onChange` (required) | `(value: string[]) => void` |  | Called with the next list whenever a tag is added or removed. |
+| `value` (required) | `string[]` |  | The tags, in order. |
+| `aria-label` | `string` |  | Accessible name when there is no visible `label`. |
+| `className` | `string` |  | Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `description` | `ReactNode` |  | One short sentence of help under the field. |
+| `errorMessage` | `string` |  | Error from the form. Shown instead of the description, and wins over a `validate` message. |
+| `id` | `string` |  | Id of the text input; the label points at it. |
+| `isDisabled` | `boolean` |  | Disables typing and hides the remove buttons. |
+| `isRequired` | `boolean` |  | Marks the label as required with the Kit asterisk. |
+| `label` | `ReactNode` |  | Visible label. Omit only with an `aria-label`. |
+| `maxTags` | `number` |  | No more than this many tags; further ones are ignored. |
+| `name` | `string` |  | Name of the text input, for forms that read it. |
+| `placeholder` | `string` |  | Hint shown in the empty input while there are no tags. |
+| `size` | `ControlSize` | `"md"` | Control size, like TextField. |
+| `validate` | `((tag: string) => string)` |  | Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine. |
+
+## Examples
+
+### Keywords
+
+Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TagField label="Keywords" value={keywords} onChange={setKeywords} />
+```
+
+### Validation and a limit
+
+`validate` refuses a tag with a message under the field; `maxTags` caps the list.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TagField label="Recipients" value={value} onChange={setValue} maxTags={3} validate={(tag) => (isEmail(tag) ? null : "Enter a valid email address.")} />
+```
+
+## Tokens
+
+- `border-input`
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 8%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 10%, oklch(0.165 0.005 75)))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+
+## Related
+
+- [MultiComboBox](/design/components/multi-combo-box.md)
+- [TextField](/design/components/text-field.md)
+- [Badge](/design/components/badge.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The tags, in order."
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only with an `aria-label`."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the field."
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Error from the form. Shown instead of the description, and wins over a `validate` message."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "description": "Control size, like TextField.",
+      "default": "md"
+    },
+    "maxTags": {
+      "type": "number",
+      "description": "No more than this many tags; further ones are ignored."
+    },
+    "validate": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Hint shown in the empty input while there are no tags."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disables typing and hides the remove buttons."
+    },
+    "isRequired": {
+      "type": "boolean",
+      "description": "Marks the label as required with the Kit asterisk."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the text input, for forms that read it."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the text input; the label points at it."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+]
+```
+
+## Candidates
+
+- `tag-field/keywords` — Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one. (documented: Prop value is not a literal or binding.)
+
+## Unsupported props
+
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `validate` — Function/render prop requires application code; it is not a literal or binding.

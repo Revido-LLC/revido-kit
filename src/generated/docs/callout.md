@@ -289,7 +289,7 @@ Usage fragment · Supply the application values shown below.
         "stack",
         "banner"
       ],
-      "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+      "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\r\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\r\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
       "default": "stack"
     },
     "children": {

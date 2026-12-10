@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-field",
+  "type": "registry:ui",
+  "title": "TagField",
+  "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "multi-combo-box",
+    "text-field",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "components/tag-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/tag-field\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/tag-field",
+    "import": "import { TagField } from \"@revido/kit\";"
+  }
+}

@@ -3,7 +3,7 @@
   "name": "radio",
   "type": "registry:ui",
   "title": "Radio",
-  "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected.",
+  "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\r\nwhen selected.",
   "dependencies": [
     "@revido/kit"
   ],

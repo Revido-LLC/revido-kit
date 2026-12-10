@@ -28,7 +28,7 @@ test('pull-request jobs use credential-free hosted runners and never touch priva
   }
   assert.match(job('package'),/if: github.event_name == 'push'/);
   assert.match(job('package-contract'),/github.event_name == 'push'/);
-  assert.match(job('package'),/runs-on: boat-large/);
+  assert.match(job('package'),/runs-on: \[self-hosted, celesto-large\]/);
   assert.match(job('package-contract'),/celesto-micro/);
   assert.doesNotMatch(ci,/pull_request_target/);
 });
@@ -141,7 +141,7 @@ test('public publication is an explicit protected OIDC job using an exact artifa
   assert.match(release,/node-version: '24\.15\.0'/);
   assert.match(release,/outside npm 12\.2\.2 engines/);
   assert.match(release,/test "\$\(npm --version\)" = 12\.2\.2/);
-  assert.match(release,/runs-on: boat-large/);
+  assert.match(release,/runs-on: \[self-hosted, celesto-large\]/);
   assert.match(release,/runs-on: ubuntu-latest/);
 });
 test('release validates the exact packed tarball that it uploads', () => {

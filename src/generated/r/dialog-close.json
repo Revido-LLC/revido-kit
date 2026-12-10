@@ -3,7 +3,7 @@
   "name": "dialog-close",
   "type": "registry:ui",
   "title": "DialogClose",
-  "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover.",
+  "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\r\nSheet or Popover.",
   "dependencies": [
     "@revido/kit"
   ],

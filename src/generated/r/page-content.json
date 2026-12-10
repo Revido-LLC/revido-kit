@@ -3,7 +3,7 @@
   "name": "page-content",
   "type": "registry:ui",
   "title": "PageContent",
-  "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app.",
+  "description": "The scrolling, padded area under the `PageBar` that holds every route's\r\n`<Page>` — one inset (16px, 24px from md) for the whole app.",
   "dependencies": [
     "@revido/kit"
   ],

@@ -22,6 +22,8 @@ const nl = {
 
 Visible app labels, option labels, record/document content, extra slash commands and application errors remain app-owned. Existing explicit label props keep precedence. Defaults in shared controls use the catalog so nested controls inherit translations; translate app-owned props alongside it. `priorityOptions(messages)`, `shortcutKeys(shortcut, { messages })` and `formatShortcut(shortcut, { messages })` accept the same catalog outside React; KbdGroup inherits it from the provider. Pure internal formatting helpers also receive the current formatter.
 
+`{row}` in `Select {row}` (DataTable's row selection checkbox) is the row `id` unless the table gets `getRowLabel`. Pass `getRowLabel={(row) => row.invoiceNumber}` so assistive technology announces a readable name instead of a technical id; an empty result falls back to the `id`. The translated template is unchanged: `{row}` is filled with the label.
+
 KitRenderer's `renderPlaceholder(type, diagnostics)` replaces the entire fallback, including loading states and developer diagnostics. Use it to render localized app copy instead of exposing validation messages:
 
 ```tsx
@@ -51,6 +53,9 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | callout/checklist | `Add`; `Blocked`; `Done`; `Missing`; `Open`; `Optional`; `Requirements`; `Requirements ready`; `Show {count} more requirements`; `To do`; `{action} {label}`; `{count} done` |
 | color-picker/color-picker | `Hex`; `Hue`; `Preset colors`; `Saturation and brightness`; `Use {color}` |
 | combobox/combobox | `Loading`; `Loading…`; `No results` |
+| bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
+| steps/steps | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
+| tag-field/tag-field | `Remove {tag}` |
 | command/command | `Command palette`; `Loading…` |
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
 | data-table/data-table | `Loading`; `Loading {label}`; `Select {row}` |

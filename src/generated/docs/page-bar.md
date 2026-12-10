@@ -130,7 +130,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Where the page sits: ancestors first, the current page last. Usually built\nfrom the route. The last item is the fallback title; a `PageHeader` title\nreplaces it (e.g. a record's name instead of \"Details\")."
+      "description": "Where the page sits: ancestors first, the current page last. Usually built\r\nfrom the route. The last item is the fallback title; a `PageHeader` title\r\nreplaces it (e.g. a record's name instead of \"Details\")."
     },
     "leading": {
       "x-kit": "node",
@@ -159,7 +159,7 @@ Usage fragment · Supply the application values shown below.
         "default",
         "large"
       ],
-      "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+      "description": "Type of the page title and of the ancestor trail before it, as one line.\r\n`default` is the compact 13px bar title; `large` is the page-title size (as\r\nPageHeader's h1) for apps whose bar is the page's only visible title.",
       "default": "default"
     },
     "className": {

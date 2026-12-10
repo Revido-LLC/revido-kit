@@ -3,7 +3,7 @@
   "name": "radio-group-item",
   "type": "registry:ui",
   "title": "RadioGroupItem",
-  "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+  "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\r\npaired with a sibling `<label htmlFor>`).",
   "dependencies": [
     "@revido/kit"
   ],

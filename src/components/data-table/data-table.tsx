@@ -153,6 +153,8 @@ export interface DataTableProps<TData extends { id: string }> {
   onRowAction?: (row: TData) => void;
   /** Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. */
   onRowPress?: (row: TData, event: DataTableRowPressEvent) => void;
+  /** Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. */
+  getRowLabel?: (row: TData) => string;
   /** Disable interactions on auxiliary data rows such as totals and empty placeholders. */
   isRowDisabled?: (row: TData) => boolean;
   /** Content before a visible row; return null when it continues the previous group. Spans every column. */
@@ -274,6 +276,7 @@ export function DataTable<TData extends { id: string }>({
   loadingRows = 5,
   onRowAction,
   onRowPress,
+  getRowLabel,
   isRowDisabled,
   renderGroupHeader,
   renderRowDetails,
@@ -501,7 +504,7 @@ export function DataTable<TData extends { id: string }>({
               >
                 {selectable ? (
                   <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
-                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
+                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
                           className={checkboxBoxClassName({
@@ -571,7 +574,7 @@ export function DataTable<TData extends { id: string }>({
           </TableFooter> : null}
         </Table>
       </div>
-      {!hidePagination && !loading ? <Pagination
+      {!hidePagination && !loading && totalRows > 0 ? <Pagination
         total={totalRows}
         page={currentPagination.pageIndex + 1}
         pageSize={effectivePageSize}

@@ -3,7 +3,7 @@
   "name": "page-inset",
   "type": "registry:ui",
   "title": "PageInset",
-  "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge.",
+  "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\r\nreadable split-view pane or a row inside a PageEdge.",
   "dependencies": [
     "@revido/kit"
   ],

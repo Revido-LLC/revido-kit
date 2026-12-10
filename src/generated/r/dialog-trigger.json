@@ -3,7 +3,7 @@
   "name": "dialog-trigger",
   "type": "registry:ui",
   "title": "DialogTrigger",
-  "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\ntrigger (a Kit `Button` or any React Aria pressable).",
+  "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\r\ntrigger (a Kit `Button` or any React Aria pressable).",
   "dependencies": [
     "@revido/kit"
   ],

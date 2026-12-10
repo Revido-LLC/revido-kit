@@ -38,6 +38,7 @@ it opens.
 | `isOpen` | `boolean` |  | Controlled open for the command dialog; provide it when the application owns this state. |
 | `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the command dialog; use it to synchronize controlled state. |
+| `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 See [Command](/design/components/command.md) for the complete composition.
@@ -111,6 +112,15 @@ useShortcut("mod+k", () => setOpen((o) => !o));
     "label": {
       "type": "string",
       "description": "Accessible name of the dialog and the search. Default \"Command palette\"."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
+      "default": "md"
     },
     "className": {
       "type": "string",

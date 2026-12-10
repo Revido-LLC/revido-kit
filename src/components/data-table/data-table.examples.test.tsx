@@ -26,6 +26,14 @@ describe("DataTable examples", () => {
     ]);
   });
 
+  it("names the Selectable example's row checkboxes from getRowLabel, not the row id", () => {
+    const selectable = examples.find(({ name }) => name === "Selectable")!;
+    render(<>{selectable.render()}</>);
+    expect(screen.getByRole("checkbox", { name: "Select ada@example.com Ada Lovelace — client portal engineering" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select grace@example.com Grace Hopper" })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /^Select [0-9] / })).not.toBeInTheDocument();
+  });
+
   it("renders every example without app context", () => {
     for (const example of examples) {
       expect(() => render(<>{example.render()}</>), example.name).not.toThrow();

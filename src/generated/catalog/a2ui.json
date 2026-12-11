@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.25.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.26.0:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",
@@ -16176,6 +16176,15 @@
           "type": "boolean",
           "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
           "default": true
+        },
+        "emphasis": {
+          "type": "string",
+          "enum": [
+            "quiet",
+            "strong"
+          ],
+          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+          "default": "quiet"
         },
         "children": {
           "x-kit": "node"

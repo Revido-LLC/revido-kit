@@ -26,8 +26,10 @@ import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview
 import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as citationMarkerExamples from "../components/citation-marker/citation-marker.examples";
+import * as collapsibleCardExamples from "../components/card/collapsible-card.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
+import * as comboChartExamples from "../components/combo-chart/combo-chart.examples";
 import * as commandExamples from "../components/command/command.examples";
 import * as commandTriggerExamples from "../components/command/command-trigger.examples";
 import * as contextMeterExamples from "../components/context-meter/context-meter.examples";
@@ -110,6 +112,7 @@ import * as searchFieldExamples from "../components/search-field/search-field.ex
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
+import * as setupChecklistExamples from "../components/setup-checklist/setup-checklist.examples";
 import * as sheetExamples from "../components/sheet/sheet.examples";
 import * as sidebarExamples from "../components/sidebar/sidebar.examples";
 import * as skeletonExamples from "../components/skeleton/skeleton.examples";
@@ -197,8 +200,10 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "checkbox-group": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxGroup"),
   "checkbox-indicator": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxIndicator"),
   "citation-marker": citationMarkerExamples,
+  "collapsible-card": collapsibleCardExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
+  "combo-chart": comboChartExamples,
   "command": commandExamples,
   "command-dialog": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandDialog"),
   "command-input": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandInput"),
@@ -369,6 +374,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "select-item": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectItem"),
   "select-section": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectSection"),
   "separator": separatorExamples,
+  "setup-checklist": setupChecklistExamples,
   "sheet": sheetExamples,
   "sheet-header": subcomponentExamples(sheetExamples.meta, sheetExamples.examples, "SheetHeader"),
   "sheet-title": subcomponentExamples(sheetExamples.meta, sheetExamples.examples, "SheetTitle"),

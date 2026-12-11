@@ -113,6 +113,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   // chart-and-measure
   'bar-chart': 'chart-and-measure',
   breakdown: 'chart-and-measure',
+  'combo-chart': 'chart-and-measure',
   'grouped-bar-chart': 'chart-and-measure',
   meter: 'chart-and-measure',
   'stacked-bar-chart': 'chart-and-measure',
@@ -154,6 +155,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   // structure-a-page
   'auth-layout': 'structure-a-page',
   card: 'structure-a-page',
+  'collapsible-card': 'structure-a-page',
   disclosure: 'structure-a-page',
   'kanban-board': 'structure-a-page',
   'kit-provider': 'structure-a-page',
@@ -174,6 +176,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   notice: 'feedback-and-status',
   'progress-pill': 'feedback-and-status',
   reveal: 'feedback-and-status',
+  'setup-checklist': 'feedback-and-status',
   skeleton: 'feedback-and-status',
   spinner: 'feedback-and-status',
   toaster: 'feedback-and-status',

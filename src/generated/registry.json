@@ -5832,6 +5832,181 @@
       ]
     },
     {
+      "slug": "collapsible-card",
+      "component": "CollapsibleCard",
+      "category": "layout",
+      "status": "beta",
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+      "docs": "A Card whose body can be expanded or collapsed from a trailing header chevron.\nWhen collapsed, the body unmounts so hidden controls are removed from the tab order.",
+      "whenToUse": [
+        "Dashboard or detail sections that start open but can be tucked away to reduce vertical scroll.",
+        "Secondary settings or checklists where a header summary badge communicates status while collapsed."
+      ],
+      "whenNotToUse": [
+        "Inline text disclosure without a card surface — use Disclosure.",
+        "Contextual alerts or requirement banners — use Callout with collapsible."
+      ],
+      "keyboard": [
+        "Tab — focus the header toggle button (and body controls when expanded)",
+        "Enter / Space — expand or collapse the card body"
+      ],
+      "tokens": [
+        "card",
+        "card-foreground",
+        "border",
+        "border-subtle",
+        "foreground-tertiary",
+        "radius-card"
+      ],
+      "related": [
+        "Card",
+        "Disclosure",
+        "Callout"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Monthly breakdown"
+        },
+        "titleSize": {
+          "type": "select",
+          "options": [
+            "default",
+            "large"
+          ],
+          "default": "default"
+        },
+        "divided": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/card/collapsible-card.examples.tsx",
+      "examples": [
+        {
+          "name": "With summary badge",
+          "description": "Places a concise status chip beside the trailing chevron so key context stays visible when collapsed.",
+          "code": "<CollapsibleCard\n  title=\"QA readiness\"\n  description=\"Release 2.4\"\n  summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n>\n  <p>One acceptance check remains before handoff.</p>\n</CollapsibleCard>"
+        },
+        {
+          "name": "Collapsed by default",
+          "description": "Starts collapsed with defaultExpanded={false} for secondary details.",
+          "code": "<CollapsibleCard title=\"Audit history\" description=\"12 events recorded\" defaultExpanded={false}>\n  <p>Approved by Ana Silva on Oct 14.</p>\n</CollapsibleCard>"
+        },
+        {
+          "name": "Controlled",
+          "description": "Owns expansion externally via isExpanded and onExpandedChange.",
+          "code": "<CollapsibleCard\n  title=\"Controlled section\"\n  isExpanded={expanded}\n  onExpandedChange={setExpanded}\n>\n  <p>Parent controls and the header chevron stay in sync.</p>\n</CollapsibleCard>"
+        },
+        {
+          "name": "Literal anatomy",
+          "description": "Static component anatomy; bind onExpandedChange in the consuming app.",
+          "code": "<CollapsibleCard title=\"Summary\" description=\"Static preview\">\n  <p>Ready for review.</p>\n</CollapsibleCard>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Visible heading rendered in the card header.",
+          "source": "kit"
+        },
+        {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the toggle button while expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Initial uncontrolled expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting line rendered below the title.",
+          "source": "kit"
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Renders a hairline divider between header and content when expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled expanded state; provide when the application owns disclosure state.",
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "description": "Called when the user toggles the card's expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`.",
+          "source": "kit"
+        },
+        {
+          "name": "summary",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron.",
+          "source": "kit"
+        },
+        {
+          "name": "titleSize",
+          "type": "\"default\" | \"large\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Heading size forwarded to `CardTitle`.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "color-picker",
       "component": "ColorPicker",
       "category": "forms",
@@ -6249,6 +6424,150 @@
           "default": "'native'",
           "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "combo-chart",
+      "component": "ComboChart",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.",
+      "docs": "Multi-series combination chart supporting positive/negative bars and overlaid lines\non a shared Y-axis with an emphasized zero baseline, interactive legend, and shared\ncategory tooltips.",
+      "whenToUse": [
+        "Compare volume bars against a trend or target line on a shared scale.",
+        "Visualize financial series that can cross below zero (such as net cash flow or profit/loss)."
+      ],
+      "whenNotToUse": [
+        "A single non-negative bar series — use BarChart.",
+        "Side-by-side non-negative bar comparisons without lines — use GroupedBarChart.",
+        "Parts of one whole — use StackedBarChart."
+      ],
+      "keyboard": [
+        "Tab — focus legend toggles and each category column target",
+        "Enter / Space — toggle a legend series or activate onCategoryPress",
+        "Escape — dismiss the active category tooltip"
+      ],
+      "tokens": [
+        "chart-1",
+        "chart-2",
+        "chart-3",
+        "border-subtle",
+        "border-strong",
+        "foreground-tertiary",
+        "ring"
+      ],
+      "related": [
+        "BarChart",
+        "GroupedBarChart",
+        "StackedBarChart",
+        "Tooltip"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "highlight": {
+          "type": "select",
+          "options": [
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+          ],
+          "default": "Oct"
+        },
+        "interactiveLegend": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/combo-chart/combo-chart.examples.tsx",
+      "examples": [
+        {
+          "name": "Positive and negative values",
+          "description": "Draws positive bars upward and negative bars downward from an emphasized zero baseline, overlaid with a dashed target line.",
+          "code": "<ComboChart\n  data={months}\n  series={[\n    { id: \"revenue\", label: \"Revenue\", mark: \"bar\", tone: 1 },\n    { id: \"net\", label: \"Net cash flow\", mark: \"both\", tone: 2 },\n    { id: \"target\", label: \"Target\", mark: \"line\", tone: 3, dashed: true },\n  ]}\n  valueFormat={money}\n  highlight=\"Oct\"\n/>"
+        },
+        {
+          "name": "With period deltas",
+          "description": "Formats month-over-month changes inside the shared category tooltip via deltaFormat.",
+          "code": "<ComboChart\n  data={months}\n  series={series}\n  valueFormat={money}\n  deltaFormat={(current, previous) =>\n    previous ? `${Math.round(((current - previous) / Math.abs(previous)) * 100)}%` : null\n  }\n/>"
+        },
+        {
+          "name": "No measurements",
+          "description": "Displays an empty state when all values are zero.",
+          "code": "<ComboChart data={[{ label: \"Jul\", values: { revenue: 0, net: 0 } }]} series={series} />"
+        },
+        {
+          "name": "Literal anatomy",
+          "description": "Static component anatomy; bind onCategoryPress in the consuming app.",
+          "code": "<ComboChart aria-label=\"Revenue and target by month\" data={months} series={series} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly ComboChartCategory[]",
+          "required": true,
+          "description": "Categories in axis order. Each holds one numeric value per series `id`.",
+          "source": "kit"
+        },
+        {
+          "name": "series",
+          "type": "readonly ComboChartSeries[]",
+          "required": true,
+          "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis.",
+          "source": "kit"
+        },
+        {
+          "name": "deltaFormat",
+          "type": "((current: number, previous: number, seriesId: string) => string)",
+          "required": false,
+          "description": "Optional delta formatter shown beside each series value in the category tooltip.",
+          "source": "kit"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false,
+          "description": "Category label to emphasize. Defaults to none.",
+          "source": "kit"
+        },
+        {
+          "name": "interactiveLegend",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Allows clicking legend items to toggle series visibility (keeps at least one visible).",
+          "source": "kit"
+        },
+        {
+          "name": "onCategoryPress",
+          "type": "((label: string) => void)",
+          "required": false,
+          "description": "Fired when a category column is activated.",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Formats axis ticks, tooltip values, and accessible table cells.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
         }
       ]
     },
@@ -28839,6 +29158,177 @@
           "required": false,
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "setup-checklist",
+      "component": "SetupChecklist",
+      "category": "feedback",
+      "status": "beta",
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.",
+      "docs": "Reusable onboarding or setup checklist card built on CollapsibleCard and ChecklistProgress.\nHighlights the first incomplete step with a primary action button and surfaces optional\nlinked pending-item chips under incomplete steps.",
+      "whenToUse": [
+        "Module or workspace onboarding where users complete a short ordered sequence of setup tasks.",
+        "Operational readiness cards that surface specific unlinked records as clickable chips under an incomplete step."
+      ],
+      "whenNotToUse": [
+        "Inline warning banners with requirement checks inside a drawer — use Callout with Checklist.",
+        "Editable user-owned task lists — use Checkbox or WorkItemList."
+      ],
+      "keyboard": [
+        "Tab — move between the collapse chevron, pending item links, and step action buttons",
+        "Enter / Space — collapse or expand the checklist, or trigger a step action"
+      ],
+      "tokens": [
+        "card",
+        "border",
+        "border-subtle",
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "success",
+        "primary"
+      ],
+      "related": [
+        "CollapsibleCard",
+        "Checklist",
+        "ChecklistProgress",
+        "Callout"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Billing setup"
+        },
+        "maxPending": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        "doneLabel": {
+          "type": "text",
+          "default": "Done"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/setup-checklist/setup-checklist.examples.tsx",
+      "examples": [
+        {
+          "name": "Onboarding checklist with pending chips",
+          "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  description=\"Complete these steps to activate automated invoicing.\"\n  steps={[\n    { id: \"bank\", title: \"Connect bank feed\", done: true },\n    {\n      id: \"clients\",\n      title: \"Link client accounts\",\n      description: \"Map active workspaces to invoicing contacts.\",\n      done: false,\n      actionLabel: \"Review clients\",\n      href: \"/clients\",\n      pendingLabel: \"Still to link\",\n      pending: [\n        { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n        { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n        { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n        { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n      ],\n    },\n    { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n  ]}\n/>"
+        },
+        {
+          "name": "Interactive completion",
+          "description": "Updates step completion via onAction and advances primary emphasis to the next incomplete step.",
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  steps={steps}\n/>"
+        },
+        {
+          "name": "Collapsed by default",
+          "description": "Starts collapsed while keeping ChecklistProgress visible in the card header.",
+          "code": "<SetupChecklist\n  title=\"Workspace readiness\"\n  description=\"All core integrations configured.\"\n  defaultExpanded={false}\n  steps={[\n    { id: \"sso\", title: \"Enable SSO\", done: true },\n    { id: \"domain\", title: \"Verify sending domain\", done: true },\n  ]}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "type": "readonly SetupChecklistStep[]",
+          "required": true,
+          "description": "Ordered setup steps rendered inside the card body.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Visible heading rendered in the collapsible card header.",
+          "source": "kit"
+        },
+        {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the toggle button while expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Initial uncontrolled expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting line rendered below the title.",
+          "source": "kit"
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Done\"",
+          "description": "Badge label shown for completed steps.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled expanded state; provide when the application owns disclosure state.",
+          "source": "kit"
+        },
+        {
+          "name": "maxPending",
+          "type": "number",
+          "required": false,
+          "default": "3",
+          "description": "Maximum number of pending item chips shown before collapsing into a \"+N more\" badge.",
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "description": "Called when the user toggles the checklist's expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
         }
       ]
     },

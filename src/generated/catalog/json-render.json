@@ -3856,6 +3856,89 @@
         "onOpen"
       ]
     },
+    "CollapsibleCard": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "x-kit": "node",
+            "description": "Visible heading rendered in the card header."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "Optional supporting line rendered below the title."
+          },
+          "summary": {
+            "x-kit": "node",
+            "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+          },
+          "defaultExpanded": {
+            "type": "boolean",
+            "description": "Initial uncontrolled expanded state.",
+            "default": true
+          },
+          "isExpanded": {
+            "type": "boolean",
+            "description": "Controlled expanded state; provide when the application owns disclosure state."
+          },
+          "persistenceKey": {
+            "type": "string",
+            "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."
+          },
+          "expandLabel": {
+            "type": "string",
+            "description": "Accessible name of the toggle button while collapsed.",
+            "default": "Show details"
+          },
+          "collapseLabel": {
+            "type": "string",
+            "description": "Accessible name of the toggle button while expanded.",
+            "default": "Hide details"
+          },
+          "titleSize": {
+            "type": "string",
+            "enum": [
+              "default",
+              "large"
+            ],
+            "description": "Heading size forwarded to `CardTitle`.",
+            "default": "default"
+          },
+          "divided": {
+            "type": "boolean",
+            "description": "Renders a hairline divider between header and content when expanded.",
+            "default": true
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "title",
+          "children"
+        ]
+      },
+      "slots": [
+        "title",
+        "description",
+        "summary",
+        "default"
+      ],
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+      "events": [
+        "onExpandedChange"
+      ]
+    },
     "ColorPicker": {
       "props": {
         "type": "object",
@@ -4465,6 +4548,123 @@
       "events": [
         "onSelectionChange",
         "onOpenChange"
+      ]
+    },
+    "ComboChart": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "values"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Categories in axis order. Each holds one numeric value per series `id`."
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Legend, tooltip, and accessible table column label."
+                },
+                "mark": {
+                  "type": "string",
+                  "enum": [
+                    "bar",
+                    "line",
+                    "both"
+                  ],
+                  "description": "Visual representation for this series."
+                },
+                "tone": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "description": "Maps to `chart-{n}` color tokens. Defaults by series order (1–5)."
+                },
+                "dashed": {
+                  "type": "boolean",
+                  "description": "Draws a dashed stroke for line marks to improve colorblind legibility."
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis."
+          },
+          "valueFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats axis ticks, tooltip values, and accessible table cells."
+          },
+          "deltaFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Optional delta formatter shown beside each series value in the category tooltip."
+          },
+          "highlight": {
+            "type": "string",
+            "description": "Category label to emphasize. Defaults to none."
+          },
+          "interactiveLegend": {
+            "type": "boolean",
+            "description": "Allows clicking legend items to toggle series visibility (keeps at least one visible).",
+            "default": true
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "data",
+          "series"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.",
+      "events": [
+        "onCategoryPress"
       ]
     },
     "Command": {
@@ -25265,6 +25465,149 @@
       "description": "A 1px legible rule between groups of content, horizontal or vertical.",
       "events": []
     },
+    "SetupChecklist": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "x-kit": "node",
+            "description": "Visible heading rendered in the collapsible card header."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "Optional supporting line rendered below the title."
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable identifier for the step."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Short title describing the step."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Optional supporting explanation rendered below the step title."
+                },
+                "done": {
+                  "type": "boolean",
+                  "description": "Whether the step is complete."
+                },
+                "actionLabel": {
+                  "type": "string",
+                  "description": "Action button label rendered when the step is incomplete."
+                },
+                "href": {
+                  "type": "string",
+                  "description": "Destination URL for the step action button."
+                },
+                "pendingLabel": {
+                  "type": "string",
+                  "description": "Quiet label shown before pending item chips."
+                },
+                "pending": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Stable identifier for the pending item."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Visible label shown inside the chip."
+                      },
+                      "href": {
+                        "type": "string",
+                        "description": "Destination URL to resolve this item."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "href"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Unresolved items rendered as linked chips while the step is incomplete."
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "done"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Ordered setup steps rendered inside the card body."
+          },
+          "maxPending": {
+            "type": "number",
+            "description": "Maximum number of pending item chips shown before collapsing into a \"+N more\" badge.",
+            "default": 3
+          },
+          "doneLabel": {
+            "type": "string",
+            "description": "Badge label shown for completed steps.",
+            "default": "Done"
+          },
+          "defaultExpanded": {
+            "type": "boolean",
+            "description": "Initial uncontrolled expanded state.",
+            "default": true
+          },
+          "isExpanded": {
+            "type": "boolean",
+            "description": "Controlled expanded state; provide when the application owns disclosure state."
+          },
+          "persistenceKey": {
+            "type": "string",
+            "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."
+          },
+          "expandLabel": {
+            "type": "string",
+            "description": "Accessible name of the toggle button while collapsed.",
+            "default": "Show details"
+          },
+          "collapseLabel": {
+            "type": "string",
+            "description": "Accessible name of the toggle button while expanded.",
+            "default": "Hide details"
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "title",
+          "steps"
+        ]
+      },
+      "slots": [
+        "title",
+        "description",
+        "default"
+      ],
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.",
+      "events": [
+        "onExpandedChange"
+      ]
+    },
     "Sheet": {
       "props": {
         "type": "object",
@@ -41588,6 +41931,100 @@
             "type": "Separator",
             "props": {
               "orientation": "vertical"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "setup-checklist/onboarding-checklist-with-pending-chips",
+      "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SetupChecklist",
+            "props": {
+              "title": "Billing setup",
+              "description": "Complete these steps to activate automated invoicing.",
+              "steps": [
+                {
+                  "id": "bank",
+                  "title": "Connect bank feed",
+                  "done": true
+                },
+                {
+                  "id": "clients",
+                  "title": "Link client accounts",
+                  "description": "Map active workspaces to invoicing contacts.",
+                  "done": false,
+                  "actionLabel": "Review clients",
+                  "href": "/clients",
+                  "pendingLabel": "Still to link",
+                  "pending": [
+                    {
+                      "id": "acme",
+                      "name": "Acme Corp",
+                      "href": "/clients/acme"
+                    },
+                    {
+                      "id": "northwind",
+                      "name": "Northwind",
+                      "href": "/clients/northwind"
+                    },
+                    {
+                      "id": "solstice",
+                      "name": "Solstice",
+                      "href": "/clients/solstice"
+                    },
+                    {
+                      "id": "harbor",
+                      "name": "Harbor Labs",
+                      "href": "/clients/harbor"
+                    }
+                  ]
+                },
+                {
+                  "id": "schedule",
+                  "title": "Schedule monthly run",
+                  "done": false,
+                  "actionLabel": "Configure",
+                  "href": "/billing/schedule"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "setup-checklist/collapsed-by-default",
+      "description": "Starts collapsed while keeping ChecklistProgress visible in the card header.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SetupChecklist",
+            "props": {
+              "title": "Workspace readiness",
+              "description": "All core integrations configured.",
+              "defaultExpanded": false,
+              "steps": [
+                {
+                  "id": "sso",
+                  "title": "Enable SSO",
+                  "done": true
+                },
+                {
+                  "id": "domain",
+                  "title": "Verify sending domain",
+                  "done": true
+                }
+              ]
             }
           }
         }

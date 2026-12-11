@@ -68,6 +68,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{label} errors` |
 | filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
 | inline-add-row/inline-add-row | `Could not create the item. Try again.`; `Open full form` |
+| input/text-field | `Copied`; `Copy value`; `Copy {label}` |
 | kanban/kanban | `Add item`; `Drop here`; `Kanban board` |
 | kanban/kanban-card | `Card actions` |
 | kbd/kbd | `Alt`; `Backspace`; `Ctrl`; `Del`; `Enter`; `Esc`; `Shift`; `Space`; `Tab`; `Win` |

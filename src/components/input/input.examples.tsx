@@ -71,6 +71,17 @@ export const { meta, examples } = defineExamples(
       code: `<TextField label="Unit price" startAdornment="€" endAdornment="EUR" inputClassName="text-end" />`,
     },
     {
+      name: "Joined addons and copy",
+      description: "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
+      render: () => (
+        <div className="flex w-(--size-step-72) flex-col gap-4">
+          <TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
+          <TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+        </div>
+      ),
+      code: `<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />\n<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />`,
+    },
+    {
       name: "Bare input",
       description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
       render: () => (

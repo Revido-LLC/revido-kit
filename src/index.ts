@@ -14,6 +14,7 @@ export { cn } from "./lib/cn";
 export { formatPriorityLabel } from "./lib/format-priority-label";
 export { Slot } from "./lib/slot";
 export { useDraftSync } from "./hooks/use-draft-sync";
+export { useClipboard, type UseClipboardOptions, type UseClipboardReturn } from "./lib/use-clipboard";
 export { createDraftSync, isRetryableDraftError, type DraftSnapshot, type DraftSyncContext, type DraftSyncOptions, type DraftSyncState, type DraftSyncStatus, type DraftSyncController } from "./lib/draft-sync";
 export { KitProvider, type KitProviderProps } from "./providers/kit-provider";
 export { KitThemeScope, type KitThemeScopeProps } from "./providers/kit-theme-scope";

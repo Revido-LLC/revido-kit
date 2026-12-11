@@ -1,5 +1,15 @@
 # @revido/kit
 
+## 0.26.0
+
+### Minor Changes
+
+- 5cc168f: `Notice` has a new `emphasis="strong"` for one page-level notice that asks the reader to act. It is a bordered card with a tone accent at the inline start, a filled icon circle, readable body text, and a real action button with an arrow. The button sits at the end of the row and drops below the sentence in a narrow container. The default `emphasis="quiet"` is unchanged.
+
+### Patch Changes
+
+- ea0dc34: A self-padded `Card` (`padding="sm" | "md" | "lg"`) now owns its padding when it is composed with `CardHeader`, `CardContent` and `CardFooter`: the parts drop their own padding and the Card spaces them by its gap, so content is inset once (it was inset twice, 40px instead of 16px for `md`). A `RecordDrawer` breadcrumb is always one line: plain text passed to `breadcrumb` is cut with an ellipsis instead of wrapping under the navigation. Both are measured in browser tests.
+
 ## 0.25.0
 
 ### Minor Changes

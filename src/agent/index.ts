@@ -9,5 +9,5 @@ export { AgentDataTable } from "./data-table-target";
 export type { AgentDataTableProps } from "./data-table-target";
 export { PropertyProposal, RecordProposal } from "./proposal";
 export type { AgentProposal, AgentProposalEvent, ProposalProps } from "./proposal";
-export { AgentPropertySelect, AgentPropertyNumber, AgentRecordCommentStream, AgentTabs, AgentDisclosure, AgentRecordDrawer } from "./targets";
+export { AgentPropertySelect, AgentPropertyNumber, AgentRecordCommentStream, AgentTabs, AgentDisclosure, AgentRecordDrawer, AgentStepDots } from "./targets";
 export type { AgentTargetProps, AgentProposalTargetProps } from "./targets";

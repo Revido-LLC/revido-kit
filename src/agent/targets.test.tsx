@@ -11,11 +11,12 @@ import { propertyNumberActions } from "../components/property/property-number.ac
 import { commentsActions } from "../components/record-drawer/record-comments-layout.actions";
 import { recordDrawerActions } from "../components/record-drawer/record-drawer.actions";
 import { tabsActions } from "../components/tabs/tabs.actions";
+import { stepDotsActions } from "../components/step-dots/step-dots.actions";
 import { disclosureActions } from "../components/disclosure/disclosure.actions";
 import { Editor } from "../editor/editor";
 import { editorActions } from "../editor/editor.actions";
 import { AgentBridge, useAgentBridge } from "./bridge";
-import { AgentDisclosure, AgentPropertyNumber, AgentPropertySelect, AgentRecordCommentStream, AgentRecordDrawer, AgentTabs } from "./targets";
+import { AgentDisclosure, AgentPropertyNumber, AgentPropertySelect, AgentRecordCommentStream, AgentRecordDrawer, AgentStepDots, AgentTabs } from "./targets";
 import type { AgentCommand, AgentResult } from "./types";
 
 afterEach(cleanup);
@@ -29,11 +30,31 @@ beforeAll(() => {
 const actor = { kind: "agent" as const, id: "rev", name: "Rev" };
 const reviewer = { kind: "user" as const, id: "mira", name: "Mira" };
 const record = { type: "task", id: "task-1" };
-const declarations = [propertySelectActions, propertyNumberActions, commentsActions, recordDrawerActions, tabsActions, disclosureActions, editorActions];
-const actionManifest = { ...manifest, components: manifest.components.map((component) => {
+const declarations = [propertySelectActions, propertyNumberActions, commentsActions, recordDrawerActions, tabsActions, stepDotsActions, disclosureActions, editorActions];
+const mappedComponents = manifest.components.map((component) => {
   const declaration = declarations.find((entry) => entry.component === component.name);
   return declaration ? { ...component, actions: Object.entries(declaration.actions).map(([name, action]) => ({ name, ...action })) } : component;
-}) };
+});
+if (!mappedComponents.some((component) => component.name === "StepDots")) {
+  mappedComponents.push({
+    name: "StepDots",
+    slug: "step-dots",
+    status: "beta",
+    category: "navigation",
+    import: "@revido/kit",
+    description: "Compact sequence step dots and lines.",
+    whenToUse: ["Onboarding tours and carousels."],
+    whenNotToUse: ["Numbered pages."],
+    props: { type: "object", properties: {} },
+    slots: ["step-dots"],
+    events: [],
+    actions: Object.entries(stepDotsActions.actions).map(([name, action]) => ({ name, ...action })),
+    candidates: [],
+    readiness: "agent-actionable",
+    unsupported: [],
+  });
+}
+const actionManifest = { ...manifest, components: mappedComponents };
 let runner: (command: AgentCommand) => Promise<AgentResult>;
 let sequence = 0;
 function Runner() {
@@ -392,5 +413,29 @@ describe("Agent view targets delayed acceptance", () => {
     fireEvent.click(screen.getByRole("button", { name: "Accept" }));
     await waitFor(() => expect(newOpen).toHaveBeenCalledWith(action === "open"));
     expect(oldOpen).not.toHaveBeenCalled();
+  });
+
+  it("activates valid steps on AgentStepDots and rejects out-of-bounds or disabled commands", async () => {
+    const onStepChange = vi.fn();
+    const target = { view: "StepDots", instance: "tour" };
+    const { rerender } = render(
+      <Harness>
+        <AgentStepDots instanceId="tour" target={target} count={4} step={1} onStepChange={onStepChange} />
+      </Harness>,
+    );
+
+    expect(await run(command("stepDots.goTo", { step: 3 }, target))).toMatchObject({ status: "applied" });
+    expect(onStepChange).toHaveBeenCalledWith(3);
+
+    expect(await run(command("stepDots.goTo", { step: 0 }, target))).toMatchObject({ status: "rejected", reason: expect.stringContaining("args.step") });
+    expect(await run(command("stepDots.goTo", { step: 1.5 }, target))).toMatchObject({ status: "rejected", reason: expect.stringContaining("args.step") });
+    expect(await run(command("stepDots.goTo", { step: 5 }, target))).toMatchObject({ status: "rejected", reason: "out-of-bounds" });
+
+    rerender(
+      <Harness>
+        <AgentStepDots instanceId="tour" target={target} count={4} step={3} isDisabled onStepChange={onStepChange} />
+      </Harness>,
+    );
+    expect(await run(command("stepDots.goTo", { step: 2 }, target))).toMatchObject({ status: "rejected", reason: "disabled" });
   });
 });

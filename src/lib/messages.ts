@@ -287,6 +287,7 @@ export const kitMessageKeys = [
   "Bulk actions",
   "Remove {tag}",
   "Step {current} of {total}",
+  "Steps",
   "Progress · {progress}%",
   "Quick ranges",
   "Quote",

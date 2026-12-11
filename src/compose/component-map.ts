@@ -121,6 +121,7 @@ import { Spinner } from "../components/spinner/spinner";
 import { SplitButton } from "../components/split-button/split-button";
 import { StatCard, StatCardAction } from "../components/stat-card/stat-card";
 import { StatusIcon, StatusLabel } from "../components/status-icon/status-icon";
+import { StepDots } from "../components/step-dots/step-dots";
 import { Switch } from "../components/switch/switch";
 import { Tab, TabList, TabPanel, Tabs } from "../components/tabs/tabs";
 import { Textarea } from "../components/textarea/textarea";
@@ -194,6 +195,6 @@ export const componentMap: ComponentMap = Object.freeze({
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, TagField, RadioCard, RadioCardGroup,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RadioCard, RadioCardGroup,
   Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

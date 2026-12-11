@@ -106,6 +106,7 @@ export * from "./conversation-empty";
 export * from "./message";
 export * from "./attachment";
 export * from "./typing-indicator";
+export * from "./step-dots";
 export * from "./steps";
 export * from "./tag-field";
 export * from "./work-steps";

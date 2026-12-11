@@ -80,6 +80,7 @@ export * from "./top-progress-bar";
 export * from "./disclosure";
 export * from "./property";
 export * from "./progress-pill";
+export * from "./progress-ring";
 export * from "./launcher-button";
 export * from "./meter";
 export * from "./context-meter";

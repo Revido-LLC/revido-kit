@@ -90,6 +90,7 @@ import { CursorPagination } from "../components/pagination/cursor-pagination";
 import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
 import { Popover, PopoverTrigger } from "../components/popover/popover";
 import { ProgressPill } from "../components/progress-pill/progress-pill";
+import { ProgressRing } from "../components/progress-ring/progress-ring";
 import { LauncherButton } from "../components/launcher-button/launcher-button";
 import { PropertyEditor } from "../components/property/property-editor";
 import { PropertyField, PropertyGrid } from "../components/property/property-field";
@@ -174,7 +175,7 @@ export const componentMap: ComponentMap = Object.freeze({
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
-  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, LauncherButton,
+  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, ProgressRing, LauncherButton,
   PropertyEditor, PropertyField, PropertyGrid, PropertyLink, PropertyNumber,
   PropertySelect, PropertyToggle, PropertyValue, Radio, RadioGroup,
   RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,

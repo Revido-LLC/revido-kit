@@ -89,6 +89,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |
 | progress-pill/progress-pill | `Progress` |
+| progress-ring/progress-ring | `Progress` |
 | property/property-link | `Add link`; `Edit {label}`; `https://…` |
 | property/property-select | `Choose {label}`; `No options found.`; `Search {label}`; `Search…` |
 | record-drawer/comment-visibility-badge | `Internal`; `Internal because the parent comment is internal`; `Internal — click to share with the client`; `Internal — only the team can see this comment`; `Shared`; `Shared — click to make internal` |

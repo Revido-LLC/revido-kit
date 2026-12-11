@@ -131,7 +131,7 @@ Usage fragment · Supply the application values shown below.
     },
     "action": {
       "x-kit": "node",
-      "description": "Optional drill-down control pinned to the bottom of the card — typically a\r\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\r\nso every action sits on the same baseline. Set `pressable` to make the\r\nwhole card open the action."
+      "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action."
     },
     "icon": {
       "anyOf": [
@@ -182,7 +182,7 @@ Usage fragment · Supply the application values shown below.
     },
     "pressable": {
       "type": "boolean",
-      "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\r\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\r\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
+      "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
       "default": false
     },
     "children": {

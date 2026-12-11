@@ -187,6 +187,13 @@ const columns = helper.columns([
       code: `<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },
     {
+      name: "Column widths and external selection count",
+      description: "`columnWidths` keeps columns steady between pages (text past the cap truncates); `hideSelectionSummary` drops the footer's \"n selected\" when a BulkActionBar already shows the count.",
+      render: () => <DataTable aria-label="Team widths" data={PEOPLE} columns={columns} selectable rowSelection={{ "1": true }} pageSize={3}
+        columnWidths={{ name: "12rem", role: { minWidth: "6rem", maxWidth: "10rem" } }} hideSelectionSummary getRowLabel={(person) => person.email} />,
+      code: '<DataTable aria-label="Orders" data={orders} columns={columns} selectable pageSize={25}\n  columnWidths={{ reference: "10rem", customer: { minWidth: "8rem", maxWidth: "16rem" } }}\n  hideSelectionSummary />\n<BulkActionBar count={count} onClear={clear} actions={…} />',
+    },
+    {
       name: "Sticky totals, row presses and loading",
       description: "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
       render: () => <div className="flex w-full max-w-sm flex-col gap-4">

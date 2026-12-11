@@ -3,7 +3,7 @@
   "name": "text-field",
   "type": "registry:ui",
   "title": "TextField",
-  "description": "A complete text field: Label + Input (or TextArea) + description +\r\nFieldError, wired for accessibility and validation by React Aria.",
+  "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria.",
   "dependencies": [
     "@revido/kit"
   ],

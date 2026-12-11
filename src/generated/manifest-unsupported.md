@@ -410,6 +410,14 @@ Runtime export gaps: none.
 - `maxHeight` — `calc(${string})` is not a supported JSON type.
 - `firstColumnWidth` — `${number}rem` is not a supported JSON type.
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*.width` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*.width` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*.minWidth` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*.minWidth` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*.maxWidth` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*.maxWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
 - `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.

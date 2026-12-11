@@ -336,19 +336,28 @@ export interface ListRowGroupProps extends HTMLAttributes<HTMLDivElement> {
   label: ReactNode;
   /** Optional count badge text. */
   count?: number | string;
+  /**
+   * Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows
+   * (and the `CardHeader`) instead of the 8px of a free-standing list.
+   * @default false
+   */
+  divided?: boolean;
 }
 
 /**
- * Visual group heading above a block of `ListRow`s. Not a RAC section —
+ * Visual group heading above a block of `ListRow`s. Pass `divided` when the list below is a
+ * `divided` `ListView` in a `Card`, so the heading lines up with the rows. Not a RAC section —
  * place it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).
  */
-export function ListRowGroup({ label, count, className, ref, ...props }: ListRowGroupProps) {
+export function ListRowGroup({ label, count, divided = false, className, ref, ...props }: ListRowGroupProps) {
   return (
     <div
       ref={ref}
       data-slot="list-row-group"
+      data-divided={divided || undefined}
       className={cn(
-        "flex h-(--size-step-8) items-center gap-2 px-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
+        "flex h-(--size-step-8) items-center gap-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
+        divided ? "px-6" : "px-2",
         className,
       )}
       {...props}

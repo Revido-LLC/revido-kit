@@ -124,6 +124,28 @@ export const { meta, examples } = defineExamples(
   </ListView>
 </Card>`,
     },
+    {
+      name: "Divided groups in a card",
+      description: "`ListRowGroup divided` insets the heading like the divided rows and the card header.",
+      render: () => (
+        <Card className="w-full max-w-xl">
+          <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+          <ListRowGroup divided label="Needs attention" count={1} />
+          <ListView aria-label="Needs attention" divided>
+            <ListRow id="1" title="Sem van Dijk" subtitle="Eindhoven · PostNL" trailing={<Badge tone="warning">Needs attention</Badge>} />
+          </ListView>
+          <ListRowGroup divided label="Label created" count={1} />
+          <ListView aria-label="Label created" divided>
+            <ListRow id="2" title="Femke Jansen" subtitle="Utrecht · DPD" trailing={<Badge tone="success">Label created</Badge>} />
+          </ListView>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+  <ListRowGroup divided label="Needs attention" count={1} />
+  <ListView aria-label="Needs attention" divided>…</ListView>
+</Card>`,
+    },
     { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
     {
       name: "With property slots",

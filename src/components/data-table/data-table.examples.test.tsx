@@ -20,6 +20,7 @@ describe("DataTable examples", () => {
       "Literal rows and columns",
       "Sortable + paginated",
       "Selectable",
+      "Column widths and external selection count",
       "Sticky totals, row presses and loading",
       "URL-controlled rows",
       "Links and bold in cells",

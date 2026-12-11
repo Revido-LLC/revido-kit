@@ -3,7 +3,7 @@
   "name": "sidebar-action",
   "type": "registry:ui",
   "title": "SidebarAction",
-  "description": "The one primary action of an app, at the top of the sidebar's content, above the first\r\ngroup: \"New shipment\", \"New invoice\".",
+  "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\".",
   "dependencies": [
     "@revido/kit"
   ],

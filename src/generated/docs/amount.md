@@ -215,7 +215,7 @@ Usage fragment · Supply the application values shown below.
         "danger",
         "sign"
       ],
-      "description": "Text colour. \"sign\" follows the value's sign after rounding: success above zero, danger below, secondary for\r\na value that rounds to zero. It does not follow `signDisplay`, so `signDisplay=\"never\"` with `tone=\"sign\"`\r\nshows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers).",
+      "description": "Text colour. \"sign\" follows the value's sign after rounding: success above zero, danger below, secondary for\na value that rounds to zero. It does not follow `signDisplay`, so `signDisplay=\"never\"` with `tone=\"sign\"`\nshows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers).",
       "default": "default"
     },
     "unit": {

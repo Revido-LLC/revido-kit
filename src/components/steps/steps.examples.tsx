@@ -54,5 +54,11 @@ export const { meta, examples } = defineExamples(
       render: () => <div className="w-(--size-step-80)"><Steps steps={STEPS} currentStep="parcels" /></div>,
       code: `<Steps steps={steps} currentStep="parcels" />`,
     },
+    {
+      name: "Narrow, long current label",
+      description: "The current label shows in full at phone width; the other steps shrink to numbers.",
+      render: () => <div className="w-(--size-step-80)"><Steps steps={STEPS} currentStep="addresses" /></div>,
+      code: `<Steps steps={steps} currentStep="addresses" />`,
+    },
   ],
 );

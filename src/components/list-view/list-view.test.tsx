@@ -57,6 +57,16 @@ describe("ListView", () => {
     expect(screen.getByText("Done")).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
   });
+
+  it("insets a divided group heading like the divided rows (24px, not 8px)", () => {
+    const { rerender, container } = render(<ListRowGroup label="Done" />);
+    const heading = () => container.querySelector('[data-slot="list-row-group"]')!;
+    expect(heading()).toHaveClass("px-2");
+    expect(heading()).not.toHaveClass("px-6");
+    rerender(<ListRowGroup label="Done" divided />);
+    expect(heading()).toHaveClass("px-6");
+    expect(heading()).not.toHaveClass("px-2");
+  });
 });
 
 describe("ListView reorder", () => {

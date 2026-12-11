@@ -64,6 +64,17 @@ Usage fragment · Supply the application values shown below.
 <TextField label="Unit price" startAdornment="€" endAdornment="EUR" inputClassName="text-end" />
 ```
 
+### Joined addons and copy
+
+Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
+<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+```
+
 ### Bare input
 
 For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.

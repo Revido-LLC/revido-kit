@@ -98,6 +98,7 @@ FieldError, wired for accessibility and validation by React Aria.
 ### Data display
 
 - [Amount](/design/components/amount.md) [beta]: A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.
+- [AnnouncementBadge](/design/components/announcement-badge.md) [beta]: Compound pill pairing a short lead badge with an announcement message and an optional sanitized link.
 - [AttachmentCard](/design/components/attachment-card.md) [beta]: A sent file card with a type and size, or a thumbnail when an image preview is available.
 - [AttachmentChip](/design/components/attachment-chip.md) [beta]: Compact draft chips and sent file cards with type and size.
 - [AttachmentList](/design/components/attachment-list.md) [beta]: A wrapping row of draft chips or sent file cards.
@@ -192,6 +193,7 @@ property slots.
 - [EmptyState](/design/components/empty-state.md): Empty result: icon + one line + optional action for lists, boards and search.
 - [Notice](/design/components/notice.md): Compact regional icon-and-text notice with an optional action for record rails.
 - [ProgressPill](/design/components/progress-pill.md): Compact tabular percentage and progress track with detail available on hover or focus.
+- [ProgressRing](/design/components/progress-ring.md) [beta]: Circular or half-circle gauge for KPI ratios, quota usage, and goal completion.
 - [Reveal](/design/components/reveal.md): CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run.
 - [SetupChecklist](/design/components/setup-checklist.md) [beta]: Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.
 - [Skeleton](/design/components/skeleton.md): Layout-shaped pulsing placeholder for loading content; still under reduced motion.
@@ -289,6 +291,7 @@ group: "New shipment", "New invoice".
 - [SidebarToggle](/design/components/sidebar-toggle.md): Collapse to the icon rail / expand to full width.
 - [SidebarTrigger](/design/components/sidebar-trigger.md): Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
+- [StepDots](/design/components/step-dots.md) [beta]: Compact dot or line sequence indicator with roving-tabindex navigation and agent step control.
 - [Steps](/design/components/steps.md) [beta]: Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.
 - [Tab](/design/components/tab.md): One segment.
 - [TabList](/design/components/tab-list.md): The track holding the `Tab`s.

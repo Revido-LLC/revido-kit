@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Input } from "./input";
 import { TextField } from "./text-field";
+import { KitProvider } from "../../providers/kit-provider";
 
 afterEach(cleanup);
 
@@ -159,5 +160,57 @@ describe("Input and TextField shape", () => {
     expect(container.querySelector("textarea")).toHaveClass("rounded-control");
     rerender(<TextField aria-label="Name" />);
     expect(container.querySelector("input")).toHaveClass("rounded-control");
+  });
+});
+
+describe("TextField prefix, suffix, and copyable", () => {
+  it("renders flush prefix and suffix segments whose pointer press focuses the input", () => {
+    render(<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />);
+    const group = document.querySelector('[data-slot="input-group"]')!;
+    const prefixEl = document.querySelector('[data-slot="field-prefix"]')!;
+    const suffixEl = document.querySelector('[data-slot="field-suffix"]')!;
+    expect(group).toHaveClass("ps-0", "pe-0");
+    expect(prefixEl).toHaveClass("border-e");
+    expect(prefixEl).toHaveTextContent("https://");
+    expect(suffixEl).toHaveClass("border-s");
+    expect(suffixEl).toHaveTextContent(".revido.co");
+
+    fireEvent.mouseDown(prefixEl);
+    expect(screen.getByRole("textbox", { name: "Workspace URL" })).toHaveFocus();
+  });
+
+  it("copies the assembled live value on copyable fields and announces Copied", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+
+    render(<TextField label="Webhook URL" prefix="https://" defaultValue="hooks.revido.co/abc" copyable />);
+    const input = screen.getByRole("textbox", { name: "Webhook URL" });
+    fireEvent.change(input, { target: { value: "hooks.revido.co/xyz" } });
+
+    const copyBtn = screen.getByRole("button", { name: "Copy Webhook URL" });
+    fireEvent.click(copyBtn);
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith("https://hooks.revido.co/xyz");
+      expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("Copied");
+    });
+  });
+
+  it("disables copy when empty or disabled and honors KitProvider message overrides", () => {
+    const { rerender } = render(
+      <KitProvider messages={{ "Copy {label}": "Copiar {label}", Copied: "Copiado" }}>
+        <TextField label="API Key" defaultValue="" copyable />
+      </KitProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Copiar API Key" })).toBeDisabled();
+
+    rerender(
+      <KitProvider messages={{ "Copy {label}": "Copiar {label}", Copied: "Copiado" }}>
+        <TextField label="API Key" defaultValue="rk_live_123" isDisabled copyable />
+      </KitProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Copiar API Key" })).toBeDisabled();
   });
 });

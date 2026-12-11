@@ -632,6 +632,97 @@
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.",
       "events": []
     },
+    "AnnouncementBadge": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "lead": {
+            "type": "string",
+            "description": "Short inner badge text at the inline start (e.g. `\"New\"`, `\"v0.25\"`, `\"Beta\"`)."
+          },
+          "title": {
+            "type": "string",
+            "description": "Primary announcement text shown beside the lead chip."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "danger",
+              "info",
+              "neutral",
+              "primary",
+              "success",
+              "warning"
+            ],
+            "description": "Semantic status tone applied to the lead chip (`\"surface\"`) or outer pill (`\"soft\"`).",
+            "default": "primary"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "surface",
+              "soft"
+            ],
+            "description": "`\"surface\"` frames a raised pill with a tinted inner Badge; `\"soft\"` tints the outer pill with a raised inner chip.",
+            "default": "surface"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "bell",
+              "check",
+              "chevron-down",
+              "chevron-left",
+              "chevron-right",
+              "chevron-up",
+              "circle-help",
+              "clipboard",
+              "file-text",
+              "flag",
+              "folder-kanban",
+              "folder-open",
+              "inbox",
+              "info",
+              "mail",
+              "message-square",
+              "minus",
+              "octagon-alert",
+              "pencil",
+              "plus",
+              "revido-assistant",
+              "search",
+              "settings",
+              "sparkles",
+              "trash-2",
+              "user",
+              "users",
+              "x"
+            ],
+            "description": "Optional registered Lucide kebab icon name displayed before `title` for JSON composition."
+          },
+          "href": {
+            "type": "string",
+            "description": "Optional destination URL; validated via `isSafeHref`. Unsafe schemes degrade to a non-interactive pill."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "lead",
+          "title"
+        ]
+      },
+      "slots": [],
+      "description": "Compound pill pairing a short lead badge with an announcement message and an optional sanitized link.",
+      "events": []
+    },
     "AttachmentCard": {
       "props": {
         "type": "object",
@@ -13978,9 +14069,10 @@
               "soft",
               "outline",
               "solid",
+              "ring",
               "dot"
             ],
-            "description": "soft tint (default), outline, solid with on-colour glyph, or an 8px dot without a glyph.",
+            "description": "soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph.",
             "default": "soft"
           },
           "tone": {
@@ -19673,6 +19765,86 @@
         "detail"
       ],
       "description": "Compact tabular percentage and progress track with detail available on hover or focus.",
+      "events": []
+    },
+    "ProgressRing": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "description": "Current value on `[min, max]`; non-finite or out-of-range values are clamped safely."
+          },
+          "min": {
+            "type": "number",
+            "description": "Lower bound of the scale.",
+            "default": 0
+          },
+          "max": {
+            "type": "number",
+            "description": "Upper bound of the scale; if `max <= min`, completion renders as `0%`.",
+            "default": 100
+          },
+          "label": {
+            "type": "string",
+            "description": "Accessible name for the progressbar.",
+            "default": "Progress"
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "circle",
+              "arc"
+            ],
+            "description": "Full 360° ring (`\"circle\"`) or 180° top gauge (`\"arc\"`).",
+            "default": "circle"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "description": "Dial scale: `sm` (24px inline ring + value beside), `md` (64px centered value), `lg` (96px centered value + caption).",
+            "default": "md"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ],
+            "description": "Semantic stroke colour; never convey status by colour alone—pair with `caption` or surrounding label.",
+            "default": "primary"
+          },
+          "valueText": {
+            "type": "string",
+            "description": "Explicit visible and accessible value text (e.g. `\"18 / 25 seats\"`), replacing callback formatters for JSON composition."
+          },
+          "caption": {
+            "type": "string",
+            "description": "Short secondary caption shown inside `lg` dials or beneath `md`/`arc` values."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "value"
+        ]
+      },
+      "slots": [],
+      "description": "Circular or half-circle gauge for KPI ratios, quota usage, and goal completion.",
       "events": []
     },
     "ProjectCard": {
@@ -27462,6 +27634,83 @@
       "description": "Status icon + status name — the standard way to show a work item's status.",
       "events": []
     },
+    "StepDots": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number",
+            "description": "Total steps in the sequence; renders nothing when `count <= 1`."
+          },
+          "step": {
+            "type": "number",
+            "description": "Controlled one-based active step."
+          },
+          "defaultStep": {
+            "type": "number",
+            "description": "Initial one-based active step when uncontrolled.",
+            "default": 1
+          },
+          "label": {
+            "type": "string",
+            "description": "Accessible label for the navigation landmark.",
+            "default": "Steps"
+          },
+          "stepLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional accessible names per step; falls back to localized `\"Step {current} of {total}\"`."
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "dots",
+              "lines"
+            ],
+            "description": "Visual indicator style: compact circular `\"dots\"` or horizontal `\"lines\"`.",
+            "default": "dots"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md"
+            ],
+            "description": "Indicator scale.",
+            "default": "md"
+          },
+          "framed": {
+            "type": "boolean",
+            "description": "Wraps the indicators in a translucent raised pill surface for overlaying media or cards.",
+            "default": false
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Disables step switching while preserving current step indication.",
+            "default": false
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "count"
+        ]
+      },
+      "slots": [],
+      "description": "Compact dot or line sequence indicator with roving-tabindex navigation and agent step control.",
+      "events": [
+        "onStepChange"
+      ]
+    },
     "Steps": {
       "props": {
         "type": "object",
@@ -28686,6 +28935,19 @@
           "endAdornment": {
             "x-kit": "node",
             "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only."
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Flush leading segment separated by a divider inside the field frame, such as `\"https://\"`. Single-line only; JSON-composable."
+          },
+          "suffix": {
+            "type": "string",
+            "description": "Flush trailing segment separated by a divider inside the field frame, such as `\".revido.co\"`. Single-line only; JSON-composable."
+          },
+          "copyable": {
+            "type": "boolean",
+            "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
+            "default": false
           },
           "id": {
             "type": "string"
@@ -32568,6 +32830,28 @@
       "describe": "Close the mounted record drawer after its pending edit guard finishes. Unsaved drafts remain if leaving is blocked.",
       "component": "RecordDrawer"
     },
+    "stepDots.goTo": {
+      "name": "stepDots.goTo",
+      "kind": "view",
+      "risk": "low",
+      "reversible": true,
+      "args": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One-based step index to activate."
+          }
+        }
+      },
+      "describe": "Activate a one-based step in the sequence.",
+      "component": "StepDots"
+    },
     "tabs.select": {
       "name": "tabs.select",
       "args": {
@@ -32740,6 +33024,66 @@
             "type": "Amount",
             "props": {
               "value": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "announcement-badge/variants-and-links#circular-gauges-are-live",
+      "description": "Surface and soft compound pills in static and linked modes.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AnnouncementBadge",
+            "props": {
+              "lead": "New",
+              "title": "Circular gauges are live",
+              "icon": "sparkles",
+              "href": "/changelog"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "announcement-badge/variants-and-links#soft",
+      "description": "Surface and soft compound pills in static and linked modes.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AnnouncementBadge",
+            "props": {
+              "variant": "soft",
+              "tone": "success",
+              "lead": "v0.25",
+              "title": "Release notes published",
+              "href": "/releases"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "announcement-badge/semantic-tones",
+      "description": "Lead chip adapts across neutral, primary, success, warning, danger, and info tones.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AnnouncementBadge",
+            "props": {
+              "tone": "warning",
+              "lead": "Notice",
+              "title": "Rate limit update"
             }
           }
         }
@@ -37478,6 +37822,26 @@
       }
     },
     {
+      "id": "icon-tile/ring",
+      "description": "Layered border and soft outer halo for hero headers and empty states.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "IconTile",
+            "props": {
+              "name": "sparkles",
+              "variant": "ring",
+              "tone": "primary",
+              "size": "lg"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "inline-add-row/full-form-only",
       "description": "Shows full form only with InlineAddRow. Use it to create several child records using only their names.",
       "spec": {
@@ -40688,6 +41052,70 @@
               "value": 42,
               "valueText": "42% of planned SP",
               "tooltip": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "progress-ring/shapes-and-sizes#lg",
+      "description": "Full circle and half-circle arc dials across compact, medium, and large scales.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ProgressRing",
+            "props": {
+              "value": 72,
+              "size": "lg",
+              "caption": "Storage",
+              "label": "Storage quota"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "progress-ring/shapes-and-sizes#lg-2",
+      "description": "Full circle and half-circle arc dials across compact, medium, and large scales.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ProgressRing",
+            "props": {
+              "value": 64,
+              "shape": "arc",
+              "size": "lg",
+              "caption": "Monthly limit",
+              "label": "API quota"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "progress-ring/tones-and-quota-labels",
+      "description": "Semantic tones paired with explicit valueText and captions so state never relies on colour alone.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ProgressRing",
+            "props": {
+              "value": 18,
+              "max": 25,
+              "valueText": "18 / 25",
+              "caption": "Seats active",
+              "tone": "success",
+              "size": "lg",
+              "label": "Seats active"
             }
           }
         }
@@ -44669,6 +45097,85 @@
       }
     },
     {
+      "id": "step-dots/variants-and-framed#dots",
+      "description": "Dots and lines across compact and default sizes, with an optional translucent framed pill.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StepDots",
+            "props": {
+              "count": 4,
+              "defaultStep": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "step-dots/variants-and-framed#lines",
+      "description": "Dots and lines across compact and default sizes, with an optional translucent framed pill.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StepDots",
+            "props": {
+              "count": 4,
+              "defaultStep": 2,
+              "variant": "lines"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "step-dots/variants-and-framed#dots-2",
+      "description": "Dots and lines across compact and default sizes, with an optional translucent framed pill.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StepDots",
+            "props": {
+              "count": 4,
+              "defaultStep": 1,
+              "framed": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "step-dots/named-labels",
+      "description": "Per-step accessible labels describe slides or onboarding stages unambiguously.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StepDots",
+            "props": {
+              "count": 3,
+              "defaultStep": 2,
+              "stepLabels": [
+                "Connect workspace",
+                "Configure webhooks",
+                "Verify events"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "submenu-trigger/literal-anatomy-1",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
@@ -46538,6 +47045,47 @@
               "startAdornment": "€",
               "endAdornment": "EUR",
               "inputClassName": "text-end"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "text-field/joined-addons-and-copy#workspace-url",
+      "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TextField",
+            "props": {
+              "label": "Workspace URL",
+              "prefix": "https://",
+              "suffix": ".revido.co",
+              "defaultValue": "acme"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "text-field/joined-addons-and-copy#webhook-url",
+      "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
+      "spec": {
+        "kitVersion": "0.27.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TextField",
+            "props": {
+              "label": "Webhook URL",
+              "prefix": "https://",
+              "value": "hooks.revido.co/v1/ingest",
+              "isReadOnly": true,
+              "copyable": true
             }
           }
         }

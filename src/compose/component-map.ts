@@ -19,6 +19,7 @@ import { DataGrid } from "../components/data-grid/data-grid";
 import { FileDropZone } from "../components/file-drop-zone/file-drop-zone";
 import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
+import { AnnouncementBadge } from "../components/announcement-badge/announcement-badge";
 import { AttachmentChip } from "../components/attachment/attachment-chip";
 import { AttachmentCard } from "../components/attachment/attachment-card";
 import { AttachmentList } from "../components/attachment/attachment-list";
@@ -92,6 +93,7 @@ import { CursorPagination } from "../components/pagination/cursor-pagination";
 import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
 import { Popover, PopoverTrigger } from "../components/popover/popover";
 import { ProgressPill } from "../components/progress-pill/progress-pill";
+import { ProgressRing } from "../components/progress-ring/progress-ring";
 import { LauncherButton } from "../components/launcher-button/launcher-button";
 import { PropertyEditor } from "../components/property/property-editor";
 import { PropertyField, PropertyGrid } from "../components/property/property-field";
@@ -122,6 +124,7 @@ import { Spinner } from "../components/spinner/spinner";
 import { SplitButton } from "../components/split-button/split-button";
 import { StatCard, StatCardAction } from "../components/stat-card/stat-card";
 import { StatusIcon, StatusLabel } from "../components/status-icon/status-icon";
+import { StepDots } from "../components/step-dots/step-dots";
 import { Switch } from "../components/switch/switch";
 import { Tab, TabList, TabPanel, Tabs } from "../components/tabs/tabs";
 import { Textarea } from "../components/textarea/textarea";
@@ -156,7 +159,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
-  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
@@ -177,7 +180,7 @@ export const componentMap: ComponentMap = Object.freeze({
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
-  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, LauncherButton,
+  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, ProgressRing, LauncherButton,
   PropertyEditor, PropertyField, PropertyGrid, PropertyLink, PropertyNumber,
   PropertySelect, PropertyToggle, PropertyValue, Radio, RadioGroup,
   RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,
@@ -195,6 +198,6 @@ export const componentMap: ComponentMap = Object.freeze({
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, TagField, RadioCard, RadioCardGroup,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RadioCard, RadioCardGroup,
   Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

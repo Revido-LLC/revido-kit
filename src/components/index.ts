@@ -3,6 +3,7 @@
  * index.ts). Kept sorted; the lead registers new folders during integration.
  */
 export * from "./alert-dialog";
+export * from "./announcement-badge";
 export * from "./auth-layout";
 export * from "./address-fields";
 export * from "./amount";
@@ -82,6 +83,7 @@ export * from "./top-progress-bar";
 export * from "./disclosure";
 export * from "./property";
 export * from "./progress-pill";
+export * from "./progress-ring";
 export * from "./launcher-button";
 export * from "./meter";
 export * from "./context-meter";
@@ -106,6 +108,7 @@ export * from "./conversation-empty";
 export * from "./message";
 export * from "./attachment";
 export * from "./typing-indicator";
+export * from "./step-dots";
 export * from "./steps";
 export * from "./tag-field";
 export * from "./work-steps";

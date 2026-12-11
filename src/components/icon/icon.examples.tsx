@@ -9,7 +9,7 @@ import { IconTile, type IconTileShape, type IconTileSize, type IconTileVariant }
 
 const TILE_SIZES = ["sm", "md", "lg"] as const;
 const SHAPES = ["square", "circle"] as const;
-const VARIANTS = ["soft", "outline", "solid"] as const;
+const VARIANTS = ["soft", "outline", "solid", "ring"] as const;
 const TILE_ROWS = SHAPES.flatMap((shape) => VARIANTS.map((variant) => ({ shape, variant })));
 
 export const { meta, examples } = defineExamples(
@@ -99,6 +99,12 @@ export const { meta, examples } = defineExamples(
       description: "Registered Lucide kebab names compose from JSON without importing components.",
       render: () => <Icon name="inbox" label="Inbox" />,
       code: `<Icon name="inbox" label="Inbox" />\n<IconTile name="folder-open" tone="primary" label="Projects" />`,
+    },
+    {
+      name: "Ring",
+      description: "Layered border and soft outer halo for hero headers and empty states.",
+      render: () => <IconTile name="sparkles" variant="ring" tone="primary" size="lg" shape="circle" label="AI ready" />,
+      code: `<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />`,
     },
     {
       name: "In context",

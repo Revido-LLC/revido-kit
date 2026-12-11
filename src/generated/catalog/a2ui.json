@@ -602,6 +602,93 @@
       ],
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
     },
+    "AnnouncementBadge": {
+      "type": "object",
+      "properties": {
+        "lead": {
+          "type": "string",
+          "description": "Short inner badge text at the inline start (e.g. `\"New\"`, `\"v0.25\"`, `\"Beta\"`)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary announcement text shown beside the lead chip."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "danger",
+            "info",
+            "neutral",
+            "primary",
+            "success",
+            "warning"
+          ],
+          "description": "Semantic status tone applied to the lead chip (`\"surface\"`) or outer pill (`\"soft\"`).",
+          "default": "primary"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "surface",
+            "soft"
+          ],
+          "description": "`\"surface\"` frames a raised pill with a tinted inner Badge; `\"soft\"` tints the outer pill with a raised inner chip.",
+          "default": "surface"
+        },
+        "icon": {
+          "type": "string",
+          "enum": [
+            "bell",
+            "check",
+            "chevron-down",
+            "chevron-left",
+            "chevron-right",
+            "chevron-up",
+            "circle-help",
+            "clipboard",
+            "file-text",
+            "flag",
+            "folder-kanban",
+            "folder-open",
+            "inbox",
+            "info",
+            "mail",
+            "message-square",
+            "minus",
+            "octagon-alert",
+            "pencil",
+            "plus",
+            "revido-assistant",
+            "search",
+            "settings",
+            "sparkles",
+            "trash-2",
+            "user",
+            "users",
+            "x"
+          ],
+          "description": "Optional registered Lucide kebab icon name displayed before `title` for JSON composition."
+        },
+        "href": {
+          "type": "string",
+          "description": "Optional destination URL; validated via `isSafeHref`. Unsafe schemes degrade to a non-interactive pill."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "lead",
+        "title"
+      ],
+      "description": "Compound pill pairing a short lead badge with an announcement message and an optional sanitized link."
+    },
     "AttachmentCard": {
       "type": "object",
       "properties": {
@@ -13212,9 +13299,10 @@
             "soft",
             "outline",
             "solid",
+            "ring",
             "dot"
           ],
-          "description": "soft tint (default), outline, solid with on-colour glyph, or an 8px dot without a glyph.",
+          "description": "soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph.",
           "default": "soft"
         },
         "tone": {
@@ -18407,6 +18495,82 @@
         "value"
       ],
       "description": "Compact tabular percentage and progress track with detail available on hover or focus."
+    },
+    "ProgressRing": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "Current value on `[min, max]`; non-finite or out-of-range values are clamped safely."
+        },
+        "min": {
+          "type": "number",
+          "description": "Lower bound of the scale.",
+          "default": 0
+        },
+        "max": {
+          "type": "number",
+          "description": "Upper bound of the scale; if `max <= min`, completion renders as `0%`.",
+          "default": 100
+        },
+        "label": {
+          "type": "string",
+          "description": "Accessible name for the progressbar.",
+          "default": "Progress"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "arc"
+          ],
+          "description": "Full 360° ring (`\"circle\"`) or 180° top gauge (`\"arc\"`).",
+          "default": "circle"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Dial scale: `sm` (24px inline ring + value beside), `md` (64px centered value), `lg` (96px centered value + caption).",
+          "default": "md"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "description": "Semantic stroke colour; never convey status by colour alone—pair with `caption` or surrounding label.",
+          "default": "primary"
+        },
+        "valueText": {
+          "type": "string",
+          "description": "Explicit visible and accessible value text (e.g. `\"18 / 25 seats\"`), replacing callback formatters for JSON composition."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Short secondary caption shown inside `lg` dials or beneath `md`/`arc` values."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "value"
+      ],
+      "description": "Circular or half-circle gauge for KPI ratios, quota usage, and goal completion."
     },
     "ProjectCard": {
       "type": "object",
@@ -25636,6 +25800,77 @@
       ],
       "description": "Status icon + status name — the standard way to show a work item's status."
     },
+    "StepDots": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "Total steps in the sequence; renders nothing when `count <= 1`."
+        },
+        "step": {
+          "type": "number",
+          "description": "Controlled one-based active step."
+        },
+        "defaultStep": {
+          "type": "number",
+          "description": "Initial one-based active step when uncontrolled.",
+          "default": 1
+        },
+        "label": {
+          "type": "string",
+          "description": "Accessible label for the navigation landmark.",
+          "default": "Steps"
+        },
+        "stepLabels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional accessible names per step; falls back to localized `\"Step {current} of {total}\"`."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "dots",
+            "lines"
+          ],
+          "description": "Visual indicator style: compact circular `\"dots\"` or horizontal `\"lines\"`.",
+          "default": "dots"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ],
+          "description": "Indicator scale.",
+          "default": "md"
+        },
+        "framed": {
+          "type": "boolean",
+          "description": "Wraps the indicators in a translucent raised pill surface for overlaying media or cards.",
+          "default": false
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables step switching while preserving current step indication.",
+          "default": false
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "count"
+      ],
+      "description": "Compact dot or line sequence indicator with roving-tabindex navigation and agent step control."
+    },
     "Steps": {
       "type": "object",
       "properties": {
@@ -26754,6 +26989,19 @@
         "endAdornment": {
           "x-kit": "node",
           "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only."
+        },
+        "prefix": {
+          "type": "string",
+          "description": "Flush leading segment separated by a divider inside the field frame, such as `\"https://\"`. Single-line only; JSON-composable."
+        },
+        "suffix": {
+          "type": "string",
+          "description": "Flush trailing segment separated by a divider inside the field frame, such as `\".revido.co\"`. Single-line only; JSON-composable."
+        },
+        "copyable": {
+          "type": "boolean",
+          "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
+          "default": false
         },
         "id": {
           "type": "string"
@@ -30529,6 +30777,28 @@
       "reversible": true,
       "describe": "Close the mounted record drawer after its pending edit guard finishes. Unsaved drafts remain if leaving is blocked.",
       "component": "RecordDrawer"
+    },
+    {
+      "name": "stepDots.goTo",
+      "kind": "view",
+      "risk": "low",
+      "reversible": true,
+      "args": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One-based step index to activate."
+          }
+        }
+      },
+      "describe": "Activate a one-based step in the sequence.",
+      "component": "StepDots"
     },
     {
       "name": "tabs.select",

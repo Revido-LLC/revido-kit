@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-badge",
+  "type": "registry:ui",
+  "title": "AnnouncementBadge",
+  "description": "Compound pill pairing a short lead badge with an announcement message and an optional sanitized link.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "badge",
+    "notice",
+    "icon",
+    "link"
+  ],
+  "files": [
+    {
+      "path": "components/announcement-badge.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/announcement-badge\nimport { AnnouncementBadge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AnnouncementBadge lead=\"New\" title=\"Circular gauges are live\" icon=\"sparkles\" href=\"/changelog\" />\n    <AnnouncementBadge variant=\"soft\" tone=\"success\" lead=\"v0.25\" title=\"Release notes published\" href=\"/releases\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/announcement-badge",
+    "import": "import { AnnouncementBadge } from \"@revido/kit\";"
+  }
+}

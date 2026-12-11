@@ -22,6 +22,12 @@
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
     },
     {
+      "name": "announcement-badge",
+      "type": "registry:ui",
+      "title": "AnnouncementBadge",
+      "description": "Compound pill pairing a short lead badge with an announcement message and an optional sanitized link."
+    },
+    {
       "name": "attachment-card",
       "type": "registry:ui",
       "title": "AttachmentCard",
@@ -1042,6 +1048,12 @@
       "description": "Compact tabular percentage and progress track with detail available on hover or focus."
     },
     {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "ProgressRing",
+      "description": "Circular or half-circle gauge for KPI ratios, quota usage, and goal completion."
+    },
+    {
       "name": "project-card",
       "type": "registry:ui",
       "title": "ProjectCard",
@@ -1490,6 +1502,12 @@
       "type": "registry:ui",
       "title": "StatusLabel",
       "description": "Status icon + status name — the standard way to show a work item's status."
+    },
+    {
+      "name": "step-dots",
+      "type": "registry:ui",
+      "title": "StepDots",
+      "description": "Compact dot or line sequence indicator with roving-tabindex navigation and agent step control."
     },
     {
       "name": "steps",

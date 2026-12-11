@@ -6,6 +6,7 @@ import { subcomponentExamples } from "../lib/examples";
 import * as addressFieldsExamples from "../components/address-fields/address-fields.examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
+import * as announcementBadgeExamples from "../components/announcement-badge/announcement-badge.examples";
 import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
@@ -87,6 +88,7 @@ import * as peekExamples from "../components/peek/peek.examples";
 import * as phoneFieldExamples from "../components/phone-field/phone-field.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as progressPillExamples from "../components/progress-pill/progress-pill.examples";
+import * as progressRingExamples from "../components/progress-ring/progress-ring.examples";
 import * as projectCardExamples from "../components/project-card/project-card.examples";
 import * as propertyEditorExamples from "../components/property/property-editor.examples";
 import * as propertyFieldExamples from "../components/property/property-field.examples";
@@ -125,6 +127,7 @@ import * as stackedBarChartExamples from "../components/stacked-bar-chart/stacke
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
+import * as stepDotsExamples from "../components/step-dots/step-dots.examples";
 import * as stepsExamples from "../components/steps/steps.examples";
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tableExamples from "../components/table/table.examples";
@@ -158,6 +161,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "address-fields": addressFieldsExamples,
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
+  "announcement-badge": announcementBadgeExamples,
   "attachment-card": attachmentCardExamples,
   "attachment-chip": attachmentChipExamples,
   "attachment-list": subcomponentExamples(attachmentChipExamples.meta, attachmentChipExamples.examples, "AttachmentList"),
@@ -331,6 +335,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "popover": popoverExamples,
   "popover-trigger": subcomponentExamples(popoverExamples.meta, popoverExamples.examples, "PopoverTrigger"),
   "progress-pill": progressPillExamples,
+  "progress-ring": progressRingExamples,
   "project-card": projectCardExamples,
   "property-editor": propertyEditorExamples,
   "property-field": propertyFieldExamples,
@@ -406,6 +411,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
   "status-label": subcomponentExamples(statusIconExamples.meta, statusIconExamples.examples, "StatusLabel"),
+  "step-dots": stepDotsExamples,
   "steps": stepsExamples,
   "switch": switchExamples,
   "table": tableExamples,

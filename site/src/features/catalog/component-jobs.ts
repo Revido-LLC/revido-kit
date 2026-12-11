@@ -86,6 +86,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'tier-stepper': 'collect-input',
   // show-records
   amount: 'show-records',
+  'announcement-badge': 'show-records',
   avatar: 'show-records',
   badge: 'show-records',
   'count-chip': 'show-records',
@@ -116,6 +117,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'combo-chart': 'chart-and-measure',
   'grouped-bar-chart': 'chart-and-measure',
   meter: 'chart-and-measure',
+  'progress-ring': 'chart-and-measure',
   'stacked-bar-chart': 'chart-and-measure',
   'stat-card': 'chart-and-measure',
   'stat-group': 'chart-and-measure',
@@ -151,6 +153,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'segmented-control': 'navigate',
   sidebar: 'navigate',
   'sort-menu': 'navigate',
+  'step-dots': 'navigate',
   tabs: 'navigate',
   // structure-a-page
   'auth-layout': 'structure-a-page',

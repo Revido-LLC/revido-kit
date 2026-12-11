@@ -6923,6 +6923,28 @@
           },
           "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns."
         },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            },
+            {
+              "type": "number",
+              "const": 3
+            },
+            {
+              "type": "string",
+              "const": "auto"
+            }
+          ],
+          "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
+          "default": "auto"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -26017,6 +26039,16 @@
     "TableCell": {
       "type": "object",
       "properties": {
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ],
+          "description": "Horizontal alignment of the cell. `\"end\"` right-aligns (in reading direction) with tabular numbers, for numeric columns.",
+          "default": "start"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -26053,6 +26085,16 @@
     "TableHead": {
       "type": "object",
       "properties": {
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ],
+          "description": "Horizontal alignment of the header text. Use `\"end\"` above a numeric column.",
+          "default": "start"
+        },
         "children": {
           "x-kit": "node"
         },

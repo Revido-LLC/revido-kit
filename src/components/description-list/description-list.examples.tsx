@@ -99,6 +99,16 @@ export const { meta, examples } = defineExamples(
 </Card>`,
     },
     {
+      name: "Columns in a narrow container",
+      description: "columns={2} gives two columns from a 20rem container (a half-width drawer column); columns={3} adds a third from 36rem.",
+      render: () => (
+        <div className="w-full max-w-sm">
+          <DescriptionList columns={2} items={CONNECTION} />
+        </div>
+      ),
+      code: `<DescriptionList columns={2} items={items} />`,
+    },
+    {
       name: "Long and empty values",
       description: "A value that cannot break at a space wraps inside its column instead of widening the list. Missing values show a dash and are read as None.",
       render: () => (

@@ -7478,6 +7478,28 @@
             },
             "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns."
           },
+          "columns": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "string",
+                "const": "auto"
+              }
+            ],
+            "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
+            "default": "auto"
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -27884,6 +27906,16 @@
       "props": {
         "type": "object",
         "properties": {
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end",
+              "center"
+            ],
+            "description": "Horizontal alignment of the cell. `\"end\"` right-aligns (in reading direction) with tabular numbers, for numeric columns.",
+            "default": "start"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -27932,6 +27964,16 @@
       "props": {
         "type": "object",
         "properties": {
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end",
+              "center"
+            ],
+            "description": "Horizontal alignment of the header text. Use `\"end\"` above a numeric column.",
+            "default": "start"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -45017,6 +45059,97 @@
       }
     },
     {
+      "id": "table/numeric-columns",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-6"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Item"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Qty"
+            }
+          },
+          "element-5": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          },
+          "element-6": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-8",
+              "element-9",
+              "element-10"
+            ]
+          },
+          "element-8": {
+            "type": "TableCell",
+            "props": {
+              "children": "Parcel"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "2"
+            }
+          },
+          "element-10": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "table-body/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
@@ -45070,6 +45203,115 @@
             "type": "TableCell",
             "props": {
               "children": "Review"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table-body/numeric-columns",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-6"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Item"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Qty"
+            }
+          },
+          "element-5": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          },
+          "element-6": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-8",
+              "element-9",
+              "element-10"
+            ]
+          },
+          "element-8": {
+            "type": "TableCell",
+            "props": {
+              "children": "Parcel"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "2"
+            }
+          },
+          "element-10": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table-cell/numeric-columns#12-50",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
             }
           }
         }
@@ -45135,6 +45377,115 @@
       }
     },
     {
+      "id": "table-cell/numeric-columns",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-6"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Item"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Qty"
+            }
+          },
+          "element-5": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          },
+          "element-6": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-8",
+              "element-9",
+              "element-10"
+            ]
+          },
+          "element-8": {
+            "type": "TableCell",
+            "props": {
+              "children": "Parcel"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "2"
+            }
+          },
+          "element-10": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table-head/numeric-columns#total",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "table-head/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
@@ -45188,6 +45539,97 @@
             "type": "TableCell",
             "props": {
               "children": "Review"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table-head/numeric-columns",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-6"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Item"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Qty"
+            }
+          },
+          "element-5": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          },
+          "element-6": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-8",
+              "element-9",
+              "element-10"
+            ]
+          },
+          "element-8": {
+            "type": "TableCell",
+            "props": {
+              "children": "Parcel"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "2"
+            }
+          },
+          "element-10": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
             }
           }
         }
@@ -45253,6 +45695,97 @@
       }
     },
     {
+      "id": "table-header/numeric-columns",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-6"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Item"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Qty"
+            }
+          },
+          "element-5": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          },
+          "element-6": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-8",
+              "element-9",
+              "element-10"
+            ]
+          },
+          "element-8": {
+            "type": "TableCell",
+            "props": {
+              "children": "Parcel"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "2"
+            }
+          },
+          "element-10": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "table-row/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
@@ -45306,6 +45839,97 @@
             "type": "TableCell",
             "props": {
               "children": "Review"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table-row/numeric-columns",
+      "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+      "spec": {
+        "kitVersion": "0.26.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-6"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Item"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Qty"
+            }
+          },
+          "element-5": {
+            "type": "TableHead",
+            "props": {
+              "align": "end",
+              "children": "Total"
+            }
+          },
+          "element-6": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-8",
+              "element-9",
+              "element-10"
+            ]
+          },
+          "element-8": {
+            "type": "TableCell",
+            "props": {
+              "children": "Parcel"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "2"
+            }
+          },
+          "element-10": {
+            "type": "TableCell",
+            "props": {
+              "align": "end",
+              "children": "12,50"
             }
           }
         }

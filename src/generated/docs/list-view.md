@@ -229,7 +229,7 @@ Usage fragment · Supply the application values shown below.
     },
     "divided": {
       "type": "boolean",
-      "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\r\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\r\nrule above its first row. Leave it off for a list that stands on the page.",
+      "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
       "default": false
     },
     "isReorderDisabled": {

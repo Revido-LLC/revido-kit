@@ -118,7 +118,7 @@ Usage fragment · Supply the application values shown below.
     },
     "external": {
       "type": "boolean",
-      "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\r\nDefaults to true for absolute `http(s)://` hrefs."
+      "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\nDefaults to true for absolute `http(s)://` hrefs."
     },
     "className": {
       "type": "string",

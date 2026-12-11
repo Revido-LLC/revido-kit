@@ -155,7 +155,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ],
-      "description": "Error text while invalid. A string replaces every message; a function receives why the field is\r\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\r\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
+      "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
     },
     "value": {
       "type": "string",
@@ -186,7 +186,7 @@ Usage fragment · Supply the application values shown below.
     },
     "validate": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\r\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
+      "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
     },
     "isRequired": {
       "type": "boolean",

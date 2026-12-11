@@ -388,7 +388,7 @@ const columns = helper.columns([
           "end"
         ]
       },
-      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\r\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\r\nuse it for numbers and amounts.",
+      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
       "default": "start"
     },
     "maxHeight": {
@@ -409,7 +409,7 @@ const columns = helper.columns([
           "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
         }
       ],
-      "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\r\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\r\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\"."
+      "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\"."
     },
     "scrollClassName": {
       "type": "string",
@@ -484,7 +484,7 @@ const columns = helper.columns([
         ],
         "additionalProperties": false
       },
-      "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\r\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\r\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\r\na cell that spans past them is not pinned and scrolls with the rest of the row."
+      "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\na cell that spans past them is not pinned and scrolls with the rest of the row."
     },
     "footerDataAttributes": {
       "x-kit-unsupported": "DataTableDataAttributes has no expressible JSON fields.",

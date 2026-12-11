@@ -215,7 +215,7 @@ Usage fragment · Supply the application values shown below.
     },
     "modal": {
       "type": "boolean",
-      "description": "`true` (default): blocks the page with a backdrop and traps focus.\r\n`false`: a non-modal panel — the page stays usable, focus is not trapped,\r\nEscape inside the panel still closes it. Prefer `Peek` for record peeks\r\n(resize + cookie width + Enter expand).",
+      "description": "`true` (default): blocks the page with a backdrop and traps focus.\n`false`: a non-modal panel — the page stays usable, focus is not trapped,\nEscape inside the panel still closes it. Prefer `Peek` for record peeks\n(resize + cookie width + Enter expand).",
       "default": true
     },
     "isDismissable": {

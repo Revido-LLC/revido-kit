@@ -80,4 +80,8 @@ describe("findRestyle", () => {
     expect(findRestyle("Page", ["gap-1.5", "md:space-y-3"])).toBeNull();
     expect(findRestyle("Unknown", ["p-4"])).toEqual({ classes: ["p-4"], hints: [], notes: [] });
   });
+  it("suggests IconTile ring variant and ProgressRing size/tone props", () => {
+    expect(findRestyle("IconTile", ["ring-4"])?.hints).toEqual(['variant="ring"']);
+    expect(findRestyle("ProgressRing", ["size-12", "stroke-primary"])?.hints).toEqual(["the size prop", "the tone prop"]);
+  });
 });

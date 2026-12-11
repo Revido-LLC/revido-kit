@@ -15,7 +15,7 @@
     {
       "path": "components/checkbox.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\r\n\r\nimport { useState } from \"react\";\r\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\r\n\r\nexport default function NotificationChannels() {\r\n  const [channels, setChannels] = useState([\"email\"]);\r\n  return (\r\n    <div className=\"flex flex-col gap-3\">\r\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\r\n        description=\"You can change this later.\">\r\n        <Checkbox value=\"email\">Email</Checkbox>\r\n        <Checkbox value=\"slack\">Slack</Checkbox>\r\n        <Checkbox value=\"push\">Push</Checkbox>\r\n      </CheckboxGroup>\r\n      <output className=\"text-body text-foreground-secondary\">\r\n        Selected channels: {channels.join(\", \") || \"none\"}\r\n      </output>\r\n    </div>\r\n  );\r\n}"
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Checkbox, CheckboxGroup } from \"@revido/kit\";\n\nexport default function NotificationChannels() {\n  const [channels, setChannels] = useState([\"email\"]);\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}\n        description=\"You can change this later.\">\n        <Checkbox value=\"email\">Email</Checkbox>\n        <Checkbox value=\"slack\">Slack</Checkbox>\n        <Checkbox value=\"push\">Push</Checkbox>\n      </CheckboxGroup>\n      <output className=\"text-body text-foreground-secondary\">\n        Selected channels: {channels.join(\", \") || \"none\"}\n      </output>\n    </div>\n  );\n}"
     }
   ],
   "meta": {

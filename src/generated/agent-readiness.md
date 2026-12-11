@@ -46,8 +46,10 @@
 - **Checklist — composable:** No declared agent action or target adapter.
 - **ChecklistProgress — composable:** No declared agent action or target adapter.
 - **CitationMarker — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.
+- **CollapsibleCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element p is outside the Kit catalog.; Prop isExpanded is not a literal or binding.
 - **ColorPicker — composable:** No declared agent action or target adapter.
 - **ComboBox — composable:** No declared agent action or target adapter.
+- **ComboChart — documented:** No valid candidate tree: Prop data is not a literal or binding.; Prop series is not a literal or binding.
 - **Command — composable:** No declared agent action or target adapter.
 - **CommandDialog — composable:** No declared agent action or target adapter.
 - **CommandEmpty — composable:** No declared agent action or target adapter.
@@ -218,6 +220,7 @@
 - **SelectItem — composable:** No declared agent action or target adapter.
 - **SelectSection — composable:** No declared agent action or target adapter.
 - **Separator — composable:** No declared agent action or target adapter.
+- **SetupChecklist — composable:** No declared agent action or target adapter.
 - **Sheet — composable:** No declared agent action or target adapter.
 - **SheetBody — composable:** No declared agent action or target adapter.
 - **SheetClose — composable:** No declared agent action or target adapter.

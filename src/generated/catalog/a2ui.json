@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.24.1:manifest:1",
+  "catalogId": "urn:revido-kit:0.27.0:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",
@@ -3622,6 +3622,78 @@
       ],
       "description": "A numbered source button with a quoted HoverCard preview and an open action."
     },
+    "CollapsibleCard": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "Visible heading rendered in the card header."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "Optional supporting line rendered below the title."
+        },
+        "summary": {
+          "x-kit": "node",
+          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+        },
+        "defaultExpanded": {
+          "type": "boolean",
+          "description": "Initial uncontrolled expanded state.",
+          "default": true
+        },
+        "isExpanded": {
+          "type": "boolean",
+          "description": "Controlled expanded state; provide when the application owns disclosure state."
+        },
+        "persistenceKey": {
+          "type": "string",
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."
+        },
+        "expandLabel": {
+          "type": "string",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "default": "Show details"
+        },
+        "collapseLabel": {
+          "type": "string",
+          "description": "Accessible name of the toggle button while expanded.",
+          "default": "Hide details"
+        },
+        "titleSize": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "Heading size forwarded to `CardTitle`.",
+          "default": "default"
+        },
+        "divided": {
+          "type": "boolean",
+          "description": "Renders a hairline divider between header and content when expanded.",
+          "default": true
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title",
+        "children"
+      ],
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer."
+    },
     "ColorPicker": {
       "type": "object",
       "properties": {
@@ -4214,6 +4286,115 @@
         }
       },
       "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode."
+    },
+    "ComboChart": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Categories in axis order. Each holds one numeric value per series `id`."
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth."
+              },
+              "label": {
+                "type": "string",
+                "description": "Legend, tooltip, and accessible table column label."
+              },
+              "mark": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "line",
+                  "both"
+                ],
+                "description": "Visual representation for this series."
+              },
+              "tone": {
+                "type": "number",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "description": "Maps to `chart-{n}` color tokens. Defaults by series order (1–5)."
+              },
+              "dashed": {
+                "type": "boolean",
+                "description": "Draws a dashed stroke for line marks to improve colorblind legibility."
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis."
+        },
+        "valueFormat": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Formats axis ticks, tooltip values, and accessible table cells."
+        },
+        "deltaFormat": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Optional delta formatter shown beside each series value in the category tooltip."
+        },
+        "highlight": {
+          "type": "string",
+          "description": "Category label to emphasize. Defaults to none."
+        },
+        "interactiveLegend": {
+          "type": "boolean",
+          "description": "Allows clicking legend items to toggle series visibility (keeps at least one visible).",
+          "default": true
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "data",
+        "series"
+      ],
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips."
     },
     "Command": {
       "type": "object",
@@ -6365,7 +6546,7 @@
         "maxHeight": {
           "anyOf": [
             {
-              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+              "$ref": "#/definitions/shared1"
             },
             {
               "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
@@ -6374,7 +6555,7 @@
               "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
             },
             {
-              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+              "$ref": "#/definitions/shared2"
             },
             {
               "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
@@ -6389,13 +6570,48 @@
         "firstColumnWidth": {
           "anyOf": [
             {
-              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+              "$ref": "#/definitions/shared1"
             },
             {
-              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+              "$ref": "#/definitions/shared2"
             }
           ],
           "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned."
+        },
+        "columnWidths": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/shared1"
+              },
+              {
+                "$ref": "#/definitions/shared2"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "minWidth": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "maxWidth": {
+                    "$ref": "#/definitions/shared3"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare\nlength (\"10rem\") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is\ntruncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first\ncolumn. Columns not listed keep sizing to their content."
+        },
+        "hideSelectionSummary": {
+          "type": "boolean",
+          "description": "Hides the table's own \"n selected\" summary in the footer, for when a `BulkActionBar` (or other\nUI) already shows the count. Selection itself is unchanged.",
+          "default": false
         },
         "emptyState": {
           "x-kit": "node",
@@ -6481,6 +6697,24 @@
         "columns",
         "aria-label"
       ],
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+        },
+        "shared2": {
+          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+        },
+        "shared3": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/shared1"
+            },
+            {
+              "$ref": "#/definitions/shared2"
+            }
+          ]
+        }
+      },
       "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed."
     },
     "DatePicker": {
@@ -6775,6 +7009,28 @@
             "additionalProperties": false
           },
           "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns."
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            },
+            {
+              "type": "number",
+              "const": 3
+            },
+            {
+              "type": "string",
+              "const": "auto"
+            }
+          ],
+          "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
+          "default": "auto"
         },
         "className": {
           "type": "string",
@@ -14506,6 +14762,11 @@
           ],
           "description": "Optional count badge text."
         },
+        "divided": {
+          "type": "boolean",
+          "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+          "default": false
+        },
         "children": {
           "x-kit": "node"
         },
@@ -16184,6 +16445,15 @@
           "type": "boolean",
           "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
           "default": true
+        },
+        "emphasis": {
+          "type": "string",
+          "enum": [
+            "quiet",
+            "strong"
+          ],
+          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+          "default": "quiet"
         },
         "children": {
           "x-kit": "node"
@@ -23765,6 +24035,139 @@
       "x-kit-aria": true,
       "description": "A 1px legible rule between groups of content, horizontal or vertical."
     },
+    "SetupChecklist": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "Visible heading rendered in the collapsible card header."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "Optional supporting line rendered below the title."
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable identifier for the step."
+              },
+              "title": {
+                "type": "string",
+                "description": "Short title describing the step."
+              },
+              "description": {
+                "type": "string",
+                "description": "Optional supporting explanation rendered below the step title."
+              },
+              "done": {
+                "type": "boolean",
+                "description": "Whether the step is complete."
+              },
+              "actionLabel": {
+                "type": "string",
+                "description": "Action button label rendered when the step is incomplete."
+              },
+              "href": {
+                "type": "string",
+                "description": "Destination URL for the step action button."
+              },
+              "pendingLabel": {
+                "type": "string",
+                "description": "Quiet label shown before pending item chips."
+              },
+              "pending": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Stable identifier for the pending item."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Visible label shown inside the chip."
+                    },
+                    "href": {
+                      "type": "string",
+                      "description": "Destination URL to resolve this item."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "href"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Unresolved items rendered as linked chips while the step is incomplete."
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "done"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Ordered setup steps rendered inside the card body."
+        },
+        "maxPending": {
+          "type": "number",
+          "description": "Maximum number of pending item chips shown before collapsing into a \"+N more\" badge.",
+          "default": 3
+        },
+        "doneLabel": {
+          "type": "string",
+          "description": "Badge label shown for completed steps.",
+          "default": "Done"
+        },
+        "defaultExpanded": {
+          "type": "boolean",
+          "description": "Initial uncontrolled expanded state.",
+          "default": true
+        },
+        "isExpanded": {
+          "type": "boolean",
+          "description": "Controlled expanded state; provide when the application owns disclosure state."
+        },
+        "persistenceKey": {
+          "type": "string",
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."
+        },
+        "expandLabel": {
+          "type": "string",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "default": "Show details"
+        },
+        "collapseLabel": {
+          "type": "string",
+          "description": "Accessible name of the toggle button while expanded.",
+          "default": "Hide details"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title",
+        "steps"
+      ],
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips."
+    },
     "Sheet": {
       "type": "object",
       "properties": {
@@ -25871,6 +26274,16 @@
     "TableCell": {
       "type": "object",
       "properties": {
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ],
+          "description": "Horizontal alignment of the cell. `\"end\"` right-aligns (in reading direction) with tabular numbers, for numeric columns.",
+          "default": "start"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -25907,6 +26320,16 @@
     "TableHead": {
       "type": "object",
       "properties": {
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ],
+          "description": "Horizontal alignment of the header text. Use `\"end\"` above a numeric column.",
+          "default": "start"
+        },
         "children": {
           "x-kit": "node"
         },

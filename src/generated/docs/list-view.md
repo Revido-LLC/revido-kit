@@ -88,6 +88,20 @@ Usage fragment · Supply the application values shown below.
 </Card>
 ```
 
+### Divided groups in a card
+
+`ListRowGroup divided` insets the heading like the divided rows and the card header.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card>
+  <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+  <ListRowGroup divided label="Needs attention" count={1} />
+  <ListView aria-label="Needs attention" divided>…</ListView>
+</Card>
+```
+
 ### Icon beside first line
 
 A two-line row keeps its leading icon beside the title.

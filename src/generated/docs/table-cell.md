@@ -23,6 +23,7 @@
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `align` | `TableAlign` | `"start"` | Horizontal alignment of the cell. `"end"` right-aligns (in reading direction) with tabular numbers, for numeric columns. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -30,14 +31,15 @@ See [Table](/design/components/table.md) for the complete composition.
 
 ## Examples
 
-### Simple table
+### Numeric columns
 
 Shows TableCell in the Table pattern. Use it when composing that part of Table.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>
+<TableHead align="end">Total</TableHead>
+<TableCell align="end">12,50</TableCell>
 ```
 
 ## Tokens
@@ -66,6 +68,16 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "align": {
+      "type": "string",
+      "enum": [
+        "start",
+        "end",
+        "center"
+      ],
+      "description": "Horizontal alignment of the cell. `\"end\"` right-aligns (in reading direction) with tabular numbers, for numeric columns.",
+      "default": "start"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -84,7 +96,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `table-cell/numeric-columns#12-50` — Right-align numeric columns with align="end" on both the heading and the cells; digits use tabular figures so they line up.
 - `table-cell/simple-table` — Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
+- `table-cell/numeric-columns` — Right-align numeric columns with align="end" on both the heading and the cells; digits use tabular figures so they line up.
 
 ## Unsupported props
 

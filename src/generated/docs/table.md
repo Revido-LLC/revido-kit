@@ -30,6 +30,17 @@ Plain semantic table using the same header and row surfaces as DataTable.
 
 ## Examples
 
+### Numeric columns
+
+Right-align numeric columns with align="end" on both the heading and the cells; digits use tabular figures so they line up.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TableHead align="end">Total</TableHead>
+<TableCell align="end">12,50</TableCell>
+```
+
 ### Simple table
 
 Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
@@ -85,6 +96,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `table/simple-table` — Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
+- `table/numeric-columns` — Right-align numeric columns with align="end" on both the heading and the cells; digits use tabular figures so they line up.
 
 ## Unsupported props
 

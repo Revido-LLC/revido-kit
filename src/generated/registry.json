@@ -5967,6 +5967,181 @@
       ]
     },
     {
+      "slug": "collapsible-card",
+      "component": "CollapsibleCard",
+      "category": "layout",
+      "status": "beta",
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+      "docs": "A Card whose body can be expanded or collapsed from a trailing header chevron.\nWhen collapsed, the body unmounts so hidden controls are removed from the tab order.",
+      "whenToUse": [
+        "Dashboard or detail sections that start open but can be tucked away to reduce vertical scroll.",
+        "Secondary settings or checklists where a header summary badge communicates status while collapsed."
+      ],
+      "whenNotToUse": [
+        "Inline text disclosure without a card surface — use Disclosure.",
+        "Contextual alerts or requirement banners — use Callout with collapsible."
+      ],
+      "keyboard": [
+        "Tab — focus the header toggle button (and body controls when expanded)",
+        "Enter / Space — expand or collapse the card body"
+      ],
+      "tokens": [
+        "card",
+        "card-foreground",
+        "border",
+        "border-subtle",
+        "foreground-tertiary",
+        "radius-card"
+      ],
+      "related": [
+        "Card",
+        "Disclosure",
+        "Callout"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Monthly breakdown"
+        },
+        "titleSize": {
+          "type": "select",
+          "options": [
+            "default",
+            "large"
+          ],
+          "default": "default"
+        },
+        "divided": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/card/collapsible-card.examples.tsx",
+      "examples": [
+        {
+          "name": "With summary badge",
+          "description": "Places a concise status chip beside the trailing chevron so key context stays visible when collapsed.",
+          "code": "<CollapsibleCard\n  title=\"QA readiness\"\n  description=\"Release 2.4\"\n  summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n>\n  <p>One acceptance check remains before handoff.</p>\n</CollapsibleCard>"
+        },
+        {
+          "name": "Collapsed by default",
+          "description": "Starts collapsed with defaultExpanded={false} for secondary details.",
+          "code": "<CollapsibleCard title=\"Audit history\" description=\"12 events recorded\" defaultExpanded={false}>\n  <p>Approved by Ana Silva on Oct 14.</p>\n</CollapsibleCard>"
+        },
+        {
+          "name": "Controlled",
+          "description": "Owns expansion externally via isExpanded and onExpandedChange.",
+          "code": "<CollapsibleCard\n  title=\"Controlled section\"\n  isExpanded={expanded}\n  onExpandedChange={setExpanded}\n>\n  <p>Parent controls and the header chevron stay in sync.</p>\n</CollapsibleCard>"
+        },
+        {
+          "name": "Literal anatomy",
+          "description": "Static component anatomy; bind onExpandedChange in the consuming app.",
+          "code": "<CollapsibleCard title=\"Summary\" description=\"Static preview\">\n  <p>Ready for review.</p>\n</CollapsibleCard>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Visible heading rendered in the card header.",
+          "source": "kit"
+        },
+        {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the toggle button while expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Initial uncontrolled expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting line rendered below the title.",
+          "source": "kit"
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Renders a hairline divider between header and content when expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled expanded state; provide when the application owns disclosure state.",
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "description": "Called when the user toggles the card's expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`.",
+          "source": "kit"
+        },
+        {
+          "name": "summary",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron.",
+          "source": "kit"
+        },
+        {
+          "name": "titleSize",
+          "type": "\"default\" | \"large\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Heading size forwarded to `CardTitle`.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "color-picker",
       "component": "ColorPicker",
       "category": "forms",
@@ -6384,6 +6559,150 @@
           "default": "'native'",
           "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "combo-chart",
+      "component": "ComboChart",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.",
+      "docs": "Multi-series combination chart supporting positive/negative bars and overlaid lines\non a shared Y-axis with an emphasized zero baseline, interactive legend, and shared\ncategory tooltips.",
+      "whenToUse": [
+        "Compare volume bars against a trend or target line on a shared scale.",
+        "Visualize financial series that can cross below zero (such as net cash flow or profit/loss)."
+      ],
+      "whenNotToUse": [
+        "A single non-negative bar series — use BarChart.",
+        "Side-by-side non-negative bar comparisons without lines — use GroupedBarChart.",
+        "Parts of one whole — use StackedBarChart."
+      ],
+      "keyboard": [
+        "Tab — focus legend toggles and each category column target",
+        "Enter / Space — toggle a legend series or activate onCategoryPress",
+        "Escape — dismiss the active category tooltip"
+      ],
+      "tokens": [
+        "chart-1",
+        "chart-2",
+        "chart-3",
+        "border-subtle",
+        "border-strong",
+        "foreground-tertiary",
+        "ring"
+      ],
+      "related": [
+        "BarChart",
+        "GroupedBarChart",
+        "StackedBarChart",
+        "Tooltip"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "highlight": {
+          "type": "select",
+          "options": [
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+          ],
+          "default": "Oct"
+        },
+        "interactiveLegend": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/combo-chart/combo-chart.examples.tsx",
+      "examples": [
+        {
+          "name": "Positive and negative values",
+          "description": "Draws positive bars upward and negative bars downward from an emphasized zero baseline, overlaid with a dashed target line.",
+          "code": "<ComboChart\n  data={months}\n  series={[\n    { id: \"revenue\", label: \"Revenue\", mark: \"bar\", tone: 1 },\n    { id: \"net\", label: \"Net cash flow\", mark: \"both\", tone: 2 },\n    { id: \"target\", label: \"Target\", mark: \"line\", tone: 3, dashed: true },\n  ]}\n  valueFormat={money}\n  highlight=\"Oct\"\n/>"
+        },
+        {
+          "name": "With period deltas",
+          "description": "Formats month-over-month changes inside the shared category tooltip via deltaFormat.",
+          "code": "<ComboChart\n  data={months}\n  series={series}\n  valueFormat={money}\n  deltaFormat={(current, previous) =>\n    previous ? `${Math.round(((current - previous) / Math.abs(previous)) * 100)}%` : null\n  }\n/>"
+        },
+        {
+          "name": "No measurements",
+          "description": "Displays an empty state when all values are zero.",
+          "code": "<ComboChart data={[{ label: \"Jul\", values: { revenue: 0, net: 0 } }]} series={series} />"
+        },
+        {
+          "name": "Literal anatomy",
+          "description": "Static component anatomy; bind onCategoryPress in the consuming app.",
+          "code": "<ComboChart aria-label=\"Revenue and target by month\" data={months} series={series} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly ComboChartCategory[]",
+          "required": true,
+          "description": "Categories in axis order. Each holds one numeric value per series `id`.",
+          "source": "kit"
+        },
+        {
+          "name": "series",
+          "type": "readonly ComboChartSeries[]",
+          "required": true,
+          "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis.",
+          "source": "kit"
+        },
+        {
+          "name": "deltaFormat",
+          "type": "((current: number, previous: number, seriesId: string) => string)",
+          "required": false,
+          "description": "Optional delta formatter shown beside each series value in the category tooltip.",
+          "source": "kit"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false,
+          "description": "Category label to emphasize. Defaults to none.",
+          "source": "kit"
+        },
+        {
+          "name": "interactiveLegend",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Allows clicking legend items to toggle series visibility (keeps at least one visible).",
+          "source": "kit"
+        },
+        {
+          "name": "onCategoryPress",
+          "type": "((label: string) => void)",
+          "required": false,
+          "description": "Fired when a category column is activated.",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Formats axis ticks, tooltip values, and accessible table cells.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
         }
       ]
     },
@@ -9176,6 +9495,11 @@
           "code": "<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
+          "name": "Column widths and external selection count",
+          "description": "`columnWidths` keeps columns steady between pages (text past the cap truncates); `hideSelectionSummary` drops the footer's \"n selected\" when a BulkActionBar already shows the count.",
+          "code": "<DataTable aria-label=\"Orders\" data={orders} columns={columns} selectable pageSize={25}\n  columnWidths={{ reference: \"10rem\", customer: { minWidth: \"8rem\", maxWidth: \"16rem\" } }}\n  hideSelectionSummary />\n<BulkActionBar count={count} onClear={clear} actions={…} />"
+        },
+        {
           "name": "Sticky totals, row presses and loading",
           "description": "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
           "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} maxHeight=\"20rem\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
@@ -9229,6 +9553,13 @@
           "source": "kit"
         },
         {
+          "name": "columnWidths",
+          "type": "Readonly<Partial<Record<string, DataTableColumnWidth>>>",
+          "required": false,
+          "description": "Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare\nlength (\"10rem\") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is\ntruncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first\ncolumn. Columns not listed keep sizing to their content.",
+          "source": "kit"
+        },
+        {
           "name": "density",
           "type": "\"compact\" | \"comfortable\"",
           "required": false,
@@ -9277,6 +9608,14 @@
           "required": false,
           "default": "false",
           "description": "Omit the built-in footer when the application owns a separate Pagination.",
+          "source": "kit"
+        },
+        {
+          "name": "hideSelectionSummary",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Hides the table's own \"n selected\" summary in the footer, for when a `BulkActionBar` (or other\nUI) already shows the count. Selection itself is unchanged.",
           "source": "kit"
         },
         {
@@ -10009,7 +10348,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.",
-      "docs": "Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.\nOne column when its container is narrow, two columns from the container's `md` width, so it fits a card in a\nsidebar layout as well as a full page. Long values wrap instead of overflowing. Empty details show an em dash\nthat screen readers announce as \"None\".\n\nUse it inside `CardContent` for connection status, account details and similar facts. Not for editing (use\n`PropertyGrid` with property controls in a record drawer), not for dashboard numbers (use `StatGroup` or\n`StatCard`), and not for tabular data (use `DataTable`).",
+      "docs": "Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.\r\nOne column when its container is narrow, two columns from the container's `md` width, so it fits a card in a\r\nsidebar layout as well as a full page. Pass `columns` to ask for two columns in a narrower container or three in a wide one. Long values wrap instead of overflowing. Empty details show an em dash\r\nthat screen readers announce as \"None\".\r\n\r\nUse it inside `CardContent` for connection status, account details and similar facts. Not for editing (use\r\n`PropertyGrid` with property controls in a record drawer), not for dashboard numbers (use `StatGroup` or\r\n`StatCard`), and not for tabular data (use `DataTable`).",
       "whenToUse": [
         "Facts on a settings or summary card: connection status, account details, billing contacts.",
         "Short read-only pairs where the value may be a Badge, a Link or plain text."
@@ -10057,6 +10396,11 @@
           "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"rodrig@revido.io\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
         },
         {
+          "name": "Columns in a narrow container",
+          "description": "columns={2} gives two columns from a 20rem container (a half-width drawer column); columns={3} adds a third from 36rem.",
+          "code": "<DescriptionList columns={2} items={items} />"
+        },
+        {
           "name": "Long and empty values",
           "description": "A value that cannot break at a space wraps inside its column instead of widening the list. Missing values show a dash and are read as None.",
           "code": "<DescriptionList\n  items={[\n    { term: \"Callback URL\", details: callbackUrl },\n    { term: \"Billing contact\", details: null },\n    { term: \"Open invoices\", details: 0 },\n  ]}\n/>"
@@ -10068,6 +10412,14 @@
           "type": "readonly DescriptionListItem[]",
           "required": true,
           "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns.",
+          "source": "kit"
+        },
+        {
+          "name": "columns",
+          "type": "DescriptionListColumns",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
           "source": "kit"
         },
         {
@@ -16819,7 +17171,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "Visual group heading above a block of `ListRow`s.",
-      "docs": "Visual group heading above a block of `ListRow`s. Not a RAC section —\nplace it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).",
+      "docs": "Visual group heading above a block of `ListRow`s. Pass `divided` when the list below is a\n`divided` `ListView` in a `Card`, so the heading lines up with the rows. Not a RAC section —\nplace it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).",
       "whenToUse": [
         "Use ListRowGroup when composing ListView.",
         "Issue / task / lead lists with inline status and assignee.",
@@ -16861,9 +17213,9 @@
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
-          "name": "Grouped",
+          "name": "Divided groups in a card",
           "description": "Shows ListRowGroup in the ListView pattern. Use it when composing that part of ListView.",
-          "code": "<ListRowGroup label=\"In progress\" count={3} />\n<ListView aria-label=\"In progress\" items={inProgress}>…</ListView>"
+          "code": "<Card>\n  <CardHeader><CardTitle size=\"large\"><h2>Shipments</h2></CardTitle></CardHeader>\n  <ListRowGroup divided label=\"Needs attention\" count={1} />\n  <ListView aria-label=\"Needs attention\" divided>…</ListView>\n</Card>"
         }
       ],
       "props": [
@@ -16879,6 +17231,14 @@
           "type": "number | string",
           "required": false,
           "description": "Optional count badge text.",
+          "source": "kit"
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
           "source": "kit"
         },
         {
@@ -16949,6 +17309,11 @@
           "name": "Divided in a card",
           "description": "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
           "code": "<Card>\n  <CardHeader>\n    <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n    <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n  </CardHeader>\n  <ListView aria-label=\"Recent shipments\" divided>\n    <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n  </ListView>\n</Card>"
+        },
+        {
+          "name": "Divided groups in a card",
+          "description": "`ListRowGroup divided` insets the heading like the divided rows and the card header.",
+          "code": "<Card>\n  <CardHeader><CardTitle size=\"large\"><h2>Shipments</h2></CardTitle></CardHeader>\n  <ListRowGroup divided label=\"Needs attention\" count={1} />\n  <ListView aria-label=\"Needs attention\" divided>…</ListView>\n</Card>"
         },
         {
           "name": "Icon beside first line",
@@ -19636,7 +20001,8 @@
       "description": "Compact regional icon-and-text notice with an optional action for record rails.",
       "docs": "A quiet icon-and-text notice for a record rail or inline exception, with an\noptional action. Text wraps at narrow widths instead of clipping.\nUse Callout for supporting detail or disclosure, Toast for transient feedback.",
       "whenToUse": [
-        "Short persistent exceptions or context next to the affected record."
+        "Short persistent exceptions or context next to the affected record.",
+        "One page-level notice that asks for an action (emphasis=\"strong\")."
       ],
       "whenNotToUse": [
         "Supporting paragraphs or disclosure — use Callout.",
@@ -19676,6 +20042,11 @@
           "name": "Review action",
           "description": "Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.",
           "code": "<Notice tone=\"warning\" action={{ label: \"Review\", onPress: openReview }}>Review discrepancy</Notice>"
+        },
+        {
+          "name": "Strong, page-level",
+          "description": "Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.",
+          "code": "<Notice emphasis=\"strong\" tone=\"warning\" action={{ label: \"Go to Billing\", href: \"/billing\" }}>Not linked to Xero: invoices from Xero cannot show this Client yet.</Notice>"
         }
       ],
       "props": [
@@ -19692,6 +20063,14 @@
           "required": false,
           "default": "\"surface\"",
           "description": "Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable.",
+          "source": "kit"
+        },
+        {
+          "name": "emphasis",
+          "type": "\"quiet\" | \"strong\"",
+          "required": false,
+          "default": "\"quiet\"",
+          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
           "source": "kit"
         },
         {
@@ -26217,7 +26596,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
-      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\nwith a breadcrumb or record ID it occupies a separate row above the content.\nBelow 44rem the main column precedes the rail. Wider containers align their\ntops and scroll independently; propertyBar belongs inside the main column.\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
+      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\r\nwith a breadcrumb or record ID it occupies a separate row above the content.\r\nBelow 44rem the main column precedes the rail. Wider containers align their\r\ntops and scroll independently; propertyBar belongs inside the main column.\r\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\r\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
       "whenToUse": [
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
@@ -29093,6 +29472,177 @@
           "required": false,
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "setup-checklist",
+      "component": "SetupChecklist",
+      "category": "feedback",
+      "status": "beta",
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.",
+      "docs": "Reusable onboarding or setup checklist card built on CollapsibleCard and ChecklistProgress.\nHighlights the first incomplete step with a primary action button and surfaces optional\nlinked pending-item chips under incomplete steps.",
+      "whenToUse": [
+        "Module or workspace onboarding where users complete a short ordered sequence of setup tasks.",
+        "Operational readiness cards that surface specific unlinked records as clickable chips under an incomplete step."
+      ],
+      "whenNotToUse": [
+        "Inline warning banners with requirement checks inside a drawer — use Callout with Checklist.",
+        "Editable user-owned task lists — use Checkbox or WorkItemList."
+      ],
+      "keyboard": [
+        "Tab — move between the collapse chevron, pending item links, and step action buttons",
+        "Enter / Space — collapse or expand the checklist, or trigger a step action"
+      ],
+      "tokens": [
+        "card",
+        "border",
+        "border-subtle",
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "success",
+        "primary"
+      ],
+      "related": [
+        "CollapsibleCard",
+        "Checklist",
+        "ChecklistProgress",
+        "Callout"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Billing setup"
+        },
+        "maxPending": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        "doneLabel": {
+          "type": "text",
+          "default": "Done"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/setup-checklist/setup-checklist.examples.tsx",
+      "examples": [
+        {
+          "name": "Onboarding checklist with pending chips",
+          "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  description=\"Complete these steps to activate automated invoicing.\"\n  steps={[\n    { id: \"bank\", title: \"Connect bank feed\", done: true },\n    {\n      id: \"clients\",\n      title: \"Link client accounts\",\n      description: \"Map active workspaces to invoicing contacts.\",\n      done: false,\n      actionLabel: \"Review clients\",\n      href: \"/clients\",\n      pendingLabel: \"Still to link\",\n      pending: [\n        { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n        { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n        { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n        { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n      ],\n    },\n    { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n  ]}\n/>"
+        },
+        {
+          "name": "Interactive completion",
+          "description": "Updates step completion via onAction and advances primary emphasis to the next incomplete step.",
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  steps={steps}\n/>"
+        },
+        {
+          "name": "Collapsed by default",
+          "description": "Starts collapsed while keeping ChecklistProgress visible in the card header.",
+          "code": "<SetupChecklist\n  title=\"Workspace readiness\"\n  description=\"All core integrations configured.\"\n  defaultExpanded={false}\n  steps={[\n    { id: \"sso\", title: \"Enable SSO\", done: true },\n    { id: \"domain\", title: \"Verify sending domain\", done: true },\n  ]}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "type": "readonly SetupChecklistStep[]",
+          "required": true,
+          "description": "Ordered setup steps rendered inside the card body.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Visible heading rendered in the collapsible card header.",
+          "source": "kit"
+        },
+        {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the toggle button while expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Initial uncontrolled expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting line rendered below the title.",
+          "source": "kit"
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Done\"",
+          "description": "Badge label shown for completed steps.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the toggle button while collapsed.",
+          "source": "kit"
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled expanded state; provide when the application owns disclosure state.",
+          "source": "kit"
+        },
+        {
+          "name": "maxPending",
+          "type": "number",
+          "required": false,
+          "default": "3",
+          "description": "Maximum number of pending item chips shown before collapsing into a \"+N more\" badge.",
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "description": "Called when the user toggles the checklist's expanded state.",
+          "source": "kit"
+        },
+        {
+          "name": "persistenceKey",
+          "type": "string",
+          "required": false,
+          "description": "Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
         }
       ]
     },
@@ -32549,7 +33099,7 @@
       "category": "navigation",
       "status": "beta",
       "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
-      "docs": "Where a person is in a multi-step form (wizard): numbered steps in one\nhorizontal row — done (check), current (highlighted, `aria-current=\"step\"`)\nand next — joined by a connector. In a narrow container (below 32rem, e.g. a\nphone or a dialog) only the current step keeps its visible label, with a\n\"Step 2 of 4\" caption; the others stay named for screen readers.\n`onStepPress` lets done steps navigate back.\n\nUse above the body of a wizard page or dialog. Not for an agent's live work\nlog (use `WorkSteps`), an ordered value control (use `TierStepper`), the\npage's location (use `Breadcrumbs`) or sibling views (use `Tabs`).",
+      "docs": "Where a person is in a multi-step form (wizard): numbered steps in one\nhorizontal row — done (check), current (highlighted, `aria-current=\"step\"`)\nand next — joined by a connector. In a narrow container (below 32rem, e.g. a\nphone or a dialog) only the current step keeps its visible label, with a\n\"Step 2 of 4\" caption; the others stay named for screen readers. The current label is never\ntruncated there: its step takes the room it needs and the others shrink to numbers.\n`onStepPress` lets done steps navigate back.\n\nUse above the body of a wizard page or dialog. Not for an agent's live work\nlog (use `WorkSteps`), an ordered value control (use `TierStepper`), the\npage's location (use `Breadcrumbs`) or sibling views (use `Tabs`).",
       "whenToUse": [
         "Multi-step forms and wizards (book a shipment, onboarding), above the step's body."
       ],
@@ -32607,6 +33157,11 @@
           "name": "Narrow container",
           "description": "Below 32rem only the current step keeps its label, with a Step 2 of 4 caption.",
           "code": "<Steps steps={steps} currentStep=\"parcels\" />"
+        },
+        {
+          "name": "Narrow, long current label",
+          "description": "The current label shows in full at phone width; the other steps shrink to numbers.",
+          "code": "<Steps steps={steps} currentStep=\"addresses\" />"
         }
       ],
       "props": [
@@ -33147,6 +33702,11 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
+          "name": "Numeric columns",
+          "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
+        },
+        {
           "name": "Simple table",
           "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
           "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
@@ -33258,12 +33818,20 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "Numeric columns",
           "description": "Shows TableCell in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
         }
       ],
       "props": [
+        {
+          "name": "align",
+          "type": "TableAlign",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Horizontal alignment of the cell. `\"end\"` right-aligns (in reading direction) with tabular numbers, for numeric columns.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -33370,12 +33938,20 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "Numeric columns",
           "description": "Shows TableHead in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
         }
       ],
       "props": [
+        {
+          "name": "align",
+          "type": "TableAlign",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Horizontal alignment of the header text. Use `\"end\"` above a numeric column.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",

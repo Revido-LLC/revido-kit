@@ -1,1 +1,1 @@
-export { DescriptionList, type DescriptionListItem, type DescriptionListProps } from "./description-list";
+export { DescriptionList, type DescriptionListColumns, type DescriptionListItem, type DescriptionListProps } from "./description-list";

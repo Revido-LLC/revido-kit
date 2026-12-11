@@ -11,3 +11,4 @@ export {
   type CardProps,
   type CardHeaderProps,
 } from "./card";
+export { CollapsibleCard, type CollapsibleCardProps } from "./collapsible-card";

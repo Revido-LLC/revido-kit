@@ -270,6 +270,12 @@
         "description": "A numbered source button with a quoted HoverCard preview and an open action."
       },
       {
+        "name": "collapsible-card",
+        "type": "registry:ui",
+        "title": "CollapsibleCard",
+        "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer."
+      },
+      {
         "name": "color-picker",
         "type": "registry:ui",
         "title": "ColorPicker",
@@ -280,6 +286,12 @@
         "type": "registry:ui",
         "title": "ComboBox",
         "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode."
+      },
+      {
+        "name": "combo-chart",
+        "type": "registry:ui",
+        "title": "ComboChart",
+        "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips."
       },
       {
         "name": "command",
@@ -1300,6 +1312,12 @@
         "type": "registry:ui",
         "title": "Separator",
         "description": "A 1px legible rule between groups of content, horizontal or vertical."
+      },
+      {
+        "name": "setup-checklist",
+        "type": "registry:ui",
+        "title": "SetupChecklist",
+        "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips."
       },
       {
         "name": "sheet",
@@ -2924,6 +2942,34 @@
         "import": "import { CitationMarker } from \"@revido/kit\";"
       }
     },
+    "collapsible-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible-card",
+      "type": "registry:ui",
+      "title": "CollapsibleCard",
+      "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "card",
+        "disclosure",
+        "callout"
+      ],
+      "files": [
+        {
+          "path": "components/collapsible-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/collapsible-card\nimport { CollapsibleCard, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CollapsibleCard\n      title=\"QA readiness\"\n      description=\"Release 2.4\"\n      summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n    >\n      <p>One acceptance check remains before handoff.</p>\n    </CollapsibleCard>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/collapsible-card",
+        "import": "import { CollapsibleCard } from \"@revido/kit\";"
+      }
+    },
     "color-picker": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "color-picker",
@@ -2977,6 +3023,35 @@
         "status": "stable",
         "docs": "/design/components/combo-box",
         "import": "import { ComboBox } from \"@revido/kit\";"
+      }
+    },
+    "combo-chart": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combo-chart",
+      "type": "registry:ui",
+      "title": "ComboChart",
+      "description": "Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "bar-chart",
+        "grouped-bar-chart",
+        "stacked-bar-chart",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/combo-chart.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/combo-chart\nimport { ComboChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboChart\n      data={months}\n      series={[\n        { id: \"revenue\", label: \"Revenue\", mark: \"bar\", tone: 1 },\n        { id: \"net\", label: \"Net cash flow\", mark: \"both\", tone: 2 },\n        { id: \"target\", label: \"Target\", mark: \"line\", tone: 3, dashed: true },\n      ]}\n      valueFormat={money}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/combo-chart",
+        "import": "import { ComboChart } from \"@revido/kit\";"
       }
     },
     "command": {
@@ -5299,7 +5374,7 @@
         {
           "path": "components/list-row-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowGroup label=\"In progress\" count={3} />\n    <ListView aria-label=\"In progress\" items={inProgress}>…</ListView>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, Card, CardHeader, CardTitle, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader><CardTitle size=\"large\"><h2>Shipments</h2></CardTitle></CardHeader>\n      <ListRowGroup divided label=\"Needs attention\" count={1} />\n      <ListView aria-label=\"Needs attention\" divided>…</ListView>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7852,6 +7927,35 @@
         "import": "import { Separator } from \"@revido/kit\";"
       }
     },
+    "setup-checklist": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "setup-checklist",
+      "type": "registry:ui",
+      "title": "SetupChecklist",
+      "description": "Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "collapsible-card",
+        "checklist",
+        "checklist-progress",
+        "callout"
+      ],
+      "files": [
+        {
+          "path": "components/setup-checklist.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/setup-checklist\nimport { SetupChecklist } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SetupChecklist\n      title=\"Billing setup\"\n      description=\"Complete these steps to activate automated invoicing.\"\n      steps={[\n        { id: \"bank\", title: \"Connect bank feed\", done: true },\n        {\n          id: \"clients\",\n          title: \"Link client accounts\",\n          description: \"Map active workspaces to invoicing contacts.\",\n          done: false,\n          actionLabel: \"Review clients\",\n          href: \"/clients\",\n          pendingLabel: \"Still to link\",\n          pending: [\n            { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n            { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n            { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n            { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n          ],\n        },\n        { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n      ]}\n    />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "beta",
+        "docs": "/design/components/setup-checklist",
+        "import": "import { SetupChecklist } from \"@revido/kit\";"
+      }
+    },
     "sheet": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sheet",
@@ -8871,7 +8975,7 @@
         {
           "path": "components/table.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table\nimport { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table\nimport { Table, TableHead, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TableHead align=\"end\">Total</TableHead>\n    <TableCell align=\"end\">12,50</TableCell>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8925,7 +9029,7 @@
         {
           "path": "components/table-cell.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table-cell\nimport { TableCell, Table, TableHeader, TableRow, TableHead, TableBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table-cell\nimport { TableCell, TableHead } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TableHead align=\"end\">Total</TableHead>\n    <TableCell align=\"end\">12,50</TableCell>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8979,7 +9083,7 @@
         {
           "path": "components/table-head.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table-head\nimport { TableHead, Table, TableHeader, TableRow, TableBody, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table-head\nimport { TableHead, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TableHead align=\"end\">Total</TableHead>\n    <TableCell align=\"end\">12,50</TableCell>\n  );\n}\n"
         }
       ],
       "meta": {

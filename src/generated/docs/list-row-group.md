@@ -7,7 +7,8 @@
 - Import: `import { ListRowGroup } from "@revido/kit";`
 - Live docs: /design/components/list-row-group
 
-Visual group heading above a block of `ListRow`s. Not a RAC section —
+Visual group heading above a block of `ListRow`s. Pass `divided` when the list below is a
+`divided` `ListView` in a `Card`, so the heading lines up with the rows. Not a RAC section —
 place it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).
 
 ## When to use
@@ -33,6 +34,7 @@ place it above a `ListView`, one `ListView` per group (each group reorders on it
 |---|---|---|---|
 | `label` (required) | `ReactNode` |  | Group heading (e.g. status name). |
 | `count` | `number \| string` |  | Optional count badge text. |
+| `divided` | `boolean` | `false` | Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows (and the `CardHeader`) instead of the 8px of a free-standing list. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -40,15 +42,18 @@ See [ListView](/design/components/list-view.md) for the complete composition.
 
 ## Examples
 
-### Grouped
+### Divided groups in a card
 
 Shows ListRowGroup in the ListView pattern. Use it when composing that part of ListView.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListRowGroup label="In progress" count={3} />
-<ListView aria-label="In progress" items={inProgress}>…</ListView>
+<Card>
+  <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+  <ListRowGroup divided label="Needs attention" count={1} />
+  <ListView aria-label="Needs attention" divided>…</ListView>
+</Card>
 ```
 
 ## Tokens
@@ -96,6 +101,11 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "Optional count badge text."
+    },
+    "divided": {
+      "type": "boolean",
+      "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+      "default": false
     },
     "children": {
       "x-kit": "node"

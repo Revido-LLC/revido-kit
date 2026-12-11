@@ -10,6 +10,16 @@ import { DescriptionList } from "./description-list";
 afterEach(cleanup);
 
 describe("DescriptionList", () => {
+  it("chooses columns from the container with the columns prop, auto by default", () => {
+    const items = [{ term: "A", details: "a" }];
+    const cls = (columns?: 1 | 2 | 3 | "auto") => render(<DescriptionList items={items} columns={columns} />).container.querySelector("dl")!.className;
+    expect(cls()).toContain("@md/description-list:grid-cols-2");
+    expect(cls("auto")).toContain("@md/description-list:grid-cols-2");
+    expect(cls(1)).not.toContain("grid-cols-2");
+    expect(cls(2)).toContain("@xs/description-list:grid-cols-2");
+    expect(cls(3)).toContain("@xl/description-list:grid-cols-3");
+  });
+
   it("renders each term and its details as a semantic definition list", () => {
     const { container } = render(<DescriptionList items={[{ term: "Organisation", details: "Revido" }, { term: "Status", details: <Badge tone="success">Connected</Badge> }]} />);
     const list = container.querySelector("dl")!;

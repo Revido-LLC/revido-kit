@@ -15,5 +15,6 @@ export const { meta, examples } = defineExamples({
   tokens: ["background", "background-sunken", "background-hover", "background-selected"],
   related: ["DataTable", "DataGrid"],
   preview: sample,
-}, [{ name: "Simple table",
+}, [{ name: "Numeric columns",
+description: "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.", render: () => <Table><TableHeader><TableRow><TableHead>Item</TableHead><TableHead align="end">Qty</TableHead><TableHead align="end">Total</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Parcel</TableCell><TableCell align="end">2</TableCell><TableCell align="end">12,50</TableCell></TableRow></TableBody></Table>, code: '<TableHead align="end">Total</TableHead>\n<TableCell align="end">12,50</TableCell>' }, { name: "Simple table",
 description: "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.", render: sample, code: '<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>' }]);

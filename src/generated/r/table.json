@@ -15,7 +15,7 @@
     {
       "path": "components/table.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table\nimport { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table\nimport { Table, TableHead, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TableHead align=\"end\">Total</TableHead>\n    <TableCell align=\"end\">12,50</TableCell>\n  );\n}\n"
     }
   ],
   "meta": {

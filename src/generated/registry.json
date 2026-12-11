@@ -9894,7 +9894,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.",
-      "docs": "Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.\nOne column when its container is narrow, two columns from the container's `md` width, so it fits a card in a\nsidebar layout as well as a full page. Long values wrap instead of overflowing. Empty details show an em dash\nthat screen readers announce as \"None\".\n\nUse it inside `CardContent` for connection status, account details and similar facts. Not for editing (use\n`PropertyGrid` with property controls in a record drawer), not for dashboard numbers (use `StatGroup` or\n`StatCard`), and not for tabular data (use `DataTable`).",
+      "docs": "Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.\r\nOne column when its container is narrow, two columns from the container's `md` width, so it fits a card in a\r\nsidebar layout as well as a full page. Pass `columns` to ask for two columns in a narrower container or three in a wide one. Long values wrap instead of overflowing. Empty details show an em dash\r\nthat screen readers announce as \"None\".\r\n\r\nUse it inside `CardContent` for connection status, account details and similar facts. Not for editing (use\r\n`PropertyGrid` with property controls in a record drawer), not for dashboard numbers (use `StatGroup` or\r\n`StatCard`), and not for tabular data (use `DataTable`).",
       "whenToUse": [
         "Facts on a settings or summary card: connection status, account details, billing contacts.",
         "Short read-only pairs where the value may be a Badge, a Link or plain text."
@@ -9942,6 +9942,11 @@
           "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"rodrig@revido.io\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
         },
         {
+          "name": "Columns in a narrow container",
+          "description": "columns={2} gives two columns from a 20rem container (a half-width drawer column); columns={3} adds a third from 36rem.",
+          "code": "<DescriptionList columns={2} items={items} />"
+        },
+        {
           "name": "Long and empty values",
           "description": "A value that cannot break at a space wraps inside its column instead of widening the list. Missing values show a dash and are read as None.",
           "code": "<DescriptionList\n  items={[\n    { term: \"Callback URL\", details: callbackUrl },\n    { term: \"Billing contact\", details: null },\n    { term: \"Open invoices\", details: 0 },\n  ]}\n/>"
@@ -9953,6 +9958,14 @@
           "type": "readonly DescriptionListItem[]",
           "required": true,
           "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns.",
+          "source": "kit"
+        },
+        {
+          "name": "columns",
+          "type": "DescriptionListColumns",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
           "source": "kit"
         },
         {
@@ -25936,7 +25949,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
-      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\nwith a breadcrumb or record ID it occupies a separate row above the content.\nBelow 44rem the main column precedes the rail. Wider containers align their\ntops and scroll independently; propertyBar belongs inside the main column.\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
+      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\r\nwith a breadcrumb or record ID it occupies a separate row above the content.\r\nBelow 44rem the main column precedes the rail. Wider containers align their\r\ntops and scroll independently; propertyBar belongs inside the main column.\r\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\r\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
       "whenToUse": [
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
@@ -32704,6 +32717,11 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
+          "name": "Numeric columns",
+          "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
+          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
+        },
+        {
           "name": "Simple table",
           "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
           "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
@@ -32815,12 +32833,20 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "Numeric columns",
           "description": "Shows TableCell in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
         }
       ],
       "props": [
+        {
+          "name": "align",
+          "type": "TableAlign",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Horizontal alignment of the cell. `\"end\"` right-aligns (in reading direction) with tabular numbers, for numeric columns.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -32927,12 +32953,20 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "Numeric columns",
           "description": "Shows TableHead in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
         }
       ],
       "props": [
+        {
+          "name": "align",
+          "type": "TableAlign",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Horizontal alignment of the header text. Use `\"end\"` above a numeric column.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",

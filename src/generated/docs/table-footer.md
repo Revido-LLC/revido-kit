@@ -84,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `table-footer/simple-table` — Shows simple table with Table. Use it for displaying a small static table without sorting or selection. (documented: Parent example does not contain TableFooter.)
+- `table-footer/numeric-columns#total` — Right-align numeric columns with align="end" on both the heading and the cells; digits use tabular figures so they line up. (documented: Parent example does not contain TableFooter.)
 
 ## Unsupported props
 

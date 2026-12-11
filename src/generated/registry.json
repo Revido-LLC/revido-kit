@@ -787,7 +787,7 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/components/announcement-badge/announcement-badge.examples.tsx",
       "examples": [
         {
@@ -23336,7 +23336,7 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/components/progress-ring/progress-ring.examples.tsx",
       "examples": [
         {
@@ -32443,7 +32443,7 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/components/step-dots/step-dots.examples.tsx",
       "examples": [
         {

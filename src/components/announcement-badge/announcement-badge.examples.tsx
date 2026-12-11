@@ -9,6 +9,7 @@ const VARIANTS: AnnouncementBadgeVariant[] = ["surface", "soft"];
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <AnnouncementBadge lead="New" title="Circular gauges are live" icon="sparkles" href="/changelog" />,
     component: "AnnouncementBadge",
     category: "data-display",
     status: "beta",
@@ -34,7 +35,7 @@ export const { meta, examples } = defineExamples(
       title: { type: "text", default: "JSON composition v2 is available" },
     },
     playground: ({ variant, tone, lead, title }) => (
-      <AnnouncementBadge variant={variant} tone={tone} lead={lead} title={title} href="/changelog" />
+      <AnnouncementBadge variant={variant as AnnouncementBadgeVariant} tone={tone as BadgeStatusTone} lead={lead} title={title} href="/changelog" />
     ),
   },
   [

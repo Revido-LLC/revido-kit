@@ -9,6 +9,7 @@ const TONES: ProgressRingTone[] = ["primary", "success", "warning", "danger", "i
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <ProgressRing value={72} size="md" label="Quota usage" />,
     component: "ProgressRing",
     category: "feedback",
     status: "beta",
@@ -35,9 +36,9 @@ export const { meta, examples } = defineExamples(
     playground: ({ shape, size, tone, value, caption }) => (
       <ProgressRing
         value={value}
-        shape={shape}
-        size={size}
-        tone={tone}
+        shape={shape as ProgressRingShape}
+        size={size as ProgressRingSize}
+        tone={tone as ProgressRingTone}
         caption={caption || undefined}
         label="Quota usage"
       />

@@ -8,6 +8,7 @@ const SIZES: StepDotsSize[] = ["sm", "md"];
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <StepDots count={4} defaultStep={2} />,
     component: "StepDots",
     category: "navigation",
     status: "beta",
@@ -35,7 +36,7 @@ export const { meta, examples } = defineExamples(
       defaultStep: { type: "number", default: 2 },
     },
     playground: ({ variant, size, framed, count, defaultStep }) => (
-      <StepDots variant={variant} size={size} framed={framed} count={count} defaultStep={defaultStep} />
+      <StepDots variant={variant as StepDotsVariant} size={size as StepDotsSize} framed={framed} count={count} defaultStep={defaultStep} />
     ),
   },
   [

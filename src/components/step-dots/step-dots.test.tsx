@@ -11,7 +11,7 @@ describe("StepDots examples", () => {
   it("registers metadata and renders every example cleanly", () => {
     expect(meta.component).toBe("StepDots");
     expect(meta.category).toBe("navigation");
-    expect(meta.keyboard.length).toBeGreaterThan(0);
+    expect(meta.keyboard?.length).toBeGreaterThan(0);
     expect(meta.whenToUse.length).toBeGreaterThan(0);
     expect(meta.whenNotToUse.length).toBeGreaterThan(0);
     for (const example of examples) {

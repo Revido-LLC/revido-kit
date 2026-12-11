@@ -336,7 +336,7 @@ Usage fragment · Supply the application values shown below.
     },
     "reloadDocument": {
       "type": "boolean",
-      "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\r\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\r\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\r\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\r\nbutton.\r\n\r\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\r\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\r\n`download` (true, or a file name) downloads the target.",
+      "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target.",
       "default": false
     },
     "loading": {
@@ -346,12 +346,12 @@ Usage fragment · Supply the application values shown below.
     },
     "pending": {
       "type": "boolean",
-      "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\r\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\r\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\r\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\r\nno effect with `asChild`.",
+      "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
       "default": false
     },
     "disabledReason": {
       "type": "string",
-      "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\r\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\r\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+      "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
     },
     "children": {
       "x-kit": "node"

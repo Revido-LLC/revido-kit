@@ -337,7 +337,7 @@ Usage fragment · Supply the application values shown below.
   "definitions": {
     "shared2": {
       "type": "boolean",
-      "description": "Orderings only: `false` when the choice already fixes the order (\"Manual\r\norder\", \"Priority\") — no direction button then. Default `true`."
+      "description": "Orderings only: `false` when the choice already fixes the order (\"Manual\norder\", \"Priority\") — no direction button then. Default `true`."
     },
     "shared3": {
       "type": "string",

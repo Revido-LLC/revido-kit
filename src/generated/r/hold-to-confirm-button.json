@@ -3,7 +3,7 @@
   "name": "hold-to-confirm-button",
   "type": "registry:ui",
   "title": "HoldToConfirmButton",
-  "description": "A button that only fires `onConfirm` after being pressed and held, with a\r\nfill that grows across the button while you hold.",
+  "description": "A button that only fires `onConfirm` after being pressed and held, with a\nfill that grows across the button while you hold.",
   "dependencies": [
     "@revido/kit"
   ],

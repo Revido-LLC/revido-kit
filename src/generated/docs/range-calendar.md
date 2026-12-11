@@ -146,7 +146,7 @@ Usage fragment · Supply the application values shown below.
           }
         }
       ],
-      "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\r\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\r\nbuilt-in labels use the Kit message catalog; custom list labels remain app owned."
+      "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\nbuilt-in labels use the Kit message catalog; custom list labels remain app owned."
     },
     "id": {
       "type": "string"

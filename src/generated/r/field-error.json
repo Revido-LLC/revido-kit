@@ -17,7 +17,7 @@
     {
       "path": "components/field-error.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\r\n\r\nimport { Input, TextField } from \"react-aria-components\";\r\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\r\n\r\nexport default function InvalidReference() {\r\n  return (\r\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\r\n    <FieldLabel>Invoice reference</FieldLabel>\r\n    <div className={fieldControlVariants()}>\r\n      <Input className={fieldInputClassName} />\r\n    </div>\r\n    <FieldDescription>Shown on the PDF.</FieldDescription>\r\n    <FieldError>Enter a full reference.</FieldError>\r\n  </TextField>\r\n  );\r\n}"
+      "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
     }
   ],
   "meta": {

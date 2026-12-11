@@ -20,7 +20,7 @@
     {
       "path": "components/editor.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\r\n\r\nimport { Editor, type ReferenceSource } from \"@revido/kit/editor\";\r\n\r\nconst people: ReferenceSource = {\r\n  id: \"user\",\r\n  label: \"People\",\r\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\r\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\r\n};\r\n\r\nexport default function DeliveryBrief() {\r\n  return <div className=\"w-full max-w-(--size-step-160)\">\r\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\r\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\r\n    } />\r\n  </div>;\r\n}"
+      "content": "\"use client\";\n\nimport { Editor, type ReferenceSource } from \"@revido/kit/editor\";\n\nconst people: ReferenceSource = {\n  id: \"user\",\n  label: \"People\",\n  search: async query => [{ id: \"ana\", label: \"Ana Torres\" }]\n    .filter(person => person.label.toLowerCase().includes(query.toLowerCase())),\n};\n\nexport default function DeliveryBrief() {\n  return <div className=\"w-full max-w-(--size-step-160)\">\n    <Editor aria-label=\"Delivery brief\" sources={[people]} defaultMarkdown={\n      \"## Delivery brief\\n\\nConfirm the final scope with @[Ana Torres](user:ana) before the Friday review.\\n\\n- [x] Review page structure\\n- [ ] Approve the handoff\"\n    } />\n  </div>;\n}"
     }
   ],
   "meta": {

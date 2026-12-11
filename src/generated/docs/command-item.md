@@ -104,7 +104,7 @@ Usage fragment · Supply the application values shown below.
     },
     "closeOnSelect": {
       "type": "boolean",
-      "description": "Inside `CommandDialog`: close the palette after `onSelect` runs (default\r\ntrue, like every ⌘K palette). Pass `false` for an item that drills into\r\nmore choices.",
+      "description": "Inside `CommandDialog`: close the palette after `onSelect` runs (default\ntrue, like every ⌘K palette). Pass `false` for an item that drills into\nmore choices.",
       "default": true
     },
     "description": {

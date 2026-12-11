@@ -138,15 +138,15 @@ Usage fragment · Supply the application values shown below.
     },
     "display": {
       "x-kit": "node",
-      "description": "The view control: one `DisplayOptions` (layout, grouping, ordering,\r\nproperties, options). Sits right after the Filter button — Filter and\r\nDisplay are one cluster on the left — and never wraps apart from it."
+      "description": "The view control: one `DisplayOptions` (layout, grouping, ordering,\nproperties, options). Sits right after the Filter button — Filter and\nDisplay are one cluster on the left — and never wraps apart from it."
     },
     "actions": {
       "x-kit": "node",
-      "description": "Trailing extras on the same line, pushed to the right edge: toolbar-level\r\nactions that are not about the view itself (Export, Refresh, \"Log time\").\r\nNever wraps. Omit it on most pages — page actions belong in `PageHeader`."
+      "description": "Trailing extras on the same line, pushed to the right edge: toolbar-level\nactions that are not about the view itself (Export, Refresh, \"Log time\").\nNever wraps. Omit it on most pages — page actions belong in `PageHeader`."
     },
     "filters": {
       "x-kit": "node",
-      "description": "Active filters (`FilterChips`): their own line under the toolbar, across\r\nits whole width. Renders nothing when empty."
+      "description": "Active filters (`FilterChips`): their own line under the toolbar, across\nits whole width. Renders nothing when empty."
     },
     "className": {
       "type": "string",

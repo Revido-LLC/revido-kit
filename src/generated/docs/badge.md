@@ -165,7 +165,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\r\n+ neutral label)."
+      "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label)."
     },
     "tone": {
       "anyOf": [
@@ -188,7 +188,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\r\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\r\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\r\nit stable."
+      "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
     },
     "size": {
       "anyOf": [

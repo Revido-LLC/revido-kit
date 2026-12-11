@@ -182,7 +182,7 @@ Usage fragment · Supply the application values shown below.
         "decimal",
         "search"
       ],
-      "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\r\nfractions, else `numeric` — chosen from the format, never the device, so the\r\nserver and the browser render the same attribute (React Aria's device-based\r\nchoice breaks hydration on phones and then sticks)."
+      "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks)."
     },
     "className": {
       "type": "string",

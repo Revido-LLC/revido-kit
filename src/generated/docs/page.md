@@ -204,17 +204,17 @@ Usage fragment · Supply the application values shown below.
         "full",
         "narrow"
       ],
-      "description": "`full` (default): use all available width inside the shell gutter.\r\n`narrow`: forms, settings, documents — centered, readable width.",
+      "description": "`full` (default): use all available width inside the shell gutter.\n`narrow`: forms, settings, documents — centered, readable width.",
       "default": "full"
     },
     "bleed": {
       "type": "boolean",
-      "description": "Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,\r\nor a Kanban board — break out to the horizontal panel edges. The page itself\r\nkeeps the shell padding, so headers, tables, cards and custom rows need no\r\nspacing of their own. Ignored with narrow or after another Page / Tabs has\r\nconsumed the nearest gutter.",
+      "description": "Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,\nor a Kanban board — break out to the horizontal panel edges. The page itself\nkeeps the shell padding, so headers, tables, cards and custom rows need no\nspacing of their own. Ignored with narrow or after another Page / Tabs has\nconsumed the nearest gutter.",
       "default": false
     },
     "fill": {
       "type": "boolean",
-      "description": "Fill the panel height and let the content scroll inside (boards, split\r\nviews). Default: the page grows and the shell scrolls.",
+      "description": "Fill the panel height and let the content scroll inside (boards, split\nviews). Default: the page grows and the shell scrolls.",
       "default": false
     },
     "className": {

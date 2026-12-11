@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "isRequired": {
       "type": "boolean",
-      "description": "Marks the field as required: appends a destructive `*`. Visual only — set\r\n`isRequired` on the control (TextField, Select, …) for `aria-required` and\r\nvalidation; TextField forwards its own `isRequired` here."
+      "description": "Marks the field as required: appends a destructive `*`. Visual only — set\n`isRequired` on the control (TextField, Select, …) for `aria-required` and\nvalidation; TextField forwards its own `isRequired` here."
     },
     "required": {
       "type": "boolean",
@@ -132,7 +132,7 @@ Usage fragment · Supply the application values shown below.
         "default",
         "muted"
       ],
-      "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\r\ntoken, which resolves to the same colour as the old `text-muted-foreground`\r\noverride in light and dark.",
+      "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
       "default": "default"
     },
     "size": {

@@ -25,8 +25,8 @@ describe('verifyReleaseArtifact', () => {
   it('accepts matching public package and returns its digest', async () => {
     const input=fixture(entries); await expect(verifyReleaseArtifact(input)).resolves.toEqual({name:'@revido/kit',version:'0.4.0',sha256:input.expectedSha256});
   });
-  it('accepts the restyle lint files', async () => {
-    const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido/kit'});
+  it('accepts the restyle lint files and shipped AI skill', async () => {
+    const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x','package/skills/revido-kit/SKILL.md':'# Revido Kit'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido/kit'});
   });
   it('rejects wrong digest, version, restricted access, missing notice and traversal', async () => {
     const input=fixture(entries); await expect(verifyReleaseArtifact({...input,expectedSha256:'0'.repeat(64)})).rejects.toThrow(/digest/i);

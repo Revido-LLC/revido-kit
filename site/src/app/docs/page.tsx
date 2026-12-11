@@ -1,5 +1,10 @@
 import {Button, Card, Icon, Link, MessageCopyButton, PageInset, Prose} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
+import {StructuredData} from '../../features/seo/json-ld';
+import {pageMetadata} from '../../features/seo/metadata';
+import {breadcrumbJsonLd, docsPageJsonLd} from '../../features/seo/structured-data';
+
+export const metadata = pageMetadata({path: '/docs', title: 'Quickstart — install the React component kit', description: 'Install Revido Kit in a React 19 and Tailwind CSS v4 app, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.', card: 'docs', type: 'article'});
 export default function Docs() {
   const verifiedVersion = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION;
   const installVersion = verifiedVersion || '0.14.0';
@@ -10,6 +15,7 @@ export default function Docs() {
     {manager: 'pnpm', command: `pnpm add --save-exact ${release}`},
   ];
   return <main id="main-content" tabIndex={-1} className="document">
+    <StructuredData data={[docsPageJsonLd(), breadcrumbJsonLd([{name: 'Quickstart', path: '/docs'}])]} />
     <div className="document-hero">
       <PageInset className="document-head">
         <h1>Quickstart</h1>

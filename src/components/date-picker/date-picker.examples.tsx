@@ -63,7 +63,7 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
     },
     {
       name: "Display formats",
-      description: "Shown when the field isn't being edited; focus it to type.",
+      description: "The field keeps this format while you edit it: the day, month name and year segments stay in the same order with the same separators, so focusing it never reflows the date. The calendar button always sits at the far end.",
       render: () => (
         <I18nProvider locale="en-US">
           <ExampleMatrix label="DatePicker formats and sizes" rows={DISPLAY_FORMATS} columns={SIZES}

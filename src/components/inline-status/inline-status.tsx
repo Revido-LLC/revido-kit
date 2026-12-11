@@ -37,8 +37,9 @@ export interface InlineStatusProps extends HTMLAttributes<HTMLSpanElement> {
 export function InlineStatus({ tone = "neutral", icon, tooltip, children, className, ref, ...props }: InlineStatusProps) {
   const [isOpen, setOpen] = useState(false);
   const treatment = TONES[tone];
-  const status = <span {...props} ref={ref} data-slot="inline-status" data-tone={tone} className={cn("inline-flex min-w-0 items-center gap-1 rounded-sm text-2xs outline-none focus-visible:ring-3 focus-visible:ring-ring/35", treatment.classes, className)}>
-    <Icon as={icon ?? treatment.icon} size="xs" tone={treatment.iconTone} className="shrink-0" />{children}
+  const status = <span {...props} ref={ref} data-slot="inline-status" data-tone={tone} className={cn("inline-flex min-w-0 items-start gap-1 rounded-sm text-2xs outline-none focus-visible:ring-3 focus-visible:ring-ring/35", treatment.classes, className)}>
+    {/* The icon centres on the first line of text, also when the text wraps to more lines. */}
+    <span data-slot="inline-status-icon" className="flex h-lh shrink-0 items-center"><Icon as={icon ?? treatment.icon} size="xs" tone={treatment.iconTone} /></span>{children}
   </span>;
   return tooltip ? <Tooltip content={tooltip} isOpen={isOpen} onOpenChange={setOpen}><Button variant="ghost" size="xs" onPress={() => setOpen(!isOpen)} className={cn("h-auto min-w-0 rounded-control px-1 py-0.5 font-normal hover:bg-background-hover active:bg-background-active", isOpen && "bg-background-selected hover:bg-background-selected")}>{status}</Button></Tooltip> : status;
 }

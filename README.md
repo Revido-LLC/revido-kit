@@ -2,19 +2,20 @@
 
 Accessible React components, design tokens, and light and dark themes.
 Revido Kit is available on the [public npm registry](https://www.npmjs.com/package/@revido/kit) under the MIT license.
+Browse every component, live example and the quickstart at [kit.revido.co](https://kit.revido.co).
 
 ## Install
 
 Existing projects can still use the versions they pinned under `@revido-llc/kit`. To move to the new scope, update your dependency, imports, and stylesheet paths together.
 
-All four package managers install the same public Kit 0.14.1 release from npm without registry credentials.
+All four package managers install the current public release from npm without registry credentials, and pin that exact version.
 
 | Package manager | Install command |
 | --- | --- |
-| npm | `npm install --save-exact @revido/kit@0.14.1` |
-| pnpm | `pnpm add --save-exact @revido/kit@0.14.1` |
-| Yarn | `yarn add --exact @revido/kit@0.14.1` |
-| Bun | `bun add --exact @revido/kit@0.14.1` |
+| npm | `npm install --save-exact @revido/kit` |
+| pnpm | `pnpm add --save-exact @revido/kit` |
+| Yarn | `yarn add --exact @revido/kit` |
+| Bun | `bun add --exact @revido/kit` |
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).
 It includes a projects table, an edit drawer, and a repo-local guide for coding agents.

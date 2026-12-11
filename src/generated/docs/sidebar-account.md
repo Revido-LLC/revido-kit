@@ -1,0 +1,146 @@
+# SidebarAccount
+
+> The account row at the foot of a sidebar: avatar, name (and an optional second line) and an
+up/down chevron, one full-width press target that opens the account menu above it.
+
+- Status: **stable**
+- Category: Navigation
+- Import: `import { SidebarAccount } from "@revido/kit";`
+- Live docs: /design/components/sidebar-account
+
+The account row at the foot of a sidebar: avatar, name (and an optional second line) and an
+up/down chevron, one full-width press target that opens the account menu above it. In the
+rail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.
+
+Use it for the signed-in person's menu (switch account, language, sign out). Not for
+navigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the
+mobile sheet on press, and that would close the menu it opens.
+
+## When to use
+
+- Use SidebarAccount in Sidebar.
+
+## When not to use
+
+- Use Sidebar for the full pattern.
+
+## Keyboard
+
+- Tab — move through items (the rail shows the label as a tooltip on focus)
+- Enter — open the item; Enter / Space on a section expands it (peeks from the rail)
+- Escape — close a peeking sidebar
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `menu` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | The `Menu` the row opens, above it (`placement="top start"` by default). |
+| `name` (required) | `string` |  | The signed-in person: initials, the visible name and the tooltip in the rail. |
+| `aria-label` | `string` |  | Accessible name of the row, such as "Account menu for Ada". Defaults to the name. |
+| `avatarSrc` | `string` |  | Optional picture; initials show without it. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |
+| `isPending` | `boolean` | `false` | Something the menu started is on its way (sign-out): the row shows a spinner and is busy. |
+
+See [Sidebar](/design/components/sidebar.md) for the complete composition.
+
+## Examples
+
+### Account menu
+
+Shows SidebarAccount in the Sidebar pattern. Use it when composing that part of Sidebar.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SidebarFooter>
+  <SidebarAccount
+    name="Ada Lovelace"
+    description="Acme Logistics"
+    aria-label="Account menu for Ada Lovelace"
+    menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
+  />
+</SidebarFooter>
+```
+
+## Tokens
+
+- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--sidebar-width` — Expanded sidebar width. (220px)
+- `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
+- `--size-control` — Default control height. (2rem)
+- `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
+
+## Related
+
+- [Tooltip](/design/components/tooltip.md)
+- [Breadcrumbs](/design/components/breadcrumbs.md)
+- [Tabs](/design/components/tabs.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `description`, `menu`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The signed-in person: initials, the visible name and the tooltip in the rail."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "Optional second line under the name (company, role, email)."
+    },
+    "avatarSrc": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Optional picture; initials show without it."
+    },
+    "menu": {
+      "x-kit": "node",
+      "description": "The `Menu` the row opens, above it (`placement=\"top start\"` by default)."
+    },
+    "isPending": {
+      "type": "boolean",
+      "description": "Something the menu started is on its way (sign-out): the row shows a spinner and is busy.",
+      "default": false
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "menu"
+  ]
+}
+```
+
+## Candidates
+
+- `sidebar-account/expanded` — 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows. (documented: Example requires local variables, functions or state.)

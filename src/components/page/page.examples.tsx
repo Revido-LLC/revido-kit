@@ -217,6 +217,15 @@ export const { meta, examples } = defineExamples(
     { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageTitle title="Drafts" count={1} />), code: "<PageTitle title=\"Drafts\" count={1} />" },
     { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageCount title="Drafts" count={1} />), code: "<PageCount title=\"Drafts\" count={1} />" },
     {
+      name: "Large page title",
+      description: "`titleSize=\"large\"` sets the bar title and its ancestor trail to the page-title size, as one line.",
+      render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar titleSize="large" crumbs={[{ label: "Settings", href: "#" }, { label: "My details" }]} /><PageContent><Page><p className="text-xs text-foreground-tertiary">The bar is this page's only visible title.</p></Page></PageContent></PageProvider></div>,
+      code: `<PageProvider>
+  <PageBar titleSize="large" crumbs={[{ label: "Settings", href: "/settings" }, { label: "My details" }]} />
+  <PageContent>{children}</PageContent>
+</PageProvider>`,
+    },
+    {
       name: "Long record title",
       description: "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
       render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,

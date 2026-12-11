@@ -346,6 +346,15 @@ describe("Button pending", () => {
     rerender(<Button loading pending>Save</Button>);
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
   });
+
+  it("hides the icon beneath the centered spinner on icon-only pending buttons", () => {
+    render(<Button size="icon" aria-label="Send" pending><span data-testid="arrow">↑</span></Button>);
+    const button = screen.getByRole("button", { name: "Send" });
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button.querySelector('[data-slot="spinner"]')).not.toBeNull();
+    expect(screen.getByTestId("arrow").parentElement).toHaveClass("invisible");
+  });
 });
 
 describe("Button reloadDocument", () => {
@@ -477,3 +486,67 @@ describe("Button reloadDocument", () => {
     expect(screen.getByRole("button", { name: "Plain" }).tagName).toBe("BUTTON");
   });
 });
+
+describe("Button forwards what its parent injects to the element it renders", () => {
+  const FORMS = {
+    "router link": (props: Record<string, unknown>) => <Button href="/x" aria-label="Open" {...props}>Go</Button>,
+    "document link": (props: Record<string, unknown>) => <Button href="/x" reloadDocument aria-label="Open" {...props}>Go</Button>,
+    "asChild anchor": (props: Record<string, unknown>) => <Button asChild aria-label="Open" {...props}><a href="/x">Go</a></Button>,
+    "button": (props: Record<string, unknown>) => <Button aria-label="Open" {...props}>Go</Button>,
+  } as const;
+
+  it.each(Object.entries(FORMS))("a %s receives the ref, tabIndex, ids and handlers a trigger injects", (_name, form) => {
+    const ref = { current: null as HTMLElement | null };
+    const handlers = { onPointerEnter: vi.fn(), onPointerLeave: vi.fn(), onFocus: vi.fn(), onBlur: vi.fn(), onKeyDown: vi.fn(), onKeyUp: vi.fn() };
+    render(form({ ref, "data-testid": "trigger", id: "trigger-id", "aria-describedby": "tip", tabIndex: 0, ...handlers }));
+    const control = screen.getByTestId("trigger");
+    expect(ref.current).toBe(control);
+    expect(control).toHaveAttribute("id", "trigger-id");
+    expect(control).toHaveAttribute("aria-describedby", "tip");
+    expect(control).toHaveAttribute("tabindex", "0");
+    fireEvent.pointerEnter(control);
+    fireEvent.pointerLeave(control);
+    act(() => control.focus());
+    fireEvent.keyDown(control, { key: "Enter" });
+    fireEvent.keyUp(control, { key: "Enter" });
+    fireEvent.blur(control);
+    for (const [name, handler] of Object.entries(handlers)) expect(handler, name).toHaveBeenCalled();
+  });
+
+  it("chains an injected handler with a document link's own press look instead of replacing it", () => {
+    const onPointerLeave = vi.fn();
+    render(<Button href="/x" reloadDocument onPointerLeave={onPointerLeave}>Go</Button>);
+    const link = screen.getByRole("link", { name: "Go" });
+    fireEvent.pointerDown(link, { button: 0 });
+    expect(link).toHaveAttribute("data-pressed", "true");
+    fireEvent.pointerLeave(link);
+    expect(onPointerLeave).toHaveBeenCalledTimes(1);
+    expect(link).not.toHaveAttribute("data-pressed");
+  });
+
+  it("does not put the button-only type on a link, and keeps disabled links inert", () => {
+    render(<><Button href="/a" reloadDocument type="submit" disabled>Doc</Button><Button href="/a" type="submit">Router</Button></>);
+    expect(screen.getByRole("link", { name: "Doc" })).not.toHaveAttribute("type");
+    expect(screen.getByRole("link", { name: "Doc" })).not.toHaveAttribute("href");
+    expect(screen.getByRole("link", { name: "Router" })).not.toHaveAttribute("type");
+  });
+
+  it("calls onClick on a link as well as onPress", () => {
+    const onClick = vi.fn();
+    const onPress = vi.fn();
+    render(<Button href="/x" reloadDocument onClick={onClick} onPress={onPress}>Doc</Button>);
+    fireEvent.click(screen.getByRole("link", { name: "Doc" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("asChild keeps the child's own ref as well as the one it was given", () => {
+    const own = { current: null as HTMLElement | null };
+    const given = { current: null as HTMLElement | null };
+    render(<Button asChild ref={given as never}><a href="/x" ref={own as never}>Go</a></Button>);
+    const link = screen.getByRole("link", { name: "Go" });
+    expect(own.current).toBe(link);
+    expect(given.current).toBe(link);
+  });
+});
+

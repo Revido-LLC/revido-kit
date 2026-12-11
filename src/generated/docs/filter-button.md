@@ -36,6 +36,7 @@ row below a toolbar), or use `FilterBar` for both inline.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 | `label` | `string` |  | Accessible name for the filter button; provide it when the control needs a clear label. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it. |
 
 See [FilterBar](/design/components/filter-bar.md) for the complete composition.
 
@@ -277,6 +278,23 @@ Usage fragment · Supply the application values shown below.
                       "properties": {
                         "kind": {
                           "type": "string",
+                          "const": "flag"
+                        },
+                        "country": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "country"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
                           "const": "priority"
                         },
                         "level": {
@@ -433,6 +451,28 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "type": "string",
       "description": "Accessible name for the filter button; provide it when the control needs a clear label."
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it.",
+      "default": "sm"
     }
   },
   "additionalProperties": false,

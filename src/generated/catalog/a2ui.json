@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.15.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.25.0:manifest:1",
   "components": {
     "AddressFields": {
       "type": "object",
@@ -1427,6 +1427,10 @@
             {
               "type": "string",
               "enum": [
+                "category-1",
+                "category-2",
+                "category-3",
+                "category-4",
                 "danger",
                 "info",
                 "neutral",
@@ -1439,7 +1443,7 @@
               "type": "null"
             }
           ],
-          "description": "Colour role. Defaults to `neutral`."
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
         },
         "size": {
           "anyOf": [
@@ -1570,6 +1574,15 @@
           "type": "boolean",
           "description": "The last item is the current page (default). Pass false when the trail\nholds only ancestors and the page renders its own title (PageBar): every\nitem stays a link and a chevron follows the last one.",
           "default": true
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+          "default": "default"
         },
         "className": {
           "type": "string",
@@ -1745,6 +1758,42 @@
         }
       },
       "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
+    },
+    "BulkActionBar": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "Number of selected rows. The bar is open while this is above 0, unless `isOpen` says otherwise."
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "The visible actions: `Button`s. Keep to two or three; put the rest in `overflowActions`."
+        },
+        "overflowActions": {
+          "x-kit": "node",
+          "description": "`MenuItem`s for the ⋯ menu. The menu button only shows when this is set."
+        },
+        "isOpen": {
+          "type": "boolean",
+          "description": "Controlled visibility. Defaults to `count > 0`."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu."
     },
     "Button": {
       "type": "object",
@@ -2267,6 +2316,15 @@
     "CardTitle": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "`default` (body size) for a small or dense card. `large` (16px) for a card that heads a\nsection of a page, such as a dashboard card with a list (\"Recent shipments\").",
+          "default": "default"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -2799,6 +2857,23 @@
                     "required": [
                       "kind",
                       "color"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "flag"
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "country"
                     ],
                     "additionalProperties": false
                   },
@@ -3596,19 +3671,19 @@
                           "$ref": "#/definitions/shared5"
                         },
                         "shortcut": {
-                          "$ref": "#/definitions/shared14"
-                        },
-                        "isDisabled": {
                           "$ref": "#/definitions/shared15"
                         },
-                        "disabledReason": {
+                        "isDisabled": {
                           "$ref": "#/definitions/shared16"
                         },
-                        "tone": {
+                        "disabledReason": {
                           "$ref": "#/definitions/shared17"
                         },
-                        "keywords": {
+                        "tone": {
                           "$ref": "#/definitions/shared18"
+                        },
+                        "keywords": {
+                          "$ref": "#/definitions/shared19"
                         }
                       },
                       "required": [
@@ -3701,6 +3776,15 @@
           ],
           "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
         },
         "label": {
           "x-kit": "node",
@@ -3908,6 +3992,23 @@
           "properties": {
             "kind": {
               "type": "string",
+              "const": "flag"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "shared14": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
               "const": "priority"
             },
             "level": {
@@ -3943,23 +4044,26 @@
             },
             {
               "$ref": "#/definitions/shared13"
+            },
+            {
+              "$ref": "#/definitions/shared14"
             }
           ],
           "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
         },
-        "shared14": {
+        "shared15": {
           "type": "string",
           "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
         },
-        "shared15": {
+        "shared16": {
           "type": "boolean",
           "description": "Disable interaction with the option; use it when the action is unavailable."
         },
-        "shared16": {
+        "shared17": {
           "type": "string",
           "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
         },
-        "shared17": {
+        "shared18": {
           "type": "string",
           "enum": [
             "default",
@@ -3967,7 +4071,7 @@
           ],
           "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
         },
-        "shared18": {
+        "shared19": {
           "type": "array",
           "items": {
             "type": "string"
@@ -3990,19 +4094,19 @@
               "$ref": "#/definitions/shared5"
             },
             "shortcut": {
-              "$ref": "#/definitions/shared14"
-            },
-            "isDisabled": {
               "$ref": "#/definitions/shared15"
             },
-            "disabledReason": {
+            "isDisabled": {
               "$ref": "#/definitions/shared16"
             },
-            "tone": {
+            "disabledReason": {
               "$ref": "#/definitions/shared17"
             },
-            "keywords": {
+            "tone": {
               "$ref": "#/definitions/shared18"
+            },
+            "keywords": {
+              "$ref": "#/definitions/shared19"
             },
             "id": {
               "anyOf": [
@@ -4063,6 +4167,15 @@
         "label": {
           "type": "string",
           "description": "Accessible name of the dialog and the search. Default \"Command palette\"."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
+          "default": "md"
         },
         "className": {
           "type": "string",
@@ -4338,6 +4451,23 @@
               "properties": {
                 "kind": {
                   "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
                   "const": "priority"
                 },
                 "level": {
@@ -4413,6 +4543,14 @@
     "CommandList": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Overrides the size the surrounding `CommandDialog` sets."
+        },
         "children": {
           "x-kit": "node"
         },
@@ -4426,7 +4564,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Scrollable results area (max 320px)."
+      "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport)."
     },
     "CommandLoading": {
       "type": "object",
@@ -5181,6 +5319,167 @@
       ],
       "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
     },
+    "CountryFlag": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 code of the country to show, e.g. `\"NL\"`; case does not matter."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "`sm` 16px wide (default, matches option rows), `md` 20px, `lg` 24px.",
+          "default": "sm"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "country"
+      ],
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label."
+    },
+    "CountrySelect": {
+      "type": "object",
+      "properties": {
+        "className": {
+          "type": "string",
+          "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "controlClassName": {
+          "type": "string",
+          "description": "Classes for the bordered control."
+        },
+        "isLoading": {
+          "type": "boolean",
+          "description": "Shows a spinner in the input while async results load."
+        },
+        "emptyState": {
+          "x-kit": "node",
+          "description": "Shown in the popover when nothing matches.",
+          "default": "No results"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "compact"
+          ],
+          "description": "`md` 32px (default) or `compact` 28px."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "subtle",
+            "ghost"
+          ],
+          "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The selected country as an ISO 3166-1 alpha-2 code (`\"NL\"`), or `null` for none (controlled)."
+        },
+        "defaultValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The initially selected country code (uncontrolled)."
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name."
+        },
+        "preferredCountries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
+        },
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the control."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text shown while the field is invalid (or a function of the validation result)."
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "isRequired": {
+          "type": "boolean"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
+    },
     "CursorPagination": {
       "type": "object",
       "properties": {
@@ -5547,7 +5846,7 @@
           "default": false
         },
         "readOnlyReason": {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared9"
         },
         "isDisabled": {
           "type": "boolean",
@@ -5555,7 +5854,7 @@
           "default": false
         },
         "disabledReason": {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared9"
         },
         "columnVisibility": {
           "type": "object",
@@ -5669,6 +5968,21 @@
             }
           ]
         },
+        "shared8": {
+          "type": "string",
+          "enum": [
+            "category-1",
+            "category-2",
+            "category-3",
+            "category-4",
+            "danger",
+            "info",
+            "neutral",
+            "primary",
+            "success",
+            "warning"
+          ]
+        },
         "shared7": {
           "type": "object",
           "properties": {
@@ -5679,15 +5993,7 @@
               "type": "string"
             },
             "tone": {
-              "type": "string",
-              "enum": [
-                "danger",
-                "info",
-                "neutral",
-                "primary",
-                "success",
-                "warning"
-              ]
+              "$ref": "#/definitions/shared8"
             },
             "description": {
               "type": "string"
@@ -5769,7 +6075,7 @@
           ],
           "additionalProperties": false
         },
-        "shared8": {
+        "shared9": {
           "type": "string",
           "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
         }
@@ -5972,7 +6278,7 @@
         "maxHeight": {
           "anyOf": [
             {
-              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+              "$ref": "#/definitions/shared1"
             },
             {
               "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
@@ -5981,7 +6287,7 @@
               "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
             },
             {
-              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+              "$ref": "#/definitions/shared2"
             },
             {
               "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
@@ -5996,13 +6302,48 @@
         "firstColumnWidth": {
           "anyOf": [
             {
-              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+              "$ref": "#/definitions/shared1"
             },
             {
-              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+              "$ref": "#/definitions/shared2"
             }
           ],
           "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned."
+        },
+        "columnWidths": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/shared1"
+              },
+              {
+                "$ref": "#/definitions/shared2"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "minWidth": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "maxWidth": {
+                    "$ref": "#/definitions/shared3"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare\nlength (\"10rem\") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is\ntruncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first\ncolumn. Columns not listed keep sizing to their content."
+        },
+        "hideSelectionSummary": {
+          "type": "boolean",
+          "description": "Hides the table's own \"n selected\" summary in the footer, for when a `BulkActionBar` (or other\nUI) already shows the count. Selection itself is unchanged.",
+          "default": false
         },
         "emptyState": {
           "x-kit": "node",
@@ -6017,6 +6358,10 @@
           "type": "number",
           "description": "Placeholder row count while loading.",
           "default": 5
+        },
+        "getRowLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
         },
         "isRowDisabled": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -6084,6 +6429,24 @@
         "columns",
         "aria-label"
       ],
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+        },
+        "shared2": {
+          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+        },
+        "shared3": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/shared1"
+            },
+            {
+              "$ref": "#/definitions/shared2"
+            }
+          ]
+        }
+      },
       "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed."
     },
     "DatePicker": {
@@ -6118,6 +6481,15 @@
           ],
           "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "default": "control"
         },
         "emptyLabel": {
           "type": "string",
@@ -6235,6 +6607,15 @@
           ],
           "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "default": "control"
         },
         "emptyLabel": {
           "type": "string",
@@ -6895,16 +7276,16 @@
               "description": "Show groups that have no rows."
             },
             "ordering": {
-              "$ref": "#/definitions/shared22"
-            },
-            "properties": {
               "$ref": "#/definitions/shared23"
             },
-            "options": {
+            "properties": {
               "$ref": "#/definitions/shared24"
             },
-            "settings": {
+            "options": {
               "$ref": "#/definitions/shared25"
+            },
+            "settings": {
+              "$ref": "#/definitions/shared26"
             }
           },
           "required": [
@@ -6929,16 +7310,16 @@
               "description": "Show groups that have no rows."
             },
             "ordering": {
-              "$ref": "#/definitions/shared22"
-            },
-            "properties": {
               "$ref": "#/definitions/shared23"
             },
-            "options": {
+            "properties": {
               "$ref": "#/definitions/shared24"
             },
-            "settings": {
+            "options": {
               "$ref": "#/definitions/shared25"
+            },
+            "settings": {
+              "$ref": "#/definitions/shared26"
             }
           },
           "required": [
@@ -6950,6 +7331,28 @@
         "label": {
           "type": "string",
           "description": "Accessible name for the display options; provide it when the control needs a clear label."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
+          "default": "sm"
         },
         "className": {
           "type": "string",
@@ -7127,7 +7530,24 @@
           ],
           "additionalProperties": false
         },
-        "shared16": {
+        "shared15": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "flag"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "shared17": {
           "type": "string",
           "enum": [
             "none",
@@ -7137,7 +7557,7 @@
             "urgent"
           ]
         },
-        "shared15": {
+        "shared16": {
           "type": "object",
           "properties": {
             "kind": {
@@ -7145,7 +7565,7 @@
               "const": "priority"
             },
             "level": {
-              "$ref": "#/definitions/shared16"
+              "$ref": "#/definitions/shared17"
             }
           },
           "required": [
@@ -7170,23 +7590,26 @@
             },
             {
               "$ref": "#/definitions/shared15"
+            },
+            {
+              "$ref": "#/definitions/shared16"
             }
           ],
           "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
         },
-        "shared17": {
+        "shared18": {
           "type": "string",
           "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
         },
-        "shared18": {
+        "shared19": {
           "type": "boolean",
           "description": "Disable interaction with the option; use it when the action is unavailable."
         },
-        "shared19": {
+        "shared20": {
           "type": "string",
           "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
         },
-        "shared20": {
+        "shared21": {
           "type": "string",
           "enum": [
             "default",
@@ -7194,7 +7617,7 @@
           ],
           "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
         },
-        "shared21": {
+        "shared22": {
           "type": "array",
           "items": {
             "type": "string"
@@ -7223,19 +7646,19 @@
               "$ref": "#/definitions/shared7"
             },
             "shortcut": {
-              "$ref": "#/definitions/shared17"
-            },
-            "isDisabled": {
               "$ref": "#/definitions/shared18"
             },
-            "disabledReason": {
+            "isDisabled": {
               "$ref": "#/definitions/shared19"
             },
-            "tone": {
+            "disabledReason": {
               "$ref": "#/definitions/shared20"
             },
-            "keywords": {
+            "tone": {
               "$ref": "#/definitions/shared21"
+            },
+            "keywords": {
+              "$ref": "#/definitions/shared22"
             }
           },
           "required": [
@@ -7244,7 +7667,7 @@
           ],
           "additionalProperties": false
         },
-        "shared22": {
+        "shared23": {
           "type": "object",
           "properties": {
             "field": {
@@ -7265,21 +7688,21 @@
           "additionalProperties": false,
           "description": "Sort field (from `orderings`) and direction."
         },
-        "shared23": {
+        "shared24": {
           "type": "array",
           "items": {
             "type": "string"
           },
           "description": "Property ids shown on each row / card, in display order."
         },
-        "shared24": {
+        "shared25": {
           "type": "array",
           "items": {
             "type": "string"
           },
           "description": "Ids of the view options (`toggles`) that are on, e.g. \"archived\"."
         },
-        "shared25": {
+        "shared26": {
           "type": "object",
           "properties": {},
           "additionalProperties": {
@@ -11192,6 +11615,23 @@
                           "properties": {
                             "kind": {
                               "type": "string",
+                              "const": "flag"
+                            },
+                            "country": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "country"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
                               "const": "priority"
                             },
                             "level": {
@@ -11552,6 +11992,23 @@
                           "properties": {
                             "kind": {
                               "type": "string",
+                              "const": "flag"
+                            },
+                            "country": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "country"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
                               "const": "priority"
                             },
                             "level": {
@@ -11708,6 +12165,28 @@
         "label": {
           "type": "string",
           "description": "Accessible name for the filter button; provide it when the control needs a clear label."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it.",
+          "default": "sm"
         }
       },
       "additionalProperties": false,
@@ -11904,6 +12383,23 @@
                           "required": [
                             "kind",
                             "color"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "flag"
+                            },
+                            "country": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "country"
                           ],
                           "additionalProperties": false
                         },
@@ -12705,6 +13201,15 @@
           "description": "Visual treatment for the input; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -13052,6 +13557,10 @@
             {
               "type": "string",
               "enum": [
+                "category-1",
+                "category-2",
+                "category-3",
+                "category-4",
                 "danger",
                 "info",
                 "neutral",
@@ -13064,7 +13573,7 @@
               "type": "null"
             }
           ],
-          "description": "Colour role. Defaults to `neutral`."
+          "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
         },
         "children": {
           "x-kit": "node"
@@ -13690,6 +14199,23 @@
               "properties": {
                 "kind": {
                   "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
                   "const": "priority"
                 },
                 "level": {
@@ -13945,6 +14471,11 @@
           ],
           "description": "Optional count badge text."
         },
+        "divided": {
+          "type": "boolean",
+          "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+          "default": false
+        },
         "children": {
           "x-kit": "node"
         },
@@ -13989,6 +14520,20 @@
           ],
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
           "default": "default"
+        },
+        "divided": {
+          "type": "boolean",
+          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "default": false
+        },
+        "isReorderDisabled": {
+          "type": "boolean",
+          "description": "Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users.",
+          "default": false
+        },
+        "reorderDisabledReason": {
+          "type": "string",
+          "description": "Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text)."
         },
         "id": {
           "type": "string"
@@ -14278,6 +14823,23 @@
               "required": [
                 "kind",
                 "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
               ],
               "additionalProperties": false
             },
@@ -15365,6 +15927,10 @@
               "tone": {
                 "type": "string",
                 "enum": [
+                  "category-1",
+                  "category-2",
+                  "category-3",
+                  "category-4",
                   "danger",
                   "info",
                   "neutral",
@@ -15458,6 +16024,15 @@
           ],
           "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
         },
         "emptyState": {
           "type": "string",
@@ -15669,6 +16244,15 @@
           "description": "Visual treatment for the number field; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "showStepper": {
           "type": "boolean",
           "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
@@ -15686,6 +16270,14 @@
           ],
           "description": "Right-align the number (amount columns).",
           "default": "start"
+        },
+        "startAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."
+        },
+        "endAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
         },
         "id": {
           "type": "string"
@@ -15967,6 +16559,23 @@
               "properties": {
                 "kind": {
                   "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
                   "const": "priority"
                 },
                 "level": {
@@ -16174,6 +16783,23 @@
               "required": [
                 "kind",
                 "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
               ],
               "additionalProperties": false
             },
@@ -16428,6 +17054,23 @@
               "properties": {
                 "kind": {
                   "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
                   "const": "priority"
                 },
                 "level": {
@@ -16565,6 +17208,15 @@
           ],
           "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
           "default": 1
+        },
+        "titleSize": {
+          "type": "string",
+          "enum": [
+            "default",
+            "large"
+          ],
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+          "default": "default"
         },
         "className": {
           "type": "string",
@@ -17987,7 +18639,7 @@
         "selectionMode": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared20"
+              "$ref": "#/definitions/shared21"
             },
             {
               "type": "string",
@@ -17999,10 +18651,10 @@
         "value": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared21"
+              "$ref": "#/definitions/shared22"
             },
             {
-              "$ref": "#/definitions/shared22"
+              "$ref": "#/definitions/shared23"
             }
           ]
         }
@@ -18018,10 +18670,10 @@
           "type": "object",
           "properties": {
             "selectionMode": {
-              "$ref": "#/definitions/shared20"
+              "$ref": "#/definitions/shared21"
             },
             "value": {
-              "$ref": "#/definitions/shared21"
+              "$ref": "#/definitions/shared22"
             }
           },
           "required": [
@@ -18039,7 +18691,7 @@
               "const": "multiple"
             },
             "value": {
-              "$ref": "#/definitions/shared22"
+              "$ref": "#/definitions/shared23"
             }
           },
           "required": [
@@ -18218,6 +18870,23 @@
           "properties": {
             "kind": {
               "type": "string",
+              "const": "flag"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "shared15": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
               "const": "priority"
             },
             "level": {
@@ -18253,23 +18922,26 @@
             },
             {
               "$ref": "#/definitions/shared14"
+            },
+            {
+              "$ref": "#/definitions/shared15"
             }
           ],
           "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
         },
-        "shared15": {
+        "shared16": {
           "type": "string",
           "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
         },
-        "shared16": {
+        "shared17": {
           "type": "boolean",
           "description": "Disable interaction with the option; use it when the action is unavailable."
         },
-        "shared17": {
+        "shared18": {
           "type": "string",
           "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
         },
-        "shared18": {
+        "shared19": {
           "type": "string",
           "enum": [
             "default",
@@ -18277,7 +18949,7 @@
           ],
           "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
         },
-        "shared19": {
+        "shared20": {
           "type": "array",
           "items": {
             "type": "string"
@@ -18303,19 +18975,19 @@
               "$ref": "#/definitions/shared6"
             },
             "shortcut": {
-              "$ref": "#/definitions/shared15"
-            },
-            "isDisabled": {
               "$ref": "#/definitions/shared16"
             },
-            "disabledReason": {
+            "isDisabled": {
               "$ref": "#/definitions/shared17"
             },
-            "tone": {
+            "disabledReason": {
               "$ref": "#/definitions/shared18"
             },
-            "keywords": {
+            "tone": {
               "$ref": "#/definitions/shared19"
+            },
+            "keywords": {
+              "$ref": "#/definitions/shared20"
             }
           },
           "required": [
@@ -18324,13 +18996,13 @@
           ],
           "additionalProperties": false
         },
-        "shared20": {
+        "shared21": {
           "type": "string",
           "const": "single",
           "description": "single picks one value; multiple toggles values and keeps the popover open.",
           "default": "single"
         },
-        "shared21": {
+        "shared22": {
           "anyOf": [
             {
               "type": "string"
@@ -18341,7 +19013,7 @@
           ],
           "description": "Selected id or null in single mode; string[] in multiple mode."
         },
-        "shared22": {
+        "shared23": {
           "type": "array",
           "items": {
             "type": "string"
@@ -18570,6 +19242,23 @@
               "properties": {
                 "kind": {
                   "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
                   "const": "priority"
                 },
                 "level": {
@@ -18680,6 +19369,130 @@
         "value"
       ],
       "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
+    },
+    "RadioCard": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "What the option is called."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short line under the title."
+        },
+        "leading": {
+          "x-kit": "node",
+          "description": "Before the title: a logo, icon or avatar."
+        },
+        "trailing": {
+          "x-kit": "node",
+          "description": "After the title, at the end of the card: a price or a badge."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title",
+        "value"
+      ],
+      "description": "Radio options as cards with a leading logo, a title, a description and a trailing price."
+    },
+    "RadioCardGroup": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the control."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text shown while the field is invalid (or a function of the validation result)."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "`Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`)."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The selected value (controlled)."
+        },
+        "defaultValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The initially selected value (uncontrolled)."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Radix compatibility: prefer `isDisabled`."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Radix compatibility: prefer `isRequired`."
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "isRequired": {
+          "type": "boolean"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
     },
     "RadioGroup": {
       "type": "object",
@@ -19434,9 +20247,10 @@
           "type": "string",
           "enum": [
             "relative",
-            "time"
+            "time",
+            "dateTime"
           ],
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day) for event lines, as in Timeline.",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day) or \"dateTime\" (date and time of day) for event lines, as in Timeline.",
           "default": "relative"
         }
       },
@@ -21686,6 +22500,15 @@
           "description": "Visual treatment for the search field; choose the variant that matches its context and emphasis.",
           "default": "default"
         },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
         "placeholder": {
           "type": "string",
           "description": "Hint shown before a value is entered; use it to suggest the expected search field input."
@@ -21882,6 +22705,23 @@
                     "required": [
                       "kind",
                       "color"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "flag"
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "country"
                     ],
                     "additionalProperties": false
                   },
@@ -22100,19 +22940,19 @@
                           "$ref": "#/definitions/shared5"
                         },
                         "shortcut": {
-                          "$ref": "#/definitions/shared14"
-                        },
-                        "isDisabled": {
                           "$ref": "#/definitions/shared15"
                         },
-                        "disabledReason": {
+                        "isDisabled": {
                           "$ref": "#/definitions/shared16"
                         },
-                        "tone": {
+                        "disabledReason": {
                           "$ref": "#/definitions/shared17"
                         },
-                        "keywords": {
+                        "tone": {
                           "$ref": "#/definitions/shared18"
+                        },
+                        "keywords": {
+                          "$ref": "#/definitions/shared19"
                         }
                       },
                       "required": [
@@ -22190,6 +23030,15 @@
           ],
           "description": "Visual treatment for the select; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
         },
         "id": {
           "type": "string"
@@ -22378,6 +23227,23 @@
           "properties": {
             "kind": {
               "type": "string",
+              "const": "flag"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "shared14": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
               "const": "priority"
             },
             "level": {
@@ -22413,23 +23279,26 @@
             },
             {
               "$ref": "#/definitions/shared13"
+            },
+            {
+              "$ref": "#/definitions/shared14"
             }
           ],
           "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
         },
-        "shared14": {
+        "shared15": {
           "type": "string",
           "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
         },
-        "shared15": {
+        "shared16": {
           "type": "boolean",
           "description": "Disable interaction with the option; use it when the action is unavailable."
         },
-        "shared16": {
+        "shared17": {
           "type": "string",
           "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
         },
-        "shared17": {
+        "shared18": {
           "type": "string",
           "enum": [
             "default",
@@ -22437,7 +23306,7 @@
           ],
           "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
         },
-        "shared18": {
+        "shared19": {
           "type": "array",
           "items": {
             "type": "string"
@@ -22460,19 +23329,19 @@
               "$ref": "#/definitions/shared5"
             },
             "shortcut": {
-              "$ref": "#/definitions/shared14"
-            },
-            "isDisabled": {
               "$ref": "#/definitions/shared15"
             },
-            "disabledReason": {
+            "isDisabled": {
               "$ref": "#/definitions/shared16"
             },
-            "tone": {
+            "disabledReason": {
               "$ref": "#/definitions/shared17"
             },
-            "keywords": {
+            "tone": {
               "$ref": "#/definitions/shared18"
+            },
+            "keywords": {
+              "$ref": "#/definitions/shared19"
             },
             "id": {
               "anyOf": [
@@ -22648,6 +23517,23 @@
               "required": [
                 "kind",
                 "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
               ],
               "additionalProperties": false
             },
@@ -23112,6 +23998,82 @@
       "additionalProperties": false,
       "x-kit-aria": true,
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
+    },
+    "SidebarAccount": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The signed-in person: initials, the visible name and the tooltip in the rail."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "Optional second line under the name (company, role, email)."
+        },
+        "avatarSrc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional picture; initials show without it."
+        },
+        "menu": {
+          "x-kit": "node",
+          "description": "The `Menu` the row opens, above it (`placement=\"top start\"` by default)."
+        },
+        "isPending": {
+          "type": "boolean",
+          "description": "Something the menu started is on its way (sign-out): the row shows a spinner and is busy.",
+          "default": false
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "menu"
+      ],
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+    },
+    "SidebarAction": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node",
+          "description": "The action's name; the tooltip and accessible name in the rail."
+        },
+        "icon": {
+          "x-kit": "node",
+          "description": "Leading icon; the only visible part in the rail."
+        },
+        "href": {
+          "type": "string",
+          "description": "Navigate through the Kit router."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children",
+        "icon"
+      ],
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
     },
     "SidebarContent": {
       "type": "object",
@@ -23662,6 +24624,23 @@
                     "properties": {
                       "kind": {
                         "type": "string",
+                        "const": "flag"
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "country"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
                         "const": "priority"
                       },
                       "level": {
@@ -23769,6 +24748,28 @@
         "label": {
           "type": "string",
           "description": "Accessible name for the sort menu; provide it when the control needs a clear label."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it.",
+          "default": "sm"
         },
         "className": {
           "type": "string",
@@ -24020,7 +25021,7 @@
         },
         "action": {
           "x-kit": "node",
-          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`."
+          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action."
         },
         "icon": {
           "anyOf": [
@@ -24068,6 +25069,11 @@
         "valueClassName": {
           "type": "string",
           "description": "Extra classes on the value (e.g. `text-success`)."
+        },
+        "pressable": {
+          "type": "boolean",
+          "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
+          "default": false
         },
         "children": {
           "x-kit": "node"
@@ -24293,6 +25299,56 @@
         "children"
       ],
       "description": "Status icon + status name — the standard way to show a work item's status."
+    },
+    "Steps": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable id; `currentStep` and `onStepPress` use it."
+              },
+              "label": {
+                "type": "string",
+                "description": "Short step name: \"Addresses\", \"Parcels\", \"Carrier\", \"Review\"."
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The wizard's steps, in order. Steps before `currentStep` are done, steps after it are next."
+        },
+        "currentStep": {
+          "type": "string",
+          "description": "Id of the step the person is on."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "currentStep"
+      ],
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
     },
     "SubmenuTrigger": {
       "type": "object",
@@ -24520,6 +25576,23 @@
               "required": [
                 "kind",
                 "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
               ],
               "additionalProperties": false
             },
@@ -24896,6 +25969,23 @@
                         "properties": {
                           "kind": {
                             "type": "string",
+                            "const": "flag"
+                          },
+                          "country": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "country"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
                             "const": "priority"
                           },
                           "level": {
@@ -25062,6 +26152,84 @@
       "x-kit-aria": true,
       "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange."
     },
+    "TagField": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The tags, in order."
+        },
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only with an `aria-label`."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the field."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Error from the form. Shown instead of the description, and wins over a `validate` message."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "compact"
+          ],
+          "description": "Control size, like TextField.",
+          "default": "md"
+        },
+        "maxTags": {
+          "type": "number",
+          "description": "No more than this many tags; further ones are ignored."
+        },
+        "validate": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown in the empty input while there are no tags."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables typing and hides the remove buttons."
+        },
+        "isRequired": {
+          "type": "boolean",
+          "description": "Marks the label as required with the Kit asterisk."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the text input, for forms that read it."
+        },
+        "id": {
+          "type": "string",
+          "description": "Id of the text input; the label points at it."
+        },
+        "className": {
+          "type": "string",
+          "description": "Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags."
+    },
     "Textarea": {
       "type": "object",
       "properties": {
@@ -25213,6 +26381,23 @@
           ],
           "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "default": "control"
+        },
+        "startAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only."
+        },
+        "endAdornment": {
+          "x-kit": "node",
+          "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only."
         },
         "id": {
           "type": "string"
@@ -25528,9 +26713,10 @@
           "type": "string",
           "enum": [
             "relative",
-            "time"
+            "time",
+            "dateTime"
           ],
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
           "default": "relative"
         },
         "earlierLabel": {
@@ -25751,9 +26937,10 @@
           "type": "string",
           "enum": [
             "relative",
-            "time"
+            "time",
+            "dateTime"
           ],
-          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading carries the date).",
+          "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
           "default": "relative"
         },
         "timeUnavailableLabel": {
@@ -26352,6 +27539,23 @@
               "required": [
                 "kind",
                 "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
               ],
               "additionalProperties": false
             },

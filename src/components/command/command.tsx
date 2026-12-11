@@ -42,6 +42,10 @@ const groupHeading = (node: HTMLElement) => node.querySelector<HTMLElement>(":sc
 /** True inside CommandDialog, so the input takes focus when the palette opens. */
 const InDialogContext = createContext(false);
 
+/** Height of the results list: `md` (default) caps it at 320px, `lg` lets it grow to 60% of the viewport. */
+export type CommandSize = "md" | "lg";
+const CommandSizeContext = createContext<CommandSize>("md");
+
 /**
  * A searchable list of actions (cmdk): type to filter, arrows to move, Enter
  * to run. The building block of the ⌘K palette and inline "jump to" pickers.
@@ -89,14 +93,20 @@ export function CommandInput({ className, autoFocus, ref, ...props }: CommandInp
   );
 }
 
-export type CommandListProps = ComponentProps<typeof Cmdk.List>;
+export type CommandListProps = ComponentProps<typeof Cmdk.List> & {
+  /** Overrides the size the surrounding `CommandDialog` sets. */
+  size?: CommandSize;
+};
 
-/** Scrollable results area (max 320px). */
-export function CommandList({ className, ...props }: CommandListProps) {
+/** Scrollable results area (max 320px; `size="lg"` or `CommandDialog size="lg"` allows up to 60% of the viewport). */
+export function CommandList({ className, size, ...props }: CommandListProps) {
+  const inherited = useContext(CommandSizeContext);
+  const resolved = size ?? inherited;
   return (
     <Cmdk.List
       data-slot="command-list"
-      className={cn("max-h-(--size-step-80) scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
+      data-size={resolved}
+      className={cn(resolved === "lg" ? "max-h-[60vh]" : "max-h-(--size-step-80)", "scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
       {...props}
     />
   );
@@ -216,6 +226,8 @@ export interface CommandDialogProps extends Omit<CommandProps, "children"> {
   onOpenChange?: (isOpen: boolean) => void;
   /** Accessible name of the dialog and the search. Default "Command palette". */
   label?: string;
+  /** Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. @default "md" */
+  size?: CommandSize;
 }
 
 /**
@@ -230,6 +242,7 @@ export function CommandDialog({
   defaultOpen,
   onOpenChange,
   label: labelMessageOverride,
+  size = "md",
   children,
   className,
   ...props
@@ -246,10 +259,12 @@ export function CommandDialog({
       aria-label={label}
     >
       <InDialogContext.Provider value>
+        <CommandSizeContext.Provider value={size}>
         {/* cmdk's vim bindings use Ctrl+K/J; Ctrl+K is the palette toggle on Windows and Linux. */}
         <Command label={label} className={className} vimBindings={false} {...props}>
           {children}
         </Command>
+        </CommandSizeContext.Provider>
       </InDialogContext.Provider>
     </Dialog>
   );

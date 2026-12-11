@@ -40,6 +40,7 @@ Phones show one month with quick ranges above; larger forms show two months.
 | `emptyLabel` | `string` |  | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. |
 | `size` | `ControlSize` | `"md"` | Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -147,6 +148,15 @@ export default function RangeFormats() {
       ],
       "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
       "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+      "default": "control"
     },
     "emptyLabel": {
       "type": "string",

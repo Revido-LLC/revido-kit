@@ -20,11 +20,11 @@ import {
   type SelectProps as AriaSelectProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import type { ControlVariant } from "../../lib/control-styles";
+import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -201,6 +201,8 @@ export interface SelectProps
   size?: FieldSize;
   /** Visual treatment for the select; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  shape?: ControlShape;
 }
 
 /**
@@ -225,12 +227,13 @@ export function Select({
   placeholder: placeholderMessageOverride,
   size = "md",
   variant = "default",
+  shape = "control",
   label,
   description,
   errorMessage,
   ...props
 }: SelectProps) {
-  const portalContainer = useModalPortalContainer();
+  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const placeholder = placeholderMessageOverride === undefined ? t("Select…") : placeholderMessageOverride;
   return (
@@ -248,7 +251,7 @@ export function Select({
       <AriaButton
         data-slot="select-trigger"
         className={cn(
-          fieldControlVariants({ size, variant }),
+          fieldControlVariants({ size, variant, shape }),
           "cursor-pointer justify-between text-start",
           "pressed:bg-background-active",
           "group-data-[open]/select:border-ring group-data-[invalid]/select:border-destructive",
@@ -261,7 +264,7 @@ export function Select({
       <FieldHelp description={description} errorMessage={errorMessage} />
       {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
           that fights the parent modal (ComboBox already sets this via context). */}
-      <Popover UNSTABLE_portalContainer={portalContainer} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <Popover {...placementProps} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}

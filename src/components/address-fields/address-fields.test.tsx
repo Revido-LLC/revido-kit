@@ -70,6 +70,15 @@ describe("AddressFields", () => {
     expect(group).toHaveAttribute("data-country", "NL");
   });
 
+  it("shows an SVG flag on the selected country and on every country option, not emoji letters", () => {
+    const { container } = render(<AddressFields value={{ country: "NL" }} countries={["NL", "BE", "FR"]} />);
+    expect(container.querySelector('[data-slot="country-flag"]')).toHaveAttribute("data-country", "NL");
+    fireEvent.click(within(screen.getByRole("group", { name: "Address" })).getAllByRole("button")[0]!);
+    const options = screen.getAllByRole("option");
+    expect(options.map((option) => option.querySelector('[data-slot="country-flag"]')?.getAttribute("data-country"))).toEqual(["NL", "BE", "FR"]);
+    expect(options.map((option) => option.textContent)).toEqual(["Netherlands", "Belgium", "France"]);
+  });
+
   it("shows a state list, ZIP code and a single street line for the US", () => {
     render(<AddressFields value={{ country: "US", state: "CA" }} />);
     expect(labels()).toEqual(["Street address", "Apartment, suite, etc.", "City", "State", "ZIP code"]);
@@ -146,7 +155,7 @@ describe("AddressFields", () => {
     render(<AddressFields value={{ country: "NL" }} countries={["NL", "BE", "DE"]} preferredCountries={["DE"]} />);
     fireEvent.keyDown(screen.getByRole("combobox", { name: "Country" }), { key: "ArrowDown" });
     expect(screen.getAllByRole("option").map(option => option.querySelector("[data-slot=option-label]")?.textContent)).toEqual(["Germany", "Netherlands", "Belgium"]);
-    expect(within(screen.getByRole("option", {name:"Germany"})).getByText("🇩🇪")).toBeTruthy();
+    expect(screen.getByRole("option", { name: "Germany" }).querySelector("[data-slot=country-flag]")).toHaveAttribute("data-country", "DE");
   });
 
   it("can force the house number into the street line", () => {

@@ -1,1 +1,1 @@
-Revido Kit. Make it look like you. React components, themes, and a builder you can chat with. kit.revido.co
+Revido Kit. Make it look like you. React components, themes, and a builder you can chat with. Beside it, a chat prompt asks for a billing overview and the page the builder made: totals and an invoice table. kit.revido.co

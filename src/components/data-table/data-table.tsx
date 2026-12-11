@@ -16,7 +16,7 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { ChevronDown, ChevronUp, ChevronsUpDown } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import {
   Button as AriaButton,
   Cell,
@@ -70,6 +70,17 @@ export interface DataTableFooterCell {
   /** @default the alignment of the first column it covers (from `columnAlign`), else "start" */
   align?: DataTableAlign;
 }
+
+/** A CSS length for a `DataTable` column width: rem or a CSS custom property. */
+export type DataTableColumnLength = `${number}rem` | `var(--${string})`;
+
+/**
+ * Width of one column. A bare length fixes the column (width, min and max); the object form sets
+ * any of them, e.g. `{ minWidth: "8rem", maxWidth: "20rem" }`. Text beyond the cap is truncated.
+ */
+export type DataTableColumnWidth =
+  | DataTableColumnLength
+  | { width?: DataTableColumnLength; minWidth?: DataTableColumnLength; maxWidth?: DataTableColumnLength };
 
 /** Horizontal alignment of a column's header, cells and footer cells. "end" is for numbers and amounts. */
 export type DataTableAlign = "start" | "end";
@@ -143,6 +154,19 @@ export interface DataTableProps<TData extends { id: string }> {
   scrollClassName?: string;
   /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
   firstColumnWidth?: `${number}rem` | `var(--${string})`;
+  /**
+   * Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare
+   * length ("10rem") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is
+   * truncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first
+   * column. Columns not listed keep sizing to their content.
+   */
+  columnWidths?: Readonly<Partial<Record<string, DataTableColumnWidth>>>;
+  /**
+   * Hides the table's own "n selected" summary in the footer, for when a `BulkActionBar` (or other
+   * UI) already shows the count. Selection itself is unchanged.
+   * @default false
+   */
+  hideSelectionSummary?: boolean;
   /** Empty placeholder when `data` is empty. */
   emptyState?: ReactNode;
   /** Replace data with matching placeholder rows while content loads. */
@@ -153,6 +177,8 @@ export interface DataTableProps<TData extends { id: string }> {
   onRowAction?: (row: TData) => void;
   /** Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. */
   onRowPress?: (row: TData, event: DataTableRowPressEvent) => void;
+  /** Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. */
+  getRowLabel?: (row: TData) => string;
   /** Disable interactions on auxiliary data rows such as totals and empty placeholders. */
   isRowDisabled?: (row: TData) => boolean;
   /** Content before a visible row; return null when it continues the previous group. Spans every column. */
@@ -269,11 +295,14 @@ export function DataTable<TData extends { id: string }>({
   maxHeight,
   scrollClassName,
   firstColumnWidth,
+  columnWidths,
+  hideSelectionSummary = false,
   emptyState,
   loading = false,
   loadingRows = 5,
   onRowAction,
   onRowPress,
+  getRowLabel,
   isRowDisabled,
   renderGroupHeader,
   renderRowDetails,
@@ -319,6 +348,20 @@ export function DataTable<TData extends { id: string }>({
     minWidth: width,
     maxWidth: width,
   };
+  /** Inline size styles for a column, merging the first-column pin/width with `columnWidths`. */
+  function columnStyle(index: number, columnId: string): CSSProperties | undefined {
+    const base = index === 0 ? firstColumnStyle : undefined;
+    const custom = columnWidths?.[columnId];
+    if (!custom) return base;
+    const sized = typeof custom === "string" ? { width: custom, minWidth: custom, maxWidth: custom } : custom;
+    return { ...base, ...sized };
+  }
+  /** Size past which cell text is truncated, or undefined when the column is unbounded. */
+  function columnCap(index: number, columnId: string): string | undefined {
+    const custom = columnWidths?.[columnId];
+    if (custom) return typeof custom === "string" ? custom : (custom.maxWidth ?? custom.width);
+    return index === 0 ? width : undefined;
+  }
   const selectionStyle = stickyFirstColumn
     ? { insetInlineStart: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
     : undefined;
@@ -433,7 +476,7 @@ export function DataTable<TData extends { id: string }>({
                   id={columnKey(header.id)}
                   isRowHeader={index === 0}
                   allowsSorting={canSort}
-                  style={index === 0 ? firstColumnStyle : undefined}
+                  style={columnStyle(index, header.column.id)}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
                     "h-row border-b border-border px-3 text-start whitespace-nowrap", tableStyle.header,
@@ -472,7 +515,7 @@ export function DataTable<TData extends { id: string }>({
               {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
+                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
@@ -501,7 +544,7 @@ export function DataTable<TData extends { id: string }>({
               >
                 {selectable ? (
                   <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
-                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
+                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
                           className={checkboxBoxClassName({
@@ -521,11 +564,11 @@ export function DataTable<TData extends { id: string }>({
                 ) : null}
                 {row.getAllCells().map((cell, index) => {
                   const value = cell.getValue();
-                  const truncate = index === 0 && Boolean(width);
+                  const cap = columnCap(index, cell.column.id);
                   return (
                     <Cell
                       key={cell.id}
-                      style={index === 0 ? firstColumnStyle : undefined}
+                      style={columnStyle(index, cell.column.id)}
                       data-sticky-shadow={(index === 0 && showShadow) || undefined}
                       className={cn(
                         "border-b border-border-subtle px-3 text-foreground",
@@ -537,8 +580,8 @@ export function DataTable<TData extends { id: string }>({
                         index === 0 && stickyFirstColumn && stickyBottom && "z-sticky-corner",
                       )}
                     >
-                      {truncate ? (
-                        <div className="truncate" style={{ maxWidth: `calc(${width} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
+                      {cap ? (
+                        <div className="truncate" style={{ maxWidth: `calc(${cap} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
                           <table.FlexRender cell={cell} />
                         </div>
                       ) : <table.FlexRender cell={cell} />}
@@ -571,13 +614,13 @@ export function DataTable<TData extends { id: string }>({
           </TableFooter> : null}
         </Table>
       </div>
-      {!hidePagination && !loading ? <Pagination
+      {!hidePagination && !loading && totalRows > 0 ? <Pagination
         total={totalRows}
         page={currentPagination.pageIndex + 1}
         pageSize={effectivePageSize}
         pageSizeOptions={pageSizeOptions}
         itemLabel={itemLabel}
-        selectedCount={selectedCount}
+        selectedCount={hideSelectionSummary ? 0 : selectedCount}
         onClearSelection={() => changeSelection({})}
         onPaginationChange={({ page, pageSize: nextSize }) => changePagination({ pageIndex: page - 1, pageSize: nextSize })}
         className="px-3"

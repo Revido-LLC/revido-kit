@@ -1,15 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 test('searches components with an accessible empty state', async ({ page }) => {
-  await page.goto('/components');
-  // The components pages have a sidebar with its own search; scope to it.
+  await page.goto('/components/button');
+  // The component pages have a sidebar with its own search (the index filters in its toolbar instead); scope to the sidebar.
   const search = page.locator('aside[data-slot="sidebar"]').getByRole('searchbox', { name: 'Search components' });
   await search.fill('badge');
   await expect(page.getByRole('link', { name: /badge/i }).first()).toBeVisible();
   await search.fill('not-a-real-component-xyz');
   await expect(page.getByText('No components found.')).toBeVisible();
   await search.fill('');
-  await expect(page.getByRole('link', { name: /badge/i }).first()).toBeVisible();
+  // Clearing brings the job sections back.
+  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('button', { name: 'Take actions', exact: true })).toBeVisible();
 });
 
 test('mobile navigation exposes component, example and documentation links', async ({ page }) => {

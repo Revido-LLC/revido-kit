@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "./overlay";
+import { isInFloatingOverlay, popoverWidths, shouldCloseModalOnInteractOutside } from "./overlay";
 
 afterEach(() => {
   document.body.style.pointerEvents = "";
@@ -31,5 +31,18 @@ describe("shouldCloseModalOnInteractOutside", () => {
 
     document.body.style.pointerEvents = "none";
     expect(shouldCloseModalOnInteractOutside(document.documentElement)).toBe(false);
+  });
+});
+
+describe("popoverWidths", () => {
+  it("caps every fixed width by the viewport token, which a modal host narrows to its panel", () => {
+    for (const size of ["xs", "compact", "sm", "md", "lg", "xl"] as const) {
+      expect(popoverWidths[size]).toContain(`w-(--popover-width-${size})`);
+      expect(popoverWidths[size]).toContain("max-w-(--popover-viewport-max)");
+    }
+  });
+
+  it("limits a content-sized layer to the wide limit or the space available, whichever is smaller", () => {
+    expect(popoverWidths.auto).toBe("max-w-[min(var(--popover-width-lg),var(--popover-viewport-max))]");
   });
 });

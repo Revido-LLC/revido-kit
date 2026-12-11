@@ -6,6 +6,7 @@ import { KeyboardContext, Text, useContextProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
+import { CountryFlag } from "../country-flag/country-flag";
 import { Icon, type IconTone } from "../icon/icon";
 import type { IconName } from "../icon/icon-registry";
 import { Kbd } from "../kbd/kbd";
@@ -50,8 +51,9 @@ export function OptionLeadingContent({ leading, inheritColor = false }: {
     case "avatar": visual = <Avatar size="xs" name={leading.name} src={leading.src} shape={leading.shape} aria-hidden />; break;
     case "color": visual = <span data-slot="option-color" className="size-(--size-step-3) rounded-sm border border-border-subtle bg-(--option-color)" style={{ "--option-color": leading.color } as CSSProperties} />; break;
     case "priority": visual = <PriorityIcon level={leading.level} />; break;
+    case "flag": visual = <CountryFlag country={leading.country} />; break;
   }
-  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className="flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)">{visual}</span>;
+  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className={cn("flex size-(--size-step-4) shrink-0 items-center justify-center", leading.kind !== "flag" && "[&_svg]:size-(--size-step-4)")}>{visual}</span>;
 }
 
 function OptionShortcut({ shortcut }: { shortcut: string }) {

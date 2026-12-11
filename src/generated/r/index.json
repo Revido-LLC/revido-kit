@@ -100,6 +100,12 @@
       "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
     },
     {
+      "name": "bulk-action-bar",
+      "type": "registry:ui",
+      "title": "BulkActionBar",
+      "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu."
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -307,7 +313,7 @@
       "name": "command-list",
       "type": "registry:ui",
       "title": "CommandList",
-      "description": "Scrollable results area (max 320px)."
+      "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport)."
     },
     {
       "name": "command-loading",
@@ -380,6 +386,18 @@
       "type": "registry:ui",
       "title": "CountChip",
       "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
+    },
+    {
+      "name": "country-flag",
+      "type": "registry:ui",
+      "title": "CountryFlag",
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label."
+    },
+    {
+      "name": "country-select",
+      "type": "registry:ui",
+      "title": "CountrySelect",
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
     },
     {
       "name": "cursor-pagination",
@@ -1078,6 +1096,18 @@
       "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
     },
     {
+      "name": "radio-card",
+      "type": "registry:ui",
+      "title": "RadioCard",
+      "description": "Radio options as cards with a leading logo, a title, a description and a trailing price."
+    },
+    {
+      "name": "radio-card-group",
+      "type": "registry:ui",
+      "title": "RadioCardGroup",
+      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "RadioGroup",
@@ -1306,6 +1336,18 @@
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
     },
     {
+      "name": "sidebar-account",
+      "type": "registry:ui",
+      "title": "SidebarAccount",
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+    },
+    {
+      "name": "sidebar-action",
+      "type": "registry:ui",
+      "title": "SidebarAction",
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
+    },
+    {
       "name": "sidebar-content",
       "type": "registry:ui",
       "title": "SidebarContent",
@@ -1432,6 +1474,12 @@
       "description": "Status icon + status name — the standard way to show a work item's status."
     },
     {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+    },
+    {
       "name": "submenu-trigger",
       "type": "registry:ui",
       "title": "SubmenuTrigger",
@@ -1508,6 +1556,12 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange."
+    },
+    {
+      "name": "tag-field",
+      "type": "registry:ui",
+      "title": "TagField",
+      "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags."
     },
     {
       "name": "textarea",

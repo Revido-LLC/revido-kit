@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FilterBar, isFilterActive, type FilterField, type FilterValue } from "./filter-bar";
+import { FilterBar, FilterButton, isFilterActive, type FilterField, type FilterValue } from "./filter-bar";
 
 afterEach(cleanup);
 
@@ -250,5 +250,17 @@ describe("FilterBar", () => {
     expect(valuesPane().getByRole("button", { name: "Previous results" })).toBeDisabled();
     press(valuesPane().getByRole("button", { name: "Next results" }));
     expect(onNext).toHaveBeenCalled();
+  });
+});
+
+describe("FilterButton size", () => {
+  it("is sm by default and follows size, count badge included", () => {
+    const { rerender } = render(<FilterButton fields={FIELDS} value={{}} onChange={() => undefined} />);
+    expect(screen.getByRole("button", { name: "Filter" })).toHaveClass("h-control-height-sm");
+    rerender(<FilterButton size="md" fields={FIELDS} value={{ status: { values: ["todo"] } }} onChange={() => undefined} />);
+    const button = screen.getByRole("button", { name: /Filter, 1 active/ });
+    expect(button).toHaveClass("h-control-height-md");
+    expect(button).not.toHaveClass("h-control-height-sm");
+    expect(within(button).getByText("1")).toHaveClass("text-xs");
   });
 });

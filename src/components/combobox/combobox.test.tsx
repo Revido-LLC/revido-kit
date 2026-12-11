@@ -172,3 +172,14 @@ describe("ComboBox", () => {
     expect(within(screen.getByRole("listbox")).getAllByRole("option").map((o) => o.textContent)).toEqual(["Initech"]);
   });
 });
+
+describe("ComboBox shape", () => {
+  it("frame and chevron button follow shape", () => {
+    const items = [{ id: "doing", label: "Doing" }];
+    const { container, rerender } = render(<ComboBox label="Status" items={items} />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-control");
+    rerender(<ComboBox label="Status" items={items} shape="pill" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+    expect(container.querySelector("[role=group] button")).toHaveClass("rounded-pill");
+  });
+});

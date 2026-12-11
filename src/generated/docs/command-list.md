@@ -1,13 +1,13 @@
 # CommandList
 
-> Scrollable results area (max 320px).
+> Scrollable results area (max 320px; `size="lg"` or `CommandDialog size="lg"` allows up to 60% of the viewport).
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandList } from "@revido/kit";`
 - Live docs: /design/components/command-list
 
-Scrollable results area (max 320px).
+Scrollable results area (max 320px; `size="lg"` or `CommandDialog size="lg"` allows up to 60% of the viewport).
 
 ## When to use
 
@@ -29,6 +29,7 @@ Scrollable results area (max 320px).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `CommandSize` |  | Overrides the size the surrounding `CommandDialog` sets. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -89,6 +90,14 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "Overrides the size the surrounding `CommandDialog` sets."
+    },
     "children": {
       "x-kit": "node"
     },

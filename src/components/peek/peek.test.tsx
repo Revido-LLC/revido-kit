@@ -36,6 +36,19 @@ describe("Peek", () => {
     expect(screen.queryByRole("separator", { name: "Resize peek" })).toBeNull();
   });
 
+  it("clips instead of hiding overflow, so overlays portaled into the panel can never scroll it", () => {
+    render(
+      <Peek isOpen aria-label="Record">
+        <PeekBody>Details</PeekBody>
+      </Peek>,
+    );
+    const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
+    // Popover, Select, Menu… portal into this panel (ModalPortalContext). `overflow: hidden` keeps it a scroll
+    // container, so their boxes let focus/scrollIntoView scroll the whole drawer (Select in Popover at 390 px).
+    expect(panel.className).toContain("overflow-clip");
+    expect(panel.className).not.toContain("overflow-hidden");
+  });
+
   it("exposes a resize handle when not expanded", () => {
     render(
       <Peek isOpen aria-label="Record">
@@ -114,11 +127,15 @@ describe("Peek", () => {
     const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
     expect(panel).toBeTruthy();
     expect(panel.hasAttribute("data-inset")).toBe(true);
-    expect(panel.className).toContain("md:rounded-dialog");
+    // Rounded and bordered at every width (no phone-only flush variant), and inset even without an app shell.
+    expect(panel.className).toContain("rounded-dialog");
+    expect(panel.className).not.toContain("rounded-none");
+    expect(panel.className).not.toContain("max-md:");
     expect(panel.className).toContain("shadow-dialog");
-    expect(panel.style.top).toContain("shell-inset");
-    expect(panel.style.right).toContain("shell-inset");
-    expect(panel.style.bottom).toContain("shell-inset");
+    for (const edge of [panel.style.top, panel.style.right, panel.style.bottom]) {
+      expect(edge).toContain("--peek-inset");
+      expect(edge).toContain("--drawer-inset");
+    }
   });
 
   it("notifies onExitComplete after isOpen becomes false", async () => {

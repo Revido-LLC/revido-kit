@@ -57,6 +57,12 @@ export const { meta, examples } = defineExamples(
       code: `<Breadcrumbs items={trail} maxItems={4} />`,
     },
     {
+      name: "Large",
+      description: "`size=\"large\"` sets the whole trail to the page-title size. PageBar passes it for `titleSize=\"large\"`.",
+      render: () => <Breadcrumbs size="large" items={[TRAIL[3]!, TRAIL[4]!, TRAIL[5]!]} />,
+      code: `<Breadcrumbs size="large" items={trail} />`,
+    },
+    {
       name: "In-place parent record",
       description: "Open a parent in the current drawer through onAction, without changing the route.",
       render: () => <InPlaceDemo />,

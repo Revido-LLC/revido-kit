@@ -54,4 +54,46 @@ describe("NumberField", () => {
     expect(screen.getByText("Per hour")).toBeInTheDocument();
     expect(screen.getByText("Required")).toBeInTheDocument();
   });
+
+  describe("adornments", () => {
+    it("shows a currency code inside the field edge while the number stays right-aligned", () => {
+      render(<NumberField label="Amount" defaultValue={1234.5} align="end" startAdornment="€" endAdornment="EUR" />);
+      const input = screen.getByRole("textbox", { name: "Amount" });
+      const group = input.parentElement!;
+      expect(Array.from(group.children).map((node) => node.textContent || node.tagName)).toEqual(["€", "INPUT", "EUR"]);
+      expect(input).toHaveClass("text-end", "flex-1");
+    });
+
+    it("keeps the stepper at the far end after an end unit", () => {
+      render(<NumberField label="Hours" endAdornment="h" showStepper />);
+      const group = screen.getByRole("textbox", { name: "Hours" }).parentElement!;
+      expect(group.children[1]).toHaveTextContent("h");
+      expect(group.lastElementChild).toContainElement(screen.getByRole("button", { name: /Increase|Increment/i }));
+    });
+
+    it("focuses the number when a unit is pressed", () => {
+      render(<NumberField label="Amount" endAdornment="EUR" />);
+      fireEvent.mouseDown(screen.getByText("EUR"));
+      expect(screen.getByRole("textbox", { name: "Amount" })).toHaveFocus();
+    });
+
+    it("still parses and reports the typed number", () => {
+      const onChange = vi.fn();
+      render(<NumberField label="Amount" endAdornment="EUR" onChange={onChange} />);
+      const input = screen.getByRole("textbox", { name: "Amount" });
+      fireEvent.change(input, { target: { value: "42" } });
+      fireEvent.blur(input);
+      expect(onChange).toHaveBeenLastCalledWith(42);
+    });
+  });
+});
+
+describe("NumberField shape", () => {
+  it("frame and stepper buttons follow shape", () => {
+    const { container, rerender } = render(<NumberField aria-label="Qty" showStepper />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-control");
+    rerender(<NumberField aria-label="Qty" showStepper shape="pill" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+    expect(container.querySelector("button[slot=increment], button[aria-label*=ncrease]")).toHaveClass("rounded-pill");
+  });
 });

@@ -10,7 +10,10 @@
 A single labelled metric on a Card surface — pipeline totals, forecast,
 overdue counts. Use in a `PageSummary` row or a metrics strip. Footer
 actions go in `action` via `StatCardAction` and pin to the bottom so a grid
-of cards lines up; for a pressable whole card use `Card variant="interactive"`.
+of cards lines up. With `pressable` the whole card goes where its action goes.
+
+Hierarchy: the value is primary, the label is secondary text, and the action is quieter than
+the label (tertiary, underlined; cobalt on hover or press).
 
 ## When to use
 
@@ -18,7 +21,7 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 
 ## When not to use
 
-- Interactive cards that open a record — use Card variant="interactive".
+- Interactive cards that open a record — use Card variant="interactive". A metric that opens its list is a StatCard with `pressable`.
 - Long prose or lists — StatCard is for one number.
 - Primary page actions — use Button, not StatCardAction.
 
@@ -32,14 +35,30 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 |---|---|---|---|
 | `label` (required) | `ReactNode` |  | Metric label (e.g. “Pipeline”). |
 | `value` (required) | `ReactNode` |  | The number or short value — use tabular numerals via the default styles. |
-| `action` | `ReactNode` |  | Optional drill-down control pinned to the bottom of the card — typically a `StatCardAction` (“View invoices”). Cards in a grid stretch to equal height so every action sits on the same baseline. For a whole-card open target, use `Card variant="interactive"`. |
+| `action` | `ReactNode` |  | Optional drill-down control pinned to the bottom of the card — typically a `StatCardAction` (“View invoices”). Cards in a grid stretch to equal height so every action sits on the same baseline. Set `pressable` to make the whole card open the action. |
 | `detail` | `ReactNode` |  | Optional context under the value (period, unit, delta). Always above the action. |
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
+| `pressable` | `boolean` | `false` | The whole card presses its `StatCardAction`: a press anywhere on the card goes where the action goes, and the card shows a hover border. It stays one link for keyboards and screen readers (the action's), so there is no second tab stop. Needs an `action`. |
 | `valueClassName` | `string` |  | Extra classes on the value (e.g. `text-success`). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
+
+### Pressable cards
+
+With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<StatCard
+  pressable
+  label="Orders to process"
+  value="13"
+  action={<StatCardAction href="/orders">Process orders</StatCardAction>}
+/>
+```
 
 ### Metrics row
 
@@ -70,6 +89,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
@@ -111,7 +131,7 @@ Usage fragment · Supply the application values shown below.
     },
     "action": {
       "x-kit": "node",
-      "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`."
+      "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. Set `pressable` to make the\nwhole card open the action."
     },
     "icon": {
       "anyOf": [
@@ -159,6 +179,11 @@ Usage fragment · Supply the application values shown below.
     "valueClassName": {
       "type": "string",
       "description": "Extra classes on the value (e.g. `text-success`)."
+    },
+    "pressable": {
+      "type": "boolean",
+      "description": "The whole card presses its `StatCardAction`: a press anywhere on the card goes where the\naction goes, and the card shows a hover border. It stays one link for keyboards and screen\nreaders (the action's), so there is no second tab stop. Needs an `action`.",
+      "default": false
     },
     "children": {
       "x-kit": "node"

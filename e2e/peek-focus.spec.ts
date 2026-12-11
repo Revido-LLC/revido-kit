@@ -106,7 +106,8 @@ for (const viewport of [VIEWPORTS[0]!, VIEWPORTS[3]!]) {
     const dialog = page.getByRole("dialog", { name: "Record" });
     await expect(dialog).toHaveAttribute("aria-modal", "true");
     const width = await page.locator('[data-slot="peek"]').evaluate((el) => el.getBoundingClientRect().width);
-    expect(width).toBeGreaterThanOrEqual(viewport.width - 2);
+    // As wide as the viewport allows: the Peek floats, inset 12px (--drawer-inset) from both edges, even expanded.
+    expect(width).toBeGreaterThanOrEqual(viewport.width - 24 - 2);
     // Everything outside the Peek is inert.
     expect(await page.evaluate(() => Array.from(document.body.children).filter((el) => !el.contains(document.querySelector('[data-slot="peek"]')) && !["SCRIPT", "STYLE"].includes(el.tagName)).every((el) => el.hasAttribute("inert")))).toBe(true);
     // Resize handle is out of the tab order.

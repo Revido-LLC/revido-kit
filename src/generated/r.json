@@ -102,6 +102,12 @@
         "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
       },
       {
+        "name": "bulk-action-bar",
+        "type": "registry:ui",
+        "title": "BulkActionBar",
+        "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu."
+      },
+      {
         "name": "button",
         "type": "registry:ui",
         "title": "Button",
@@ -309,7 +315,7 @@
         "name": "command-list",
         "type": "registry:ui",
         "title": "CommandList",
-        "description": "Scrollable results area (max 320px)."
+        "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport)."
       },
       {
         "name": "command-loading",
@@ -382,6 +388,18 @@
         "type": "registry:ui",
         "title": "CountChip",
         "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
+      },
+      {
+        "name": "country-flag",
+        "type": "registry:ui",
+        "title": "CountryFlag",
+        "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label."
+      },
+      {
+        "name": "country-select",
+        "type": "registry:ui",
+        "title": "CountrySelect",
+        "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
       },
       {
         "name": "cursor-pagination",
@@ -1080,6 +1098,18 @@
         "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
       },
       {
+        "name": "radio-card",
+        "type": "registry:ui",
+        "title": "RadioCard",
+        "description": "Radio options as cards with a leading logo, a title, a description and a trailing price."
+      },
+      {
+        "name": "radio-card-group",
+        "type": "registry:ui",
+        "title": "RadioCardGroup",
+        "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+      },
+      {
         "name": "radio-group",
         "type": "registry:ui",
         "title": "RadioGroup",
@@ -1308,6 +1338,18 @@
         "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
       },
       {
+        "name": "sidebar-account",
+        "type": "registry:ui",
+        "title": "SidebarAccount",
+        "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it."
+      },
+      {
+        "name": "sidebar-action",
+        "type": "registry:ui",
+        "title": "SidebarAction",
+        "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\"."
+      },
+      {
         "name": "sidebar-content",
         "type": "registry:ui",
         "title": "SidebarContent",
@@ -1434,6 +1476,12 @@
         "description": "Status icon + status name — the standard way to show a work item's status."
       },
       {
+        "name": "steps",
+        "type": "registry:ui",
+        "title": "Steps",
+        "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers."
+      },
+      {
         "name": "submenu-trigger",
         "type": "registry:ui",
         "title": "SubmenuTrigger",
@@ -1510,6 +1558,12 @@
         "type": "registry:ui",
         "title": "Tabs",
         "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange."
+      },
+      {
+        "name": "tag-field",
+        "type": "registry:ui",
+        "title": "TagField",
+        "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags."
       },
       {
         "name": "textarea",
@@ -2059,6 +2113,34 @@
         "status": "beta",
         "docs": "/design/components/breakdown",
         "import": "import { Breakdown } from \"@revido/kit\";"
+      }
+    },
+    "bulk-action-bar": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bulk-action-bar",
+      "type": "registry:ui",
+      "title": "BulkActionBar",
+      "description": "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "data-table",
+        "pagination",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "components/bulk-action-bar.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/bulk-action-bar\nimport { BulkActionBar, Button, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/bulk-action-bar",
+        "import": "import { BulkActionBar } from \"@revido/kit\";"
       }
     },
     "button": {
@@ -3029,7 +3111,7 @@
       "name": "command-list",
       "type": "registry:ui",
       "title": "CommandList",
-      "description": "Scrollable results area (max 320px).",
+      "description": "Scrollable results area (max 320px; `size=\"lg\"` or `CommandDialog size=\"lg\"` allows up to 60% of the viewport).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3401,6 +3483,63 @@
         "status": "stable",
         "docs": "/design/components/count-chip",
         "import": "import { CountChip } from \"@revido/kit\";"
+      }
+    },
+    "country-flag": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "country-flag",
+      "type": "registry:ui",
+      "title": "CountryFlag",
+      "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "country-select",
+        "address-fields",
+        "phone-field"
+      ],
+      "files": [
+        {
+          "path": "components/country-flag.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/country-flag\nimport { CountryFlag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CountryFlag country=\"NL\" size=\"md\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/country-flag",
+        "import": "import { CountryFlag } from \"@revido/kit\";"
+      }
+    },
+    "country-select": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "country-select",
+      "type": "registry:ui",
+      "title": "CountrySelect",
+      "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "country-flag",
+        "combo-box",
+        "address-fields",
+        "phone-field"
+      ],
+      "files": [
+        {
+          "path": "components/country-select.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/country-select\nimport { CountrySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [country, setCountry] = useState<string | null>(\"NL\");\n    <CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/country-select",
+        "import": "import { CountrySelect } from \"@revido/kit\";"
       }
     },
     "cursor-pagination": {
@@ -5056,7 +5195,7 @@
         {
           "path": "components/list-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row\nimport { ListRow, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row\nimport { ListRow, Card, CardHeader, CardTitle, CardAction, Button, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n        <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n      </CardHeader>\n      <ListView aria-label=\"Recent shipments\" divided>\n        <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n      </ListView>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5113,7 +5252,7 @@
         {
           "path": "components/list-row-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowGroup label=\"In progress\" count={3} />\n    <ListView aria-label=\"In progress\" items={inProgress}>…</ListView>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, Card, CardHeader, CardTitle, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader><CardTitle size=\"large\"><h2>Shipments</h2></CardTitle></CardHeader>\n      <ListRowGroup divided label=\"Needs attention\" count={1} />\n      <ListView aria-label=\"Needs attention\" divided>…</ListView>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5143,7 +5282,7 @@
         {
           "path": "components/list-view.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-view\nimport { ListView, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-view\nimport { ListView, Card, CardHeader, CardTitle, CardAction, Button, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n        <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n      </CardHeader>\n      <ListView aria-label=\"Recent shipments\" divided>\n        <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n      </ListView>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5199,7 +5338,7 @@
         {
           "path": "components/menu-item.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/menu-item\nimport { MenuItem, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/menu-item\nimport { MenuItem, BulkActionBar, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6739,6 +6878,60 @@
         "import": "import { Radio } from \"@revido/kit\";"
       }
     },
+    "radio-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-card",
+      "type": "registry:ui",
+      "title": "RadioCard",
+      "description": "Radio options as cards with a leading logo, a title, a description and a trailing price.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "radio-group",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/radio-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/radio-card\nimport { RadioCard, RadioCardGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/radio-card",
+        "import": "import { RadioCard } from \"@revido/kit\";"
+      }
+    },
+    "radio-card-group": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-card-group",
+      "type": "registry:ui",
+      "title": "RadioCardGroup",
+      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "radio-group",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/radio-card-group.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/radio-card-group\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/radio-card-group",
+        "import": "import { RadioCardGroup } from \"@revido/kit\";"
+      }
+    },
     "radio-group": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "radio-group",
@@ -7807,6 +8000,62 @@
         "import": "import { Sidebar } from \"@revido/kit\";"
       }
     },
+    "sidebar-account": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar-account",
+      "type": "registry:ui",
+      "title": "SidebarAccount",
+      "description": "The account row at the foot of a sidebar: avatar, name (and an optional second line) and an\nup/down chevron, one full-width press target that opens the account menu above it.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "tooltip",
+        "breadcrumbs",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "components/sidebar-account.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-account\nimport { SidebarAccount, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "stable",
+        "docs": "/design/components/sidebar-account",
+        "import": "import { SidebarAccount } from \"@revido/kit\";"
+      }
+    },
+    "sidebar-action": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar-action",
+      "type": "registry:ui",
+      "title": "SidebarAction",
+      "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\".",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "tooltip",
+        "breadcrumbs",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "components/sidebar-action.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-action\nimport { SidebarAction, SidebarContent, SidebarGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarContent>\n      <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n      <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n    </SidebarContent>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "stable",
+        "docs": "/design/components/sidebar-action",
+        "import": "import { SidebarAction } from \"@revido/kit\";"
+      }
+    },
     "sidebar-content": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sidebar-content",
@@ -7853,7 +8102,7 @@
         {
           "path": "components/sidebar-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-footer\nimport { SidebarFooter, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n    <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-footer\nimport { SidebarFooter, SidebarAccount, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8271,7 +8520,7 @@
         {
           "path": "components/stat-card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card\nimport { StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n    <StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card\nimport { StatCard, StatCardAction } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      pressable\n      label=\"Orders to process\"\n      value=\"13\"\n      action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8301,7 +8550,7 @@
         {
           "path": "components/stat-card-action.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      label=\"Receivables\"\n      value=\"$73.5k\"\n      detail=\"12 open\"\n      action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n    />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      pressable\n      label=\"Orders to process\"\n      value=\"13\"\n      action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8389,6 +8638,34 @@
         "status": "stable",
         "docs": "/design/components/status-label",
         "import": "import { StatusLabel } from \"@revido/kit\";"
+      }
+    },
+    "steps": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "work-steps",
+        "breadcrumbs",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "components/steps.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/steps\nimport { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "beta",
+        "docs": "/design/components/steps",
+        "import": "import { Steps } from \"@revido/kit\";"
       }
     },
     "submenu-trigger": {
@@ -8744,6 +9021,34 @@
         "status": "stable",
         "docs": "/design/components/tabs",
         "import": "import { Tabs } from \"@revido/kit\";"
+      }
+    },
+    "tag-field": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tag-field",
+      "type": "registry:ui",
+      "title": "TagField",
+      "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "multi-combo-box",
+        "text-field",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "components/tag-field.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/tag-field\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/tag-field",
+        "import": "import { TagField } from \"@revido/kit\";"
       }
     },
     "textarea": {

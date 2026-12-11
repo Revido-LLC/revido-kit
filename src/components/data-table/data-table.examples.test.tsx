@@ -20,10 +20,19 @@ describe("DataTable examples", () => {
       "Literal rows and columns",
       "Sortable + paginated",
       "Selectable",
+      "Column widths and external selection count",
       "Sticky totals, row presses and loading",
       "URL-controlled rows",
       "Links and bold in cells",
     ]);
+  });
+
+  it("names the Selectable example's row checkboxes from getRowLabel, not the row id", () => {
+    const selectable = examples.find(({ name }) => name === "Selectable")!;
+    render(<>{selectable.render()}</>);
+    expect(screen.getByRole("checkbox", { name: "Select ada@example.com Ada Lovelace — client portal engineering" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select grace@example.com Grace Hopper" })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /^Select [0-9] / })).not.toBeInTheDocument();
   });
 
   it("renders every example without app context", () => {

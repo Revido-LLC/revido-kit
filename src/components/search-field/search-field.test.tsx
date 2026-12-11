@@ -26,3 +26,18 @@ describe("SearchField", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("");
   });
 });
+
+describe("SearchField shape", () => {
+  it("defaults to the control radius", () => {
+    const { container } = render(<SearchField aria-label="Search" />);
+    const frame = container.querySelector("[role=group]")!;
+    expect(frame).toHaveClass("rounded-control");
+    expect(frame).not.toHaveClass("rounded-pill");
+  });
+
+  it("pill rounds the frame and the clear button", () => {
+    const { container } = render(<SearchField aria-label="Search" shape="pill" defaultValue="x" />);
+    expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+    expect(screen.getByRole("button", { name: /clear/i })).toHaveClass("rounded-pill");
+  });
+});

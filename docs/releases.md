@@ -35,7 +35,7 @@ Run step 4 with `publish` false and download the reviewed artifact and
 with write access to `@revido` then stages those exact bytes:
 
 ```sh
-npm stage publish ./revido-kit-0.14.1.tgz --ignore-scripts --access public --tag latest
+npm stage publish ./revido-kit-0.15.1.tgz --ignore-scripts --access public --tag latest
 ```
 
 Use the staged package review to approve the first release with 2FA. Verify
@@ -105,7 +105,9 @@ docs hash to catch different artifacts that claim the same version.
    npm tarball integrity and matches the manifest, registry, and docs against
    the checkout. The docs bind to the Kit source used in the demos. The build
    stops if they differ. Use this export for production. A normal build is a
-   preview and its AI prompts identify it as such.
+   preview and its AI prompts identify it as such. Build from a full clone: the
+   sitemap dates each page from git history, and a shallow clone omits those
+   dates rather than publish wrong ones.
 2. Record both active Cloudflare deployments and Worker version IDs. Upload the
    reviewed builder candidate and its immutable Studio asset. Preserve the active
    production bindings and generation controls. The builder's current production
@@ -142,8 +144,8 @@ they use. Moving npm's `latest` tag requires no site or builder deploy.
 Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido/kit@0.14.1
-pnpm add -E @revido/kit@0.14.1
+npm install --save-exact @revido/kit@0.15.1
+pnpm add -E @revido/kit@0.15.1
 ```
 
 The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)

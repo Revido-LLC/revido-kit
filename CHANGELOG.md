@@ -1,5 +1,137 @@
 # @revido/kit
 
+## 0.25.0
+
+### Minor Changes
+
+- 84054a9: Close four gaps from the BUZ design review. `Steps` now shows the current step's label in full at narrow widths (the other steps shrink to numbers) instead of truncating it. `ListRowGroup` takes `divided` so its heading uses the same 24px inset as the rows of a `divided` `ListView` and the `CardHeader`. `DataTable` takes `columnWidths` (a fixed width or `{ width, minWidth, maxWidth }` per column id, truncating text past the cap) so columns do not jump between pages, and `hideSelectionSummary` to hide the footer's "n selected" when a `BulkActionBar` already shows the count. Defaults are unchanged.
+
+## 0.24.1
+
+### Patch Changes
+
+- 6e6a153: Overlay the spinner cleanly over icon-only buttons (`size="icon*"`) when `pending` is set, hiding the underlying icon instead of rendering both side by side while keeping `aria-disabled` focus retention.
+
+## 0.24.0
+
+### Minor Changes
+
+- 6433df1: Add `BulkActionBar` (floating selection bar with count, Clear, actions and a ⋯ menu, plus `useBulkActionBarInset()` so the last row stays visible), `Steps` (horizontal wizard progress, ported from the beta StepIndicator of #74 gap 7), `TagField` (free-text tags from Enter, comma, Tab or paste) and `RadioCard` / `RadioCardGroup` (radio options as cards with a leading logo and a trailing price). `DataTable` no longer renders its pager when there are no rows, so an `emptyState` is not followed by "0–0 of 0". `CommandDialog` and `CommandList` get a `size` prop (`lg` = up to 60% of the viewport). New Kit messages: `Bulk actions`, `Remove {tag}`, `Step {current} of {total}`.
+- 1dd5f01: Add an optional `getRowLabel` to `DataTable`: a readable name for each row that fills `{row}` in the row selection checkbox's `Select {row}` message, so a screen reader announces "Select Invoice INV-204" instead of a technical row id such as `3f2a…:EUR`. An empty or blank result, or omitting the prop, keeps the row `id`, so existing screens do not change. Selection stays keyed by `id`. No new message key; `LOCALIZATION.md` notes how `{row}` is filled.
+
+## 0.23.2
+
+### Patch Changes
+
+- e08a2b7: The npm page now links to kit.revido.co instead of the private repository, lists search keywords, and the README install commands no longer pin an old version.
+
+## 0.23.1
+
+### Patch Changes
+
+- 1ee5ff6: `SegmentedControl` no longer spills past its container when the options are wider than the room available. The track now scrolls sideways with no scrollbar, fades the edge (or both edges) that hides more options, and scrolls the selected option into view inside the track without moving the page. While it scrolls, focus rings are drawn inside each option so the scroll edge cannot clip them. A track whose options fit is unchanged: no scroll container, no fade, and the same classes as before.
+
+  The Avatar "Image with fallback" example now fails its image with an undecodable inline image in place of `/nonexistent.jpg`, so pages that render the example no longer send a request that 404s. The example's code is unchanged.
+
+## 0.23.0
+
+### Minor Changes
+
+- 4d82d17: Add `size` to the list view controls `FilterButton`, `SortMenu` and `DisplayOptions` (same values as `Button` `size`: `xs`, `sm`, `md`, `lg`, icon sizes). Default stays `sm` (28px), so existing screens do not change. Set `size="md"` to match md fields (Select, SearchField) at 32px in one toolbar. The icon follows the size, and the FilterButton count badge uses a larger type step at `md` and `lg`. The "Toolbar with pill fields" example now uses md fields and `FilterButton size="md"` so every control is 32px tall.
+
+## 0.22.0
+
+### Minor Changes
+
+- 811d088: Add `shape?: "control" | "pill"` (same names as Button `shape`) to the field family: Input, TextField, SearchField, Select, ComboBox, MultiComboBox, NumberField, DatePicker and DateRangePicker. Default stays `control` (6px), so existing screens do not change. `pill` rounds the frame and the inner buttons (clear, chevron, steppers, calendar) so fields can sit in a toolbar beside SegmentedControl, FilterButton and Button. `controlVariants`, `controlInputVariants`, `controlAffordanceVariants` and `fieldControlVariants` take `shape`. Multiline TextField and Textarea stay `control`. CommandTrigger no longer hard-codes `rounded-control`: it passes Button `shape` (default `control`, so it looks the same) and accepts `shape="pill"`.
+
+## 0.21.0
+
+### Minor Changes
+
+- d62c926: Badge category tones and a clearer StatCard hierarchy.
+
+  - `Badge` gets four category tones, `category-1` to `category-4`, for colour-coding the KIND of a chip (delivery type, destination, option) without implying a status. They work in `soft`, `outline` and `dot`, are built on new tokens (`--category-N` for text and dot, `--badge-category-N` for the opaque soft surface; light and dark, AA contrast checked), and none of them is a status hue. Status tones (`neutral`, `primary`, `success`, `warning`, `danger`, `info`) are unchanged and still mean state. New exports: `BADGE_STATUS_TONES`, `BADGE_CATEGORY_TONES`, `BadgeStatusTone`, `BadgeCategoryTone`. `BADGE_TONES` now lists all ten. The Kit does not name the categories: the app picks one tone per kind and keeps it.
+  - `StatCard` default style change for every consumer: the label is now `text-foreground-secondary` with medium weight (was tertiary grey), and `StatCardAction` is quieter than the label: tertiary text, underlined, cobalt only on hover or press (was always cobalt). Order of importance is value, label, action. Props and markup are unchanged; a consumer that wants the old look has no switch for it.
+
+## 0.20.0
+
+### Minor Changes
+
+- 2f613fc: Country flags, a generic country select, and an even Callout padding.
+
+  - **CountryFlag** (new): a small SVG flag for an ISO 3166-1 alpha-2 code, in three sizes, decorative (`aria-hidden`; the country name beside it is the label). SVG on purpose: emoji flags render as two letters on Windows. Flags come from the new dependency `country-flag-icons` (MIT, 1.6.x), which every consumer of the Kit now installs; the flag set is ~330 KB of source in a single module, so an app that imports `CountryFlag`, `CountrySelect`, `AddressFields` or `PhoneField` ships all flags (tree-shaking does not apply to the lookup by code).
+  - **Option leading `{ kind: "flag", country }`** (new): the flag shows in Select, ComboBox, Menu options, closed values and chips like the other leading kinds, at its own 3:2 ratio.
+  - **CountrySelect** (new): a searchable country picker (ComboBox) with the flag on every option and before the selected name. The value is an ISO alpha-2 code (`value`, `defaultValue`, `onChange`, `name` submits the code); names are localized with `Intl.DisplayNames` in the Kit locale; `countries` restricts and orders the list, `preferredCountries` pins a first group.
+  - **AddressFields** and **PhoneField** country pickers now show an SVG flag on the selected value and on every option. This is a visible default change for every consumer of these two components: AddressFields drops its emoji flag (blank letters on Windows), PhoneField gains a flag before the dialling code.
+  - **Callout** (default style change for every consumer): in the default stack layout without actions, a details toggle, dismiss or summary, the padding around the text is now equal on all sides. The icon box and the title no longer add the 28px control row, so a title-only callout is about 8px shorter vertically (16px padding all round); a description keeps a 4px gap under the title. A callout with any control, `density="compact"` and `layout="banner"` are unchanged.
+
+## 0.19.1
+
+### Patch Changes
+
+- 0d13075: A `Tooltip` around a link-style `Button` now opens on hover and keyboard focus. `Button` with `href` (router or `reloadDocument`) and `Button asChild` around an `<a>` now hand the ref, `tabIndex`, ids, `data-*`, `aria-*` and event handlers a parent injects (a Tooltip's pointer, focus and keyboard handlers, a Radix trigger's props) to the anchor they render, instead of dropping them, and chain them with the Button's own press handlers; `onClick` is honoured on links too. `Slot` (behind `asChild`) now merges its ref with the child's own. This also removes the "`<Focusable>` child must be focusable" warning. No new props.
+
+## 0.19.0
+
+### Minor Changes
+
+- 04839bb: Floating layers place themselves where they are not cut off, inside Sheets and Peeks and on phones.
+
+  - **Placement.** Popover, Menu, ContextMenu, Select, ComboBox, MultiCombobox, DatePicker, DateRangePicker, the Filter popover and Tooltip flip to the side with room and shift along the edge (React Aria's defaults, now actually effective inside modals) and cap their width to the space available: the drawer when inside one, else the viewport. A 34rem Filter popover in a narrow drawer, or on a 390px phone, shrinks instead of being clipped; a content-sized popover stays within its size cap. Fixes layers opened from a trigger at the end of a right Sheet running past the viewport edge: React Aria clamps an overlay with the portal container's own offset ignored, so Sheet, Dialog and Peek now hand their floating children a viewport-origin host (`data-slot="overlay-host"`) inside the panel, which also narrows `--popover-viewport-max` to the panel so the existing width caps follow the drawer. Layers keep their margin from a floating drawer's edge.
+  - **DateRangePicker** shows one month and the quick ranges stacked when the drawer or popover is too narrow for two months, instead of clipping the pair.
+  - **Sheet** (left and right) and **Peek** always open as a floating panel: inset from the viewport edges by the new `--drawer-inset` token (12px; it follows `--shell-inset` when the app sets one, and Peek still honours `--peek-inset`), with rounded corners, a border and a shadow, at every width including phones and expanded Peek. The bottom Sheet is unchanged.
+  - **DatePicker / DateRangePicker** with `displayFormat="day-month"` or `"month-day"` keep that format while editing: the segments stay in display order (day, month name, year; ordinal day for `month-day`) with the same separators, so focusing the field no longer reflows `4 Jan, 2027` into `1 / 4 / 2027`. The typeable segments are the display, built from the same layout as the unfocused text (the separate overlay and its `data-slot="date-display"` are gone for outline fields; ghost triggers keep theirs). Timestamps with a time of day keep the locale layout. The calendar button always sits at the far end of the field, however wide it is.
+  - **TextField** and **NumberField** take `startAdornment` and `endAdornment`: a quiet currency symbol or code, unit or icon inside the field edge. Pressing a unit focuses the input; right-aligned numbers (`align="end"`) keep working, and an end unit sits before the stepper. TextField without an adornment renders exactly as before.
+
+## 0.18.1
+
+### Patch Changes
+
+- 9004233: Peek and `RecordDrawer` no longer scroll away when a picker opens inside them. A `Select` (or Menu, ComboBox, DatePicker) inside a `Popover` inside the drawer could scroll the whole drawer panel on phones as its list took focus, pushing the popover off-screen and closing the list. The panel now clips its overflow (`overflow-clip`) instead of hiding it, so overlays portaled into it can never scroll it.
+
+## 0.18.0
+
+### Minor Changes
+
+- 0213e90: Sidebar: `SidebarAccount` is the signed-in person at the foot of a sidebar: one full-width row (avatar, name, a second line, a chevron) that opens its account menu above it, the avatar alone in the rail, and a spinner while `isPending`. `SidebarAction` is the app's one main action above the first group: a full-width primary button, an icon button with a tooltip in the rail, and it closes the phone sheet when pressed. Group headings are small uppercase labels (`text-2xs`, wide tracking) closer to their items, and a long heading wraps.
+
+  `StatCard` takes `pressable`: with a `StatCardAction`, the whole card is the link of the action (one tab stop, the action stays the accessible name) and its action underlines on hover. The label is `text-sm`, the value `text-2xl`, and the action is a plain link that no longer gets a button background on hover.
+
+  `ListView` takes `divided`: rows span their container with a line between them and no rounded corners, for a list that fills a card under its header (as a "Recent" card). `CardTitle` takes `size="large"` for the title of such a card.
+
+  `InlineStatus` keeps its icon on the first line of the text, so a status that wraps or sits next to larger text no longer has the icon off centre.
+
+## 0.17.0
+
+### Minor Changes
+
+- 1547806: `PageBar` takes `titleSize="large"`: the page title and the ancestor trail before it ("Settings > My details") are set in the page-title size as one line, instead of a small grey trail next to a large title. `Breadcrumbs` gets the same `size="large"` option. The default is unchanged.
+
+  `ListView` takes `onReorder(keys, target, position)` for sortable lists. Every row can be dragged from anywhere on it (mouse, or long press on touch so the list still scrolls; links, buttons and inputs inside the row never start a drag), and shows a grab cursor while it can be dragged (not when reordering is locked), and gets a drag handle and move up / move down buttons (the keyboard and screen-reader way, disabled at the ends), and a drop line shows while dragging. `isReorderDisabled` and `reorderDisabledReason` lock reordering while a save runs or for view-only users. The new `reorderListItems` helper applies a move to your array. Without `onReorder` nothing changes.
+
+## 0.16.1
+
+### Patch Changes
+
+- 4c69c2b: Sidebar section headers wrap a long label onto more lines instead of ending it with an ellipsis, so "Give feedback and status" reads in full in the components rail.
+
+## 0.16.0
+
+### Minor Changes
+
+- 6c24eba: Timeline and TimelineItem: `timeFormat="dateTime"` shows the date and time of day on each item ("2 Dec 2026, 20:37") for logs where an item is read on its own rather than under its day heading.
+
+### Patch Changes
+
+- 4ec7807: RecordCommentStream event lines take `timeFormat="dateTime"` too, as Timeline does. In dateTime mode Timeline, TimelineItem and the event lines show the full date and time without a tooltip or title that would repeat it. Timeline gains a "Date and time per row" example.
+
+## 0.15.1
+
+### Patch Changes
+
+- fe23ffc: TimelineItem: align the time to the start of the item column instead of stretching it full width (it showed centred under the text).
+
 ## 0.15.0
 
 ### Minor Changes

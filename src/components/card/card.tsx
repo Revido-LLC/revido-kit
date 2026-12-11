@@ -90,9 +90,17 @@ export function CardHeader({ className, colors, style, ...props }: CardHeaderPro
   );
 }
 
+export interface CardTitleProps extends ComponentProps<"div"> {
+  /**
+   * `default` (body size) for a small or dense card. `large` (16px) for a card that heads a
+   * section of a page, such as a dashboard card with a list ("Recent shipments").
+   */
+  size?: "default" | "large";
+}
+
 /** Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page outline needs one. */
-export function CardTitle({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-title" className={cn("leading-none font-semibold text-foreground", className)} {...props} />;
+export function CardTitle({ className, size = "default", ...props }: CardTitleProps) {
+  return <div data-slot="card-title" data-size={size} className={cn("leading-none font-semibold text-foreground", size === "large" && "text-base", className)} {...props} />;
 }
 
 /** Secondary line under the CardTitle. */

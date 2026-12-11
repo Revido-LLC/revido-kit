@@ -19,6 +19,7 @@ describe("OptionLeadingContent", () => {
     { kind: "avatar", name: "Ada Lovelace", shape: "company" },
     { kind: "color", color: "var(--success)" },
     { kind: "priority", level: "urgent" },
+    { kind: "flag", country: "NL" },
   ];
   it.each(kinds)("gives $kind the same decorative 16px box", (leading) => {
     const { container } = render(<OptionLeadingContent leading={leading} />);
@@ -26,6 +27,13 @@ describe("OptionLeadingContent", () => {
     expect(box).toHaveClass("size-(--size-step-4)", "shrink-0");
     expect(box).toHaveAttribute("data-kind", leading.kind);
     expect(box).toHaveAttribute("aria-hidden", "true");
+  });
+  it("shows a decorative country flag at its own 3:2 ratio, not squeezed into the square icon rule", () => {
+    const { container } = render(<OptionLeadingContent leading={{ kind: "flag", country: "be" }} />);
+    const box = container.querySelector('[data-slot="option-leading"]')!;
+    expect(box.className).not.toContain("[&_svg]");
+    expect(box.querySelector('[data-slot="country-flag"]')).toHaveAttribute("data-country", "BE");
+    expect(box.querySelector("svg")).toHaveClass("size-full");
   });
   it("uses the category glyph and workflow colour for a status", () => {
     const { container } = render(<OptionLeadingContent leading={{ kind: "status", category: "done", color: "var(--success)" }} />);

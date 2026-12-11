@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-card-group",
+  "type": "registry:ui",
+  "title": "RadioCardGroup",
+  "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "radio-group",
+    "select"
+  ],
+  "files": [
+    {
+      "path": "components/radio-card-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/radio-card-group\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/radio-card-group",
+    "import": "import { RadioCardGroup } from \"@revido/kit\";"
+  }
+}

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
 import { meta as dataTableMeta } from "./data-table.examples";
+import { KitProvider } from "../../providers/kit-provider";
 
 afterEach(cleanup);
 
@@ -224,6 +225,41 @@ describe("DataTable", () => {
     fireEvent.click(screen.getByLabelText(/^Select 1/));
     expect(onRowSelectionChange).toHaveBeenCalled();
   });
+  describe("selection checkbox name", () => {
+    // React Aria names a row checkbox from its aria-label plus the row's first-column text, so the
+    // accessible name a screen reader announces is "<Select {row}> <first cell>". Header "Select All" is React Aria's own.
+    it("names each row checkbox from its id when getRowLabel is omitted", () => {
+      render(<DataTable aria-label="People" data={DATA} columns={columns} selectable />);
+      for (const name of ["Select 1 Ada", "Select 2 Grace", "Select 3 Alan"]) expect(screen.getByRole("checkbox", { name })).toBeInTheDocument();
+    });
+
+    it("names each row checkbox from getRowLabel, never from the technical id", () => {
+      const data: Row[] = [{ id: "3f2a9c1e-5b7d:EUR", name: "Ada", role: "Engineer" }, { id: "9d41c0aa-77e2:USD", name: "Grace", role: "Lead" }];
+      render(<DataTable aria-label="People" data={data} columns={columns} selectable getRowLabel={(row) => `${row.role} contract`} />);
+      expect(screen.getByRole("checkbox", { name: "Select Engineer contract Ada" })).toBeInTheDocument();
+      expect(screen.getByRole("checkbox", { name: "Select Lead contract Grace" })).toBeInTheDocument();
+      expect(screen.queryByRole("checkbox", { name: /EUR|USD|3f2a|9d41/ })).toBeNull();
+    });
+
+    it("falls back to the row id when getRowLabel returns an empty or blank string", () => {
+      const labels: Record<string, string> = { "1": "", "2": "   ", "3": "Research lead" };
+      render(<DataTable aria-label="People" data={DATA} columns={columns} selectable getRowLabel={(row) => labels[row.id]!} />);
+      for (const name of ["Select 1 Ada", "Select 2 Grace", "Select Research lead Alan"]) expect(screen.getByRole("checkbox", { name })).toBeInTheDocument();
+    });
+
+    it("still keys selection by row id when the checkbox is named by getRowLabel", () => {
+      const onRowSelectionChange = vi.fn();
+      render(<DataTable aria-label="People" data={DATA} columns={columns} selectable rowSelection={{}} onRowSelectionChange={onRowSelectionChange} getRowLabel={(row) => `${row.role} contract`} />);
+      fireEvent.click(screen.getByRole("checkbox", { name: "Select Lead contract Grace" }));
+      expect(onRowSelectionChange).toHaveBeenLastCalledWith({ "2": true });
+    });
+
+    it("fills {row} of a localized Select {row} message with the label", () => {
+      render(<KitProvider motion={false} messages={{ "Select {row}": "Rij {row} selecteren" }}><DataTable aria-label="Mensen" data={DATA} columns={columns} selectable getRowLabel={(row) => `${row.role} contract`} /></KitProvider>);
+      expect(screen.getByRole("checkbox", { name: "Rij Engineer contract selecteren Ada" })).toBeInTheDocument();
+    });
+  });
+
   it("preserves controlled selections from another server page", () => {
     const onRowSelectionChange = vi.fn();
     render(<DataTable aria-label="People" data={DATA.slice(0, 1)} columns={columns} selectable rowSelection={{ previous: true }} onRowSelectionChange={onRowSelectionChange} manualPagination total={10} />);
@@ -236,6 +272,40 @@ describe("DataTable", () => {
       <DataTable aria-label="People" data={[]} columns={columns} emptyState={<p>Nothing here</p>} />,
     );
     expect(screen.getByText("Nothing here")).toBeTruthy();
+    // No "0–0 of 0" pager under an empty state.
+    expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
+  });
+
+
+  it("fixes or bounds columns per id and truncates text past the cap", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} columnWidths={{ name: "10rem", role: { minWidth: "6rem", maxWidth: "12rem" } }} />);
+    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveStyle({ width: "10rem", minWidth: "10rem", maxWidth: "10rem" });
+    expect(screen.getByRole("columnheader", { name: "Role" })).toHaveStyle({ minWidth: "6rem", maxWidth: "12rem" });
+    expect(screen.getByText("Ada")).toHaveClass("truncate");
+    expect(screen.getByText("Ada")).toHaveStyle({ maxWidth: "calc(10rem - 1.5rem)" });
+    expect(screen.getByText("Engineer")).toHaveStyle({ maxWidth: "calc(12rem - 1.5rem)" });
+  });
+
+  it("keeps column sizing unchanged without columnWidths", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} />);
+    expect(screen.getByRole("columnheader", { name: "Role" }).getAttribute("style")).toBeNull();
+    expect(screen.getByText("Engineer")).not.toHaveClass("truncate");
+  });
+
+  it("applies columnWidths to loading cells and over firstColumnWidth", () => {
+    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} loading firstColumnWidth="12rem" columnWidths={{ name: "8rem", role: "9rem" }} />);
+    const cells = [...container.querySelectorAll('[data-slot="data-table-loading-row"]')[0]!.querySelectorAll("td")];
+    expect(cells[0]).toHaveStyle({ width: "8rem" });
+    expect(cells[1]).toHaveStyle({ width: "9rem" });
+  });
+
+  it("hides the footer selection summary on request without touching selection", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} selectable pageSize={2} rowSelection={{ "1": true }} onRowSelectionChange={onChange} />);
+    expect(screen.getByText("1 selected")).toBeTruthy();
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} selectable pageSize={2} rowSelection={{ "1": true }} onRowSelectionChange={onChange} hideSelectionSummary />);
+    expect(screen.queryByText("1 selected")).toBeNull();
+    expect(screen.getAllByRole("checkbox", { name: /Select Ada|Select 1/ })[0]).toBeChecked();
   });
 
   it("pins the first data header and cells only when requested and truncates full text", () => {

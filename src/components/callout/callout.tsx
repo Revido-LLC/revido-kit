@@ -115,10 +115,13 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
   const inlineBody = !title && !collapsible;
   const headerSummary = typeof summary === "function" ? summary({ isExpanded: expanded, setExpanded }) : summary;
   const hasControls = Boolean(actions || collapsible || onDismiss);
+  // Stack callouts with nothing to line the text up with (no actions, toggle, dismiss or summary) drop the
+  // control-height rows, so the padding around the text is the same on all four sides.
+  const plain = layout === "stack" && density !== "compact" && !hasControls && rendersNothing(headerSummary);
   const disclosure = collapsible ? <Button variant="ghost" size="icon-xs" aria-label={expanded ? collapseLabel : expandLabel} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null;
   const dismiss = onDismiss ? <Button variant="ghost" size="icon-xs" aria-label={dismissLabel} onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null;
   const inlineContent = inlineBody && (description || children) ? <>{description && children ? <div>{description}</div> : description}{children}</> : null;
-  const panel = inlineBody ? null : <div id={panelId} data-slot="callout-panel" className={cn(layout === "banner" && "empty:hidden", layout === "banner" && glyph && "ps-(--size-step-6)")}>
+  const panel = inlineBody ? null : <div id={panelId} data-slot="callout-panel" className={cn((layout === "banner" || plain) && "empty:hidden", plain && "pt-1", layout === "banner" && glyph && "ps-(--size-step-6)")}>
     {(!collapsible || expanded) && (description || children) ? <div className="min-w-0 flex flex-col gap-2">
       {description ? <div>{description}</div> : null}
       {children ? <div className={cn(collapsible && "border-t border-border-subtle pt-2")}>{children}</div> : null}
@@ -165,11 +168,11 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
         </div>
       ) : (
         <div data-slot="callout-header" className={cn("flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1", hasControls && "justify-between")}>
-          {glyph ? <span className="flex h-(--size-step-7) shrink-0 items-center"><Icon as={glyph} tone={treatment.iconTone} /></span> : null}
+          {glyph ? <span className={cn("flex shrink-0 items-center", plain ? "h-(--size-step-5)" : "h-(--size-step-7)")}><Icon as={glyph} tone={treatment.iconTone} /></span> : null}
           {/* The title claims basis-32 before a summary or controls share its line, so in a narrow callout they
               wrap below instead of squeezing it to a few characters; min-w-0 still lets it shrink when alone. */}
-          {title ? <div id={titleId} className="min-w-0 grow basis-32 break-words py-1 font-medium text-foreground @sm/callout:min-w-(--size-step-40)">{title}</div> : null}
-          {inlineContent ? <div className="min-w-0 grow basis-32 flex flex-col gap-2 break-words py-1 @sm/callout:min-w-(--size-step-40)">{inlineContent}</div> : null}
+          {title ? <div id={titleId} className={cn("min-w-0 grow basis-32 break-words font-medium text-foreground @sm/callout:min-w-(--size-step-40)", !plain && "py-1")}>{title}</div> : null}
+          {inlineContent ? <div className={cn("min-w-0 grow basis-32 flex flex-col gap-2 break-words @sm/callout:min-w-(--size-step-40)", !plain && "py-1")}>{inlineContent}</div> : null}
           {/* empty:hidden covers a summary component that renders null at runtime. */}
           {!rendersNothing(headerSummary) ? <div data-slot="callout-summary" className="flex min-h-(--size-step-7) min-w-0 flex-wrap items-center gap-x-2 gap-y-1 empty:hidden">{headerSummary}</div> : null}
           {hasControls ? (

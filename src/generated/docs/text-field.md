@@ -31,12 +31,15 @@ owns the label and error rendering.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
+| `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
 | `errorMessage` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` |  | Shown when the field is invalid; defaults to the browser/validator message. |
 | `inputClassName` | `string` |  | Classes for the input/textarea element (className styles the wrapper). |
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected text field input. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `size` | `ControlSize` | `"md"` | Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. |
+| `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the text field; choose the variant that matches its context and emphasis. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
@@ -113,7 +116,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `label`, `description`, `errorMessage`
+- Slots: `label`, `description`, `errorMessage`, `startAdornment`, `endAdornment`
 
 ### Props schema
 
@@ -174,6 +177,23 @@ Usage fragment · Supply the application values shown below.
       "description": "Visual treatment for the text field; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
+    },
+    "startAdornment": {
+      "x-kit": "node",
+      "description": "Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only."
+    },
+    "endAdornment": {
+      "x-kit": "node",
+      "description": "Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only."
+    },
     "id": {
       "type": "string"
     },
@@ -229,6 +249,7 @@ Usage fragment · Supply the application values shown below.
 
 - `text-field/text-field#project-name` — Label, description and validation in one component — the default for new forms.
 - `text-field/text-field#email` — Label, description and validation in one component — the default for new forms.
+- `text-field/units-inside-the-field` — `startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName="text-end"`. Single-line only. For parsed money use NumberField.
 
 ## Unsupported props
 

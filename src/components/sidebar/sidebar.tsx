@@ -1,7 +1,7 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { ChevronDown, ChevronsUpDown, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import {
   Children,
   cloneElement,
@@ -22,7 +22,10 @@ import {
 } from "react";
 import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
+import { MenuTrigger } from "../menu/menu";
+import { Spinner } from "../spinner/spinner";
 import { CountChip } from "../count-chip/count-chip";
 import { Sheet } from "../sheet/sheet";
 import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
@@ -299,14 +302,15 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
       data-slot="sidebar-group"
       aria-labelledby={label ? labelId : undefined}
       // The first group needs no rule above it in the rail.
-      className={cn("flex flex-col gap-3 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
+      // The heading sits close to its items (4px): it names them, so it reads as their label.
+      className={cn("flex flex-col gap-1 group-data-rail/sidebar:gap-3 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
       {...props}
     >
       {label ? (
         <>
           <h2
             id={labelId}
-            className="relative z-raised truncate px-2 pb-1.5 text-2xs font-medium text-foreground-tertiary group-data-rail/sidebar:sr-only"
+            className="relative z-raised px-2 text-2xs font-semibold tracking-wide text-foreground-tertiary uppercase group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>
@@ -342,7 +346,7 @@ function ItemContent({
   badge,
   badgeLabel,
   isActive,
-  trailing, trailingLabel, count,
+  trailing, trailingLabel, count, wrapLabel,
 }: {
   icon?: ReactNode;
   label: ReactNode;
@@ -352,6 +356,8 @@ function ItemContent({
   isActive?: boolean;
   trailing?: ReactNode;
   trailingLabel?: string;
+  /** Wrap a long label onto more lines instead of ending it with an ellipsis (section headers). */
+  wrapLabel?: boolean;
 }) {
   const { isRail } = useSidebar();
   return (
@@ -368,7 +374,7 @@ function ItemContent({
           {icon}
         </span>
       ) : null}
-      <span className="min-w-0 flex-1 truncate group-data-rail/sidebar:sr-only">{label}</span>
+      <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
       {count != null ? <CountChip count={count} tone="attention" overlay={isRail} /> : null}
       {badge != null ? (
         <span
@@ -599,6 +605,7 @@ export function SidebarSection({
           icon={icon}
           label={label}
           isActive={isActive}
+          wrapLabel
           trailing={
             <ChevronDown
               aria-hidden
@@ -665,5 +672,108 @@ export function SidebarTrigger({ className, label: labelMessageOverride }: { cla
     <Button variant="ghost" size="icon-sm" aria-label={label} aria-expanded={mobileOpen} onPress={toggleMobile} className={cn("md:hidden", className)}>
       <Menu />
     </Button>
+  );
+}
+
+export interface SidebarAccountProps {
+  /** The signed-in person: initials, the visible name and the tooltip in the rail. */
+  name: string;
+  /** Optional second line under the name (company, role, email). */
+  description?: ReactNode;
+  /** Optional picture; initials show without it. */
+  avatarSrc?: string | null;
+  /** The `Menu` the row opens, above it (`placement="top start"` by default). */
+  menu: ReactElement;
+  /** Accessible name of the row, such as "Account menu for Ada". Defaults to the name. */
+  "aria-label"?: string;
+  /** Something the menu started is on its way (sign-out): the row shows a spinner and is busy. */
+  isPending?: boolean;
+  className?: string;
+}
+
+/**
+ * The account row at the foot of a sidebar: avatar, name (and an optional second line) and an
+ * up/down chevron, one full-width press target that opens the account menu above it. In the
+ * rail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.
+ *
+ * Use it for the signed-in person's menu (switch account, language, sign out). Not for
+ * navigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the
+ * mobile sheet on press, and that would close the menu it opens.
+ */
+export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label": ariaLabel, isPending = false, className }: SidebarAccountProps) {
+  const { isRail } = useSidebar();
+  const trigger = (
+    <AriaButton
+      data-slot="sidebar-account"
+      aria-label={ariaLabel ?? name}
+      aria-busy={isPending || undefined}
+      className={cn(
+        "flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-start outline-none",
+        "transition-colors duration-(--duration-fast) hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+        "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
+        className,
+      )}
+    >
+      <Avatar size="md" name={name} src={avatarSrc} aria-hidden />
+      <span className="flex min-w-0 flex-1 flex-col group-data-rail/sidebar:sr-only">
+        <span className="truncate text-body font-medium text-foreground">{name}</span>
+        {description != null ? <span className="truncate text-xs text-foreground-tertiary">{description}</span> : null}
+      </span>
+      <span aria-hidden className="flex shrink-0 text-foreground-tertiary group-data-rail/sidebar:hidden">
+        {isPending ? <Spinner size="sm" /> : <ChevronsUpDown className="size-(--size-step-4)" />}
+      </span>
+    </AriaButton>
+  );
+  const placed = isValidElement<{ placement?: unknown }>(menu) && menu.props.placement === undefined ? cloneElement(menu, { placement: "top start" }) : menu;
+  return (
+    <MenuTrigger>
+      {isRail ? <Tooltip content={name} placement="end">{trigger}</Tooltip> : trigger}
+      {placed}
+    </MenuTrigger>
+  );
+}
+
+export interface SidebarActionProps {
+  /** The action's name; the tooltip and accessible name in the rail. */
+  children: ReactNode;
+  /** Leading icon; the only visible part in the rail. */
+  icon: ReactElement;
+  /** Navigate through the Kit router. */
+  href?: string;
+  /** Run an in-app action instead of navigating. */
+  onPress?: () => void;
+  className?: string;
+}
+
+/**
+ * The one primary action of an app, at the top of the sidebar's content, above the first
+ * group: "New shipment", "New invoice". A full-width primary button; in the rail an icon
+ * button with the name in a tooltip. Use at most one. Not for navigation to a list: that is a
+ * `SidebarItem`.
+ */
+export function SidebarAction({ children, icon, href, onPress, className }: SidebarActionProps) {
+  const { isRail, isMobile, setMobileOpen } = useSidebar();
+  const press = () => {
+    if (isMobile) setMobileOpen(false);
+    onPress?.();
+  };
+  if (isRail) {
+    return (
+      <div data-slot="sidebar-action" className={cn("flex justify-center", className)}>
+        <Tooltip content={children} placement="end">
+          <Button size="icon" href={href} onPress={press} aria-label={typeof children === "string" ? children : undefined}>
+            {icon}
+          </Button>
+        </Tooltip>
+      </div>
+    );
+  }
+  return (
+    <div data-slot="sidebar-action" className={cn("flex", className)}>
+      <Button href={href} onPress={press} className="w-full">
+        {icon}
+        {children}
+      </Button>
+    </div>
   );
 }

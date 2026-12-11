@@ -41,12 +41,15 @@ Replaces the ERP's FormattedNumberInput.
 | `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
+| `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
 | `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
+| `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the number field; choose the variant that matches its context and emphasis. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `decrementAriaLabel` | `string` |  | A custom aria-label for the decrement button. If not provided, the localized string "Decrement" is used. |
@@ -79,6 +82,16 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <NumberField label="Amount" value={amount} onChange={setAmount}
   formatOptions={{ style: "currency", currency: "EUR" }} />
+```
+
+### Units inside the field
+
+`startAdornment` / `endAdornment` show a symbol or code (`€`, `EUR`, `%`, `kg`) inside the field edge. The number keeps its `align`, so right-aligned amount columns stay aligned, and an end unit sits before the stepper.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<NumberField label="Amount" align="end" startAdornment="€" endAdornment="EUR" value={amount} onChange={setAmount} />
 ```
 
 ### Quantity with stepper
@@ -130,7 +143,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `label`, `description`
+- Slots: `label`, `description`, `startAdornment`, `endAdornment`
 
 ### Props schema
 
@@ -200,6 +213,15 @@ Usage fragment · Supply the application values shown below.
       "description": "Visual treatment for the number field; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "default": "control"
+    },
     "showStepper": {
       "type": "boolean",
       "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
@@ -217,6 +239,14 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Right-align the number (amount columns).",
       "default": "start"
+    },
+    "startAdornment": {
+      "x-kit": "node",
+      "description": "Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."
+    },
+    "endAdornment": {
+      "x-kit": "node",
+      "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
     },
     "id": {
       "type": "string"

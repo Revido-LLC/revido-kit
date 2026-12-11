@@ -290,7 +290,7 @@ export function PhoneField({
       const callingCode = getPhoneCallingCode(code);
       const countryName = countryNames?.of(code) ?? code;
       // Shared codes (+1 US/CA, +44 GB/JE/GG) are told apart by the name under the code; search matches both.
-      return { id: code, label: `+${callingCode}`, description: countryName, keywords: [countryName, callingCode, `+${callingCode}`] };
+      return { id: code, label: `+${callingCode}`, description: countryName, leading: { kind: "flag" as const, country: code }, keywords: [countryName, callingCode, `+${callingCode}`] };
     };
     const preferred = (preferredCountries ?? []).filter((code, index, list): code is PhoneCountryCode => isPhoneCountryCode(code) && allowed(code) && list.indexOf(code) === index);
     const pinned = new Set<string>(preferred);

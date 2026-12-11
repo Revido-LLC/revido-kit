@@ -6,6 +6,7 @@ export {
   CardFooter,
   CardHeader,
   CardTitle,
+  type CardTitleProps,
   cardVariants,
   type CardProps,
   type CardHeaderProps,

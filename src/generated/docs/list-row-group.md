@@ -7,9 +7,9 @@
 - Import: `import { ListRowGroup } from "@revido/kit";`
 - Live docs: /design/components/list-row-group
 
-Visual group heading above a block of `ListRow`s. Not a RAC section —
-nest rows as siblings under `ListView` and place this between them, or
-wrap static groups outside selection.
+Visual group heading above a block of `ListRow`s. Pass `divided` when the list below is a
+`divided` `ListView` in a `Card`, so the heading lines up with the rows. Not a RAC section —
+place it above a `ListView`, one `ListView` per group (each group reorders on its own with `onReorder`).
 
 ## When to use
 
@@ -24,6 +24,9 @@ wrap static groups outside selection.
 - ↑ / ↓ — move between rows
 - Enter / Space — activate the focused row
 - Shift+↑ / ↓ — extend selection (multi)
+- Reorderable lists: press and drag anywhere on a row (grab cursor on hover; touch: long press, so scrolling still works); links, buttons and inputs inside the row never start a drag
+- Reorderable lists: Tab from a row to its drag handle and move up / move down buttons — Enter moves the row; Tab again leaves the row
+- Reorderable lists: Enter on the drag handle starts a keyboard drag; ↑ / ↓ choose a place; Enter drops; Escape cancels
 
 ## Props
 
@@ -31,6 +34,7 @@ wrap static groups outside selection.
 |---|---|---|---|
 | `label` (required) | `ReactNode` |  | Group heading (e.g. status name). |
 | `count` | `number \| string` |  | Optional count badge text. |
+| `divided` | `boolean` | `false` | Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows (and the `CardHeader`) instead of the 8px of a free-standing list. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -38,15 +42,18 @@ See [ListView](/design/components/list-view.md) for the complete composition.
 
 ## Examples
 
-### Grouped
+### Divided groups in a card
 
 Shows ListRowGroup in the ListView pattern. Use it when composing that part of ListView.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListRowGroup label="In progress" count={3} />
-<ListView aria-label="In progress" items={inProgress}>…</ListView>
+<Card>
+  <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+  <ListRowGroup divided label="Needs attention" count={1} />
+  <ListView aria-label="Needs attention" divided>…</ListView>
+</Card>
 ```
 
 ## Tokens
@@ -55,6 +62,8 @@ Usage fragment · Supply the application values shown below.
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--size-step-1` — Kit inner-part size scale step 1 (4px). Parent layouts own component dimensions. (0.25rem)
 
 ## Related
 
@@ -92,6 +101,11 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "Optional count badge text."
+    },
+    "divided": {
+      "type": "boolean",
+      "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+      "default": false
     },
     "children": {
       "x-kit": "node"

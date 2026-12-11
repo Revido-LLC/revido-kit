@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-action",
+  "type": "registry:ui",
+  "title": "SidebarAction",
+  "description": "The one primary action of an app, at the top of the sidebar's content, above the first\ngroup: \"New shipment\", \"New invoice\".",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "tooltip",
+    "breadcrumbs",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "components/sidebar-action.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-action\nimport { SidebarAction, SidebarContent, SidebarGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarContent>\n      <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n      <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n    </SidebarContent>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/sidebar-action",
+    "import": "import { SidebarAction } from \"@revido/kit\";"
+  }
+}

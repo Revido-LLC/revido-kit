@@ -80,8 +80,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   density?: "default" | "compact";
   /** IANA zone for the absolute and time-of-day text. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
-  /** "relative" ("3 hours ago") or "time" (time of day; the day heading carries the date). @default "relative" */
-  timeFormat?: "relative" | "time";
+  /** "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, for logs read item by item; no tooltip, since the text is already complete). @default "relative" */
+  timeFormat?: "relative" | "time" | "dateTime";
   /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
   timeUnavailableLabel?: string;
 }) {
@@ -93,7 +93,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
   const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
-  const shownTime = validDate ? (timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
+  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
   return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-s ps-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("inline-flex h-[1lh] w-(--size-step-4) shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-(--size-step-4)" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-(--size-step-4) text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
@@ -104,7 +104,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
         {event.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums text-body text-foreground">{event.trailing}</span> : null}
       </div>
       {event.details ? <div data-slot="timeline-details" className="flex flex-col gap-1 text-xs text-foreground-secondary">{event.details}</div> : null}
-      {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto self-start p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
+      {validDate && timeFormat === "dateTime" ? <time dateTime={event.createdAt} className="self-start text-xs text-foreground-tertiary">{shownTime}</time>
+        : validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto self-start p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
     </div>
   </Element>;
 }
@@ -121,8 +122,8 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   density?: "default" | "compact";
   /** IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
-  /** "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). @default "relative" */
-  timeFormat?: "relative" | "time";
+  /** "relative" ("3 hours ago"), "time" (time of day; the day heading already carries the date, for histories reviewed after the fact) or "dateTime" (date and time of day on each item, for logs where an item is read on its own). @default "relative" */
+  timeFormat?: "relative" | "time" | "dateTime";
   /** Accessible name for the timeline; provide it when the control needs a clear label. */
   "aria-label"?: string;
   /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */

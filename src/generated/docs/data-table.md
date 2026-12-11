@@ -33,12 +33,15 @@
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
+| `columnWidths` | `Readonly<Partial<Record<string, DataTableColumnWidth>>>` |  | Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare length ("10rem") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is truncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first column. Columns not listed keep sizing to their content. |
 | `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
+| `getRowLabel` | `((row: TData) => string)` |  | Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
+| `hideSelectionSummary` | `boolean` | `false` | Hides the table's own "n selected" summary in the footer, for when a `BulkActionBar` (or other UI) already shows the count. Selection itself is unchanged. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
 | `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
 | `loading` | `boolean` | `false` | Replace data with matching placeholder rows while content loads. |
@@ -97,12 +100,25 @@ const columns = helper.columns([
 
 ### Selectable
 
-Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.
+Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data. Each row checkbox is named "Select {row}"; getRowLabel supplies a readable name (here the email) so a screen reader never announces a technical row id such as a UUID. Without it the row id is used.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
+<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />
+```
+
+### Column widths and external selection count
+
+`columnWidths` keeps columns steady between pages (text past the cap truncates); `hideSelectionSummary` drops the footer's "n selected" when a BulkActionBar already shows the count.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Orders" data={orders} columns={columns} selectable pageSize={25}
+  columnWidths={{ reference: "10rem", customer: { minWidth: "8rem", maxWidth: "16rem" } }}
+  hideSelectionSummary />
+<BulkActionBar count={count} onClear={clear} actions={…} />
 ```
 
 ### Sticky totals, row presses and loading
@@ -393,7 +409,7 @@ const columns = helper.columns([
     "maxHeight": {
       "anyOf": [
         {
-          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+          "$ref": "#/definitions/shared1"
         },
         {
           "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
@@ -402,7 +418,7 @@ const columns = helper.columns([
           "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
         },
         {
-          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+          "$ref": "#/definitions/shared2"
         },
         {
           "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
@@ -417,13 +433,48 @@ const columns = helper.columns([
     "firstColumnWidth": {
       "anyOf": [
         {
-          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+          "$ref": "#/definitions/shared1"
         },
         {
-          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+          "$ref": "#/definitions/shared2"
         }
       ],
       "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned."
+    },
+    "columnWidths": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/shared1"
+          },
+          {
+            "$ref": "#/definitions/shared2"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "width": {
+                "$ref": "#/definitions/shared3"
+              },
+              "minWidth": {
+                "$ref": "#/definitions/shared3"
+              },
+              "maxWidth": {
+                "$ref": "#/definitions/shared3"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare\nlength (\"10rem\") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is\ntruncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first\ncolumn. Columns not listed keep sizing to their content."
+    },
+    "hideSelectionSummary": {
+      "type": "boolean",
+      "description": "Hides the table's own \"n selected\" summary in the footer, for when a `BulkActionBar` (or other\nUI) already shows the count. Selection itself is unchanged.",
+      "default": false
     },
     "emptyState": {
       "x-kit": "node",
@@ -438,6 +489,10 @@ const columns = helper.columns([
       "type": "number",
       "description": "Placeholder row count while loading.",
       "default": 5
+    },
+    "getRowLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
     },
     "isRowDisabled": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -504,7 +559,25 @@ const columns = helper.columns([
     "data",
     "columns",
     "aria-label"
-  ]
+  ],
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+    },
+    "shared2": {
+      "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+    },
+    "shared3": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/shared1"
+        },
+        {
+          "$ref": "#/definitions/shared2"
+        }
+      ]
+    }
+  }
 }
 ```
 
@@ -762,6 +835,14 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `maxHeight` — `calc(${string})` is not a supported JSON type.
 - `firstColumnWidth` — `${number}rem` is not a supported JSON type.
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*.width` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*.width` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*.minWidth` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*.minWidth` — `var(--${string})` is not a supported JSON type.
+- `columnWidths.*.maxWidth` — `${number}rem` is not a supported JSON type.
+- `columnWidths.*.maxWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
 - `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.
@@ -770,6 +851,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
 - `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
 - `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `getRowLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
 - `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.

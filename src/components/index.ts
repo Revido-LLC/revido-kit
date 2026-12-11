@@ -3,6 +3,7 @@
  * index.ts). Kept sorted; the lead registers new folders during integration.
  */
 export * from "./alert-dialog";
+export * from "./announcement-badge";
 export * from "./auth-layout";
 export * from "./address-fields";
 export * from "./amount";

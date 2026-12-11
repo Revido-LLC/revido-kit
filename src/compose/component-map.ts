@@ -19,6 +19,7 @@ import { DataGrid } from "../components/data-grid/data-grid";
 import { FileDropZone } from "../components/file-drop-zone/file-drop-zone";
 import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
+import { AnnouncementBadge } from "../components/announcement-badge/announcement-badge";
 import { AttachmentChip } from "../components/attachment/attachment-chip";
 import { AttachmentCard } from "../components/attachment/attachment-card";
 import { AttachmentList } from "../components/attachment/attachment-list";
@@ -154,7 +155,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
-  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,

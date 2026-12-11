@@ -175,6 +175,18 @@ describe("IconTile", () => {
     }
   });
 
+  it("renders the layered ring variant with semantic border, soft fill, halo ring, and JSON icon name", () => {
+    render(<IconTile name="sparkles" variant="ring" tone="primary" size="lg" label="AI ready" />);
+    const tile = screen.getByRole("img", { name: "AI ready" });
+    expect(tile).toHaveAttribute("data-slot", "icon-tile");
+    expect(tile).toHaveAttribute("data-variant", "ring");
+    expect(tile).toHaveAttribute("data-tone", "primary");
+    expect(tile.className).toContain("bg-primary-subtle");
+    expect(tile.className).toContain("border-primary/40");
+    expect(tile.className).toContain("ring-4");
+    expect(tile.className).toContain("ring-primary/15");
+  });
+
   it("forwards the container ref and DOM props", () => {
     const ref = createRef<HTMLSpanElement>();
     render(<IconTile as={Inbox} ref={ref} data-testid="tile" className="rounded-pill" />);

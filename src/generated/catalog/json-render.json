@@ -41898,7 +41898,7 @@
       "id": "setup-checklist/onboarding-checklist-with-pending-chips",
       "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
       "spec": {
-        "kitVersion": "0.23.2",
+        "kitVersion": "0.26.0",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41961,7 +41961,7 @@
       "id": "setup-checklist/collapsed-by-default",
       "description": "Starts collapsed while keeping ChecklistProgress visible in the card header.",
       "spec": {
-        "kitVersion": "0.23.2",
+        "kitVersion": "0.26.0",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {

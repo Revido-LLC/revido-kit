@@ -14,6 +14,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 ## When to use
 
 - Short persistent exceptions or context next to the affected record.
+- One page-level notice that asks for an action (emphasis="strong").
 
 ## When not to use
 
@@ -30,6 +31,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 |---|---|---|---|
 | `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "…` |  | Action control displayed by notice; provide it when users can act on the shown state. |
 | `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
+| `emphasis` | `"quiet" \| "strong"` | `"quiet"` | `quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says). |
 | `showIcon` | `boolean` | `true` | Controls whether the notice icon is shown or enabled; set it when that state applies. |
 | `tone` | `NoticeTone` | `"neutral"` | Semantic colour treatment for the notice; choose it to convey status or action intent. |
 | `children` | `ReactNode` |  |  |
@@ -65,6 +67,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Notice tone="warning" action={{ label: "Review", onPress: openReview }}>Review discrepancy</Notice>
+```
+
+### Strong, page-level
+
+Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Notice emphasis="strong" tone="warning" action={{ label: "Go to Billing", href: "/billing" }}>Not linked to Xero: invoices from Xero cannot show this Client yet.</Notice>
 ```
 
 ## Tokens
@@ -159,6 +171,15 @@ Usage fragment · Supply the application values shown below.
       "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
       "default": true
     },
+    "emphasis": {
+      "type": "string",
+      "enum": [
+        "quiet",
+        "strong"
+      ],
+      "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+      "default": "quiet"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -179,6 +200,7 @@ Usage fragment · Supply the application values shown below.
 
 - `notice/tones` — Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/review-action` — Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
+- `notice/strong-page-level` — Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.
 
 ## Unsupported props
 

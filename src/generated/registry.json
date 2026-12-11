@@ -19523,7 +19523,8 @@
       "description": "Compact regional icon-and-text notice with an optional action for record rails.",
       "docs": "A quiet icon-and-text notice for a record rail or inline exception, with an\noptional action. Text wraps at narrow widths instead of clipping.\nUse Callout for supporting detail or disclosure, Toast for transient feedback.",
       "whenToUse": [
-        "Short persistent exceptions or context next to the affected record."
+        "Short persistent exceptions or context next to the affected record.",
+        "One page-level notice that asks for an action (emphasis=\"strong\")."
       ],
       "whenNotToUse": [
         "Supporting paragraphs or disclosure — use Callout.",
@@ -19563,6 +19564,11 @@
           "name": "Review action",
           "description": "Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.",
           "code": "<Notice tone=\"warning\" action={{ label: \"Review\", onPress: openReview }}>Review discrepancy</Notice>"
+        },
+        {
+          "name": "Strong, page-level",
+          "description": "Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.",
+          "code": "<Notice emphasis=\"strong\" tone=\"warning\" action={{ label: \"Go to Billing\", href: \"/billing\" }}>Not linked to Xero: invoices from Xero cannot show this Client yet.</Notice>"
         }
       ],
       "props": [
@@ -19579,6 +19585,14 @@
           "required": false,
           "default": "\"surface\"",
           "description": "Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable.",
+          "source": "kit"
+        },
+        {
+          "name": "emphasis",
+          "type": "\"quiet\" | \"strong\"",
+          "required": false,
+          "default": "\"quiet\"",
+          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
           "source": "kit"
         },
         {

@@ -386,7 +386,7 @@ Usage fragment · Supply the application values shown below.
           },
           "renderValueControl": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "A free value instead of an option list (a number, a date): renders this\r\ncontrol in the picker and the chip. One value per field."
+            "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
           },
           "formatValue": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",

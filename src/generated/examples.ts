@@ -6,6 +6,7 @@ import { subcomponentExamples } from "../lib/examples";
 import * as addressFieldsExamples from "../components/address-fields/address-fields.examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
+import * as announcementBadgeExamples from "../components/announcement-badge/announcement-badge.examples";
 import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
@@ -26,8 +27,10 @@ import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview
 import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as citationMarkerExamples from "../components/citation-marker/citation-marker.examples";
+import * as collapsibleCardExamples from "../components/card/collapsible-card.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
+import * as comboChartExamples from "../components/combo-chart/combo-chart.examples";
 import * as commandExamples from "../components/command/command.examples";
 import * as commandTriggerExamples from "../components/command/command-trigger.examples";
 import * as contextMeterExamples from "../components/context-meter/context-meter.examples";
@@ -85,6 +88,7 @@ import * as peekExamples from "../components/peek/peek.examples";
 import * as phoneFieldExamples from "../components/phone-field/phone-field.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as progressPillExamples from "../components/progress-pill/progress-pill.examples";
+import * as progressRingExamples from "../components/progress-ring/progress-ring.examples";
 import * as projectCardExamples from "../components/project-card/project-card.examples";
 import * as propertyEditorExamples from "../components/property/property-editor.examples";
 import * as propertyFieldExamples from "../components/property/property-field.examples";
@@ -110,6 +114,7 @@ import * as searchFieldExamples from "../components/search-field/search-field.ex
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
+import * as setupChecklistExamples from "../components/setup-checklist/setup-checklist.examples";
 import * as sheetExamples from "../components/sheet/sheet.examples";
 import * as sidebarExamples from "../components/sidebar/sidebar.examples";
 import * as skeletonExamples from "../components/skeleton/skeleton.examples";
@@ -122,6 +127,7 @@ import * as stackedBarChartExamples from "../components/stacked-bar-chart/stacke
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
+import * as stepDotsExamples from "../components/step-dots/step-dots.examples";
 import * as stepsExamples from "../components/steps/steps.examples";
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tableExamples from "../components/table/table.examples";
@@ -155,6 +161,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "address-fields": addressFieldsExamples,
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
+  "announcement-badge": announcementBadgeExamples,
   "attachment-card": attachmentCardExamples,
   "attachment-chip": attachmentChipExamples,
   "attachment-list": subcomponentExamples(attachmentChipExamples.meta, attachmentChipExamples.examples, "AttachmentList"),
@@ -197,8 +204,10 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "checkbox-group": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxGroup"),
   "checkbox-indicator": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxIndicator"),
   "citation-marker": citationMarkerExamples,
+  "collapsible-card": collapsibleCardExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
+  "combo-chart": comboChartExamples,
   "command": commandExamples,
   "command-dialog": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandDialog"),
   "command-input": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandInput"),
@@ -326,6 +335,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "popover": popoverExamples,
   "popover-trigger": subcomponentExamples(popoverExamples.meta, popoverExamples.examples, "PopoverTrigger"),
   "progress-pill": progressPillExamples,
+  "progress-ring": progressRingExamples,
   "project-card": projectCardExamples,
   "property-editor": propertyEditorExamples,
   "property-field": propertyFieldExamples,
@@ -369,6 +379,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "select-item": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectItem"),
   "select-section": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectSection"),
   "separator": separatorExamples,
+  "setup-checklist": setupChecklistExamples,
   "sheet": sheetExamples,
   "sheet-header": subcomponentExamples(sheetExamples.meta, sheetExamples.examples, "SheetHeader"),
   "sheet-title": subcomponentExamples(sheetExamples.meta, sheetExamples.examples, "SheetTitle"),
@@ -400,6 +411,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
   "status-label": subcomponentExamples(statusIconExamples.meta, statusIconExamples.examples, "StatusLabel"),
+  "step-dots": stepDotsExamples,
   "steps": stepsExamples,
   "switch": switchExamples,
   "table": tableExamples,

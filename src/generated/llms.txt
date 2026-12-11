@@ -98,6 +98,7 @@ FieldError, wired for accessibility and validation by React Aria.
 ### Data display
 
 - [Amount](/design/components/amount.md) [beta]: A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.
+- [AnnouncementBadge](/design/components/announcement-badge.md) [beta]: Compound pill pairing a short lead badge with an announcement message and an optional sanitized link.
 - [AttachmentCard](/design/components/attachment-card.md) [beta]: A sent file card with a type and size, or a thumbnail when an image preview is available.
 - [AttachmentChip](/design/components/attachment-chip.md) [beta]: Compact draft chips and sent file cards with type and size.
 - [AttachmentList](/design/components/attachment-list.md) [beta]: A wrapping row of draft chips or sent file cards.
@@ -117,6 +118,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [ChatThread](/design/components/chat-thread.md) [beta]: Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.
 - [ChatUnreadDivider](/design/components/chat-unread-divider.md) [beta]: Unread boundary.
 - [CitationMarker](/design/components/citation-marker.md) [beta]: A numbered source button with a quoted HoverCard preview and an open action.
+- [ComboChart](/design/components/combo-chart.md) [beta]: Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.
 - [ContextMeter](/design/components/context-meter.md) [beta]: A small, labelled gauge for conversation context usage with warning and danger thresholds.
 - [Conversation](/design/components/conversation.md) [beta]: A scrolling live log that keeps the newest message in view while the reader is at the bottom.
 - [ConversationOutline](/design/components/conversation-outline.md) [beta]: Compact navigation for the user turns in a conversation.
@@ -191,7 +193,9 @@ property slots.
 - [EmptyState](/design/components/empty-state.md): Empty result: icon + one line + optional action for lists, boards and search.
 - [Notice](/design/components/notice.md): Compact regional icon-and-text notice with an optional action for record rails.
 - [ProgressPill](/design/components/progress-pill.md): Compact tabular percentage and progress track with detail available on hover or focus.
+- [ProgressRing](/design/components/progress-ring.md) [beta]: Circular or half-circle gauge for KPI ratios, quota usage, and goal completion.
 - [Reveal](/design/components/reveal.md): CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run.
+- [SetupChecklist](/design/components/setup-checklist.md) [beta]: Collapsible onboarding or setup checklist card with progress summary, next-step primary action, and linked pending-item chips.
 - [Skeleton](/design/components/skeleton.md): Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 - [Spinner](/design/components/spinner.md): Indeterminate activity indicator for buttons and tiny inline waits.
 - [Toaster](/design/components/toaster.md): Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
@@ -287,6 +291,7 @@ group: "New shipment", "New invoice".
 - [SidebarToggle](/design/components/sidebar-toggle.md): Collapse to the icon rail / expand to full width.
 - [SidebarTrigger](/design/components/sidebar-trigger.md): Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
+- [StepDots](/design/components/step-dots.md) [beta]: Compact dot or line sequence indicator with roving-tabindex navigation and agent step control.
 - [Steps](/design/components/steps.md) [beta]: Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.
 - [Tab](/design/components/tab.md): One segment.
 - [TabList](/design/components/tab-list.md): The track holding the `Tab`s.
@@ -303,6 +308,7 @@ group: "New shipment", "New invoice".
 - [CardFooter](/design/components/card-footer.md): Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
 - [CardHeader](/design/components/card-header.md): Title row of a Card; puts a CardAction in a right-hand column automatically.
 - [CardTitle](/design/components/card-title.md): Card heading text (semibold).
+- [CollapsibleCard](/design/components/collapsible-card.md) [beta]: Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.
 - [Disclosure](/design/components/disclosure.md): Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.
 - [KanbanBoard](/design/components/kanban-board.md): Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.
 - [KanbanCard](/design/components/kanban-card.md): Shared lane-card surface; app links, press handlers and drag sensors stay with the board.

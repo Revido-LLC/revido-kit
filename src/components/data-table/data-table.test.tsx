@@ -277,6 +277,37 @@ describe("DataTable", () => {
   });
 
 
+  it("fixes or bounds columns per id and truncates text past the cap", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} columnWidths={{ name: "10rem", role: { minWidth: "6rem", maxWidth: "12rem" } }} />);
+    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveStyle({ width: "10rem", minWidth: "10rem", maxWidth: "10rem" });
+    expect(screen.getByRole("columnheader", { name: "Role" })).toHaveStyle({ minWidth: "6rem", maxWidth: "12rem" });
+    expect(screen.getByText("Ada")).toHaveClass("truncate");
+    expect(screen.getByText("Ada")).toHaveStyle({ maxWidth: "calc(10rem - 1.5rem)" });
+    expect(screen.getByText("Engineer")).toHaveStyle({ maxWidth: "calc(12rem - 1.5rem)" });
+  });
+
+  it("keeps column sizing unchanged without columnWidths", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} />);
+    expect(screen.getByRole("columnheader", { name: "Role" }).getAttribute("style")).toBeNull();
+    expect(screen.getByText("Engineer")).not.toHaveClass("truncate");
+  });
+
+  it("applies columnWidths to loading cells and over firstColumnWidth", () => {
+    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} loading firstColumnWidth="12rem" columnWidths={{ name: "8rem", role: "9rem" }} />);
+    const cells = [...container.querySelectorAll('[data-slot="data-table-loading-row"]')[0]!.querySelectorAll("td")];
+    expect(cells[0]).toHaveStyle({ width: "8rem" });
+    expect(cells[1]).toHaveStyle({ width: "9rem" });
+  });
+
+  it("hides the footer selection summary on request without touching selection", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} selectable pageSize={2} rowSelection={{ "1": true }} onRowSelectionChange={onChange} />);
+    expect(screen.getByText("1 selected")).toBeTruthy();
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} selectable pageSize={2} rowSelection={{ "1": true }} onRowSelectionChange={onChange} hideSelectionSummary />);
+    expect(screen.queryByText("1 selected")).toBeNull();
+    expect(screen.getAllByRole("checkbox", { name: /Select Ada|Select 1/ })[0]).toBeChecked();
+  });
+
   it("pins the first data header and cells only when requested and truncates full text", () => {
     const view = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyFirstColumn firstColumnWidth="12rem" />);
     const header = screen.getByRole("columnheader", { name: /Name/ });

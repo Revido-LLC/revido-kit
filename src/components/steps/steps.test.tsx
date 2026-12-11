@@ -45,6 +45,14 @@ describe("Steps", () => {
     expect(labels.map((label) => label.classList.contains("@max-[32rem]/steps:sr-only"))).toEqual([true, false, true, true]);
   });
 
+  it("lets the current step take its own width in a narrow container instead of sharing it", () => {
+    const { container } = render(<Steps steps={STEPS} currentStep="addresses" />);
+    const items = [...container.querySelectorAll('[data-slot="steps-step"]')];
+    expect(items[0]).toHaveClass("@max-[32rem]/steps:flex-none", "@max-[32rem]/steps:max-w-full", "shrink-0");
+    expect(items[1]).not.toHaveClass("@max-[32rem]/steps:flex-none");
+    expect(items[1]).toHaveClass("flex-1");
+  });
+
   it("uses the Kit message catalog for its accessible copy", () => {
     render(
       <KitProvider messages={{ Progress: "Voortgang", Completed: "Voltooid", "Not started": "Niet gestart", "Step {current} of {total}": "Stap {current} van {total}" }}>

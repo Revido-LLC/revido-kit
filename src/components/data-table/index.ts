@@ -7,6 +7,8 @@ export {
   type DataTableDataAttributes,
   type DataTableRowPressEvent,
   type DataTableAlign,
+  type DataTableColumnLength,
+  type DataTableColumnWidth,
   type DataTableFooterCell,
   type DataTableMaxHeight,
   type PaginationState,

@@ -48,7 +48,8 @@ const LABEL: Record<StepState, string> = {
  * horizontal row — done (check), current (highlighted, `aria-current="step"`)
  * and next — joined by a connector. In a narrow container (below 32rem, e.g. a
  * phone or a dialog) only the current step keeps its visible label, with a
- * "Step 2 of 4" caption; the others stay named for screen readers.
+ * "Step 2 of 4" caption; the others stay named for screen readers. The current label is never
+ * truncated there: its step takes the room it needs and the others shrink to numbers.
  * `onStepPress` lets done steps navigate back.
  *
  * Use above the body of a wizard page or dialog. Not for an agent's live work
@@ -95,7 +96,7 @@ export function Steps({ ref, steps, currentStep, onStepPress, className, "aria-l
               data-slot="steps-step"
               data-state={state}
               aria-current={state === "current" ? "step" : undefined}
-              className={cn("flex min-w-0 items-center gap-2", !isLast && "flex-1", state === "current" ? "shrink-0" : undefined)}
+              className={cn("flex min-w-0 items-center gap-2", !isLast && "flex-1", state === "current" && "shrink-0 @max-[32rem]/steps:max-w-full @max-[32rem]/steps:flex-none")}
             >
               {state === "done" && onStepPress ? (
                 <AriaButton

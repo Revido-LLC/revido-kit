@@ -146,6 +146,9 @@ export const RESTYLE_HINTS = [
   { component: "Input", match: /^h-9$/, ...note("Input has no 36px size; remove h-9 for the default 32px.") },
   ...ICON_HINTS("Icon"),
   ...ICON_HINTS("IconTile"),
+  { component: "IconTile", match: /^ring(?:-|$)/, hint: 'variant="ring"' },
+  { component: "ProgressRing", match: /^size-/, hint: "the size prop" },
+  { component: "ProgressRing", group: "color", match: /^(?:text|stroke)-/, hint: "the tone prop" },
   // StatusIcon takes a CSS colour and a pixel size, not tone or named sizes.
   { component: "StatusIcon", match: /^size-/, hint: "size={px}" },
   { component: "StatusIcon", group: "color", match: /^text-/, hint: "the color prop" },

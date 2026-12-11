@@ -55,6 +55,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | combobox/combobox | `Loading`; `Loading…`; `No results` |
 | bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
 | steps/steps | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
+| step-dots/step-dots | `Steps`; `Step {current} of {total}` |
 | tag-field/tag-field | `Remove {tag}` |
 | command/command | `Command palette`; `Loading…` |
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
@@ -68,6 +69,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{label} errors` |
 | filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
 | inline-add-row/inline-add-row | `Could not create the item. Try again.`; `Open full form` |
+| input/text-field | `Copied`; `Copy value`; `Copy {label}` |
 | kanban/kanban | `Add item`; `Drop here`; `Kanban board` |
 | kanban/kanban-card | `Card actions` |
 | kbd/kbd | `Alt`; `Backspace`; `Ctrl`; `Del`; `Enter`; `Esc`; `Shift`; `Space`; `Tab`; `Win` |
@@ -88,6 +90,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |
 | progress-pill/progress-pill | `Progress` |
+| progress-ring/progress-ring | `Progress` |
 | property/property-link | `Add link`; `Edit {label}`; `https://…` |
 | property/property-select | `Choose {label}`; `No options found.`; `Search {label}`; `Search…` |
 | record-drawer/comment-visibility-badge | `Internal`; `Internal because the parent comment is internal`; `Internal — click to share with the client`; `Internal — only the team can see this comment`; `Shared`; `Shared — click to make internal` |

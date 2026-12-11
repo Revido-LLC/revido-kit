@@ -1,5 +1,34 @@
 # @revido/kit
 
+## 0.28.0
+
+### Minor Changes
+
+- d739467: Add agent-first `ProgressRing` (`circle` and `arc`), `AnnouncementBadge`, and agent-actionable `StepDots` (`stepDots.goTo` + `AgentStepDots`), extend `TextField` with JSON-composable `prefix`, `suffix`, and `copyable` (`useClipboard`), add `variant="ring"` to `IconTile`, and ship the `revido-kit` AI skill (`skills/revido-kit/SKILL.md`).
+
+## 0.27.0
+
+### Minor Changes
+
+- 986e829: Add three layout options found in the BUZ order drawer review. `DescriptionList` gets `columns` (`1 | 2 | 3 | "auto"`, default `"auto"` = unchanged): `2` splits from a 20rem container, `3` adds a third column from 36rem. `RecordDrawer` caps the rail at 22rem on wide or expanded drawers; at record width (880px) it is still a third. `TableHead` and `TableCell` get `align` (`"start" | "end" | "center"`, default start); `"end"` right-aligns with tabular numbers.
+- f7b50db: Add `CollapsibleCard`, `ComboChart`, and `SetupChecklist` components (along with `ComboChartSeries`, `SetupChecklistStep`, and related types), plus `signedChartAxis` and tone stroke/text helpers in `chart-scale`.
+
+## 0.26.0
+
+### Minor Changes
+
+- 5cc168f: `Notice` has a new `emphasis="strong"` for one page-level notice that asks the reader to act. It is a bordered card with a tone accent at the inline start, a filled icon circle, readable body text, and a real action button with an arrow. The button sits at the end of the row and drops below the sentence in a narrow container. The default `emphasis="quiet"` is unchanged.
+
+### Patch Changes
+
+- ea0dc34: A self-padded `Card` (`padding="sm" | "md" | "lg"`) now owns its padding when it is composed with `CardHeader`, `CardContent` and `CardFooter`: the parts drop their own padding and the Card spaces them by its gap, so content is inset once (it was inset twice, 40px instead of 16px for `md`). A `RecordDrawer` breadcrumb is always one line: plain text passed to `breadcrumb` is cut with an ellipsis instead of wrapping under the navigation. Both are measured in browser tests.
+
+## 0.25.0
+
+### Minor Changes
+
+- 84054a9: Close four gaps from the BUZ design review. `Steps` now shows the current step's label in full at narrow widths (the other steps shrink to numbers) instead of truncating it. `ListRowGroup` takes `divided` so its heading uses the same 24px inset as the rows of a `divided` `ListView` and the `CardHeader`. `DataTable` takes `columnWidths` (a fixed width or `{ width, minWidth, maxWidth }` per column id, truncating text past the cap) so columns do not jump between pages, and `hideSelectionSummary` to hide the footer's "n selected" when a `BulkActionBar` already shows the count. Defaults are unchanged.
+
 ## 0.24.1
 
 ### Patch Changes

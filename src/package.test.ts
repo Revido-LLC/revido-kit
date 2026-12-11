@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ESLint } from "eslint";
@@ -46,7 +46,7 @@ describe("Kit package manifest", () => {
   it("points published entries at dist/, fonts/, or eslint/, and workspace entries at files that exist", () => {
     for (const [key, target] of Object.entries(published)) {
       for (const path of targetsOf(target)) {
-        expect(path, key).toMatch(/^\.\/(dist|fonts|eslint)\/|^\.\/package\.json$/);
+        expect(path, key).toMatch(/^\.\/(dist|fonts|eslint|skills)\/|^\.\/package\.json$/);
       }
     }
     for (const [key, target] of Object.entries(source)) {
@@ -78,7 +78,7 @@ describe("Kit package manifest", () => {
 
   it("ships built output, fonts, eslint and notices for public npm", () => {
     // CHANGELOG.md feeds the /design changelog page from the installed package.
-    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md", "CHAT.md", "LOCALIZATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
+    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "skills", "CHANGELOG.md", "CHAT.md", "LOCALIZATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
     expect(pkg.publishConfig.registry).toBe("https://registry.npmjs.org");
     expect(pkg.publishConfig.access).toBe("public");
     expect(pkg.name).toBe("@revido/kit");
@@ -119,6 +119,20 @@ describe("Kit package manifest", () => {
   it("has no workspace-only version ranges in what consumers install", () => {
     const ranges = { ...pkg.dependencies, ...pkg.peerDependencies };
     expect(Object.entries(ranges).filter(([, v]) => v.startsWith("workspace:"))).toEqual([]);
+  });
+
+  it("ships the revido-kit AI skill at ./skill with trigger-only CSO frontmatter", () => {
+    expect(source["./skill"]).toBe("./skills/revido-kit/SKILL.md");
+    expect(published["./skill"]).toBe("./skills/revido-kit/SKILL.md");
+    const skillPath = resolve(KIT, "skills/revido-kit/SKILL.md");
+    expect(existsSync(skillPath)).toBe(true);
+    const content = readFileSync(skillPath, "utf8");
+    expect(content.split("\n").length).toBeLessThanOrEqual(250);
+    const frontmatter = content.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+    expect(frontmatter).toMatch(/^name:\s*revido-kit$/m);
+    const description = frontmatter.match(/^description:\s*(.+)$/m)?.[1]?.trim() ?? "";
+    expect(description.startsWith("Use when")).toBe(true);
+    expect(description.length).toBeLessThanOrEqual(500);
   });
 });
 

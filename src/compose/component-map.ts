@@ -19,6 +19,7 @@ import { DataGrid } from "../components/data-grid/data-grid";
 import { FileDropZone } from "../components/file-drop-zone/file-drop-zone";
 import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
+import { AnnouncementBadge } from "../components/announcement-badge/announcement-badge";
 import { AttachmentChip } from "../components/attachment/attachment-chip";
 import { AttachmentCard } from "../components/attachment/attachment-card";
 import { AttachmentList } from "../components/attachment/attachment-list";
@@ -28,6 +29,7 @@ import { Amount } from "../components/amount/amount";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { BarChart } from "../components/bar-chart/bar-chart";
+import { ComboChart } from "../components/combo-chart/combo-chart";
 import { GroupedBarChart } from "../components/grouped-bar-chart/grouped-bar-chart";
 import { StackedBarChart } from "../components/stacked-bar-chart/stacked-bar-chart";
 import { Breadcrumbs } from "../components/breadcrumbs/breadcrumbs";
@@ -38,6 +40,7 @@ import { Calendar, RangeCalendar } from "../components/calendar/calendar";
 import { Callout } from "../components/callout/callout";
 import { Checklist, ChecklistProgress } from "../components/callout/checklist";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/card/card";
+import { CollapsibleCard } from "../components/card/collapsible-card";
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "../components/checkbox/checkbox";
 import { ColorPicker } from "../components/color-picker/color-picker";
 import { ComboBox } from "../components/combobox/combobox";
@@ -90,6 +93,7 @@ import { CursorPagination } from "../components/pagination/cursor-pagination";
 import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
 import { Popover, PopoverTrigger } from "../components/popover/popover";
 import { ProgressPill } from "../components/progress-pill/progress-pill";
+import { ProgressRing } from "../components/progress-ring/progress-ring";
 import { LauncherButton } from "../components/launcher-button/launcher-button";
 import { PropertyEditor } from "../components/property/property-editor";
 import { PropertyField, PropertyGrid } from "../components/property/property-field";
@@ -110,6 +114,7 @@ import { SearchField } from "../components/search-field/search-field";
 import { SegmentedControl } from "../components/segmented-control/segmented-control";
 import { Select, SelectItem, SelectSection } from "../components/select/select";
 import { Separator } from "../components/separator/separator";
+import { SetupChecklist } from "../components/setup-checklist/setup-checklist";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "../components/sheet/sheet";
 import { Sidebar, SidebarAccount, SidebarAction, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
 import { Skeleton } from "../components/skeleton/skeleton";
@@ -119,6 +124,7 @@ import { Spinner } from "../components/spinner/spinner";
 import { SplitButton } from "../components/split-button/split-button";
 import { StatCard, StatCardAction } from "../components/stat-card/stat-card";
 import { StatusIcon, StatusLabel } from "../components/status-icon/status-icon";
+import { StepDots } from "../components/step-dots/step-dots";
 import { Switch } from "../components/switch/switch";
 import { Tab, TabList, TabPanel, Tabs } from "../components/tabs/tabs";
 import { Textarea } from "../components/textarea/textarea";
@@ -153,11 +159,11 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
-  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
-  Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
+  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
-  CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,
+  CheckboxIndicator, Checklist, ChecklistProgress, CollapsibleCard, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
@@ -174,13 +180,13 @@ export const componentMap: ComponentMap = Object.freeze({
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
-  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, LauncherButton,
+  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, ProgressRing, LauncherButton,
   PropertyEditor, PropertyField, PropertyGrid, PropertyLink, PropertyNumber,
   PropertySelect, PropertyToggle, PropertyValue, Radio, RadioGroup,
   RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,
   RecordFooter, RecordPropertyBarEnd, RecordSection, ResizableGroup, ResizableHandle,
   ResizablePanel, SearchField, SegmentedControl, Select, SelectItem,
-  SelectSection, Separator, Sheet, SheetBody, SheetClose,
+  SelectSection, Separator, SetupChecklist, Sheet, SheetBody, SheetClose,
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarAccount, SidebarAction,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
@@ -192,6 +198,6 @@ export const componentMap: ComponentMap = Object.freeze({
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, TagField, RadioCard, RadioCardGroup,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RadioCard, RadioCardGroup,
   Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

@@ -11,7 +11,8 @@ Where a person is in a multi-step form (wizard): numbered steps in one
 horizontal row — done (check), current (highlighted, `aria-current="step"`)
 and next — joined by a connector. In a narrow container (below 32rem, e.g. a
 phone or a dialog) only the current step keeps its visible label, with a
-"Step 2 of 4" caption; the others stay named for screen readers.
+"Step 2 of 4" caption; the others stay named for screen readers. The current label is never
+truncated there: its step takes the room it needs and the others shrink to numbers.
 `onStepPress` lets done steps navigate back.
 
 Use above the body of a wizard page or dialog. Not for an agent's live work
@@ -74,6 +75,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Steps steps={steps} currentStep="parcels" />
+```
+
+### Narrow, long current label
+
+The current label shows in full at phone width; the other steps shrink to numbers.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Steps steps={steps} currentStep="addresses" />
 ```
 
 ## Tokens

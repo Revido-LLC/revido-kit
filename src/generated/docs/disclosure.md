@@ -249,12 +249,12 @@ Usage fragment · Supply the application values shown below.
         "section",
         "none"
       ],
-      "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\r\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\r\npadded content or nested in another one. Vertical rhythm is the same either way.",
+      "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\npadded content or nested in another one. Vertical rhythm is the same either way.",
       "default": "section"
     },
     "description": {
       "x-kit": "node",
-      "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\r\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
+      "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
     },
     "children": {
       "x-kit": "node",

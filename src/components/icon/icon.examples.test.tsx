@@ -33,9 +33,10 @@ describe("Icon example matrices", () => {
   it("keeps shape and variant rows paired with all tile tones", () => {
     render(examples[1]!.render());
     const table = screen.getByRole("table", { name: "IconTile shapes, variants and tones" });
-    expect(within(table).getAllByRole("rowheader")).toHaveLength(6);
-    expect(table.querySelectorAll('[data-slot="icon-tile"]')).toHaveLength(48);
+    expect(within(table).getAllByRole("rowheader")).toHaveLength(8);
+    expect(table.querySelectorAll('[data-slot="icon-tile"]')).toHaveLength(64);
     expect(within(table).getByRole("img", { name: "danger circle solid" })).toHaveAttribute("data-variant", "solid");
+    expect(within(table).getByRole("img", { name: "primary circle ring" })).toHaveAttribute("data-variant", "ring");
   });
 
   it("pairs every tile size with its marker", () => {

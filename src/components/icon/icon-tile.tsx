@@ -6,7 +6,7 @@ import { resolveIcon, type IconName } from "./icon-registry";
 
 export type IconTileSize = "sm" | "md" | "lg";
 export type IconTileShape = "square" | "circle";
-export type IconTileVariant = "soft" | "outline" | "solid" | "dot";
+export type IconTileVariant = "soft" | "outline" | "solid" | "ring" | "dot";
 
 const SIZES: Record<IconTileSize, { className: string; radius: string; iconSize: IconSize }> = {
   sm: { className: "size-(--size-step-6)", radius: "rounded-control", iconSize: "xs" },
@@ -36,6 +36,17 @@ const OUTLINE: Record<IconTone, string> = {
   info: "border-info/40",
 };
 
+const RING: Record<IconTone, string> = {
+  default: "ring-border/50",
+  secondary: "ring-border/50",
+  tertiary: "ring-border/50",
+  primary: "ring-primary/15",
+  success: "ring-success/15",
+  warning: "ring-warning/15",
+  danger: "ring-destructive/15",
+  info: "ring-info/15",
+};
+
 const SOLID: Record<IconTone, { background: string; foreground: string }> = {
   default: { background: "bg-foreground", foreground: "text-background" },
   secondary: { background: "bg-foreground-secondary", foreground: "text-background" },
@@ -59,7 +70,7 @@ export interface IconTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "ch
   iconSize?: IconSize;
   /** square (control/card radius) or circle. */
   shape?: IconTileShape;
-  /** soft tint (default), outline, solid with on-colour glyph, or an 8px dot without a glyph. */
+  /** soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph. */
   variant?: IconTileVariant;
   /** Semantic role; default/secondary/tertiary use neutral surfaces. */
   tone?: IconTone;
@@ -112,8 +123,9 @@ export function IconTile({
         "inline-flex shrink-0 items-center justify-center",
         variant === "dot" ? "size-(--size-step-2) rounded-pill" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
         colors && "bg-(--icon-tile-background)",
-        !colors && variant === "soft" && SOFT[tone],
+        !colors && (variant === "soft" || variant === "ring") && SOFT[tone],
         variant === "outline" && ["border", !colors && "bg-transparent", OUTLINE[tone]],
+        variant === "ring" && ["border ring-4", OUTLINE[tone], !colors && RING[tone]],
         !colors && (variant === "solid" || variant === "dot") && SOLID[tone].background,
         className,
       )}

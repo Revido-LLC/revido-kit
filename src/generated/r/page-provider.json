@@ -3,7 +3,7 @@
   "name": "page-provider",
   "type": "registry:ui",
   "title": "PageProvider",
-  "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\r\nheader owns the title, count and actions; unmounting restores the previous\r\none (a layout's header under a page's header).",
+  "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\nheader owns the title, count and actions; unmounting restores the previous\none (a layout's header under a page's header).",
   "dependencies": [
     "@revido/kit"
   ],

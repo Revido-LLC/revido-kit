@@ -85,6 +85,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `table-row/simple-table` — Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
+- `table-row/numeric-columns` — Right-align numeric columns with align="end" on both the heading and the cells; digits use tabular figures so they line up.
 
 ## Unsupported props
 

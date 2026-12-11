@@ -9,7 +9,7 @@
 
 Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.
 One column when its container is narrow, two columns from the container's `md` width, so it fits a card in a
-sidebar layout as well as a full page. Long values wrap instead of overflowing. Empty details show an em dash
+sidebar layout as well as a full page. Pass `columns` to ask for two columns in a narrower container or three in a wide one. Long values wrap instead of overflowing. Empty details show an em dash
 that screen readers announce as "None".
 
 Use it inside `CardContent` for connection status, account details and similar facts. Not for editing (use
@@ -36,6 +36,7 @@ Use it inside `CardContent` for connection status, account details and similar f
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` (required) | `readonly DescriptionListItem[]` |  | The terms and details, in reading order. They fill rows left to right once there is room for two columns. |
+| `columns` | `DescriptionListColumns` | `"auto"` | How many columns to use, decided by the list's own container width. `"auto"` (default): one column, two from `md` (28rem). `1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem). |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
@@ -63,6 +64,16 @@ Usage fragment · Supply the application values shown below.
     />
   </CardContent>
 </Card>
+```
+
+### Columns in a narrow container
+
+columns={2} gives two columns from a 20rem container (a half-width drawer column); columns={3} adds a third from 36rem.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DescriptionList columns={2} items={items} />
 ```
 
 ### Long and empty values
@@ -127,6 +138,28 @@ Usage fragment · Supply the application values shown below.
         "additionalProperties": false
       },
       "description": "The terms and details, in reading order. They fill rows left to right once there is room for two columns."
+    },
+    "columns": {
+      "anyOf": [
+        {
+          "type": "number",
+          "const": 1
+        },
+        {
+          "type": "number",
+          "const": 2
+        },
+        {
+          "type": "number",
+          "const": 3
+        },
+        {
+          "type": "string",
+          "const": "auto"
+        }
+      ],
+      "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
+      "default": "auto"
     },
     "className": {
       "type": "string",

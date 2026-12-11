@@ -1,6 +1,6 @@
 {
   "name": "@revido/kit",
-  "version": "0.24.1",
+  "version": "0.28.0",
   "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "MIT",
   "homepage": "https://kit.revido.co",
@@ -30,6 +30,7 @@
     "dist",
     "fonts",
     "eslint",
+    "skills",
     "CHANGELOG.md",
     "CHAT.md",
     "LOCALIZATION.md",
@@ -74,6 +75,7 @@
     "./compose/editor": "./src/compose/editor-component-map.ts",
     "./package.json": "./package.json",
     "./llms.txt": "./src/generated/llms.txt",
+    "./skill": "./skills/revido-kit/SKILL.md",
     "./docs/*": "./src/generated/docs/*",
     "./agent/validate-command": "./src/agent/validate-command.ts",
     "./compose/validate-spec": "./src/compose/validate-spec.ts",
@@ -162,6 +164,7 @@
       "./docs.json": "./dist/generated/docs/index.json",
       "./r.json": "./dist/generated/r.json",
       "./llms.txt": "./dist/generated/llms.txt",
+      "./skill": "./skills/revido-kit/SKILL.md",
       "./docs/*": "./dist/generated/docs/*",
       "./agent/validate-command": {
         "types": "./dist/agent/validate-command.d.ts",

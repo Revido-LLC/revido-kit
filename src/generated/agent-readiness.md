@@ -5,6 +5,7 @@
 - **AddressFields — documented:** No valid candidate tree: Prop onChange is not settable; use component events/actions.; Example requires local variables, functions or state.; Prop value is not a literal or binding.; Prop messages is not a literal or binding.
 - **AlertDialog — composable:** No declared agent action or target adapter.
 - **Amount — composable:** No declared agent action or target adapter.
+- **AnnouncementBadge — composable:** No declared agent action or target adapter.
 - **AttachmentCard — composable:** No declared agent action or target adapter.
 - **AttachmentChip — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
 - **AttachmentList — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
@@ -45,8 +46,10 @@
 - **Checklist — composable:** No declared agent action or target adapter.
 - **ChecklistProgress — composable:** No declared agent action or target adapter.
 - **CitationMarker — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.
+- **CollapsibleCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element p is outside the Kit catalog.; Prop isExpanded is not a literal or binding.
 - **ColorPicker — composable:** No declared agent action or target adapter.
 - **ComboBox — composable:** No declared agent action or target adapter.
+- **ComboChart — documented:** No valid candidate tree: Prop data is not a literal or binding.; Prop series is not a literal or binding.
 - **Command — composable:** No declared agent action or target adapter.
 - **CommandDialog — composable:** No declared agent action or target adapter.
 - **CommandEmpty — composable:** No declared agent action or target adapter.
@@ -173,6 +176,7 @@
 - **PopoverTrigger — composable:** No declared agent action or target adapter.
 - **PriorityIcon — composable:** No declared agent action or target adapter.
 - **ProgressPill — composable:** No declared agent action or target adapter.
+- **ProgressRing — composable:** No declared agent action or target adapter.
 - **ProjectCard — composable:** No declared agent action or target adapter.
 - **PropertyEditor — documented:** No valid candidate tree: Prop defaultMarkdown is not a literal or binding.
 - **PropertyField — composable:** No declared agent action or target adapter.
@@ -216,6 +220,7 @@
 - **SelectItem — composable:** No declared agent action or target adapter.
 - **SelectSection — composable:** No declared agent action or target adapter.
 - **Separator — composable:** No declared agent action or target adapter.
+- **SetupChecklist — composable:** No declared agent action or target adapter.
 - **Sheet — composable:** No declared agent action or target adapter.
 - **SheetBody — composable:** No declared agent action or target adapter.
 - **SheetClose — composable:** No declared agent action or target adapter.
@@ -247,6 +252,7 @@
 - **StatGroup — composable:** No declared agent action or target adapter.
 - **StatusIcon — composable:** No declared agent action or target adapter.
 - **StatusLabel — composable:** No declared agent action or target adapter.
+- **StepDots — agent-actionable:** stepDots.goTo.
 - **Steps — documented:** No valid candidate tree: Prop steps is not a literal or binding.
 - **SubmenuTrigger — composable:** No declared agent action or target adapter.
 - **Switch — composable:** No declared agent action or target adapter.

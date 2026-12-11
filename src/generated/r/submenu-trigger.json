@@ -3,7 +3,7 @@
   "name": "submenu-trigger",
   "type": "registry:ui",
   "title": "SubmenuTrigger",
-  "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\r\nadded automatically), the second the nested `Menu`.",
+  "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\nadded automatically), the second the nested `Menu`.",
   "dependencies": [
     "@revido/kit"
   ],

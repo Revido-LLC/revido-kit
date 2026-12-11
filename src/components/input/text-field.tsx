@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Check, Copy } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   FieldError,
   Group,
@@ -13,7 +14,11 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { useClipboard } from "../../lib/use-clipboard";
+import { useKitMessages } from "../../providers/kit-messages";
+import { Button } from "../button/button";
 import { FieldAdornment, fieldControlVariants, fieldInputClassName } from "../field/field";
+import { Icon } from "../icon/icon";
 import { Label } from "../label/label";
 import { singleLineStyles } from "./input";
 
@@ -40,6 +45,19 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   startAdornment?: ReactNode;
   /** Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. */
   endAdornment?: ReactNode;
+  /** Flush leading segment separated by a divider inside the field frame, such as `"https://"`. Single-line only; JSON-composable. */
+  prefix?: string;
+  /** Flush trailing segment separated by a divider inside the field frame, such as `".revido.co"`. Single-line only; JSON-composable. */
+  suffix?: string;
+  /** Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? ""}${value}${suffix ?? ""}` from the live input; disabled when empty or disabled. @default false */
+  copyable?: boolean;
+}
+
+function focusSiblingInput(event: MouseEvent<HTMLElement>) {
+  const input = event.currentTarget.parentElement?.querySelector("input");
+  if (!input) return;
+  event.preventDefault();
+  input.focus();
 }
 
 /**
@@ -62,19 +80,99 @@ export function TextField({
   shape = "control",
   startAdornment,
   endAdornment,
+  prefix,
+  suffix,
+  copyable = false,
+  onChange,
   ...props
 }: TextFieldProps) {
-  const adorned = !multiline && (startAdornment != null || endAdornment != null);
+  const t = useKitMessages();
+  const { copied, copy } = useClipboard();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uncontrolledValue, setUncontrolledValue] = useState(props.defaultValue ?? "");
+  const currentValue = props.value ?? uncontrolledValue;
+  const hasValue = currentValue.length > 0;
+  useEffect(() => {
+    if (props.value === undefined && inputRef.current) setUncontrolledValue(inputRef.current.value);
+  }, [props.value]);
+
+  const adorned = !multiline && (prefix != null || suffix != null || copyable || startAdornment != null || endAdornment != null);
+  const copyLabel = copied
+    ? t("Copied")
+    : typeof label === "string" && label.trim()
+      ? t("Copy {label}", { label })
+      : t("Copy value");
+
+  function handleCopy() {
+    const raw = inputRef.current?.value ?? currentValue;
+    if (!raw) return;
+    void copy(`${prefix ?? ""}${raw}${suffix ?? ""}`);
+  }
+
   return (
-    <AriaTextField data-slot="text-field" className={cn("flex flex-col gap-1.5", className)} {...props}>
+    <AriaTextField
+      data-slot="text-field"
+      className={cn("flex flex-col gap-1.5", className)}
+      {...props}
+      onChange={(nextValue) => {
+        if (props.value === undefined) setUncontrolledValue(nextValue);
+        onChange?.(nextValue);
+      }}
+    >
       {({ isInvalid, isDisabled }) => <>
       {label != null && <Label isRequired={props.isRequired}>{label}</Label>}
       {adorned ? (
-        // The frame (border, focus ring, invalid state) moves from the input to a Group so the unit sits inside it.
-        <Group data-slot="input-group" isInvalid={isInvalid} isDisabled={isDisabled} className={cn(fieldControlVariants({ size, variant, shape }), "cursor-text")}>
+        // The frame (border, focus ring, invalid state) moves from the input to a Group so units/addons sit inside it.
+        <Group
+          data-slot="input-group"
+          isInvalid={isInvalid}
+          isDisabled={isDisabled}
+          className={cn(
+            fieldControlVariants({ size, variant, shape }),
+            "cursor-text overflow-hidden",
+            prefix != null && "ps-0",
+            suffix != null && "pe-0",
+          )}
+        >
+          {prefix != null ? (
+            <span
+              data-slot="field-prefix"
+              className="flex h-full shrink-0 select-none items-center border-e border-input bg-background-sunken px-2.5 text-foreground-tertiary"
+              onMouseDown={focusSiblingInput}
+            >
+              {prefix}
+            </span>
+          ) : null}
           {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
-          <AriaInput data-slot="input" placeholder={placeholder} className={cn(fieldInputClassName, inputClassName)} />
+          <AriaInput ref={inputRef} data-slot="input" placeholder={placeholder} className={cn(fieldInputClassName, inputClassName)} />
           {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
+          {copyable ? (
+            <>
+              <Button
+                type="button"
+                variant="quiet"
+                size="icon-xs"
+                data-slot="field-copy"
+                aria-label={copyLabel}
+                disabled={isDisabled || !hasValue}
+                onPress={handleCopy}
+              >
+                <Icon as={copied ? Check : Copy} size="sm" tone={copied ? "success" : "tertiary"} />
+              </Button>
+              <span role="status" aria-live="polite" className="sr-only">
+                {copied ? t("Copied") : ""}
+              </span>
+            </>
+          ) : null}
+          {suffix != null ? (
+            <span
+              data-slot="field-suffix"
+              className="flex h-full shrink-0 select-none items-center border-s border-input bg-background-sunken px-2.5 text-foreground-tertiary"
+              onMouseDown={focusSiblingInput}
+            >
+              {suffix}
+            </span>
+          ) : null}
         </Group>
       ) : multiline ? (
         <AriaTextArea

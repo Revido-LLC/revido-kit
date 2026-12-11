@@ -404,7 +404,7 @@ Usage fragment · Supply the application values shown below.
         "sm",
         "md"
       ],
-      "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\r\nthe accessible name). For view switches in tight toolbars on small screens.\r\nEvery option needs a `leading` visual."
+      "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
     },
     "className": {
       "type": "string",

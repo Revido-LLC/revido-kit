@@ -84,6 +84,16 @@ Usage fragment · Supply the application values shown below.
 <IconTile name="folder-open" tone="primary" label="Projects" />
 ```
 
+### Ring
+
+Layered border and soft outer halo for hero headers and empty states.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />
+```
+
 ### In context
 
 An empty inbox, a settings row and a notification keep their meaning in nearby text.

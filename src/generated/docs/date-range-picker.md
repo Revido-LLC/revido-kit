@@ -169,7 +169,7 @@ export default function RangeFormats() {
         "month-day",
         "day-month"
       ],
-      "description": "How the chosen date reads when the field isn't being edited.\r\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\r\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\r\n`day-month`: \"26 Sep, 2026\".\r\nOutline fields expose segments on focus; ghost controls open a popover\r\ncontaining the typeable segments.",
+      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
     "label": {

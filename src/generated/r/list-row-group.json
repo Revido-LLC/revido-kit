@@ -18,7 +18,7 @@
     {
       "path": "components/list-row-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowGroup label=\"In progress\" count={3} />\n    <ListView aria-label=\"In progress\" items={inProgress}>…</ListView>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row-group\nimport { ListRowGroup, Card, CardHeader, CardTitle, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader><CardTitle size=\"large\"><h2>Shipments</h2></CardTitle></CardHeader>\n      <ListRowGroup divided label=\"Needs attention\" count={1} />\n      <ListView aria-label=\"Needs attention\" divided>…</ListView>\n    </Card>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -103,14 +103,15 @@ test('routine pull requests run no validation until merge-ready is requested', (
   const gateJob = /^\s+if: (.+)$/m.exec(job('kit-checks'))[1]
   for (const expression of [changes, gateJob]) {
     assert.ok(expression.includes(gate), 'gated on merge-ready')
-    assert.ok(expression.includes("github.base_ref == 'main'"), 'promotion PRs exempt')
+    // main is the default branch here: there is no promotion PR to exempt.
+    assert.ok(!expression.includes("github.base_ref == 'main'"), 'no main exemption')
     assert.equal(evaluate(expression), false, 'an unlabeled PR is skipped')
     assert.equal(evaluate(expression, { labels: ['merge-ready'] }), true, 'a labeled PR validates')
     assert.equal(evaluate(expression, { fork: true }), true, 'a fork PR keeps its behavior')
   }
   assert.equal(evaluate(changes, { event: 'push' }), false, 'changes stays PR-only')
   assert.equal(evaluate(gateJob, { event: 'push' }), true, 'pushes are not gated')
-  assert.equal(evaluate(gateJob, { base: 'main' }), true, 'promotion PRs are not gated')
+  assert.equal(evaluate(gateJob, { base: 'main' }), false, 'a PR into main is gated too')
 });
 test('required gate passes only when every job this change needs passed', () => {
   const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');

@@ -55,7 +55,7 @@ jobs:
   # a push to a labeled PR revalidates it. Pushes, promotion PRs into main and
   # fork PRs keep their current behavior.
   changes:
-    if: github.event_name == 'pull_request' && (github.base_ref == 'main' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
+    if: github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -166,7 +166,7 @@ jobs:
       - run: pnpm --filter @revido-kit/site build
       - run: pnpm --filter @revido-kit/site test:e2e
   kit-checks:
-    if: always() && (github.event_name != 'pull_request' || github.base_ref == 'main' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
     needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5

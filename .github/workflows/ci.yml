@@ -1,6 +1,7 @@
 name: Kit checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main, staging]
 permissions:
@@ -49,8 +50,12 @@ jobs:
   # Playwright version, so there is no flaky apt/browser download (that step swung between 22s and 9min).
   # Browser jobs pin Ubuntu 24.04: ubuntu-latest became 26.04 in November 2026 and Playwright 1.59 cannot
   # install Chromium there. Move to ubuntu-latest and a newer image together with a Playwright upgrade.
+  # CI economy: routine pull requests run no cloud validation. Adding the
+  # `merge-ready` label validates the test-merge commit (refs/pull/<n>/merge);
+  # a push to a labeled PR revalidates it. Pushes, promotion PRs into main and
+  # fork PRs keep their current behavior.
   changes:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && (github.base_ref == 'main' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -161,7 +166,7 @@ jobs:
       - run: pnpm --filter @revido-kit/site build
       - run: pnpm --filter @revido-kit/site test:e2e
   kit-checks:
-    if: always()
+    if: always() && (github.event_name != 'pull_request' || github.base_ref == 'main' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
     needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5

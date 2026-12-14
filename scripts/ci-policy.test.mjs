@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
+import { runInNewContext } from 'node:vm';
 import { classifyChanges, classifyEvent } from './ci-policy.mjs';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const ci = read('.github/workflows/ci.yml');
@@ -79,6 +80,37 @@ test('a change decides which checks it needs, failing open to more checks', () =
   assert.deepEqual(classifyChanges(['']),{kit:true,site:true});
   assert.deepEqual(classifyChanges(['sitemap.xml']),{kit:true,site:true},'a path merely starting with "site" is not site/');
   assert.deepEqual(classifyChanges(['docs-extra/a.md']),{kit:true,site:true},'a path merely starting with "docs" is not docs/');
+});
+test('routine pull requests run no validation until merge-ready is requested', () => {
+  const gate = "contains(github.event.pull_request.labels.*.name, 'merge-ready')"
+  const evaluate = (expression, { event = 'pull_request', base = 'staging', labels = [], fork = false } = {}) => runInNewContext(
+    expression.replace(
+      /github\.event\.pull_request\.labels\.\*\.name/g,
+      '(github.event.pull_request.labels ?? []).map((label) => label.name)',
+    ),
+    {
+      always: () => true,
+      contains: (list, value) => list.includes(value),
+      github: {
+        event_name: event,
+        base_ref: base,
+        repository: repo,
+        event: { pull_request: { labels: labels.map((name) => ({ name })), head: { repo: { full_name: fork ? 'another/fork' : repo } } } },
+      },
+    },
+  )
+  const changes = /^\s+if: (.+)$/m.exec(job('changes'))[1]
+  const gateJob = /^\s+if: (.+)$/m.exec(job('kit-checks'))[1]
+  for (const expression of [changes, gateJob]) {
+    assert.ok(expression.includes(gate), 'gated on merge-ready')
+    assert.ok(expression.includes("github.base_ref == 'main'"), 'promotion PRs exempt')
+    assert.equal(evaluate(expression), false, 'an unlabeled PR is skipped')
+    assert.equal(evaluate(expression, { labels: ['merge-ready'] }), true, 'a labeled PR validates')
+    assert.equal(evaluate(expression, { fork: true }), true, 'a fork PR keeps its behavior')
+  }
+  assert.equal(evaluate(changes, { event: 'push' }), false, 'changes stays PR-only')
+  assert.equal(evaluate(gateJob, { event: 'push' }), true, 'pushes are not gated')
+  assert.equal(evaluate(gateJob, { base: 'main' }), true, 'promotion PRs are not gated')
 });
 test('required gate passes only when every job this change needs passed', () => {
   const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');

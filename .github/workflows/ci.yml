@@ -166,11 +166,18 @@ jobs:
       - run: pnpm --filter @revido-kit/site build
       - run: pnpm --filter @revido-kit/site test:e2e
   kit-checks:
-    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
+    if: always()
     needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # CI economy: GitHub treats a SKIPPED required check as satisfied, so an
+      # unrequested merge must FAIL here, never skip.
+      - name: Require a merge request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.labels.*.name, 'merge-ready')
+        run: |
+          echo '::error::Cloud validation was not requested. Add the `merge-ready` label to validate this pull request before merging.'
+          exit 1
       - name: Check applicable jobs
         env:
           EVENT: ${{ github.event_name }}

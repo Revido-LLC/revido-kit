@@ -101,17 +101,20 @@ test('routine pull requests run no validation until merge-ready is requested', (
   )
   const changes = /^\s+if: (.+)$/m.exec(job('changes'))[1]
   const gateJob = /^\s+if: (.+)$/m.exec(job('kit-checks'))[1]
-  for (const expression of [changes, gateJob]) {
-    assert.ok(expression.includes(gate), 'gated on merge-ready')
-    // main is the default branch here: there is no promotion PR to exempt.
-    assert.ok(!expression.includes("github.base_ref == 'main'"), 'no main exemption')
-    assert.equal(evaluate(expression), false, 'an unlabeled PR is skipped')
-    assert.equal(evaluate(expression, { labels: ['merge-ready'] }), true, 'a labeled PR validates')
-    assert.equal(evaluate(expression, { fork: true }), true, 'a fork PR keeps its behavior')
-  }
+  assert.ok(changes.includes(gate), 'changes is gated on merge-ready')
+  // main is the default branch here: there is no promotion PR to exempt.
+  assert.ok(!changes.includes("github.base_ref == 'main'"), 'no main exemption')
+  assert.equal(evaluate(changes), false, 'an unlabeled PR runs no validation')
+  assert.equal(evaluate(changes, { labels: ['merge-ready'] }), true, 'a labeled PR validates')
+  assert.equal(evaluate(changes, { fork: true }), true, 'a fork PR keeps its behavior')
   assert.equal(evaluate(changes, { event: 'push' }), false, 'changes stays PR-only')
+  // A skipped required check counts as satisfied, so the aggregate must RUN
+  // and fail for an unrequested merge.
   assert.equal(evaluate(gateJob, { event: 'push' }), true, 'pushes are not gated')
-  assert.equal(evaluate(gateJob, { base: 'main' }), false, 'a PR into main is gated too')
+  const checks = job('kit-checks')
+  assert.ok(checks.includes('Require a merge request'), 'the aggregate fails an unrequested merge')
+  assert.ok(checks.includes("!contains(github.event.pull_request.labels.*.name, 'merge-ready')"))
+  assert.ok(checks.includes('exit 1'))
 });
 test('required gate passes only when every job this change needs passed', () => {
   const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');

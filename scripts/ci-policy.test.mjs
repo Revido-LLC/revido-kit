@@ -117,7 +117,8 @@ test('routine pull requests run no validation until merge-ready is requested', (
   assert.ok(checks.includes('exit 1'))
 });
 test('required gate passes only when every job this change needs passed', () => {
-  const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');
+  // Only the aggregate script itself: the gate step that follows it is YAML, not shell.
+  const gate = job('kit-checks').split('        run: |\n')[1].split('\n      - name:')[0].split('\n').map(x => x.trimStart()).join('\n');
   const S = 'success', K = 'skipped', F = 'failure';
   // [name, event, changes, needKit, needSite, trusted, contract, static, test, smoke, site, expected exit status]
   const push = (name, trusted, contract, st, te, sm, site, status) => [name,'push',K,'','',trusted,contract,st,te,sm,site,status];

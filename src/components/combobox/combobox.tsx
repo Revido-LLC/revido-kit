@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown } from "lucide-react";
-import { useContext, useState, type ReactNode, type Ref } from "react";
+import { useContext, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
@@ -18,7 +18,7 @@ import {
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { controlAffordanceVariants } from "../../lib/control-styles";
-import { optionMatches } from "../option/option-filter";
+import { optionMatches, optionRank } from "../option/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
@@ -42,6 +42,39 @@ import {
 
 type Entry = SelectOption | SelectOptionSection | OptionSection;
 import { Spinner } from "../spinner/spinner";
+
+/**
+ * The input. With the list open and no option highlighted, Enter picks the first option, the best
+ * match for what was typed, in place of reverting the text: "usa" then Enter picks United States.
+ */
+function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | undefined; picksFirst: boolean }) {
+  const state = useContext(ComboBoxStateContext);
+  const pickFirst = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (!picksFirst || event.key !== "Enter" || !state?.isOpen || state.selectionManager.focusedKey != null) return;
+    if (!state.inputValue.trim()) return;
+    const first = firstOptionKey(state.collection);
+    if (first == null) return;
+    // Before React Aria's own Enter, which would put back the old text.
+    event.preventDefault();
+    event.stopPropagation();
+    state.setSelectedKey(first);
+  };
+  return <Input placeholder={placeholder} className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
+}
+
+interface OptionCollection {
+  getFirstKey(): Key | null;
+  getKeyAfter(key: Key): Key | null;
+  getItem(key: Key): { type: string } | null;
+}
+
+/** The key of the first option in a combo box's collection, inside sections too. */
+function firstOptionKey(collection: OptionCollection): Key | null {
+  for (let key = collection.getFirstKey(); key != null; key = collection.getKeyAfter(key)) {
+    if (collection.getItem(key)?.type === "item") return key;
+  }
+  return null;
+}
 
 function SelectedLeading() {
   const state = useContext(ComboBoxStateContext);
@@ -74,7 +107,9 @@ export interface ComboBoxProps
   /** Options and/or sections (same shape as Select). */
   items: SelectItems;
   /**
-   * `"contains"` (default) / `"startsWith"` filter `items` as the user types.
+   * `"contains"` (default) / `"startsWith"` filter `items` as the user types. Options whose label or
+   * keyword is what was typed come first, then those that start with it ("usa" puts United States
+   * first), and Enter picks the first.
    * `"none"` shows `items` as given — filter them yourself (e.g. server-side
    * from `onInputChange`) for async search.
    */
@@ -148,13 +183,22 @@ export function ComboBox({
   // React Aria's defaultFilter only receives text, so aliases on two records
   // with the same label need filtering by the data object's identity instead.
   // Outside the list, React Aria still needs every item to resolve a controlled selection and its text.
-  const filteredItems = !isOpen || showAll ? items : items.reduce<SelectItems>((result, entry) => {
-    const matches = (option: SelectOption) => optionMatches(option, inputValue ?? query, match);
+  const typed = inputValue ?? query;
+  const matches = (option: SelectOption) => optionMatches(option, typed, match);
+  // The best match first: an exact label or keyword, then one that starts with the text.
+  const ranked = <T extends SelectOption>(list: readonly T[]): T[] => list
+    .filter(matches)
+    .map((option, index) => ({ option, index, rank: optionRank(option, typed, startsWith) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map(({ option }) => option);
+  const isOption = (entry: Entry): entry is SelectOption => !("items" in entry) && !("options" in entry);
+  // A flat list is ranked as a whole; a list with sections is ranked inside each section.
+  const filteredItems: SelectItems = !isOpen || showAll ? items : items.every(isOption) ? ranked(items.filter(isOption)) : items.reduce<SelectItems>((result, entry) => {
     if ("items" in entry) {
-      const children = entry.items.filter(matches);
+      const children = ranked(entry.items);
       if (children.length) result.push({ ...entry, items: children });
     } else if ("options" in entry) {
-      const children = entry.options.filter(matches);
+      const children = ranked(entry.options);
       if (children.length) result.push({ ...entry, options: children });
     } else if (matches(entry)) result.push(entry);
     return result;
@@ -163,7 +207,7 @@ export function ComboBox({
     <AriaComboBox<Entry, "single">
       {...props}
       ref={ref}
-      {...(filtering && !hasKeywords ? { defaultItems: items, defaultFilter: match } : { items: filtering ? filteredItems : items })}
+      {...(filtering && !hasKeywords && filter === "startsWith" ? { defaultItems: items, defaultFilter: match } : { items: filtering ? filteredItems : items })}
       inputValue={inputValue}
       defaultInputValue={defaultInputValue}
       onInputChange={(value) => {
@@ -192,7 +236,7 @@ export function ComboBox({
         className={cn(fieldControlVariants({ size, variant, shape }), "pe-1", controlClassName)}
       >
         <SelectedLeading />
-        <Input placeholder={placeholder} className={fieldInputClassName} />
+        <ComboBoxInput placeholder={placeholder} picksFirst={filtering} />
         {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
           className={controlAffordanceVariants({ size, shape })}

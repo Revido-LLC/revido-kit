@@ -28,6 +28,35 @@ const textbox = (name: string | RegExp) => screen.getByRole("textbox", { name })
 const labels = () => [...document.querySelectorAll("[data-slot=address-fields-row] :is([data-slot=label], [data-slot=field-label])")].map((label) => label.textContent);
 
 describe("AddressFields", () => {
+  it.each([
+    ["en-US", "usa", "United States"],
+    ["en-US", "uk", "United Kingdom"],
+    ["nl-NL", "VS", "Verenigde Staten"],
+    ["nl-NL", "Amerika", "Verenigde Staten"],
+    ["nl-NL", "Germany", "Duitsland"],
+    ["en-US", "Nederland", "Netherlands"],
+  ])("in %s, finds the country by '%s' and Enter picks it", (locale, typed, shown) => {
+    render(
+      <KitProvider locale={locale} messages={locale === "nl-NL" ? addressMessagesNl : {}}>
+        <Controlled initial={{ country: "" }} />
+      </KitProvider>,
+    );
+    const country = screen.getByRole("combobox", { name: locale === "nl-NL" ? "Land" : "Country" });
+    act(() => country.focus());
+    fireEvent.change(country, { target: { value: typed } });
+    expect(within(screen.getByRole("listbox")).getAllByRole("option")[0]).toHaveAccessibleName(shown);
+    fireEvent.keyDown(country, { key: "Enter" });
+    expect(country).toHaveValue(shown);
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("says under the state which state a US ZIP code is in", () => {
+    render(<Controlled initial={{ country: "US", street: "350 5th Ave", city: "New York", state: "CA", postalCode: "10001" }} />);
+    expect(screen.queryByText("10001 is in New York.")).toBeNull();
+    fireEvent.blur(textbox("ZIP code"));
+    expect(screen.getByText("10001 is in New York.")).toBeInTheDocument();
+  });
+
   it("applies a valid host suggestion once and lets the person choose a different country", () => {
     const onChange = vi.fn();
     const view = render(<Controlled initial={{ country: "" }} countries={["NL", "FR"]} onChange={onChange} />);

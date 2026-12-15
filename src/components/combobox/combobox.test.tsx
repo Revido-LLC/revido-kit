@@ -20,6 +20,35 @@ const CLIENTS: SelectOption[] = [
 ];
 
 describe("ComboBox", () => {
+  it("puts an exact or leading match first and Enter picks the first option", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Country" onSelectionChange={onSelectionChange} items={[
+      { id: "AS", label: "American Samoa" },
+      { id: "MX", label: "Mexico", keywords: ["MX"] },
+      { id: "US", label: "United States", keywords: ["US", "USA"] },
+      { id: "AU", label: "Australia" },
+    ]} />);
+    const input = screen.getByRole("combobox", { name: "Country" });
+    type(input, "usa");
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["United States"]);
+    type(input, "us");
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["United States", "Australia"]);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("US");
+    expect(input).toHaveValue("United States");
+  });
+
+  it("keeps Enter on the highlighted option", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "e");
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("globex");
+  });
+
   it.each(["mouse", "touch"])("commits a real %s press exactly once", (pointerType) => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Status" items={[{ id: "doing", label: "Doing" }]} onSelectionChange={onSelectionChange} />);

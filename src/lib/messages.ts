@@ -527,6 +527,8 @@ export const kitMessageKeys = [
   "Use a format like {example}.",
   "Choose an option from the list.",
   "Use at most {maxLength} characters.",
+  "{postcode} is in {state}.",
+  "This state doesn't match the postal code.",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

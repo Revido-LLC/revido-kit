@@ -633,13 +633,18 @@ Usage fragment · Supply the application values shown below.
                     "enum": [
                       "required",
                       "invalid",
-                      "tooLong"
+                      "tooLong",
+                      "mismatch"
                     ],
-                    "description": "`required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more\ncharacters than the field's `maxLength` (from `AddressFormatOptions.fields`)."
+                    "description": "`required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more\ncharacters than the field's `maxLength` (from `AddressFormatOptions.fields`); `mismatch`: a\nstate that the postcode is not in (US: \"10001\" with California), on the state."
                   },
                   "maxLength": {
                     "type": "number",
                     "description": "The limit that was exceeded, for `tooLong`."
+                  },
+                  "expected": {
+                    "type": "string",
+                    "description": "For `mismatch`: the name of the state the postcode is in, e.g. `\"New York\"`."
                   }
                 },
                 "required": [

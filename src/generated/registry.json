@@ -6403,7 +6403,7 @@
           "type": "\"contains\" | \"startsWith\" | \"none\"",
           "required": false,
           "default": "\"contains\"",
-          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types. Options whose label or\nkeyword is what was typed come first, then those that start with it (\"usa\" puts United States\nfirst), and Enter picks the first.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
           "source": "kit"
         },
         {

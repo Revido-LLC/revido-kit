@@ -6,6 +6,7 @@ export type JsonLd = Record<string, unknown>;
 
 const CONTEXT = 'https://schema.org';
 export const NPM_PACKAGE_URL = 'https://www.npmjs.com/package/@revido/kit';
+export const GITHUB_REPO_URL = 'https://github.com/Revido-LLC/revido-kit';
 const PUBLISHER = {'@type': 'Organization', name: 'Revido', url: 'https://revido.co', logo: absoluteUrl('/apple-icon.png')} as const;
 
 /** The npm package the whole site documents. Answer engines use it to tie the docs to the thing you install. */
@@ -17,7 +18,7 @@ export function kitPackageJsonLd(version: string): JsonLd {
     alternateName: SITE_NAME,
     description: 'Themable, accessible React component kit (React Aria, Tailwind CSS v4) for the Revido ERP and the client apps Revido builds.',
     url: SITE_URL,
-    sameAs: [NPM_PACKAGE_URL],
+    sameAs: [NPM_PACKAGE_URL, GITHUB_REPO_URL],
     programmingLanguage: 'TypeScript',
     runtimePlatform: 'React 19',
     license: 'https://opensource.org/licenses/MIT',
@@ -44,7 +45,7 @@ function article({path, headline, name, description, card}: {path: string; headl
 export function docsPageJsonLd(): JsonLd {
   return {
     ...article({path: '/docs', headline: 'Install Revido Kit', name: 'Quickstart — install the React component kit', description: 'Install Revido Kit in a React 19 and Tailwind CSS v4 app, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.', card: 'docs'}),
-    about: {'@type': 'SoftwareSourceCode', name: '@revido/kit', sameAs: NPM_PACKAGE_URL},
+    about: {'@type': 'SoftwareSourceCode', name: '@revido/kit', sameAs: [NPM_PACKAGE_URL, GITHUB_REPO_URL]},
   };
 }
 

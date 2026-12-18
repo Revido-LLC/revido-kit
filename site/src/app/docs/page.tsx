@@ -67,6 +67,11 @@ export default function Docs() {
       <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data. Run these commands in the downloaded project.</p>
       <pre><code>{'npm install\nnpm run dev'}</code></pre>
       <Link href="/#builder">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
+      <h2 id="badge">Badge for your README or footer</h2>
+      <p>Using Revido Kit in your app? Add this badge to your README or site footer:</p>
+      <p><img src="/badge.svg" alt="Built with Revido Kit" width={184} height={28} /></p>
+      <pre><code>{'[![Built with Revido Kit](https://kit.revido.co/badge.svg)](https://kit.revido.co)'}</code></pre>
+      <pre><code>{'<a href="https://kit.revido.co"><img src="https://kit.revido.co/badge.svg" alt="Built with Revido Kit" width="184" height="28" /></a>'}</code></pre>
       </Prose>
     </Card>
     </PageInset>

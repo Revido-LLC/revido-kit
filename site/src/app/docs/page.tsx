@@ -10,7 +10,8 @@ export default function Docs() {
   const installVersion = verifiedVersion || '0.14.0';
   const installPackage = verifiedVersion ? '@revido/kit' : '@revido-llc/kit';
   const release = `${installPackage}@${installVersion}`;
-  const badgeHtmlSnippet = `${'<'}a href="https://kit.revido.co"><img src="https://kit.revido.co/badge.svg" alt="Built with Revido Kit" width="184" height="28" /></a>`;
+  const badgeHtmlSnippet = `${'<'}a href="https://kit.revido.co"><img src="https://kit.revido.co/badge.svg" alt="Built with Revido Kit" width="166" height="30" /></a>`;
+  const badgeDarkHtmlSnippet = `${'<'}a href="https://kit.revido.co"><img src="https://kit.revido.co/badge-dark.svg" alt="Built with Revido Kit" width="166" height="30" /></a>`;
   const installCommands = [
     {manager: 'npm', command: `npm install --save-exact ${release}`},
     {manager: 'pnpm', command: `pnpm add --save-exact ${release}`},
@@ -69,10 +70,14 @@ export default function Docs() {
       <pre><code>{'npm install\nnpm run dev'}</code></pre>
       <Link href="/#builder">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
       <h2 id="badge">Badge for your README or footer</h2>
-      <p>Using Revido Kit in your app? Add this badge to your README or site footer:</p>
-      <p><img src="/badge.svg" alt="Built with Revido Kit" width={184} height={28} /></p>
+      <p>Using Revido Kit in your app? Add the light or dark badge to your README or site footer:</p>
+      <p style={{display:'flex',flexWrap:'wrap',gap:'12px',alignItems:'center'}}>
+        <img src="/badge.svg" alt="Built with Revido Kit (light)" width={166} height={30} />
+        <img src="/badge-dark.svg" alt="Built with Revido Kit (dark)" width={166} height={30} />
+      </p>
       <pre><code>{'[![Built with Revido Kit](https://kit.revido.co/badge.svg)](https://kit.revido.co)'}</code></pre>
       <pre><code>{badgeHtmlSnippet}</code></pre>
+      <pre><code>{badgeDarkHtmlSnippet}</code></pre>
       </Prose>
     </Card>
     </PageInset>

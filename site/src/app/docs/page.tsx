@@ -10,6 +10,7 @@ export default function Docs() {
   const installVersion = verifiedVersion || '0.14.0';
   const installPackage = verifiedVersion ? '@revido/kit' : '@revido-llc/kit';
   const release = `${installPackage}@${installVersion}`;
+  const badgeHtmlSnippet = `${'<'}a href="https://kit.revido.co"><img src="https://kit.revido.co/badge.svg" alt="Built with Revido Kit" width="184" height="28" /></a>`;
   const installCommands = [
     {manager: 'npm', command: `npm install --save-exact ${release}`},
     {manager: 'pnpm', command: `pnpm add --save-exact ${release}`},
@@ -71,7 +72,7 @@ export default function Docs() {
       <p>Using Revido Kit in your app? Add this badge to your README or site footer:</p>
       <p><img src="/badge.svg" alt="Built with Revido Kit" width={184} height={28} /></p>
       <pre><code>{'[![Built with Revido Kit](https://kit.revido.co/badge.svg)](https://kit.revido.co)'}</code></pre>
-      <pre><code>{'<a href="https://kit.revido.co"><img src="https://kit.revido.co/badge.svg" alt="Built with Revido Kit" width="184" height="28" /></a>'}</code></pre>
+      <pre><code>{badgeHtmlSnippet}</code></pre>
       </Prose>
     </Card>
     </PageInset>

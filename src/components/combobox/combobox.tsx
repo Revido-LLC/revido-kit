@@ -57,7 +57,8 @@ function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | unde
     // Before React Aria's own Enter, which would put back the old text.
     event.preventDefault();
     event.stopPropagation();
-    state.setSelectedKey(first);
+    // Not setSelectedKey: for the option that is already selected that changes nothing and leaves the list open.
+    state.selectionManager.select(first);
   };
   return <Input placeholder={placeholder} className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
 }

@@ -38,6 +38,18 @@ describe("ComboBox", () => {
     expect(input).toHaveValue("United States");
   });
 
+  it("Enter on the option that is already selected restores its name and closes the list", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    const name = (input as HTMLInputElement).value;
+    type(input, name.slice(0, 4).toLowerCase());
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(input).toHaveValue(name);
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
   it("keeps Enter on the highlighted option", () => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Client" items={CLIENTS} onSelectionChange={onSelectionChange} />);

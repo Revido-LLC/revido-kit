@@ -2,10 +2,8 @@
 
 import { useSyncExternalStore, type ComponentPropsWithoutRef, type JSX, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import type { CountryFlagSize } from "./country-flag-sizes";
 import { hasCountryFlag } from "./has-country-flag";
-
-export const COUNTRY_FLAG_SIZES = ["sm", "md", "lg"] as const;
-export type CountryFlagSize = (typeof COUNTRY_FLAG_SIZES)[number];
 
 /** 16 · 20 · 24 px wide; the height follows the 3:2 flag ratio. */
 const SIZE: Record<CountryFlagSize, string> = {
@@ -23,19 +21,25 @@ let flags: Flags | undefined;
 let loading = false;
 const listeners = new Set<() => void>();
 
+function loadFlags() {
+  if (flags || loading) return;
+  loading = true;
+  import("country-flag-icons/react/3x2").then(
+    (loaded) => {
+      flags = loaded as unknown as Flags;
+      listeners.forEach((notify) => notify());
+    },
+    // The frame stays empty; the next flag that mounts, or the connection coming back, tries again.
+    () => {
+      loading = false;
+      window.addEventListener("online", loadFlags, { once: true });
+    },
+  );
+}
+
 function subscribeFlags(listener: () => void) {
   listeners.add(listener);
-  if (!flags && !loading) {
-    loading = true;
-    import("country-flag-icons/react/3x2").then(
-      (loaded) => {
-        flags = loaded as unknown as Flags;
-        listeners.forEach((notify) => notify());
-      },
-      // Offline or a replaced build: the frame stays empty and the next flag that mounts tries again.
-      () => { loading = false; },
-    );
-  }
+  loadFlags();
   return () => { listeners.delete(listener); };
 }
 const subscribeNothing = () => () => {};

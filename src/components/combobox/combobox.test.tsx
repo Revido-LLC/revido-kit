@@ -48,6 +48,63 @@ describe("ComboBox", () => {
     fireEvent.keyDown(input, { key: "Enter" });
     expect(input).toHaveValue(name);
     expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
+  it("Enter skips a disabled best match, and keeps the value when every match is disabled", () => {
+    const onSelectionChange = vi.fn();
+    const items: SelectOption[] = [
+      { id: "acme", label: "Acme Corp", isDisabled: true },
+      { id: "acorn", label: "Pacman" },
+      { id: "globex", label: "Globex" },
+    ];
+    const { rerender } = render(<ComboBox label="Client" items={items} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "acm");
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["Acme Corp", "Pacman"]);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("acorn");
+    onSelectionChange.mockClear();
+    rerender(<ComboBox label="Client" items={items} disabledKeys={["acorn"]} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    type(input, "acm");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue("Globex");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it.each(["Escape", "Enter", "Tab", "blur"])("%s after text that hides the selected option puts its name back", (how) => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "zzz");
+    if (how === "blur") act(() => input.blur());
+    else fireEvent.keyDown(input, { key: how });
+    expect(input).toHaveValue("Globex");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps the field empty after the user clears it", () => {
+    function Clearable() {
+      const [key, setKey] = useState<string | number | null>("globex");
+      return <ComboBox label="Client" items={CLIENTS} selectedKey={key} onSelectionChange={setKey} />;
+    }
+    render(<Clearable />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "glo");
+    type(input, "");
+    act(() => input.blur());
+    expect(input).toHaveValue("");
+  });
+
+  it("Enter that confirms IME text picks nothing", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "glo");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(onSelectionChange).not.toHaveBeenCalled();
   });
 
   it("keeps Enter on the highlighted option", () => {

@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { countries } from "country-flag-icons";
 import * as drawings from "country-flag-icons/react/3x2";
+import { StrictMode } from "react";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CountryFlag, hasCountryFlag } from ".";
@@ -23,6 +25,41 @@ describe("CountryFlag", () => {
     expect(container.firstElementChild).not.toHaveClass("bg-background-sunken");
     rerender(<fresh.CountryFlag country="FR" />);
     expect(container.querySelectorAll("svg")).toHaveLength(1);
+  });
+
+  it("tries again when the connection is back after a failed load", async () => {
+    vi.resetModules();
+    let offline = true;
+    vi.doMock("country-flag-icons/react/3x2", async (original) => {
+      if (offline) throw new Error("offline");
+      return original();
+    });
+    try {
+      const fresh = await import("./country-flag");
+      const listen = vi.spyOn(window, "addEventListener");
+      const { container } = render(<fresh.CountryFlag country="NL" />);
+      await waitFor(() => expect(listen).toHaveBeenCalledWith("online", expect.any(Function), { once: true }));
+      expect(container.querySelector("svg")).toBeNull();
+      offline = false;
+      vi.resetModules();
+      window.dispatchEvent(new Event("online"));
+      await waitFor(() => expect(container.querySelector("svg")).not.toBeNull());
+    } finally {
+      vi.doUnmock("country-flag-icons/react/3x2");
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("hydrates server HTML in StrictMode without a mismatch, then draws", async () => {
+    const tree = <StrictMode><CountryFlag country="NL" /></StrictMode>;
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(tree);
+    const onRecoverableError = vi.fn();
+    let root: Root;
+    act(() => { root = hydrateRoot(container, tree, { onRecoverableError }); });
+    await waitFor(() => expect(container.querySelector("svg")).not.toBeNull());
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    act(() => root.unmount());
   });
 
   it("renders the frame on the server", () => {

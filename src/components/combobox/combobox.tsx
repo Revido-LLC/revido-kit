@@ -2,7 +2,8 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown } from "lucide-react";
-import { useContext, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useContext, useState, type FocusEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { flushSync } from "react-dom";
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
@@ -44,23 +45,38 @@ type Entry = SelectOption | SelectOptionSection | OptionSection;
 import { Spinner } from "../spinner/spinner";
 
 /**
- * The input. With the list open and no option highlighted, Enter picks the first option, the best
+ * The input. With the list open and no option highlighted, Enter picks the first enabled option, the best
  * match for what was typed, in place of reverting the text: "usa" then Enter picks United States.
+ *
+ * Leaving without a pick puts back the selected option's name. React Aria looks that name up among the shown
+ * options, so `onRevert` shows them all first: text that hid the selected option left the field empty while its
+ * value stayed selected.
  */
-function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | undefined; picksFirst: boolean }) {
+function ComboBoxInput({ placeholder, picksFirst, onRevert }: { placeholder: string | undefined; picksFirst: boolean; onRevert: () => void }) {
   const state = useContext(ComboBoxStateContext);
-  const pickFirst = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (!picksFirst || event.key !== "Enter" || !state?.isOpen || state.selectionManager.focusedKey != null) return;
-    if (!state.inputValue.trim()) return;
-    const first = firstOptionKey(state.collection);
-    if (first == null) return;
+  const beforeRevert = () => {
+    if (state?.isOpen && state.value != null && !state.selectedItems.length) onRevert();
+  };
+  // Capture, so both run before React Aria's own handlers, which then see the list as it is now.
+  const onKeyDownCapture = (event: KeyboardEvent<HTMLInputElement>) => {
+    // A key that confirms IME text (Japanese, Chinese) belongs to the text, not to the list.
+    if (!state?.isOpen || event.nativeEvent.isComposing) return;
+    if (event.key === "Escape") return beforeRevert();
+    if ((event.key !== "Enter" && event.key !== "Tab") || state.selectionManager.focusedKey != null) return;
+    const first = event.key === "Enter" && picksFirst && state.inputValue.trim()
+      ? firstOptionKey(state.collection, (key) => state.selectionManager.canSelectItem(key)) : null;
+    if (first == null) return beforeRevert();
     // Before React Aria's own Enter, which would put back the old text.
     event.preventDefault();
     event.stopPropagation();
     // Not setSelectedKey: for the option that is already selected that changes nothing and leaves the list open.
     state.selectionManager.select(first);
   };
-  return <Input placeholder={placeholder} className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
+  const onBlurCapture = (event: FocusEvent<HTMLInputElement>) => {
+    // Focus that moves into the list is not leaving.
+    if (!event.relatedTarget?.closest("[role=listbox]")) beforeRevert();
+  };
+  return <Input placeholder={placeholder} className={fieldInputClassName} onKeyDownCapture={onKeyDownCapture} onBlurCapture={onBlurCapture} />;
 }
 
 interface OptionCollection {
@@ -69,10 +85,10 @@ interface OptionCollection {
   getItem(key: Key): { type: string } | null;
 }
 
-/** The key of the first option in a combo box's collection, inside sections too. */
-function firstOptionKey(collection: OptionCollection): Key | null {
+/** The key of the first option that can be picked, inside sections too. Selecting a disabled one would clear the value. */
+function firstOptionKey(collection: OptionCollection, canSelect: (key: Key) => boolean): Key | null {
   for (let key = collection.getFirstKey(); key != null; key = collection.getKeyAfter(key)) {
-    if (collection.getItem(key)?.type === "item") return key;
+    if (collection.getItem(key)?.type === "item" && canSelect(key)) return key;
   }
   return null;
 }
@@ -237,7 +253,7 @@ export function ComboBox({
         className={cn(fieldControlVariants({ size, variant, shape }), "pe-1", controlClassName)}
       >
         <SelectedLeading />
-        <ComboBoxInput placeholder={placeholder} picksFirst={filtering} />
+        <ComboBoxInput placeholder={placeholder} picksFirst={filtering} onRevert={() => flushSync(() => setShowAll(true))} />
         {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
           className={controlAffordanceVariants({ size, shape })}

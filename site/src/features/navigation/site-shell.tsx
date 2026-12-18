@@ -52,6 +52,6 @@ export function SiteShell({children,searchIndex}:{children:React.ReactNode;searc
       </PageInset>
     </header>
     {children}
-    <footer className="site-footer"><PageInset className="site-footer-inner"><Link variant="subtle" underline={false} href="/" className="brand"><RevidoMark size={20} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></PageInset></footer>
+    <footer className="site-footer"><PageInset className="site-footer-inner"><Link variant="subtle" underline={false} href="/" className="brand"><RevidoMark size={20} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><div style={{display:'flex',gap:'16px',alignItems:'center'}}><Link variant="subtle" href="https://github.com/Revido-LLC/revido-kit">GitHub</Link><Link variant="subtle" href="https://revido.co">Meet Revido</Link></div></PageInset></footer>
   </div>;
 }

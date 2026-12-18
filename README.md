@@ -2,7 +2,7 @@
 
 Accessible React components, design tokens, and light and dark themes.
 Revido Kit is available on the [public npm registry](https://www.npmjs.com/package/@revido/kit) under the MIT license.
-Browse every component, live example and the quickstart at [kit.revido.co](https://kit.revido.co).
+Browse every component, live example and the quickstart at [kit.revido.co](https://kit.revido.co). Built by [Revido](https://revido.co).
 
 ## Install
 

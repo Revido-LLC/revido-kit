@@ -13,7 +13,7 @@ export const { meta, examples } = defineExamples({
   description: "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
   whenToUse: ["Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."],
   whenNotToUse: ["Attachment lists and thumbnails — use an attachment chip that opens this previewer.", "Editing documents."],
-  tokens: ["background-sunken", "border-border-subtle", "shadow-card"], related: ["Dialog", "EmptyState"],
+  tokens: ["background-raised", "background-sunken", "border", "border-border-subtle", "shadow-card"], related: ["Dialog", "EmptyState", "FilePreviewDialog"],
   preview: () => <div className="flex h-(--size-step-64)"><FilePreview src={image} name="photo.svg" type="image/svg+xml" /></div>,
 }, [
   { name: "Image",

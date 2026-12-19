@@ -49,6 +49,10 @@ export const kitMessageKeys = [
   "{count} pages",
   "Loading preview…",
   "Showing {shown} of {total} pages. Download the file to see the rest.",
+  "Download",
+  "Preview unavailable",
+  "Preview isn't available for {type} files",
+  "Download the file to open it on your device.",
 
   "(opens in a new tab)",
   "0 SP",

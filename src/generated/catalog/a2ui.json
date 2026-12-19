@@ -11710,6 +11710,127 @@
       ],
       "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
     },
+    "FilePreviewDialog": {
+      "type": "object",
+      "properties": {
+        "isOpen": {
+          "type": "boolean",
+          "description": "Whether the spotlight preview modal is open."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display heading shown in the dialog header."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name used for the accessible label, type fallback, and subtitle when distinct from `title`."
+        },
+        "type": {
+          "type": "string",
+          "description": "Media type; extension in `name` is used when absent."
+        },
+        "typeLabel": {
+          "type": "string",
+          "description": "Optional explicit type badge label (e.g. `\"Signed PDF\"`). Defaults to `filePreviewTypeLabel(type, name)`."
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional human description shown in the subtitle line."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional byte size formatted in the active locale and appended to the subtitle line."
+        },
+        "metadata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string",
+                "description": "What the details describe, for example \"Organisation\". Shown quietly above the details."
+              },
+              "details": {
+                "x-kit": "node",
+                "description": "The value: text, a Badge, a Link or any inline content. `null`, `undefined`, `false`, `\"\"` and whitespace-only text count as empty; `0` does not."
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Structured key-value metadata rendered via DescriptionList above the preview surface.\nWhen provided, name and size are not repeated in DialogDescription."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "loading",
+            "ready",
+            "error"
+          ],
+          "description": "Loading/ready/error lifecycle supplied by the app.",
+          "default": "ready"
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Message displayed in the warning notice when `status === \"error\"`."
+        },
+        "src": {
+          "type": "string",
+          "description": "Same-origin or object URL passed to `FilePreview`."
+        },
+        "blob": {
+          "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
+          "description": "File bytes passed to `FilePreview` (required for PDFs and fallback text reading)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Preloaded text content for text files."
+        },
+        "maxPages": {
+          "type": "number",
+          "description": "Maximum PDF pages rendered by `FilePreview`. Default 40."
+        },
+        "downloadHref": {
+          "type": "string",
+          "description": "Optional direct download link (uses `reloadDocument` + `download`)."
+        },
+        "downloadFileName": {
+          "type": "string",
+          "description": "Optional filename attribute for `downloadHref`."
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "Optional extra footer actions rendered between Close and Download."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "isOpen",
+        "title",
+        "name"
+      ],
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action."
+    },
     "FilterBar": {
       "type": "object",
       "properties": {
@@ -17596,8 +17717,8 @@
             "below",
             "inline"
           ],
-          "description": "Keep the title and accessory on one row at every width; the title truncates.",
-          "default": "below"
+          "description": "Keep the title and accessory on one row at every width; the title truncates.\n`PageBar` always keeps the title and count/accessory on one row, so this only\naffects a standalone header.",
+          "default": "inline"
         },
         "ancestors": {
           "type": "array",

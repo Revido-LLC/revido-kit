@@ -10,6 +10,17 @@ const primary=(page:Page)=>page.evaluate(()=>{const element=document.querySelect
 const partsSwitch=(page:Page)=>page.locator('.components-main').getByText('Show parts',{exact:true});
 const queryString=(page:Page)=>new URL(page.url()).search;
 const ACTS_ON_MOUNT=['attachment-preview','editable-title'];
+// A card loads its preview once it has been near the viewport. On a busy machine a timed scroll can pass a card before
+// the browser reports it, and that card then stays pending however long we wait. So keep bringing the first pending card
+// into view until none is left; a preview that really never loads still runs into the timeout.
+const loadEveryPreview=async(page:Page)=>{
+ await expect(cards(page)).toHaveCount(realComponents);
+ await expect.poll(()=>page.evaluate(()=>{
+  const pending=document.querySelectorAll('section[data-job] [data-thumbnail="pending"]');
+  pending[0]?.scrollIntoView({block:'start'});
+  return pending.length;
+ }),{timeout:90000,intervals:[100]}).toBe(0);
+};
 
 test.describe('components index',()=>{
  test('lists the real components by default and the parts on request',async({page})=>{
@@ -94,13 +105,7 @@ test.describe('components index',()=>{
  test('every card is a live preview once scrolled to, except the two that act on mount',async({page})=>{
   test.setTimeout(120000);
   await page.goto('/components');
-  const height=await page.evaluate(()=>document.body.scrollHeight);
-  const step=await page.evaluate(()=>innerHeight);
-  for(let y=0;y<height;y+=step/2){
-   await page.evaluate(top=>window.scrollTo(0,top),y);
-   await page.waitForTimeout(150);
-  }
-  await expect.poll(()=>page.locator('section[data-job] [data-thumbnail="pending"]').count(),{timeout:20000}).toBe(0);
+  await loadEveryPreview(page);
   const notReady=await page.locator('section[data-job] .components-card').evaluateAll(nodes=>nodes.filter(node=>node.querySelector('[data-thumbnail]')?.getAttribute('data-thumbnail')!=='ready').map(node=>node.querySelector('a')?.getAttribute('href')?.replace('/components/','')));
   expect(notReady.sort()).toEqual([...ACTS_ON_MOUNT].sort());
  });
@@ -108,13 +113,7 @@ test.describe('components index',()=>{
  test('no preview collapses to a sliver, so the fluid-previews list stays complete',async({page})=>{
   test.setTimeout(120000);
   await page.goto('/components');
-  const height=await page.evaluate(()=>document.body.scrollHeight);
-  const step=await page.evaluate(()=>innerHeight);
-  for(let y=0;y<height;y+=step/2){
-   await page.evaluate(top=>window.scrollTo(0,top),y);
-   await page.waitForTimeout(150);
-  }
-  await expect.poll(()=>page.locator('section[data-job] [data-thumbnail="pending"]').count(),{timeout:20000}).toBe(0);
+  await loadEveryPreview(page);
   const slivers=await page.locator('section[data-job] .components-card').evaluateAll(nodes=>nodes.flatMap(node=>{
    const stage=node.querySelector('[data-thumbnail="ready"] .thumbnail-stage');
    const slug=node.querySelector('a')?.getAttribute('href')?.replace('/components/','');

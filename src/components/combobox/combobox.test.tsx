@@ -73,12 +73,13 @@ describe("ComboBox", () => {
     expect(screen.queryByRole("listbox")).toBeNull();
   });
 
-  it.each(["Escape", "Enter", "Tab", "blur"])("%s after text that hides the selected option puts its name back", (how) => {
+  it.each(["Escape", "Enter", "Tab", "blur", "scroll"])("%s after text that hides the selected option puts its name back", (how) => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Client" items={CLIENTS} selectedKey="globex" onSelectionChange={onSelectionChange} />);
     const input = screen.getByRole("combobox", { name: "Client" });
     type(input, "zzz");
     if (how === "blur") act(() => input.blur());
+    else if (how === "scroll") fireEvent.scroll(document);
     else fireEvent.keyDown(input, { key: how });
     expect(input).toHaveValue("Globex");
     expect(screen.queryByRole("listbox")).toBeNull();
@@ -98,13 +99,30 @@ describe("ComboBox", () => {
     expect(input).toHaveValue("");
   });
 
-  it("Enter that confirms IME text picks nothing", () => {
+  it.each([{ isComposing: true }, { keyCode: 229 }])("Enter that confirms IME text picks nothing and keeps the text: %o", (event) => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Client" items={CLIENTS} onSelectionChange={onSelectionChange} />);
     const input = screen.getByRole("combobox", { name: "Client" });
     type(input, "glo");
-    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(input, { key: "Enter", ...event });
     expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue("glo");
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  it("Enter in a list opened with the button, with nothing typed, keeps the value", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} disabledKeys={["globex"]} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    act(() => input.focus());
+    // A real mouse press: a bare click counts as a keyboard press, which highlights the first option.
+    const mouse = { pointerType: "mouse", pointerId: 1, button: 0, buttons: 1, width: 1, height: 1, clientX: 1, clientY: 1 };
+    fireEvent.pointerDown(screen.getByRole("button"), mouse);
+    fireEvent.pointerUp(screen.getByRole("button"), { ...mouse, buttons: 0 });
+    expect(screen.getAllByRole("option")).toHaveLength(CLIENTS.length);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue("Globex");
   });
 
   it("keeps Enter on the highlighted option", () => {

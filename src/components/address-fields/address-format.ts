@@ -5,6 +5,7 @@
 // (libaddressinput metadata, CC BY 4.0), vendored in address-data.ts. Only the house-number split is
 // Kit-owned: Google keeps the number inside the street line everywhere.
 import { ADDRESS_COUNTRIES, ADDRESS_DEFAULTS, type AddressCountryData } from "./address-data";
+import { usZipStates } from "./us-zip-states";
 
 /** An ISO 3166-1 alpha-2 code (`"NL"`). Typed open; an unknown code gets the generic layout. */
 export type AddressCountry = string;
@@ -165,6 +166,7 @@ const POSTAL_LABELS: Record<string, AddressFieldLabel> = { postal: "Postal code"
 const TOKEN_FIELDS: Record<string, AddressFieldName> = { C: "city", S: "state", Z: "postalCode", D: "dependentLocality", X: "sortingCode" };
 
 const upper = (country: string) => country.trim().toUpperCase();
+
 const filled = (text: string | undefined) => (text ?? "").trim() !== "";
 
 /** Whether the Kit has address metadata for this ISO 3166-1 alpha-2 code. */
@@ -320,11 +322,14 @@ export interface AddressIssue {
   field: AddressFieldName | "country";
   /**
    * `required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more
-   * characters than the field's `maxLength` (from `AddressFormatOptions.fields`).
+   * characters than the field's `maxLength` (from `AddressFormatOptions.fields`); `mismatch`: a
+   * state that the postcode is not in (US: "10001" with California), on the state.
    */
-  reason: "required" | "invalid" | "tooLong";
+  reason: "required" | "invalid" | "tooLong" | "mismatch";
   /** The limit that was exceeded, for `tooLong`. */
   maxLength?: number;
+  /** For `mismatch`: the name of the state the postcode is in, e.g. `"New York"`. */
+  expected?: string;
 }
 
 /**
@@ -349,7 +354,23 @@ export function validateAddress(value: AddressValue, options: AddressFormatOptio
       issues.push({ field: field.name, reason: "invalid" });
     }
   }
+  const mismatch = issues.length ? undefined : stateMismatch(format.country, value);
+  if (mismatch) issues.push(mismatch);
   return issues;
+}
+
+/**
+ * A state that its ZIP code is not in, for a US address whose postcode and state are both valid:
+ * 10001 is New York, so 10001 with California is a mistake. A ZIP code that crosses a state line
+ * accepts each of its states; a prefix the table does not know is not checked.
+ */
+function stateMismatch(country: AddressCountry, value: AddressValue): AddressIssue | undefined {
+  if (country !== "US") return undefined;
+  const state = findSubdivision(country, value.state ?? "");
+  const allowed = usZipStates(normalizePostcode(value.postalCode ?? ""));
+  if (!state || !allowed || allowed.includes(state.key)) return undefined;
+  const expected = findSubdivision(country, allowed[0] ?? "");
+  return { field: "state", reason: "mismatch", ...(expected ? { expected: expected.name } : {}) };
 }
 
 /**

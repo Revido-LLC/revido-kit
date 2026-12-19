@@ -49,6 +49,10 @@ export const kitMessageKeys = [
   "{count} pages",
   "Loading preview…",
   "Showing {shown} of {total} pages. Download the file to see the rest.",
+  "Download",
+  "Preview unavailable",
+  "Preview isn't available for {type} files",
+  "Download the file to open it on your device.",
 
   "(opens in a new tab)",
   "0 SP",
@@ -527,6 +531,8 @@ export const kitMessageKeys = [
   "Use a format like {example}.",
   "Choose an option from the list.",
   "Use at most {maxLength} characters.",
+  "{postcode} is in {state}.",
+  "This state doesn't match the postal code.",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

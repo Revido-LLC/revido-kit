@@ -618,6 +618,12 @@
         "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
       },
       {
+        "name": "file-preview-dialog",
+        "type": "registry:ui",
+        "title": "FilePreviewDialog",
+        "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action."
+      },
+      {
         "name": "filter-bar",
         "type": "registry:ui",
         "title": "FilterBar",
@@ -4652,7 +4658,8 @@
       ],
       "registryDependencies": [
         "dialog",
-        "empty-state"
+        "empty-state",
+        "file-preview-dialog"
       ],
       "files": [
         {
@@ -4666,6 +4673,36 @@
         "status": "stable",
         "docs": "/design/components/file-preview",
         "import": "import { FilePreview } from \"@revido/kit\";"
+      }
+    },
+    "file-preview-dialog": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-preview-dialog",
+      "type": "registry:ui",
+      "title": "FilePreviewDialog",
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "file-preview",
+        "dialog",
+        "empty-state",
+        "notice",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "components/file-preview-dialog.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-preview-dialog\nimport { FilePreviewDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/file-preview-dialog",
+        "import": "import { FilePreviewDialog } from \"@revido/kit\";"
       }
     },
     "filter-bar": {

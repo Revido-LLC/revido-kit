@@ -2,7 +2,8 @@
 
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
-import { COUNTRY_FLAG_SIZES, CountryFlag, type CountryFlagSize } from "./country-flag";
+import { CountryFlag } from "./country-flag";
+import { COUNTRY_FLAG_SIZES, type CountryFlagSize } from "./country-flag-sizes";
 
 const COUNTRIES = ["NL", "BE", "DE", "FR", "GB", "US", "CH", "NO"] as const;
 

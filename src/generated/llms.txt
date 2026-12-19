@@ -222,6 +222,7 @@ Sheet or Popover.
 - [DialogTitle](/design/components/dialog-title.md): The dialog's accessible name (16px semibold).
 - [DialogTrigger](/design/components/dialog-trigger.md): Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
 trigger (a Kit `Button` or any React Aria pressable).
+- [FilePreviewDialog](/design/components/file-preview-dialog.md) [beta]: Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.
 - [HoverCard](/design/components/hover-card.md) [beta]: A non-modal, hoverable rich preview beside a trigger.
 - [ImageViewer](/design/components/image-viewer.md) [beta]: A full-screen image lightbox with keyboard navigation, captions and a position counter.
 - [ImageViewerCounter](/design/components/image-viewer-counter.md) [beta]: The position of the current image ("2 / 3").

@@ -55,8 +55,8 @@ test('Rev page polish: phone overflow follows notifications and non-Rev accessor
     return {width:root.getBoundingClientRect().width,height:root.getBoundingClientRect().height,order:Boolean(bell.compareDocumentPosition(more)&Node.DOCUMENT_POSITION_FOLLOWING)};
   });
   expect(metrics.width).toBeGreaterThanOrEqual(373);
-  expect(metrics.height).toBeGreaterThanOrEqual(54);
-  expect(metrics.height).toBeLessThanOrEqual(62);
+  expect(metrics.height).toBeGreaterThanOrEqual(44);
+  expect(metrics.height).toBeLessThanOrEqual(52);
   expect(metrics.order).toBe(true);
   await expect(canvas.getByRole('button',{name:'Retry saving'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

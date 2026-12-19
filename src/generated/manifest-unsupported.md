@@ -710,6 +710,12 @@ Runtime export gaps: none.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `blob` — Blob is a runtime object, not a JSON object.
 
+## FilePreviewDialog
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `blob` — Blob is a runtime object, not a JSON object.
+- `onDownload` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## FilterBar
 
 - `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.

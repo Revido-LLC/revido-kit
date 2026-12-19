@@ -59,6 +59,7 @@ import { EditableTitle } from "../components/editable-title/editable-title";
 import { CountChip } from "../components/count-chip/count-chip";
 import { EmptyState } from "../components/empty-state/empty-state";
 import { FilePreview } from "../components/file-preview/file-preview";
+import { FilePreviewDialog } from "../components/file-preview/file-preview-dialog";
 import { FieldDescription, FieldError, FieldLabel } from "../components/field/field";
 import { FilterBar, FilterButton, FilterChips } from "../components/filter-bar/filter-bar";
 import { IconTile } from "../components/icon/icon-tile";
@@ -173,7 +174,7 @@ export const componentMap: ComponentMap = Object.freeze({
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
   DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-  DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview,
+  DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview, FilePreviewDialog,
   EmptyState, FieldDescription,
   FieldError, FieldLabel, FilterBar, FilterButton, FilterChips,
   HoldToConfirmButton, Icon, IconTile, ImageViewer, ImageViewerCounter, ImageViewerTrigger, InlineAddRow, InlineStatus, Input, KanbanBoard,

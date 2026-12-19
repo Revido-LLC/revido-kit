@@ -43,7 +43,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
-| `filter` | `"contains" \| "startsWith" \| "none"` | `"contains"` | `"contains"` (default) / `"startsWith"` filter `items` as the user types. `"none"` shows `items` as given — filter them yourself (e.g. server-side from `onInputChange`) for async search. |
+| `filter` | `"contains" \| "startsWith" \| "none"` | `"contains"` | `"contains"` (default) / `"startsWith"` filter `items` as the user types. Options whose label or keyword is what was typed come first, then those that start with it ("usa" puts United States first), and Enter picks the first. `"none"` shows `items` as given — filter them yourself (e.g. server-side from `onInputChange`) for async search. |
 | `isLoading` | `boolean` | `false` | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id (`null` when cleared). |
@@ -254,7 +254,7 @@ Usage fragment · Supply the application values shown below.
         "startsWith",
         "none"
       ],
-      "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+      "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types. Options whose label or\nkeyword is what was typed come first, then those that start with it (\"usa\" puts United States\nfirst), and Enter picks the first.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
       "default": "contains"
     },
     "selectedKey": {

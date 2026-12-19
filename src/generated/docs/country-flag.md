@@ -9,8 +9,8 @@
 
 A small SVG country flag. Use it beside a country name (pickers, address and phone fields, tables).
 It is SVG on purpose: emoji flags render as two letters on Windows. The flag is decorative
-(`aria-hidden`); the country name next to it is the accessible label. An unknown code renders an
-empty box of the same size so rows stay aligned. Not for a standalone image: it has no text alternative.
+(`aria-hidden`); the country name next to it is the accessible label. The drawings load when the first
+flag is shown; until then, and for an unknown code, it renders an empty box of the same size so rows stay aligned. Not for a standalone image: it has no text alternative.
 
 ## When to use
 

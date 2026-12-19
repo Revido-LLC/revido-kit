@@ -95,11 +95,11 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
               </>
             ) : null}
             {title ? (
-              <div data-slot="page-bar-title-block" className={cn("flex min-w-0 items-center gap-2", active?.accessoryPlacement === "inline" ? "flex-1 flex-nowrap" : "@max-[40rem]/page-bar:flex-col @max-[40rem]/page-bar:items-start @max-[40rem]/page-bar:gap-0.5")}>
-                <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize], active?.accessoryPlacement === "inline" && "min-w-0 shrink")}>
+              <div data-slot="page-bar-title-block" className="flex min-w-0 flex-1 flex-nowrap items-center gap-2">
+                <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("min-w-0 shrink max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize])}>
                   {title}
                 </Heading></Tooltip>
-                {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className={cn("flex items-center gap-2", active?.accessoryPlacement === "inline" ? "shrink-0 flex-nowrap whitespace-nowrap" : "min-w-0 flex-wrap")}>
+                {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className="flex shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap">
                   {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
                   {active?.accessory}
                 </div> : null}

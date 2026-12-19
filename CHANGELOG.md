@@ -1,5 +1,34 @@
 # @revido/kit
 
+## 0.30.1
+
+### Patch Changes
+
+- FilterBar: the field-row chevron is centered at the end of each row instead of being pushed to the bottom, and the field label truncates so the chevron stays in place. In the picker footer, the buttons no longer shrink and the "N selected in Field" text truncates instead of overflowing the bar; below `sm` the count text is hidden so it leaves no extra gap.
+
+## 0.30.0
+
+### Minor Changes
+
+- Add FilePreviewDialog spotlight modal with structured DescriptionList metadata and single-scroll layout, unify FilePreview toolbar inside one bordered frame, and keep PageBar title and count/accessory on one row at every width (defaulting PageHeader accessoryPlacement to inline).
+
+## 0.29.1
+
+### Patch Changes
+
+- ef63b47: ComboBox: text that hides the selected option no longer leaves the field empty when the list closes without a pick (Escape, Enter, Tab, scrolling): the name of the selected option comes back, and `onInputChange` reports it. With `filter="none"` this needs the selected option in `items`. Enter on the option that is already selected restores its name and closes the list. Enter picks the first match only after typing, skips disabled options, and leaves text that an input method is still composing alone.
+- ef63b47: The country flag drawings (~330 KB, 58 KB compressed) load when the first flag is shown. Since 0.20.0 every app with a Select, Menu or ComboBox shipped them, also without a country field. `CountryFlag` and flag options show their frame at once, at the same size, so nothing moves when the drawing appears. If the drawings fail to load, the frame stays empty: Next apps try again when the connection returns, Vite apps after a page reload. `CountryFlag` is now a client component: server-rendered HTML, and a page without JavaScript, holds the frame only. `hasCountryFlag` still answers at once.
+
+## 0.29.0
+
+### Minor Changes
+
+- d1cbaa3: Country search and US addresses, from Boekuwzending's feedback on its portal.
+
+  - ComboBox puts the options whose label or keyword is the typed text first, then those that start with it, and Enter with no option highlighted picks the first option in place of reverting the text.
+  - AddressFields finds a country by its English name and common short names in English and Dutch, whatever the form's language: "USA", "VS" and "Amerika" find the United States, "UK" the United Kingdom.
+  - `validateAddress` refuses a US state that the ZIP code is not in, with the new reason `mismatch` on the state and the right state in `expected`. AddressFields says "10001 is in New York." under the state; the Dutch text is in `addressMessagesNl`. A consumer that switches over `AddressIssue.reason` handles `mismatch`.
+
 ## 0.28.0
 
 ### Minor Changes

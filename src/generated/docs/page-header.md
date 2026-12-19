@@ -40,7 +40,7 @@ header: h1 + count on the left, actions on the right.
 |---|---|---|---|
 | `title` (required) | `string` |  | The page title. Inside a `PageBar` it becomes the bar's h1 (last breadcrumb). |
 | `accessory` | `ReactNode` |  | Small extra after the title (status badge, star). Keep it short. |
-| `accessoryPlacement` | `"below" \| "inline"` | `"below"` | Keep the title and accessory on one row at every width; the title truncates. |
+| `accessoryPlacement` | `"below" \| "inline"` | `"inline"` | Keep the title and accessory on one row at every width; the title truncates. `PageBar` always keeps the title and count/accessory on one row, so this only affects a standalone header. |
 | `ancestors` | `{ label: string; href?: string; }[]` |  | The trail before the title when the route can't name it (folders, parent records): replaces the PageBar's route-derived ancestors. |
 | `children` | `ReactNode` |  | Custom page actions that can't be a `PageAction` (a dropdown trigger). Prefer `primaryAction` / `secondaryActions`: custom actions need their own row below `md`. View switches and filters belong in the `ViewToolbar`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -182,8 +182,8 @@ Usage fragment · Supply the application values shown below.
         "below",
         "inline"
       ],
-      "description": "Keep the title and accessory on one row at every width; the title truncates.",
-      "default": "below"
+      "description": "Keep the title and accessory on one row at every width; the title truncates.\n`PageBar` always keeps the title and count/accessory on one row, so this only\naffects a standalone header.",
+      "default": "inline"
     },
     "ancestors": {
       "type": "array",

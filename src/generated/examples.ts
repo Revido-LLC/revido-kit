@@ -55,6 +55,7 @@ import * as emptyStateExamples from "../components/empty-state/empty-state.examp
 import * as fieldLabelExamples from "../components/field/field.examples";
 import * as fileDropZoneExamples from "../components/file-drop-zone/file-drop-zone.examples";
 import * as filePreviewExamples from "../components/file-preview/file-preview.examples";
+import * as filePreviewDialogExamples from "../components/file-preview/file-preview-dialog.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
 import * as hoverCardExamples from "../components/hover-card/hover-card.examples";
@@ -263,6 +264,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "field-error": subcomponentExamples(fieldLabelExamples.meta, fieldLabelExamples.examples, "FieldError"),
   "file-drop-zone": fileDropZoneExamples,
   "file-preview": filePreviewExamples,
+  "file-preview-dialog": filePreviewDialogExamples,
   "filter-bar": filterBarExamples,
   "filter-button": subcomponentExamples(filterBarExamples.meta, filterBarExamples.examples, "FilterButton"),
   "filter-chips": subcomponentExamples(filterBarExamples.meta, filterBarExamples.examples, "FilterChips"),

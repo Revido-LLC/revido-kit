@@ -7111,7 +7111,7 @@
           "type": "\"contains\" | \"startsWith\" | \"none\"",
           "required": false,
           "default": "\"contains\"",
-          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types. Options whose label or\nkeyword is what was typed come first, then those that start with it (\"usa\" puts United States\nfirst), and Enter picks the first.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
           "source": "kit"
         },
         {
@@ -9390,7 +9390,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.",
-      "docs": "A small SVG country flag. Use it beside a country name (pickers, address and phone fields, tables).\nIt is SVG on purpose: emoji flags render as two letters on Windows. The flag is decorative\n(`aria-hidden`); the country name next to it is the accessible label. An unknown code renders an\nempty box of the same size so rows stay aligned. Not for a standalone image: it has no text alternative.",
+      "docs": "A small SVG country flag. Use it beside a country name (pickers, address and phone fields, tables).\nIt is SVG on purpose: emoji flags render as two letters on Windows. The flag is decorative\n(`aria-hidden`); the country name next to it is the accessible label. The drawings load when the first\nflag is shown; until then, and for an unknown code, it renders an empty box of the same size so rows stay aligned. Not for a standalone image: it has no text alternative.",
       "whenToUse": [
         "Next to a country name in a table, a card or a summary line.",
         "Anywhere a flag must show on Windows: emoji flags render there as two letters."
@@ -14212,13 +14212,16 @@
         "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons."
       ],
       "tokens": [
+        "background-raised",
         "background-sunken",
+        "border",
         "border-border-subtle",
         "shadow-card"
       ],
       "related": [
         "Dialog",
-        "EmptyState"
+        "EmptyState",
+        "FilePreviewDialog"
       ],
       "subcomponents": [],
       "controls": {},
@@ -14304,6 +14307,219 @@
           "required": false,
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "file-preview-dialog",
+      "component": "FilePreviewDialog",
+      "category": "overlays",
+      "status": "beta",
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.",
+      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).",
+      "whenToUse": [
+        "Opening a project file, attachment, or signed PDF in a focused modal without leaving the list."
+      ],
+      "whenNotToUse": [
+        "Embedding a preview inline inside a pane — use FilePreview directly.",
+        "Editing documents or collecting file uploads — use FileDropZone."
+      ],
+      "keyboard": [
+        "Escape closes the dialog.",
+        "Tab moves through Close, Download, and zoom controls."
+      ],
+      "tokens": [
+        "background-raised",
+        "background-sunken",
+        "border",
+        "radius-card",
+        "radius-dialog"
+      ],
+      "related": [
+        "FilePreview",
+        "Dialog",
+        "EmptyState",
+        "Notice",
+        "Badge"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "status": {
+          "type": "select",
+          "options": [
+            "ready",
+            "loading",
+            "error"
+          ],
+          "default": "ready"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/file-preview/file-preview-dialog.examples.tsx",
+      "examples": [
+        {
+          "name": "Image spotlight",
+          "description": "Shows an image inside the spotlight dialog with type badge and metadata.",
+          "code": "<FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />"
+        },
+        {
+          "name": "Text spotlight",
+          "description": "Shows preloaded plain text inside the unified bordered preview frame.",
+          "code": "<FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Order summary\" name=\"order.txt\" type=\"text/plain\" text={text} />"
+        },
+        {
+          "name": "Error state",
+          "description": "Explains clearly why a file could not be loaded.",
+          "code": "<FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"MVP scope\" name=\"mvp-scope.pdf\" type=\"application/pdf\" status=\"error\" errorMessage=\"File not found (404).\" />"
+        },
+        {
+          "name": "Unsupported type",
+          "description": "Shows an EmptyState fallback with the detected type and Download action.",
+          "code": "<FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Assets bundle\" name=\"assets.zip\" type=\"application/zip\" src=\"#\" onDownload={download} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the spotlight preview modal is open.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "File name used for the accessible label, type fallback, and subtitle when distinct from `title`.",
+          "source": "kit"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "description": "Called when the user closes the modal (Escape, backdrop click, or Close button).",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Display heading shown in the dialog header.",
+          "source": "kit"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional extra footer actions rendered between Close and Download.",
+          "source": "kit"
+        },
+        {
+          "name": "blob",
+          "type": "Blob",
+          "required": false,
+          "description": "File bytes passed to `FilePreview` (required for PDFs and fallback text reading).",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Optional human description shown in the subtitle line.",
+          "source": "kit"
+        },
+        {
+          "name": "downloadFileName",
+          "type": "string",
+          "required": false,
+          "description": "Optional filename attribute for `downloadHref`.",
+          "source": "kit"
+        },
+        {
+          "name": "downloadHref",
+          "type": "string",
+          "required": false,
+          "description": "Optional direct download link (uses `reloadDocument` + `download`).",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "description": "Message displayed in the warning notice when `status === \"error\"`.",
+          "source": "kit"
+        },
+        {
+          "name": "maxPages",
+          "type": "number",
+          "required": false,
+          "description": "Maximum PDF pages rendered by `FilePreview`. Default 40.",
+          "source": "kit"
+        },
+        {
+          "name": "metadata",
+          "type": "readonly DescriptionListItem[]",
+          "required": false,
+          "description": "Structured key-value metadata rendered via DescriptionList above the preview surface.\nWhen provided, name and size are not repeated in DialogDescription.",
+          "source": "kit"
+        },
+        {
+          "name": "onDownload",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Optional download callback when downloads are signed/triggered by the app.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "description": "Optional byte size formatted in the active locale and appended to the subtitle line.",
+          "source": "kit"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Same-origin or object URL passed to `FilePreview`.",
+          "source": "kit"
+        },
+        {
+          "name": "status",
+          "type": "\"loading\" | \"ready\" | \"error\"",
+          "required": false,
+          "default": "\"ready\"",
+          "description": "Loading/ready/error lifecycle supplied by the app.",
+          "source": "kit"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "Preloaded text content for text files.",
+          "source": "kit"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Media type; extension in `name` is used when absent.",
+          "source": "kit"
+        },
+        {
+          "name": "typeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Optional explicit type badge label (e.g. `\"Signed PDF\"`). Defaults to `filePreviewTypeLabel(type, name)`.",
+          "source": "kit"
         }
       ]
     },
@@ -22640,8 +22856,8 @@
           "name": "accessoryPlacement",
           "type": "\"below\" | \"inline\"",
           "required": false,
-          "default": "\"below\"",
-          "description": "Keep the title and accessory on one row at every width; the title truncates.",
+          "default": "\"inline\"",
+          "description": "Keep the title and accessory on one row at every width; the title truncates.\n`PageBar` always keeps the title and count/accessory on one row, so this only\naffects a standalone header.",
           "source": "kit"
         },
         {

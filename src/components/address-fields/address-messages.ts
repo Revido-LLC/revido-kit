@@ -41,4 +41,6 @@ export const addressMessagesNl = {
   "Use a format like {example}.": "Gebruik de notatie {example}.",
   "Choose an option from the list.": "Kies een optie uit de lijst.",
   "Use at most {maxLength} characters.": "Gebruik maximaal {maxLength} tekens.",
+  "{postcode} is in {state}.": "{postcode} ligt in {state}.",
+  "This state doesn't match the postal code.": "Deze staat past niet bij de postcode.",
 } as const satisfies KitMessages;

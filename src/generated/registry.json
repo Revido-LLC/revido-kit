@@ -36137,7 +36137,7 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/components/time-field/time-field.examples.tsx",
       "examples": [
         {

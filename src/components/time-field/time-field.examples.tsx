@@ -30,6 +30,11 @@ export const { meta, examples } = defineExamples(
     ],
     tokens: ["background-control", "input", "primary", "radius-control", "control-height-md"],
     related: ["DatePicker", "NumberField"],
+    preview: () => (
+      <I18nProvider locale="en-US">
+        <TimeField label="Starts at" defaultValue={parseTime("09:30")} />
+      </I18nProvider>
+    ),
     controls: {
       granularity: { type: "select", options: GRANULARITIES, default: "minute" },
       hourCycle: { type: "select", options: HOUR_CYCLES, default: "12" },

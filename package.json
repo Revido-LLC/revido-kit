@@ -207,7 +207,8 @@
   },
   "scripts": {
     "build": "tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
-    "dev": "tsx watch --clear-screen=false scripts/build-tokens.ts",
+    "dev": "tsx scripts/dev.ts",
+    "create:component": "tsx scripts/create-component.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "build:docs": "tsx scripts/build-docs.ts",

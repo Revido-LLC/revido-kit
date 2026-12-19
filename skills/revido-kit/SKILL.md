@@ -9,6 +9,15 @@ description: Use when building, editing, or composing React UI screens, forms, d
 
 `@revido/kit` is a model-free React Aria + Tailwind CSS v4 component system. Read `@revido/kit/llms.txt` for usage guidance and `@revido/kit/manifest.json` for exact JSON-serializable prop and action schemas.
 
+## Resolution Hierarchy
+
+When a screen needs colour, space, size or direction, resolve in this order and stop at the first step that fits:
+
+1. **Kit component semantic props** - `variant`, `tone`, `size`, `shape`, `prefix`/`suffix`/`copyable`. A prop beats any class.
+2. **Kit layout and semantic token utilities** - `flex`/`grid` with `gap-*` for spacing, `bg-background-*`, `text-foreground-*`, `border-*`, `rounded-*`.
+3. **Theme tokens** - `createTheme` for a client accent or typeface, `KitThemeScope` for a scoped snapshot, and the theme CSS (`@revido/kit/css`, `.dark` for dark mode).
+4. **Documented exception comment** - only when none of the above can express it, and only with an adjacent `// direction-exception: <reason>` or `// position-exception: <reason>`.
+
 ## Component Selection Recipe
 
 Use the Kit primitive and semantic props directly instead of custom wrappers, SVG rings, or utility class overrides:
@@ -51,7 +60,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.24.1",
+  "kitVersion": "0.28.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -72,8 +81,23 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 | "Keep `variant=\"destructive\"` or `text-blue-600` to ship fast." | Kit never uses `"destructive"` or Tailwind palette colors; both fail lint and contrast tokens. | Use `variant="danger"` or semantic props (`tone`, `variant`). |
 | "Compose isn't flexible enough without a `valueFormatter` callback." | Functions cannot serialize in `PageSpec` JSON and are stripped as unsupported. | Pass formatted string props (`valueText`, `caption`) and kebab `IconName` strings. |
 
+## This is NOT shadcn/Radix
+
+- **No `asChild` assumptions.** Only components that document it support it (`Button` does, via Kit `Slot`). Check `@revido/kit/manifest.json` before passing `asChild` to a trigger; most Kit components have no such prop.
+- **No `variant="destructive"`.** Kit's destructive button is `variant="danger"` (soft-tint destructive). Tones are `tone`, not shadcn variant names.
+- **No raw `sonner` imports.** Mount Kit's `Toaster` once and call the `toast` re-exported from `@revido/kit`; never import `sonner` or add a second toaster.
+- **No `react-hook-form` assumptions.** Kit fields are React Aria: `onChange` delivers the typed value (string, boolean, `DateValue`, id), selects and tabs fire `onSelectionChange`, and state is controlled through `value`/`onChange` - not `register()` refs or `fieldState`.
+- **No Google Fonts Inter.** Google Fonts and Fontsource drop Inter's `cv11`/`ss01`. Use `revidoFont` from `@revido/kit/next/font` in Next.js, or `@revido/kit/css/fonts.css` elsewhere.
+- **Correct subpaths.** `@revido/kit` (UI), `@revido/kit/agent`, `@revido/kit/compose`, `@revido/kit/editor`, `@revido/kit/next` (client adapter), `@revido/kit/next/font` (server font), `@revido/kit/tokens`, `@revido/kit/manifest`, `@revido/kit/eslint`.
+
 ## Verification Gate
 
 1. Run `kitEslint` with `--max-warnings 0` (treats `revido-kit/no-kit-restyle` warnings as errors).
 2. Run TypeScript check (`tsc --noEmit`).
 3. Verify light and dark themes render with no console errors.
+
+## References
+
+- [Compose (`@revido/kit/compose`)](references/compose.md) - `PageSpec` JSON, validation, rendering and adapters.
+- [Agent actions (`@revido/kit/agent`)](references/agent-actions.md) - `defineAgentActions`, `useAgentTarget`, command validation and readiness.
+- [Theming](references/theming.md) - `createTheme`, `KitThemeScope`, token CSS, fonts and dark mode.

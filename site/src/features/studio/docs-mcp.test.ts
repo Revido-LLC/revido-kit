@@ -59,7 +59,7 @@ describe('parseLlmsComponents', () => {
       category: 'Actions',
       beta: false,
       url: 'https://kit.revido.co/components/button.md',
-      docsUrl: 'https://kit.revido.co/docs/button',
+      docsUrl: 'https://kit.revido.co/components/button',
     });
     expect(entries[1]).toMatchObject({ slug: 'split-button', category: 'Actions', beta: true });
     expect(entries[2]?.summary).toBe('Label + Input + description + FieldError wired for accessibility.');

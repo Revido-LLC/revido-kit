@@ -230,7 +230,7 @@ export function parseLlmsComponents(llmsText: string): KitComponentEntry[] {
         beta,
         summary: summary.trim(),
         url: `https://kit.revido.co/components/${slug}.md`,
-        docsUrl: `https://kit.revido.co/docs/${slug}`,
+        docsUrl: `https://kit.revido.co/components/${slug}`,
       };
       entries.push(current);
       continue;
@@ -374,7 +374,7 @@ async function handleToolCall(
       return toolError(`Component "${rawSlug}" was not found. Call list_kit_components or search_kit_docs to find valid slugs.`);
     }
     const url = `https://kit.revido.co/components/${rawSlug}.md`;
-    const docsUrl = `https://kit.revido.co/docs/${rawSlug}`;
+    const docsUrl = `https://kit.revido.co/components/${rawSlug}`;
     return toolResult({ slug: rawSlug, url, docsUrl, markdown }, markdown);
   }
 

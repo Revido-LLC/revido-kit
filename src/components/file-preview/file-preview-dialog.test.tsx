@@ -186,14 +186,16 @@ describe("FilePreviewDialog", () => {
       </KitProvider>,
     );
 
+    const dialog = document.querySelector<HTMLElement>('[data-slot="dialog"]')!;
+    expect(dialog).not.toHaveClass("h-(--size-step-160)");
+    expect(dialog).not.toHaveClass("max-h-full");
+
     const body = document.querySelector<HTMLElement>('[data-slot="dialog-body"]')!;
     expect(body).toHaveClass("overflow-hidden");
     expect(body).not.toHaveClass("overflow-y-auto");
 
     const preview = document.querySelector<HTMLElement>('[data-slot="file-preview"]')!;
     const wrapper = preview.parentElement!;
-    expect(wrapper).toHaveClass("min-h-0", "flex-1");
-    expect(wrapper).not.toHaveClass("h-(--size-step-160)");
-    expect(wrapper).not.toHaveClass("max-h-full");
+    expect(wrapper).toHaveClass("h-(--size-step-140)", "max-h-full", "min-h-0", "flex-1");
   });
 });

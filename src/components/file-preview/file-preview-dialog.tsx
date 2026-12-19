@@ -3,7 +3,6 @@
 import { Download, FileText } from "lucide-react";
 import { type ReactNode } from "react";
 import { useLocale } from "react-aria";
-import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
@@ -164,7 +163,7 @@ export function FilePreviewDialog({
       size="xl"
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      className={cn(status !== "error" && "h-(--size-step-160) max-h-full", className)}
+      className={className}
       data-slot="file-preview-dialog"
     >
       <DialogHeader>
@@ -194,7 +193,7 @@ export function FilePreviewDialog({
           <div
             role="status"
             aria-label={t("Loading preview…")}
-            className="flex min-h-0 flex-1 flex-col gap-3 rounded-card border border-border bg-background-sunken p-4"
+            className="flex h-(--size-step-140) max-h-full min-h-0 flex-1 flex-col gap-3 rounded-card border border-border bg-background-sunken p-4"
           >
             <Skeleton className="h-(--size-step-8) w-1/3" />
             <Skeleton className="flex-1 w-full rounded-control" />
@@ -204,7 +203,7 @@ export function FilePreviewDialog({
             {errorMessage ?? t("Preview unavailable")}
           </Notice>
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex h-(--size-step-140) max-h-full min-h-0 flex-1 flex-col">
             <FilePreview
               src={src ?? ""}
               blob={blob}

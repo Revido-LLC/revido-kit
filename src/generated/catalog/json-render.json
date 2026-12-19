@@ -2,6 +2,187 @@
   "kitVersion": "0.30.1",
   "schemaVersion": 1,
   "components": {
+    "Accordion": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multiple"
+            ],
+            "description": "How many sections may stay open. `single` keeps at most one; `multiple`\nlets each section toggle on its own.",
+            "default": "single"
+          },
+          "isCollapsible": {
+            "type": "boolean",
+            "description": "Whether the open section can be closed again. With `type=\"single\"` and\n`false`, a press on the last open section is ignored. It governs user\ninteraction only; a controlled `expandedKeys` always wins.",
+            "default": true
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "bordered",
+              "flush"
+            ],
+            "description": "Frame treatment. `default` separates items with hairlines, `bordered`\nadds a card frame, `flush` removes both for accordions nested in padded\ncontent.",
+            "default": "default"
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "default",
+              "compact"
+            ],
+            "description": "Row height and type scale. `compact` fits property rails and dense panels.",
+            "default": "default"
+          },
+          "expandedKeys": {
+            "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding.",
+            "description": "Controlled set of expanded item ids."
+          },
+          "defaultExpandedKeys": {
+            "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding.",
+            "description": "Initially expanded item ids when uncontrolled."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "AccordionItem sections rendered inside the group."
+          },
+          "id": {
+            "type": "string"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A stack of collapsible sections: one open at a time by default, or several with type=\"multiple\".",
+      "events": [
+        "onExpandedChange"
+      ]
+    },
+    "AccordionContent": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Collapsible panel body rendered inside the accordion section."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel.",
+      "events": []
+    },
+    "AccordionItem": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable id that links this item to `expandedKeys`."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "AccordionTrigger and AccordionContent rendered inside the section."
+          },
+          "isDisabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "One section of an {@link Accordion}, built on React Aria's Disclosure.",
+      "events": [
+        "onExpandedChange"
+      ]
+    },
+    "AccordionTrigger": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Trigger label or heading content for the accordion section."
+          },
+          "id": {
+            "type": "string"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "button",
+              "submit",
+              "reset"
+            ],
+            "default": "button"
+          },
+          "form": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "The heading row of an {@link AccordionItem}: a real button in a level-3\nheading, labelled by its children, with the rotating chevron on the start\nside.",
+      "events": []
+    },
     "AddressFields": {
       "props": {
         "type": "object",
@@ -2168,6 +2349,83 @@
         "onPressStart",
         "onPressEnd"
       ]
+    },
+    "ButtonGroup": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "horizontal",
+              "vertical"
+            ],
+            "description": "Row (default) or column.",
+            "default": "horizontal"
+          },
+          "isAttached": {
+            "type": "boolean",
+            "description": "Join the buttons into one control: interior corners are squared and\nneighbouring borders collapse into a single seam. `gap` is ignored.",
+            "default": false
+          },
+          "gap": {
+            "type": "string",
+            "enum": [
+              "md",
+              "sm"
+            ],
+            "description": "Space between buttons when not attached: `sm` 4px (default), `md` 8px.",
+            "default": "sm"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "lg",
+              "md",
+              "sm",
+              "xs"
+            ],
+            "description": "Control size shared with the buttons through {@link useButtonGroupStyle}."
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "danger",
+              "ghost",
+              "outline",
+              "primary",
+              "quiet",
+              "secondary"
+            ],
+            "description": "Action priority shared with the buttons through {@link useButtonGroupStyle}."
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "control",
+              "pill"
+            ],
+            "description": "Pill (default) or control corners for the group's outer edge."
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Arranges related Buttons in one row or column, optionally attached into a single segmented control.",
+      "events": []
     },
     "Calendar": {
       "props": {
@@ -7670,6 +7928,14 @@
           "defaultOpen": {
             "type": "boolean",
             "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
+          },
+          "initialFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to focus when the surface opens instead of the first tabbable element."
+          },
+          "finalFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
           },
           "className": {
             "type": "string",
@@ -14256,6 +14522,151 @@
       },
       "slots": [],
       "description": "A tinted Lucide marker for empty states, settings, notifications and entities.",
+      "events": []
+    },
+    "ImageViewer": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "src",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Images shown in the lightbox, in order."
+          },
+          "index": {
+            "type": "number",
+            "description": "Controlled current image. Omit with `defaultIndex` to let the viewer keep it."
+          },
+          "defaultIndex": {
+            "type": "number",
+            "description": "Initial image while uncontrolled.",
+            "default": 0
+          },
+          "isOpen": {
+            "type": "boolean",
+            "description": "Controlled open state."
+          },
+          "defaultOpen": {
+            "type": "boolean",
+            "description": "Initial open state while uncontrolled."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Content around the lightbox, usually {@link ImageViewerTrigger} buttons."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
+      "events": [
+        "onIndexChange",
+        "onOpenChange"
+      ]
+    },
+    "ImageViewerCounter": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "The position of the current image (\"2 / 3\").",
+      "events": []
+    },
+    "ImageViewerTrigger": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "number",
+            "description": "Image to open at.",
+            "default": 0
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "form": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A semantic button that opens the surrounding {@link ImageViewer}, optionally\nat a specific image (`index`).",
       "events": []
     },
     "InlineAddRow": {
@@ -25969,6 +26380,14 @@
             "type": "boolean",
             "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
           },
+          "initialFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to focus when the surface opens instead of the first tabbable element."
+          },
+          "finalFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+          },
           "maxHeight": {
             "anyOf": [
               {
@@ -29226,6 +29645,104 @@
       "events": [
         "onChange"
       ]
+    },
+    "TimeField": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "x-kit": "node",
+            "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "One short sentence of help under the control."
+          },
+          "errorMessage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              }
+            ],
+            "description": "Error text shown while the field is invalid (or a function of the validation result)."
+          },
+          "className": {
+            "type": "string",
+            "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "controlClassName": {
+            "type": "string",
+            "description": "Classes for the bordered field frame."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "compact"
+            ],
+            "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+            "default": "md"
+          },
+          "granularity": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "minute",
+              "second"
+            ],
+            "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string"
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "isReadOnly": {
+            "type": "boolean"
+          },
+          "value": {
+            "$ref": "#/definitions/shared1"
+          },
+          "defaultValue": {
+            "$ref": "#/definitions/shared1"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "definitions": {
+          "shared1": {
+            "anyOf": [
+              {
+                "x-kit-unsupported": "Unresolved generic T requires an app binding."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "slots": [
+        "label",
+        "description"
+      ],
+      "description": "A labelled time-of-day field with editable hour, minute and second segments.",
+      "events": []
     },
     "Timeline": {
       "props": {
@@ -33958,6 +34475,205 @@
               "disabled": true,
               "disabledReason": "You can send another reminder in 5 hours.",
               "children": "Send reminder"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group/row",
+      "description": "The default: a horizontal group with a small gap between its actions.",
+      "spec": {
+        "kitVersion": "0.30.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ButtonGroup",
+            "props": {
+              "aria-label": "Document actions"
+            },
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "secondary",
+              "children": "Cancel"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "children": "Save"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group/attached",
+      "description": "Interior corners square off and neighbouring borders collapse into one seam. Give the group a name; each button keeps its own label.",
+      "spec": {
+        "kitVersion": "0.30.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ButtonGroup",
+            "props": {
+              "aria-label": "Text alignment",
+              "isAttached": true
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Start"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Center"
+            }
+          },
+          "element-3": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "End"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group/vertical",
+      "description": "A column, attached here so the buttons read as one stacked control.",
+      "spec": {
+        "kitVersion": "0.30.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ButtonGroup",
+            "props": {
+              "aria-label": "Record actions",
+              "orientation": "vertical",
+              "isAttached": true
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Edit"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Duplicate"
+            }
+          },
+          "element-3": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group/gaps#tight-actions",
+      "description": "sm (4px, default) keeps tight actions together; md (8px) gives them more air. Attached mode ignores the gap.",
+      "spec": {
+        "kitVersion": "0.30.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ButtonGroup",
+            "props": {
+              "aria-label": "Tight actions",
+              "gap": "sm",
+              "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group/gaps#loose-actions",
+      "description": "sm (4px, default) keeps tight actions together; md (8px) gives them more air. Attached mode ignores the gap.",
+      "spec": {
+        "kitVersion": "0.30.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ButtonGroup",
+            "props": {
+              "aria-label": "Loose actions",
+              "gap": "md",
+              "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group/sizes",
+      "description": "The group can scope a size for the buttons inside it; read it with useButtonGroupStyle in your own wrapper.",
+      "spec": {
+        "kitVersion": "0.30.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ButtonGroup",
+            "props": {
+              "aria-label": "Paging",
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "size": "sm",
+              "children": "Previous"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "size": "sm",
+              "children": "Next"
             }
           }
         }

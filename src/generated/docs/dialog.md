@@ -42,6 +42,8 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the dialog; provide it when composing its body or slots. |
 | `className` | `string` |  | Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  | Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. |
+| `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
+| `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -187,6 +189,14 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
     },
+    "initialFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to focus when the surface opens instead of the first tabbable element."
+    },
+    "finalFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+    },
     "className": {
       "type": "string",
       "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -228,3 +238,5 @@ Usage fragment · Supply the application values shown below.
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `initialFocusRef` — React refs point to mounted objects; wire them in the app.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.

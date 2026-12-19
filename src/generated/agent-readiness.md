@@ -2,6 +2,10 @@
 
 `agent-actionable` requires a declared agent action and target adapter, documented Kit props and examples, keyboard guidance, supported required props, and a valid candidate tree. `composable` entries can be placed in a tree but have no declared agent action. `documented` entries need an app binding or another representable example before composition.
 
+- **Accordion — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
+- **AccordionContent — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
+- **AccordionItem — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
+- **AccordionTrigger — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
 - **AddressFields — documented:** No valid candidate tree: Prop onChange is not settable; use component events/actions.; Example requires local variables, functions or state.; Prop value is not a literal or binding.; Prop messages is not a literal or binding.
 - **AlertDialog — composable:** No declared agent action or target adapter.
 - **Amount — composable:** No declared agent action or target adapter.
@@ -21,6 +25,7 @@
 - **Breakdown — documented:** No valid candidate tree: Prop lines is not a literal or binding.
 - **BulkActionBar — documented:** No valid candidate tree: Element div is outside the Kit catalog.; Prop count is not a literal or binding.
 - **Button — composable:** No declared agent action or target adapter.
+- **ButtonGroup — composable:** No declared agent action or target adapter.
 - **Calendar — composable:** No declared agent action or target adapter.
 - **Callout — composable:** No declared agent action or target adapter.
 - **Card — composable:** No declared agent action or target adapter.
@@ -108,6 +113,9 @@
 - **HoverCard — documented:** No valid candidate tree: Prop trigger is not a literal or binding.
 - **Icon — composable:** No declared agent action or target adapter.
 - **IconTile — composable:** No declared agent action or target adapter.
+- **ImageViewer — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop items is not a literal or binding.
+- **ImageViewerCounter — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop items is not a literal or binding.
+- **ImageViewerTrigger — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop items is not a literal or binding.
 - **InlineAddRow — composable:** No declared agent action or target adapter.
 - **InlineRichText — composable:** No declared agent action or target adapter.
 - **InlineStatus — composable:** No declared agent action or target adapter.
@@ -272,6 +280,7 @@
 - **Textarea — composable:** No declared agent action or target adapter.
 - **TextField — composable:** No declared agent action or target adapter.
 - **TierStepper — documented:** No valid candidate tree: Prop options is not a literal or binding.
+- **TimeField — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **Timeline — composable:** No declared agent action or target adapter.
 - **TimelineItem — composable:** No declared agent action or target adapter.
 - **Toaster — composable:** No declared agent action or target adapter.

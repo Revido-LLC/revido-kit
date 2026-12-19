@@ -42,6 +42,7 @@
     "./tokens": "./src/tokens/index.ts",
     "./next": "./src/next/index.tsx",
     "./next/font": "./src/next/font.ts",
+    "./next/theme-script": "./src/next/theme-script.tsx",
     "./css": "./src/styles/index.css",
     "./css/tokens.css": "./src/generated/tokens.css",
     "./css/theme.css": "./src/generated/theme.css",
@@ -75,6 +76,8 @@
     "./compose/editor": "./src/compose/editor-component-map.ts",
     "./package.json": "./package.json",
     "./llms.txt": "./src/generated/llms.txt",
+    "./llms-full.txt": "./src/generated/llms-full.txt",
+    "./search-index.json": "./src/generated/search-index.json",
     "./skill": "./skills/revido-kit/SKILL.md",
     "./docs/*": "./src/generated/docs/*",
     "./agent/validate-command": "./src/agent/validate-command.ts",
@@ -106,6 +109,10 @@
       "./next/font": {
         "types": "./dist/next/font.d.ts",
         "default": "./dist/next/font.js"
+      },
+      "./next/theme-script": {
+        "types": "./dist/next/theme-script.d.ts",
+        "default": "./dist/next/theme-script.js"
       },
       "./email": {
         "types": "./dist/generated/email.d.ts",
@@ -164,6 +171,8 @@
       "./docs.json": "./dist/generated/docs/index.json",
       "./r.json": "./dist/generated/r.json",
       "./llms.txt": "./dist/generated/llms.txt",
+      "./llms-full.txt": "./dist/generated/llms-full.txt",
+      "./search-index.json": "./dist/generated/search-index.json",
       "./skill": "./skills/revido-kit/SKILL.md",
       "./docs/*": "./dist/generated/docs/*",
       "./agent/validate-command": {
@@ -198,7 +207,8 @@
   },
   "scripts": {
     "build": "tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
-    "dev": "tsx watch --clear-screen=false scripts/build-tokens.ts",
+    "dev": "tsx scripts/dev.ts",
+    "create:component": "tsx scripts/create-component.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "build:docs": "tsx scripts/build-docs.ts",

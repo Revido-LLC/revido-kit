@@ -38,7 +38,7 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions|restyle|no-kit-restyle)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(agent-actions|compose|theming)\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions|restyle|no-kit-restyle)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
   for (const must of ["package/LICENSE", "package/THIRD_PARTY_NOTICES.md", "package/fonts/LICENSE.txt", "package/skills/revido-kit/SKILL.md", "package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/eslint/restyle.js", "package/eslint/restyle.d.ts", "package/eslint/no-kit-restyle.js", "package/eslint/no-kit-restyle.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
@@ -51,7 +51,7 @@ function checkTarball(tgz: string) {
   const targets = JSON.stringify(manifest.exports);
   if (targets.includes("./src/")) problems.push("packed exports still point at src/ (was it packed with npm instead of pnpm?)");
   if (manifest.private) problems.push("packed manifest is private");
-  for (const subpath of ["./examples", "./registry.json", "./docs.json", "./r.json", "./llms.txt", "./docs/*", "./skill"]) {
+  for (const subpath of ["./examples", "./registry.json", "./docs.json", "./r.json", "./llms.txt", "./llms-full.txt", "./search-index.json", "./docs/*", "./skill", "./next/theme-script"]) {
     if (!manifest.exports[subpath]) problems.push(`published hub entry missing: ${subpath}`);
   }
   if (JSON.stringify({ ...manifest.dependencies, ...manifest.peerDependencies }).includes("workspace:")) {
@@ -60,7 +60,7 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./phone", "./address", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions", "./eslint/restyle"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./phone", "./address", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./next/theme-script", "./email", "./eslint", "./eslint/restrictions", "./eslint/restyle"]);
 }
 
 function checkLint(nextDir: string) {

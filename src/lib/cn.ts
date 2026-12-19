@@ -1,3 +1,4 @@
+import { cva } from "class-variance-authority";
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
@@ -23,4 +24,18 @@ const twMerge = extendTailwindMerge({
 /** Merge class names, letting later Tailwind classes win. */
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+/**
+ * `cva` whose result goes through `cn`. A caller's `className` then replaces
+ * conflicting variant classes instead of sitting beside them: a link button
+ * keeps `h-auto` over the size's height, and `px-2` drops the variant's `px-0`.
+ * The returned function keeps cva's prop type, so `VariantProps<typeof it>` works.
+ */
+export function cvaMerged<T>(
+  base?: ClassValue,
+  config?: Parameters<typeof cva<T>>[1],
+): (props?: Parameters<ReturnType<typeof cva<T>>>[0]) => string {
+  const variants = cva(base, config);
+  return (props) => cn(variants(props));
 }

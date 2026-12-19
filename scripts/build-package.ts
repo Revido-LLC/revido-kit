@@ -69,7 +69,7 @@ function build() {
   // In dist/css everything sits side by side.
   writeFileSync(join(css, "index.css"), readFileSync(join(SRC, "styles/index.css"), "utf8").replaceAll("../generated/", "./"));
   copyFileSync(join(SRC, "generated/tokens.json"), join(DIST, "tokens.json"));
-  for (const file of ["manifest.json", "registry.json", "r.json", "llms.txt"]) {
+  for (const file of ["manifest.json", "registry.json", "r.json", "llms.txt", "llms-full.txt", "search-index.json"]) {
     copyFileSync(join(SRC, "generated", file), join(DIST, "generated", file));
   }
   cpSync(join(SRC, "generated/docs"), join(DIST, "generated/docs"), { recursive: true });
@@ -101,7 +101,7 @@ export function verify(): string[] {
     }
   }
 
-  for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
+  for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "generated/llms-full.txt", "generated/search-index.json", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
     if (!files.includes(entry)) problems.push(`optional entry is missing ${entry}`);
   }
   for (const barrel of ["index.js", "components/index.js", "components/amount/index.js", "components/amount/format-amount.js", "next/font.js", "editor/index.js", "agent/index.js", "compose/index.js"]) {

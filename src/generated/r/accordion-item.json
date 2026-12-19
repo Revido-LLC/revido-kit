@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-item",
+  "type": "registry:ui",
+  "title": "AccordionItem",
+  "description": "One section of an {@link Accordion}, built on React Aria's Disclosure.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "disclosure",
+    "tabs",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/accordion-item.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion-item\nimport { AccordionItem, Accordion, AccordionTrigger, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/accordion-item",
+    "import": "import { AccordionItem } from \"@revido/kit\";"
+  }
+}

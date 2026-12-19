@@ -2,6 +2,31 @@
 
 Runtime export gaps: none.
 
+## Accordion
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `expandedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultExpandedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `onExpandedChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## AccordionContent
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## AccordionItem
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## AccordionTrigger
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
 ## AddressFields
 
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
@@ -116,6 +141,11 @@ Runtime export gaps: none.
 - `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
 - `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## ButtonGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## Calendar
 
@@ -485,6 +515,8 @@ Runtime export gaps: none.
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `initialFocusRef` — React refs point to mounted objects; wire them in the app.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.
 
 ## DialogBody
 
@@ -734,6 +766,19 @@ Runtime export gaps: none.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `as` — Function/render prop requires application code; it is not a literal or binding.
+
+## ImageViewer
+
+- `onIndexChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## ImageViewerCounter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## ImageViewerTrigger
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 
 ## InlineAddRow
 
@@ -1315,6 +1360,8 @@ Runtime export gaps: none.
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `initialFocusRef` — React refs point to mounted objects; wire them in the app.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.
 - `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## SheetBody
@@ -1548,6 +1595,14 @@ Runtime export gaps: none.
 ## TierStepper
 
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## TimeField
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.
 
 ## Timeline
 

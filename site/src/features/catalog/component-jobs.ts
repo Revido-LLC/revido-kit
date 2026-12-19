@@ -39,6 +39,7 @@ export const CATEGORY_JOB: Record<string, JobId> = {
 export const PRIMARY_JOBS: Record<string, JobId> = {
   // take-actions
   button: 'take-actions',
+  'button-group': 'take-actions',
   'bulk-action-bar': 'take-actions',
   'inline-add-row': 'take-actions',
   'split-button': 'take-actions',
@@ -78,6 +79,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'radio-card': 'collect-input',
   steps: 'navigate',
   'tag-field': 'collect-input',
+  'time-field': 'collect-input',
   'search-field': 'collect-input',
   select: 'collect-input',
   slider: 'collect-input',
@@ -158,6 +160,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   tabs: 'navigate',
   // structure-a-page
   'auth-layout': 'structure-a-page',
+  accordion: 'structure-a-page',
   card: 'structure-a-page',
   'collapsible-card': 'structure-a-page',
   disclosure: 'structure-a-page',
@@ -189,6 +192,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'alert-dialog': 'layer-on-top',
   dialog: 'layer-on-top',
   'hover-card': 'layer-on-top',
+  'image-viewer': 'layer-on-top',
   menu: 'layer-on-top',
   'overlay-host': 'layer-on-top',
   peek: 'layer-on-top',

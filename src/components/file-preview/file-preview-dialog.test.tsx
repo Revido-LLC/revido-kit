@@ -196,6 +196,6 @@ describe("FilePreviewDialog", () => {
 
     const preview = document.querySelector<HTMLElement>('[data-slot="file-preview"]')!;
     const wrapper = preview.parentElement!;
-    expect(wrapper).toHaveClass("h-(--size-step-140)", "max-h-full", "min-h-0", "flex-1");
+    expect(wrapper).toHaveClass("h-(--size-step-160)", "max-h-full", "min-h-0", "flex-1");
   });
 });

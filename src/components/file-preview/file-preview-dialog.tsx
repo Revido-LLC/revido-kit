@@ -193,7 +193,7 @@ export function FilePreviewDialog({
           <div
             role="status"
             aria-label={t("Loading preview…")}
-            className="flex h-(--size-step-140) max-h-full min-h-0 flex-1 flex-col gap-3 rounded-card border border-border bg-background-sunken p-4"
+            className="flex h-(--size-step-160) max-h-full min-h-0 flex-1 flex-col gap-3 rounded-card border border-border bg-background-sunken p-4"
           >
             <Skeleton className="h-(--size-step-8) w-1/3" />
             <Skeleton className="flex-1 w-full rounded-control" />
@@ -203,7 +203,7 @@ export function FilePreviewDialog({
             {errorMessage ?? t("Preview unavailable")}
           </Notice>
         ) : (
-          <div className="flex h-(--size-step-140) max-h-full min-h-0 flex-1 flex-col">
+          <div className="flex h-(--size-step-160) max-h-full min-h-0 flex-1 flex-col">
             <FilePreview
               src={src ?? ""}
               blob={blob}

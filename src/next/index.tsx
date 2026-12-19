@@ -33,3 +33,4 @@ export function NextKitProvider({
 }
 
 export { NextTopProgressBar, type NextTopProgressBarProps } from "./progress";
+export { ThemeScript, getColorModeScript, type ThemeScriptProps } from "./theme-script";

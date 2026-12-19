@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.30.1
+
+### Patch Changes
+
+- FilterBar: the field-row chevron is centered at the end of each row instead of being pushed to the bottom, and the field label truncates so the chevron stays in place. In the picker footer, the buttons no longer shrink and the "N selected in Field" text truncates instead of overflowing the bar; below `sm` the count text is hidden so it leaves no extra gap.
+
 ## 0.30.0
 
 ### Minor Changes

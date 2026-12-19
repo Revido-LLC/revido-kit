@@ -36,7 +36,10 @@ function toSearchDoc(entry: unknown): SearchDoc | null {
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null;
   const record = entry as Record<string, unknown>;
   const title = firstString(record, ['title', 'name', 'heading', 'label']);
-  const href = firstString(record, ['href', 'url', 'path']);
+  const explicitHref = firstString(record, ['href', 'url', 'path']);
+  const slug = firstString(record, ['slug']);
+  const section = firstString(record, ['section']);
+  const href = explicitHref ?? (slug ? (section === 'Guides' ? `/docs` : `/components/${slug}`) : undefined);
   if (!title || !href?.startsWith('/')) return null;
   const description = firstString(record, ['description', 'summary', 'excerpt']) ?? '';
   const category = firstString(record, ['category', 'kind', 'type', 'section']) ?? 'docs';

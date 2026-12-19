@@ -10,7 +10,9 @@ import { jobNeighbors, toIndexComponents } from '../../../features/catalog/index
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
 import { AgentMenu } from '../../../features/catalog/agent-menu';
 import { ComponentHeader } from '../../../features/catalog/component-header';
-import { ExampleBlocks } from '../../../features/catalog/example-blocks';
+import { buildCompositionSkeleton, groupPropsBySource } from '../../../features/catalog/component-doc-helpers';
+import { ExampleBlocks, type PreviewControls } from '../../../features/catalog/example-blocks';
+import type { PreviewPolicy } from '../../../features/catalog/preview-policy';
 import { PropsTable } from '../../../features/catalog/props-table';
 import { StructuredData } from '../../../features/seo/json-ld';
 import { componentDescription, componentMetadata } from '../../../features/seo/metadata';
@@ -51,6 +53,16 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
   const parentPath = parent && relatedComponentPath(parent, registry.components);
   const usedIn = examplesUsing(component.component);
+  const previewPolicy = (component as { previewPolicy?: PreviewPolicy }).previewPolicy;
+  const propGroups = groupPropsBySource(component.props);
+  const propSections = [
+    { label: 'Kit Props', rows: propGroups.kit },
+    { label: 'React Aria Props', rows: propGroups.reactAria },
+    { label: 'DOM Props', rows: propGroups.dom },
+  ].filter(section => section.rows.length > 0);
+  const hasStateAttributes = propGroups.reactAria.length > 0
+    || component.props.some(prop => /^(is[A-Z]|on[A-Z]|data-|aria-)|^(disabled|selected|open|value|defaultValue)$/.test(prop.name));
+  const anatomy = buildCompositionSkeleton(component.component, component.subcomponents);
   return <main id="main-content" tabIndex={-1} className="component-detail">
     <StructuredData data={[
       componentPageJsonLd({ slug, component: component.component, description: componentDescription(snippetSource(component)), parentName: parent }),
@@ -65,7 +77,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       />
       {parent && parentPath ? <Prose><p>See <Link href={parentPath}>{parent}</Link> for the complete composition.</p></Prose>
         : (component.hasPreview || revDraftSlugs.has(slug)) && <ComponentPreview slug={slug}/>}
-      <ExampleBlocks slug={slug} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: 'recipe' in example ? String(example.recipe) : example.code, runnable: 'recipe' in example }))} />
+      <ExampleBlocks slug={slug} component={component.component} controls={component.controls as unknown as PreviewControls} previewPolicy={previewPolicy} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: 'recipe' in example ? String(example.recipe) : example.code, runnable: 'recipe' in example }))} />
       <Prose>
         <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}>{item}</li>)}</ul>
         {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}>{item}</li>)}</ul></>}
@@ -75,7 +87,23 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </section>}
         <h2>Import</h2><pre><code>{componentImport(component)}</code></pre>
         {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}>{item}</li>)}</ul></>}
-        {component.props.length > 0 && <><h2>Props</h2><p>Props documented by the Kit. Refer to the TypeScript types for the complete interface, including inherited props.</p><PropsTable rows={component.props.map(prop => ({id:prop.name,name:prop.name+(prop.required?' (required)':''),type:prop.type,defaultValue:'default' in prop && prop.default != null ? String(prop.default) : '—',description:'description' in prop ? String(prop.description ?? '') : ''}))} /></>}
+        {anatomy.includes('\n') && <>
+          <h2>Anatomy</h2>
+          <p>Compose {component.component} from its exported parts.</p>
+          <pre><code>{anatomy}</code></pre>
+        </>}
+        {propSections.length > 0 && <>
+          <h2>Props</h2>
+          <p>Props documented by the Kit. Refer to the TypeScript types for the complete interface, including inherited props.</p>
+          {propSections.map(section => <section key={section.label}>
+            <h3>{section.label}</h3>
+            <PropsTable rows={section.rows.map(prop => ({id:prop.name,name:prop.name+(prop.required?' (required)':''),type:prop.type ?? '',defaultValue:prop.default != null ? String(prop.default) : '—',description:prop.description ?? ''}))} />
+          </section>)}
+        </>}
+        {hasStateAttributes && <>
+          <h2>State attributes (<code>data-*</code>)</h2>
+          <p>Style states through the attributes React Aria sets on the element: <code>data-hovered</code>, <code>data-pressed</code>, <code>data-focus-visible</code>, <code>data-disabled</code>, <code>data-selected</code> and <code>data-open</code>, plus each part&apos;s <code>data-slot</code>.</p>
+        </>}
         {component.subcomponents.length > 0 && <><h2>Related exports</h2><p>{component.subcomponents.join(', ')}</p></>}
         {related.length > 0 && <><h2>Related components</h2><ul>{related.map(item => <li key={item.name}>{item.path ? <Link href={item.path}>{item.name} <Icon as={ArrowUpRight} size="sm" /></Link> : item.name}</li>)}</ul></>}
       </Prose>

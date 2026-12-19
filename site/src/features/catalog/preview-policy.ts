@@ -15,3 +15,21 @@ export const ACTS_ON_MOUNT: ReadonlySet<string> = new Set([
   'attachment-preview', // renders an already-open file-preview modal that portals to <body> and locks page scroll
   'editable-title', // an example autofocuses its input and scrolls the page to it
 ]);
+
+/** Per-component overrides the registry can carry; when a field is absent the maintained sets above decide. */
+export interface PreviewPolicy {
+  /** The preview sizes itself to its container, so its stage should stretch. */
+  fluid?: boolean;
+  /** The preview opens a dialog, takes focus or scrolls as soon as it mounts. */
+  actsOnMount?: boolean;
+}
+
+/** Whether a preview needs a full-width stage: registry metadata first, then the maintained set. */
+export function isFluidPreview(slug: string, previewPolicy?: PreviewPolicy): boolean {
+  return previewPolicy?.fluid ?? FLUID_PREVIEWS.has(slug);
+}
+
+/** Whether a preview must wait for a click before it mounts: registry metadata first, then the maintained set. */
+export function actsOnMountPreview(slug: string, previewPolicy?: PreviewPolicy): boolean {
+  return previewPolicy?.actsOnMount ?? ACTS_ON_MOUNT.has(slug);
+}

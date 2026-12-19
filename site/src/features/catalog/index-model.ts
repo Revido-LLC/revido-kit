@@ -1,5 +1,6 @@
 import type {BrowseComponent} from './browse';
 import {JOBS, assignJobs, type Job, type JobId} from './component-jobs';
+import type {PreviewPolicy} from './preview-policy';
 import {searchComponents} from './search';
 
 /** A registry entry as the index shows it: the browser's fields plus its job and how it relates to a parent component. */
@@ -11,6 +12,8 @@ export interface IndexComponent extends BrowseComponent {
   isPart: boolean;
   parent?: {slug: string; name: string};
   parts: {slug: string; name: string}[];
+  /** Registry overrides for how the preview mounts and sizes; see preview-policy. */
+  previewPolicy?: PreviewPolicy;
 }
 
 interface RegistryEntry {
@@ -23,6 +26,7 @@ interface RegistryEntry {
   whenToUse: readonly string[];
   composedWith?: string;
   hasPreview: boolean;
+  previewPolicy?: PreviewPolicy;
 }
 
 const byName = (a: {component: string; slug: string}, b: {component: string; slug: string}) => a.component.localeCompare(b.component, 'en', {sensitivity: 'base'}) || a.slug.localeCompare(b.slug);
@@ -50,6 +54,7 @@ export function toIndexComponents(entries: readonly RegistryEntry[]): IndexCompo
       isPart: Boolean(entry.composedWith),
       ...(parent ? {parent} : {}),
       parts: [...(parts.get(entry.slug) ?? [])].sort((a, b) => byName({component: a.name, slug: a.slug}, {component: b.name, slug: b.slug})),
+      ...(entry.previewPolicy ? {previewPolicy: entry.previewPolicy} : {}),
     };
   }).sort(byName);
 }

@@ -1,12 +1,106 @@
 'use client';
-import {useEffect, useState} from 'react';
-import {Button, KitProvider, Tab, TabList, TabPanel, Tabs} from '@revido/kit';
+import {useEffect, useState, type ReactNode} from 'react';
+import {Button, Checkbox, KitProvider, NumberField, Select, Tab, TabList, TabPanel, Tabs, TextField} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
-import {ACTS_ON_MOUNT} from './preview-policy';
+import {actsOnMountPreview, type PreviewPolicy} from './preview-policy';
 import {pairExamples, type LiveExample, type PairedExample, type RegistryExample} from './pair-examples';
 
-type Live = LiveExample[];
+/** One live control, as the registry documents it from a component's `controls`. */
+export type PreviewControl =
+  | {type: 'select'; options: readonly string[]; default: string; description?: string}
+  | {type: 'boolean'; default: boolean; description?: string}
+  | {type: 'text'; default: string; description?: string}
+  | {type: 'number'; default: number; min?: number; max?: number; step?: number; description?: string};
+export type PreviewControls = Record<string, PreviewControl>;
+type ControlValue = string | number | boolean;
+type ControlValues = Record<string, ControlValue>;
+
+/** The pieces of a compiled examples module the example blocks use; all rendering stays in `loadPreview()`. */
+type LiveModule = {
+  examples: LiveExample[];
+  playground?: (values: ControlValues, setValues: (patch: ControlValues) => void) => ReactNode;
+  playgroundCode?: (values: ControlValues) => string;
+};
+
+const defaultValues = (controls: PreviewControls): ControlValues =>
+  Object.fromEntries(Object.entries(controls).map(([name, control]) => [name, control.default]));
+
+/** One JSX attribute for a control value: shorthand for a true boolean, braces for numbers and unsafe strings. */
+function attribute(name: string, value: ControlValue): string {
+  if (typeof value === 'boolean') return value ? name : `${name}={false}`;
+  if (typeof value === 'number') return `${name}={${value}}`;
+  return /["\n]/.test(value) ? `${name}={${JSON.stringify(value)}}` : `${name}="${value}"`;
+}
+
+/** The snippet a component without its own `playgroundCode` gets: its name plus every current control value. */
+function genericSnippet(component: string, values: ControlValues): string {
+  const attributes = Object.entries(values).map(([name, value]) => attribute(name, value));
+  return attributes.length > 0 ? `<${component} ${attributes.join(' ')} />` : `<${component} />`;
+}
+
+function ControlField({name, control, value, onChange}: {name: string; control: PreviewControl; value: ControlValue | undefined; onChange: (value: ControlValue) => void}) {
+  if (control.type === 'boolean') return <Checkbox isSelected={value === true} onChange={onChange}>{name}</Checkbox>;
+  if (control.type === 'select') return <Select
+    label={name}
+    size="compact"
+    items={control.options.map(option => ({id: option, label: option}))}
+    selectedKey={String(value ?? control.default)}
+    onSelectionChange={key => { if (key != null) onChange(String(key)); }}
+  />;
+  if (control.type === 'number') return <NumberField label={name} size="compact" value={Number(value ?? control.default)} onChange={onChange} minValue={control.min} maxValue={control.max} step={control.step} />;
+  return <TextField label={name} size="compact" value={String(value ?? control.default)} onChange={onChange} />;
+}
+
+/**
+ * Interactive controls for a component's documented `controls`: the live preview is the compiled playground from
+ * `loadPreview()`, and the JSX snippet beside it follows the same values so what you see is what you copy.
+ */
+function Playground({component, controls, playground, playgroundCode, onDemand}: {component: string; controls: PreviewControls; playground?: LiveModule['playground']; playgroundCode?: LiveModule['playgroundCode']; onDemand: boolean}) {
+  const [values, setValues] = useState<ControlValues>(() => defaultValues(controls));
+  const [started, setStarted] = useState(!onDemand);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => setValues(defaultValues(controls)), [controls]);
+  useEffect(() => setStarted(!onDemand), [onDemand]);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const update = (patch: ControlValues) => setValues(current => ({...current, ...patch}));
+  const snippet = playgroundCode?.(values) ?? genericSnippet(component, values);
+  const copy = () => { void navigator.clipboard.writeText(snippet).then(() => setCopied(true)).catch(() => undefined); };
+  return (
+    <section className="example-block" aria-labelledby="playground-heading">
+      <div className="example-block-head">
+        <h3 id="playground-heading">Try the props</h3>
+        <p>Change a control: the preview and the snippet update together.</p>
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {Object.entries(controls).map(([name, control]) => <ControlField key={name} name={name} control={control} value={values[name]} onChange={value => update({[name]: value})} />)}
+      </div>
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="flex min-h-40 items-center justify-center overflow-auto rounded-control border border-border-subtle bg-background-raised p-6">
+          {playground
+            ? started
+              ? <KitProvider><PreviewBoundary fallback={<p className="example-note">This preview could not be rendered for these values.</p>}>{playground(values, update)}</PreviewBoundary></KitProvider>
+              : <div className="example-ondemand">
+                  <p className="example-note">This preview opens a dialog or takes focus as soon as it runs, so it starts when you ask.</p>
+                  <Button variant="outline" size="sm" onPress={() => setStarted(true)}>Show live preview</Button>
+                </div>
+            : <p className="example-note">Loading preview…</p>}
+        </div>
+        <div className="example-code">
+          <div className="example-code-tools">
+            <Button variant="outline" size="sm" shape="control" onPress={copy}>{copied ? 'Copied' : 'Copy JSX'}</Button>
+            <Button variant="ghost" size="sm" onPress={() => setValues(defaultValues(controls))}>Reset</Button>
+          </div>
+          <pre><code>{snippet}</code></pre>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ExampleBlock({example, loading, onDemand, previewAbove}: {example: PairedExample; loading: boolean; onDemand: boolean; previewAbove: boolean}) {
   const [copied, setCopied] = useState(false);
@@ -59,23 +153,36 @@ function ExampleBlock({example, loading, onDemand, previewAbove}: {example: Pair
  * `previewAbove` is for pages whose live examples already render full width at the top of the page: the blocks then
  * show only the code and point there, so no example is rendered twice.
  */
-export function ExampleBlocks({slug, examples, previewAbove = false}: {slug: string; examples: readonly RegistryExample[]; previewAbove?: boolean}) {
-  const [live, setLive] = useState<Live | null>(null);
+export function ExampleBlocks({slug, component, controls, previewPolicy, examples, previewAbove = false}: {
+  slug: string;
+  component: string;
+  controls?: PreviewControls;
+  previewPolicy?: PreviewPolicy;
+  examples: readonly RegistryExample[];
+  previewAbove?: boolean;
+}) {
+  const [live, setLive] = useState<LiveModule | null>(null);
   useEffect(() => {
-    if (previewAbove) { setLive([]); return; }
     let active = true;
     setLive(null);
     loadPreview(slug)
-      .then(module => { if (active) setLive(module?.examples ?? []); })
-      .catch(() => { if (active) setLive([]); });
+      .then(module => {
+        if (!active) return;
+        const meta = module?.meta as unknown as {playground?: LiveModule['playground']; playgroundCode?: LiveModule['playgroundCode']} | undefined;
+        setLive({examples: previewAbove ? [] : module?.examples ?? [], playground: meta?.playground, playgroundCode: meta?.playgroundCode});
+      })
+      .catch(() => { if (active) setLive({examples: []}); });
     return () => { active = false; };
   }, [slug, previewAbove]);
-  const paired = pairExamples(examples, live ?? []);
-  if (paired.length === 0) return null;
+  const paired = pairExamples(examples, live?.examples ?? []);
+  const hasControls = Boolean(controls && Object.keys(controls).length > 0);
+  if (paired.length === 0 && !hasControls) return null;
+  const onDemand = actsOnMountPreview(slug, previewPolicy);
   return (
     <section className="example-blocks" aria-labelledby="examples-heading">
       <h2 id="examples-heading">Examples</h2>
-      {paired.map(example => <ExampleBlock key={example.name} example={example} loading={live === null} onDemand={ACTS_ON_MOUNT.has(slug)} previewAbove={previewAbove} />)}
+      {controls && Object.keys(controls).length > 0 && <Playground key={slug} component={component} controls={controls} playground={live?.playground} playgroundCode={live?.playgroundCode} onDemand={onDemand} />}
+      {paired.map(example => <ExampleBlock key={example.name} example={example} loading={live === null} onDemand={onDemand} previewAbove={previewAbove} />)}
     </section>
   );
 }

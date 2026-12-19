@@ -412,8 +412,8 @@ function FieldPicker({
         </Button>
         {active && isFieldActive(active, value[active.id]) ? (
           <>
-            <span className="flex min-w-0 flex-1 justify-end">
-              <span className="min-w-0 truncate tabular-nums max-sm:hidden">
+            <span className="flex min-w-0 flex-1 justify-end max-sm:hidden">
+              <span className="min-w-0 truncate tabular-nums">
                 {t("{count} selected in {label}", { count: value[active.id]!.values.length, label: active.label })}
               </span>
             </span>

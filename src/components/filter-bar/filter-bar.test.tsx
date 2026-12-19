@@ -302,10 +302,10 @@ describe("FilterBar alignment", () => {
     press(screen.getByRole("button", { name: "Filter, 1 active" }));
     const footer = document.querySelector<HTMLElement>('[data-slot="filter-picker-footer"]')!;
     const selected = within(footer).getByText("1 selected in Status");
-    expect(selected).toHaveClass("min-w-0", "truncate", "tabular-nums", "max-sm:hidden");
+    expect(selected).toHaveClass("min-w-0", "truncate", "tabular-nums");
     expect(selected).not.toHaveClass("self-end");
-    // A flexible, end-aligned slot right-aligns the text without a margin.
-    expect(selected.parentElement).toHaveClass("flex", "min-w-0", "flex-1", "justify-end");
+    // A flexible, end-aligned slot right-aligns the text without a margin and hides on narrow screens.
+    expect(selected.parentElement).toHaveClass("flex", "min-w-0", "flex-1", "justify-end", "max-sm:hidden");
     expect(within(footer).getByRole("button", { name: "Clear all filters (1)" })).toHaveClass("shrink-0");
     expect(within(footer).getByRole("button", { name: "Clear" })).toHaveClass("shrink-0");
   });
@@ -382,10 +382,10 @@ describe("FilterPicker footer geometry", () => {
     for (let i = 1; i < visible.length; i++) expectVerticallyCentered(visible[0]!, visible[i]!);
 
     if (width < 640) {
-      // Phones hide the long text and keep the buttons.
-      expect(isHiddenAt(selected, width)).toBe(true);
+      // Phones hide the long text slot (and its flex gap) and keep the buttons.
+      expect(isHiddenAt(selected.parentElement as HTMLElement, width)).toBe(true);
     } else {
-      expect(isHiddenAt(selected, width)).toBe(false);
+      expect(isHiddenAt(selected.parentElement as HTMLElement, width)).toBe(false);
       const slot = boxes.get(selected.parentElement as HTMLElement)!;
       for (const button of buttons) {
         expectVerticallyCentered(slot, boxes.get(button)!);

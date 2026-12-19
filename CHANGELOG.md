@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.30.0
+
+### Minor Changes
+
+- Add FilePreviewDialog spotlight modal with structured DescriptionList metadata and single-scroll layout, unify FilePreview toolbar inside one bordered frame, and keep PageBar title and count/accessory on one row at every width (defaulting PageHeader accessoryPlacement to inline).
+
 ## 0.29.1
 
 ### Patch Changes

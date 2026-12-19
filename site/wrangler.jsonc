@@ -10,7 +10,9 @@
       "/api/*",
       "/studio-assets/*",
       "/share",
-      "/share/"
+      "/share/",
+      "/mcp",
+      "/.well-known/mcp/*"
     ]
   },
   "ratelimits": [

@@ -3,7 +3,7 @@ import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'reac
 import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
-import {ACTS_ON_MOUNT, FLUID_PREVIEWS} from './preview-policy';
+import {actsOnMountPreview, isFluidPreview, type PreviewPolicy} from './preview-policy';
 import {useInView} from './use-in-view';
 
 type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
@@ -13,9 +13,9 @@ type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
  * viewport, is inert and hidden from assistive tech (the card's link carries the name), and never throws.
  * The box clips and contains fixed-position children, so an overlay-like preview cannot cover the page.
  */
-export function ComponentThumbnail({slug, fallback, maxScale = .9}: {slug: string; fallback?: string; maxScale?: number}) {
+export function ComponentThumbnail({slug, fallback, maxScale = .9, previewPolicy}: {slug: string; fallback?: string; maxScale?: number; previewPolicy?: PreviewPolicy}) {
   const [ref, inView] = useInView<HTMLDivElement>();
-  const [state, setState] = useState<ThumbnailState>(ACTS_ON_MOUNT.has(slug) ? 'static' : 'pending');
+  const [state, setState] = useState<ThumbnailState>(actsOnMountPreview(slug, previewPolicy) ? 'static' : 'pending');
   const [preview, setPreview] = useState<ReactNode>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -37,7 +37,7 @@ export function ComponentThumbnail({slug, fallback, maxScale = .9}: {slug: strin
   }, [state, maxScale]);
 
   useEffect(() => {
-    if (!inView || ACTS_ON_MOUNT.has(slug)) return;
+    if (!inView || actsOnMountPreview(slug, previewPolicy)) return;
     let active = true;
     loadPreview(slug)
       .then(module => {
@@ -49,12 +49,12 @@ export function ComponentThumbnail({slug, fallback, maxScale = .9}: {slug: strin
       })
       .catch(() => { if (active) setState('failed'); });
     return () => { active = false; };
-  }, [inView, slug]);
+  }, [inView, slug, previewPolicy]);
 
   return (
     <div ref={ref} data-thumbnail={state} className="thumbnail site-grid" aria-hidden="true" inert>
       {state === 'ready'
-        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage" data-fluid={FLUID_PREVIEWS.has(slug) || undefined}>{preview}</div></PreviewBoundary></KitProvider>
+        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage" data-fluid={isFluidPreview(slug, previewPolicy) || undefined}>{preview}</div></PreviewBoundary></KitProvider>
         : <span className="thumbnail-fallback">{state === 'pending' ? '' : fallback}</span>}
     </div>
   );

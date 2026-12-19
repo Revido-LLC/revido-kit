@@ -4,7 +4,7 @@ import { useMemo, type ComponentProps } from "react";
 import { useLocale, type Key } from "react-aria-components";
 import { getAddressCountries } from "../address-fields/address-format";
 import { ComboBox } from "../combobox/combobox";
-import { hasCountryFlag } from "../country-flag/country-flag";
+import { hasCountryFlag } from "../country-flag/has-country-flag";
 import type { Option, OptionSection } from "../option/option";
 
 export interface CountrySelectProps

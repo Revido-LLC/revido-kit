@@ -29,7 +29,8 @@ function loadFlags() {
       flags = loaded as unknown as Flags;
       listeners.forEach((notify) => notify());
     },
-    // The frame stays empty; the next flag that mounts, or the connection coming back, tries again.
+    // The frame stays empty; the next flag that mounts, or the connection coming back, tries again. That works where the
+    // bundler loads chunks itself (Next). With native import() (Vite), Chromium remembers the failure until a page reload.
     () => {
       loading = false;
       window.addEventListener("online", loadFlags, { once: true });

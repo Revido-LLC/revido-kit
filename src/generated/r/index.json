@@ -586,6 +586,12 @@
       "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
     },
     {
+      "name": "file-preview-dialog",
+      "type": "registry:ui",
+      "title": "FilePreviewDialog",
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action."
+    },
+    {
       "name": "filter-bar",
       "type": "registry:ui",
       "title": "FilterBar",

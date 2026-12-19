@@ -135,6 +135,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'conversation-empty': 'chat-and-assistants',
   'editor-composer': 'chat-and-assistants',
   'file-preview': 'chat-and-assistants',
+  'file-preview-dialog': 'chat-and-assistants',
   'launcher-button': 'chat-and-assistants',
   message: 'chat-and-assistants',
   'message-preview': 'chat-and-assistants',

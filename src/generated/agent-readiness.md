@@ -99,6 +99,7 @@
 - **FieldLabel — composable:** No declared agent action or target adapter.
 - **FileDropZone — composable:** No declared agent action or target adapter.
 - **FilePreview — documented:** No valid candidate tree: Prop src is not a literal or binding.; Element div is outside the Kit catalog.
+- **FilePreviewDialog — documented:** No valid candidate tree: Prop isOpen is not a literal or binding.
 - **FilterBar — composable:** No declared agent action or target adapter.
 - **FilterButton — composable:** No declared agent action or target adapter.
 - **FilterChips — composable:** No declared agent action or target adapter.

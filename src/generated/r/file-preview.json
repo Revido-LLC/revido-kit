@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "dialog",
-    "empty-state"
+    "empty-state",
+    "file-preview-dialog"
   ],
   "files": [
     {

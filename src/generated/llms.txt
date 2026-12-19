@@ -220,6 +220,7 @@ Sheet or Popover.
 - [DialogTitle](/design/components/dialog-title.md): The dialog's accessible name (16px semibold).
 - [DialogTrigger](/design/components/dialog-trigger.md): Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
 trigger (a Kit `Button` or any React Aria pressable).
+- [FilePreviewDialog](/design/components/file-preview-dialog.md) [beta]: Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.
 - [HoverCard](/design/components/hover-card.md) [beta]: A non-modal, hoverable rich preview beside a trigger.
 - [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [MenuItem](/design/components/menu-item.md): One action or option in a `Menu`.

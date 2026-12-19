@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { componentImportPath, extractComponentTypes, loadExamples, renderAllDocs } from "./build-docs";
+import { componentImportPath, extractComponentTypes, loadExamples, renderAllDocs, searchIndexContent, toSlug, type SearchIndexEntry } from "./build-docs";
+import { defineExamples } from "../src/lib/examples";
 import { checkpointSchema } from "./manifest/checkpoint-schemas";
 import { PROP_EXPANSION_LIMIT } from "./manifest/props-schema";
 
@@ -155,5 +156,65 @@ describe("individual example entries", () => {
     expect(files["examples/badge.ts"]).not.toContain("editor");
     const registry = JSON.parse(files["registry.json"]!) as {components:{slug:string}[]};
     for(const component of registry.components) expect(files[`examples/${component.slug}.ts`], component.slug).toBeDefined();
+  });
+});
+
+describe("llms-full.txt", () => {
+  it("concatenates llms.txt and every component page, separated by ---", () => {
+    const full = files["llms-full.txt"];
+    expect(full).toBeDefined();
+    const parts = full!.trimEnd().split("\n\n---\n\n");
+    const registry = JSON.parse(files["registry.json"]!) as { components: { slug: string }[] };
+    expect(parts).toHaveLength(registry.components.length + 1);
+    expect(parts[0]).toBe(files["llms.txt"]!.trimEnd());
+    expect(parts.slice(1)).toEqual(registry.components.map((component) => files[`docs/${component.slug}.md`]!.trimEnd()));
+  });
+});
+
+describe("search-index.json", () => {
+  const index = () => JSON.parse(files["search-index.json"]!) as SearchIndexEntry[];
+
+  it("indexes every component page plus the localization guide", () => {
+    const registry = JSON.parse(files["registry.json"]!) as { components: { slug: string }[] };
+    expect(index().map((entry) => entry.slug)).toEqual([...registry.components.map((component) => component.slug), "localization"]);
+    for (const entry of index()) {
+      expect(Object.keys(entry).sort(), entry.slug).toEqual(["category", "content", "description", "section", "slug", "title"]);
+      expect(entry.content.trim(), entry.slug).not.toBe("");
+    }
+  });
+
+  it("strips fenced code, tags and Markdown punctuation, and caps content at 3000 characters", () => {
+    for (const entry of index()) {
+      expect(entry.content, entry.slug).not.toContain("```");
+      expect(entry.content.length, entry.slug).toBeLessThanOrEqual(3_000);
+    }
+    expect(searchIndexContent("# Title\n\n```tsx\n<Button />\n```\n\nSee [Button](/design/components/button.md) **now**.")).toBe("Title See Button now.");
+  });
+});
+
+describe("previewPolicy", () => {
+  it("keeps a policy declared on ExamplesMeta", () => {
+    const { meta } = defineExamples({
+      component: "Example",
+      category: "layout",
+      status: "beta",
+      description: "An example.",
+      whenToUse: [],
+      whenNotToUse: [],
+      previewPolicy: { fluid: true, actsOnMount: true },
+    }, []);
+    expect(meta.previewPolicy).toEqual({ fluid: true, actsOnMount: true });
+  });
+
+  it("carries each declared policy into its registry entry", () => {
+    const registry = JSON.parse(files["registry.json"]!) as { components: { slug: string; previewPolicy?: unknown }[] };
+    const declared = new Map(
+      coreAndEditor
+        .filter(({ meta }) => meta.previewPolicy)
+        .map(({ meta }) => [toSlug(meta.component), meta.previewPolicy]),
+    );
+    for (const component of registry.components) {
+      expect(component.previewPolicy, component.slug).toEqual(declared.get(component.slug));
+    }
   });
 });

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "ButtonGroup",
+  "description": "Arranges related Buttons in one row or column, optionally attached into a single segmented control.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "toolbar",
+    "segmented-control",
+    "split-button"
+  ],
+  "files": [
+    {
+      "path": "components/button-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/button-group\nimport { ButtonGroup, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ButtonGroup aria-label=\"Document actions\">\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button>Save</Button>\n    </ButtonGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "beta",
+    "docs": "/design/components/button-group",
+    "import": "import { ButtonGroup } from \"@revido/kit\";"
+  }
+}

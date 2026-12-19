@@ -2,6 +2,7 @@
  * Component barrel — one line per component folder (each folder owns its
  * index.ts). Kept sorted; the lead registers new folders during integration.
  */
+export * from "./accordion";
 export * from "./alert-dialog";
 export * from "./announcement-badge";
 export * from "./auth-layout";
@@ -17,6 +18,7 @@ export * from "./stacked-bar-chart";
 export * from "./breadcrumbs";
 export * from "./breakdown";
 export * from "./button";
+export * from "./button-group";
 export * from "./calendar";
 export * from "./citation-marker";
 export * from "./card";
@@ -39,6 +41,7 @@ export * from "./file-preview";
 export * from "./field";
 export * from "./file-drop-zone";
 export * from "./filter-bar";
+export * from "./image-viewer";
 export * from "./input";
 export * from "./kbd";
 export * from "./label";
@@ -74,6 +77,7 @@ export * from "./switch";
 export * from "./tabs";
 export * from "./table";
 export * from "./tier-stepper";
+export * from "./time-field";
 export * from "./textarea";
 export * from "./toast";
 export * from "./toolbar";

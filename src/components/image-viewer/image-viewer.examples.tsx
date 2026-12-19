@@ -31,6 +31,7 @@ function ControlledGallery() {
 export const { meta, examples } = defineExamples(
   {
     component: "ImageViewer",
+    subcomponents: ["ImageViewerTrigger", "ImageViewerCounter"],
     category: "overlays",
     status: "beta",
     description: "A full-screen image lightbox with keyboard navigation, captions and a position counter.",

@@ -1,6 +1,5 @@
 export {
   ButtonGroup,
-  ButtonGroupStyleContext,
   useButtonGroupStyle,
   BUTTON_GROUP_GAPS,
   BUTTON_GROUP_ORIENTATIONS,

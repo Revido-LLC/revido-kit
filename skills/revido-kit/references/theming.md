@@ -29,8 +29,9 @@ const acme = createTheme({
 
 - **Whole app:** build the token/theme CSS from the theme and import
   `@revido/kit/css` (tokens, theme, plugins, class scanning). Dark mode is the
-  `.dark` class on an ancestor; there is no `ThemeScript` export in 0.28.0 -
-  set the class from your app's own script or server markup.
+  `.dark` class on an ancestor; render `<ThemeScript />` (or inline
+  `getColorModeScript()`) from `@revido/kit/next/theme-script` inside `<head>`
+  for FOUC-free `light | dark | system` hydration sync.
 - **A subtree or preview:** use a snapshot and `KitThemeScope` so portalled
   overlays keep the scoped theme.
 

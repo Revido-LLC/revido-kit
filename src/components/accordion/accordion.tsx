@@ -64,6 +64,7 @@ export interface AccordionProps
   onExpandedChange?: (keys: Set<Key>) => void;
   ref?: Ref<HTMLDivElement>;
   className?: string;
+  /** AccordionItem sections rendered inside the group. */
   children?: ReactNode;
 }
 
@@ -136,6 +137,7 @@ export interface AccordionItemProps extends Omit<DisclosureProps, "className" | 
   id: string;
   ref?: Ref<HTMLDivElement>;
   className?: string;
+  /** AccordionTrigger and AccordionContent rendered inside the section. */
   children: ReactNode;
 }
 
@@ -167,6 +169,7 @@ export function AccordionItem({ id, className, children, ...props }: AccordionIt
 export interface AccordionTriggerProps extends Omit<AriaButtonProps, "slot" | "className" | "children"> {
   ref?: Ref<HTMLButtonElement>;
   className?: string;
+  /** Trigger label or heading content for the accordion section. */
   children: ReactNode;
 }
 
@@ -218,6 +221,7 @@ export function AccordionTrigger({ className, children, ...props }: AccordionTri
 export interface AccordionContentProps extends Omit<DisclosurePanelProps, "className" | "children"> {
   ref?: Ref<HTMLDivElement>;
   className?: string;
+  /** Collapsible panel body rendered inside the accordion section. */
   children: ReactNode;
 }
 

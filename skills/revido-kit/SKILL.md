@@ -9,6 +9,8 @@ description: Use when building, editing, or composing React UI screens, forms, d
 
 `@revido/kit` is a model-free React Aria + Tailwind CSS v4 component system. Read `@revido/kit/llms.txt` for usage guidance and `@revido/kit/manifest.json` for exact JSON-serializable prop and action schemas.
 
+- **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
+
 ## Resolution Hierarchy
 
 When a screen needs colour, space, size or direction, resolve in this order and stop at the first step that fits:

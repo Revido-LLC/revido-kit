@@ -5,6 +5,8 @@ components, Tailwind CSS v4 tokens and themes, plus the agent, compose and edito
 surfaces. Read `.ds-context.md` for the enforced design rules and `site/AGENTS.md`
 before touching the docs site.
 
+- **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
+
 ## Repo layout
 
 | Path | What lives there |

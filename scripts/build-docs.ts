@@ -9,6 +9,8 @@
  *   src/generated/docs/<slug>.md    one Markdown page per component (served at /design/components/<slug>.md)
  *   src/generated/docs/index.json   the same Markdown + llms.txt, importable by the gated route handlers
  *   src/generated/llms.txt          index of foundations and components for agents
+ *   src/generated/llms-full.txt     llms.txt plus every component page, separated by `---`
+ *   src/generated/search-index.json plain-prose excerpts per page for agent search
  *   src/generated/examples.ts       static import map of every examples file (the /design hub renders it live)
  *
  * New `src/components/<name>/<name>.examples.tsx` files are discovered automatically.
@@ -79,6 +81,8 @@ export interface RegistryComponent {
   controls: Record<string, Control>;
   hasPlayground: boolean;
   hasPreview?: boolean;
+  /** How the live preview behaves on mount; absent when it behaves like a normal inline example. */
+  previewPolicy?: ExamplesMeta["previewPolicy"];
   composedWith?: string;
   playgroundLayout?: "center" | "fill";
   /** Examples file, relative to packages/kit. */
@@ -94,6 +98,16 @@ export interface Registry {
     typeScale: { name: string; className: string; size: string; lineHeight: string }[];
     zIndex: { name: string; className: string; value: number }[];
   };
+}
+
+/** One searchable page for agents: metadata plus a plain-prose excerpt. */
+export interface SearchIndexEntry {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  section: string;
+  content: string;
 }
 
 /** Parts absent from a parent's snippets still get a real copyable usage shape. */
@@ -612,6 +626,49 @@ function renderLlms(components: RegistryComponent[]): string {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
+/** Longest excerpt kept per search entry: enough for a full props table, small enough for a context window. */
+export const SEARCH_CONTENT_LIMIT = 3_000;
+
+/**
+ * Plain prose from a Markdown page for the search index: fenced code, HTML/JSX tags and Markdown
+ * punctuation removed, whitespace collapsed. Links keep their label.
+ */
+export function searchIndexText(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^[ \t]*[-+*][ \t]+/gm, "")
+    .replace(/[#>*_`~|]/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .trim();
+}
+
+/** One search entry's content: plain prose capped at {@link SEARCH_CONTENT_LIMIT} characters. */
+export function searchIndexContent(markdown: string): string {
+  return searchIndexText(markdown).slice(0, SEARCH_CONTENT_LIMIT);
+}
+
+/** A Markdown guide (localization and friends) as a search entry, titled by its first heading. */
+function guideEntry(slug: string, markdown: string): SearchIndexEntry {
+  const title = /^#\s+(.+)$/m.exec(markdown)?.[1]?.trim() ?? slug;
+  const paragraph = markdown
+    .split("\n")
+    .map((line) => line.trim())
+    .find((line) => line && !/^(#|>|\||```|---)/.test(line));
+  return {
+    slug,
+    title,
+    description: paragraph ? searchIndexText(paragraph) : title,
+    category: "guide",
+    section: "Guides",
+    content: searchIndexContent(markdown),
+  };
+}
+
 function renderExamplesModule(loaded: LoadedExamples[]): string {
   const ownPages = new Set(loaded.map(({ meta }) => meta.component));
   const entries = loaded.flatMap(({ file, meta }) => {
@@ -696,6 +753,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         controls: meta.controls ?? {},
         hasPlayground: typeof meta.playground === "function",
         hasPreview: typeof meta.preview === "function",
+        previewPolicy: meta.previewPolicy,
         playgroundLayout: meta.playgroundLayout,
         source,
         examples: examples.map((e) => ({ name: e.name, description: e.description, code: e.code.trim(), layout: e.layout, recipe: readRecipe(file, e.recipeFile) })),
@@ -726,6 +784,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         controls: {},
         hasPlayground: false,
         hasPreview: Boolean(namedPreview),
+        previewPolicy: undefined,
         composedWith: namedPreview ? undefined : parent.component,
         examples: [{
           name: chosen?.name ?? `${name} part`,
@@ -767,6 +826,20 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     const entry = manifest.components.find((item) => item.name === c.component)!;
     return { ...c, description: entry.description, whenToUse: entry.whenToUse, whenNotToUse: entry.whenNotToUse };
   })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido/kit/manifest";` (also `@revido/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
+  // One paste-able context file: the index, then every component page.
+  const llmsFull = `${[llms.trimEnd(), ...components.map((c) => markdown[c.slug]!.trimEnd())].join("\n\n---\n\n")}\n`;
+  const localization = readFileSync(resolve(root, "LOCALIZATION.md"), "utf8");
+  const searchIndex: SearchIndexEntry[] = [
+    ...components.map((c) => ({
+      slug: c.slug,
+      title: c.component,
+      description: c.description,
+      category: c.category,
+      section: "Components",
+      content: searchIndexContent(markdown[c.slug]!),
+    })),
+    guideEntry("localization", localization),
+  ];
 
   /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
   const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido/kit"] as const)));
@@ -825,7 +898,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const files: Record<string, string> = {
-    "docs/localization.md": readFileSync(resolve(root, "LOCALIZATION.md"), "utf8"),
+    "docs/localization.md": localization,
     "manifest-unsupported.md": `# Manifest extraction gaps\n\nRuntime export gaps: ${READINESS_GAPS.length ? READINESS_GAPS.join(", ") : "none"}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
     "agent-readiness.md": readinessReport,
     // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
@@ -835,6 +908,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     "catalog/a2ui.json": `${JSON.stringify(catalogs.a2ui, null, 2)}\n`,
     "registry.json": `${JSON.stringify(registry, null, 2)}\n`,
     "llms.txt": llms,
+    "llms-full.txt": llmsFull,
+    "search-index.json": `${JSON.stringify(searchIndex)}\n`,
     "examples.ts": renderExamplesModule(loaded),
     "docs/index.json": `${JSON.stringify({ llms, components: markdown, sourceHash: publicSourceHash() }, null, 2)}\n`,
     "r.json": `${JSON.stringify(rBundle, null, 2)}\n`,

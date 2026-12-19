@@ -1,5 +1,6 @@
-// Writes llms.txt and components/<slug>.md into public/ from the Markdown the Kit ships, so agents (and the
-// "Use with AI" menu) can read every component page as plain Markdown. Generated, git-ignored; runs before build and dev.
+// Writes llms.txt, llms-full.txt, search-index.json and components/<slug>.md into public/ from the Markdown
+// the Kit ships, so agents (and the "Use with AI" menu) can read every component page as plain Markdown.
+// Generated, git-ignored; runs before build and dev.
 import {mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
@@ -7,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import registry from '@revido/kit/registry.json' with {type: 'json'};
 import {verifyPublicKit} from './verify-public-kit';
 import kitPackage from '@revido/kit/package.json' with {type: 'json'};
+import {rewriteKitLinks} from '../src/features/catalog/agent-prompt';
 import {renderAgentDocs} from '../src/features/catalog/agent-docs';
 
 const require = createRequire(import.meta.url);
@@ -24,6 +26,12 @@ const files = renderAgentDocs({
   readLlms: () => readKit('llms.txt'),
 });
 
+// The Kit's full-context file and search index sit beside llms.txt. Build llms-full from this site's
+// already-rewritten pages so every link points at kit.revido.co instead of the internal /design hub.
+const componentPages = [...files.keys()].filter(path => path.startsWith('components/')).map(path => files.get(path)!.trimEnd());
+files.set('llms-full.txt', `${[files.get('llms.txt')!.trimEnd(), ...componentPages].join('\n\n---\n\n')}\n`);
+files.set('search-index.json', rewriteKitLinks(readKit('search-index.json')));
+
 rmSync(join(publicDir, 'components'), {recursive: true, force: true});
 for (const [path, text] of files) {
   const target = join(publicDir, path);
@@ -31,4 +39,4 @@ for (const [path, text] of files) {
   writeFileSync(target, text);
 }
 if (proof) writeFileSync(proofPath, JSON.stringify(proof) + '\n');
-console.log(`[agent-docs] wrote ${files.size} files to public/ (llms.txt + ${files.size - 1} component pages)`);
+console.log(`[agent-docs] wrote ${files.size} files to public/ (llms.txt, llms-full.txt, search-index.json + component pages)`);

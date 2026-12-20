@@ -1,5 +1,17 @@
 # @revido/kit
 
+## 0.32.0
+
+### Minor Changes
+
+- Audit and polish interactive states, tokens, motion, and component ergonomics across the Kit:
+
+  - **Tokens & shadows**: separated `--border-subtle` < `--border` < `--input` < `--border-strong` in both light and dark modes (fixing the 0% light-mode hover delta), widened `--background-hover` / `--background-active` / `--background-selected`, added `--primary-text-hover`, `--secondary-hover`, `--destructive-subtle-hover`, lifted the dark-mode `primary` floor for AA non-text contrast, and added theme-aware primary-tinted `--shadow-control-hover`, `--shadow-control-active`, and `--shadow-control-focus` tokens.
+  - **Modular surface primitives**: centralized `interactiveMotion`, `focusRing`, `disabledState`, `pressShadow`, `rowPadding`, `rowState`, `interactiveRow`, `interactiveChip`, `interactiveCard`, and `chipRemoveButton` in `surface-styles.ts` with explicit native `:hover` / `:active` / `:focus-visible` selectors alongside React Aria variants.
+  - **`Link` & `TextField`**: added `Link` `size` variants (`inherit`, `xs`, `sm`, `label`, `md`, `body`, `lg`) with distinct hover/pressed states, and added `TextField` `labelAction` slot for inline label actions such as "Forgot password?".
+  - **Controls & inputs**: distinct primary-tinted hover/press/focus border + shadow states in `control-styles.ts` (with focus always beating hover), softer `16px` `Checkbox`, `Button` `pressShadow` on solid/outline/danger variants, crisp vertical `ButtonGroup`, softer `EditableTitle` hover + fixed Rules of Hooks playground crash, `FileDropZone` upload icon badge, `Calendar` right-aligned nav, `OneTimeCodeField` visible `caret-primary`, `PhoneField` default formatted placeholder, and track-only `Switch` hover.
+  - **Data, properties, records & site polish**: fixed `DataTable` missing list keys, centered `DataGrid` skeletons, fixed `InlineRichText` collapsed whitespace, polished `AnnouncementBadge`, `InlineAddRow`, `TierStepper`, `PropertyField`, `PropertyToggle` (added uncontrolled `defaultPressed`), `PropertyValue`, Linear-style `RecordChip`, full-width `RecordRow`, `ListView`, and `ProjectCard`, rolled out `interactiveMotion` and `chipRemoveButton` across 19 additional files, and replaced dead no-op example handlers with live stateful demos.
+
 ## 0.31.0
 
 ### Minor Changes

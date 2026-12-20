@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-trigger",
+  "type": "registry:ui",
+  "title": "AccordionTrigger",
+  "description": "The heading row of an {@link AccordionItem}: a real button in a level-3\nheading, labelled by its children, with the rotating chevron on the start\nside.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "disclosure",
+    "tabs",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/accordion-trigger.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion-trigger\nimport { AccordionTrigger, Accordion, AccordionItem, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/accordion-trigger",
+    "import": "import { AccordionTrigger } from \"@revido/kit\";"
+  }
+}

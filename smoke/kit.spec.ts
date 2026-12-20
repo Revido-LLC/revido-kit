@@ -130,12 +130,18 @@ test("manifest and compose validate and render a portable page with an invalid-n
 });
 
 test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugins", async ({ page }) => {
+  // Recorded from the start event: on a busy machine the 180 ms entrance is over before its style can be read.
+  await page.evaluate(() => {
+    const names: string[] = (window as unknown as { menuAnimations: string[] }).menuAnimations = [];
+    document.addEventListener("animationstart", (event) => {
+      if ((event.target as Element).matches('[data-slot="menu-popover"]')) names.push(event.animationName);
+    }, true);
+  });
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
   // entering:animate-in needs both tailwindcss-react-aria-components and tw-animate-css.
-  const animation = await page.locator('[data-slot="menu-popover"]').evaluate((el) => getComputedStyle(el).animationName);
-  expect(animation).toContain("enter");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { menuAnimations: string[] }).menuAnimations)).toContain("enter");
   await page.getByRole("menuitem", { name: "Alpha" }).click();
   await expect(page.getByTestId("picked")).toHaveText("picked: alpha");
 });

@@ -1,0 +1,272 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative, sep } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { runCli } from "./index";
+import { countKitCssImports, ensureKitCssImport } from "./commands/init";
+import { rewriteSpecifier } from "./commands/upgrade";
+import type { CliIO } from "./io";
+
+const temps: string[] = [];
+
+function tempDir(prefix = "revido-cli-"): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  temps.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+interface Captured {
+  overrides: Partial<CliIO>;
+  out: string[];
+  err: string[];
+}
+
+function capture(confirm: boolean | (() => boolean) = true): Captured {
+  const out: string[] = [];
+  const err: string[] = [];
+  return {
+    out,
+    err,
+    overrides: {
+      out: (text) => out.push(text),
+      err: (text) => err.push(text),
+      confirm: async () => (typeof confirm === "boolean" ? confirm : confirm()),
+    },
+  };
+}
+
+function snapshotTree(root: string): Record<string, string> {
+  const snapshot: Record<string, string> = {};
+  const visit = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) visit(path);
+      else if (entry.isFile()) snapshot[relative(root, path).split(sep).join("/")] = readFileSync(path, "utf8");
+    }
+  };
+  visit(root);
+  return snapshot;
+}
+
+function nextProject(): string {
+  const dir = tempDir("revido-next-");
+  writeFileSync(
+    join(dir, "package.json"),
+    `${JSON.stringify({ name: "fixture", private: true, dependencies: { next: "16.0.0", react: "19.0.0" } }, null, 2)}\n`,
+  );
+  writeFileSync(join(dir, "pnpm-lock.yaml"), "");
+  mkdirSync(join(dir, "app"), { recursive: true });
+  writeFileSync(join(dir, "app", "globals.css"), '@import "tailwindcss";\n\nbody { margin: 0; }\n');
+  return dir;
+}
+
+function git(cwd: string, args: string[]): void {
+  execFileSync("git", args, { cwd, stdio: "ignore" });
+}
+
+function gitProject(): string {
+  const dir = tempDir("revido-git-");
+  mkdirSync(join(dir, "src"), { recursive: true });
+  writeFileSync(join(dir, "src", "app.ts"), 'import { Button } from "@revido/kit/dist/components/button";\n');
+  git(dir, ["init", "-q"]);
+  git(dir, ["config", "user.email", "test@example.com"]);
+  git(dir, ["config", "user.name", "Test"]);
+  git(dir, ["add", "."]);
+  git(dir, ["commit", "-qm", "init"]);
+  return dir;
+}
+
+describe("init", () => {
+  it("is idempotent: running init --yes twice produces identical files and one Kit import", async () => {
+    const dir = nextProject();
+    const cssPath = join(dir, "app", "globals.css");
+
+    const first = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], first.overrides)).toBe(0);
+    const once = readFileSync(cssPath, "utf8");
+    expect(countKitCssImports(once)).toBe(1);
+    expect(first.out.join("\n")).toContain("Next.js");
+    expect(first.out.join("\n")).toContain("pnpm");
+
+    const before = snapshotTree(dir);
+    const second = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], second.overrides)).toBe(0);
+
+    expect(snapshotTree(dir)).toEqual(before);
+    expect(readFileSync(cssPath, "utf8")).toBe(once);
+    expect(countKitCssImports(readFileSync(cssPath, "utf8"))).toBe(1);
+  });
+
+  it("collapses pre-existing duplicate imports", () => {
+    const css = '@import "@revido/kit/css";\n@import "tailwindcss";\n@import "@revido/kit/css";\n';
+    const result = ensureKitCssImport(css);
+    expect(result.removedDuplicates).toBe(1);
+    expect(countKitCssImports(result.content)).toBe(1);
+    expect(ensureKitCssImport(result.content)).toMatchObject({ changed: false, removedDuplicates: 0 });
+  });
+
+  it("keeps the import above ordinary rules when appending", () => {
+    const result = ensureKitCssImport('@import "tailwindcss";\nbody { margin: 0; }\n');
+    expect(result.content.split("\n").slice(0, 2)).toEqual([
+      '@import "tailwindcss";',
+      '@import "@revido/kit/css";',
+    ]);
+  });
+
+  it("asks before writing unless --yes is passed", async () => {
+    const dir = nextProject();
+    const cssPath = join(dir, "app", "globals.css");
+    const before = readFileSync(cssPath, "utf8");
+
+    const declined = capture(false);
+    expect(await runCli(["init", "--cwd", dir], declined.overrides)).toBe(0);
+    expect(readFileSync(cssPath, "utf8")).toBe(before);
+    expect(declined.out.join("\n")).toMatch(/Aborted/);
+  });
+
+  it("writes nothing on a dry run", async () => {
+    const dir = nextProject();
+    const before = snapshotTree(dir);
+    const dry = capture();
+    expect(await runCli(["init", "--yes", "--dry-run", "--cwd", dir], dry.overrides)).toBe(0);
+    expect(snapshotTree(dir)).toEqual(before);
+    expect(dry.out.join("\n")).toMatch(/Dry run/);
+  });
+});
+
+describe("upgrade", () => {
+  it("refuses a dirty git tree with a non-zero exit unless --force is passed", async () => {
+    const dir = gitProject();
+    const file = join(dir, "src", "app.ts");
+    writeFileSync(join(dir, "untracked.txt"), "dirty\n");
+
+    const refused = capture();
+    expect(await runCli(["upgrade", "--cwd", dir], refused.overrides)).toBe(1);
+    expect(refused.err.join("\n")).toMatch(/uncommitted changes/i);
+    expect(readFileSync(file, "utf8")).toContain("@revido/kit/dist/components/button");
+
+    const forced = capture();
+    expect(await runCli(["upgrade", "--force", "--cwd", dir], forced.overrides)).toBe(0);
+    expect(readFileSync(file, "utf8")).toBe('import { Button } from "@revido/kit/components/button";\n');
+  });
+
+  it("rewrites a clean tree without --force", async () => {
+    const dir = gitProject();
+    const clean = capture();
+    expect(await runCli(["upgrade", "--cwd", dir], clean.overrides)).toBe(0);
+    expect(readFileSync(join(dir, "src", "app.ts"), "utf8")).toBe(
+      'import { Button } from "@revido/kit/components/button";\n',
+    );
+  });
+
+  it.each([
+    ["@revido/kit/dist/components/button", "@revido/kit/components/button"],
+    ["@revido/kit/src/tokens/theme", "@revido/kit/tokens/theme"],
+    ["@revido-kit/core", "@revido/kit"],
+    ["@revido-kit/button", "@revido/kit/button"],
+    ["@revido/kit/styles", "@revido/kit/css"],
+    ["@revido/kit/theme.css", "@revido/kit/css/theme.css"],
+    ["@revido/kit/theme", "@revido/kit/tokens"],
+    ["@revido/kit", "@revido/kit"],
+    ["react", "react"],
+  ])("rewrites %s to %s", (before, after) => {
+    expect(rewriteSpecifier(before)).toBe(after);
+  });
+});
+
+describe("add-recipe", () => {
+  it("copies a recipe, skips identical files and refuses overwrites without --force", async () => {
+    const dir = tempDir();
+    writeFileSync(
+      join(dir, "r.json"),
+      JSON.stringify({
+        items: { badge: { name: "badge", files: [{ path: "components/badge.tsx", content: "export const Badge = 1;\n" }] } },
+      }),
+    );
+
+    const first = capture();
+    expect(await runCli(["add-recipe", "badge", "--cwd", dir], first.overrides)).toBe(0);
+    expect(readFileSync(join(dir, "components", "badge.tsx"), "utf8")).toBe("export const Badge = 1;\n");
+
+    const second = capture();
+    expect(await runCli(["add-recipe", "badge", "--cwd", dir], second.overrides)).toBe(0);
+    expect(second.out.join("\n")).toContain("unchanged");
+
+    writeFileSync(join(dir, "components", "badge.tsx"), "// local edit\n");
+    const refused = capture();
+    expect(await runCli(["add-recipe", "badge", "--cwd", dir], refused.overrides)).toBe(1);
+    expect(refused.err.join("\n")).toMatch(/Refusing to overwrite/);
+
+    const forced = capture();
+    expect(await runCli(["add-recipe", "badge", "--force", "--cwd", dir], forced.overrides)).toBe(0);
+    expect(readFileSync(join(dir, "components", "badge.tsx"), "utf8")).toBe("export const Badge = 1;\n");
+  });
+
+  it("reports an unknown recipe with the available slugs", async () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "r.json"), JSON.stringify({ items: { badge: { name: "badge", files: [] } } }));
+    const missing = capture();
+    expect(await runCli(["add-recipe", "nope", "--cwd", dir], missing.overrides)).toBe(1);
+    expect(missing.err.join("\n")).toMatch(/Unknown recipe "nope".*badge/);
+  });
+});
+
+describe("command parsing", () => {
+  it("prints help for no command", async () => {
+    const captured = capture();
+    expect(await runCli([], captured.overrides)).toBe(0);
+    expect(captured.out.join("\n")).toContain("Usage: revido <command>");
+  });
+
+  it("reports unknown commands with a non-zero exit", async () => {
+    const captured = capture();
+    expect(await runCli(["frobnicate"], captured.overrides)).toBe(1);
+    expect(captured.err.join("\n")).toMatch(/Unknown command/);
+  });
+
+  it("defaults the working directory to the IO cwd", async () => {
+    const dir = nextProject();
+    const captured = capture();
+    expect(await runCli(["init", "--yes"], { ...captured.overrides, cwd: dir })).toBe(0);
+    expect(existsSync(join(dir, "app", "globals.css"))).toBe(true);
+    expect(countKitCssImports(readFileSync(join(dir, "app", "globals.css"), "utf8"))).toBe(1);
+  });
+
+  it("places fallback globals.css under src/app for src-based Next projects", async () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { next: "16.0.0" } }));
+    mkdirSync(join(dir, "src", "app"), { recursive: true });
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(existsSync(join(dir, "src", "app", "globals.css"))).toBe(true);
+    expect(existsSync(join(dir, "app", "globals.css"))).toBe(false);
+  });
+
+  it("does not prefix Vite closing guidance with Next:", async () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { vite: "6.0.0" } }));
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(captured.out.join("\n")).not.toMatch(/^Next:/m);
+    expect(captured.out.join("\n")).toContain("src/main.tsx");
+  });
+
+  it("allows upgrade --dry-run on a dirty git tree without writing files", async () => {
+    const dir = tempDir();
+    execFileSync("git", ["init"], { cwd: dir });
+    execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: dir });
+    execFileSync("git", ["config", "user.name", "Test"], { cwd: dir });
+    writeFileSync(join(dir, "index.ts"), 'import { Button } from "@revido/kit/components/button";\n');
+    execFileSync("git", ["add", "."], { cwd: dir });
+    execFileSync("git", ["commit", "-m", "init"], { cwd: dir });
+    writeFileSync(join(dir, "dirty.txt"), "uncommitted\n");
+    const captured = capture();
+    expect(await runCli(["upgrade", "--dry-run", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(captured.out.join("\n")).toMatch(/--dry-run writes no files/);
+  });
+});

@@ -32,6 +32,8 @@
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the sheet; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  | Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. |
+| `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
+| `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -235,6 +237,14 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
     },
+    "initialFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to focus when the surface opens instead of the first tabbable element."
+    },
+    "finalFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+    },
     "maxHeight": {
       "anyOf": [
         {
@@ -296,4 +306,6 @@ Usage fragment · Supply the application values shown below.
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `initialFocusRef` — React refs point to mounted objects; wire them in the app.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.
 - `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.

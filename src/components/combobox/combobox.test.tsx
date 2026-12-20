@@ -20,6 +20,122 @@ const CLIENTS: SelectOption[] = [
 ];
 
 describe("ComboBox", () => {
+  it("puts an exact or leading match first and Enter picks the first option", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Country" onSelectionChange={onSelectionChange} items={[
+      { id: "AS", label: "American Samoa" },
+      { id: "MX", label: "Mexico", keywords: ["MX"] },
+      { id: "US", label: "United States", keywords: ["US", "USA"] },
+      { id: "AU", label: "Australia" },
+    ]} />);
+    const input = screen.getByRole("combobox", { name: "Country" });
+    type(input, "usa");
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["United States"]);
+    type(input, "us");
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["United States", "Australia"]);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("US");
+    expect(input).toHaveValue("United States");
+  });
+
+  it("Enter on the option that is already selected restores its name and closes the list", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    const name = (input as HTMLInputElement).value;
+    type(input, name.slice(0, 4).toLowerCase());
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(input).toHaveValue(name);
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
+  it("Enter skips a disabled best match, and keeps the value when every match is disabled", () => {
+    const onSelectionChange = vi.fn();
+    const items: SelectOption[] = [
+      { id: "acme", label: "Acme Corp", isDisabled: true },
+      { id: "acorn", label: "Pacman" },
+      { id: "globex", label: "Globex" },
+    ];
+    const { rerender } = render(<ComboBox label="Client" items={items} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "acm");
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["Acme Corp", "Pacman"]);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("acorn");
+    onSelectionChange.mockClear();
+    rerender(<ComboBox label="Client" items={items} disabledKeys={["acorn"]} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    type(input, "acm");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue("Globex");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it.each(["Escape", "Enter", "Tab", "blur", "scroll"])("%s after text that hides the selected option puts its name back", (how) => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "zzz");
+    if (how === "blur") act(() => input.blur());
+    else if (how === "scroll") fireEvent.scroll(document);
+    else fireEvent.keyDown(input, { key: how });
+    expect(input).toHaveValue("Globex");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps the field empty after the user clears it", () => {
+    function Clearable() {
+      const [key, setKey] = useState<string | number | null>("globex");
+      return <ComboBox label="Client" items={CLIENTS} selectedKey={key} onSelectionChange={setKey} />;
+    }
+    render(<Clearable />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "glo");
+    type(input, "");
+    act(() => input.blur());
+    expect(input).toHaveValue("");
+  });
+
+  it.each([{ isComposing: true }, { keyCode: 229 }])("Enter that confirms IME text picks nothing and keeps the text: %o", (event) => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "glo");
+    fireEvent.keyDown(input, { key: "Enter", ...event });
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue("glo");
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  it("Enter in a list opened with the button, with nothing typed, keeps the value", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} disabledKeys={["globex"]} selectedKey="globex" onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    act(() => input.focus());
+    // A real mouse press: a bare click counts as a keyboard press, which highlights the first option.
+    const mouse = { pointerType: "mouse", pointerId: 1, button: 0, buttons: 1, width: 1, height: 1, clientX: 1, clientY: 1 };
+    fireEvent.pointerDown(screen.getByRole("button"), mouse);
+    fireEvent.pointerUp(screen.getByRole("button"), { ...mouse, buttons: 0 });
+    expect(screen.getAllByRole("option")).toHaveLength(CLIENTS.length);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue("Globex");
+  });
+
+  it("keeps Enter on the highlighted option", () => {
+    const onSelectionChange = vi.fn();
+    render(<ComboBox label="Client" items={CLIENTS} onSelectionChange={onSelectionChange} />);
+    const input = screen.getByRole("combobox", { name: "Client" });
+    type(input, "e");
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("globex");
+  });
+
   it.each(["mouse", "touch"])("commits a real %s press exactly once", (pointerType) => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Status" items={[{ id: "doing", label: "Doing" }]} onSelectionChange={onSelectionChange} />);

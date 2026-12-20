@@ -85,7 +85,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `border-border-subtle`
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 
@@ -93,6 +95,7 @@ Usage fragment · Supply the application values shown below.
 
 - [Dialog](/design/components/dialog.md)
 - [EmptyState](/design/components/empty-state.md)
+- [FilePreviewDialog](/design/components/file-preview-dialog.md)
 
 ## Agent readiness
 

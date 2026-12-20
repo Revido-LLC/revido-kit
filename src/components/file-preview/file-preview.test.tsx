@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
-import { FilePreview, filePreviewKind } from "./file-preview";
+import { FilePreview, filePreviewKind, filePreviewTypeLabel } from "./file-preview";
 
 afterEach(cleanup);
 
@@ -18,7 +18,23 @@ describe("filePreviewKind", () => {
   });
 });
 
+describe("filePreviewTypeLabel", () => {
+  it("returns readable type labels from MIME type or extension", () => {
+    expect(filePreviewTypeLabel("application/pdf", "doc.bin")).toBe("PDF");
+    expect(filePreviewTypeLabel("image/png", "photo.png")).toBe("Image");
+    expect(filePreviewTypeLabel("text/csv", "budget.csv")).toBe("Spreadsheet");
+    expect(filePreviewTypeLabel("application/zip", "bundle.zip")).toBe("Archive");
+    expect(filePreviewTypeLabel("text/plain", "notes.txt")).toBe("Document");
+    expect(filePreviewTypeLabel(undefined, "readme")).toBe("File");
+  });
+});
+
 describe("FilePreview", () => {
+  it("renders a unified bordered frame around the preview surface", () => {
+    const { container } = render(<FilePreview src="blob:x" name="photo.jpg" type="image/jpeg" />);
+    const root = container.querySelector('[data-slot="file-preview"]');
+    expect(root).toHaveClass("border", "border-border", "rounded-card", "bg-background-sunken");
+  });
   it("fits an image and toggles zoom on press", () => {
     render(<FilePreview src="blob:x" name="photo.jpg" type="image/jpeg" />);
     const toggle = screen.getByRole("button", { name: "Zoom in" });

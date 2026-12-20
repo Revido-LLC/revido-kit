@@ -8,8 +8,8 @@ import { READINESS_GAPS } from "./readiness-gaps";
 import { blockedPropReason } from "./prop-policy";
 import type { Registry } from "../../scripts/build-docs";
 
-/** Byte budget for the published manifest.json. Raised from 1,000,000 to 1,050,000 for PhoneField + OneTimeCodeField (approved by Caio), and to 1,060,000 for SidebarAccount + SidebarAction (approved by Lucas), and to 1,070,000 for CountryFlag + CountrySelect, to 1,100,000 on staging, and to 1,120,000 for CollapsibleCard + ComboChart + SetupChecklist. */
-const MANIFEST_BYTE_BUDGET = 1_120_000;
+/** Byte budget for the published manifest.json. Raised from 1,000,000 to 1,050,000 for PhoneField + OneTimeCodeField (approved by Caio), and to 1,060,000 for SidebarAccount + SidebarAction (approved by Lucas), and to 1,070,000 for CountryFlag + CountrySelect, to 1,100,000 on staging, to 1,120,000 for CollapsibleCard + ComboChart + SetupChecklist, to 1,130,000 for FilePreviewDialog, and to 1,170,000 for Accordion + ButtonGroup + ImageViewer + TimeField. */
+const MANIFEST_BYTE_BUDGET = 1_170_000;
 
 const registry = JSON.parse(readFileSync(new URL("../generated/registry.json", import.meta.url), "utf8")) as Registry;
 

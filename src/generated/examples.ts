@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
 import { subcomponentExamples } from "../lib/examples";
+import * as accordionExamples from "../components/accordion/accordion.examples";
 import * as addressFieldsExamples from "../components/address-fields/address-fields.examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
@@ -18,6 +19,7 @@ import * as breadcrumbsExamples from "../components/breadcrumbs/breadcrumbs.exam
 import * as breakdownExamples from "../components/breakdown/breakdown.examples";
 import * as bulkActionBarExamples from "../components/bulk-action-bar/bulk-action-bar.examples";
 import * as buttonExamples from "../components/button/button.examples";
+import * as buttonGroupExamples from "../components/button-group/button-group.examples";
 import * as calendarExamples from "../components/calendar/calendar.examples";
 import * as calloutExamples from "../components/callout/callout.examples";
 import * as cardExamples from "../components/card/card.examples";
@@ -53,10 +55,12 @@ import * as emptyStateExamples from "../components/empty-state/empty-state.examp
 import * as fieldLabelExamples from "../components/field/field.examples";
 import * as fileDropZoneExamples from "../components/file-drop-zone/file-drop-zone.examples";
 import * as filePreviewExamples from "../components/file-preview/file-preview.examples";
+import * as filePreviewDialogExamples from "../components/file-preview/file-preview-dialog.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
 import * as hoverCardExamples from "../components/hover-card/hover-card.examples";
 import * as iconExamples from "../components/icon/icon.examples";
+import * as imageViewerExamples from "../components/image-viewer/image-viewer.examples";
 import * as inlineAddRowExamples from "../components/inline-add-row/inline-add-row.examples";
 import * as inlineRichTextExamples from "../components/inline-rich-text/inline-rich-text.examples";
 import * as inlineStatusExamples from "../components/inline-status/inline-status.examples";
@@ -135,6 +139,7 @@ import * as tabsExamples from "../components/tabs/tabs.examples";
 import * as tagFieldExamples from "../components/tag-field/tag-field.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
 import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
+import * as timeFieldExamples from "../components/time-field/time-field.examples";
 import * as timelineExamples from "../components/timeline/timeline.examples";
 import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
@@ -158,6 +163,10 @@ export interface KitExamplesModule {
 
 /** slug → examples module, sorted by component name. */
 export const kitExamples: Record<string, KitExamplesModule> = {
+  "accordion": accordionExamples,
+  "accordion-item": subcomponentExamples(accordionExamples.meta, accordionExamples.examples, "AccordionItem"),
+  "accordion-trigger": subcomponentExamples(accordionExamples.meta, accordionExamples.examples, "AccordionTrigger"),
+  "accordion-content": subcomponentExamples(accordionExamples.meta, accordionExamples.examples, "AccordionContent"),
   "address-fields": addressFieldsExamples,
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
@@ -178,6 +187,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "bulk-action-bar": bulkActionBarExamples,
   "button": buttonExamples,
   "hold-to-confirm-button": subcomponentExamples(buttonExamples.meta, buttonExamples.examples, "HoldToConfirmButton"),
+  "button-group": buttonGroupExamples,
   "calendar": calendarExamples,
   "range-calendar": subcomponentExamples(calendarExamples.meta, calendarExamples.examples, "RangeCalendar"),
   "callout": calloutExamples,
@@ -254,6 +264,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "field-error": subcomponentExamples(fieldLabelExamples.meta, fieldLabelExamples.examples, "FieldError"),
   "file-drop-zone": fileDropZoneExamples,
   "file-preview": filePreviewExamples,
+  "file-preview-dialog": filePreviewDialogExamples,
   "filter-bar": filterBarExamples,
   "filter-button": subcomponentExamples(filterBarExamples.meta, filterBarExamples.examples, "FilterButton"),
   "filter-chips": subcomponentExamples(filterBarExamples.meta, filterBarExamples.examples, "FilterChips"),
@@ -261,6 +272,9 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "hover-card": hoverCardExamples,
   "icon": iconExamples,
   "icon-tile": subcomponentExamples(iconExamples.meta, iconExamples.examples, "IconTile"),
+  "image-viewer": imageViewerExamples,
+  "image-viewer-trigger": subcomponentExamples(imageViewerExamples.meta, imageViewerExamples.examples, "ImageViewerTrigger"),
+  "image-viewer-counter": subcomponentExamples(imageViewerExamples.meta, imageViewerExamples.examples, "ImageViewerCounter"),
   "inline-add-row": inlineAddRowExamples,
   "inline-rich-text": inlineRichTextExamples,
   "inline-status": inlineStatusExamples,
@@ -428,6 +442,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "tag-field": tagFieldExamples,
   "textarea": textareaExamples,
   "tier-stepper": tierStepperExamples,
+  "time-field": timeFieldExamples,
   "timeline": timelineExamples,
   "timeline-item": subcomponentExamples(timelineExamples.meta, timelineExamples.examples, "TimelineItem"),
   "toaster": toasterExamples,

@@ -1,10 +1,10 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps } from "class-variance-authority";
 import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
-import { cn } from "../../lib/cn";
+import { cn, cvaMerged } from "../../lib/cn";
 import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -15,7 +15,7 @@ import { Tooltip } from "../tooltip/tooltip";
  * Button styles. Exported so non-button elements (e.g. a Next `<Link>`) can
  * look like a button — prefer `<Button asChild>` or `<Button href>` though.
  */
-export const buttonVariants = cva(
+export const buttonVariants = cvaMerged(
   [
     "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium",
     "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",

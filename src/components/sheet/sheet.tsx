@@ -34,6 +34,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  FocusTargets,
   useDescriptionWiring,
 } from "../dialog/dialog";
 
@@ -94,6 +95,10 @@ export interface SheetProps {
   defaultOpen?: boolean;
   /** Receive open changes from the sheet; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
+  /** Element to focus when the surface opens instead of the first tabbable element. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
+  /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
+  finalFocusRef?: RefObject<HTMLElement | null>;
   /** Maximum height of a bottom sheet. Defaults to `95vh`. */
   maxHeight?: CSSProperties["maxHeight"];
   /** Called after a downward grabber swipe. Return `false` to keep the sheet open. */
@@ -125,6 +130,8 @@ export function Sheet({
   isOpen,
   defaultOpen,
   onOpenChange,
+  initialFocusRef,
+  finalFocusRef,
   maxHeight = "95vh",
   onRequestClose,
   className,
@@ -163,6 +170,7 @@ export function Sheet({
         className="flex min-h-0 flex-1 flex-col justify-between outline-none"
       >
         {(opts) => <>
+          <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} />
           {side === "bottom" ? <SheetGrabber onSwipeDown={requestSwipeClose} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}

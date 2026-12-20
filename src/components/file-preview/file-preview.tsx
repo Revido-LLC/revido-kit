@@ -6,6 +6,7 @@ import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Skeleton } from "../skeleton/skeleton";
+import { Tooltip } from "../tooltip/tooltip";
 
 export type FilePreviewKind = "image" | "pdf" | "video" | "audio" | "text" | "none";
 
@@ -19,6 +20,22 @@ export function filePreviewKind(type: string | undefined, name = ""): FilePrevie
   if (media.startsWith("audio/") || ["mp3", "m4a", "ogg", "opus", "wav", "aac"].includes(ext)) return "audio";
   if (media.startsWith("text/") || ["application/json", "application/xml"].includes(media) || ["txt", "csv", "json", "md", "log", "xml"].includes(ext)) return "text";
   return "none";
+}
+
+/** Short human label for a file's type from its media type, falling back to the extension. */
+export function filePreviewTypeLabel(type: string | undefined, name = ""): string {
+  const media = (type ?? "").split(";")[0]!.trim().toLowerCase();
+  const ext = name.includes(".") ? name.toLowerCase().split(".").pop() ?? "" : "";
+  if (media === "application/pdf" || ext === "pdf") return "PDF";
+  if (media.startsWith("image/") || ["png", "jpg", "jpeg", "gif", "webp", "avif", "bmp", "svg"].includes(ext)) return "Image";
+  if (media.startsWith("video/") || ["mp4", "webm", "mov"].includes(ext)) return "Video";
+  if (media.startsWith("audio/") || ["mp3", "m4a", "ogg", "opus", "wav", "aac"].includes(ext)) return "Audio";
+  if (media.includes("spreadsheet") || media.includes("excel") || media === "text/csv" || ["xls", "xlsx", "csv", "numbers"].includes(ext)) return "Spreadsheet";
+  if (media.includes("presentation") || media.includes("powerpoint") || ["ppt", "pptx", "key"].includes(ext)) return "Presentation";
+  if (media.includes("zip") || media.includes("compressed") || ["zip", "rar", "7z", "gz", "tar"].includes(ext)) return "Archive";
+  if (media.includes("word") || media.includes("document") || media.startsWith("text/") || ["doc", "docx", "txt", "md", "rtf", "odt"].includes(ext)) return "Document";
+  if (ext && ext.length <= 5) return ext.toUpperCase();
+  return "File";
 }
 
 export interface FilePreviewProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
@@ -56,7 +73,7 @@ export function FilePreview({ src, name, type, blob, text, fallback, maxPages = 
     : kind === "video" ? <div className="flex flex-1 items-center justify-center p-4"><video src={src} controls aria-label={name} className="max-h-full max-w-full rounded-card" onError={fail} /></div>
     : kind === "audio" ? <div className="flex flex-1 items-center justify-center p-6"><audio src={src} controls aria-label={name} className="w-full max-w-md" onError={fail} /></div>
     : <TextBody blob={blob} name={name} text={text} onError={fail} />;
-  return <div {...props} ref={ref} data-slot="file-preview" data-kind={failed ? "none" : kind} className={cn("relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-background-sunken", className)}>{body}</div>;
+  return <div {...props} ref={ref} data-slot="file-preview" data-kind={failed ? "none" : kind} className={cn("relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card border border-border bg-background-sunken", className)}>{body}</div>;
 }
 
 function ZoomImage({ src, name, onError }: { src: string; name: string; onError: () => void }) {
@@ -168,12 +185,23 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
   }, [doc, width, zoom, maxPages, t]);
   const total = doc?.numPages ?? 0;
   return <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-    <div data-slot="file-preview-toolbar" className="flex h-(--size-step-10) shrink-0 items-center gap-1 border-b border-border-subtle bg-background px-2">
-      <span className="min-w-0 flex-1 truncate px-2 text-xs text-foreground-tertiary" aria-live="polite">{doc ? t(total === 1 ? "1 page" : "{count} pages", { count: total }) : t("Loading preview…")}</span>
-      <Button variant="ghost" size="icon-sm" aria-label={t("Zoom out")} disabled={!doc || zoom === 0} onPress={() => setZoom(value => Math.max(0, value - 1))}><Minus /></Button>
-      <span className="w-(--size-step-10) text-center text-xs tabular-nums text-foreground-secondary">{Math.round(ZOOMS[zoom]! * 100)}%</span>
-      <Button variant="ghost" size="icon-sm" aria-label={t("Zoom in")} disabled={!doc || zoom === ZOOMS.length - 1} onPress={() => setZoom(value => Math.min(ZOOMS.length - 1, value + 1))}><Plus /></Button>
-      <Button variant="ghost" size="icon-sm" aria-label={t("Fit to width")} disabled={!doc || zoom === 2} onPress={() => setZoom(2)}><ScanLine /></Button>
+    <div data-slot="file-preview-toolbar" className="flex h-(--size-step-10) shrink-0 items-center justify-between gap-2 border-b border-border bg-background-raised px-3">
+      <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground-secondary" aria-live="polite">{doc ? t(total === 1 ? "1 page" : "{count} pages", { count: total }) : t("Loading preview…")}</span>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <div className="inline-flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-sunken p-0.5">
+          <Tooltip content={t("Zoom out")}>
+            <Button variant="ghost" size="icon-xs" aria-label={t("Zoom out")} disabled={!doc || zoom === 0} onPress={() => setZoom(value => Math.max(0, value - 1))}><Minus /></Button>
+          </Tooltip>
+          <span className="w-(--size-step-10) text-center text-xs font-medium tabular-nums text-foreground-secondary">{Math.round(ZOOMS[zoom]! * 100)}%</span>
+          <Tooltip content={t("Zoom in")}>
+            <Button variant="ghost" size="icon-xs" aria-label={t("Zoom in")} disabled={!doc || zoom === ZOOMS.length - 1} onPress={() => setZoom(value => Math.min(ZOOMS.length - 1, value + 1))}><Plus /></Button>
+          </Tooltip>
+        </div>
+        <span aria-hidden="true" className="h-(--size-step-4) w-px bg-border" />
+        <Tooltip content={t("Fit to width")}>
+          <Button variant="ghost" size="icon-xs" aria-label={t("Fit to width")} disabled={!doc || zoom === 2} onPress={() => setZoom(2)}><ScanLine /></Button>
+        </Tooltip>
+      </div>
     </div>
     <div ref={scroller} tabIndex={0} aria-label={name} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35">
       {!doc ? <div className="self-center flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}

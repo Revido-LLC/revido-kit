@@ -12,7 +12,7 @@ const partLabel = (count: number) => `+${count} ${count === 1 ? 'part' : 'parts'
 export function IndexCard({component, size = 'standard'}: {component: IndexComponent; size?: 'standard' | 'large'}) {
   return (
     <Card variant="interactive" className="components-card" data-size={size === 'large' ? 'large' : undefined}>
-      {component.isPart ? null : <ComponentThumbnail slug={component.slug} fallback={component.description} maxScale={size === 'large' ? 1 : undefined} />}
+      {component.isPart ? null : <ComponentThumbnail slug={component.slug} fallback={component.description} maxScale={size === 'large' ? 1 : undefined} previewPolicy={component.previewPolicy} />}
       <div className="components-card-body">
         <Link variant="subtle" href={`/components/${component.slug}`} className="components-card-link">
           <strong>{component.component}</strong>

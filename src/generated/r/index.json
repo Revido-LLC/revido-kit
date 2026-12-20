@@ -4,6 +4,30 @@
   "homepage": "/design",
   "items": [
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of collapsible sections: one open at a time by default, or several with type=\"multiple\"."
+    },
+    {
+      "name": "accordion-content",
+      "type": "registry:ui",
+      "title": "AccordionContent",
+      "description": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel."
+    },
+    {
+      "name": "accordion-item",
+      "type": "registry:ui",
+      "title": "AccordionItem",
+      "description": "One section of an {@link Accordion}, built on React Aria's Disclosure."
+    },
+    {
+      "name": "accordion-trigger",
+      "type": "registry:ui",
+      "title": "AccordionTrigger",
+      "description": "The heading row of an {@link AccordionItem}: a real button in a level-3\nheading, labelled by its children, with the rotating chevron on the start\nside."
+    },
+    {
       "name": "address-fields",
       "type": "registry:ui",
       "title": "AddressFields",
@@ -116,6 +140,12 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "ButtonGroup",
+      "description": "Arranges related Buttons in one row or column, optionally attached into a single segmented control."
     },
     {
       "name": "calendar",
@@ -586,6 +616,12 @@
       "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
     },
     {
+      "name": "file-preview-dialog",
+      "type": "registry:ui",
+      "title": "FilePreviewDialog",
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action."
+    },
+    {
       "name": "filter-bar",
       "type": "registry:ui",
       "title": "FilterBar",
@@ -632,6 +668,24 @@
       "type": "registry:ui",
       "title": "IconTile",
       "description": "A tinted Lucide marker for empty states, settings, notifications and entities."
+    },
+    {
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "ImageViewer",
+      "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter."
+    },
+    {
+      "name": "image-viewer-counter",
+      "type": "registry:ui",
+      "title": "ImageViewerCounter",
+      "description": "The position of the current image (\"2 / 3\")."
+    },
+    {
+      "name": "image-viewer-trigger",
+      "type": "registry:ui",
+      "title": "ImageViewerTrigger",
+      "description": "A semantic button that opens the surrounding {@link ImageViewer}, optionally\nat a specific image (`index`)."
     },
     {
       "name": "inline-add-row",
@@ -1616,6 +1670,12 @@
       "type": "registry:ui",
       "title": "TierStepper",
       "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits."
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "TimeField",
+      "description": "A labelled time-of-day field with editable hour, minute and second segments."
     },
     {
       "name": "timeline",

@@ -246,3 +246,26 @@ describe("address helpers (server-safe module)", () => {
     expect(kit.validateAddress).toBe(validateAddress);
   });
 });
+
+describe("US ZIP code and state", () => {
+  const address = { country: "US", street: "350 5th Ave", city: "New York", postalCode: "10001" };
+
+  it("refuses a state that the ZIP code is not in, and names the right one", () => {
+    expect(validateAddress({ ...address, state: "CA" })).toEqual([{ field: "state", reason: "mismatch", expected: "New York" }]);
+  });
+
+  it("accepts the state of the ZIP code, by key, name or a ZIP+4", () => {
+    expect(validateAddress({ ...address, state: "NY" })).toEqual([]);
+    expect(validateAddress({ ...address, state: "New York", postalCode: "10001-2062" })).toEqual([]);
+    expect(validateAddress({ ...address, city: "Beverly Hills", state: "CA", postalCode: "90210" })).toEqual([]);
+  });
+
+  it("accepts each state of a ZIP code that crosses a state line", () => {
+    expect(validateAddress({ ...address, city: "Fort Campbell", state: "KY", postalCode: "42223" })).toEqual([]);
+    expect(validateAddress({ ...address, city: "Fort Campbell", state: "TN", postalCode: "42223" })).toEqual([]);
+  });
+
+  it("checks nothing more while the ZIP code or the state is wrong in itself", () => {
+    expect(validateAddress({ ...address, state: "CA", postalCode: "1000" })).toEqual([{ field: "postalCode", reason: "invalid" }]);
+  });
+});

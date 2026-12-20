@@ -31,6 +31,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 - [BulkActionBar](/design/components/bulk-action-bar.md) [beta]: Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.
 - [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
+- [ButtonGroup](/design/components/button-group.md) [beta]: Arranges related Buttons in one row or column, optionally attached into a single segmented control.
 - [ChatMessageActions](/design/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [HoldToConfirmButton](/design/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
 fill that grows across the button while you hold.
@@ -94,6 +95,7 @@ by a soft cobalt band (previewed while you hover after the first click).
 - [TextField](/design/components/text-field.md): A complete text field: Label + Input (or TextArea) + description +
 FieldError, wired for accessibility and validation by React Aria.
 - [TierStepper](/design/components/tier-stepper.md) [beta]: A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.
+- [TimeField](/design/components/time-field.md) [beta]: A labelled time-of-day field with editable hour, minute and second segments.
 
 ### Data display
 
@@ -220,7 +222,12 @@ Sheet or Popover.
 - [DialogTitle](/design/components/dialog-title.md): The dialog's accessible name (16px semibold).
 - [DialogTrigger](/design/components/dialog-trigger.md): Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
 trigger (a Kit `Button` or any React Aria pressable).
+- [FilePreviewDialog](/design/components/file-preview-dialog.md) [beta]: Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.
 - [HoverCard](/design/components/hover-card.md) [beta]: A non-modal, hoverable rich preview beside a trigger.
+- [ImageViewer](/design/components/image-viewer.md) [beta]: A full-screen image lightbox with keyboard navigation, captions and a position counter.
+- [ImageViewerCounter](/design/components/image-viewer-counter.md) [beta]: The position of the current image ("2 / 3").
+- [ImageViewerTrigger](/design/components/image-viewer-trigger.md) [beta]: A semantic button that opens the surrounding {@link ImageViewer}, optionally
+at a specific image (`index`).
 - [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [MenuItem](/design/components/menu-item.md): One action or option in a `Menu`.
 - [MenuSection](/design/components/menu-section.md): Groups related items under an optional heading.
@@ -300,6 +307,13 @@ group: "New shipment", "New invoice".
 
 ### Layout
 
+- [Accordion](/design/components/accordion.md) [beta]: A stack of collapsible sections: one open at a time by default, or several with type="multiple".
+- [AccordionContent](/design/components/accordion-content.md) [beta]: The panel of an {@link AccordionItem}, built on React Aria's
+DisclosurePanel.
+- [AccordionItem](/design/components/accordion-item.md) [beta]: One section of an {@link Accordion}, built on React Aria's Disclosure.
+- [AccordionTrigger](/design/components/accordion-trigger.md) [beta]: The heading row of an {@link AccordionItem}: a real button in a level-3
+heading, labelled by its children, with the rotating chevron on the start
+side.
 - [AuthLayout](/design/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
 - [Card](/design/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
 - [CardAction](/design/components/card-action.md): Top-right slot in a CardHeader for a button or menu.

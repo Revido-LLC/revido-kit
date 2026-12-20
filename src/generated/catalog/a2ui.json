@@ -1,6 +1,159 @@
 {
-  "catalogId": "urn:revido-kit:0.28.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.31.0:manifest:1",
   "components": {
+    "Accordion": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "single",
+            "multiple"
+          ],
+          "description": "How many sections may stay open. `single` keeps at most one; `multiple`\nlets each section toggle on its own.",
+          "default": "single"
+        },
+        "isCollapsible": {
+          "type": "boolean",
+          "description": "Whether the open section can be closed again. With `type=\"single\"` and\n`false`, a press on the last open section is ignored. It governs user\ninteraction only; a controlled `expandedKeys` always wins.",
+          "default": true
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "bordered",
+            "flush"
+          ],
+          "description": "Frame treatment. `default` separates items with hairlines, `bordered`\nadds a card frame, `flush` removes both for accordions nested in padded\ncontent.",
+          "default": "default"
+        },
+        "density": {
+          "type": "string",
+          "enum": [
+            "default",
+            "compact"
+          ],
+          "description": "Row height and type scale. `compact` fits property rails and dense panels.",
+          "default": "default"
+        },
+        "expandedKeys": {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding.",
+          "description": "Controlled set of expanded item ids."
+        },
+        "defaultExpandedKeys": {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding.",
+          "description": "Initially expanded item ids when uncontrolled."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "AccordionItem sections rendered inside the group."
+        },
+        "id": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A stack of collapsible sections: one open at a time by default, or several with type=\"multiple\"."
+    },
+    "AccordionContent": {
+      "type": "object",
+      "properties": {
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Collapsible panel body rendered inside the accordion section."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "children"
+      ],
+      "description": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel."
+    },
+    "AccordionItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable id that links this item to `expandedKeys`."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "AccordionTrigger and AccordionContent rendered inside the section."
+        },
+        "isDisabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "children"
+      ],
+      "description": "One section of an {@link Accordion}, built on React Aria's Disclosure."
+    },
+    "AccordionTrigger": {
+      "type": "object",
+      "properties": {
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Trigger label or heading content for the accordion section."
+        },
+        "id": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "default": "button"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "children"
+      ],
+      "description": "The heading row of an {@link AccordionItem}: a real button in a level-3\nheading, labelled by its children, with the rotating chevron on the start\nside."
+    },
     "AddressFields": {
       "type": "object",
       "properties": {
@@ -2023,6 +2176,77 @@
       "x-kit-aria": true,
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
     },
+    "ButtonGroup": {
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "description": "Row (default) or column.",
+          "default": "horizontal"
+        },
+        "isAttached": {
+          "type": "boolean",
+          "description": "Join the buttons into one control: interior corners are squared and\nneighbouring borders collapse into a single seam. `gap` is ignored.",
+          "default": false
+        },
+        "gap": {
+          "type": "string",
+          "enum": [
+            "md",
+            "sm"
+          ],
+          "description": "Space between buttons when not attached: `sm` 4px (default), `md` 8px.",
+          "default": "sm"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm",
+            "xs"
+          ],
+          "description": "Control size shared with the buttons through {@link useButtonGroupStyle}."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "danger",
+            "ghost",
+            "outline",
+            "primary",
+            "quiet",
+            "secondary"
+          ],
+          "description": "Action priority shared with the buttons through {@link useButtonGroupStyle}."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Pill (default) or control corners for the group's outer edge."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Arranges related Buttons in one row or column, optionally attached into a single segmented control."
+    },
     "Calendar": {
       "type": "object",
       "properties": {
@@ -3870,7 +4094,7 @@
             "startsWith",
             "none"
           ],
-          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+          "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types. Options whose label or\nkeyword is what was typed come first, then those that start with it (\"usa\" puts United States\nfirst), and Enter picks the first.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
           "default": "contains"
         },
         "selectedKey": {
@@ -7107,6 +7331,14 @@
         "defaultOpen": {
           "type": "boolean",
           "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
+        },
+        "initialFocusRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Element to focus when the surface opens instead of the first tabbable element."
+        },
+        "finalFocusRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
         },
         "className": {
           "type": "string",
@@ -11710,6 +11942,127 @@
       ],
       "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
     },
+    "FilePreviewDialog": {
+      "type": "object",
+      "properties": {
+        "isOpen": {
+          "type": "boolean",
+          "description": "Whether the spotlight preview modal is open."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display heading shown in the dialog header."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name used for the accessible label, type fallback, and subtitle when distinct from `title`."
+        },
+        "type": {
+          "type": "string",
+          "description": "Media type; extension in `name` is used when absent."
+        },
+        "typeLabel": {
+          "type": "string",
+          "description": "Optional explicit type badge label (e.g. `\"Signed PDF\"`). Defaults to `filePreviewTypeLabel(type, name)`."
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional human description shown in the subtitle line."
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional byte size formatted in the active locale and appended to the subtitle line."
+        },
+        "metadata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string",
+                "description": "What the details describe, for example \"Organisation\". Shown quietly above the details."
+              },
+              "details": {
+                "x-kit": "node",
+                "description": "The value: text, a Badge, a Link or any inline content. `null`, `undefined`, `false`, `\"\"` and whitespace-only text count as empty; `0` does not."
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Structured key-value metadata rendered via DescriptionList above the preview surface.\nWhen provided, name and size are not repeated in DialogDescription."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "loading",
+            "ready",
+            "error"
+          ],
+          "description": "Loading/ready/error lifecycle supplied by the app.",
+          "default": "ready"
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Message displayed in the warning notice when `status === \"error\"`."
+        },
+        "src": {
+          "type": "string",
+          "description": "Same-origin or object URL passed to `FilePreview`."
+        },
+        "blob": {
+          "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
+          "description": "File bytes passed to `FilePreview` (required for PDFs and fallback text reading)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Preloaded text content for text files."
+        },
+        "maxPages": {
+          "type": "number",
+          "description": "Maximum PDF pages rendered by `FilePreview`. Default 40."
+        },
+        "downloadHref": {
+          "type": "string",
+          "description": "Optional direct download link (uses `reloadDocument` + `download`)."
+        },
+        "downloadFileName": {
+          "type": "string",
+          "description": "Optional filename attribute for `downloadHref`."
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "Optional extra footer actions rendered between Close and Download."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "isOpen",
+        "title",
+        "name"
+      ],
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action."
+    },
     "FilterBar": {
       "type": "object",
       "properties": {
@@ -13354,6 +13707,130 @@
         "name"
       ],
       "description": "A tinted Lucide marker for empty states, settings, notifications and entities."
+    },
+    "ImageViewer": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "src",
+              "alt"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Images shown in the lightbox, in order."
+        },
+        "index": {
+          "type": "number",
+          "description": "Controlled current image. Omit with `defaultIndex` to let the viewer keep it."
+        },
+        "defaultIndex": {
+          "type": "number",
+          "description": "Initial image while uncontrolled.",
+          "default": 0
+        },
+        "isOpen": {
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        "defaultOpen": {
+          "type": "boolean",
+          "description": "Initial open state while uncontrolled."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Content around the lightbox, usually {@link ImageViewerTrigger} buttons."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter."
+    },
+    "ImageViewerCounter": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "The position of the current image (\"2 / 3\")."
+    },
+    "ImageViewerTrigger": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "number",
+          "description": "Image to open at.",
+          "default": 0
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "A semantic button that opens the surrounding {@link ImageViewer}, optionally\nat a specific image (`index`)."
     },
     "InlineAddRow": {
       "type": "object",
@@ -17596,8 +18073,8 @@
             "below",
             "inline"
           ],
-          "description": "Keep the title and accessory on one row at every width; the title truncates.",
-          "default": "below"
+          "description": "Keep the title and accessory on one row at every width; the title truncates.\n`PageBar` always keeps the title and count/accessory on one row, so this only\naffects a standalone header.",
+          "default": "inline"
         },
         "ancestors": {
           "type": "array",
@@ -24226,6 +24703,14 @@
           "type": "boolean",
           "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
         },
+        "initialFocusRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Element to focus when the surface opens instead of the first tabbable element."
+        },
+        "finalFocusRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+        },
         "maxHeight": {
           "anyOf": [
             {
@@ -27135,6 +27620,97 @@
         "maxReason"
       ],
       "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits."
+    },
+    "TimeField": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the control."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text shown while the field is invalid (or a function of the validation result)."
+        },
+        "className": {
+          "type": "string",
+          "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "controlClassName": {
+          "type": "string",
+          "description": "Classes for the bordered field frame."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "compact"
+          ],
+          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+          "default": "md"
+        },
+        "granularity": {
+          "type": "string",
+          "enum": [
+            "hour",
+            "minute",
+            "second"
+          ],
+          "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "isRequired": {
+          "type": "boolean"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        },
+        "value": {
+          "$ref": "#/definitions/shared1"
+        },
+        "defaultValue": {
+          "$ref": "#/definitions/shared1"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "definitions": {
+        "shared1": {
+          "anyOf": [
+            {
+              "x-kit-unsupported": "Unresolved generic T requires an app binding."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "A labelled time-of-day field with editable hour, minute and second segments."
     },
     "Timeline": {
       "type": "object",

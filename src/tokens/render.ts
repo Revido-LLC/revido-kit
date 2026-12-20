@@ -80,9 +80,9 @@ ${colors.join("\n")}
   --radius-card: var(--radius-card);
   --radius-dialog: var(--radius-dialog);
   --radius-pill: var(--radius-pill);
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
+  --radius-sm: calc(var(--radius-control) - 0.125rem);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
   --radius-3xl: 1.25rem;

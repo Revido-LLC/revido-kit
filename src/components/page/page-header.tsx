@@ -63,7 +63,11 @@ export interface PageHeaderProps {
   count?: number;
   /** Small extra after the title (status badge, star). Keep it short. */
   accessory?: ReactNode;
-  /** Keep the title and accessory on one row at every width; the title truncates. @default "below" */
+  /**
+   * Keep the title and accessory on one row at every width; the title truncates.
+   * `PageBar` always keeps the title and count/accessory on one row, so this only
+   * affects a standalone header. @default "inline"
+   */
   accessoryPlacement?: "below" | "inline";
   /**
    * The trail before the title when the route can't name it (folders, parent
@@ -195,7 +199,7 @@ export function PageHeader({
   title,
   count,
   accessory,
-  accessoryPlacement = "below",
+  accessoryPlacement = "inline",
   ancestors,
   description,
   primaryAction,
@@ -242,7 +246,8 @@ export function PageHeader({
 
   return (
     <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
-      <div className="flex min-w-0 flex-col gap-1">
+      {/* max-w-full keeps a non-stretching parent (align-items: flex-start) from sizing this column to max-content, so the title can truncate. */}
+      <div className="flex min-w-0 max-w-full flex-col gap-1">
         <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
           <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
           {count !== undefined ? <PageCount count={count} title={title} /> : null}

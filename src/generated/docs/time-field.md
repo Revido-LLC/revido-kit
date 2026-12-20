@@ -1,0 +1,229 @@
+# TimeField
+
+> A labelled time-of-day field with editable hour, minute and second segments.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { TimeField } from "@revido/kit";`
+- Live docs: /design/components/time-field
+
+A time-of-day field with editable hour, minute and optional second segments,
+a visible label and help/error rows. 32px, 6px radius.
+
+Use for a clock time in a form (opening hours, an appointment, a reminder).
+For a date with a time use DatePicker with `granularity`; for a duration use
+NumberField with a unit.
+
+## When to use
+
+- A clock time in a form: opening hours, an appointment, a reminder.
+- Editing just the time part of a value the app owns.
+
+## When not to use
+
+- A date with a time — use DatePicker with `granularity`.
+- A duration or elapsed time — use NumberField with a unit.
+
+## Keyboard
+
+- ↑ / ↓ — change the focused segment
+- Type digits — fill a segment
+- ← / → — move between segments
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `controlClassName` | `string` |  | Classes for the bordered field frame. |
+| `description` | `ReactNode` |  | One short sentence of help under the control. |
+| `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `granularity` | `"hour" \| "minute" \| "second"` |  | Which segments show: hour only, hour and minute (default), or hour, minute and second. |
+| `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. |
+| `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
+| `defaultValue` | `T` |  | The default value (uncontrolled). |
+| `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
+| `isDisabled` | `boolean` |  | Whether the input is disabled. |
+| `isInvalid` | `boolean` |  | Whether the input value is invalid. |
+| `isReadOnly` | `boolean` |  | Whether the input can be selected but not changed by the user. |
+| `isRequired` | `boolean` |  | Whether user input is required on the input before form submission. |
+| `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
+| `onChange` | `((value: MappedTimeValue<T>) => void)` |  | Handler that is called when the value changes. |
+| `render` | `DOMRenderFunction<"div", DateFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `validate` | `((value: MappedTimeValue<T>) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
+| `value` | `T` |  | The current value (controlled). |
+
+## Examples
+
+### Labelled time
+
+A visible label, an optional description and the editable segments.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TimeField label="Starts at" description="Local time" value={time} onChange={setTime} />
+```
+
+### Granularity
+
+Show only the hour, the hour and minute (default), or seconds too.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TimeField label="Hour" granularity="hour" value={time} onChange={setTime} />
+<TimeField label="Minute" granularity="minute" value={time} onChange={setTime} />
+<TimeField label="Second" granularity="second" value={time} onChange={setTime} />
+```
+
+### 24-hour clock and sizes
+
+`hourCycle={24}` removes the day period; `size` follows the shared control heights.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TimeField label="Starts at" hourCycle={24} value={time} onChange={setTime} />
+<TimeField label="Compact" size="sm" value={time} onChange={setTime} />
+```
+
+### Invalid
+
+`isInvalid` with `errorMessage` keeps the message tied to the field through `aria-describedby`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TimeField label="Starts at" isInvalid errorMessage="Pick a time within opening hours." value={time} onChange={setTime} />
+```
+
+## Tokens
+
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--control-height-md` — Shared medium control height. (var(--size-control))
+
+## Related
+
+- [DatePicker](/design/components/date-picker.md)
+- [NumberField](/design/components/number-field.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "controlClassName": {
+      "type": "string",
+      "description": "Classes for the bordered field frame."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+      "default": "md"
+    },
+    "granularity": {
+      "type": "string",
+      "enum": [
+        "hour",
+        "minute",
+        "second"
+      ],
+      "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}
+```
+
+## Candidates
+
+- `time-field/labelled-time` — A visible label, an optional description and the editable segments. (documented: Prop value is not a literal or binding.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.

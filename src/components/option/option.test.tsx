@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { Flag } from "lucide-react";
 import { afterEach, describe, expect, it } from "vitest";
 import { OptionItemContent, OptionLeadingContent } from "./option-item-content";
@@ -28,12 +28,12 @@ describe("OptionLeadingContent", () => {
     expect(box).toHaveAttribute("data-kind", leading.kind);
     expect(box).toHaveAttribute("aria-hidden", "true");
   });
-  it("shows a decorative country flag at its own 3:2 ratio, not squeezed into the square icon rule", () => {
+  it("shows a decorative country flag at its own 3:2 ratio, not squeezed into the square icon rule", async () => {
     const { container } = render(<OptionLeadingContent leading={{ kind: "flag", country: "be" }} />);
     const box = container.querySelector('[data-slot="option-leading"]')!;
     expect(box.className).not.toContain("[&_svg]");
     expect(box.querySelector('[data-slot="country-flag"]')).toHaveAttribute("data-country", "BE");
-    expect(box.querySelector("svg")).toHaveClass("size-full");
+    await waitFor(() => expect(box.querySelector("svg")).toHaveClass("size-full"));
   });
   it("uses the category glyph and workflow colour for a status", () => {
     const { container } = render(<OptionLeadingContent leading={{ kind: "status", category: "done", color: "var(--success)" }} />);

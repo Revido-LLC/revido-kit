@@ -5,11 +5,14 @@ import { useKitMessages } from "../../providers/kit-messages";
 import {
   createContext,
   useContext,
+  useEffect,
   useId,
   useLayoutEffect,
+  useRef,
   useState,
   type HTMLAttributes,
   type ReactNode,
+  type RefObject,
 } from "react";
 import {
   Dialog as AriaDialog,
@@ -53,6 +56,55 @@ export function useDescriptionWiring() {
 
 /** @internal */
 export const DialogDescriptionProvider = DescriptionContext.Provider;
+
+/* ------------------------------------------------------------------------- */
+/* Focus targets (shared with Sheet)                                          */
+/* ------------------------------------------------------------------------- */
+
+/** @internal */
+export interface FocusTargetsProps {
+  /** Element to focus when the surface opens instead of the first tabbable element. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
+  /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
+  finalFocusRef?: RefObject<HTMLElement | null>;
+}
+
+/**
+ * Internal: focuses `initialFocusRef` after a dialog surface mounts and
+ * `finalFocusRef` when it unmounts. Rendered inside the surface, so mount and
+ * unmount track its open and close.
+ * @internal
+ */
+export function FocusTargets({ initialFocusRef, finalFocusRef }: FocusTargetsProps) {
+  // Latest refs without re-running the mount effect (a new ref object mid-open
+  // must not refocus or restore early).
+  const latest = useRef<FocusTargetsProps>({});
+  useLayoutEffect(() => {
+    latest.current = { initialFocusRef, finalFocusRef };
+  });
+  // Guard against React StrictMode's dev-only mount -> cleanup -> remount replay
+  // so finalFocusRef only runs on a real unmount.
+  const mountedRef = useRef(false);
+  useEffect(() => {
+    mountedRef.current = true;
+    const frame = requestAnimationFrame(() => {
+      const target = latest.current.initialFocusRef?.current;
+      if (target?.isConnected) target.focus();
+    });
+    return () => {
+      mountedRef.current = false;
+      cancelAnimationFrame(frame);
+      const target = latest.current.finalFocusRef?.current;
+      // React Aria restores focus in a requestAnimationFrame during unmount; a
+      // microtask lands first, so the requested target wins even when the
+      // trigger that opened the surface has already unmounted.
+      queueMicrotask(() => {
+        if (!mountedRef.current && target?.isConnected) target.focus();
+      });
+    };
+  }, []);
+  return null;
+}
 
 /* ------------------------------------------------------------------------- */
 /* Trigger                                                                    */
@@ -103,6 +155,10 @@ export interface DialogProps {
   defaultOpen?: boolean;
   /** Receive open changes from the dialog; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
+  /** Element to focus when the surface opens instead of the first tabbable element. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
+  /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
+  finalFocusRef?: RefObject<HTMLElement | null>;
   /** Accessible name when the dialog has no `DialogTitle`. */
   "aria-label"?: string;
   /** Classes for the dialog surface. */
@@ -132,6 +188,8 @@ export function Dialog({
   isOpen,
   defaultOpen,
   onOpenChange,
+  initialFocusRef,
+  finalFocusRef,
   className,
   overlayClassName,
   "aria-label": ariaLabel,
@@ -170,6 +228,7 @@ export function Dialog({
           "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
         )}
       >
+        <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} />
         <ModalPortalProvider panel={portalHost}>
         <DescriptionContext.Provider value={value}>
           <AriaDialog

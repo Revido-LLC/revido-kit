@@ -6,6 +6,30 @@
     "homepage": "/design",
     "items": [
       {
+        "name": "accordion",
+        "type": "registry:ui",
+        "title": "Accordion",
+        "description": "A stack of collapsible sections: one open at a time by default, or several with type=\"multiple\"."
+      },
+      {
+        "name": "accordion-content",
+        "type": "registry:ui",
+        "title": "AccordionContent",
+        "description": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel."
+      },
+      {
+        "name": "accordion-item",
+        "type": "registry:ui",
+        "title": "AccordionItem",
+        "description": "One section of an {@link Accordion}, built on React Aria's Disclosure."
+      },
+      {
+        "name": "accordion-trigger",
+        "type": "registry:ui",
+        "title": "AccordionTrigger",
+        "description": "The heading row of an {@link AccordionItem}: a real button in a level-3\nheading, labelled by its children, with the rotating chevron on the start\nside."
+      },
+      {
         "name": "address-fields",
         "type": "registry:ui",
         "title": "AddressFields",
@@ -118,6 +142,12 @@
         "type": "registry:ui",
         "title": "Button",
         "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
+      },
+      {
+        "name": "button-group",
+        "type": "registry:ui",
+        "title": "ButtonGroup",
+        "description": "Arranges related Buttons in one row or column, optionally attached into a single segmented control."
       },
       {
         "name": "calendar",
@@ -588,6 +618,12 @@
         "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
       },
       {
+        "name": "file-preview-dialog",
+        "type": "registry:ui",
+        "title": "FilePreviewDialog",
+        "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action."
+      },
+      {
         "name": "filter-bar",
         "type": "registry:ui",
         "title": "FilterBar",
@@ -634,6 +670,24 @@
         "type": "registry:ui",
         "title": "IconTile",
         "description": "A tinted Lucide marker for empty states, settings, notifications and entities."
+      },
+      {
+        "name": "image-viewer",
+        "type": "registry:ui",
+        "title": "ImageViewer",
+        "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter."
+      },
+      {
+        "name": "image-viewer-counter",
+        "type": "registry:ui",
+        "title": "ImageViewerCounter",
+        "description": "The position of the current image (\"2 / 3\")."
+      },
+      {
+        "name": "image-viewer-trigger",
+        "type": "registry:ui",
+        "title": "ImageViewerTrigger",
+        "description": "A semantic button that opens the surrounding {@link ImageViewer}, optionally\nat a specific image (`index`)."
       },
       {
         "name": "inline-add-row",
@@ -1620,6 +1674,12 @@
         "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits."
       },
       {
+        "name": "time-field",
+        "type": "registry:ui",
+        "title": "TimeField",
+        "description": "A labelled time-of-day field with editable hour, minute and second segments."
+      },
+      {
         "name": "timeline",
         "type": "registry:ui",
         "title": "Timeline",
@@ -1700,6 +1760,118 @@
     ]
   },
   "items": {
+    "accordion": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of collapsible sections: one open at a time by default, or several with type=\"multiple\".",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "disclosure",
+        "tabs",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/accordion.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion\nimport { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/accordion",
+        "import": "import { Accordion } from \"@revido/kit\";"
+      }
+    },
+    "accordion-content": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion-content",
+      "type": "registry:ui",
+      "title": "AccordionContent",
+      "description": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "disclosure",
+        "tabs",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/accordion-content.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion-content\nimport { AccordionContent, Accordion, AccordionItem, AccordionTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/accordion-content",
+        "import": "import { AccordionContent } from \"@revido/kit\";"
+      }
+    },
+    "accordion-item": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion-item",
+      "type": "registry:ui",
+      "title": "AccordionItem",
+      "description": "One section of an {@link Accordion}, built on React Aria's Disclosure.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "disclosure",
+        "tabs",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/accordion-item.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion-item\nimport { AccordionItem, Accordion, AccordionTrigger, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/accordion-item",
+        "import": "import { AccordionItem } from \"@revido/kit\";"
+      }
+    },
+    "accordion-trigger": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion-trigger",
+      "type": "registry:ui",
+      "title": "AccordionTrigger",
+      "description": "The heading row of an {@link AccordionItem}: a real button in a level-3\nheading, labelled by its children, with the rotating chevron on the start\nside.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "disclosure",
+        "tabs",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/accordion-trigger.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion-trigger\nimport { AccordionTrigger, Accordion, AccordionItem, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/accordion-trigger",
+        "import": "import { AccordionTrigger } from \"@revido/kit\";"
+      }
+    },
     "address-fields": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "address-fields",
@@ -2235,6 +2407,35 @@
         "status": "stable",
         "docs": "/design/components/button",
         "import": "import { Button } from \"@revido/kit\";"
+      }
+    },
+    "button-group": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "ButtonGroup",
+      "description": "Arranges related Buttons in one row or column, optionally attached into a single segmented control.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "button",
+        "toolbar",
+        "segmented-control",
+        "split-button"
+      ],
+      "files": [
+        {
+          "path": "components/button-group.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/button-group\nimport { ButtonGroup, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ButtonGroup aria-label=\"Document actions\">\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button>Save</Button>\n    </ButtonGroup>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/button-group",
+        "import": "import { ButtonGroup } from \"@revido/kit\";"
       }
     },
     "calendar": {
@@ -4457,7 +4658,8 @@
       ],
       "registryDependencies": [
         "dialog",
-        "empty-state"
+        "empty-state",
+        "file-preview-dialog"
       ],
       "files": [
         {
@@ -4471,6 +4673,36 @@
         "status": "stable",
         "docs": "/design/components/file-preview",
         "import": "import { FilePreview } from \"@revido/kit\";"
+      }
+    },
+    "file-preview-dialog": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-preview-dialog",
+      "type": "registry:ui",
+      "title": "FilePreviewDialog",
+      "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "file-preview",
+        "dialog",
+        "empty-state",
+        "notice",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "components/file-preview-dialog.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-preview-dialog\nimport { FilePreviewDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/file-preview-dialog",
+        "import": "import { FilePreviewDialog } from \"@revido/kit\";"
       }
     },
     "filter-bar": {
@@ -4700,6 +4932,87 @@
         "status": "stable",
         "docs": "/design/components/icon-tile",
         "import": "import { IconTile } from \"@revido/kit\";"
+      }
+    },
+    "image-viewer": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "ImageViewer",
+      "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "file-preview",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "components/image-viewer.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/image-viewer\nimport { ImageViewer, ImageViewerTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const items = [\n      { src: \"/photos/lobby.jpg\", alt: \"The lobby\", caption: \"The lobby at dusk\" },\n      { src: \"/photos/roof.jpg\", alt: \"Roof terrace\" },\n    ];\n    \n    <ImageViewer items={items}>\n      <ImageViewerTrigger>Open gallery</ImageViewerTrigger>\n    </ImageViewer>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/image-viewer",
+        "import": "import { ImageViewer } from \"@revido/kit\";"
+      }
+    },
+    "image-viewer-counter": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "image-viewer-counter",
+      "type": "registry:ui",
+      "title": "ImageViewerCounter",
+      "description": "The position of the current image (\"2 / 3\").",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "file-preview",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "components/image-viewer-counter.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/image-viewer-counter\nimport { ImageViewerCounter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewerCounter />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/image-viewer-counter",
+        "import": "import { ImageViewerCounter } from \"@revido/kit\";"
+      }
+    },
+    "image-viewer-trigger": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "image-viewer-trigger",
+      "type": "registry:ui",
+      "title": "ImageViewerTrigger",
+      "description": "A semantic button that opens the surrounding {@link ImageViewer}, optionally\nat a specific image (`index`).",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "file-preview",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "components/image-viewer-trigger.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/image-viewer-trigger\nimport { ImageViewerTrigger, ImageViewer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const items = [\n      { src: \"/photos/lobby.jpg\", alt: \"The lobby\", caption: \"The lobby at dusk\" },\n      { src: \"/photos/roof.jpg\", alt: \"Roof terrace\" },\n    ];\n    \n    <ImageViewer items={items}>\n      <ImageViewerTrigger>Open gallery</ImageViewerTrigger>\n    </ImageViewer>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/image-viewer-trigger",
+        "import": "import { ImageViewerTrigger } from \"@revido/kit\";"
       }
     },
     "inline-add-row": {
@@ -9340,6 +9653,33 @@
         "status": "beta",
         "docs": "/design/components/tier-stepper",
         "import": "import { TierStepper } from \"@revido/kit\";"
+      }
+    },
+    "time-field": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "TimeField",
+      "description": "A labelled time-of-day field with editable hour, minute and second segments.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "date-picker",
+        "number-field"
+      ],
+      "files": [
+        {
+          "path": "components/time-field.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/time-field\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/time-field",
+        "import": "import { TimeField } from \"@revido/kit\";"
       }
     },
     "timeline": {

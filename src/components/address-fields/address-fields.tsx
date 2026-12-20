@@ -125,6 +125,44 @@ export interface AddressFieldsProps {
   variant?: ControlVariant;
 }
 
+/** The names of countries in one language, or `null` where the runtime has none. */
+function regionNames(locale: string): Intl.DisplayNames | null {
+  try {
+    return new Intl.DisplayNames([locale], { type: "region" });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Short and common names that people type for a country, in English and Dutch, beyond its code and
+ * its English name: "USA", "VS" and "Amerika" find the United States, "UK" the United Kingdom.
+ */
+const COUNTRY_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  US: ["USA", "U.S.A.", "U.S.", "United States of America", "America", "VS", "Verenigde Staten van Amerika", "Amerika"],
+  GB: ["UK", "U.K.", "Great Britain", "Britain", "England", "Scotland", "Wales", "Groot-Brittannië", "Engeland", "Schotland", "Verenigd Koninkrijk"],
+  NL: ["Holland", "The Netherlands", "Nederland"],
+  AE: ["UAE", "VAE", "Emirates", "Emiraten"],
+  CZ: ["Czech Republic", "Tsjechische Republiek"],
+  KR: ["Korea", "Zuid-Korea"],
+  KP: ["Noord-Korea"],
+  RU: ["Rusland"],
+  CN: ["China"],
+  DE: ["Duitsland", "Deutschland"],
+  BE: ["België", "Belgique", "Belgien"],
+  FR: ["Frankrijk"],
+  CH: ["Zwitserland", "Schweiz", "Suisse"],
+  AT: ["Oostenrijk", "Österreich"],
+  ES: ["Spanje", "España"],
+  IT: ["Italië", "Italia"],
+};
+
+/** The words a country option is found by: its code, its English name and its aliases. */
+function countryKeywords(code: string, english: Intl.DisplayNames | null): string[] {
+  const name = english?.of(code);
+  return [code, ...(name && name !== code ? [name] : []), ...(COUNTRY_ALIASES[code] ?? [])];
+}
+
 const SPAN = { 1: "min-w-0 @md:flex-1", 2: "min-w-0 @md:flex-2", 3: "min-w-0 @md:flex-3" } as const;
 
 /**
@@ -227,29 +265,31 @@ export function AddressFields({
   const messageFor = (field: AddressFieldsField, label: string, example?: string): string | undefined => {
     const external = errors?.[field];
     if (external) return external;
-    if (touched !== "all" && !touched.has(field)) return undefined;
     const issue = issues.find((entry) => entry.field === field);
     if (!issue) return undefined;
+    // A state that its ZIP code is not in shows once either of the two was left.
+    const seen = (name: AddressFieldsField) => touched === "all" || touched.has(name);
+    if (!seen(field) && !(issue.reason === "mismatch" && seen("postalCode"))) return undefined;
     const validation: AddressFieldsValidation = { ...issue, label, ...(example ? { example } : {}) };
     if (errorMessage) return errorMessage(validation);
     if (issue.reason === "required") return t("{label} is required.", { label });
     if (issue.reason === "tooLong") return t("Use at most {maxLength} characters.", { maxLength: issue.maxLength ?? 0 });
+    if (issue.reason === "mismatch") {
+      const postcode = (value.postalCode ?? "").trim();
+      return issue.expected ? t("{postcode} is in {state}.", { postcode, state: issue.expected }) : t("This state doesn't match the postal code.");
+    }
     return field === "postalCode" && example ? t("Use a format like {example}.", { example }) : t("Choose an option from the list.");
   };
 
-  const countryNames = useMemo(() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  }, [locale]);
+  const countryNames = useMemo(() => regionNames(locale), [locale]);
+  // People type a country in English or by a common short name whatever the form's language.
+  const englishNames = useMemo(() => regionNames("en"), []);
   const countryItems = useMemo(() => {
     const listed = (countries ?? getAddressCountries()).map((code) => code.toUpperCase()).filter(isAddressCountry);
     const option = (code: string): Option => ({
       id: code,
       label: countryNames?.of(code) ?? code,
-      keywords: [code],
+      keywords: countryKeywords(code, englishNames),
       leading: { kind: "flag", country: code },
     });
     const preferred = (preferredCountries ?? []).map((code) => code.toUpperCase()).filter((code, index, list) => listed.includes(code) && list.indexOf(code) === index);
@@ -259,7 +299,7 @@ export function AddressFields({
     if (!preferred.length) return rest;
     const sections: OptionSection[] = [{ id: "preferred", options: preferred.map(option) }, { id: "all", options: rest }];
     return sections;
-  }, [countries, countryNames, locale, preferredCountries]);
+  }, [countries, countryNames, englishNames, locale, preferredCountries]);
 
   const autoComplete = (token: string | undefined) => (token ? [autoCompleteSection, token].filter(Boolean).join(" ") : undefined);
   const fieldName = (field: AddressFieldsField) => (name ? `${name}.${field}` : undefined);

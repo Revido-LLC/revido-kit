@@ -18,6 +18,7 @@ import { ChatThread } from "../components/chat/chat-thread";
 import { DataGrid } from "../components/data-grid/data-grid";
 import { FileDropZone } from "../components/file-drop-zone/file-drop-zone";
 import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/accordion/accordion";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
 import { AnnouncementBadge } from "../components/announcement-badge/announcement-badge";
 import { AttachmentChip } from "../components/attachment/attachment-chip";
@@ -35,6 +36,9 @@ import { StackedBarChart } from "../components/stacked-bar-chart/stacked-bar-cha
 import { Breadcrumbs } from "../components/breadcrumbs/breadcrumbs";
 import { Breakdown } from "../components/breakdown/breakdown";
 import { Button } from "../components/button/button";
+import { ButtonGroup } from "../components/button-group/button-group";
+import { ImageViewer, ImageViewerCounter, ImageViewerTrigger } from "../components/image-viewer/image-viewer";
+import { TimeField } from "../components/time-field/time-field";
 import { HoldToConfirmButton } from "../components/button/hold-to-confirm-button";
 import { Calendar, RangeCalendar } from "../components/calendar/calendar";
 import { Callout } from "../components/callout/callout";
@@ -55,6 +59,7 @@ import { EditableTitle } from "../components/editable-title/editable-title";
 import { CountChip } from "../components/count-chip/count-chip";
 import { EmptyState } from "../components/empty-state/empty-state";
 import { FilePreview } from "../components/file-preview/file-preview";
+import { FilePreviewDialog } from "../components/file-preview/file-preview-dialog";
 import { FieldDescription, FieldError, FieldLabel } from "../components/field/field";
 import { FilterBar, FilterButton, FilterChips } from "../components/filter-bar/filter-bar";
 import { IconTile } from "../components/icon/icon-tile";
@@ -159,8 +164,9 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
   AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
-  Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
+  Badge, BarChart, Breadcrumbs, Breakdown, Button, ButtonGroup, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
   CheckboxIndicator, Checklist, ChecklistProgress, CollapsibleCard, ColorPicker, ComboBox,
@@ -168,10 +174,10 @@ export const componentMap: ComponentMap = Object.freeze({
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
   DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-  DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview,
+  DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview, FilePreviewDialog,
   EmptyState, FieldDescription,
   FieldError, FieldLabel, FilterBar, FilterButton, FilterChips,
-  HoldToConfirmButton, Icon, IconTile, InlineAddRow, InlineStatus, Input, KanbanBoard,
+  HoldToConfirmButton, Icon, IconTile, ImageViewer, ImageViewerCounter, ImageViewerTrigger, InlineAddRow, InlineStatus, Input, KanbanBoard,
   KanbanCard, KanbanCardFooter, KanbanCardHeader, KanbanCardMenuButton, KanbanCardTag,
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
@@ -192,7 +198,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
-  TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
+  TabList, TabPanel, Tabs, TextField, Textarea, TierStepper, TimeField,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,

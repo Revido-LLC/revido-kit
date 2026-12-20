@@ -1,0 +1,92 @@
+# AGENTS.md
+
+Guidance for coding agents in `@revido/kit`, the Revido design system: React Aria
+components, Tailwind CSS v4 tokens and themes, plus the agent, compose and editor
+surfaces. Read `.ds-context.md` for the enforced design rules and `site/AGENTS.md`
+before touching the docs site.
+
+- **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
+
+## Repo layout
+
+| Path | What lives there |
+|---|---|
+| `src/components/` | One folder per component: `<name>.tsx`, `<name>.examples.tsx`, `<name>.test.tsx`, `index.ts` |
+| `src/tokens/` | Theme input, scales and contrast checks; `definitions.ts` is the token source |
+| `src/agent/` | Agent actions, command validation, target adapters (`@revido/kit/agent`) |
+| `src/compose/` | `PageSpec` types, validator, renderer, adapters (`@revido/kit/compose`) |
+| `src/manifest/` | Prop policy, readiness rules and manifest schema code |
+| `src/generated/` | Build output: docs, manifest, tokens, examples, `llms.txt` |
+| `scripts/` | Build, docs, package and smoke entry points |
+| `skills/` | Consumer AI skills shipped with the package |
+| `site/` | The kit.revido.co Next.js site (has its own `AGENTS.md`) |
+
+Other roots: `eslint/` (the `revido-kit` ESLint plugin), `e2e/` (Playwright),
+`evals/` (Kit evals), `fonts/`, `docs/` and `playground/`.
+
+## Hard rule: never hand-edit generated files
+
+`src/generated/*` is written by `pnpm build` (tokens, then docs). Change the
+source instead - `src/tokens/definitions.ts`, component examples, manifest
+types - and regenerate. A hand edit is overwritten on the next build and fails
+the guard tests.
+
+## Core commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm build` | Regenerate tokens and docs into `src/generated/` |
+| `pnpm build:docs` | Regenerate docs, manifest and `llms.txt` only |
+| `pnpm typecheck` | `tsc --noEmit` for src and the build config |
+| `pnpm test` | Vitest: component, token, boundary and guard tests |
+| `pnpm build:package` | Build `dist/` for publishing |
+| `pnpm smoke` | Pack, install in fresh Next.js and Vite apps, browser-check (~3 min) |
+| `pnpm eval` | Run the Kit evals |
+
+## Package subpaths
+
+| Import | Use for |
+|---|---|
+| `@revido/kit` | UI components, providers, `Icon`, `Toaster`/`toast` |
+| `@revido/kit/tokens` | `createTheme`, `revidoTheme`, token renderers |
+| `@revido/kit/manifest` | `manifest`, `getComponent`, manifest types |
+| `@revido/kit/agent` | `AgentBridge`, `defineAgentActions`, `useAgentTarget`, validation |
+| `@revido/kit/compose` | `PageSpec` validation, `KitRenderer`, `composePage` |
+| `@revido/kit/editor` | Optional rich-text editor (peer dependencies) |
+| `@revido/kit/next` | Next.js client adapter (`NextKitProvider`) |
+| `@revido/kit/next/font` | Server-only `revidoFont` |
+| `@revido/kit/eslint` | `kitEslint()` config and restyle rules |
+
+## Checklist: adding a Kit component
+
+1. Create `src/components/<name>/` with `<name>.tsx`, `<name>.examples.tsx`,
+   `<name>.test.tsx` and `index.ts` (exports this folder only).
+2. Base interactive parts on React Aria; style with Kit tokens only (no palette
+   colours, hex, arbitrary px or `dark:` variants). Follow `CONTRIBUTING.md`.
+3. Register the folder once in `src/components/index.ts`
+   (`export * from "./<name>";`).
+4. Run `pnpm build` so docs, the manifest and `llms.txt` include it.
+5. Run `pnpm test` and `pnpm typecheck`; keep the guard tests green
+   (`spacing`, `size`, `position`, `layers`, `logical-direction`,
+   `consistency-guard`, `examples-restyle`).
+
+## Checklist: adding an agent target
+
+1. Declare portable actions with `defineAgentActions("<Component>", { ... })`;
+   every action needs a constrained JSON schema, `kind`, `risk`, `reversible`
+   and `describe`.
+2. Register the mounted identity with
+   `useAgentTarget("<Component>", instanceId, { target, version, actions })`.
+3. Verify readiness in `src/generated/agent-readiness.md` (regenerate with
+   `pnpm build:docs`): `agent-actionable` requires the declared action, target
+   adapter, documented props and examples, keyboard guidance and a valid
+   candidate tree.
+4. Run `pnpm test` (includes `src/manifest/readiness.test.ts`) and document the
+   action in the component's examples.
+
+## More context
+
+- `.ds-context.md` - design rules and the guard test that enforces each one.
+- `site/AGENTS.md` - Next.js and docs-site rules.
+- `CONTRIBUTING.md` - the full component contract.
+- `skills/revido-kit/SKILL.md` - how consumer agents use the Kit.

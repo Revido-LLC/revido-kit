@@ -8,3 +8,19 @@ export function optionMatches(
 ): boolean {
   return match(option.label, query) || Boolean(option.meta && match(option.meta, query)) || (option.keywords ?? []).some((keyword) => match(keyword, query));
 }
+
+/**
+ * How well an option that matches fits the text: 0 when its label or a keyword is the text, 1 when
+ * one starts with it, 2 otherwise. A list shows the lowest first.
+ */
+export function optionRank(
+  option: Pick<Option, "label" | "keywords">,
+  query: string,
+  startsWith: (text: string, query: string) => boolean,
+): 0 | 1 | 2 {
+  const wanted = query.trim();
+  if (!wanted) return 2;
+  const texts = [option.label, ...(option.keywords ?? [])];
+  if (texts.some((text) => startsWith(text, wanted) && startsWith(wanted, text))) return 0;
+  return texts.some((text) => startsWith(text, wanted)) ? 1 : 2;
+}

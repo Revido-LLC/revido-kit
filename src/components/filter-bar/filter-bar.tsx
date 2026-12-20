@@ -196,7 +196,7 @@ function OptionList({
                 tone={option.tone}
                 selectionMode={multiple ? "multiple" : "single"}
                 isSelected={isSelected}
-                trailing={option.count !== undefined ? <span className="self-end text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
+                trailing={option.count !== undefined ? <span className="text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
               >
                 {option.label}
               </CommandItem>
@@ -322,7 +322,7 @@ function FieldPicker({
                     className={cn(field.id === activeId && "bg-background-hover")}
                   >
                     <span className="flex w-full min-w-0 items-center gap-2">
-                      <span className="truncate" title={field.label}>{field.label}</span>
+                      <span className="min-w-0 flex-1 truncate" title={field.label}>{field.label}</span>
                       {isFieldActive(field, clause) ? (
                         <span className="rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
                           {clause.values.length}
@@ -330,7 +330,7 @@ function FieldPicker({
                       ) : null}
                       <ChevronRight
                         aria-hidden
-                        className={cn("size-(--size-step-3-5) shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "self-end")}
+                        className="size-(--size-step-3-5) shrink-0 text-foreground-tertiary"
                       />
                     </span>
                   </CommandItem>
@@ -407,15 +407,17 @@ function FieldPicker({
         data-slot="filter-picker-footer"
         className="flex h-(--size-step-10) shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
       >
-        <Button variant="ghost" size="xs" disabled={isDisabled || activeCount === 0} onPress={() => onChange({})}>
+        <Button variant="ghost" size="xs" className="shrink-0" disabled={isDisabled || activeCount === 0} onPress={() => onChange({})}>
           {t("Clear all filters")}{activeCount > 0 ? ` (${activeCount})` : ""}
         </Button>
         {active && isFieldActive(active, value[active.id]) ? (
           <>
-            <span className="self-end tabular-nums">
-              {t("{count} selected in {label}", { count: value[active.id]!.values.length, label: active.label })}
+            <span className="flex min-w-0 flex-1 justify-end max-sm:hidden">
+              <span className="min-w-0 truncate tabular-nums">
+                {t("{count} selected in {label}", { count: value[active.id]!.values.length, label: active.label })}
+              </span>
             </span>
-            <Button variant="ghost" size="xs" disabled={isDisabled} onPress={() => clear(active)}>
+            <Button variant="ghost" size="xs" className="shrink-0" disabled={isDisabled} onPress={() => clear(active)}>
               {t("Clear")}
             </Button>
           </>

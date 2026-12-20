@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-viewer-counter",
+  "type": "registry:ui",
+  "title": "ImageViewerCounter",
+  "description": "The position of the current image (\"2 / 3\").",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "file-preview",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/image-viewer-counter.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/image-viewer-counter\nimport { ImageViewerCounter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewerCounter />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "beta",
+    "docs": "/design/components/image-viewer-counter",
+    "import": "import { ImageViewerCounter } from \"@revido/kit\";"
+  }
+}

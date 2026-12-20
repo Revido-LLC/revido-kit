@@ -75,4 +75,31 @@ describe("Link", () => {
     expect(link).toHaveAttribute("data-variant", "subtle");
     expect(link.className).toContain("text-foreground-secondary");
   });
+
+  it("exposes a swift color transition and distinct hover/pressed/disabled states", () => {
+    render(<Link href="/dash">Dashboard</Link>);
+    const classes = screen.getByRole("link", { name: "Dashboard" }).className.split(" ");
+    expect(classes).toContain("hover:text-primary-text-hover");
+    expect(classes).toContain("pressed:opacity-70");
+    expect(classes).toContain("active:opacity-70");
+    expect(classes).toContain("disabled:pointer-events-none");
+    expect(classes).toContain("duration-(--duration-fast)");
+    expect(classes).toContain("ease-standard");
+  });
+
+  it.each([
+    ["label", ["text-xs", "font-medium", "leading-none"]],
+    ["xs", ["text-xs", "leading-4"]],
+    ["md", ["text-sm", "leading-5"]],
+  ] as const)("applies the %s size scale", (size, expected) => {
+    render(<Link href="/dash" size={size}>Dashboard</Link>);
+    const link = screen.getByRole("link", { name: "Dashboard" });
+    expect(link).toHaveAttribute("data-size", size);
+    expect(link.className.split(" ")).toEqual(expect.arrayContaining([...expected]));
+  });
+
+  it("defaults to inheriting the surrounding type scale", () => {
+    render(<Link href="/dash">Dashboard</Link>);
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute("data-size", "inherit");
+  });
 });

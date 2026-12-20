@@ -16,6 +16,11 @@ function ColorPickerDemo({ presets }: { presets?: string[] }) {
   );
 }
 
+function LiteralAnatomy() {
+  const [value, setValue] = useState("hsl(210, 50%, 50%)");
+  return <ColorPicker aria-label="Custom color" value={value} onChange={setValue} />;
+}
+
 export const { meta, examples } = defineExamples(
   {
     component: "ColorPicker",
@@ -45,6 +50,6 @@ export const { meta, examples } = defineExamples(
       code: `<ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ColorPicker aria-label="Custom color" value="hsl(210, 50%, 50%)" onChange={() => {}} />), code: "<ColorPicker aria-label=\"Custom color\" value=\"hsl(210, 50%, 50%)\" />" },
+    { name: "Literal anatomy", description: "One controlled picker; the swatch and hex follow every choice.", render: () => <LiteralAnatomy />, code: `<ColorPicker aria-label="Custom color" value={color} onChange={setColor} />` },
   ],
 );

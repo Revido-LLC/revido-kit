@@ -28,7 +28,7 @@ describe("Link", () => {
     expect(classes).toContain("hover:bg-size-[100%_1px]");
     expect(classes).toContain("pressed:bg-size-[100%_1px]");
     expect(classes).toContain("pressed:opacity-70");
-    expect(classes).toContain("transition-[color,opacity,background-size]");
+    expect(classes).toContain("transition-[color,background-color,opacity,background-size,box-shadow]");
     expect(classes).toContain("motion-reduce:transition-none");
     // No instant text-decoration underline.
     expect(classes).not.toContain("hover:underline");

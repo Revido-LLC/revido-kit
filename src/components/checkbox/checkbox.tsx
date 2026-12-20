@@ -22,7 +22,7 @@ import {
   type FieldChromeProps,
 } from "../field/field";
 
-/** Classes for the 18px box, computed from React Aria's render state. */
+/** Classes for the 16px box, computed from React Aria's render state. */
 export function checkboxBoxClassName({
   isSelected,
   isIndeterminate,
@@ -37,7 +37,7 @@ export function checkboxBoxClassName({
   const pressed = active && isPressed;
   const hovered = active && isHovered && !isPressed;
   return cn(
-    "inline-flex size-(--size-step-4-5) shrink-0 items-center justify-center rounded-control border",
+    "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-control border",
     "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
     filled
       ? cn("border-primary bg-primary text-primary-foreground shadow-none", pressed && "bg-primary-hover brightness-90")
@@ -48,11 +48,15 @@ export function checkboxBoxClassName({
           isInvalid
             ? cn("border-destructive shadow-none", pressed ? "bg-background-active" : hovered ? "bg-background-hover" : undefined)
             : cn(
-                "border-foreground-tertiary",
-                pressed ? "border-primary bg-background-active" : hovered ? "border-primary/70 bg-background-hover" : undefined,
+                "border-input",
+                pressed
+                  ? "border-primary/75 bg-background-active shadow-control-active"
+                  : hovered
+                    ? "border-primary/45 bg-background-hover shadow-control-hover"
+                    : undefined,
               ),
         ),
-    isFocusVisible && (isInvalid && !filled ? "ring-3 ring-destructive/25" : "ring-3 ring-ring/35"),
+    isFocusVisible && (isInvalid && !filled ? "ring-2 ring-destructive/25" : "border-ring ring-2 ring-ring/28"),
     isDisabled && "opacity-50 shadow-none",
   );
 }

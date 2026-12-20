@@ -141,8 +141,8 @@ describe("checkboxBoxClassName", () => {
   it("uses a destructive ring for an invalid focused box and shortens motion", () => {
     const invalid = checkboxBoxClassName({ ...base, isInvalid: true, isFocusVisible: true });
     expect(invalid).toContain("ring-destructive/25");
-    expect(invalid).not.toContain("ring-ring/35");
-    expect(checkboxBoxClassName({ ...base, isFocusVisible: true })).toContain("ring-ring/35");
+    expect(invalid).not.toContain("ring-ring/28");
+    expect(checkboxBoxClassName({ ...base, isFocusVisible: true })).toContain("ring-ring/28");
     const hovered = checkboxBoxClassName({ ...base, isHovered: true });
     expect(hovered).toContain("duration-(--duration-fast)");
     expect(hovered).toContain("motion-reduce:transition-none");

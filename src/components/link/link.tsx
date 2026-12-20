@@ -8,8 +8,10 @@ import { cn } from "../../lib/cn";
 import { actionIconColor } from "../../lib/control-styles";
 
 const VARIANTS = {
-  default: "text-primary-text hover:text-primary-text-hover",
-  subtle: "text-foreground-secondary hover:text-foreground",
+  default:
+    "text-primary-text hover:text-primary-text-hover [&:hover:not([data-disabled])]:text-primary-text-hover pressed:text-primary-text-hover pressed:opacity-80 active:text-primary-text-hover active:opacity-80",
+  subtle:
+    "text-foreground-secondary hover:text-foreground [&:hover:not([data-disabled])]:text-foreground pressed:text-foreground pressed:opacity-75 active:text-foreground active:opacity-75",
 } as const;
 
 // Type scale for inline links. `inherit` keeps the surrounding text; `label`
@@ -79,7 +81,7 @@ export function Link({ variant = "default", size = "inherit", underline = true, 
       data-size={size}
       className={cn(
         "cursor-pointer rounded-sm outline-none",
-        "focus-visible:ring-3 focus-visible:ring-ring/35",
+        "focus-visible:ring-3 focus-visible:ring-ring/28 [&:focus-visible]:ring-3 [&:focus-visible]:ring-ring/28",
         // An <a> has no native disabled attribute, so React Aria's `isDisabled`
         // arrives as data-disabled; keep both selectors so either state is inert.
         "disabled:pointer-events-none disabled:cursor-default disabled:opacity-50",
@@ -88,7 +90,7 @@ export function Link({ variant = "default", size = "inherit", underline = true, 
         SIZES[size],
         actionIconColor,
         underline && UNDERLINE,
-        underline ? "transition-[color,opacity,background-size]" : "transition-[color,opacity]",
+        underline ? "transition-[color,background-color,opacity,background-size,box-shadow]" : "transition-[color,background-color,opacity,box-shadow]",
         "duration-(--duration-fast) ease-standard pressed:opacity-70 active:opacity-70 motion-reduce:transition-none",
         className,
       )}

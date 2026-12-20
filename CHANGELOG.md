@@ -1,5 +1,15 @@
 # @revido/kit
 
+## 0.31.0
+
+### Minor Changes
+
+- Add app/SaaS-first components, utilities, theming, docs, and tooling inspired by gluestack-ui:
+
+  - **Components & overlays:** `Accordion` (`AccordionItem`, `AccordionTrigger`, `AccordionContent`), `ButtonGroup`, `ImageViewer` lightbox (`ImageViewerTrigger`, `ImageViewerCounter`) with `aria-modal` and arrow/Escape navigation, standalone `TimeField`, and optional `initialFocusRef`/`finalFocusRef` on `Dialog` and `Sheet` (StrictMode-safe).
+  - **Utils, hooks & tokens:** `createKitContext`, `createStyleContext`, `ariaAttr`, `stableHash`, `useControllableState`, `useDisclosure`, `useDebouncedState`, `cvaMerged` (wired into `buttonVariants`), relative `--radius-sm/md/lg` scaling, and server-safe `ThemeScript`/`getColorModeScript` via `@revido/kit/next/theme-script`.
+  - **Agent DX, docs & tooling:** Root `AGENTS.md`/`CLAUDE.md`, skill symlinks, `references/{compose,agent-actions,theming}.md`, emitted `llms-full.txt` and `search-index.json`, `previewPolicy` metadata, component scaffolder (`scripts/create-component.ts`), unified dev/sync runner (`scripts/dev.ts`), `src/lib/ast-patch.ts`, and zero-dependency `src/cli/`.
+
 ## 0.30.1
 
 ### Patch Changes

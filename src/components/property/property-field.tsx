@@ -87,11 +87,11 @@ export function PropertyField({ label, icon, children, span = 1, layout = "row",
 
   return (
     <div data-slot="property-field" data-layout={layout} data-rail={inRail || undefined} data-empty={isEmpty || undefined} style={inRail && !inGrid && layout === "row" ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("min-w-0 gap-1.5", layout === "row" ? cn("items-start gap-2", inRail ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "flex flex-col", span === 2 && !inRail && "col-span-2")}>
-      <label htmlFor={controlId} title={label} className={cn("flex min-w-0 shrink-0 items-center gap-1 text-xs leading-4 text-foreground-tertiary", layout === "row" && cn("h-control-height-sm", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)"))}>
+      <label htmlFor={controlId} title={label} className={cn("flex min-w-0 shrink-0 items-center gap-1 text-xs font-medium leading-4 text-foreground-tertiary", layout === "row" && cn("h-control-height-sm", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)"))}>
         {icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)">{icon}</span> : null}
-        <span className="truncate">{label}</span>{labelAdornment ? <> <span className="flex shrink-0 items-center">{labelAdornment}</span></> : null}
+        <span className="truncate">{label}</span>{labelAdornment ? <> <span className="flex shrink-0 items-center font-normal text-foreground-quaternary">{labelAdornment}</span></> : null}
       </label>
-      <PropertyControlContext.Provider value={controlId}><div ref={valueRef} data-slot="property-control" data-empty={isEmpty || undefined} className={cn("flex min-w-0 flex-1 items-start justify-start", inRail && cn("flex-wrap gap-1", railValueSlot, "[&>*]:max-w-full [&_[data-slot=combobox]]:min-w-0 [&_[data-slot=combobox]]:w-full"))}>{children}</div></PropertyControlContext.Provider>
+      <PropertyControlContext.Provider value={controlId}><div ref={valueRef} data-slot="property-control" data-empty={isEmpty || undefined} className={cn("flex min-w-0 flex-1 items-start justify-start text-body text-foreground data-[empty]:text-foreground-quaternary", inRail && cn("flex-wrap gap-1", railValueSlot, "[&>*]:max-w-full [&_[data-slot=combobox]]:min-w-0 [&_[data-slot=combobox]]:w-full"))}>{children}</div></PropertyControlContext.Provider>
     </div>
   );
 }

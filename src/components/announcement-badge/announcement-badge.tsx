@@ -5,6 +5,7 @@ import type { HTMLAttributes, ReactElement, Ref } from "react";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { isSafeHref } from "../../lib/safe-href";
+import { interactiveChip, interactiveMotion } from "../../lib/surface-styles";
 import { Badge, type BadgeStatusTone } from "../badge/badge";
 import { Icon } from "../icon/icon";
 import type { IconName } from "../icon/icon-registry";
@@ -64,30 +65,35 @@ export function AnnouncementBadge({
   const safeHref = isSafeHref(href) ? href : undefined;
 
   const classes = cn(
-    "inline-flex min-w-0 max-w-full items-center gap-2 rounded-pill border py-1 ps-1 pe-2.5 text-xs font-medium",
-    "transition-[background-color,border-color,color] duration-(--duration-fast) ease-standard",
+    "inline-flex min-w-0 max-w-full items-center rounded-pill border py-1 ps-1 pe-2.5 text-xs font-medium",
+    safeHref ? interactiveChip : interactiveMotion,
+    "gap-2 rounded-pill",
     variant === "surface"
-      ? ["border-border bg-background-raised text-foreground", safeHref && "hover:bg-background-hover hover:border-border-strong"]
-      : ["border-transparent", SOFT_SURFACE[tone], safeHref && SOFT_LINK_HOVER[tone]],
-    safeHref && "cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+      ? "border-border bg-background-raised text-foreground"
+      : cn("border-transparent", SOFT_SURFACE[tone], safeHref && SOFT_LINK_HOVER[tone]),
     className,
   );
+
+  // One leading glyph, inside the lead pill: the announcement reads as a single chip
+  // instead of an icon floating between the badge and the title.
+  const leadIcon = icon ? <Icon name={icon} size="xs" tone="inherit" className="shrink-0" /> : null;
 
   const inner = (
     <>
       {variant === "surface" ? (
-        <Badge size="sm" tone={tone} variant="soft">
+        <Badge size="sm" tone={tone} variant="soft" className="gap-1">
+          {leadIcon}
           {lead}
         </Badge>
       ) : (
         <span
           data-slot="announcement-badge-lead"
-          className="inline-flex h-(--size-step-5) shrink-0 items-center rounded-pill bg-background-raised px-2 text-2xs font-medium text-foreground"
+          className="inline-flex h-(--size-step-5) shrink-0 items-center gap-1 rounded-pill bg-background-raised px-2 text-2xs font-medium text-foreground"
         >
+          {leadIcon}
           {lead}
         </span>
       )}
-      {icon ? <Icon name={icon} size="xs" tone={variant === "surface" ? "tertiary" : undefined} className="shrink-0" /> : null}
       <span data-slot="announcement-badge-title" className="min-w-0 truncate">
         {title}
       </span>

@@ -37,6 +37,13 @@ export const { meta, examples } = defineExamples(
       renderCell={(state) => <ToggleDemo selected={state === "On"} />} />, code: toggleCode(false, false, true, "Only finance can change billing") },
     { name: "Text only",
     description: "Shows text only with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.", render: () => <ToggleDemo withIcon={false} />, code: toggleCode(false, false, false, "") },
+    { name: "Uncontrolled default pressed",
+    description: "Omitting isSelected lets the chip own its pressed state; the same switch visuals flip between off and on when clicked.", render: () => <div className="flex items-center gap-2"><PropertyToggle label="Billable" defaultPressed icon={<Icon as={Receipt} tone="tertiary" />} /><PropertyToggle label="Archived" /></div>, code: `"use client";
+import { Receipt } from "lucide-react";
+${RAIL_IMPORT}
+export default function Example() {
+  return <PropertyToggle label="Billable" defaultPressed icon={<Icon as={Receipt} tone="tertiary" />} />;
+}` },
     { name: "Disabled with reason",
     description: "Shows disabled with reason with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.", render: () => <ToggleDemo selected disabled />, code: toggleCode(true, true, true, "Only finance can change billing") },
     { name: "Labelled property rail",

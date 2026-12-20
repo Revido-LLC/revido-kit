@@ -4,7 +4,7 @@
 .component-header .component-header-title{align-items:flex-start}
 .component-header-title h1{margin:0;font:720 clamp(29px,4.5vw,52px)/1.03 var(--site-display-font);letter-spacing:-.045em;overflow-wrap:anywhere}
 .component-header p{margin:0;max-width:70ch;color:var(--site-muted);font-size:15px;line-height:1.6}
-.component-header-nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px}
+.component-header-nav{display:flex;flex-wrap:wrap;gap:8px}
 .example-blocks{display:flex;flex-direction:column;gap:28px}
 .example-blocks>h2{margin:0;font:680 24px/1.12 var(--site-display-font);letter-spacing:-.03em}
 .example-block{display:flex;flex-direction:column;gap:12px}

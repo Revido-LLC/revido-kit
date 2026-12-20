@@ -139,7 +139,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
         <TagList items={selected} className="flex flex-wrap gap-1">
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
-            className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35")}>
+            className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35", locked && "opacity-60")}>
             <span>{item.label}</span>
             {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={controlAffordanceVariants({ size, shape })}><X aria-hidden /></AriaButton> : null}
           </Tag>}
@@ -159,7 +159,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
-          className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none focus:bg-background-hover selected:bg-background-selected disabled:opacity-50">
+          className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus:bg-background-hover pressed:bg-background-active selected:bg-background-selected disabled:cursor-not-allowed disabled:opacity-50">
           <Text slot="label" className={badgeVariants({ tone: item.tone, size: "sm" })}>{item.label}</Text>
           {item.description || item.disabledReason ? <Text slot="description" className="text-xs text-foreground-tertiary">{[item.description, item.disabledReason].filter(Boolean).join(". ")}</Text> : null}
         </ListBoxItem>}
@@ -173,12 +173,13 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
 function LoadFailure({ message, isDisabled, onRetry }: { message: string; isDisabled: boolean; onRetry: () => void }) {
   const t = useKitMessages();
   return <div role="alert" className="flex items-center gap-2 text-xs text-destructive">{message}
-    <AriaButton slot={null} isDisabled={isDisabled} onPress={onRetry} className="rounded-pill underline outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{t("Retry")}</AriaButton>
+    <AriaButton slot={null} isDisabled={isDisabled} onPress={onRetry}
+      className="rounded-pill px-1.5 underline outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50">{t("Retry")}</AriaButton>
   </div>;
 }
 
 function CreateAction({ query, label, isDisabled, onCreate }: { query: string; label: string; isDisabled: boolean; onCreate: (query: string) => void }) {
   const state = useContext(ComboBoxStateContext);
   return <AriaButton slot={null} isDisabled={isDisabled} onPress={() => { state?.close(); onCreate(query); }}
-    className="w-full border-t border-border-subtle p-2 text-start text-body text-primary-text outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{label} “{query}”</AriaButton>;
+    className="w-full border-t border-border-subtle p-2 text-start text-body text-primary-text outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50">{label} “{query}”</AriaButton>;
 }

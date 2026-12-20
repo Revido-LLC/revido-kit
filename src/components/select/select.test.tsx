@@ -152,6 +152,27 @@ describe("Select", () => {
     expect(within(listbox).getByRole("group", { name: "Active" })).toBeInTheDocument();
     expect(within(listbox).getByRole("option", { name: "In progress" }).querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
   });
+
+  it("gives the trigger an open surface cue and keeps the invalid border while open", () => {
+    const { rerender } = render(<Select label="Status" items={STATUSES} />);
+    const trigger = screen.getByRole("button", { name: /Status/ });
+    expect(trigger).toHaveClass(
+      "group-data-[open]/select:bg-background-hover",
+      "group-data-[open]/select:border-ring",
+      "group-data-[invalid]/select:border-destructive",
+      "group-data-[invalid]/select:group-data-[open]/select:border-destructive",
+      "duration-(--duration-fast)",
+      "motion-reduce:transition-none",
+    );
+    const root = trigger.closest('[data-slot="select"]');
+    expect(root).not.toHaveAttribute("data-open");
+    open("Status");
+    expect(root).toHaveAttribute("data-open", "true");
+    rerender(<Select label="Status" items={STATUSES} isInvalid />);
+    expect(root).toHaveAttribute("data-open", "true");
+    expect(root).toHaveAttribute("data-invalid", "true");
+    expect(trigger).toHaveClass("group-data-[invalid]/select:group-data-[open]/select:border-destructive");
+  });
 });
 
 describe("Select shape", () => {

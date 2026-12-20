@@ -43,17 +43,31 @@ export function RadioCard({ ref, title, description, leading, trailing, classNam
       <RadioButton
         ref={ref}
         data-slot="radio-card"
-        className={(state) =>
-          cn(
+        className={(state) => {
+          const active = !state.isDisabled;
+          const pressed = active && state.isPressed;
+          const hovered = active && state.isHovered && !state.isPressed;
+          return cn(
             "flex cursor-pointer items-center gap-3 rounded-card border p-3 text-start text-body text-foreground",
-            "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
-            state.isSelected ? "border-primary bg-primary-subtle" : cn("border-border bg-background-raised", state.isHovered && "border-border-strong bg-background-hover"),
-            state.isFocusVisible && "ring-3 ring-ring/35",
-            state.isInvalid && !state.isSelected && "border-destructive",
+            "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+            state.isSelected
+              ? cn("border-primary bg-primary-subtle", pressed && "brightness-95")
+              : cn(
+                  "bg-background-raised",
+                  // Hover and invalid share one mutually exclusive expression so an invalid
+                  // card always keeps its destructive border, including while hovered or pressed.
+                  state.isInvalid
+                    ? cn("border-destructive", pressed ? "bg-background-active" : hovered ? "bg-background-hover" : undefined)
+                    : cn(
+                        "border-border",
+                        pressed ? "border-border-strong bg-background-active" : hovered ? "border-border-strong bg-background-hover" : undefined,
+                      ),
+                ),
+            state.isFocusVisible && (state.isInvalid && !state.isSelected ? "ring-3 ring-destructive/25" : "ring-3 ring-ring/35"),
             state.isDisabled && "cursor-not-allowed opacity-50",
             className,
-          )
-        }
+          );
+        }}
       >
         {(state) => (
           <>

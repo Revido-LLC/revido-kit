@@ -67,7 +67,7 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
       catch { setErrors([t("Could not read the dropped files. Choose the files again.")]); }
       finally { setReading(false); }
     }}
-    className={cn("flex flex-col items-center gap-2 rounded-card border border-dashed border-input bg-background-raised p-6 text-body text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/35 data-[drop-target]:border-ring data-[drop-target]:bg-primary-subtle disabled:opacity-50", className)}>
+    className={cn("flex flex-col items-center gap-2 rounded-card border border-dashed border-input bg-background-raised p-6 text-body text-foreground outline-none transition-opacity duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/35 data-[drop-target]:border-ring data-[drop-target]:bg-primary-subtle disabled:opacity-50", reading && "opacity-70", className)}>
     <span className="font-medium">{label}</span>
     {children ?? <span className="text-foreground-tertiary">{t("Drop files here or choose files")}</span>}
     <span id={`${id}-help`} className="text-xs text-foreground-tertiary">
@@ -76,7 +76,7 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
     <FileTrigger acceptedFileTypes={accept} allowsMultiple={multiple} onSelect={(files) => receive(Array.from(files ?? []))}>
       <AriaButton isDisabled={isDisabled || reading} aria-label={t("Choose files for {label}", { label })}
         aria-describedby={[props["aria-describedby"], `${id}-help`, errors.length ? `${id}-errors` : undefined].filter(Boolean).join(" ")}
-        className="h-control rounded-pill border border-input px-3 outline-none hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35 disabled:opacity-50">{t("Choose files")}</AriaButton>
+        className="h-control rounded-pill border border-input px-3 outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50">{t("Choose files")}</AriaButton>
     </FileTrigger>
     {errors.length ? <div id={`${id}-errors`} role="alert" aria-label={t("{label} errors", { label })} className="text-xs text-destructive">{errors.map((error, index) => <p key={index}>{error}</p>)}</div> : null}
   </DropZone>;

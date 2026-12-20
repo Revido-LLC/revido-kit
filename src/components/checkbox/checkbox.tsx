@@ -27,22 +27,32 @@ export function checkboxBoxClassName({
   isSelected,
   isIndeterminate,
   isHovered,
+  isPressed = false,
   isFocusVisible,
   isInvalid,
   isDisabled,
-}: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
+}: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled"> & Partial<Pick<CheckboxRenderProps, "isPressed">>) {
   const filled = isSelected || isIndeterminate;
+  const active = !isDisabled;
+  const pressed = active && isPressed;
+  const hovered = active && isHovered && !isPressed;
   return cn(
     "inline-flex size-(--size-step-4-5) shrink-0 items-center justify-center rounded-control border",
-    "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
+    "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
     filled
-      ? "border-primary bg-primary text-primary-foreground shadow-none"
+      ? cn("border-primary bg-primary text-primary-foreground shadow-none", pressed && "bg-primary-hover brightness-90")
       : cn(
-          "border-foreground-tertiary bg-background-control",
-          isHovered && "border-primary/70 bg-background-hover",
+          "bg-background-control",
+          // Hover and invalid share one mutually exclusive expression so an invalid box
+          // always keeps its destructive border, including while hovered or pressed.
+          isInvalid
+            ? cn("border-destructive shadow-none", pressed ? "bg-background-active" : hovered ? "bg-background-hover" : undefined)
+            : cn(
+                "border-foreground-tertiary",
+                pressed ? "border-primary bg-background-active" : hovered ? "border-primary/70 bg-background-hover" : undefined,
+              ),
         ),
-    isFocusVisible && "ring-3 ring-ring/35",
-    isInvalid && !filled && "border-destructive shadow-none",
+    isFocusVisible && (isInvalid && !filled ? "ring-3 ring-destructive/25" : "ring-3 ring-ring/35"),
     isDisabled && "opacity-50 shadow-none",
   );
 }

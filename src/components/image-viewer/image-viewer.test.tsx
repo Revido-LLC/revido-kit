@@ -25,13 +25,18 @@ describe("ImageViewer", () => {
     const trigger = screen.getByRole("button", { name: "Open gallery" });
     expect(trigger.tagName).toBe("BUTTON");
     expect(trigger).toHaveAttribute("type", "button");
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("moves focus inside the dialog when it opens", async () => {
     renderViewer();
-    fireEvent.click(screen.getByRole("button", { name: "Open gallery" }));
+    const trigger = screen.getByRole("button", { name: "Open gallery" });
+    fireEvent.click(trigger);
     const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
     await waitFor(() => {
       expect(document.activeElement).not.toBe(document.body);
       expect(dialog.contains(document.activeElement)).toBe(true);

@@ -159,6 +159,8 @@ export function ImageViewer({
             <ModalPortalProvider panel={portalHost}>
               <AriaDialog
                 aria-label={t("Image")}
+                // React Aria filters an `aria-modal` prop, so set it on the element (same as Sheet).
+                ref={(element) => element?.setAttribute("aria-modal", "true")}
                 data-slot="image-viewer-dialog"
                 className="flex max-h-full w-full min-w-0 flex-col gap-3 overflow-hidden rounded-dialog border border-border bg-background-dialog p-3 text-popover-foreground shadow-dialog outline-none"
               >
@@ -225,6 +227,8 @@ export function ImageViewerTrigger({ index = 0, className, onClick, children, ..
   return (
     <button
       type="button"
+      aria-haspopup="dialog"
+      aria-expanded={viewer.isOpen}
       data-slot="image-viewer-trigger"
       className={cn(
         "cursor-pointer rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35",

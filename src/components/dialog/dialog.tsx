@@ -82,19 +82,24 @@ export function FocusTargets({ initialFocusRef, finalFocusRef }: FocusTargetsPro
   useLayoutEffect(() => {
     latest.current = { initialFocusRef, finalFocusRef };
   });
+  // Guard against React StrictMode's dev-only mount -> cleanup -> remount replay
+  // so finalFocusRef only runs on a real unmount.
+  const mountedRef = useRef(false);
   useEffect(() => {
+    mountedRef.current = true;
     const frame = requestAnimationFrame(() => {
       const target = latest.current.initialFocusRef?.current;
       if (target?.isConnected) target.focus();
     });
     return () => {
+      mountedRef.current = false;
       cancelAnimationFrame(frame);
       const target = latest.current.finalFocusRef?.current;
       // React Aria restores focus in a requestAnimationFrame during unmount; a
       // microtask lands first, so the requested target wins even when the
       // trigger that opened the surface has already unmounted.
       queueMicrotask(() => {
-        if (target?.isConnected) target.focus();
+        if (!mountedRef.current && target?.isConnected) target.focus();
       });
     };
   }, []);

@@ -4,6 +4,7 @@ import { useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from 
 import { mergeProps, useFocusable, usePress } from "react-aria";
 import { cn } from "../../lib/cn";
 import { railValueInset, railValueSlot } from "../../lib/rail-value";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { Tooltip } from "../tooltip/tooltip";
 
 /** One compact metric; pass a ghost control as value for an editable metric. In rows layout every value starts at the rail inset: the cell insets text and any node, except a direct text Button, which carries the inset itself. */
@@ -76,6 +77,7 @@ function StatTileSurface({ label, value, unit, isOpen, onToggle, layout }: StatG
       // position-exception: divider lines overlay group cells
       "before:pointer-events-none before:absolute before:inset-x-2 before:bottom-0 before:h-px before:bg-border-subtle",
       layout,
+      interactiveMotion,
       "hover:bg-background-hover active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", isOpen && "bg-background-selected hover:bg-background-selected")}>
     <dt className="order-last min-w-0 text-balance text-2xs leading-4 text-foreground-tertiary">{label}</dt>
     <dd className="min-w-0 whitespace-nowrap text-sm leading-5 font-medium tabular-nums text-foreground">{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-2xs font-normal text-foreground-tertiary">{unit}</span></> : null}</dd>

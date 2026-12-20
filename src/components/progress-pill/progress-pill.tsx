@@ -6,6 +6,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { useFocusRing } from "react-aria";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { Tooltip } from "../tooltip/tooltip";
 
 export interface ProgressPillProps {
@@ -68,7 +69,8 @@ export function ProgressPill({ value, label: labelMessageOverride, detail, value
       ) : undefined}
       className={cn(
         "inline-flex shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
-        "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+        interactiveMotion,
+        "hover:bg-background-hover active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
         variant === "outline" ? "border border-input py-1.25 hover:border-border-strong" : "bg-transparent py-1.5",
         className,
       )}

@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, type HTMLAttributes, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { Select } from "../select/select";
 import { Tooltip } from "../tooltip/tooltip";
@@ -99,7 +100,7 @@ export function Pagination({
               {onClearSelection ? (
                 <>
                   <span aria-hidden>·</span>
-                  <Button variant="ghost" size="sm" aria-label={t("Clear selection")} className="px-1 text-foreground-secondary" onPress={onClearSelection}>{t("Clear")}</Button>
+                  <Button variant="ghost" size="sm" aria-label={t("Clear selection")} className={cn("px-1 text-foreground-secondary", interactiveMotion)} onPress={onClearSelection}>{t("Clear")}</Button>
                 </>
               ) : null}
             </>
@@ -113,7 +114,7 @@ export function Pagination({
               aria-label={t("Rows per page")}
               size="compact"
               className="w-auto @max-xl/pagination:hidden"
-              triggerClassName="w-auto gap-1 border-transparent bg-transparent text-xs tabular-nums"
+              triggerClassName={cn("w-auto gap-1 border-transparent bg-transparent text-xs tabular-nums", interactiveMotion)}
               selectedKey={size}
               items={[...new Set([size, ...pageSizeOptions.filter((option) => option > 0)])].map((option) => ({ id: option, label: t("Rows {count}", { count: option }) }))}
               onSelectionChange={(key) => {
@@ -143,7 +144,7 @@ export function Pagination({
                   size="sm"
                   aria-label={t("Page {page}", { page: entry })}
                   aria-current={entry === current ? "page" : undefined}
-                  className={cn("min-w-control-compact px-2", entry === current && "bg-background-active text-foreground shadow-card aria-[current=page]:hover:bg-background-active aria-[current=page]:pressed:bg-background-active")}
+                  className={cn("min-w-control-compact px-2", interactiveMotion, entry === current && "bg-background-active text-foreground shadow-card aria-[current=page]:hover:bg-background-active aria-[current=page]:pressed:bg-background-active")}
                   onPress={() => changePage(entry)}
                 >{entry}</Button>
               ))}

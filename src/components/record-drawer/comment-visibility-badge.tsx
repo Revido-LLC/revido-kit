@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { Lock } from "lucide-react";
 import { useId } from "react";
 import { Button } from "react-aria-components";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { Tooltip } from "../tooltip/tooltip";
 
 export interface CommentVisibilityBadgeProps {
@@ -33,7 +34,7 @@ export function CommentVisibilityBadge({ isInternal, inherited = false, onPress,
   if (!interactive) return <span data-slot="comment-visibility-badge" tabIndex={0} title={hint} className={`${classes} ${tone}`}>{content}</span>;
   return <><Tooltip content={hint}>
     <Button data-slot="comment-visibility-badge" aria-pressed={isInternal} aria-describedby={hintId} isDisabled={isDisabled} onPress={onPress}
-      className={`${classes} ${tone} cursor-pointer hover:ring-1 hover:ring-warning/20 pressed:ring-1 pressed:ring-warning/35 ${isInternal ? "hover:bg-warning-subtle aria-pressed:bg-warning-subtle aria-pressed:text-warning focus-visible:bg-warning-subtle" : "aria-pressed:text-foreground-tertiary"}`}>
+      className={`${classes} ${tone} ${interactiveMotion} cursor-pointer hover:ring-1 hover:ring-warning/20 active:ring-1 active:ring-warning/35 pressed:ring-1 pressed:ring-warning/35 ${isInternal ? "hover:bg-warning-subtle aria-pressed:bg-warning-subtle aria-pressed:text-warning focus-visible:bg-warning-subtle" : "aria-pressed:text-foreground-tertiary"}`}>
       {content}
     </Button>
   </Tooltip><span id={hintId} className="sr-only">{hint}</span></>;

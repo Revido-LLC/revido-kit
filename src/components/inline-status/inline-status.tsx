@@ -3,6 +3,7 @@
 import { CircleCheck, CircleHelp, Info, OctagonAlert, TriangleAlert, type LucideIcon } from "lucide-react";
 import { useState, type HTMLAttributes, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { Icon } from "../icon/icon";
 import { Tooltip } from "../tooltip/tooltip";
 import { Button } from "../button/button";
@@ -41,5 +42,5 @@ export function InlineStatus({ tone = "neutral", icon, tooltip, children, classN
     {/* The icon centres on the first line of text, also when the text wraps to more lines. */}
     <span data-slot="inline-status-icon" className="flex h-lh shrink-0 items-center"><Icon as={icon ?? treatment.icon} size="xs" tone={treatment.iconTone} /></span>{children}
   </span>;
-  return tooltip ? <Tooltip content={tooltip} isOpen={isOpen} onOpenChange={setOpen}><Button variant="ghost" size="xs" onPress={() => setOpen(!isOpen)} className={cn("h-auto min-w-0 rounded-control px-1 py-0.5 font-normal hover:bg-background-hover active:bg-background-active", isOpen && "bg-background-selected hover:bg-background-selected")}>{status}</Button></Tooltip> : status;
+  return tooltip ? <Tooltip content={tooltip} isOpen={isOpen} onOpenChange={setOpen}><Button variant="ghost" size="xs" onPress={() => setOpen(!isOpen)} className={cn("h-auto min-w-0 rounded-control px-1 py-0.5 font-normal", interactiveMotion, "hover:bg-background-hover active:bg-background-active", isOpen && "bg-background-selected hover:bg-background-selected")}>{status}</Button></Tooltip> : status;
 }

@@ -1,7 +1,7 @@
 "use client";
 import { Search } from "lucide-react";
 import { cn } from "../../lib/cn";
-import { surfaceTier } from "../../lib/surface-styles";
+import { interactiveMotion, surfaceTier } from "../../lib/surface-styles";
 import { Button, type ButtonProps } from "../button/button";
 
 export interface CommandTriggerProps extends Omit<ButtonProps, "children"> {
@@ -15,7 +15,7 @@ export interface CommandTriggerProps extends Omit<ButtonProps, "children"> {
 /** Visible, keyboard-accessible front door to a command palette. It owns no search data or routing. */
 export function CommandTrigger({ label, shortcut, onSearchText, onKeyDown, className, ...props }: CommandTriggerProps) {
   return <Button {...props} shape={props.shape ?? "control"} size={props.size ?? "lg"} variant="outline" data-slot="command-trigger" aria-haspopup="dialog" aria-label={props["aria-label"] ?? label}
-    className={cn("min-w-0 justify-start gap-2 border-border-strong px-3 text-foreground-secondary hover:bg-background-hover", surfaceTier.control, className)}
+    className={cn("min-w-0 justify-start gap-2 border-border-strong px-3 text-foreground-secondary", interactiveMotion, "hover:bg-background-hover active:bg-background-active", surfaceTier.control, className)}
     onKeyDown={event => {
       onKeyDown?.(event);
       if (!props.disabled && !props.loading && props["aria-disabled"] !== true && props["aria-disabled"] !== "true" && !event.defaultPrevented && onSearchText && event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); onSearchText(event.key); }

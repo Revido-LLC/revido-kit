@@ -57,4 +57,27 @@ describe("RadioCard", () => {
     fireEvent.keyDown(first, { key: "ArrowDown" });
     expect(onChange).toHaveBeenCalledWith("ups");
   });
+
+  it("keeps the destructive border on an invalid card without competing hover borders", () => {
+    render(
+      <RadioCardGroup aria-label="Carrier" isInvalid>
+        <RadioCard value="dpd" title="DPD Classic" />
+      </RadioCardGroup>,
+    );
+    const card = document.querySelector('[data-slot="radio-card"]')!;
+    expect(card).toHaveClass("border-destructive", "motion-reduce:transition-none");
+    expect(card).not.toHaveClass("border-border");
+    expect(card).not.toHaveClass("border-border-strong");
+  });
+
+  it("shows disabled feedback on a disabled card", () => {
+    render(
+      <RadioCardGroup aria-label="Carrier" isDisabled>
+        <RadioCard value="dpd" title="DPD Classic" />
+      </RadioCardGroup>,
+    );
+    const card = document.querySelector('[data-slot="radio-card"]')!;
+    expect(card).toHaveClass("cursor-not-allowed", "opacity-50");
+    expect(screen.getByRole("radio", { name: /DPD Classic/ })).toBeDisabled();
+  });
 });

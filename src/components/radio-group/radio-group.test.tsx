@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Label } from "../label/label";
-import { Radio, RadioGroup, RadioGroupItem } from "./radio-group";
+import { Radio, RadioGroup, RadioGroupItem, radioCircleClassName } from "./radio-group";
 
 afterEach(cleanup);
 
@@ -93,5 +93,37 @@ describe("RadioGroup", () => {
     expect(screen.getByRole("radio", { name: "Generate login link only" })).toBeInTheDocument();
     fireEvent.click(label);
     expect(onValueChange).toHaveBeenCalledWith("link");
+  });
+});
+
+describe("radioCircleClassName", () => {
+  const base = { isSelected: false, isHovered: false, isFocusVisible: false, isInvalid: false, isDisabled: false };
+
+  it("adds pressed feedback only while enabled", () => {
+    const pressed = radioCircleClassName({ ...base, isPressed: true });
+    expect(pressed).toContain("bg-background-active");
+    expect(pressed).toContain("border-border-strong");
+    expect(radioCircleClassName({ ...base, isPressed: true, isDisabled: true })).not.toContain("bg-background-active");
+    expect(radioCircleClassName({ ...base, isSelected: true, isPressed: true })).toContain("brightness-90");
+  });
+
+  it("keeps the destructive border on an invalid radio while hovered or pressed", () => {
+    for (const state of [{ isHovered: true }, { isPressed: true }, { isHovered: true, isPressed: true }]) {
+      const classes = radioCircleClassName({ ...base, isInvalid: true, ...state });
+      expect(classes).toContain("border-destructive");
+      expect(classes).not.toContain("border-border-strong");
+      expect(classes).not.toContain("border-input");
+    }
+    expect(radioCircleClassName({ ...base, isInvalid: true, isHovered: true })).toContain("bg-background-hover");
+  });
+
+  it("uses a destructive ring for an invalid focused radio and shortens motion", () => {
+    const invalid = radioCircleClassName({ ...base, isInvalid: true, isFocusVisible: true });
+    expect(invalid).toContain("ring-destructive/25");
+    expect(invalid).not.toContain("ring-ring/35");
+    expect(radioCircleClassName({ ...base, isFocusVisible: true })).toContain("ring-ring/35");
+    const hovered = radioCircleClassName({ ...base, isHovered: true });
+    expect(hovered).toContain("duration-(--duration-fast)");
+    expect(hovered).toContain("motion-reduce:transition-none");
   });
 });

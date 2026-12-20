@@ -80,4 +80,24 @@ describe("FileDropZone", () => {
     await act(async () => { fireEvent.drop(zone, { dataTransfer }); });
     expect(onFiles).toHaveBeenCalledExactlyOnceWith([file]);
   });
+
+  it("gives the chooser pressed feedback and dims the zone while reading dropped files", async () => {
+    const onFiles = vi.fn();
+    const { container } = render(<FileDropZone label="Import" accept={["application/pdf"]} onFiles={onFiles} />);
+    const zone = container.querySelector<HTMLElement>('[data-slot="file-drop-zone"]')!;
+    const button = screen.getByRole("button", { name: "Choose files for Import" });
+    expect(button).toHaveClass("pressed:bg-background-active", "duration-(--duration-fast)", "motion-reduce:transition-none");
+    expect(zone).toHaveClass("transition-opacity", "motion-reduce:transition-none");
+    const file = buildFile();
+    const dataTransfer = { types: ["Files"], files: [file], items: [{ kind: "file", type: file.type, getAsFile: () => file }], dropEffect: "copy", effectAllowed: "all", getData: () => "" };
+    fireEvent.dragEnter(zone, { dataTransfer });
+    fireEvent.dragOver(zone, { dataTransfer });
+    fireEvent.drop(zone, { dataTransfer });
+    expect(zone).toHaveClass("opacity-70");
+    expect(button).toBeDisabled();
+    await act(async () => {});
+    expect(zone).not.toHaveClass("opacity-70");
+    expect(button).toBeEnabled();
+    expect(onFiles).toHaveBeenCalledExactlyOnceWith([file]);
+  });
 });

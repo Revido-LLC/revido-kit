@@ -285,6 +285,17 @@ describe("DatePicker", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it("uses an explicit open state on the ghost trigger instead of overloading hover", () => {
+    render(<DatePicker aria-label="QA due" variant="ghost" />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    expect(trigger).toHaveClass("hover:bg-background-hover", "duration-(--duration-fast)", "motion-reduce:transition-none");
+    expect(trigger).not.toHaveAttribute("data-open");
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("data-open", "true");
+    expect(trigger).toHaveClass("data-[open]:bg-background-selected", "hover:bg-background-selected");
+    expect(trigger).not.toHaveClass("hover:bg-background-hover");
+  });
 });
 
 describe("DateRangePicker", () => {

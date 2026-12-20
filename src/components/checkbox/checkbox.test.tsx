@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Checkbox, CheckboxGroup } from "./checkbox";
+import { Checkbox, CheckboxGroup, checkboxBoxClassName } from "./checkbox";
 
 afterEach(cleanup);
 
@@ -113,5 +113,38 @@ describe("Checkbox", () => {
     expect(onChange).toHaveBeenCalledWith(["email", "slack"]);
     const slackRoot = screen.getByRole("checkbox", { name: "Slack" }).closest('[data-slot="checkbox"]');
     expect(slackRoot?.getAttribute("data-state")).toBe("checked");
+  });
+});
+
+describe("checkboxBoxClassName", () => {
+  const base = { isSelected: false, isIndeterminate: false, isHovered: false, isFocusVisible: false, isInvalid: false, isDisabled: false };
+
+  it("adds pressed feedback only while enabled", () => {
+    const pressed = checkboxBoxClassName({ ...base, isPressed: true });
+    expect(pressed).toContain("border-primary");
+    expect(pressed).toContain("bg-background-active");
+    expect(checkboxBoxClassName({ ...base, isPressed: true, isDisabled: true })).not.toContain("bg-background-active");
+    expect(checkboxBoxClassName({ ...base, isSelected: true, isPressed: true })).toContain("brightness-90");
+  });
+
+  it("keeps the destructive border on an invalid box while hovered or pressed", () => {
+    for (const state of [{ isHovered: true }, { isPressed: true }, { isHovered: true, isPressed: true }]) {
+      const classes = checkboxBoxClassName({ ...base, isInvalid: true, ...state });
+      expect(classes).toContain("border-destructive");
+      expect(classes).not.toContain("border-primary/70");
+      expect(classes).not.toContain("border-foreground-tertiary");
+    }
+    expect(checkboxBoxClassName({ ...base, isInvalid: true, isHovered: true })).toContain("bg-background-hover");
+    expect(checkboxBoxClassName({ ...base, isInvalid: true, isPressed: true })).toContain("bg-background-active");
+  });
+
+  it("uses a destructive ring for an invalid focused box and shortens motion", () => {
+    const invalid = checkboxBoxClassName({ ...base, isInvalid: true, isFocusVisible: true });
+    expect(invalid).toContain("ring-destructive/25");
+    expect(invalid).not.toContain("ring-ring/35");
+    expect(checkboxBoxClassName({ ...base, isFocusVisible: true })).toContain("ring-ring/35");
+    const hovered = checkboxBoxClassName({ ...base, isHovered: true });
+    expect(hovered).toContain("duration-(--duration-fast)");
+    expect(hovered).toContain("motion-reduce:transition-none");
   });
 });

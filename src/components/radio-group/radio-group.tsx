@@ -24,18 +24,31 @@ import {
 export function radioCircleClassName({
   isSelected,
   isHovered,
+  isPressed = false,
   isFocusVisible,
   isInvalid,
   isDisabled,
-}: Pick<RadioRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
+}: Pick<RadioRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled"> & Partial<Pick<RadioRenderProps, "isPressed">>) {
+  const active = !isDisabled;
+  const pressed = active && isPressed;
+  const hovered = active && isHovered && !isPressed;
   return cn(
     "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-pill border",
-    "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
+    "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
     isSelected
-      ? "border-primary bg-primary"
-      : cn("border-input bg-background-raised", isHovered && "border-border-strong bg-background-hover"),
-    isFocusVisible && "ring-3 ring-ring/35",
-    isInvalid && !isSelected && "border-destructive",
+      ? cn("border-primary bg-primary", pressed && "bg-primary-hover brightness-90")
+      : cn(
+          "bg-background-raised",
+          // Hover and invalid share one mutually exclusive expression so an invalid radio
+          // always keeps its destructive border, including while hovered or pressed.
+          isInvalid
+            ? cn("border-destructive", pressed ? "bg-background-active" : hovered ? "bg-background-hover" : undefined)
+            : cn(
+                "border-input",
+                pressed ? "border-border-strong bg-background-active" : hovered ? "border-border-strong bg-background-hover" : undefined,
+              ),
+        ),
+    isFocusVisible && (isInvalid && !isSelected ? "ring-3 ring-destructive/25" : "ring-3 ring-ring/35"),
     isDisabled && "opacity-50",
   );
 }

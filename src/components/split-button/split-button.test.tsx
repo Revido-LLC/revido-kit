@@ -274,4 +274,14 @@ describe("SplitButton", () => {
     await act(async () => action.reject(new Error("Too late")));
     expect(errorToast).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ["primary", "has-[:disabled]:hover:bg-primary"],
+    ["secondary", "has-[:disabled]:hover:bg-secondary"],
+    ["outline", "has-[:disabled]:hover:bg-background-control"],
+    ["ghost", "has-[:disabled]:hover:bg-transparent"],
+  ] as const)("keeps the %s wrapper on its resting surface while disabled children are hovered", (variant, guard) => {
+    render(<SplitButton label="Save" variant={variant} isDisabled><MenuItem>Save and close</MenuItem></SplitButton>);
+    expect(screen.getByRole("group")).toHaveClass(guard);
+  });
 });

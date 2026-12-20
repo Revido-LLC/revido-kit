@@ -326,9 +326,22 @@ describe("PropertyToggle", () => {
     const toggle = screen.getByRole("button", { name: "Billable" });
     expect(toggle.closest('[data-slot="property-toggle"]')).toBeInTheDocument();
     expect(toggle).toHaveAttribute("aria-pressed", "false");
-    expect(toggle).toHaveClass("border", "border-input", "h-control-height-sm", "rounded-control", "items-center");
+    expect(toggle).toHaveClass("border", "border-border", "h-control-height-sm", "rounded-control", "items-center");
     press(toggle);
     expect(onChange).toHaveBeenCalledWith(true);
+  });
+
+  it("owns its state when defaultPressed is used, and still reports every change", () => {
+    const onChange = vi.fn();
+    render(<PropertyToggle label="Billable" defaultPressed onChange={onChange} />);
+    const toggle = screen.getByRole("button", { name: "Billable" });
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    press(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(onChange).toHaveBeenLastCalledWith(false);
+    press(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(onChange).toHaveBeenLastCalledWith(true);
   });
 
   it("reflects the changed state and supports the keyboard", () => {
@@ -368,10 +381,10 @@ describe("PropertyToggle", () => {
   it("neutralises hover visuals while a reason explains the disabled toggle", () => {
     const { rerender } = render(<PropertyToggle label="Billable" isSelected={false} isDisabled disabledReason="Only finance can change billing" onChange={() => {}} />);
     const toggle = () => screen.getByRole("button", { name: "Billable" });
-    expect(toggle()).toHaveClass("aria-disabled:hover:border-input", "aria-disabled:hover:bg-secondary");
+    expect(toggle()).toHaveClass("aria-disabled:hover:border-border", "aria-disabled:hover:bg-transparent");
     rerender(<PropertyToggle label="Billable" isSelected isDisabled disabledReason="Only finance can change billing" onChange={() => {}} />);
-    expect(toggle()).toHaveClass("aria-disabled:hover:border-input", "aria-disabled:hover:bg-background-active");
-    expect(toggle()).not.toHaveClass("aria-disabled:hover:bg-secondary");
+    expect(toggle()).toHaveClass("aria-disabled:hover:border-primary/45", "aria-disabled:hover:bg-primary-subtle");
+    expect(toggle()).not.toHaveClass("aria-disabled:hover:bg-transparent");
     rerender(<PropertyToggle label="Billable" isSelected onChange={() => {}} />);
     expect(toggle().className).not.toMatch(/aria-disabled:hover:/);
   });

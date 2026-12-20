@@ -16,6 +16,9 @@ const TOKEN_VARS = {
   "--border-radius": "var(--radius-card)",
 } as CSSProperties;
 
+/** Shared Kit interaction states for sonner's own buttons (action, cancel, close). */
+const toastButtonState = "outline-none transition-[background-color,color,opacity] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none";
+
 /**
  * Mount once near the app root; then call `toast("Saved")`,
  * `toast.success(…)`, `toast.error(…)` or `toast.promise(…)` from anywhere.
@@ -43,6 +46,9 @@ export function Toaster({ className, style, toastOptions, position = "bottom-cen
           error: "border-destructive/50! [&_[data-icon]]:text-destructive",
           warning: "border-warning/50! [&_[data-icon]]:text-warning",
           info: "border-primary/50! [&_[data-icon]]:text-primary-text",
+          actionButton: `rounded-pill font-medium ${toastButtonState}`,
+          cancelButton: `rounded-pill ${toastButtonState}`,
+          closeButton: `rounded-control ${toastButtonState}`,
           ...toastOptions?.classNames,
         },
       }}

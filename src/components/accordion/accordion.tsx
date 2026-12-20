@@ -193,9 +193,9 @@ export function AccordionTrigger({ className, children, ...props }: AccordionTri
         data-slot="accordion-trigger"
         className={cn(
           "flex w-full cursor-pointer items-start gap-2 rounded-control font-medium text-foreground-secondary outline-none",
-          "transition-colors duration-(--duration-fast) ease-standard hover:text-foreground",
+          "transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:bg-background-hover motion-reduce:transition-none",
           "focus-visible:ring-3 focus-visible:ring-ring/35",
-          "disabled:cursor-not-allowed disabled:opacity-50",
+          "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-foreground-secondary",
           compact ? "px-3 py-2 text-xs" : "px-4 py-3 text-body",
           className,
         )}

@@ -33,6 +33,26 @@ describe("DataTable", () => {
     expect(second).toHaveClass("sticky", "bg-background");
     expect(within(second.closest("tr")!).getByRole("checkbox")).toBeEnabled();
   });
+  it("keeps row hover and pressed fills for interactive, enabled rows only", () => {
+    const view = render(<DataTable aria-label="People" data={DATA} columns={columns} />);
+    let row = screen.getByRole("rowheader", { name: "Ada" }).closest("tr")!;
+    expect(row).not.toHaveClass("hover:bg-background-hover");
+    expect(row).not.toHaveAttribute("data-interactive");
+    view.rerender(<DataTable aria-label="People" data={DATA} columns={columns} onRowAction={() => {}} />);
+    row = screen.getByRole("rowheader", { name: "Ada" }).closest("tr")!;
+    expect(row).toHaveClass("hover:bg-background-hover", "cursor-pointer");
+    expect(row).toHaveAttribute("data-interactive", "true");
+    view.rerender(<DataTable aria-label="People" data={DATA} columns={columns} onRowAction={() => {}} isRowDisabled={() => true} />);
+    row = screen.getByRole("rowheader", { name: "Ada" }).closest("tr")!;
+    expect(row).not.toHaveClass("hover:bg-background-hover");
+    expect(row).not.toHaveAttribute("data-interactive");
+  });
+  it("gives sortable headers hover and pressed feedback with a chevron shift", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} />);
+    const button = screen.getByRole("button", { name: "Name" });
+    expect(button).toHaveClass("hover:text-foreground", "pressed:opacity-75", "transition-colors", "duration-(--duration-fast)");
+    expect(button.querySelector("svg")).toHaveClass("group-hover/sort:text-foreground");
+  });
   it("forwards row press modifiers and the row element without changing row-only actions", () => {
     const onRowPress = vi.fn();
     render(<DataTable aria-label="People" data={DATA} columns={columns} onRowPress={onRowPress} />);

@@ -63,7 +63,9 @@ describe("TagField", () => {
     render(<Harness initial={["a", "b", "c"]} onValue={onValue} />);
     press("Backspace");
     expect(onValue).toHaveBeenLastCalledWith(["a", "b"]);
-    fireEvent.click(screen.getByRole("button", { name: "Remove a" }));
+    const remove = screen.getByRole("button", { name: "Remove a" });
+    expect(remove).toHaveClass("p-0.5", "hover:bg-background-hover", "hover:text-foreground", "active:bg-background-active", "transition-[background-color,color]");
+    fireEvent.click(remove);
     expect(onValue).toHaveBeenLastCalledWith(["b"]);
   });
 

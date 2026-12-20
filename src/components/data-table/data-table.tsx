@@ -38,9 +38,11 @@ import { Skeleton } from "../skeleton/skeleton";
 
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
+// Hover is added only for interactive rows, so disabled/static rows never tint.
 const stickyCellClassName =
 // position-exception: sticky cell state and scroll fade overlay table cells
-"sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+"sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+const stickyCellHoverClassName = "group-hover/row:before:bg-background-hover";
 const stickyShadowClassName =
 // position-exception: sticky cell state and scroll fade overlay table cells
 "after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-(--size-step-2) after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
@@ -454,7 +456,7 @@ export function DataTable<TData extends { id: string }>({
                       className={checkboxBoxClassName({
                         isSelected,
                         isIndeterminate,
-                        isHovered,
+                        isHovered: isHovered && !isDisabled,
                         isFocusVisible,
                         isInvalid: false,
                         isDisabled,
@@ -491,7 +493,7 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className={cn("inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", end && "flex-row-reverse")}
+                      className={cn("group/sort inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
                       <table.FlexRender header={header} />
@@ -500,7 +502,7 @@ export function DataTable<TData extends { id: string }>({
                       ) : sorted === "desc" ? (
                         <ChevronDown className="size-(--size-step-3-5)" aria-hidden />
                       ) : (
-                        <ChevronsUpDown className="size-(--size-step-3-5) text-foreground-quaternary" aria-hidden />
+                        <ChevronsUpDown className="size-(--size-step-3-5) text-foreground-quaternary transition-colors group-hover/sort:text-foreground" aria-hidden />
                       )}
                     </AriaButton>
                   ) : (
@@ -522,6 +524,7 @@ export function DataTable<TData extends { id: string }>({
               const details = renderRowDetails?.(row.original);
               const columnCount = (headerGroup?.headers.length ?? 0) + (selectable ? 1 : 0);
               const disabled = isRowDisabled?.(row.original) ?? false;
+              const interactive = !disabled && Boolean(onRowAction || onRowPress);
               const stickyBottom = row.original.id === stickyBottomRowId;
               return [
               groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" isDisabled>
@@ -533,17 +536,22 @@ export function DataTable<TData extends { id: string }>({
                 id={rowKey(row.id)}
                 isDisabled={disabled}
                 data-striped={(striped && rowIndex % 2 === 1) || undefined}
+                data-interactive={interactive || undefined}
                 onAction={onRowPress && !disabled ? () => undefined : undefined}
                 onPress={onRowPress && !disabled ? (event) => onRowPress(row.original, Object.assign(event, { currentTarget: event.target as HTMLTableRowElement })) : undefined}
                 className={cn(
                   "group/row", rowHeight, tableStyle.row,
                   "outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-                  rowState,
-                  !disabled && (onRowAction || onRowPress) && "cursor-pointer",
+                  disabled
+                    ? "selected:bg-background-selected"
+                    : interactive
+                      ? rowState
+                      : "focus-visible:bg-background-hover selected:bg-background-selected",
+                  interactive && "cursor-pointer",
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -575,6 +583,7 @@ export function DataTable<TData extends { id: string }>({
                         columnAlign?.[cell.column.id] === "end" && endAlignClassName,
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
+                        index === 0 && stickyFirstColumn && interactive && stickyCellHoverClassName,
                         index === 0 && showShadow && stickyShadowClassName,
                         stickyBottom && "sticky bottom-0 z-sticky bg-background",
                         index === 0 && stickyFirstColumn && stickyBottom && "z-sticky-corner",

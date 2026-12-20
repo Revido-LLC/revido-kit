@@ -131,6 +131,33 @@ describe("Button", () => {
     expect(danger).toHaveClass("hover:bg-destructive-subtle-hover", "pressed:bg-destructive/25");
     expect(link).toHaveClass("hover:text-primary-text-hover", "pressed:opacity-75");
   });
+
+  it("keeps tactile press shadow on filled variants only, and drops it while inert", () => {
+    render(<>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="danger">Danger</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="quiet">Quiet</Button>
+      <Button variant="link">Link</Button>
+    </>);
+    for (const name of ["Primary", "Secondary", "Outline", "Danger"]) {
+      expect(screen.getByRole("button", { name })).toHaveClass("active:shadow-control-active", "pressed:shadow-control-active");
+    }
+    for (const name of ["Ghost", "Quiet", "Link"]) {
+      expect(screen.getByRole("button", { name }).className).not.toContain("shadow-control-active");
+    }
+
+    const { rerender } = render(<Button>Live</Button>);
+    expect(screen.getByRole("button", { name: "Live" }).className).toContain("shadow-control-active");
+    for (const state of [{ disabled: true }, { loading: true }, { pending: true }]) {
+      rerender(<Button {...state}>Live</Button>);
+      expect(screen.getByRole("button", { name: "Live" }).className, JSON.stringify(state)).not.toContain("shadow-control-active");
+    }
+    rerender(<Button disabled disabledReason="Not yet">Live</Button>);
+    expect(screen.getByRole("button", { name: "Live" }).className).not.toContain("shadow-control-active");
+  });
 });
 
 describe("Button disabledReason", () => {

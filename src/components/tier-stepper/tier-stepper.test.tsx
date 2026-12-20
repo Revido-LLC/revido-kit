@@ -41,6 +41,14 @@ describe("TierStepper", () => {
     expect(onChange).toHaveBeenCalledTimes(3);
   });
 
+  it("keeps label, stepper and value on one row with captions grouped underneath", () => {
+    render(<TierStepper label="Size" options={options} value="small" onChange={() => {}} minReason="Smallest size" maxReason="Largest size" description="was Medium · Changed" />);
+    const spinbutton = screen.getByRole("spinbutton", { name: "Size" });
+    expect(spinbutton).toHaveClass("tabular-nums");
+    expect(spinbutton.parentElement).toHaveClass("inline-flex", "items-center", "gap-2");
+    expect(screen.getByText("was Medium · Changed").parentElement).toHaveClass("text-xs", "text-foreground-tertiary");
+  });
+
   it("supports numeric option values and disables edits when asked", () => {
     const onChange = vi.fn();
     render(<TierStepper label="Complexity" options={[{ value: 1, label: "Average" }, { value: 2, label: "Complex" }]} value={1} onChange={onChange} minReason="Lowest complexity" maxReason="Highest complexity" isDisabled />);

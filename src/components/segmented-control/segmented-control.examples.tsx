@@ -46,6 +46,11 @@ function TextOnlyExample() {
   );
 }
 
+function LiteralAnatomy() {
+  const [value, setValue] = useState<"list" | "board">("list");
+  return <SegmentedControl aria-label="Layout" value={value} onChange={setValue} options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />;
+}
+
 export const { meta, examples } = defineExamples(
   {
     preview: () => <ViewSwitcher size="sm" />,
@@ -72,6 +77,6 @@ export const { meta, examples } = defineExamples(
     { name: "Text only",
     description: "Shows text only with SegmentedControl. Use it for switching Board and List views of one collection.", render: () => <TextOnlyExample />, code: `<SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />` },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SegmentedControl aria-label="Layout" value="list" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} onChange={() => {}} />), code: "<SegmentedControl aria-label=\"Layout\" value=\"list\" options={[{ value: \"list\", label: \"List\" }, { value: \"board\", label: \"Board\" }]} />" },
+    { name: "Literal anatomy", description: "One controlled switcher; the sliding pill follows the selected layout.", render: () => <LiteralAnatomy />, code: `<SegmentedControl aria-label="Layout" value={layout} onChange={setLayout} options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />` },
   ],
 );

@@ -25,6 +25,20 @@ const FULL_DEFAULT: DisplayValue = {
   options: [],
 };
 
+function DutchDemo() {
+  const [value, setValue] = useState<DisplayValue>({ groupBy: "status", properties: [] });
+  return (
+    <KitProvider motion={false} messages={{ "Display options": "Weergaveopties", "{label}, customised": "{label}, aangepast", "Grouping": "Groepering", "No grouping": "Geen groepering", "Show empty groups": "Lege groepen tonen", "Display properties": "Eigenschappen tonen", "Reset to default": "Standaard herstellen" }}>
+      <DisplayOptions label="Weergave" groupOptions={[{ id: "status", label: "Status" }]} value={value} defaultValue={{ properties: [] }} onChange={setValue} />
+    </KitProvider>
+  );
+}
+
+function LiteralAnatomy() {
+  const [value, setValue] = useState<DisplayValue>({ properties: ["owner"] });
+  return <DisplayOptions value={value} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} onChange={setValue} />;
+}
+
 function FullDemo() {
   const [value, setValue] = useState(FULL_DEFAULT);
   return (
@@ -71,7 +85,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Dutch localization",
       description: "Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.",
-      render: () => <KitProvider motion={false} messages={{ "Display options": "Weergaveopties", "{label}, customised": "{label}, aangepast", "Grouping": "Groepering", "No grouping": "Geen groepering", "Show empty groups": "Lege groepen tonen", "Display properties": "Eigenschappen tonen", "Reset to default": "Standaard herstellen" }}><DisplayOptions label="Weergave" groupOptions={[{ id: "status", label: "Status" }]} value={{ groupBy: "status", properties: [] }} defaultValue={{ properties: [] }} onChange={() => {}} /></KitProvider>,
+      render: () => <DutchDemo />,
       code: `<KitProvider locale="nl-NL" messages={{
   "Display options": "Weergaveopties",
   "{label}, customised": "{label}, aangepast",
@@ -113,6 +127,6 @@ export const { meta, examples } = defineExamples(
       code: `<DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} onChange={() => {}} />), code: "<DisplayOptions value={{ properties: [\"owner\"] }} defaultValue={{ properties: [\"owner\"] }} properties={[{ id: \"owner\", label: \"Owner\" }]} />" },
+    { name: "Literal anatomy", description: "A controlled Display control; toggling Owner updates the trigger and the panel.", render: () => <LiteralAnatomy />, code: `<DisplayOptions value={display} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} onChange={setDisplay} />` },
   ],
 );

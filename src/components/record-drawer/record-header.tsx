@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowLeft, ChevronDown, ChevronUp, Copy, Maximize2, Minimize2, MoreHorizontal, X } from "lucide-react";
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { BreadcrumbCurrentActionContext } from "../breadcrumbs/breadcrumbs";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
@@ -57,7 +58,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
     <div data-slot="record-header-toolbar" className={cn("flex min-w-0 items-center gap-1 px-6", hasIdentity ? "py-2" : "py-3")}>
       {onBack ? <Tooltip content={t("Back")}><Button variant="ghost" size="icon-sm" aria-label={t("Back")} onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
       {hasIdentity ? <div data-slot="record-identity" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs [&>*]:min-w-0 [&>*]:truncate">
-        <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content={t("Copy link")}><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label={t("Copy link")} aria-disabled={copying || undefined} aria-description={copying ? t("Copying link…") : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
+        <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content={t("Copy link")}><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label={t("Copy link")} aria-disabled={copying || undefined} aria-description={copying ? t("Copying link…") : undefined} className={cn("shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0", interactiveMotion)} onPress={async () => {
           if (copyBusy.current) return;
           copyBusy.current = true;
           setCopying(true);

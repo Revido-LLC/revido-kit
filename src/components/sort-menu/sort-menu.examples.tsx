@@ -64,6 +64,6 @@ export const { meta, examples } = defineExamples(
 </Toolbar>`,
     },
 
-    { name: "Literal anatomy", description: "One controlled sort menu; the trigger and the applied order follow each choice.", render: () => <LiteralAnatomy />, code: `<SortMenu options={[{ id: "name", label: "Name" }]} value={sort} defaultValue={{ field: "name", direction: "asc" }} onChange={setSort} />` },
+    { name: "Literal anatomy", description: "One controlled sort menu; the trigger and the applied order follow each choice.", render: () => <LiteralAnatomy />, code: "<SortMenu options={[{ id: \"name\", label: \"Name\" }]} value={{ field: \"name\", direction: \"asc\" }} defaultValue={{ field: \"name\", direction: \"asc\" }} />" },
   ],
 );

@@ -4840,7 +4840,7 @@
         {
           "path": "components/hold-to-confirm-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/hold-to-confirm-button\nimport { HoldToConfirmButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <HoldToConfirmButton variant=\"danger\" onConfirm={deleteProject}>\n      <Trash2 /> Hold to delete\n    </HoldToConfirmButton>\n    <HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/hold-to-confirm-button\nimport { HoldToConfirmButton, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [confirmed, setConfirmed] = useState(0);\n    <HoldToConfirmButton variant=\"danger\" onConfirm={() => setConfirmed((count) => count + 1)}>\n      <Trash2 /> Hold to delete\n    </HoldToConfirmButton>\n    <span role=\"status\">{confirmed} confirmed</span>\n    <Button variant=\"ghost\" size=\"sm\" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5062,7 +5062,7 @@
         {
           "path": "components/inline-rich-text.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release.\"}</InlineRichText>\n  );\n}\n"
         }
       ],
       "meta": {

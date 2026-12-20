@@ -69,7 +69,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+One controlled sort menu; the trigger and the applied order follow each choice.
 
 Usage fragment · Supply the application values shown below.
 
@@ -457,7 +457,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sort-menu/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `sort-menu/literal-anatomy` — One controlled sort menu; the trigger and the applied order follow each choice.
 
 ## Unsupported props
 

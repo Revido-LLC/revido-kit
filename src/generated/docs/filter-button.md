@@ -522,7 +522,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-button/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `filter-button/literal-anatomy-2` — Interactive component anatomy; the preview owns its filter state.
 
 ## Unsupported props
 

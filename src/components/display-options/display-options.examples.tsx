@@ -127,6 +127,6 @@ export const { meta, examples } = defineExamples(
       code: `<DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
     },
 
-    { name: "Literal anatomy", description: "A controlled Display control; toggling Owner updates the trigger and the panel.", render: () => <LiteralAnatomy />, code: `<DisplayOptions value={display} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} onChange={setDisplay} />` },
+    { name: "Literal anatomy", description: "A controlled Display control; toggling Owner updates the trigger and the panel.", render: () => <LiteralAnatomy />, code: "<DisplayOptions value={{ properties: [\"owner\"] }} defaultValue={{ properties: [\"owner\"] }} properties={[{ id: \"owner\", label: \"Owner\" }]} />" },
   ],
 );

@@ -51,6 +51,16 @@ Usage fragment · Supply the application values shown below.
 <AnnouncementBadge variant="soft" tone="success" lead="v0.25" title="Release notes published" href="/releases" />
 ```
 
+### One icon inside the lead pill
+
+The leading icon joins the lead chip instead of floating beside it, in both variants.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AnnouncementBadge lead="New" title="Icon sits inside the pill" icon="sparkles" />
+```
+
 ### Semantic tones
 
 Lead chip adapts across neutral, primary, success, warning, danger, and info tones.
@@ -180,6 +190,7 @@ Usage fragment · Supply the application values shown below.
 
 - `announcement-badge/variants-and-links#circular-gauges-are-live` — Surface and soft compound pills in static and linked modes.
 - `announcement-badge/variants-and-links#soft` — Surface and soft compound pills in static and linked modes.
+- `announcement-badge/one-icon-inside-the-lead-pill` — The leading icon joins the lead chip instead of floating beside it, in both variants.
 - `announcement-badge/semantic-tones` — Lead chip adapts across neutral, primary, success, warning, danger, and info tones.
 
 ## Unsupported props

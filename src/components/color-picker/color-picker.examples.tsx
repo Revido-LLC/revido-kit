@@ -50,6 +50,6 @@ export const { meta, examples } = defineExamples(
       code: `<ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />`,
     },
 
-    { name: "Literal anatomy", description: "One controlled picker; the swatch and hex follow every choice.", render: () => <LiteralAnatomy />, code: `<ColorPicker aria-label="Custom color" value={color} onChange={setColor} />` },
+    { name: "Literal anatomy", description: "One controlled picker; the swatch and hex follow every choice.", render: () => <LiteralAnatomy />, code: "<ColorPicker aria-label=\"Custom color\" value=\"hsl(210, 50%, 50%)\" />" },
   ],
 );

@@ -16,7 +16,7 @@
     {
       "path": "components/inline-rich-text.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release.\"}</InlineRichText>\n  );\n}\n"
     }
   ],
   "meta": {

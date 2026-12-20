@@ -193,7 +193,7 @@ const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value={status} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} onChange={setStatus} />`,
+<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />`,
     },
   ],
 );

@@ -96,7 +96,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 Usage fragment · Supply the application values shown below.
 

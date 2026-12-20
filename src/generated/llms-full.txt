@@ -2596,6 +2596,16 @@ Usage fragment · Supply the application values shown below.
 <AnnouncementBadge variant="soft" tone="success" lead="v0.25" title="Release notes published" href="/releases" />
 ```
 
+### One icon inside the lead pill
+
+The leading icon joins the lead chip instead of floating beside it, in both variants.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AnnouncementBadge lead="New" title="Icon sits inside the pill" icon="sparkles" />
+```
+
 ### Semantic tones
 
 Lead chip adapts across neutral, primary, success, warning, danger, and info tones.
@@ -2725,6 +2735,7 @@ Usage fragment · Supply the application values shown below.
 
 - `announcement-badge/variants-and-links#circular-gauges-are-live` — Surface and soft compound pills in static and linked modes.
 - `announcement-badge/variants-and-links#soft` — Surface and soft compound pills in static and linked modes.
+- `announcement-badge/one-icon-inside-the-lead-pill` — The leading icon joins the lead chip instead of floating beside it, in both variants.
 - `announcement-badge/semantic-tones` — Lead chip adapts across neutral, primary, success, warning, danger, and info tones.
 
 ## Unsupported props
@@ -3040,6 +3051,7 @@ an AttachmentList; use a larger file preview when the content itself matters.
 | `onRemove` | `(() => void)` |  | Remove this draft file. Omit for read-only messages. |
 | `onRetry` | `(() => void)` |  | Retry this failed upload. |
 | `openLabel` | `string` | `` `Open ${item.name}` `` | Accessible open name. Pass a translation for non-English UIs. |
+| `removeButtonClassName` | `string` |  | Extra classes for the remove control; the shared compact chip remove button is always applied. |
 | `removeLabel` | `string` | `` `Remove ${item.name}` `` | Accessible remove name. Pass a translation for non-English UIs. |
 | `retryLabel` | `string` | `` `Retry ${item.name}` `` | Accessible retry name. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
@@ -3178,6 +3190,10 @@ Usage fragment · Supply the application values shown below.
     "removeLabel": {
       "type": "string",
       "description": "Accessible remove name. Pass a translation for non-English UIs."
+    },
+    "removeButtonClassName": {
+      "type": "string",
+      "description": "Extra classes for the remove control; the shared compact chip remove button is always applied."
     },
     "retryLabel": {
       "type": "string",
@@ -6011,15 +6027,17 @@ Usage fragment · Supply the application values shown below.
 
 ### Hold to confirm
 
-HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode="hold".
+HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. This demo counts each confirmation, shows the tally, and resets it. AlertDialog uses it for confirmMode="hold".
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+const [confirmed, setConfirmed] = useState(0);
+<HoldToConfirmButton variant="danger" onConfirm={() => setConfirmed((count) => count + 1)}>
   <Trash2 /> Hold to delete
 </HoldToConfirmButton>
-<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>
+<span role="status">{confirmed} confirmed</span>
+<Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>
 ```
 
 ### Toggle (pressed)
@@ -11668,7 +11686,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+One controlled picker; the swatch and hex follow every choice.
 
 Usage fragment · Supply the application values shown below.
 
@@ -11780,7 +11798,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `color-picker/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `color-picker/literal-anatomy` — One controlled picker; the swatch and hex follow every choice.
 
 ## Unsupported props
 
@@ -20989,7 +21007,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+A controlled Display control; toggling Owner updates the trigger and the panel.
 
 Usage fragment · Supply the application values shown below.
 
@@ -21629,8 +21647,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `display-options/dutch-localization` — Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.
-- `display-options/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `display-options/literal-anatomy` — A controlled Display control; toggling Owner updates the trigger and the panel.
 
 ## Unsupported props
 
@@ -30308,7 +30325,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy 1
 
-Static component anatomy; bind events in the consuming app.
+Interactive component anatomy; the preview owns its filter state.
 
 Usage fragment · Supply the application values shown below.
 
@@ -30318,7 +30335,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy 2
 
-Static component anatomy; bind events in the consuming app.
+Interactive component anatomy; the preview owns its filter state.
 
 Usage fragment · Supply the application values shown below.
 
@@ -30328,7 +30345,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy 3
 
-Static component anatomy; bind events in the consuming app.
+Interactive component anatomy; the preview owns its filter state.
 
 Usage fragment · Supply the application values shown below.
 
@@ -30777,7 +30794,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-bar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `filter-bar/literal-anatomy-1` — Interactive component anatomy; the preview owns its filter state.
 
 ## Unsupported props
 
@@ -31314,7 +31331,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-button/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `filter-button/literal-anatomy-2` — Interactive component anatomy; the preview owns its filter state.
 
 ## Unsupported props
 
@@ -31823,7 +31840,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-chips/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `filter-chips/literal-anatomy-3` — Interactive component anatomy; the preview owns its filter state.
 
 ## Unsupported props
 
@@ -32147,10 +32164,12 @@ Shows HoldToConfirmButton in the Button pattern. Use it when composing that part
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+const [confirmed, setConfirmed] = useState(0);
+<HoldToConfirmButton variant="danger" onConfirm={() => setConfirmed((count) => count + 1)}>
   <Trash2 /> Hold to delete
 </HoldToConfirmButton>
-<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>
+<span role="status">{confirmed} confirmed</span>
+<Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>
 ```
 
 ## Tokens
@@ -33487,6 +33506,18 @@ Usage fragment · Supply the application values shown below.
 <InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />
 ```
 
+### Controlled editor
+
+A section header can own the trigger while InlineAddRow owns the draft: isOpen and onOpenChange synchronize it, and hideTrigger removes the duplicate row action.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [open, setOpen] = useState(false);
+<Button variant="outline" size="sm" onPress={() => setOpen(!open)}>Add task</Button>
+<InlineAddRow label="Add task" onCreate={createTask} isOpen={open} onOpenChange={setOpen} hideTrigger />
+```
+
 ## Tokens
 
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
@@ -33629,12 +33660,12 @@ Renders React nodes only and never interprets input as HTML.
 
 ### Link and bold
 
-Short record links stay together and bold adds emphasis.
+Short record links stay together and bold adds emphasis without collapsing the words around them.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<InlineRichText>{"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**"}</InlineRichText>
+<InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>
 ```
 
 ### Kept literal
@@ -33728,7 +33759,7 @@ const columns = helper.columns([
 
 ## Candidates
 
-- `inline-rich-text/link-and-bold` — Short record links stay together and bold adds emphasis.
+- `inline-rich-text/link-and-bold` — Short record links stay together and bold adds emphasis without collapsing the words around them.
 - `inline-rich-text/kept-literal` — Unsupported Markdown and HTML-like text remain ordinary text.
 
 ## Unsupported props
@@ -42335,7 +42366,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 Usage fragment · Supply the application values shown below.
 
@@ -42987,8 +43018,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-item-content/literal-anatomy#projects` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
-- `option-item-content/literal-anatomy#in-progress` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `option-item-content/literal-anatomy#projects` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `option-item-content/literal-anatomy#in-progress` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 ---
 
@@ -43265,7 +43296,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-leading-content/literal-anatomy#option-leading-content` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `option-leading-content/literal-anatomy#option-leading-content` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 ---
 
@@ -46946,7 +46977,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `priority-icon/literal-anatomy#priority-icon` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `priority-icon/literal-anatomy#priority-icon` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 ---
 
@@ -47683,6 +47714,22 @@ export default function Example() {
       <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" />
     </PropertyField>
   );
+}
+```
+
+### Optional and empty placeholder
+
+The label keeps its weight while the Optional hint and an empty value step back to the muted placeholder tone.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+import { PropertyField, PropertyValue } from "@revido/kit";
+export default function Example() {
+  return <>
+    <PropertyField label="Due date" labelAdornment={<span>Optional</span>}><PropertyValue isEmpty>Add a date</PropertyValue></PropertyField>
+    <PropertyField label="Owner"><PropertyValue>Ana Costa</PropertyValue></PropertyField>
+  </>;
 }
 ```
 
@@ -49867,7 +49914,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `property-select/option/literal-anatomy#status` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `property-select/option/literal-anatomy#status` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 ## Unsupported props
 
@@ -49886,6 +49933,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 A bordered 28px pressed-pill toggle for an immediate record property such as Billable.
 Inside PropertyField it becomes a Switch aligned with other rail values.
+Works controlled (`isSelected` + `onChange`) or uncontrolled (`defaultPressed`).
 Disabled toggles with a reason remain focusable to explain the restriction.
 Use Checkbox for form submission and Switch for standalone settings.
 
@@ -49908,15 +49956,16 @@ Use Checkbox for form submission and Switch for standalone settings.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isSelected` (required) | `boolean` |  | Controlled selected for the property toggle; provide it when the application owns this state. |
 | `label` (required) | `string` |  | Accessible name for the property toggle; provide it when the control needs a clear label. |
-| `onChange` (required) | `(selected: boolean) => void` |  | Receive changes from the property toggle; use it to update controlled application state. |
+| `defaultPressed` | `boolean` | `false` | Initial pressed state when uncontrolled. |
 | `disabledReason` | `string` |  | Explain why the property toggle cannot be used; provide it when disabling an available-looking action. |
 | `icon` | `ReactNode` |  | Decorative property icon; stays visible in both pressed states. |
 | `isDisabled` | `boolean` | `false` | Disable interaction with the property toggle; use it when the action is unavailable. |
+| `isSelected` | `boolean` |  | Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state. |
 | `layout` | `"chip" \| "field"` |  | Bordered chip, or a Switch rail value; inferred inside PropertyField. |
+| `onChange` | `((selected: boolean) => void)` |  | Receive changes from the property toggle; use it to update controlled application state. |
 | `size` | `ControlSize` | `"sm"` | Control size for the property toggle; choose a compact size in dense layouts or a larger size for touch targets. |
-| `variant` | `ControlVariant` | `"default"` | Visual treatment for the property toggle; choose the variant that matches its context and emphasis. |
+| `variant` | `ControlVariant` |  | Visual treatment for the property toggle; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
@@ -49957,6 +50006,21 @@ export default function Example() {
   return <PropertyToggle label="Billable"
     isSelected={billable} onChange={setBillable}
     isDisabled={false} disabledReason="" />;
+}
+```
+
+### Uncontrolled default pressed
+
+Omitting isSelected lets the chip own its pressed state; the same switch visuals flip between off and on when clicked.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+"use client";
+import { Receipt } from "lucide-react";
+import { Icon, PropertyField, PropertyToggle } from "@revido/kit";
+export default function Example() {
+  return <PropertyToggle label="Billable" defaultPressed icon={<Icon as={Receipt} tone="tertiary" />} />;
 }
 ```
 
@@ -50051,7 +50115,12 @@ export default function PropertyAnatomy() {
     },
     "isSelected": {
       "type": "boolean",
-      "description": "Controlled selected for the property toggle; provide it when the application owns this state."
+      "description": "Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state."
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "description": "Initial pressed state when uncontrolled.",
+      "default": false
     },
     "isDisabled": {
       "type": "boolean",
@@ -50088,14 +50157,12 @@ export default function PropertyAnatomy() {
         "subtle",
         "ghost"
       ],
-      "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis.",
-      "default": "default"
+      "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis."
     }
   },
   "additionalProperties": false,
   "required": [
-    "label",
-    "isSelected"
+    "label"
   ]
 }
 ```
@@ -50211,6 +50278,23 @@ import { Clock } from "lucide-react";
 import { Icon, PropertyValue } from "@revido/kit";
 export default function Example() {
   return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>;
+}
+```
+
+### Centred icon, text and unit
+
+The leading visual, the value and its unit share one centred line, so a mixed value such as a status icon plus '2h 30m' stays optically level.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+import { Clock } from "lucide-react";
+import { Icon, PropertyValue } from "@revido/kit";
+export default function Example() {
+  return <>
+    <PropertyValue leading={{ kind: "status", category: "in-progress" }} unit="SP">7</PropertyValue>
+    <PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue>
+  </>;
 }
 ```
 
@@ -51806,7 +51890,11 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -52318,6 +52406,16 @@ Usage fragment · Supply the application values shown below.
 <p>Please review <RecordChip type="proposal" displayId="ACME-P2" label={proposal.title} /> before Friday.</p>
 ```
 
+### Compact anatomy
+
+One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<RecordChip type="deal" displayId="ACME-D2" label="Renewal" href="/deals/2" />
+```
+
 ### Light and dark
 
 Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
@@ -52330,11 +52428,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--muted` — Role: quiet inset fill tier, visible on raised cards. Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
@@ -52445,6 +52547,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `record-chip/every-record-type` — Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
+- `record-chip/compact-anatomy` — One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.
 - `record-chip/light-and-dark` — Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
 
 ## Unsupported props
@@ -53829,7 +53932,11 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -54397,7 +54504,11 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -55779,7 +55890,11 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -56494,6 +56609,16 @@ Usage fragment · Supply the application values shown below.
 <div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>
 ```
 
+### Default density rows
+
+Default density keeps the same full-width flex row with roomier padding; titles truncate cleanly while identifiers, status and the right-aligned metric keep their width.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<RecordRow summary={summary} density="default" onOpen={openRecord} />
+```
+
 ### Long meeting title and metric
 
 Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
@@ -56527,7 +56652,11 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -58898,7 +59027,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+One controlled switcher; the sliding pill follows the selected layout.
 
 Usage fragment · Supply the application values shown below.
 
@@ -59241,7 +59370,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `segmented-control/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `segmented-control/literal-anatomy` — One controlled switcher; the sliding pill follows the selected layout.
 
 ## Unsupported props
 
@@ -64214,7 +64343,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+One controlled sort menu; the trigger and the applied order follow each choice.
 
 Usage fragment · Supply the application values shown below.
 
@@ -64602,7 +64731,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sort-menu/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `sort-menu/literal-anatomy` — One controlled sort menu; the trigger and the applied order follow each choice.
 
 ## Unsupported props
 
@@ -69571,7 +69700,7 @@ An ordered, labelled tier control with a single keyboard stop.
 
 ### Estimate size
 
-Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.
+Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change.
 
 Usage fragment · Supply the application values shown below.
 
@@ -69579,6 +69708,17 @@ Usage fragment · Supply the application values shown below.
 <TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}
   minReason="Tiny is the smallest size." maxReason="Huge is the largest size."
   description="was Medium · Changed" />
+```
+
+### Limits
+
+At a limit the matching reason joins the caption block underneath the control, so the smallest and largest tiers explain why a direction is unavailable.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TierStepper label="Size" size="lg" options={sizeTiers} value="huge" onChange={setSize}
+  minReason="Tiny is the smallest size." maxReason="Huge is the largest size." />
 ```
 
 ## Tokens
@@ -69707,7 +69847,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate. (documented: Prop options is not a literal or binding.)
+- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change. (documented: Prop options is not a literal or binding.)
 
 ## Unsupported props
 

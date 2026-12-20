@@ -72,7 +72,7 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
     <span
       aria-hidden
       data-slot="file-drop-zone-icon"
-      className="flex size-10 items-center justify-center rounded-full border border-border bg-background-raised text-foreground-secondary transition-colors duration-(--duration-fast) ease-standard group-hover:border-primary/45 group-hover:text-primary-text group-data-[drop-target]:border-primary/60 group-data-[drop-target]:text-primary-text motion-reduce:transition-none"
+      className="flex size-(--size-step-10) items-center justify-center rounded-full border border-border bg-background-raised text-foreground-secondary transition-colors duration-(--duration-fast) ease-standard group-hover:border-primary/45 group-hover:text-primary-text group-data-[drop-target]:border-primary/60 group-data-[drop-target]:text-primary-text motion-reduce:transition-none"
     >
       <UploadCloud className="size-(--size-step-5)" strokeWidth={1.5} />
     </span>

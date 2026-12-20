@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+A controlled Display control; toggling Owner updates the trigger and the panel.
 
 Usage fragment · Supply the application values shown below.
 
@@ -760,8 +760,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `display-options/dutch-localization` — Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.
-- `display-options/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `display-options/literal-anatomy` — A controlled Display control; toggling Owner updates the trigger and the panel.
 
 ## Unsupported props
 

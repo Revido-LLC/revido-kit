@@ -71,7 +71,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+One controlled picker; the swatch and hex follow every choice.
 
 Usage fragment · Supply the application values shown below.
 
@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `color-picker/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `color-picker/literal-anatomy` — One controlled picker; the swatch and hex follow every choice.
 
 ## Unsupported props
 

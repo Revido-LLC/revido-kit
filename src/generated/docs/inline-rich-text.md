@@ -37,12 +37,12 @@ Renders React nodes only and never interprets input as HTML.
 
 ### Link and bold
 
-Short record links stay together and bold adds emphasis.
+Short record links stay together and bold adds emphasis without collapsing the words around them.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<InlineRichText>{"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**"}</InlineRichText>
+<InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>
 ```
 
 ### Kept literal
@@ -136,7 +136,7 @@ const columns = helper.columns([
 
 ## Candidates
 
-- `inline-rich-text/link-and-bold` — Short record links stay together and bold adds emphasis.
+- `inline-rich-text/link-and-bold` — Short record links stay together and bold adds emphasis without collapsing the words around them.
 - `inline-rich-text/kept-literal` — Unsupported Markdown and HTML-like text remain ordinary text.
 
 ## Unsupported props

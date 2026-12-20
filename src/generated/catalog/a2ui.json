@@ -987,6 +987,10 @@
           "type": "string",
           "description": "Accessible remove name. Pass a translation for non-English UIs."
         },
+        "removeButtonClassName": {
+          "type": "string",
+          "description": "Extra classes for the remove control; the shared compact chip remove button is always applied."
+        },
         "retryLabel": {
           "type": "string",
           "description": "Accessible retry name. Pass a translation for non-English UIs."
@@ -19894,7 +19898,12 @@
         },
         "isSelected": {
           "type": "boolean",
-          "description": "Controlled selected for the property toggle; provide it when the application owns this state."
+          "description": "Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state."
+        },
+        "defaultPressed": {
+          "type": "boolean",
+          "description": "Initial pressed state when uncontrolled.",
+          "default": false
         },
         "isDisabled": {
           "type": "boolean",
@@ -19931,14 +19940,12 @@
             "subtle",
             "ghost"
           ],
-          "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis.",
-          "default": "default"
+          "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis."
         }
       },
       "additionalProperties": false,
       "required": [
-        "label",
-        "isSelected"
+        "label"
       ],
       "description": "Bordered 28px pressed-pill or a Switch inside PropertyField for an immediate boolean record property, with an optional icon and focusable disabled explanation."
     },

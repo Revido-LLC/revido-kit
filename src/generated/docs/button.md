@@ -139,15 +139,17 @@ Usage fragment · Supply the application values shown below.
 
 ### Hold to confirm
 
-HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode="hold".
+HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. This demo counts each confirmation, shows the tally, and resets it. AlertDialog uses it for confirmMode="hold".
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+const [confirmed, setConfirmed] = useState(0);
+<HoldToConfirmButton variant="danger" onConfirm={() => setConfirmed((count) => count + 1)}>
   <Trash2 /> Hold to delete
 </HoldToConfirmButton>
-<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>
+<span role="status">{confirmed} confirmed</span>
+<Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>
 ```
 
 ### Toggle (pressed)

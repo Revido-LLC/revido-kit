@@ -1323,6 +1323,11 @@
           "code": "<AnnouncementBadge lead=\"New\" title=\"Circular gauges are live\" icon=\"sparkles\" href=\"/changelog\" />\n<AnnouncementBadge variant=\"soft\" tone=\"success\" lead=\"v0.25\" title=\"Release notes published\" href=\"/releases\" />"
         },
         {
+          "name": "One icon inside the lead pill",
+          "description": "The leading icon joins the lead chip instead of floating beside it, in both variants.",
+          "code": "<AnnouncementBadge lead=\"New\" title=\"Icon sits inside the pill\" icon=\"sparkles\" />"
+        },
+        {
           "name": "Semantic tones",
           "description": "Lead chip adapts across neutral, primary, success, warning, danger, and info tones.",
           "code": "<AnnouncementBadge tone=\"warning\" lead=\"Notice\" title=\"Rate limit update\" />"
@@ -1603,6 +1608,13 @@
           "required": false,
           "default": "`Open ${item.name}`",
           "description": "Accessible open name. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "removeButtonClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes for the remove control; the shared compact chip remove button is always applied.",
           "source": "kit"
         },
         {
@@ -3226,8 +3238,8 @@
         },
         {
           "name": "Hold to confirm",
-          "description": "HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode=\"hold\".",
-          "code": "<HoldToConfirmButton variant=\"danger\" onConfirm={deleteProject}>\n  <Trash2 /> Hold to delete\n</HoldToConfirmButton>\n<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>"
+          "description": "HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. This demo counts each confirmation, shows the tally, and resets it. AlertDialog uses it for confirmMode=\"hold\".",
+          "code": "const [confirmed, setConfirmed] = useState(0);\n<HoldToConfirmButton variant=\"danger\" onConfirm={() => setConfirmed((count) => count + 1)}>\n  <Trash2 /> Hold to delete\n</HoldToConfirmButton>\n<span role=\"status\">{confirmed} confirmed</span>\n<Button variant=\"ghost\" size=\"sm\" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>"
         },
         {
           "name": "Toggle (pressed)",
@@ -6908,7 +6920,7 @@
         },
         {
           "name": "Literal anatomy",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "One controlled picker; the swatch and hex follow every choice.",
           "code": "<ColorPicker aria-label=\"Custom color\" value=\"hsl(210, 50%, 50%)\" />"
         }
       ],
@@ -12170,7 +12182,7 @@
         },
         {
           "name": "Literal anatomy",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "A controlled Display control; toggling Owner updates the trigger and the panel.",
           "code": "<DisplayOptions value={{ properties: [\"owner\"] }} defaultValue={{ properties: [\"owner\"] }} properties={[{ id: \"owner\", label: \"Owner\" }]} />"
         }
       ],
@@ -14596,17 +14608,17 @@
         },
         {
           "name": "Literal anatomy 1",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "Interactive component anatomy; the preview owns its filter state.",
           "code": "<FilterBar fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />"
         },
         {
           "name": "Literal anatomy 2",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "Interactive component anatomy; the preview owns its filter state.",
           "code": "<FilterButton fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />"
         },
         {
           "name": "Literal anatomy 3",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "Interactive component anatomy; the preview owns its filter state.",
           "code": "<FilterChips fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />"
         }
       ],
@@ -15038,7 +15050,7 @@
         {
           "name": "Hold to confirm",
           "description": "Shows HoldToConfirmButton in the Button pattern. Use it when composing that part of Button.",
-          "code": "<HoldToConfirmButton variant=\"danger\" onConfirm={deleteProject}>\n  <Trash2 /> Hold to delete\n</HoldToConfirmButton>\n<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>"
+          "code": "const [confirmed, setConfirmed] = useState(0);\n<HoldToConfirmButton variant=\"danger\" onConfirm={() => setConfirmed((count) => count + 1)}>\n  <Trash2 /> Hold to delete\n</HoldToConfirmButton>\n<span role=\"status\">{confirmed} confirmed</span>\n<Button variant=\"ghost\" size=\"sm\" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>"
         }
       ],
       "props": [
@@ -15863,6 +15875,11 @@
           "name": "Full form only",
           "description": "Shows full form only with InlineAddRow. Use it to create several child records using only their names.",
           "code": "<InlineAddRow label=\"Add feature\" onOpenFullForm={openFeatureForm} />"
+        },
+        {
+          "name": "Controlled editor",
+          "description": "A section header can own the trigger while InlineAddRow owns the draft: isOpen and onOpenChange synchronize it, and hideTrigger removes the duplicate row action.",
+          "code": "const [open, setOpen] = useState(false);\n<Button variant=\"outline\" size=\"sm\" onPress={() => setOpen(!open)}>Add task</Button>\n<InlineAddRow label=\"Add task\" onCreate={createTask} isOpen={open} onOpenChange={setOpen} hideTrigger />"
         }
       ],
       "props": [
@@ -15971,7 +15988,7 @@
       "controls": {
         "text": {
           "type": "text",
-          "default": "[D-1](https://x.test/dash/deals/D-1) is **on_track**"
+          "default": "Milestone [M-12](https://x.test/milestones/M-12) is **on track** for Friday's release."
         },
         "linkVariant": {
           "type": "select",
@@ -15988,8 +16005,8 @@
       "examples": [
         {
           "name": "Link and bold",
-          "description": "Short record links stay together and bold adds emphasis.",
-          "code": "<InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>"
+          "description": "Short record links stay together and bold adds emphasis without collapsing the words around them.",
+          "code": "<InlineRichText>{\"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release.\"}</InlineRichText>"
         },
         {
           "name": "Kept literal",
@@ -21986,7 +22003,7 @@
         },
         {
           "name": "Literal anatomy",
-          "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
+          "description": "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
           "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Ada\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
@@ -25267,6 +25284,11 @@
           "code": "\"use client\";\nimport { useState } from \"react\";\nimport { Clock } from \"lucide-react\";\nimport { Icon, PropertyField, PropertyNumber } from \"@revido/kit\";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(3.5);\n  return (\n    <PropertyField label=\"Estimate\" layout=\"row\" labelAdornment={<span>Optional</span>}>\n      <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" />\n    </PropertyField>\n  );\n}"
         },
         {
+          "name": "Optional and empty placeholder",
+          "description": "The label keeps its weight while the Optional hint and an empty value step back to the muted placeholder tone.",
+          "code": "import { PropertyField, PropertyValue } from \"@revido/kit\";\nexport default function Example() {\n  return <>\n    <PropertyField label=\"Due date\" labelAdornment={<span>Optional</span>}><PropertyValue isEmpty>Add a date</PropertyValue></PropertyField>\n    <PropertyField label=\"Owner\"><PropertyValue>Ana Costa</PropertyValue></PropertyField>\n  </>;\n}"
+        },
+        {
           "name": "Property icon and value avatar",
           "description": "The label's user icon and the selected person's avatar have different roles.",
           "code": "\"use client\";\nimport { useState } from \"react\";\nimport { UserPlus } from \"lucide-react\";\nimport { Icon, PropertyField, PropertySelect, personOption } from \"@revido/kit\";\nconst people = [personOption({ id: \"ana\", name: \"Ana Costa\" })];\nexport default function Example() {\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  return <PropertyField label=\"Assignee\" layout=\"row\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}>\n    <PropertySelect label=\"Assignee\" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />\n  </PropertyField>;\n}"
@@ -26083,7 +26105,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Bordered 28px pressed-pill or a Switch inside PropertyField for an immediate boolean record property, with an optional icon and focusable disabled explanation.",
-      "docs": "A bordered 28px pressed-pill toggle for an immediate record property such as Billable.\nInside PropertyField it becomes a Switch aligned with other rail values.\nDisabled toggles with a reason remain focusable to explain the restriction.\nUse Checkbox for form submission and Switch for standalone settings.",
+      "docs": "A bordered 28px pressed-pill toggle for an immediate record property such as Billable.\nInside PropertyField it becomes a Switch aligned with other rail values.\nWorks controlled (`isSelected` + `onChange`) or uncontrolled (`defaultPressed`).\nDisabled toggles with a reason remain focusable to explain the restriction.\nUse Checkbox for form submission and Switch for standalone settings.",
       "whenToUse": [
         "Boolean property-bar chips; use PropertyField to render a rail Switch.",
         "icon identifies the property in both states. A boolean has no options or option leading."
@@ -26141,6 +26163,11 @@
           "code": "\"use client\";\nimport { useState } from \"react\";\nimport { Receipt } from \"lucide-react\";\nimport { Icon, PropertyToggle } from \"@revido/kit\";\n\nexport default function Example() {\n  const [billable, setBillable] = useState(false);\n  return <PropertyToggle label=\"Billable\"\n    isSelected={billable} onChange={setBillable}\n    isDisabled={false} disabledReason=\"\" />;\n}"
         },
         {
+          "name": "Uncontrolled default pressed",
+          "description": "Omitting isSelected lets the chip own its pressed state; the same switch visuals flip between off and on when clicked.",
+          "code": "\"use client\";\nimport { Receipt } from \"lucide-react\";\nimport { Icon, PropertyField, PropertyToggle } from \"@revido/kit\";\nexport default function Example() {\n  return <PropertyToggle label=\"Billable\" defaultPressed icon={<Icon as={Receipt} tone=\"tertiary\" />} />;\n}"
+        },
+        {
           "name": "Disabled with reason",
           "description": "Shows disabled with reason with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.",
           "code": "\"use client\";\nimport { useState } from \"react\";\nimport { Receipt } from \"lucide-react\";\nimport { Icon, PropertyToggle } from \"@revido/kit\";\n\nexport default function Example() {\n  const [billable, setBillable] = useState(true);\n  return <PropertyToggle label=\"Billable\" icon={<Icon as={Receipt} tone=\"tertiary\" />}\n    isSelected={billable} onChange={setBillable}\n    isDisabled={true} disabledReason=\"Only finance can change billing\" />;\n}"
@@ -26158,13 +26185,6 @@
       ],
       "props": [
         {
-          "name": "isSelected",
-          "type": "boolean",
-          "required": true,
-          "description": "Controlled selected for the property toggle; provide it when the application owns this state.",
-          "source": "kit"
-        },
-        {
           "name": "label",
           "type": "string",
           "required": true,
@@ -26172,10 +26192,11 @@
           "source": "kit"
         },
         {
-          "name": "onChange",
-          "type": "(selected: boolean) => void",
-          "required": true,
-          "description": "Receive changes from the property toggle; use it to update controlled application state.",
+          "name": "defaultPressed",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Initial pressed state when uncontrolled.",
           "source": "kit"
         },
         {
@@ -26201,10 +26222,24 @@
           "source": "kit"
         },
         {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state.",
+          "source": "kit"
+        },
+        {
           "name": "layout",
           "type": "\"chip\" | \"field\"",
           "required": false,
           "description": "Bordered chip, or a Switch rail value; inferred inside PropertyField.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((selected: boolean) => void)",
+          "required": false,
+          "description": "Receive changes from the property toggle; use it to update controlled application state.",
           "source": "kit"
         },
         {
@@ -26219,7 +26254,6 @@
           "name": "variant",
           "type": "ControlVariant",
           "required": false,
-          "default": "\"default\"",
           "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis.",
           "source": "kit"
         }
@@ -26293,6 +26327,11 @@
           "name": "Leading precedence",
           "description": "Shows leading precedence with PropertyValue. Use it for computed values and facts in a record rail.",
           "code": "import { Clock } from \"lucide-react\";\nimport { Icon, PropertyValue } from \"@revido/kit\";\nexport default function Example() {\n  return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: \"status\", category: \"done\" }}>Done</PropertyValue>;\n}"
+        },
+        {
+          "name": "Centred icon, text and unit",
+          "description": "The leading visual, the value and its unit share one centred line, so a mixed value such as a status icon plus '2h 30m' stays optically level.",
+          "code": "import { Clock } from \"lucide-react\";\nimport { Icon, PropertyValue } from \"@revido/kit\";\nexport default function Example() {\n  return <>\n    <PropertyValue leading={{ kind: \"status\", category: \"in-progress\" }} unit=\"SP\">7</PropertyValue>\n    <PropertyValue icon={<Icon as={Clock} tone=\"tertiary\" />}>2h 30m</PropertyValue>\n  </>;\n}"
         },
         {
           "name": "No value yet",
@@ -27399,7 +27438,11 @@
       ],
       "tokens": [
         "background-hover",
+        "background-active",
+        "foreground",
         "foreground-secondary",
+        "foreground-tertiary",
+        "ring",
         "radius-control"
       ],
       "related": [
@@ -27474,11 +27517,15 @@
         "Cmd/Ctrl-click follows its page link."
       ],
       "tokens": [
-        "muted",
+        "background-raised",
         "border-subtle",
         "border",
+        "primary",
         "background-hover",
-        "foreground"
+        "background-active",
+        "foreground",
+        "foreground-tertiary",
+        "radius-control"
       ],
       "related": [
         "RecordPreview",
@@ -27505,6 +27552,11 @@
           "name": "Long label in prose",
           "description": "Shows long label in prose with RecordChip. Use it for name a known, available record or person inside a message.",
           "code": "<p>Please review <RecordChip type=\"proposal\" displayId=\"ACME-P2\" label={proposal.title} /> before Friday.</p>"
+        },
+        {
+          "name": "Compact anatomy",
+          "description": "One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.",
+          "code": "<RecordChip type=\"deal\" displayId=\"ACME-D2\" label=\"Renewal\" href=\"/deals/2\" />"
         },
         {
           "name": "Light and dark",
@@ -28203,7 +28255,11 @@
       ],
       "tokens": [
         "background-hover",
+        "background-active",
+        "foreground",
         "foreground-secondary",
+        "foreground-tertiary",
+        "ring",
         "radius-control"
       ],
       "related": [
@@ -28294,7 +28350,11 @@
       ],
       "tokens": [
         "background-hover",
+        "background-active",
+        "foreground",
         "foreground-secondary",
+        "foreground-tertiary",
+        "ring",
         "radius-control"
       ],
       "related": [
@@ -28588,7 +28648,11 @@
       ],
       "tokens": [
         "background-hover",
+        "background-active",
+        "foreground",
         "foreground-secondary",
+        "foreground-tertiary",
+        "ring",
         "radius-control"
       ],
       "related": [
@@ -28691,7 +28755,11 @@
       ],
       "tokens": [
         "background-hover",
+        "background-active",
+        "foreground",
         "foreground-secondary",
+        "foreground-tertiary",
+        "ring",
         "radius-control"
       ],
       "related": [
@@ -28721,6 +28789,11 @@
           "name": "Preview body",
           "description": "Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
           "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview summary={summary} /></div>"
+        },
+        {
+          "name": "Default density rows",
+          "description": "Default density keeps the same full-width flex row with roomier padding; titles truncate cleanly while identifiers, status and the right-aligned metric keep their width.",
+          "code": "<RecordRow summary={summary} density=\"default\" onOpen={openRecord} />"
         },
         {
           "name": "Long meeting title and metric",
@@ -29960,7 +30033,7 @@
         },
         {
           "name": "Literal anatomy",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "One controlled switcher; the sliding pill follows the selected layout.",
           "code": "<SegmentedControl aria-label=\"Layout\" value=\"list\" options={[{ value: \"list\", label: \"List\" }, { value: \"board\", label: \"Board\" }]} />"
         }
       ],
@@ -33050,7 +33123,7 @@
         },
         {
           "name": "Literal anatomy",
-          "description": "Static component anatomy; bind events in the consuming app.",
+          "description": "One controlled sort menu; the trigger and the applied order follow each choice.",
           "code": "<SortMenu options={[{ id: \"name\", label: \"Name\" }]} value={{ field: \"name\", direction: \"asc\" }} defaultValue={{ field: \"name\", direction: \"asc\" }} />"
         }
       ],
@@ -36238,8 +36311,13 @@
       "examples": [
         {
           "name": "Estimate size",
-          "description": "Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.",
+          "description": "Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change.",
           "code": "<TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n  minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n  description=\"was Medium · Changed\" />"
+        },
+        {
+          "name": "Limits",
+          "description": "At a limit the matching reason joins the caption block underneath the control, so the smallest and largest tiers explain why a direction is unavailable.",
+          "code": "<TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value=\"huge\" onChange={setSize}\n  minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\" />"
         }
       ],
       "props": [

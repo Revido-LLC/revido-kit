@@ -91,8 +91,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
   const a = (step: Parameters<typeof accent>[1], alpha?: number) => accent(theme, step, alpha);
   const brand = theme.colors.brand;
-  const brandLightness = typeof brand === "string" ? hexToOklch(brand).l : brand.l;
+  const brandColor = typeof brand === "string" ? hexToOklch(brand) : brand;
+  const brandLightness = brandColor.l;
   const onBrand = brandLightness >= 0.55 ? n(1000) : n(0);
+  /** Dark-mode brand fill stays ≥ 3:1 on the dark page even for deep brand hues. */
+  const darkPrimary = oklch(Math.max(brandLightness, 0.52), brandColor.c, brandColor.h);
   /** Translucent neutral layers; the argument is a percentage. */
   const ink = (pct: number) => n(1000, pct / 100);
   const white = (pct: number) => n(0, pct / 100);
@@ -114,11 +117,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Recessed areas inside a surface: table headers, wells, code blocks."),
     color("background-input-subtle", "color.background.inputSubtle", n(50), n(925),
       "Quiet resting inputs inside raised panels; a small sunken step that lifts on focus."),
-    color("background-hover", "color.background.hover", ink(4.5), white(6),
+    color("background-hover", "color.background.hover", ink(6), white(8),
       "Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface."),
-    color("background-active", "color.background.active", ink(8), white(10),
+    color("background-active", "color.background.active", ink(11), white(14),
       "Pressed / current-page state layer (e.g. active sidebar item)."),
-    color("background-selected", "color.background.selected", a(500, 0.1), a(500, 0.2),
+    color("background-selected", "color.background.selected", a(500, 0.12), a(500, 0.22),
       "Selected rows and items. Accent-tinted, translucent."),
     color("card", "color.card.default", n(0), n(900), "shadcn alias of background-raised for Card."),
     color("card-foreground", "color.card.foreground", n(950), n(100), "Text on cards."),
@@ -127,10 +130,12 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("popover-foreground", "color.popover.foreground", n(950), n(100), "Text in popovers."),
     color("secondary", "color.secondary.default", n(100), n(800),
       "Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus."),
+    color("secondary-hover", "color.secondary.hover", n(150), n(700),
+      "Hovered secondary (neutral) control fill."),
     color("secondary-foreground", "color.secondary.foreground", n(950), n(100), "Text on secondary fills."),
     color("muted", "color.muted.default", n(100), n(850),
       "Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them."),
-    color("accent", "color.accent.default", ink(4.5), white(6),
+    color("accent", "color.accent.default", ink(6), white(8),
       "shadcn 'accent' = neutral hover fill (NOT the brand colour — that is `primary`)."),
     color("accent-foreground", "color.accent.foreground", n(950), n(100), "Text on accent hover fills."),
     color("background-secondary", "color.background.secondary", n(100), n(975),
@@ -151,7 +156,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // ── Lines ──────────────────────────────────────────────────────────────
     color("border", "color.border.default", ink(9), white(8), "Default hairline: dividers, card and input borders."),
     color("border-subtle", "color.border.subtle", ink(6), white(5.5), "Quiet separators inside a surface."),
-    color("border-strong", "color.border.strong", ink(15), white(14), "Emphasised borders: hovered inputs, split views."),
+    color("border-strong", "color.border.strong", ink(26), white(24), "Emphasised borders: hovered inputs, split views."),
     color("border-graphic", "color.border.graphic", n(500), n(600),
       "Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border."),
     color("input", "color.input.default", ink(15), white(12), "Form control border."),
@@ -159,17 +164,19 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`."),
 
     // ── Accent (brand) ─────────────────────────────────────────────────────
-    color("primary", "color.primary.default", a(500), a(500), "Brand accent: primary buttons, focus, selection."),
+    color("primary", "color.primary.default", a(500), darkPrimary, "Brand accent: primary buttons, focus, selection."),
     color("primary-foreground", "color.primary.foreground", onBrand, onBrand, "Text on primary fills."),
     color("primary-hover", "color.primary.hover", a(600), a(400), "Hovered primary fill."),
     color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
+    color("primary-text-hover", "color.primary.textHover", a(700), a(200),
+      "Hovered accent-coloured text and links on surfaces (AA)."),
 
     // Badges can overlap glyphs (notification counts). Keep the soft tint but
     // composite it over the page surface so the glyph cannot show through.
     color("badge-neutral", "color.badge.neutral",
-      `color-mix(in srgb, ${n(1000)} 8%, ${n(25)})`,
-      `color-mix(in srgb, ${n(0)} 10%, ${n(950)})`,
+      `color-mix(in srgb, ${n(1000)} 11%, ${n(25)})`,
+      `color-mix(in srgb, ${n(0)} 14%, ${n(950)})`,
       "Opaque neutral soft badge surface, including overlaid counts."),
     color("badge-primary", "color.badge.primary",
       `color-mix(in srgb, ${a(500)} 10%, ${n(25)})`,
@@ -201,6 +208,12 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     );
   }
 
+  tokens.push(
+    color("destructive-subtle-hover", "color.destructive.subtleHover",
+      hued(0.6, 0.15, 27, 0.18), hued(0.65, 0.15, 27, 0.28),
+      "Hovered soft destructive button fill."),
+  );
+
   BADGE_CATEGORY_HUES.forEach((hue, i) => {
     const n1 = i + 1;
     tokens.push(
@@ -229,7 +242,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // ── Shell (shadcn sidebar contract) ─────────────────────────────────────
     color("sidebar", "color.sidebar.default", n(75), n(975), "Sidebar background (= background-canvas)."),
     color("sidebar-foreground", "color.sidebar.foreground", n(700), n(300), "Sidebar item text."),
-    color("sidebar-accent", "color.sidebar.accent", ink(8), white(10), "Active sidebar item."),
+    color("sidebar-accent", "color.sidebar.accent", ink(11), white(14), "Active sidebar item."),
     color("sidebar-accent-foreground", "color.sidebar.accent-foreground", n(950), n(100), "Active sidebar item text."),
     color("sidebar-border", "color.sidebar.border", ink(6), white(5.5), "Sidebar separators."),
     color("sidebar-ring", "color.sidebar.ring", a(500), a(400), "Sidebar focus ring."),

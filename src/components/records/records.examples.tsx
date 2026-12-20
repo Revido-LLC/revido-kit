@@ -22,7 +22,7 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Enter opens the record panel.", "Cmd/Ctrl+Enter follows a real page link.", "Arrow keys move through a RecordList."],
   tokens: ["background-hover", "background-active", "foreground", "foreground-secondary", "foreground-tertiary", "ring", "radius-control"], related: ["ListRow", "WorkItemRow", "KanbanCard", "RecordDrawer", "HoverCard"],
   subcomponents: ["RecordCard", "RecordList", "RecordPeek", "RecordProvider"],
-  preview: () => <div className="max-w-(--size-step-72)"><RecordRow summary={records[0]!} /><RecordRow summary={records[1]!} /></div>,
+  preview: () => <div className="flex w-full max-w-lg flex-col gap-1"><RecordRow summary={records[0]!} /><RecordRow summary={records[1]!} /></div>,
   playground: () => <Demo />,
 }, [
   { name: "Compact rows and card",

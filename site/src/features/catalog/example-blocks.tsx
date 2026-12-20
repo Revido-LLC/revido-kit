@@ -53,6 +53,15 @@ function ControlField({name, control, value, onChange}: {name: string; control: 
 }
 
 /**
+ * The live playground render, kept in its own component so the hooks it uses stay in a stable component
+ * position: the playground function is called during render, and calling it inline would let its hooks
+ * change the hook order of `Playground` when controls or values change.
+ */
+function PlaygroundCanvas({render, values, update}: {render: NonNullable<LiveModule['playground']>; values: ControlValues; update: (patch: ControlValues) => void}) {
+  return <KitProvider><PreviewBoundary fallback={<p className="example-note">This preview could not be rendered for these values.</p>}>{render(values, update)}</PreviewBoundary></KitProvider>;
+}
+
+/**
  * Interactive controls for a component's documented `controls`: the live preview is the compiled playground from
  * `loadPreview()`, and the JSX snippet beside it follows the same values so what you see is what you copy.
  */
@@ -83,7 +92,7 @@ function Playground({component, controls, playground, playgroundCode, onDemand}:
         <div className="flex min-h-40 items-center justify-center overflow-auto rounded-control border border-border-subtle bg-background-raised p-6">
           {playground
             ? started
-              ? <KitProvider><PreviewBoundary fallback={<p className="example-note">This preview could not be rendered for these values.</p>}>{playground(values, update)}</PreviewBoundary></KitProvider>
+              ? <PlaygroundCanvas render={playground} values={values} update={update} />
               : <div className="example-ondemand">
                   <p className="example-note">This preview opens a dialog or takes focus as soon as it runs, so it starts when you ask.</p>
                   <Button variant="outline" size="sm" onPress={() => setStarted(true)}>Show live preview</Button>
@@ -153,8 +162,10 @@ function ExampleBlock({example, loading, onDemand, previewAbove}: {example: Pair
  * `previewAbove` is for pages whose live examples already render full width at the top of the page: the blocks then
  * show only the code and point there, so no example is rendered twice.
  */
-export function ExampleBlocks({slug, component, controls, previewPolicy, examples, previewAbove = false}: {
+export function ExampleBlocks({slug, parentSlug, component, controls, previewPolicy, examples, previewAbove = false}: {
   slug: string;
+  /** The parent component's slug for a part, so its page can borrow the parent's live examples. */
+  parentSlug?: string;
   component: string;
   controls?: PreviewControls;
   previewPolicy?: PreviewPolicy;
@@ -167,13 +178,19 @@ export function ExampleBlocks({slug, component, controls, previewPolicy, example
     setLive(null);
     loadPreview(slug)
       .then(module => {
+        if (!active) return null;
+        // A part's own module may have no live examples; fall back to the parent's so the page is not code-only.
+        if (!parentSlug || parentSlug === slug || (module?.examples.length ?? 0) > 0) return module;
+        return loadPreview(parentSlug);
+      })
+      .then(module => {
         if (!active) return;
         const meta = module?.meta as unknown as {playground?: LiveModule['playground']; playgroundCode?: LiveModule['playgroundCode']} | undefined;
         setLive({examples: previewAbove ? [] : module?.examples ?? [], playground: meta?.playground, playgroundCode: meta?.playgroundCode});
       })
       .catch(() => { if (active) setLive({examples: []}); });
     return () => { active = false; };
-  }, [slug, previewAbove]);
+  }, [slug, parentSlug, previewAbove]);
   const paired = pairExamples(examples, live?.examples ?? []);
   const hasControls = Boolean(controls && Object.keys(controls).length > 0);
   if (paired.length === 0 && !hasControls) return null;

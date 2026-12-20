@@ -415,7 +415,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
         </div>
         <div role="rowgroup">
           {loading ? Array.from({ length: 5 }, (_, index) => <div role="row" key={index} aria-rowindex={index + 2} style={{ ...layout, height: safeRowHeight }} className="grid">
-            {Array.from({ length: visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0) }, (_, c) => <div role="gridcell" key={c} aria-colindex={c + 1} className="border-b border-border-subtle p-2"><Skeleton className="h-(--size-step-4) w-full" /></div>)}
+            {Array.from({ length: visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0) }, (_, c) => <div role="gridcell" key={c} aria-colindex={c + 1} className="flex items-center border-b border-border-subtle p-2"><Skeleton className="h-(--size-step-4) w-full" /></div>)}
           </div>) : !rows.length || !visible.length ? <div role="row" aria-rowindex={2}><div role="gridcell" aria-colindex={1} className="p-6">{emptyState}</div></div> : <>
             {windowRows.map((row, offset) => <Fragment key={row.id}>
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}

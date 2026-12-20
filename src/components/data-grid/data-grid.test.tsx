@@ -253,6 +253,7 @@ describe("DataGrid", () => {
     const { rerender, container } = setup({ loading: true });
     expect(screen.getByRole("grid")).toHaveAttribute("aria-busy", "true");
     expect(container.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
+    for (const cell of container.querySelectorAll('[role="gridcell"]')) expect(cell).toHaveClass("flex", "items-center");
     expect(screen.queryByRole("textbox")).toBeNull();
     rerender(<DataGrid aria-label="Records" data={[]} columns={buildColumns()} onCellCommit={vi.fn()} emptyState={<p>Create the first record</p>} />);
     expect(screen.getByText("Create the first record")).toBeInTheDocument();

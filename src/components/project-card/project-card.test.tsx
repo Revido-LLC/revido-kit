@@ -10,7 +10,12 @@ describe("ProjectCard", () => {
     expect(screen.getByText("$6,043")).toBeInTheDocument();
     expect(screen.getByText("On track")).toBeInTheDocument();
     expect(screen.getByText("4 people")).toBeInTheDocument();
-    expect(container.querySelector('[data-slot="project-card"]')).toHaveAttribute("data-size", "compact");
+    const card = container.querySelector('[data-slot="project-card"]')!;
+    expect(card).toHaveAttribute("data-size", "compact");
+    expect(card).toHaveClass("p-4", "hover:border-primary/40", "hover:shadow-control-hover", "active:shadow-control-active", "duration-(--duration-fast)");
+    expect(container.querySelector('[data-slot="project-card-metric"]')).toHaveClass("gap-0.5");
+    expect(screen.getByText("$6,043")).toHaveClass("text-xl", "font-semibold", "tracking-tight", "tabular-nums", "text-foreground");
+    expect(screen.getByText("Labour cost")).toHaveClass("text-xs", "text-foreground-tertiary");
   });
   it("does not invent a project status or metric", () => {
     const { container } = render(<ProjectCard title="New project" />);

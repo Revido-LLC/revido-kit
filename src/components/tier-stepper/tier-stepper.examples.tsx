@@ -14,9 +14,19 @@ const sizes = [
   { value: "huge", label: "Huge" },
 ] as const;
 
+type Size = (typeof sizes)[number]["value"];
+
 function SizeExample() {
-  const [size, setSize] = useState<(typeof sizes)[number]["value"]>("large");
-  return <TierStepper label="Size" size="lg" options={sizes} value={size} onChange={setSize} minReason="Tiny is the smallest size." maxReason="Huge is the largest size." description="was Medium · Changed" />;
+  const [size, setSize] = useState<Size>("large");
+  const [previous, setPrevious] = useState<Size | null>(null);
+  const change = (next: Size) => { setPrevious(size); setSize(next); };
+  const previousLabel = previous ? sizes.find((option) => option.value === previous)?.label : null;
+  return <TierStepper label="Size" size="lg" options={sizes} value={size} onChange={change} minReason="Tiny is the smallest size." maxReason="Huge is the largest size." description={previousLabel ? `was ${previousLabel} · Changed` : "Use the arrows or keys to change the tier."} />;
+}
+
+function LimitsExample() {
+  const [size, setSize] = useState<Size>("huge");
+  return <TierStepper label="Size" size="lg" options={sizes} value={size} onChange={setSize} minReason="Tiny is the smallest size." maxReason="Huge is the largest size." />;
 }
 
 export const { meta, examples } = defineExamples({
@@ -32,5 +42,9 @@ export const { meta, examples } = defineExamples({
   related: ["NumberField", "Switch"],
 }, [
   { name: "Estimate size",
-  description: "Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.", render: () => <SizeExample />, code: '<TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}\n  minReason="Tiny is the smallest size." maxReason="Huge is the largest size."\n  description="was Medium · Changed" />' },
+  description: "Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change.",
+  render: () => <SizeExample />, code: '<TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}\n  minReason="Tiny is the smallest size." maxReason="Huge is the largest size."\n  description="was Medium · Changed" />' },
+  { name: "Limits",
+  description: "At a limit the matching reason joins the caption block underneath the control, so the smallest and largest tiers explain why a direction is unavailable.",
+  render: () => <LimitsExample />, code: '<TierStepper label="Size" size="lg" options={sizeTiers} value="huge" onChange={setSize}\n  minReason="Tiny is the smallest size." maxReason="Huge is the largest size." />' },
 ]);

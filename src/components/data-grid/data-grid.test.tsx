@@ -253,6 +253,7 @@ describe("DataGrid", () => {
     const { rerender, container } = setup({ loading: true });
     expect(screen.getByRole("grid")).toHaveAttribute("aria-busy", "true");
     expect(container.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
+    for (const cell of container.querySelectorAll('[role="gridcell"]')) expect(cell).toHaveClass("flex", "items-center");
     expect(screen.queryByRole("textbox")).toBeNull();
     rerender(<DataGrid aria-label="Records" data={[]} columns={buildColumns()} onCellCommit={vi.fn()} emptyState={<p>Create the first record</p>} />);
     expect(screen.getByText("Create the first record")).toBeInTheDocument();
@@ -296,6 +297,36 @@ describe("DataGrid", () => {
     fireEvent(resize, new MouseEvent("pointerup", { bubbles: true, clientX: 140 }));
     fireEvent(resize, new MouseEvent("pointermove", { bubbles: true, clientX: 200 }));
     expect(resize).toHaveAttribute("aria-valuenow", "220");
+  });
+  it("marks the column resizer as dragging while the pointer is down", () => {
+    setup();
+    const resize = screen.getByRole("separator", { name: "Resize Name" });
+    expect(resize).not.toHaveAttribute("data-dragging");
+    fireEvent(resize, new MouseEvent("pointerdown", { bubbles: true, clientX: 100 }));
+    expect(resize).toHaveAttribute("data-dragging", "true");
+    expect(resize).toHaveClass("data-[dragging]:bg-primary", "active:bg-primary");
+    fireEvent(resize, new MouseEvent("pointerup", { bubbles: true, clientX: 100 }));
+    expect(resize).not.toHaveAttribute("data-dragging");
+  });
+  it("suppresses hover fill on restricted cells and disabled resizers", () => {
+    const columns = buildColumns();
+    columns[0] = { ...columns[0]!, isDisabled: () => true };
+    setup({ columns, isDisabled: true });
+    const cell = cells()[0]!;
+    expect(cell).toHaveAttribute("aria-disabled", "true");
+    expect(cell.className.split(" ")).not.toContain("hover:bg-background-hover");
+    expect(cell.className.split(" ")).not.toContain("pressed:bg-background-active");
+    const resize = screen.getByRole("separator", { name: "Resize Name" });
+    expect(resize).toHaveAttribute("aria-disabled", "true");
+    expect(resize).toHaveClass("cursor-not-allowed", "opacity-50");
+    expect(resize.className).not.toContain("cursor-col-resize");
+    expect(resize.className).not.toContain("hover:bg-border-strong");
+  });
+  it("gives editor actions pressed and disabled states", () => {
+    setup();
+    fireEvent.keyDown(cells()[0]!, { key: "F2" });
+    const save = screen.getByRole("button", { name: "Save" });
+    expect(save).toHaveClass("pressed:bg-background-active", "active:bg-background-active", "disabled:pointer-events-none");
   });
   it("ignores IME composition and global disabled cells", () => {
     const { rerender } = setup();

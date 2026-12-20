@@ -27,19 +27,51 @@ export const controlIconSize = {
 
 const common = [
   "min-w-0 border text-foreground",
-  "transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-standard",
-  "outline-none hover:border-border-strong focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35",
-  "[&:has(:focus-visible)]:border-ring [&:has(:focus-visible)]:ring-3 [&:has(:focus-visible)]:ring-ring/35",
+  "transition-[border-color,box-shadow,background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+  "outline-none",
+  // Hover: primary-tinted border + subtle lift shadow. Native :hover is included explicitly because
+  // tailwindcss-react-aria-components gates hover: on [data-hovered] for [data-rac] elements.
+  // Gated with :not(:focus) so hovering a focused input never overrides the focus state.
+  "hover:border-primary/45 hover:shadow-control-hover",
+  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-primary/45",
+  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
+  // Press / active: stronger primary border + tactile inset primary-tinted shadow.
+  "active:border-primary/75 active:shadow-control-active pressed:border-primary/75 pressed:shadow-control-active",
+  "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-primary/75",
+  "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-active",
+  "[&:has(:active)]:border-primary/75 [&:has(:active)]:shadow-control-active",
+  // Focus / focus-visible: vivid ring border + halo shadow (always wins on click or keyboard focus).
+  "focus:border-ring focus:shadow-control-focus focus:ring-3 focus:ring-ring/28",
+  "focus-visible:border-ring focus-visible:shadow-control-focus focus-visible:ring-3 focus-visible:ring-ring/28",
+  "[&:focus:not(:disabled):not([data-disabled])]:border-ring [&:focus:not(:disabled):not([data-disabled])]:shadow-control-focus [&:focus:not(:disabled):not([data-disabled])]:ring-3 [&:focus:not(:disabled):not([data-disabled])]:ring-ring/28",
+  "[&:focus-visible:not(:disabled):not([data-disabled])]:border-ring [&:focus-visible:not(:disabled):not([data-disabled])]:shadow-control-focus [&:focus-visible:not(:disabled):not([data-disabled])]:ring-3 [&:focus-visible:not(:disabled):not([data-disabled])]:ring-ring/28",
+  "[&:has(:focus)]:border-ring [&:has(:focus)]:shadow-control-focus [&:has(:focus)]:ring-3 [&:has(:focus)]:ring-ring/28",
+  "[&:has(:focus-visible)]:border-ring [&:has(:focus-visible)]:shadow-control-focus [&:has(:focus-visible)]:ring-3 [&:has(:focus-visible)]:ring-ring/28",
+  // Invalid keeps destructive border across rest, hover, press, and focus.
   "aria-invalid:border-destructive data-invalid:border-destructive invalid:border-destructive",
+  "aria-invalid:hover:border-destructive data-invalid:hover:border-destructive invalid:hover:border-destructive",
+  "aria-invalid:[&:hover:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:hover:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:active:border-destructive data-invalid:active:border-destructive invalid:active:border-destructive",
+  "aria-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:focus:border-destructive data-invalid:focus:border-destructive invalid:focus:border-destructive",
+  "aria-invalid:focus:ring-destructive/25 data-invalid:focus:ring-destructive/25",
+  "aria-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:[&:focus:not(:disabled):not([data-disabled])]:ring-destructive/25 data-invalid:[&:focus:not(:disabled):not([data-disabled])]:ring-destructive/25",
+  "aria-invalid:focus-visible:border-destructive data-invalid:focus-visible:border-destructive",
   "aria-invalid:focus-visible:ring-destructive/25 data-invalid:focus-visible:ring-destructive/25",
-  "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  "read-only:cursor-default data-readonly:cursor-default",
+  // Disabled & read-only suppress hover/press feedback.
+  "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:shadow-none",
+  "disabled:hover:shadow-none data-disabled:hover:shadow-none disabled:active:shadow-none data-disabled:active:shadow-none",
+  "read-only:cursor-default data-readonly:cursor-default read-only:hover:shadow-none data-readonly:hover:shadow-none read-only:active:shadow-none data-readonly:active:shadow-none",
 ];
 
 const surfaces = {
-  default: "border-input bg-background-control",
-  subtle: "border-border-subtle bg-background-input-subtle focus-visible:bg-background-control [&:has(:focus-visible)]:bg-background-control",
-  ghost: "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover focus-visible:border-transparent [&:has(:focus-visible)]:border-transparent",
+  default:
+    "border-input bg-background-control disabled:hover:border-input data-disabled:hover:border-input disabled:active:border-input data-disabled:active:border-input read-only:hover:border-input data-readonly:hover:border-input read-only:active:border-input data-readonly:active:border-input",
+  subtle:
+    "border-border-subtle bg-background-input-subtle focus-visible:bg-background-control [&:has(:focus-visible)]:bg-background-control disabled:hover:border-border-subtle data-disabled:hover:border-border-subtle disabled:active:border-border-subtle data-disabled:active:border-border-subtle read-only:hover:border-border-subtle data-readonly:hover:border-border-subtle read-only:active:border-border-subtle data-readonly:active:border-border-subtle",
+  ghost:
+    "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover hover:shadow-none [&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none active:border-transparent active:bg-background-active active:shadow-none pressed:border-transparent pressed:bg-background-active pressed:shadow-none [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none [&:has(:active)]:border-transparent [&:has(:active)]:shadow-none focus-visible:border-transparent focus-visible:shadow-none [&:has(:focus-visible)]:border-transparent [&:has(:focus-visible)]:shadow-none disabled:hover:border-transparent data-disabled:hover:border-transparent disabled:hover:bg-transparent data-disabled:hover:bg-transparent read-only:hover:border-transparent data-readonly:hover:border-transparent",
 } as const;
 
 export const controlVariants = cva(common, {
@@ -93,7 +125,7 @@ export const controlMultilineVariants = cva([
 });
 
 export const controlAffordanceVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none",
   { variants: { size: {
     sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
     md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",

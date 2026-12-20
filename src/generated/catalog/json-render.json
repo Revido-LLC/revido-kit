@@ -1056,6 +1056,10 @@
             "type": "string",
             "description": "Accessible remove name. Pass a translation for non-English UIs."
           },
+          "removeButtonClassName": {
+            "type": "string",
+            "description": "Extra classes for the remove control; the shared compact chip remove button is always applied."
+          },
           "retryLabel": {
             "type": "string",
             "description": "Accessible retry name. Pass a translation for non-English UIs."
@@ -15737,6 +15741,20 @@
             "description": "`default` cobalt text; `subtle` secondary text for dense UI and metadata.",
             "default": "default"
           },
+          "size": {
+            "type": "string",
+            "enum": [
+              "body",
+              "inherit",
+              "label",
+              "lg",
+              "md",
+              "sm",
+              "xs"
+            ],
+            "description": "Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`.",
+            "default": "inherit"
+          },
           "underline": {
             "type": "boolean",
             "description": "Show the animated underline. Set to false for wordmarks and labelled navigation.",
@@ -21271,7 +21289,12 @@
           },
           "isSelected": {
             "type": "boolean",
-            "description": "Controlled selected for the property toggle; provide it when the application owns this state."
+            "description": "Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state."
+          },
+          "defaultPressed": {
+            "type": "boolean",
+            "description": "Initial pressed state when uncontrolled.",
+            "default": false
           },
           "isDisabled": {
             "type": "boolean",
@@ -21308,14 +21331,12 @@
               "subtle",
               "ghost"
             ],
-            "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis.",
-            "default": "default"
+            "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis."
           }
         },
         "additionalProperties": false,
         "required": [
-          "label",
-          "isSelected"
+          "label"
         ]
       },
       "slots": [
@@ -29419,6 +29440,10 @@
             "x-kit": "node",
             "description": "Visible label. Without one, pass `aria-label`."
           },
+          "labelAction": {
+            "x-kit": "node",
+            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+          },
           "description": {
             "x-kit": "node",
             "description": "Helper text under the field (linked via aria-describedby)."
@@ -29549,6 +29574,7 @@
       },
       "slots": [
         "label",
+        "labelAction",
         "description",
         "errorMessage",
         "startAdornment",
@@ -33718,6 +33744,25 @@
       }
     },
     {
+      "id": "announcement-badge/one-icon-inside-the-lead-pill",
+      "description": "The leading icon joins the lead chip instead of floating beside it, in both variants.",
+      "spec": {
+        "kitVersion": "0.31.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AnnouncementBadge",
+            "props": {
+              "lead": "New",
+              "title": "Icon sits inside the pill",
+              "icon": "sparkles"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "announcement-badge/semantic-tones",
       "description": "Lead chip adapts across neutral, primary, success, warning, danger, and info tones.",
       "spec": {
@@ -36355,7 +36400,7 @@
     },
     {
       "id": "color-picker/literal-anatomy",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "One controlled picker; the swatch and hex follow every choice.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -38143,56 +38188,8 @@
       }
     },
     {
-      "id": "display-options/dutch-localization",
-      "description": "Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.",
-      "spec": {
-        "kitVersion": "0.31.0",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "KitProvider",
-            "props": {
-              "motion": false,
-              "messages": {
-                "Display options": "Weergaveopties",
-                "{label}, customised": "{label}, aangepast",
-                "Grouping": "Groepering",
-                "No grouping": "Geen groepering",
-                "Show empty groups": "Lege groepen tonen",
-                "Display properties": "Eigenschappen tonen",
-                "Reset to default": "Standaard herstellen"
-              }
-            },
-            "children": [
-              "element-1"
-            ]
-          },
-          "element-1": {
-            "type": "DisplayOptions",
-            "props": {
-              "label": "Weergave",
-              "groupOptions": [
-                {
-                  "id": "status",
-                  "label": "Status"
-                }
-              ],
-              "value": {
-                "groupBy": "status",
-                "properties": []
-              },
-              "defaultValue": {
-                "properties": []
-              }
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "display-options/literal-anatomy",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "A controlled Display control; toggling Owner updates the trigger and the panel.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -38451,7 +38448,7 @@
     },
     {
       "id": "filter-bar/literal-anatomy-1",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "Interactive component anatomy; the preview owns its filter state.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -38480,7 +38477,7 @@
     },
     {
       "id": "filter-button/literal-anatomy-2",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "Interactive component anatomy; the preview owns its filter state.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -38509,7 +38506,7 @@
     },
     {
       "id": "filter-chips/literal-anatomy-3",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "Interactive component anatomy; the preview owns its filter state.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -38706,7 +38703,7 @@
     },
     {
       "id": "inline-rich-text/link-and-bold",
-      "description": "Short record links stay together and bold adds emphasis.",
+      "description": "Short record links stay together and bold adds emphasis without collapsing the words around them.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -38715,7 +38712,7 @@
           "element-0": {
             "type": "InlineRichText",
             "props": {
-              "children": "[D-9002](https://x.test/dash/deals/D-9002) is **on_track**"
+              "children": "Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."
             }
           }
         }
@@ -39509,6 +39506,25 @@
             "props": {
               "href": "https://react-spectrum.adobe.com/react-aria/",
               "children": "React Aria docs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "link/label-size#label",
+      "description": "`size=\"label\"` matches <Label>, so a link can sit inline next to a field label.",
+      "spec": {
+        "kitVersion": "0.31.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Link",
+            "props": {
+              "size": "label",
+              "href": "/forgot-password",
+              "children": "Forgot password?"
             }
           }
         }
@@ -40598,7 +40614,7 @@
     },
     {
       "id": "option-item-content/literal-anatomy#projects",
-      "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
+      "description": "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -40620,7 +40636,7 @@
     },
     {
       "id": "option-item-content/literal-anatomy#in-progress",
-      "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
+      "description": "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -40641,7 +40657,7 @@
     },
     {
       "id": "option-leading-content/literal-anatomy#option-leading-content",
-      "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
+      "description": "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -41780,7 +41796,7 @@
     },
     {
       "id": "priority-icon/literal-anatomy#priority-icon",
-      "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
+      "description": "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -42070,7 +42086,7 @@
     },
     {
       "id": "property-select/option/literal-anatomy#status",
-      "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
+      "description": "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -42462,6 +42478,26 @@
               "type": "feature",
               "displayId": "HBR-WEB-1",
               "label": "Navigation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "record-chip/compact-anatomy",
+      "description": "One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.",
+      "spec": {
+        "kitVersion": "0.31.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordChip",
+            "props": {
+              "type": "deal",
+              "displayId": "ACME-D2",
+              "label": "Renewal",
+              "href": "/deals/2"
             }
           }
         }
@@ -43017,7 +43053,7 @@
     },
     {
       "id": "segmented-control/literal-anatomy",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "One controlled switcher; the sliding pill follows the selected layout.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,
@@ -45455,7 +45491,7 @@
     },
     {
       "id": "sort-menu/literal-anatomy",
-      "description": "Static component anatomy; bind events in the consuming app.",
+      "description": "One controlled sort menu; the trigger and the applied order follow each choice.",
       "spec": {
         "kitVersion": "0.31.0",
         "schemaVersion": 1,

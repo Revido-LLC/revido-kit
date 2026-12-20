@@ -115,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 8%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 10%, oklch(0.165 0.005 75)))
+- `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 11%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 14%, oklch(0.165 0.005 75)))
 - `--badge-primary` — Opaque primary soft badge surface, including notification counts. (color-mix(in srgb, oklch(0.548 0.205 269.41) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.548 0.205 269.41) 20%, oklch(0.165 0.005 75)))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--badge-success` — Opaque success soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 150) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 150) 18%, oklch(0.165 0.005 75)))

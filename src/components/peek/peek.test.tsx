@@ -66,6 +66,7 @@ describe("Peek", () => {
     );
     const handle = screen.getByRole("separator", { name: "Resize peek" });
     const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
+    expect(handle).toHaveClass("active:bg-primary", "after:absolute", "after:-inset-x-1", "transition-colors", "duration-(--duration-fast)");
     expect(handle.getAttribute("aria-orientation")).toBe("vertical");
     expect(handle.getAttribute("aria-controls")).toBe(panel.id);
     expect(Number(handle.getAttribute("aria-valuemin"))).toBe(320);

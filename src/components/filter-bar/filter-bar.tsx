@@ -5,6 +5,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowLeft, ChevronRight, ListFilter, X } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { chipRemoveButton, interactiveMotion } from "../../lib/surface-styles";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { viewControlClass } from "../../lib/view-control";
@@ -431,8 +432,11 @@ function FieldPicker({
 /* Chips                                                                      */
 /* ------------------------------------------------------------------------- */
 
-const segment =
-  "inline-flex h-full shrink-0 items-center gap-1.5 px-2 outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35";
+const segment = cn(
+  "inline-flex h-full shrink-0 items-center gap-1.5 px-2 outline-none",
+  interactiveMotion,
+  "focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35",
+);
 
 function FilterChip({
   field,
@@ -499,16 +503,15 @@ function FilterChip({
           />
         </Popover>
       </PopoverTrigger>
-      <Button
+      <button
+        type="button"
         disabled={isDisabled}
-        variant="ghost"
-        size="xs"
         aria-label={t("Remove {label} filter", { label: field.label })}
-        onPress={onRemove}
-        className={cn(segment, "rounded-none px-1.5 text-foreground-tertiary hover:text-foreground")}
+        onClick={onRemove}
+        className={cn(chipRemoveButton, "self-center")}
       >
-        <X className="size-(--size-step-3)" />
-      </Button>
+        <X aria-hidden />
+      </button>
     </div>
   );
 }

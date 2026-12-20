@@ -252,9 +252,12 @@ export function Select({
         data-slot="select-trigger"
         className={cn(
           fieldControlVariants({ size, variant, shape }),
-          "cursor-pointer justify-between text-start",
+          "cursor-pointer justify-between text-start duration-(--duration-fast) motion-reduce:transition-none",
           "pressed:bg-background-active",
-          "group-data-[open]/select:border-ring group-data-[invalid]/select:border-destructive",
+          // Open and invalid are separate states: the open frame gets its own surface cue
+          // and border, and the compound rule keeps the destructive border when both hold.
+          "group-data-[open]/select:border-ring group-data-[open]/select:bg-background-hover",
+          "group-data-[invalid]/select:border-destructive group-data-[invalid]/select:group-data-[open]/select:border-destructive",
           triggerClassName,
         )}
       >

@@ -1,9 +1,28 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, createEvent, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { examples, meta } from "./button.examples";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+/** Pointer down/up as React Aria sees them (pointer events where the environment has them, else mouse). */
+function pointer(element: Element, type: "down" | "up") {
+  if (typeof PointerEvent !== "undefined") {
+    const event = createEvent[type === "down" ? "pointerDown" : "pointerUp"](element, {
+      pointerId: 1,
+      pointerType: "mouse",
+      button: 0,
+      width: 1,
+      height: 1,
+      isPrimary: true,
+    });
+    fireEvent(element, event);
+  }
+  fireEvent[type === "down" ? "mouseDown" : "mouseUp"](element, { button: 0 });
+}
 
 describe("Button examples", () => {
   it("provides a compact, focused gallery preview", () => {
@@ -79,5 +98,25 @@ describe("Button examples", () => {
     expect(links[0]).toHaveAttribute("href", "/design");
     expect(links[1]).toHaveAttribute("rel", "noopener noreferrer");
     expect(links[2]).not.toHaveAttribute("href");
+  });
+
+  it("counts completed holds in the hold-to-confirm demo and resets them", () => {
+    vi.useFakeTimers();
+    render(examples.find((example) => example.name === "Hold to confirm")!.render());
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("0 confirmed");
+    const reset = screen.getByRole("button", { name: "Reset" });
+    expect(reset).toBeDisabled();
+
+    const hold = screen.getByRole("button", { name: "Hold to delete" });
+    pointer(hold, "down");
+    act(() => void vi.advanceTimersByTime(1200));
+    expect(status).toHaveTextContent("1 confirmed");
+    pointer(hold, "up");
+    expect(reset).toBeEnabled();
+
+    fireEvent.click(reset);
+    expect(status).toHaveTextContent("0 confirmed");
+    expect(reset).toBeDisabled();
   });
 });

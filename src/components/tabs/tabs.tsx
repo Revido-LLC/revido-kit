@@ -20,6 +20,7 @@ import {
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 import { Menu, MenuItem } from "../menu/menu";
 import { SegmentIndicator, useSegmentIndicator } from "./segment-indicator";
 import { segmentStyles } from "./segment-styles";
@@ -303,6 +304,7 @@ export function TabList<T extends object>({ className, children, items, overflow
             <MenuItem
               key={item.id}
               {...item}
+              className={interactiveMotion}
               leading={leading}
               isDisabled={item.isDisabled || state.disabledKeys.has(item.id)}
               textValue={item.textValue ?? (typeof label === "string" ? label : undefined)}

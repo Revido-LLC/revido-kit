@@ -192,6 +192,7 @@ export function EditableTitle({
         className={cn(
           controlInputVariants({ size: null, variant }),
           "min-h-0 resize-none px-0 py-0 font-semibold leading-tight shadow-none",
+          "hover:border-border-subtle hover:bg-background-hover/60",
           alignment[align],
           size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
           showEllipsis && "text-transparent whitespace-nowrap overflow-hidden",
@@ -241,13 +242,13 @@ export function EditableTitle({
         setEditing(true);
       }}
       className={cn(
-        "min-w-0 cursor-text rounded-control font-semibold leading-tight text-foreground outline-none",
+        "min-w-0 cursor-text rounded-control border border-transparent font-semibold leading-tight text-foreground outline-none",
         alignment[align],
         size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
         truncate ? "truncate" : "line-clamp-2 break-words",
         "transition-colors duration-(--duration-fast) ease-standard",
-        "hover:text-primary-text focus-visible:ring-3 focus-visible:ring-ring/35",
-        "disabled:cursor-not-allowed disabled:hover:text-foreground",
+        "hover:border-border-subtle hover:bg-background-hover/60 focus-visible:ring-3 focus-visible:ring-ring/35",
+        "disabled:cursor-not-allowed disabled:hover:border-transparent disabled:hover:bg-transparent",
         className,
       )}
     >

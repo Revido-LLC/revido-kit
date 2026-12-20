@@ -34,6 +34,7 @@ an AttachmentList; use a larger file preview when the content itself matters.
 | `onRemove` | `(() => void)` |  | Remove this draft file. Omit for read-only messages. |
 | `onRetry` | `(() => void)` |  | Retry this failed upload. |
 | `openLabel` | `string` | `` `Open ${item.name}` `` | Accessible open name. Pass a translation for non-English UIs. |
+| `removeButtonClassName` | `string` |  | Extra classes for the remove control; the shared compact chip remove button is always applied. |
 | `removeLabel` | `string` | `` `Remove ${item.name}` `` | Accessible remove name. Pass a translation for non-English UIs. |
 | `retryLabel` | `string` | `` `Retry ${item.name}` `` | Accessible retry name. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
@@ -172,6 +173,10 @@ Usage fragment · Supply the application values shown below.
     "removeLabel": {
       "type": "string",
       "description": "Accessible remove name. Pass a translation for non-English UIs."
+    },
+    "removeButtonClassName": {
+      "type": "string",
+      "description": "Extra classes for the remove control; the shared compact chip remove button is always applied."
     },
     "retryLabel": {
       "type": "string",

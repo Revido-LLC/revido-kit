@@ -68,6 +68,15 @@ ${VALUE_IMPORT}
 export default function Example() {
   return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>;
 }` },
+    { name: "Centred icon, text and unit",
+    description: "The leading visual, the value and its unit share one centred line, so a mixed value such as a status icon plus '2h 30m' stays optically level.", render: () => <div className="flex flex-col items-start gap-2"><PropertyValue leading={{ kind: "status", category: "in-progress" }} unit="SP">7</PropertyValue><PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue></div>, code: `import { Clock } from "lucide-react";
+${VALUE_IMPORT}
+export default function Example() {
+  return <>
+    <PropertyValue leading={{ kind: "status", category: "in-progress" }} unit="SP">7</PropertyValue>
+    <PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue>
+  </>;
+}` },
     { name: "No value yet",
     description: "Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <PropertyValue>—</PropertyValue>, code: `import { PropertyValue } from "@revido/kit";
 const actual: number | null = null;

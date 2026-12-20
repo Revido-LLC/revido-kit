@@ -209,7 +209,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           className={cn(
             controlVariants({ size: controlSize === "xs" ? "sm" : controlSize, variant: variant ?? (layout === "field" || presentation === "icon" ? "ghost" : "default") }),
             "max-w-full min-w-0 font-normal tabular-nums leading-4 hover:bg-background-hover pressed:bg-background-active",
-            selected.length === 0 ? "text-foreground-tertiary" : "text-foreground-secondary",
+            selected.length === 0 ? "text-foreground-quaternary" : "text-foreground-secondary",
             "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
             presentation === "icon" ? "shrink-0 justify-center gap-0 p-0" : "w-fit justify-start gap-1.5 px-2",
             presentation !== "icon" && layout === "field" && "shrink",

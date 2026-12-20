@@ -35,6 +35,7 @@ navigation that should look like a button (use `<Button href>`).
 | `children` | `ReactNode` |  | Content rendered inside the link; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `external` | `boolean` |  | Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon. Defaults to true for absolute `http(s)://` hrefs. |
+| `size` | `"body" \| "inherit" \| "label" \| "lg" \| "md" \| "sm" \| "xs"` | `"inherit"` | Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`. |
 | `underline` | `boolean` | `true` | Show the animated underline. Set to false for wordmarks and labelled navigation. |
 | `variant` | `"default" \| "subtle"` | `"default"` | `default` cobalt text; `subtle` secondary text for dense UI and metadata. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -71,6 +72,17 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Link href="https://react-spectrum.adobe.com/react-aria/">React Aria docs</Link>
+```
+
+### Label size
+
+`size="label"` matches <Label>, so a link can sit inline next to a field label.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Label htmlFor="password">Password</Label>
+<Link size="label" href="/forgot-password">Forgot password?</Link>
 ```
 
 ## Tokens
@@ -111,6 +123,20 @@ Usage fragment · Supply the application values shown below.
       "description": "`default` cobalt text; `subtle` secondary text for dense UI and metadata.",
       "default": "default"
     },
+    "size": {
+      "type": "string",
+      "enum": [
+        "body",
+        "inherit",
+        "label",
+        "lg",
+        "md",
+        "sm",
+        "xs"
+      ],
+      "description": "Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`.",
+      "default": "inherit"
+    },
     "underline": {
       "type": "boolean",
       "description": "Show the animated underline. Set to false for wordmarks and labelled navigation.",
@@ -150,6 +176,7 @@ Usage fragment · Supply the application values shown below.
 - `link/variants#default` — Shows variants with Link. Use it for navigation inside text, tables and metadata.
 - `link/variants#subtle` — Shows variants with Link. Use it for navigation inside text, tables and metadata.
 - `link/external` — Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
+- `link/label-size#label` — `size="label"` matches <Label>, so a link can sit inline next to a field label.
 
 ## Unsupported props
 

@@ -417,8 +417,10 @@ export function Peek({
                     // direction-exception: peek resizes from the physical left edge
 
                     // position-exception: resize handle overlaps the Peek edge
-                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 cursor-col-resize outline-none",
-                    "hover:bg-primary/40 focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
+                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+                    // position-exception: the after pseudo-element widens the drag target past the visible edge
+                    "after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']",
+                    "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
                   )}
                   onPointerDown={onResizePointerDown}
                   onKeyDown={(event) => {

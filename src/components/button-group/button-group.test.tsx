@@ -41,6 +41,8 @@ describe("ButtonGroup", () => {
     expect(group.getAttribute("data-orientation")).toBe(orientation);
     expect(group).toHaveClass(orientation === "horizontal" ? "flex-row" : "flex-col");
     expect(group).not.toHaveClass(orientation === "horizontal" ? "flex-col" : "flex-row");
+    if (orientation === "vertical") expect(group).toHaveClass("[&>*]:w-full");
+    else expect(group).not.toHaveClass("[&>*]:w-full");
   });
 
   it("uses the medium gap on request", () => {
@@ -78,22 +80,38 @@ describe("ButtonGroup", () => {
     expect(group.className).not.toMatch(/(?:^|\s)-m[sxey]?-/);
   });
 
-  it("attaches vertical buttons on the block axis", () => {
+  it("attaches vertical buttons with control corners, full width and one shared seam", () => {
     render(
       <ButtonGroup aria-label="Actions" orientation="vertical" isAttached>
         <Button variant="outline">First</Button>
+        <Button variant="outline">Middle</Button>
         <Button variant="outline">Last</Button>
       </ButtonGroup>,
     );
     const group = screen.getByRole("group", { name: "Actions" });
     expect(group).toHaveClass(
-      "[&>*:first-child]:rounded-ss-pill",
-      "[&>*:first-child]:rounded-se-pill",
-      "[&>*:last-child]:rounded-es-pill",
-      "[&>*:last-child]:rounded-ee-pill",
+      "[&>*]:w-full",
+      "[&>*:first-child]:rounded-t-control",
+      "[&>*:not(:last-child)]:rounded-b-none",
+      "[&>*:not(:first-child)]:rounded-t-none",
+      "[&>*:last-child]:rounded-b-control",
       "[&>*:not(:first-child)]:border-t-0",
+      "[&>*:focus-visible]:z-raised",
     );
+    // A pill column reads as an egg; the stack is a rounded rectangle instead.
+    expect(group.className).not.toContain("rounded-ss-pill");
+    expect(group.className).not.toContain("rounded-es-pill");
     expect(group.className).not.toContain("border-s-0");
+  });
+
+  it("rounds a single attached vertical button as one control", () => {
+    render(
+      <ButtonGroup aria-label="Actions" orientation="vertical" isAttached>
+        <Button variant="outline">Only</Button>
+      </ButtonGroup>,
+    );
+    const group = screen.getByRole("group", { name: "Actions" });
+    expect(group).toHaveClass("[&>*:first-child]:rounded-t-control", "[&>*:last-child]:rounded-b-control");
   });
 
   it("ignores gap when attached", () => {

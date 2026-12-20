@@ -96,6 +96,24 @@ describe("TextField", () => {
     expect(screen.getByRole("textbox", { name: "Notes" }).tagName).toBe("TEXTAREA");
   });
 
+  it("renders a label action in the label row and keeps the input labelled", () => {
+    render(<TextField label="Password" labelAction={<a href="/forgot-password">Forgot password?</a>} />);
+    const input = screen.getByRole("textbox", { name: "Password" });
+    const label = document.querySelector('[data-slot="label"]')!;
+    const action = screen.getByRole("link", { name: "Forgot password?" });
+    expect(label.parentElement).toBe(action.parentElement);
+    expect(action.parentElement).toHaveClass("flex", "items-center", "justify-between", "gap-2");
+    expect(label.id).not.toBe("");
+    expect(input).toHaveAttribute("aria-labelledby", label.id);
+  });
+
+  it("aligns a label action to the end when there is no visible label", () => {
+    render(<TextField aria-label="Password" labelAction={<a href="/forgot-password">Forgot password?</a>} />);
+    const action = screen.getByRole("link", { name: "Forgot password?" });
+    expect(action.parentElement).toHaveClass("flex", "items-center", "justify-end");
+    expect(screen.getByRole("textbox", { name: "Password" })).toBeTruthy();
+  });
+
   describe("adornments", () => {
     it("keeps the bare input untouched without an adornment", () => {
       render(<TextField label="Name" />);

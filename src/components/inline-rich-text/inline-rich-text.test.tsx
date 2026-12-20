@@ -119,6 +119,24 @@ describe("InlineRichText", () => {
     }
   });
 
+  it("keeps natural word spacing in a flex parent by wrapping tokens in one inline context", () => {
+    const { container } = render(
+      <div className="flex items-center gap-1">
+        <InlineRichText>Milestone [M-12](https://x.test/m/12) is **on track** for Friday's release.</InlineRichText>
+      </div>,
+    );
+    const inline = container.querySelector('[data-slot="inline-rich-text"]')!;
+    expect(inline.tagName).toBe("SPAN");
+    expect(inline).toHaveClass("inline");
+    expect(inline.textContent).toContain(" is ");
+    expect(inline.textContent).toContain("on track");
+    expect(inline.textContent).toContain(" for Friday's release.");
+    // The flex parent sees a single item, so whitespace-only text nodes between
+    // the link and bold are not dropped as anonymous flex items.
+    expect(container.firstElementChild!.children).toHaveLength(1);
+    expect(container.firstElementChild!.firstElementChild).toBe(inline);
+  });
+
   it("keeps short link labels together and lets long ones wrap", () => {
     const long = "A".repeat(40);
     render(<InlineRichText>{`[1234567890](https://x.test/a) [${long}](https://x.test/b)`}</InlineRichText>);

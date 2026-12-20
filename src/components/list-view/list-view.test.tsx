@@ -45,7 +45,9 @@ describe("ListView", () => {
     const [twoLine, oneLine] = screen.getAllByRole("row") as [HTMLElement, HTMLElement];
     expect(twoLine.getAttribute("data-lines")).toBe("2");
     expect(twoLine.className).toMatch(/\bmin-h-row\b/);
-    expect(twoLine.className).toMatch(/\bpy-2\b/);
+    expect(twoLine.className).toMatch(/\bpx-4\b/);
+    expect(twoLine.className).toMatch(/\bpy-3\b/);
+    expect(twoLine.className).toMatch(/\bhover:bg-background-hover\b/);
     expect(twoLine.className).not.toMatch(/(^|\s)h-row(\s|$)/);
     expect(twoLine.querySelector('[data-slot="option-item-content"]')).toHaveClass("items-start");
     expect(oneLine.querySelector('[data-slot="option-item-content"]')).toHaveClass("items-center");
@@ -58,14 +60,24 @@ describe("ListView", () => {
     expect(screen.getByText("4")).toBeTruthy();
   });
 
-  it("insets a divided group heading like the divided rows (24px, not 8px)", () => {
+  it("insets a divided group heading like the divided rows (16px, not 8px)", () => {
     const { rerender, container } = render(<ListRowGroup label="Done" />);
     const heading = () => container.querySelector('[data-slot="list-row-group"]')!;
     expect(heading()).toHaveClass("px-2");
-    expect(heading()).not.toHaveClass("px-6");
+    expect(heading()).not.toHaveClass("px-4");
     rerender(<ListRowGroup label="Done" divided />);
-    expect(heading()).toHaveClass("px-6");
+    expect(heading()).toHaveClass("px-4");
     expect(heading()).not.toHaveClass("px-2");
+  });
+
+  it("draws divided hairlines on the list and keeps rows on the shared rhythm", () => {
+    const { container } = render(<ListView aria-label="Tasks" divided><ListRow id="1" title="Alpha" trailing={<span>3</span>} /><ListRow id="2" title="Beta" /></ListView>);
+    const list = container.querySelector('[data-slot="list-view"]')!;
+    expect(list).toHaveClass("divide-y", "divide-border-subtle", "border-t", "border-border-subtle");
+    const [first] = screen.getAllByRole("row");
+    expect(first).toHaveClass("px-4", "py-3", "hover:bg-background-hover", "pressed:bg-background-active");
+    expect(first).not.toHaveClass("border-b");
+    expect(screen.getByText("3").parentElement).toHaveClass("items-center", "self-center", "tabular-nums");
   });
 });
 
@@ -218,6 +230,15 @@ describe("ListView reorder", () => {
     const { container } = render(list(ABC, { onReorder: vi.fn() }));
     expect(container.querySelector('[data-slot="list-row"]')?.className).toContain("dragging:opacity-50");
     expect(container.querySelector('[data-slot="list-row"]')?.className).toContain("drop-target:bg-background-hover");
+    expect(container.querySelector('[data-slot="list-row"]')).toHaveClass("pressed:bg-background-active", "disabled:cursor-not-allowed", "data-disabled:cursor-not-allowed");
+    expect(container.querySelector('[data-slot="list-row-drag-handle"]')).toHaveClass(
+      "rounded-sm",
+      "hover:bg-background-hover",
+      "active:bg-background-active",
+      "duration-(--duration-fast)",
+      "ease-standard",
+      "motion-reduce:transition-none",
+    );
     const { container: line } = render(
       <DropIndicatorContext.Provider value={{ render: (props) => <div data-slot={props["data-slot" as keyof typeof props] as string} className={props.className as string} /> }}>
         <ListDropIndicator target={{ type: "item", key: "A", dropPosition: "before" }} />

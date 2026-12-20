@@ -98,7 +98,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy
 
-Static component anatomy; bind events in the consuming app.
+One controlled switcher; the sliding pill follows the selected layout.
 
 Usage fragment · Supply the application values shown below.
 
@@ -441,7 +441,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `segmented-control/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `segmented-control/literal-anatomy` — One controlled switcher; the sliding pill follows the selected layout.
 
 ## Unsupported props
 

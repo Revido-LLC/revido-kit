@@ -1,6 +1,7 @@
 "use client";
 
 import { defineExamples } from "../../lib/examples";
+import { Label } from "../label/label";
 import { Link } from "./link";
 
 const VARIANTS = ["default", "subtle"] as const;
@@ -48,6 +49,20 @@ export const { meta, examples } = defineExamples(
       description: "Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.",
       render: () => <Link href="https://react-spectrum.adobe.com/react-aria/">React Aria docs</Link>,
       code: `<Link href="https://react-spectrum.adobe.com/react-aria/">React Aria docs</Link>`,
+    },
+    {
+      name: "Label size",
+      description: "`size=\"label\"` matches <Label>, so a link can sit inline next to a field label.",
+      render: () => (
+        <div className="flex items-center gap-2">
+          <Label htmlFor="example-password">Password</Label>
+          <Link size="label" href="/forgot-password">
+            Forgot password?
+          </Link>
+        </div>
+      ),
+      code: `<Label htmlFor="password">Password</Label>
+<Link size="label" href="/forgot-password">Forgot password?</Link>`,
     },
   ],
 );

@@ -15,6 +15,7 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { interactiveRow, rowPadding } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { toReorderArgs, type ListReorderPosition } from "./reorder";
@@ -158,7 +159,7 @@ export function ListView<T extends object>({
       selectionMode={selectionMode}
       className={cn(
         "group/list-view flex flex-col outline-none",
-        divided ? "gap-0 border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px",
+        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px",
         className,
       )}
       {...props}
@@ -284,17 +285,16 @@ export function ListRow({
       data-lines={subtitle != null ? 2 : 1}
       className={cn(
         // min-h, not h: a subtitle adds a second line, and two lines in a
-        // fixed 36px row overflow into the next one.
-        "group flex min-h-row min-w-0 items-center gap-3 rounded-control px-3 outline-none",
-        subtitle != null ? "py-2" : "py-1",
-        "transition-colors duration-(--duration-fast) ease-standard",
-        "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
-        // In a divided list the row spans the card: card inset, taller rows, a hairline between.
-        "group-data-divided/list-view:rounded-none group-data-divided/list-view:px-6 group-data-divided/list-view:py-3",
-        "group-data-divided/list-view:border-b group-data-divided/list-view:border-border-subtle group-data-divided/list-view:last:border-b-0",
+        // fixed 36px row overflow into the next one. The shared row padding
+        // keeps every list on the same vertical rhythm as the card header.
+        "group flex min-h-row min-w-0 items-center gap-3 rounded-control outline-none",
+        rowPadding.default,
+        interactiveRow,
+        // In a divided list the row spans the card edge to edge; the list owns
+        // the hairlines through divide-y.
+        "group-data-divided/list-view:rounded-none",
         "group-data-divided/list-view:focus-visible:ring-inset",
-        "selected:bg-background-selected selected:hover:bg-background-selected",
-        "disabled:opacity-50",
+        "selected:hover:bg-background-selected",
         // Grab cursor only while the row can really be dragged (`allows-dragging` is absent when locked).
         "allows-dragging:cursor-grab dragging:cursor-grabbing dragging:opacity-50 drop-target:bg-background-hover",
         className,
@@ -307,16 +307,16 @@ export function ListRow({
             slot="drag"
             data-slot="list-row-drag-handle"
             isDisabled={reorder.isDisabled}
-            className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-control text-foreground-tertiary outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:opacity-50"
+            className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-sm text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50"
           >
             <GripVertical aria-hidden className="size-(--size-step-4)" />
           </AriaButton>
         ) : null}
-        <OptionItemContent label={title} description={subtitle} leading={leading} selectionMode={selectionMode} isSelected={isSelected} labelClassName="font-medium" />
+        <OptionItemContent label={title} description={subtitle} leading={leading} selectionMode={selectionMode} isSelected={isSelected} labelClassName="font-medium tracking-tight" />
         {children}
       {trailing ? (
         <div
-          className="flex shrink-0 items-center gap-1.5"
+          className="flex shrink-0 items-center gap-1.5 self-center text-foreground-secondary tabular-nums"
           // Keep property pickers from activating the row.
           onPointerDown={(event) => event.stopPropagation()}
           onClick={(event) => event.stopPropagation()}
@@ -357,7 +357,7 @@ export function ListRowGroup({ label, count, divided = false, className, ref, ..
       data-divided={divided || undefined}
       className={cn(
         "flex h-(--size-step-8) items-center gap-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
-        divided ? "px-6" : "px-2",
+        divided ? "px-4" : "px-2",
         className,
       )}
       {...props}

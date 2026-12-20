@@ -41,6 +41,7 @@ describe("FilePreview", () => {
     expect(screen.getByRole("img", { name: "photo.jpg" })).toHaveClass("object-contain");
     // Regression: the fit box had no definite height, so a large image overflowed and the preview scrolled.
     expect(toggle).toHaveClass("h-full", "w-full");
+    expect(toggle).toHaveClass("hover:opacity-95", "active:opacity-85", "transition-opacity");
     expect(toggle.parentElement).toHaveClass("overflow-hidden");
     fireEvent.click(toggle);
     expect(screen.getByRole("button", { name: "Fit to view" })).toHaveAttribute("aria-pressed", "true");

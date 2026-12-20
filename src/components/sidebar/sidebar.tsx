@@ -333,11 +333,11 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 const itemClass = (isActive: boolean | undefined) =>
   cn(
     "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-(--size-step-11)",
-    "outline-none transition-[color] duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
+    "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
       ? "bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent"
-      : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground",
+      : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-sidebar-foreground",
   );
 
 function ItemContent({

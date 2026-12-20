@@ -17,7 +17,7 @@ describe("ColorPicker", () => {
     render(<ControlledPicker />);
     const trigger = screen.getByRole("button", { name: "Brand color" });
     expect(trigger.closest('[data-slot="color-picker"]')).toBeInTheDocument();
-    expect(trigger).toHaveClass("rounded-control", "focus-visible:ring-3", "focus-visible:ring-ring/35");
+    expect(trigger).toHaveClass("rounded-control", "focus-visible:ring-3", "focus-visible:ring-ring/28");
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Brand color" });

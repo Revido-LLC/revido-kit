@@ -9,6 +9,7 @@ import { Button } from "../button/button";
 import { Card } from "../card/card";
 import { Icon } from "../icon/icon";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 
 /**
  * Kanban card anatomy — one shape for every board (see the /design Kanban
@@ -50,6 +51,7 @@ export function KanbanCard({ className, isDragging, isOverlay, isSelected, setNo
       }}
       className={cn(
         "group gap-2 p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+        interactiveMotion,
         isSelected && "border-primary bg-primary-subtle",
         isDragging && "opacity-50",
         isOverlay && "rotate-1 border-border-strong shadow-lg",
@@ -105,7 +107,7 @@ export function KanbanCardMenuButton({
       variant="ghost"
       size="icon-xs"
       aria-label={label}
-      className={cn("text-foreground-quaternary hover:text-foreground", className)}
+      className={cn("text-foreground-quaternary hover:text-foreground", interactiveMotion, className)}
       onClick={(event) => {
         event.stopPropagation();
         onClick?.(event);

@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useId, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
+import { chipRemoveButton } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Badge } from "../badge/badge";
 import { fieldStyles, type FieldSize } from "../field/field";
@@ -154,7 +155,7 @@ export function TagField({
                 type="button"
                 aria-label={t("Remove {tag}", { tag })}
                 onClick={() => remove(tag)}
-                className="inline-flex cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+                className={chipRemoveButton}
               >
                 <X aria-hidden />
               </button>

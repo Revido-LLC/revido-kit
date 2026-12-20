@@ -7,6 +7,7 @@ import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-co
 import { cn, cvaMerged } from "../../lib/cn";
 import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
+import { pressShadow } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
@@ -18,7 +19,7 @@ import { Tooltip } from "../tooltip/tooltip";
 export const buttonVariants = cvaMerged(
   [
     "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium",
-    "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
+    "transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -32,13 +33,13 @@ export const buttonVariants = cvaMerged(
     variants: {
       /** Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. */
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
-        outline: "border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active",
+        primary: `bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 ${pressShadow}`,
+        secondary: `bg-secondary text-secondary-foreground hover:bg-secondary-hover pressed:bg-background-active ${pressShadow}`,
+        outline: `border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active ${pressShadow}`,
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-        danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
-        link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
+        danger: `bg-destructive-subtle text-destructive hover:bg-destructive-subtle-hover pressed:bg-destructive/25 ${pressShadow}`,
+        link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:text-primary-text-hover hover:underline pressed:opacity-75",
       },
       /** Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. */
       size: {
@@ -75,7 +76,7 @@ const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
   ghost: "aria-disabled:hover:bg-transparent",
   quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary",
   danger: "aria-disabled:hover:bg-destructive-subtle",
-  link: "aria-disabled:hover:no-underline",
+  link: "aria-disabled:hover:no-underline aria-disabled:hover:text-primary-text",
 };
 const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> = {
   primary: "aria-disabled:hover:bg-primary-hover",
@@ -84,6 +85,12 @@ const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> =
   ghost: "aria-disabled:hover:bg-background-active",
   quiet: "aria-disabled:hover:bg-background-active",
 };
+
+// Tactile press feedback belongs to a live button only. These repeat pressShadow's modifiers as
+// shadow-none, so the class merger drops the shadow entirely for disabled, loading, pending and
+// reasoned buttons while their pressed fill stays crisp.
+const SUPPRESSED_PRESS_SHADOW =
+  "shadow-none active:shadow-none pressed:shadow-none [&:active:not(:disabled):not([data-disabled])]:shadow-none";
 
 type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onCopy">;
 
@@ -201,6 +208,7 @@ export function Button({
     // A pending button keeps its resting hover look and reads as working (progress cursor); it shares the one disabled opacity.
     isPending && "aria-disabled:pointer-events-auto aria-disabled:cursor-progress",
     blocksPress && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
+    (isDisabled || isPending || explainsDisabled) && SUPPRESSED_PRESS_SHADOW,
     className,
   );
   const { buttonProps, isPressed } = useButton(

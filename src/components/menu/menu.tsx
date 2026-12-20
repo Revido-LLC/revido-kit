@@ -152,7 +152,8 @@ export function MenuItem<T extends object>({
       className={cn(
         "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-1",
         "text-body text-foreground outline-none",
-        "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
+        "transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+        "hover:bg-background-hover pressed:bg-background-active focus:bg-background-hover open:bg-background-hover",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
         tone === "danger" && "text-destructive",

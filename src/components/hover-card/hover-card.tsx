@@ -32,14 +32,17 @@ export function HoverCard({ trigger, children, mention = false, triggerOpensDial
   const scheduleClose = () => { clear(openTimer); clear(closeTimer); closeTimer.current = setTimeout(() => setOpen(false), 300); };
   const openSoon = (wait: number) => { clear(closeTimer); clear(openTimer); openTimer.current = setTimeout(() => setOpen(true), wait); };
   const props = (trigger as ReactElement<Record<string, unknown>>).props;
+  // A disabled trigger opens nothing: hover/focus must not reveal a preview it cannot act on.
+  const triggerDisabled = props.disabled === true || props.isDisabled === true
+    || props["aria-disabled"] === true || props["aria-disabled"] === "true";
   const child = cloneElement(trigger as ReactElement<Record<string, unknown>>, {
     ref: triggerRef,
     ...(mention && triggerOpensDialog ? { "aria-haspopup": "dialog" } : {}),
     ...(mention && loaded && open ? { "aria-describedby": [props["aria-describedby"], id].filter(Boolean).join(" ") } : {}),
-    onPointerEnter: (event: PointerEvent<HTMLElement>) => { (props.onPointerEnter as ((event: PointerEvent<HTMLElement>) => void) | undefined)?.(event); if (event.pointerType !== "touch") openSoon(delay); },
+    onPointerEnter: (event: PointerEvent<HTMLElement>) => { (props.onPointerEnter as ((event: PointerEvent<HTMLElement>) => void) | undefined)?.(event); if (!triggerDisabled && event.pointerType !== "touch") openSoon(delay); },
     onPointerDown: (event: PointerEvent<HTMLElement>) => { (props.onPointerDown as ((event: PointerEvent<HTMLElement>) => void) | undefined)?.(event); if (event.pointerType === "touch") { touchFocus.current = true; clear(touchTimer); touchTimer.current = setTimeout(() => { touchFocus.current = false; }, 600); } },
     onPointerLeave: (event: PointerEvent<HTMLElement>) => { (props.onPointerLeave as ((event: PointerEvent<HTMLElement>) => void) | undefined)?.(event); scheduleClose(); },
-    onFocus: (event: FocusEvent<HTMLElement>) => { (props.onFocus as ((event: FocusEvent<HTMLElement>) => void) | undefined)?.(event); if (!touchFocus.current) openSoon(0); touchFocus.current = false; },
+    onFocus: (event: FocusEvent<HTMLElement>) => { (props.onFocus as ((event: FocusEvent<HTMLElement>) => void) | undefined)?.(event); if (!triggerDisabled && !touchFocus.current) openSoon(0); touchFocus.current = false; },
     onBlur: (event: FocusEvent<HTMLElement>) => { (props.onBlur as ((event: FocusEvent<HTMLElement>) => void) | undefined)?.(event); clear(openTimer); if (!triggerRef.current?.matches(":hover")) scheduleClose(); },
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => { (props.onKeyDown as ((event: React.KeyboardEvent<HTMLElement>) => void) | undefined)?.(event); if (event.key === "Escape") { clear(openTimer); clear(closeTimer); setOpen(false); event.stopPropagation(); } },
   });

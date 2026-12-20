@@ -91,5 +91,8 @@ function renderTokens(tokens: InlineRichTextToken[], resolveHref: InlineRichText
  * Renders React nodes only and never interprets input as HTML.
  */
 export function InlineRichText({ children, resolveHref, linkVariant = "default" }: InlineRichTextProps) {
-  return <>{renderTokens(parseInlineRichText(children), resolveHref, linkVariant)}</>;
+  // One inline wrapper keeps the tokens in a single inline formatting context:
+  // in a flex parent, bare text nodes between a link and bold would be dropped
+  // as anonymous flex items and the words would run together.
+  return <span data-slot="inline-rich-text" className="inline">{renderTokens(parseInlineRichText(children), resolveHref, linkVariant)}</span>;
 }

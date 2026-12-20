@@ -32,3 +32,25 @@ describe("DataTable renders without React key warnings", () => {
     });
   }
 });
+
+// Every DataTable shape must render without React console.error output (keys, controlled
+// state, invalid props): one regression here fails the whole table for consumers.
+describe("DataTable renders without React console errors", () => {
+  for (const [label, props] of [
+    ["selectable", { selectable: true }],
+    ["loading", { selectable: true, loading: true }],
+    ["grouped", { renderGroupHeader: (row: R) => row.name, renderRowDetails: (row: R) => row.name }],
+    ["footer", { selectable: true, footer: [{ content: "Total" }] }],
+    ["selectable+grouped+footer", { selectable: true, renderGroupHeader: (row: R) => row.name, renderRowDetails: (row: R) => row.name, footer: [{ content: "Total" }] }],
+  ] as const) {
+    it(label, () => {
+      const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        render(<DataTable aria-label="T" data={rows} columns={columns} {...(props as object)} />);
+        expect(spy.mock.calls, label).toEqual([]);
+      } finally {
+        spy.mockRestore();
+      }
+    });
+  }
+});

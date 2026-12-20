@@ -447,6 +447,7 @@ export function DataTable<TData extends { id: string }>({
           <TableHeader className={tableStyle.header}>
             {selectable ? (
               <Column
+                key="select"
                 style={selectionStyle}
                 className={cn("h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
@@ -514,7 +515,7 @@ export function DataTable<TData extends { id: string }>({
           </TableHeader>
           <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
             {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={rowHeight} textValue={t("Loading")} isDisabled>
-              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
+              {selectable ? <Cell key="select" style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
                 return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
@@ -551,7 +552,7 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell key="select" style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -605,7 +606,7 @@ export function DataTable<TData extends { id: string }>({
             })}
           </TableBody>
           {footerRow ? <TableFooter data-slot="data-table-footer">
-            <Row {...footerDataAttributes} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
+            <Row {...footerDataAttributes} key={`${auxiliaryRowPrefix}-footer`} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
               {footerRow.map(({ cell, align, insetInlineStart, edgeOfPinnedColumns }, index) => <Cell
                 key={`footer-${index}`}
                 colSpan={cell.colSpan}

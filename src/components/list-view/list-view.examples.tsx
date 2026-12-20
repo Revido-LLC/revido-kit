@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { cn } from "../../lib/cn";
+import { interactiveCard } from "../../lib/surface-styles";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
@@ -102,10 +104,10 @@ export const { meta, examples } = defineExamples(
       name: "Divided in a card",
       description: "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
       render: () => (
-        <Card className="w-full max-w-xl">
-          <CardHeader>
+        <Card className={cn(interactiveCard, "w-full max-w-xl")}>
+          <CardHeader className="flex flex-row items-center justify-between gap-3 border-b px-4 py-3">
             <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
-            <CardAction><Button variant="outline" size="sm">All shipments</Button></CardAction>
+            <CardAction className="self-center"><Button variant="outline" size="sm">All shipments</Button></CardAction>
           </CardHeader>
           <ListView aria-label="Recent shipments" divided>
             <ListRow id="1" title="Femke Jansen" subtitle="Utrecht · DPD · 05160332889641" trailing={<Badge tone="success">Label created</Badge>} />
@@ -128,8 +130,8 @@ export const { meta, examples } = defineExamples(
       name: "Divided groups in a card",
       description: "`ListRowGroup divided` insets the heading like the divided rows and the card header.",
       render: () => (
-        <Card className="w-full max-w-xl">
-          <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+        <Card className={cn(interactiveCard, "w-full max-w-xl")}>
+          <CardHeader className="flex flex-row items-center justify-between gap-3 border-b px-4 py-3"><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
           <ListRowGroup divided label="Needs attention" count={1} />
           <ListView aria-label="Needs attention" divided>
             <ListRow id="1" title="Sem van Dijk" subtitle="Eindhoven · PostNL" trailing={<Badge tone="warning">Needs attention</Badge>} />

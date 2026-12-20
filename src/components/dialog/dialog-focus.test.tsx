@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { useRef, useState } from "react";
+import { StrictMode, useRef, useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Button } from "../button/button";
 import { Dialog, DialogBody, DialogHeader, DialogTitle, DialogTrigger } from "./dialog";
@@ -63,5 +63,31 @@ describe("Dialog focus targets", () => {
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(screen.getByRole("button", { name: "Fallback" })).toHaveFocus());
+  });
+
+  it("does not steal focus to finalFocusRef during React StrictMode effect replay", async () => {
+    function Example() {
+      const finalFocusRef = useRef<HTMLButtonElement>(null);
+      return (
+        <StrictMode>
+          <DialogTrigger>
+            <Button>Open</Button>
+            <Dialog finalFocusRef={finalFocusRef} aria-label="Edit project">
+              <DialogBody>
+                <input aria-label="Name" autoFocus />
+              </DialogBody>
+            </Dialog>
+          </DialogTrigger>
+          <button type="button" ref={finalFocusRef}>
+            Fallback
+          </button>
+        </StrictMode>
+      );
+    }
+    render(<Example />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog");
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    expect(screen.getByRole("button", { name: "Fallback", hidden: true })).not.toHaveFocus();
   });
 });

@@ -236,4 +236,37 @@ describe("command parsing", () => {
     expect(existsSync(join(dir, "app", "globals.css"))).toBe(true);
     expect(countKitCssImports(readFileSync(join(dir, "app", "globals.css"), "utf8"))).toBe(1);
   });
+
+  it("places fallback globals.css under src/app for src-based Next projects", async () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { next: "16.0.0" } }));
+    mkdirSync(join(dir, "src", "app"), { recursive: true });
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(existsSync(join(dir, "src", "app", "globals.css"))).toBe(true);
+    expect(existsSync(join(dir, "app", "globals.css"))).toBe(false);
+  });
+
+  it("does not prefix Vite closing guidance with Next:", async () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { vite: "6.0.0" } }));
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(captured.out.join("\n")).not.toMatch(/^Next:/m);
+    expect(captured.out.join("\n")).toContain("src/main.tsx");
+  });
+
+  it("allows upgrade --dry-run on a dirty git tree without writing files", async () => {
+    const dir = tempDir();
+    execFileSync("git", ["init"], { cwd: dir });
+    execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: dir });
+    execFileSync("git", ["config", "user.name", "Test"], { cwd: dir });
+    writeFileSync(join(dir, "index.ts"), 'import { Button } from "@revido/kit/components/button";\n');
+    execFileSync("git", ["add", "."], { cwd: dir });
+    execFileSync("git", ["commit", "-m", "init"], { cwd: dir });
+    writeFileSync(join(dir, "dirty.txt"), "uncommitted\n");
+    const captured = capture();
+    expect(await runCli(["upgrade", "--dry-run", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(captured.out.join("\n")).toMatch(/--dry-run writes no files/);
+  });
 });

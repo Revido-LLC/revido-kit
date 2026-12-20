@@ -110,13 +110,17 @@ export function readGitStatus(cwd: string): GitStatus {
 
 export function upgradeProject(options: UpgradeOptions, io: CliIO): UpgradeResult {
   const git = readGitStatus(options.cwd);
-  if (git.dirty && !options.force) {
+  if (git.dirty && !options.force && !options.dryRun) {
     throw new Error(
       `Refusing to upgrade: the git working tree has uncommitted changes.\n${git.status}\n` +
         "Commit or stash them first, or pass --force.",
     );
   }
-  if (git.dirty) io.out("Warning: proceeding on a dirty git tree because --force was passed.");
+  if (git.dirty && options.dryRun && !options.force) {
+    io.out("Warning: previewing on a dirty git tree (--dry-run writes no files).");
+  } else if (git.dirty) {
+    io.out("Warning: proceeding on a dirty git tree because --force was passed.");
+  }
   if (!git.isRepo) io.out("Not a git repository; skipping the clean-tree check.");
 
   const files = sourceFiles(options.cwd);

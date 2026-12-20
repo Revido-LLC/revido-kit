@@ -156,7 +156,7 @@ export function findGlobalCssFile(cwd: string, framework: Framework): string {
     framework === "next" ? NEXT_CSS : framework === "vite" ? VITE_CSS : [...NEXT_CSS, ...VITE_CSS, "globals.css"];
   const existing = candidates.find((file) => existsSync(join(cwd, file)));
   if (existing) return existing;
-  if (framework === "next") return "app/globals.css";
+  if (framework === "next") return existsSync(join(cwd, "src/app")) ? "src/app/globals.css" : "app/globals.css";
   if (framework === "vite") return "src/index.css";
   return existsSync(join(cwd, "src")) ? "src/index.css" : "globals.css";
 }
@@ -218,8 +218,8 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   }
   io.out(
     framework === "next"
-      ? "Next: import the stylesheet in app/layout.tsx if it is not imported yet."
-      : "Next: import the stylesheet in your app entry (src/main.tsx).",
+      ? "Import the stylesheet in app/layout.tsx if it is not imported yet."
+      : "Import the stylesheet in your app entry (src/main.tsx).",
   );
   return result;
 }

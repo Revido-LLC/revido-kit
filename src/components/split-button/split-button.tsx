@@ -54,6 +54,14 @@ const DIVIDERS = {
   outline: "border-border",
   ghost: "border-border",
 } as const;
+// The group wrapper carries Button's surface for the shared pill. When both segments
+// are disabled it must keep that resting surface on hover instead of lighting up.
+const DISABLED_WRAPPER_HOVER: Record<"primary" | "secondary" | "outline" | "ghost", string> = {
+  primary: "has-[:disabled]:hover:bg-primary",
+  secondary: "has-[:disabled]:hover:bg-secondary",
+  outline: "has-[:disabled]:hover:bg-background-control",
+  ghost: "has-[:disabled]:hover:bg-transparent",
+};
 
 /**
  * A reusable primary-action-plus-options control: copy, save, export, create
@@ -175,7 +183,7 @@ export function SplitButton({
       role="group"
       aria-label={t("{label} actions", { label })}
       {...props}
-      className={cn(buttonVariants({ variant, size }), "gap-0 p-0", className)}
+      className={cn(buttonVariants({ variant, size }), "gap-0 p-0", DISABLED_WRAPPER_HOVER[variant], className)}
       onKeyDownCapture={(event) => {
         onKeyDownCapture?.(event);
         if (event.defaultPrevented || event.key !== "ArrowDown" || isDisabled || menuDisabled) return;

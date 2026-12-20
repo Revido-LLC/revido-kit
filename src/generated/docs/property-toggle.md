@@ -9,6 +9,7 @@
 
 A bordered 28px pressed-pill toggle for an immediate record property such as Billable.
 Inside PropertyField it becomes a Switch aligned with other rail values.
+Works controlled (`isSelected` + `onChange`) or uncontrolled (`defaultPressed`).
 Disabled toggles with a reason remain focusable to explain the restriction.
 Use Checkbox for form submission and Switch for standalone settings.
 
@@ -31,15 +32,16 @@ Use Checkbox for form submission and Switch for standalone settings.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isSelected` (required) | `boolean` |  | Controlled selected for the property toggle; provide it when the application owns this state. |
 | `label` (required) | `string` |  | Accessible name for the property toggle; provide it when the control needs a clear label. |
-| `onChange` (required) | `(selected: boolean) => void` |  | Receive changes from the property toggle; use it to update controlled application state. |
+| `defaultPressed` | `boolean` | `false` | Initial pressed state when uncontrolled. |
 | `disabledReason` | `string` |  | Explain why the property toggle cannot be used; provide it when disabling an available-looking action. |
 | `icon` | `ReactNode` |  | Decorative property icon; stays visible in both pressed states. |
 | `isDisabled` | `boolean` | `false` | Disable interaction with the property toggle; use it when the action is unavailable. |
+| `isSelected` | `boolean` |  | Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state. |
 | `layout` | `"chip" \| "field"` |  | Bordered chip, or a Switch rail value; inferred inside PropertyField. |
+| `onChange` | `((selected: boolean) => void)` |  | Receive changes from the property toggle; use it to update controlled application state. |
 | `size` | `ControlSize` | `"sm"` | Control size for the property toggle; choose a compact size in dense layouts or a larger size for touch targets. |
-| `variant` | `ControlVariant` | `"default"` | Visual treatment for the property toggle; choose the variant that matches its context and emphasis. |
+| `variant` | `ControlVariant` |  | Visual treatment for the property toggle; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
@@ -80,6 +82,21 @@ export default function Example() {
   return <PropertyToggle label="Billable"
     isSelected={billable} onChange={setBillable}
     isDisabled={false} disabledReason="" />;
+}
+```
+
+### Uncontrolled default pressed
+
+Omitting isSelected lets the chip own its pressed state; the same switch visuals flip between off and on when clicked.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+"use client";
+import { Receipt } from "lucide-react";
+import { Icon, PropertyField, PropertyToggle } from "@revido/kit";
+export default function Example() {
+  return <PropertyToggle label="Billable" defaultPressed icon={<Icon as={Receipt} tone="tertiary" />} />;
 }
 ```
 
@@ -174,7 +191,12 @@ export default function PropertyAnatomy() {
     },
     "isSelected": {
       "type": "boolean",
-      "description": "Controlled selected for the property toggle; provide it when the application owns this state."
+      "description": "Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state."
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "description": "Initial pressed state when uncontrolled.",
+      "default": false
     },
     "isDisabled": {
       "type": "boolean",
@@ -211,14 +233,12 @@ export default function PropertyAnatomy() {
         "subtle",
         "ghost"
       ],
-      "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis.",
-      "default": "default"
+      "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis."
     }
   },
   "additionalProperties": false,
   "required": [
-    "label",
-    "isSelected"
+    "label"
   ]
 }
 ```

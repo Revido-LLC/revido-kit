@@ -85,6 +85,22 @@ export default function Example() {
 }
 ```
 
+### Optional and empty placeholder
+
+The label keeps its weight while the Optional hint and an empty value step back to the muted placeholder tone.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+import { PropertyField, PropertyValue } from "@revido/kit";
+export default function Example() {
+  return <>
+    <PropertyField label="Due date" labelAdornment={<span>Optional</span>}><PropertyValue isEmpty>Add a date</PropertyValue></PropertyField>
+    <PropertyField label="Owner"><PropertyValue>Ana Costa</PropertyValue></PropertyField>
+  </>;
+}
+```
+
 ### Property icon and value avatar
 
 The label's user icon and the selected person's avatar have different roles.

@@ -96,11 +96,14 @@ describe("Card", () => {
     }
   });
 
-  it("adds a hover border for the interactive variant", () => {
+  it("adds hover border for the interactive variant", () => {
     render(<Card variant="interactive">Body</Card>);
     const card = screen.getByText("Body");
     expect(card.getAttribute("data-variant")).toBe("interactive");
     expect(card.className).toContain("hover:border-border-strong");
+    expect(card.className).toContain("active:bg-background-hover");
+    expect(card.className).toContain("focus-within:ring-3");
+    expect(card.className).toContain("focus-within:border-ring");
   });
 
   it("forwards DOM props and lets className win", () => {

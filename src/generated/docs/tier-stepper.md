@@ -43,7 +43,7 @@ An ordered, labelled tier control with a single keyboard stop.
 
 ### Estimate size
 
-Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.
+Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change.
 
 Usage fragment · Supply the application values shown below.
 
@@ -51,6 +51,17 @@ Usage fragment · Supply the application values shown below.
 <TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}
   minReason="Tiny is the smallest size." maxReason="Huge is the largest size."
   description="was Medium · Changed" />
+```
+
+### Limits
+
+At a limit the matching reason joins the caption block underneath the control, so the smallest and largest tiers explain why a direction is unavailable.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TierStepper label="Size" size="lg" options={sizeTiers} value="huge" onChange={setSize}
+  minReason="Tiny is the smallest size." maxReason="Huge is the largest size." />
 ```
 
 ## Tokens
@@ -179,7 +190,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate. (documented: Prop options is not a literal or binding.)
+- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change. (documented: Prop options is not a literal or binding.)
 
 ## Unsupported props
 

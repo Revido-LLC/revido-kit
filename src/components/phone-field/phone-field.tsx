@@ -265,6 +265,8 @@ export function PhoneField({
   };
 
   const details: PhoneFieldChangeDetails = { country: state.country, isValid: state.isValid };
+  // No explicit placeholder: show a country-formatted example so the expected shape is clear.
+  const resolvedPlaceholder = placeholder ?? (formatPhoneInput("5550192834", state.country).text || "555 019 2834");
   const empty = state.value === "";
   const customMessage = !empty && state.isValid && validate ? validate(state.value, details) : undefined;
   const reason: PhoneFieldValidation["reason"] | null = isInvalid
@@ -356,7 +358,7 @@ export function PhoneField({
           type="tel"
           autoComplete="tel"
           inputMode="tel"
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
           onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
             pasted.current = event.clipboardData.getData("text").trim().length > 1;
           }}

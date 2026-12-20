@@ -2,6 +2,7 @@
 
 import { HoverCard } from "../hover-card/hover-card";
 import { cn } from "../../lib/cn";
+import { interactiveMotion } from "../../lib/surface-styles";
 
 export interface CitationMarkerProps {
   /** Citation index displayed by citation marker; provide it to match the source list. */
@@ -29,7 +30,7 @@ export function CitationMarker({ number, title, passage, locator, onOpen, classN
           data-slot="citation-marker"
           aria-label={`Source ${number}: ${title}${locator ? `, ${locator}` : ""}`}
           onClick={() => onOpen(number)}
-          className={cn("inline-flex items-center justify-center rounded-sm px-1 py-0.5 align-baseline text-sm font-medium tabular-nums text-primary-text underline-offset-2 hover:underline focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:px-3.5 pointer-coarse:py-3", className)}
+          className={cn("inline-flex cursor-pointer items-center justify-center rounded-sm px-1 py-0.5 align-baseline text-sm font-medium tabular-nums text-primary-text underline-offset-2", interactiveMotion, "hover:bg-background-hover hover:underline active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:px-3.5 pointer-coarse:py-3", className)}
         >
           [{number}]
         </button>

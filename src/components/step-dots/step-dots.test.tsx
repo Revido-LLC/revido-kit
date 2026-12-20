@@ -62,6 +62,22 @@ describe("StepDots", () => {
     expect(buttons[3]).toHaveFocus();
   });
 
+  it("guards the inactive dot hover behind the enabled group and honors reduced motion", () => {
+    const { rerender } = render(<StepDots count={3} defaultStep={2} />);
+    const buttons = screen.getAllByRole("button");
+    const mark = buttons[0]!.querySelector('[data-slot="step-dots-mark"]');
+    expect(buttons[0]).toHaveClass("group");
+    expect(mark).toHaveClass(
+      "group-enabled:hover:bg-foreground-quaternary",
+      "duration-(--duration-fast)",
+      "ease-standard",
+      "motion-reduce:transition-none",
+    );
+    expect(buttons[1]!.querySelector('[data-slot="step-dots-mark"]')).not.toHaveClass("group-enabled:hover:bg-foreground-quaternary");
+    rerender(<StepDots count={3} defaultStep={2} isDisabled />);
+    for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+  });
+
   it("flips ArrowLeft and ArrowRight in RTL and supports KitProvider localization", () => {
     const onStepChange = vi.fn();
     render(

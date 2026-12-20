@@ -90,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy 1
 
-Static component anatomy; bind events in the consuming app.
+Interactive component anatomy; the preview owns its filter state.
 
 Usage fragment · Supply the application values shown below.
 
@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy 2
 
-Static component anatomy; bind events in the consuming app.
+Interactive component anatomy; the preview owns its filter state.
 
 Usage fragment · Supply the application values shown below.
 
@@ -110,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Literal anatomy 3
 
-Static component anatomy; bind events in the consuming app.
+Interactive component anatomy; the preview owns its filter state.
 
 Usage fragment · Supply the application values shown below.
 
@@ -559,7 +559,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-bar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `filter-bar/literal-anatomy-1` — Interactive component anatomy; the preview owns its filter state.
 
 ## Unsupported props
 

@@ -18,6 +18,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -40,6 +41,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-subtle: var(--primary-subtle);
   --color-primary-text: var(--primary-text);
+  --color-primary-text-hover: var(--primary-text-hover);
   --color-badge-neutral: var(--badge-neutral);
   --color-badge-primary: var(--badge-primary);
   --color-destructive: var(--destructive);
@@ -58,6 +60,7 @@
   --color-info-subtle: var(--info-subtle);
   --color-info-foreground: var(--info-foreground);
   --color-badge-info: var(--badge-info);
+  --color-destructive-subtle-hover: var(--destructive-subtle-hover);
   --color-category-1: var(--category-1);
   --color-badge-category-1: var(--badge-category-1);
   --color-category-2: var(--category-2);
@@ -186,6 +189,9 @@
   --radius-4xl: 1.5rem;
 
   --shadow-card: var(--shadow-card);
+  --shadow-control-hover: var(--shadow-control-hover);
+  --shadow-control-active: var(--shadow-control-active);
+  --shadow-control-focus: var(--shadow-control-focus);
   --shadow-popover: var(--shadow-popover);
   --shadow-dialog: var(--shadow-dialog);
 

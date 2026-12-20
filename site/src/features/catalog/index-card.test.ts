@@ -59,6 +59,6 @@ describe('IndexCard',()=>{
   const {container}=render(createElement(IndexCard,{component:make(),size:'large'}));
   expect(container.querySelector('[data-size="large"]')).not.toBeNull();
   render(createElement(IndexCard,{component:make({slug:'x',component:'X'})}));
-  expect(container.querySelectorAll('[data-size]').length).toBe(1);
+  expect(container.querySelectorAll('.components-card[data-size]').length).toBe(1);
  });
 });

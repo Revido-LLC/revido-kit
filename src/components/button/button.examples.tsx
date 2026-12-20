@@ -44,6 +44,32 @@ function PendingDemo() {
   );
 }
 
+/** Live hold demo: each completed hold counts, and Reset clears the tally. */
+function HoldToConfirmDemo() {
+  const [confirmed, setConfirmed] = useState(0);
+  const confirm = () => setConfirmed((count) => count + 1);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <HoldToConfirmButton variant="danger" onConfirm={confirm}>
+        <Trash2 /> Hold to delete
+      </HoldToConfirmButton>
+      <HoldToConfirmButton holdDurationMs={2000} onConfirm={confirm}>
+        Hold to publish (2s)
+      </HoldToConfirmButton>
+      <span
+        role="status"
+        aria-live="polite"
+        className="inline-flex h-control items-center rounded-pill bg-destructive-subtle px-2.5 text-xs font-medium tabular-nums text-destructive"
+      >
+        {confirmed} confirmed
+      </span>
+      <Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>
+        Reset
+      </Button>
+    </div>
+  );
+}
+
 type Variant = (typeof VARIANTS)[number];
 type Size = (typeof SIZES)[number];
 
@@ -215,21 +241,14 @@ export const { meta, examples } = defineExamples(
     {
       name: "Hold to confirm",
       description:
-        "HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode=\"hold\".",
-      render: () => (
-        <div className="flex flex-wrap items-center gap-2">
-          <HoldToConfirmButton variant="danger" onConfirm={() => {}}>
-            <Trash2 /> Hold to delete
-          </HoldToConfirmButton>
-          <HoldToConfirmButton holdDurationMs={2000} onConfirm={() => {}}>
-            Hold to publish (2s)
-          </HoldToConfirmButton>
-        </div>
-      ),
-      code: `<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+        "HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. This demo counts each confirmation, shows the tally, and resets it. AlertDialog uses it for confirmMode=\"hold\".",
+      render: () => <HoldToConfirmDemo />,
+      code: `const [confirmed, setConfirmed] = useState(0);
+<HoldToConfirmButton variant="danger" onConfirm={() => setConfirmed((count) => count + 1)}>
   <Trash2 /> Hold to delete
 </HoldToConfirmButton>
-<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>`,
+<span role="status">{confirmed} confirmed</span>
+<Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>`,
     },
     {
       name: "Toggle (pressed)",

@@ -25,6 +25,8 @@ import { singleLineStyles } from "./input";
 export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   /** Visible label. Without one, pass `aria-label`. */
   label?: ReactNode;
+  /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). */
+  labelAction?: ReactNode;
   /** Helper text under the field (linked via aria-describedby). */
   description?: ReactNode;
   /** Shown when the field is invalid; defaults to the browser/validator message. */
@@ -69,6 +71,7 @@ function focusSiblingInput(event: MouseEvent<HTMLElement>) {
  */
 export function TextField({
   label,
+  labelAction,
   description,
   errorMessage,
   placeholder,
@@ -120,7 +123,16 @@ export function TextField({
       }}
     >
       {({ isInvalid, isDisabled }) => <>
-      {label != null && <Label isRequired={props.isRequired}>{label}</Label>}
+      {label != null && labelAction != null ? (
+        <div className="flex items-center justify-between gap-2">
+          <Label isRequired={props.isRequired}>{label}</Label>
+          {labelAction}
+        </div>
+      ) : label != null ? (
+        <Label isRequired={props.isRequired}>{label}</Label>
+      ) : labelAction != null ? (
+        <div className="flex items-center justify-end">{labelAction}</div>
+      ) : null}
       {adorned ? (
         // The frame (border, focus ring, invalid state) moves from the input to a Group so units/addons sit inside it.
         <Group

@@ -124,34 +124,36 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
     );
 
   return (
-    <header className="flex items-center gap-1">
+    <header className="flex items-center justify-between gap-1">
       {/* The accessible month/year heading the grid is labelled by. */}
       <Heading className="sr-only">{title}</Heading>
-      {view === "month" ? (
-        <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>
-          <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
-        </AriaButton>
-      ) : null}
-      {view === "day" ? (
-        <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
-          <span className="whitespace-nowrap capitalize">
-            {titleParts.map((part, index) => (
-              <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
-                {part.value}
-              </span>
-            ))}
-          </span>
-        </Caption>
-      ) : (
-        <Caption
-          label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
-          expanded={view === "year"}
-          onPress={() => setView(view === "month" ? "year" : "day")}
-        >
-          <span className="tabular-nums">{start.year}</span>
-        </Caption>
-      )}
-      <div className="flex items-center gap-0.5">
+      <div className="flex min-w-0 items-center gap-1">
+        {view === "month" ? (
+          <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>
+            <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
+          </AriaButton>
+        ) : null}
+        {view === "day" ? (
+          <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
+            <span className="whitespace-nowrap capitalize">
+              {titleParts.map((part, index) => (
+                <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
+                  {part.value}
+                </span>
+              ))}
+            </span>
+          </Caption>
+        ) : (
+          <Caption
+            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
+            expanded={view === "year"}
+            onPress={() => setView(view === "month" ? "year" : "day")}
+          >
+            <span className="tabular-nums">{start.year}</span>
+          </Caption>
+        )}
+      </div>
+      <div className="flex items-center gap-1">
         {view === "day" ? (
           <>
             <AriaButton slot="previous" className={iconButtonClassName}>

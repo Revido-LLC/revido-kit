@@ -44,6 +44,14 @@ export const { meta, examples } = defineExamples(
     description: "Shows stacked label and property icon with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <FieldDemo layout="stacked" />, code: fieldCode("stacked", false, true) },
     { name: "Compact row and adornment",
     description: "Shows compact row and adornment with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <FieldDemo layout="row" adornment withIcon={false} />, code: fieldCode("row", true, false) },
+    { name: "Optional and empty placeholder",
+    description: "The label keeps its weight while the Optional hint and an empty value step back to the muted placeholder tone.", render: () => <div className="flex w-full max-w-(--size-step-72) flex-col gap-2"><PropertyField label="Due date" labelAdornment={<span>Optional</span>}><PropertyValue isEmpty>Add a date</PropertyValue></PropertyField><PropertyField label="Owner"><PropertyValue>Ana Costa</PropertyValue></PropertyField></div>, code: `import { PropertyField, PropertyValue } from "@revido/kit";
+export default function Example() {
+  return <>
+    <PropertyField label="Due date" labelAdornment={<span>Optional</span>}><PropertyValue isEmpty>Add a date</PropertyValue></PropertyField>
+    <PropertyField label="Owner"><PropertyValue>Ana Costa</PropertyValue></PropertyField>
+  </>;
+}` },
     { name: "Property icon and value avatar", description: "The label's user icon and the selected person's avatar have different roles.", render: () => <AssigneeField />, code: `"use client";
 import { useState } from "react";
 import { UserPlus } from "lucide-react";

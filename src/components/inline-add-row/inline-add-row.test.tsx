@@ -88,6 +88,17 @@ describe("InlineAddRow", () => {
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
+  it("keeps the resting trigger and the editor on the shared row metrics", () => {
+    render(<InlineAddRow label="Add task" onCreate={vi.fn()} />);
+    const trigger = screen.getByRole("button", { name: "Add task" });
+    const row = trigger.parentElement!;
+    expect(row).toHaveClass("min-h-control-height-md", "px-3", "py-2");
+    expect(row).toHaveClass("duration-(--duration-fast)", "ease-standard");
+    fireEvent.click(trigger);
+    expect(row.querySelector("input")).not.toBeNull();
+    expect(row).toHaveClass("min-h-control-height-md", "px-3", "py-2");
+  });
+
   it("allows a section header to control the editor without duplicating its trigger", () => {
     const change = vi.fn();
     render(<InlineAddRow label="Add task" onCreate={vi.fn()} isOpen onOpenChange={change} hideTrigger />);

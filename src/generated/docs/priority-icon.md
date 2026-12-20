@@ -97,4 +97,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `priority-icon/literal-anatomy#priority-icon` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `priority-icon/literal-anatomy#priority-icon` — Row, registered icon name, leading and property primitives side by side; the Status property is live.

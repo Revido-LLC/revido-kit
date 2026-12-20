@@ -141,7 +141,7 @@ export function StepDots({
             onClick={() => activate(current)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
-              "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+              "group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
               // position-exception: invisible touch-target pseudo-element; the button's own relative is its containing block
               "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]",
             )}
@@ -150,8 +150,8 @@ export function StepDots({
               aria-hidden="true"
               data-slot="step-dots-mark"
               className={cn(
-                "block rounded-pill transition-[width,background-color] duration-(--duration-fast) ease-standard",
-                isCurrent ? [sizeTokens.active, "bg-primary"] : [sizeTokens.inactive, "bg-background-active hover:bg-foreground-quaternary"],
+                "block rounded-pill transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+                isCurrent ? [sizeTokens.active, "bg-primary"] : [sizeTokens.inactive, "bg-background-active group-enabled:hover:bg-foreground-quaternary"],
               )}
             />
           </button>

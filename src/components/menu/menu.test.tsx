@@ -109,6 +109,12 @@ describe("Menu", () => {
     expect(screen.getByRole("menuitem", { name: /Duplicate/ })).toHaveTextContent("⌘D");
     expect(screen.getByRole("menuitem", { name: /Duplicate/ }).querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("⌘D");
     expect(screen.getByRole("menuitem", { name: /Duplicate/ }).querySelector('[data-slot="option-shortcut"]')?.tagName).toBe("KBD");
+    expect(screen.getByRole("menuitem", { name: /Duplicate/ })).toHaveClass(
+      "pressed:bg-background-active",
+      "duration-(--duration-fast)",
+      "ease-standard",
+      "motion-reduce:transition-none",
+    );
     expect(screen.getByRole("menuitem", { name: /Delete/ })).toHaveAttribute("data-tone", "danger");
   });
 

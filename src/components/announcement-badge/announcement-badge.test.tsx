@@ -37,6 +37,20 @@ describe("AnnouncementBadge", () => {
     expect(screen.queryByRole("link")).toBeNull();
   });
 
+  it("renders the leading icon once, inside the lead pill", () => {
+    const { container, rerender } = render(<AnnouncementBadge lead="New" title="Icon in the pill" icon="sparkles" />);
+    const lead = container.querySelector('[data-slot="badge"]')!;
+    expect(lead).toHaveTextContent("New");
+    expect(lead.querySelector(".lucide-sparkles")).not.toBeNull();
+    expect(container.querySelectorAll(".lucide-sparkles")).toHaveLength(1);
+
+    rerender(<AnnouncementBadge variant="soft" tone="info" lead="Beta" title="Soft lead" icon="check" href="/changelog" />);
+    const softLead = container.querySelector('[data-slot="announcement-badge-lead"]')!;
+    expect(softLead).toHaveTextContent("Beta");
+    expect(softLead.querySelector(".lucide-check")).not.toBeNull();
+    expect(container.querySelectorAll(".lucide-check")).toHaveLength(1);
+  });
+
   it("renders an accessible React Aria link with trailing chevron for safe URLs", () => {
     const { rerender, container } = render(
       <AnnouncementBadge lead="v0.25" title="Read the release notes" href="/changelog" tone="success" variant="soft" />,

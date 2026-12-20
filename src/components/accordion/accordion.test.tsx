@@ -132,6 +132,12 @@ describe("Accordion", () => {
     expect(screen.getByRole("button", { name: "Open" })).toBeEnabled();
   });
 
+  it("guards disabled hover and adds pressed feedback to triggers", () => {
+    render(<Sections isDisabled />);
+    const trigger = screen.getByRole("button", { name: "General" });
+    expect(trigger).toHaveClass("pressed:bg-background-hover", "duration-(--duration-fast)", "disabled:hover:text-foreground-secondary", "disabled:cursor-not-allowed");
+  });
+
   it("renders a heading trigger wired to its panel", () => {
     render(<Sections />);
     const trigger = screen.getByRole("button", { name: "General" });

@@ -219,4 +219,13 @@ describe("Disclosure", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Entries")).toBeVisible();
   });
+
+  it("adds pressed feedback to the trigger and suppresses hover on a disabled add action", () => {
+    render(<Disclosure title="Bugs" count={2} addAction={{ label: "Add bug", onPress: () => {}, isDisabled: true, disabledReason: "No access" }}>Body</Disclosure>);
+    const trigger = screen.getByRole("button", { name: /Bugs/ });
+    expect(trigger).toHaveClass("pressed:bg-background-hover", "duration-(--duration-fast)", "transition-colors");
+    const add = screen.getByRole("button", { name: "Add bug" });
+    expect(add).toHaveAttribute("aria-disabled", "true");
+    expect(add).toHaveClass("aria-disabled:hover:bg-transparent", "aria-disabled:hover:text-foreground-tertiary");
+  });
 });

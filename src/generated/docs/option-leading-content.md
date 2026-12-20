@@ -271,4 +271,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-leading-content/literal-anatomy#option-leading-content` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `option-leading-content/literal-anatomy#option-leading-content` — Row, registered icon name, leading and property primitives side by side; the Status property is live.

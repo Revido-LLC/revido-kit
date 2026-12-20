@@ -494,7 +494,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-chips/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `filter-chips/literal-anatomy-3` — Interactive component anatomy; the preview owns its filter state.
 
 ## Unsupported props
 

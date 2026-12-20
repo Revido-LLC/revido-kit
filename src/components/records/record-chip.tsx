@@ -32,8 +32,8 @@ export function RecordChip({ type, label, displayId, href, onOpen, loading = fal
   const safeHref = isSafeHref(href) ? href : undefined;
   const visibleId = type === "person" || type === "meeting" || type === "doc" ? undefined : displayId;
   const name = [visibleId, label, type].filter(Boolean).join(", ");
-  const classes = `${recordChipClassName} text-sm leading-[1.25rem]`;
-  const content = <><RecordTypeIcon type={type} label={label} avatarUrl={avatarUrl} />{visibleId ? <span className="shrink-0 font-mono text-xs text-foreground-secondary">{visibleId}</span> : null}<span data-slot="record-chip-label" data-loading={loading || undefined} className="min-w-0 max-w-(--size-step-48) truncate data-[loading]:animate-pulse data-[loading]:opacity-60 motion-reduce:animate-none">{label}</span></>;
+  const classes = recordChipClassName;
+  const content = <><span className="flex shrink-0 items-center justify-center"><RecordTypeIcon type={type} label={label} avatarUrl={avatarUrl} /></span>{visibleId ? <span className="shrink-0 text-2xs font-medium text-foreground-tertiary tabular-nums">{visibleId}</span> : null}<span data-slot="record-chip-label" data-loading={loading || undefined} className="min-w-0 max-w-(--size-step-48) truncate text-xs font-medium text-foreground data-[loading]:animate-pulse data-[loading]:opacity-60 motion-reduce:animate-none">{label}</span></>;
   const handleClick = (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (onOpen) { event.preventDefault(); onOpen({ type }); }

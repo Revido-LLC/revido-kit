@@ -89,6 +89,23 @@ export default function Example() {
 }
 ```
 
+### Centred icon, text and unit
+
+The leading visual, the value and its unit share one centred line, so a mixed value such as a status icon plus '2h 30m' stays optically level.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+import { Clock } from "lucide-react";
+import { Icon, PropertyValue } from "@revido/kit";
+export default function Example() {
+  return <>
+    <PropertyValue leading={{ kind: "status", category: "in-progress" }} unit="SP">7</PropertyValue>
+    <PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue>
+  </>;
+}
+```
+
 ### No value yet
 
 Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.

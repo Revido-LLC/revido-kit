@@ -89,6 +89,9 @@ ${colors.join("\n")}
   --radius-4xl: 1.5rem;
 
   --shadow-card: var(--shadow-card);
+  --shadow-control-hover: var(--shadow-control-hover);
+  --shadow-control-active: var(--shadow-control-active);
+  --shadow-control-focus: var(--shadow-control-focus);
   --shadow-popover: var(--shadow-popover);
   --shadow-dialog: var(--shadow-dialog);
 

@@ -1,9 +1,8 @@
 "use client";
 
-import { FilterChips } from "./filter-bar";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
-import { FilterBar, FilterButton, type FilterValue } from "./filter-bar";
+import { FilterBar, FilterButton, FilterChips, type FilterField, type FilterValue } from "./filter-bar";
 import { DEMO_FIELDS, ViewControlsDemo } from "./view-controls.demo";
 
 function InlineBar({ initial = {}, isDisabled = false }: { initial?: FilterValue; isDisabled?: boolean }) {
@@ -20,6 +19,24 @@ const ACTIVE: FilterValue = {
   status: { values: ["in-progress", "todo"] },
   assignee: { values: ["Cleo"], operator: "is-not" },
 };
+
+const ANATOMY_FIELDS: FilterField[] = [{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }];
+
+/* Every anatomy sample owns its state so the docs preview really filters and removes. */
+function AnatomyFilterBar() {
+  const [value, setValue] = useState<FilterValue>({});
+  return <FilterBar fields={ANATOMY_FIELDS} value={value} onChange={setValue} />;
+}
+
+function AnatomyFilterButton() {
+  const [value, setValue] = useState<FilterValue>({});
+  return <FilterButton fields={ANATOMY_FIELDS} value={value} onChange={setValue} />;
+}
+
+function AnatomyFilterChips() {
+  const [value, setValue] = useState<FilterValue>({ status: { values: ["open"] } });
+  return <FilterChips fields={ANATOMY_FIELDS} value={value} onChange={setValue} />;
+}
 
 export const { meta, examples } = defineExamples(
   {
@@ -83,8 +100,8 @@ export const { meta, examples } = defineExamples(
       code: `<FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />\n// Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />`,
     },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterBar fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterButton fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
-    { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterChips fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
+    { name: "Literal anatomy 1", description: "Interactive component anatomy; the preview owns its filter state.", render: () => <AnatomyFilterBar />, code: "<FilterBar fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
+    { name: "Literal anatomy 2", description: "Interactive component anatomy; the preview owns its filter state.", render: () => <AnatomyFilterButton />, code: "<FilterButton fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
+    { name: "Literal anatomy 3", description: "Interactive component anatomy; the preview owns its filter state.", render: () => <AnatomyFilterChips />, code: "<FilterChips fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
   ],
 );

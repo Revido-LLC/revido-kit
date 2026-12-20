@@ -8,9 +8,26 @@ import { cn } from "../../lib/cn";
 import { actionIconColor } from "../../lib/control-styles";
 
 const VARIANTS = {
-  default: "text-primary-text",
-  subtle: "text-foreground-secondary hover:text-foreground",
+  default:
+    "text-primary-text hover:text-primary-text-hover [&:hover:not([data-disabled])]:text-primary-text-hover pressed:text-primary-text-hover pressed:opacity-80 active:text-primary-text-hover active:opacity-80",
+  subtle:
+    "text-foreground-secondary hover:text-foreground [&:hover:not([data-disabled])]:text-foreground pressed:text-foreground pressed:opacity-75 active:text-foreground active:opacity-75",
 } as const;
+
+// Type scale for inline links. `inherit` keeps the surrounding text; `label`
+// matches `<Label>`'s default look (12px, medium, leading-none) so a link can sit
+// in the same row as a field label.
+const SIZES = {
+  inherit: "",
+  xs: "text-xs leading-4",
+  sm: "text-body leading-5",
+  label: "text-xs font-medium leading-none",
+  md: "text-sm leading-5",
+  body: "text-body leading-5",
+  lg: "text-base leading-6",
+} as const;
+
+export type LinkSize = keyof typeof SIZES;
 
 // `hover:` / `pressed:` come from tailwindcss-react-aria-components and map to
 // React Aria's data-hovered / data-pressed (there is no `hovered:` variant).
@@ -30,6 +47,8 @@ export interface LinkProps extends Omit<AriaLinkProps, "className" | "children">
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;
+  /** Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`. */
+  size?: LinkSize;
   /** Show the animated underline. Set to false for wordmarks and labelled navigation. */
   underline?: boolean;
   /**
@@ -49,7 +68,7 @@ const ABSOLUTE = /^https?:\/\//i;
  * Use in text, tables and metadata. Not for actions (use `Button`) or
  * navigation that should look like a button (use `<Button href>`).
  */
-export function Link({ variant = "default", underline = true, external, href, target, rel, className, children, ...props }: LinkProps) {
+export function Link({ variant = "default", size = "inherit", underline = true, external, href, target, rel, className, children, ...props }: LinkProps) {
   const t = useKitMessages();
   const isExternal = external ?? (href !== undefined && ABSOLUTE.test(href));
   return (
@@ -59,14 +78,20 @@ export function Link({ variant = "default", underline = true, external, href, ta
       rel={isExternal ? (rel ?? "noopener noreferrer") : rel}
       data-slot="link"
       data-variant={variant}
+      data-size={size}
       className={cn(
         "cursor-pointer rounded-sm outline-none",
-        "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-default disabled:opacity-50",
+        "focus-visible:ring-3 focus-visible:ring-ring/28 [&:focus-visible]:ring-3 [&:focus-visible]:ring-ring/28",
+        // An <a> has no native disabled attribute, so React Aria's `isDisabled`
+        // arrives as data-disabled; keep both selectors so either state is inert.
+        "disabled:pointer-events-none disabled:cursor-default disabled:opacity-50",
+        "data-disabled:pointer-events-none data-disabled:cursor-default data-disabled:opacity-50",
         VARIANTS[variant],
+        SIZES[size],
         actionIconColor,
         underline && UNDERLINE,
-        underline ? "transition-[color,opacity,background-size]" : "transition-[color,opacity]",
-        "duration-(--duration-base) ease-standard pressed:opacity-70 motion-reduce:transition-none",
+        underline ? "transition-[color,background-color,opacity,background-size,box-shadow]" : "transition-[color,background-color,opacity,box-shadow]",
+        "duration-(--duration-fast) ease-standard pressed:opacity-70 active:opacity-70 motion-reduce:transition-none",
         className,
       )}
       {...props}

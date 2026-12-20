@@ -1366,7 +1366,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `property-select/option/literal-anatomy#status` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `property-select/option/literal-anatomy#status` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
 
 ## Unsupported props
 

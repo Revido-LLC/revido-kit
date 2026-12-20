@@ -16,7 +16,7 @@ export const cardVariants = cva(
       variant: {
         default: "",
         interactive:
-          "transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard hover:border-border-strong",
+          "transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-standard hover:border-border-strong active:bg-background-hover focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/35 motion-reduce:transition-none",
       },
       // A self-padded Card owns its padding: its header, body and footer drop their own (they would inset the content twice), and the Card spaces them.
       padding: { none: "", sm: `p-3 gap-3 ${PADDED_PARTS}`, md: `p-4 gap-4 ${PADDED_PARTS}`, lg: `p-6 gap-6 ${PADDED_PARTS}` },

@@ -24,9 +24,10 @@ export interface PropertyValueProps {
  */
 export function PropertyValue({ children, icon, leading, unit, isEmpty = false }: PropertyValueProps) {
   return (
-    <span data-slot="property-value" data-empty={isEmpty || undefined} className={cn("inline-flex min-w-0 items-center gap-1.5 rounded-control bg-transparent pe-2 py-1.5", railValueInset, "text-xs leading-4 tabular-nums font-normal", isEmpty ? "text-foreground-tertiary" : "text-foreground-secondary")}>
-      {leading ? <OptionLeadingContent leading={leading} /> : icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 items-center justify-center text-foreground-tertiary [&_svg]:size-(--size-step-4)">{icon}</span> : null}
-      <span className="min-w-0 break-words whitespace-normal">{children}</span>{unit ? <> <span className="shrink-0 text-foreground-tertiary">{unit}</span></> : null}
+    <span data-slot="property-value" data-empty={isEmpty || undefined} className={cn("inline-flex min-w-0 items-center gap-1.5 rounded-control bg-transparent pe-2 py-1.5", railValueInset, "text-xs leading-4 tabular-nums font-normal", isEmpty ? "text-foreground-quaternary" : "text-foreground-secondary")}>
+      {leading ? <span className="flex shrink-0 self-center items-center justify-center leading-none"><OptionLeadingContent leading={leading} /></span> : icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 self-center items-center justify-center leading-none text-foreground-tertiary [&_svg]:size-(--size-step-4)">{icon}</span> : null}
+      <span className="min-w-0 self-center break-words whitespace-normal leading-4">{children}</span>
+      {unit ? <>{" "}<span className="shrink-0 self-center leading-4 text-foreground-tertiary">{unit}</span></> : null}
     </span>
   );
 }

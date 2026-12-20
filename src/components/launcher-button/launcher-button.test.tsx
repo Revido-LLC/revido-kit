@@ -32,4 +32,16 @@ describe("LauncherButton", () => {
     expect(container.querySelector('[data-slot="kbd-group"]')).toBeNull();
     expect(container.querySelector('[data-slot="launcher-button"]')).toHaveClass("ps-4");
   });
+
+  it("dims and blocks the pointer when disabled and shortens the transition", () => {
+    render(<LauncherButton title="Ask Rev anything…" isDisabled />);
+    const button = screen.getByRole("button", { name: /Ask Rev anything…/ });
+    expect(button).toBeDisabled();
+    expect(button).toHaveClass(
+      "data-disabled:opacity-50",
+      "data-disabled:cursor-not-allowed",
+      "duration-(--duration-fast)",
+      "motion-reduce:transition-none",
+    );
+  });
 });

@@ -80,6 +80,17 @@ function PresetsDemo() {
   </div>;
 }
 
+function LiteralAnatomy() {
+  const [status, setStatus] = useState<string | null>("todo");
+  return <div className="flex flex-wrap items-center gap-4">
+    <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
+    <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
+    <OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+    <PriorityIcon level="high" />
+    <PropertySelect label="Status" value={status} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} onChange={setStatus} />
+  </div>;
+}
+
 const KINDS = ["icon", "status", "avatar", "color", "flag", "priority"] as const;
 const LEADING: Record<(typeof KINDS)[number], OptionLeading> = {
   icon: { kind: "icon", icon: <FolderKanban /> },
@@ -176,8 +187,8 @@ const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.
 
     {
       name: "Literal anatomy",
-      description: "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
-      render: () => <div className="flex flex-wrap items-center gap-4"><OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} /><OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} /><OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} /><PriorityIcon level="high" /><PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} onChange={() => {}} /></div>,
+      description: "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
+      render: () => <LiteralAnatomy />,
       code: `<OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />

@@ -23,6 +23,15 @@ function CompactHeaderDemo() {
   );
 }
 
+function EditableTitlePlayground({ mode }: { mode: "clickToEdit" | "input" }) {
+  const [value, setValue] = useState("Acme rollout");
+  return (
+    <div className="w-(--size-step-80)">
+      <EditableTitle mode={mode} value={value} onChange={setValue} placeholder="Name…" />
+    </div>
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
     component: "EditableTitle",
@@ -48,19 +57,7 @@ export const { meta, examples } = defineExamples(
     controls: {
       mode: { type: "select", options: ["clickToEdit", "input"], default: "clickToEdit" },
     },
-    playground: ({ mode }) => {
-      const [value, setValue] = useState("Acme rollout");
-      return (
-        <div className="w-(--size-step-80)">
-          <EditableTitle
-            mode={mode as "clickToEdit" | "input"}
-            value={value}
-            onChange={setValue}
-            placeholder="Name…"
-          />
-        </div>
-      );
-    },
+    playground: ({ mode }) => <EditableTitlePlayground mode={mode as "clickToEdit" | "input"} />,
   },
   [
     {

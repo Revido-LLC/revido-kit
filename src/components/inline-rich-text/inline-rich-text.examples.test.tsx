@@ -7,10 +7,10 @@ afterEach(cleanup);
 
 describe("InlineRichText examples", () => {
   it("renders the preview and playground at default controls", () => {
-    for (const view of [meta.preview!(), meta.playground!({ text: "[D-1](https://x.test/dash/deals/D-1) is **on_track**", linkVariant: "default" }, () => {})]) {
+    for (const view of [meta.preview!(), meta.playground!({ text: "Milestone [M-12](https://x.test/milestones/M-12) is **on track** for Friday's release.", linkVariant: "default" }, () => {})]) {
       const { container, unmount } = render(<>{view}</>);
       expect(container.querySelector('[data-slot="link"]')).toBeInTheDocument();
-      expect(container.querySelector("strong")).toHaveTextContent("on_track");
+      expect(container.querySelector("strong")).toHaveTextContent("on track");
       unmount();
     }
   });

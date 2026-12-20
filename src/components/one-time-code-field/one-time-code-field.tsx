@@ -252,7 +252,7 @@ export function OneTimeCodeField({
                 className={cn(
                   controlInputVariants({ size, variant }),
                   boxSize[size],
-                  "shrink-0 px-0 text-center font-mono tabular-nums caret-transparent",
+                  "shrink-0 px-0 text-center font-mono tabular-nums caret-primary",
                 )}
               />
             ))}

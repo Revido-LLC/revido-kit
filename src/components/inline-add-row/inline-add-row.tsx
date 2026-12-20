@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { PanelRightOpen, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
+import { interactiveRow, rowPadding } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
 import { TextField } from "../input/text-field";
@@ -79,17 +80,24 @@ export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, ful
 
   return (
     <div ref={rootRef} data-slot="inline-add-row" data-density={compact ? "compact" : "default"} className={cn("min-w-0", className)}>
-      <div className={cn("flex min-w-0 items-center gap-2 rounded-control px-1", compact ? "min-h-control" : "min-h-row")}>
+      <div
+        className={cn(
+          "flex min-w-0 items-center gap-2 rounded-control",
+          "min-h-control-height-md",
+          rowPadding.compact,
+          interactiveRow,
+        )}
+      >
         {editing && onCreate ? <>
           <Icon as={Plus} size="sm" tone="tertiary" />
-          <TextField aria-label={label} placeholder={placeholder ?? `${label}…`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} className="min-w-0 flex-1" inputClassName="h-control-compact px-1.5 text-body" onKeyDown={(event) => {
+          <TextField aria-label={label} placeholder={placeholder ?? `${label}…`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} className="min-w-0 flex-1" inputClassName="h-auto min-h-0 px-1.5 py-0 text-body" onKeyDown={(event) => {
             if (event.key === "Enter") { event.preventDefault(); void submit(); }
             else if (event.key === "Escape" && !saving.current) { event.preventDefault(); setDraft(""); setError(null); restoreFocus.current = true; changeOpen(false); }
           }} />
-        </> : <Button ref={triggerRef} variant="ghost" disabled={!onCreate && !onOpenFullForm} className={cn("min-w-0 flex-1 justify-start gap-2 rounded-control px-0 text-body font-normal text-foreground-tertiary hover:text-foreground", compact ? "h-control" : "h-row")} onPress={() => { if (onCreate) changeOpen(true); else onOpenFullForm?.(); }}><Icon as={Plus} size="sm" /><span className="truncate">{label}</span></Button>}
+        </> : <Button ref={triggerRef} variant="ghost" disabled={!onCreate && !onOpenFullForm} className="h-auto min-h-0 min-w-0 flex-1 justify-start gap-2 rounded-control px-0 py-0 text-body font-normal text-foreground-tertiary hover:bg-transparent hover:text-foreground active:bg-transparent pressed:bg-transparent" onPress={() => { if (onCreate) changeOpen(true); else onOpenFullForm?.(); }}><Icon as={Plus} size="sm" /><span className="truncate">{label}</span></Button>}
         {onOpenFullForm && onCreate && <Button variant="ghost" size="icon-sm" aria-label={fullFormLabel} title={fullFormLabel} disabled={pending} onPress={onOpenFullForm}><Icon as={PanelRightOpen} size="sm" tone="tertiary" /></Button>}
       </div>
-      {error && <p role="alert" className="px-1 py-1 text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="px-3 py-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

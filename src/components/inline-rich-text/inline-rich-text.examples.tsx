@@ -7,6 +7,7 @@ const tasks: Task[] = [
   { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", status: "**on_track**" },
   { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", status: "Review next week" },
 ];
+const MILESTONE = "Milestone [M-12](https://x.test/milestones/M-12) is **on track** for Friday's release.";
 const helper = createDataTableColumnHelper<Task>();
 const columns = helper.columns([
   helper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
@@ -24,9 +25,9 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — focus each link", "Enter — follow the focused link"],
     tokens: ["primary-text", "foreground-secondary"],
     related: ["Link", "Prose", "DataTable"],
-    preview: () => <InlineRichText>[D-1](https://x.test/dash/deals/D-1) is **on_track**</InlineRichText>,
+    preview: () => <InlineRichText>{MILESTONE}</InlineRichText>,
     controls: {
-      text: { type: "text", default: "[D-1](https://x.test/dash/deals/D-1) is **on_track**" },
+      text: { type: "text", default: MILESTONE },
       linkVariant: { type: "select", options: ["default", "subtle"], default: "default" },
     },
     playground: ({ text, linkVariant }) => <InlineRichText linkVariant={linkVariant as "default" | "subtle"}>{text}</InlineRichText>,
@@ -34,9 +35,9 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Link and bold",
-      description: "Short record links stay together and bold adds emphasis.",
-      render: () => <InlineRichText>[D-9002](https://x.test/dash/deals/D-9002) is **on_track**</InlineRichText>,
-      code: `<InlineRichText>{"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**"}</InlineRichText>`,
+      description: "Short record links stay together and bold adds emphasis without collapsing the words around them.",
+      render: () => <InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>,
+      code: `<InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>`,
     },
     {
       name: "Kept literal",

@@ -3,6 +3,7 @@
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { Label } from "../label/label";
+import { Link } from "../link/link";
 import { SearchField } from "../search-field/search-field";
 import { Input } from "./input";
 import { TextField } from "./text-field";
@@ -58,6 +59,27 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<TextField label="Project name" description="Visible to the client." />
 <TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />`,
+    },
+    {
+      name: "Label action",
+      description: "`labelAction` sits at the end of the label row, for a secondary action such as a password reset link.",
+      render: () => (
+        <TextField
+          className="w-(--size-step-72)"
+          label="Password"
+          type="password"
+          labelAction={
+            <Link size="label" href="/forgot-password">
+              Forgot password?
+            </Link>
+          }
+        />
+      ),
+      code: `<TextField
+  label="Password"
+  type="password"
+  labelAction={<Link size="label" href="/forgot-password">Forgot password?</Link>}
+/>`,
     },
     {
       name: "Units inside the field",

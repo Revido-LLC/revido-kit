@@ -51,6 +51,16 @@ Usage fragment · Supply the application values shown below.
 <AnnouncementBadge variant="soft" tone="success" lead="v0.25" title="Release notes published" href="/releases" />
 ```
 
+### One icon inside the lead pill
+
+The leading icon joins the lead chip instead of floating beside it, in both variants.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AnnouncementBadge lead="New" title="Icon sits inside the pill" icon="sparkles" />
+```
+
 ### Semantic tones
 
 Lead chip adapts across neutral, primary, success, warning, danger, and info tones.
@@ -64,9 +74,9 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--badge-primary` — Opaque primary soft badge surface, including notification counts. (color-mix(in srgb, oklch(0.548 0.205 269.41) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.548 0.205 269.41) 20%, oklch(0.165 0.005 75)))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
@@ -180,6 +190,7 @@ Usage fragment · Supply the application values shown below.
 
 - `announcement-badge/variants-and-links#circular-gauges-are-live` — Surface and soft compound pills in static and linked modes.
 - `announcement-badge/variants-and-links#soft` — Surface and soft compound pills in static and linked modes.
+- `announcement-badge/one-icon-inside-the-lead-pill` — The leading icon joins the lead chip instead of floating beside it, in both variants.
 - `announcement-badge/semantic-tones` — Lead chip adapts across neutral, primary, success, warning, danger, and info tones.
 
 ## Unsupported props

@@ -93,7 +93,7 @@ describe("Sidebar", () => {
     const item = screen.getByRole("button", { name: /Portal access overview/ });
     expect(item).toHaveAttribute("aria-disabled", "true");
     expect(item).toHaveAccessibleDescription("Preview paused");
-    expect(item).toHaveClass("pointer-coarse:min-h-(--size-step-11)");
+    expect(item).toHaveClass("pointer-coarse:min-h-(--size-step-11)", "aria-disabled:hover:bg-transparent", "aria-disabled:hover:text-sidebar-foreground");
     expect(screen.getByLabelText("Pinned")).toBeInTheDocument();
     expect(screen.getByLabelText("Updated today")).toBeInTheDocument();
     fireEvent.click(item);
@@ -152,6 +152,15 @@ describe("Sidebar", () => {
     expect(inbox).toHaveAttribute("href", "/inbox");
     expect(inbox).toHaveAttribute("data-slot", "sidebar-item");
     expect(inbox).toHaveTextContent("3");
+    expect(inbox).toHaveClass(
+      "hover:bg-background-hover",
+      "aria-disabled:hover:bg-transparent",
+      "aria-disabled:hover:text-sidebar-foreground",
+      "transition-[background-color,color]",
+      "duration-(--duration-fast)",
+      "ease-standard",
+      "motion-reduce:transition-none",
+    );
   });
 
   it("collapses to an icon rail that keeps every accessible name", () => {

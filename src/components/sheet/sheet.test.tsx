@@ -52,6 +52,8 @@ describe("Sheet", () => {
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
     expect(panel.style.maxHeight).toBe("95vh");
     const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
+    expect(grabber).toHaveClass("cursor-grab", "active:cursor-grabbing");
+    expect(grabber.firstElementChild).toHaveClass("hover:bg-border-strong", "active:bg-foreground-tertiary", "transition-colors", "duration-(--duration-fast)");
     fireEvent.pointerDown(grabber, { pointerId: 1, clientX: 100, clientY: 40 });
     fireEvent.pointerUp(grabber, { pointerId: 1, clientX: 100, clientY: 140 });
     expect(onRequestClose).toHaveBeenCalledOnce();

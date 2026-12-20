@@ -138,7 +138,16 @@ function GhostDateControl({ children, name, isOpen, isDisabled, isEmpty, onOpen,
         if (event.key === "ArrowDown" && !isDisabled) { event.preventDefault(); openCalendar(); }
       }}
       data-slot="date-trigger"
-      className={cn(controlVariants({ size, variant: "ghost" }), "inline-flex max-w-full cursor-pointer items-center gap-1.5 pressed:bg-background-active", inRail && railValueControl, isOpen && "bg-background-selected hover:bg-background-selected", className)}>
+      data-open={isOpen || undefined}
+      className={cn(
+        controlVariants({ size, variant: "ghost" }),
+        "inline-flex max-w-full cursor-pointer items-center gap-1.5 duration-(--duration-fast) motion-reduce:transition-none pressed:bg-background-active",
+        inRail && railValueControl,
+        // Open is an explicit state, not a hover overload: keep the selected tint while
+        // open (and hovered) so it never competes with the ghost variant's hover fill.
+        isOpen && "data-[open]:bg-background-selected hover:bg-background-selected",
+        className,
+      )}>
       <span data-slot="date-display" className="min-w-0 truncate text-start">{children}</span>
       <CalendarDays aria-hidden className="shrink-0 text-foreground-tertiary" />
     </AriaButton></Tooltip></span>

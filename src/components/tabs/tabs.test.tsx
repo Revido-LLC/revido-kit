@@ -275,6 +275,7 @@ describe("Tabs", () => {
     const tab = screen.getByRole("tab", { name: "Activity" });
     expect(tab.className).toContain("cursor-pointer");
     expect(tab.className).toContain("hover:not-selected:bg-background-hover");
+    expect(tab.className).toContain("pressed:bg-background-active");
   });
 
   it("applies the small size", () => {

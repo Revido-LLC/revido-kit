@@ -52,6 +52,17 @@ export const { meta, examples } = defineExamples(
       code: `<AnnouncementBadge lead="New" title="Circular gauges are live" icon="sparkles" href="/changelog" />\n<AnnouncementBadge variant="soft" tone="success" lead="v0.25" title="Release notes published" href="/releases" />`,
     },
     {
+      name: "One icon inside the lead pill",
+      description: "The leading icon joins the lead chip instead of floating beside it, in both variants.",
+      render: () => (
+        <div className="flex flex-col items-start gap-3">
+          <AnnouncementBadge lead="New" title="Icon sits inside the pill" icon="sparkles" />
+          <AnnouncementBadge variant="soft" tone="info" lead="Beta" title="Soft variant keeps one icon" icon="check" href="/changelog" />
+        </div>
+      ),
+      code: `<AnnouncementBadge lead="New" title="Icon sits inside the pill" icon="sparkles" />`,
+    },
+    {
       name: "Semantic tones",
       description: "Lead chip adapts across neutral, primary, success, warning, danger, and info tones.",
       render: () => (

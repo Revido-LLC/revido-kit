@@ -71,4 +71,19 @@ describe("HoverCard", () => {
     expect(screen.queryByText("Preview")).toBeNull();
     expect(trigger).toHaveAttribute("href", "#record");
   });
+  it("does not open over a disabled or aria-disabled trigger", async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<HoverCard trigger={<button type="button" disabled>Disabled</button>}><p>Hidden preview</p></HoverCard>);
+    const disabled = screen.getByRole("button", { name: "Disabled" });
+    fireEvent.pointerEnter(disabled, { pointerType: "mouse" });
+    fireEvent.focus(disabled);
+    await act(async () => { vi.advanceTimersByTime(400); });
+    expect(screen.queryByText("Hidden preview")).toBeNull();
+    rerender(<HoverCard trigger={<button type="button" aria-disabled="true">Unavailable</button>}><p>Hidden preview</p></HoverCard>);
+    const unavailable = screen.getByRole("button", { name: "Unavailable" });
+    fireEvent.pointerEnter(unavailable, { pointerType: "mouse" });
+    fireEvent.focus(unavailable);
+    await act(async () => { vi.advanceTimersByTime(400); });
+    expect(screen.queryByText("Hidden preview")).toBeNull();
+  });
 });

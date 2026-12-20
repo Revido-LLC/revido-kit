@@ -29,7 +29,18 @@ describe("Toaster", () => {
     act(() => {
       toast("Task archived", { action: { label: "Undo", onClick: () => {} } });
     });
-    expect(await screen.findByRole("button", { name: "Undo" })).toBeInTheDocument();
+    const action = await screen.findByRole("button", { name: "Undo" });
+    expect(action).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "transition-[background-color,color,opacity]");
+  });
+
+  it("gives the close button Kit hover and focus states", async () => {
+    render(<Toaster closeButton />);
+    act(() => {
+      toast("Saved");
+    });
+    expect(await screen.findByText("Saved")).toBeInTheDocument();
+    const close = document.querySelector("[data-close-button]");
+    expect(close).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-3");
   });
 
   it("colours success and error icons by toast type", async () => {

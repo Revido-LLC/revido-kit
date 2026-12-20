@@ -18,6 +18,11 @@ function Demo({ initial = DEFAULT }: { initial?: SortValue }) {
   return <SortMenu options={OPTIONS} value={value} defaultValue={DEFAULT} onChange={setValue} />;
 }
 
+function LiteralAnatomy() {
+  const [value, setValue] = useState<SortValue>({ field: "name", direction: "asc" });
+  return <SortMenu options={[{ id: "name", label: "Name" }]} value={value} defaultValue={{ field: "name", direction: "asc" }} onChange={setValue} />;
+}
+
 export const { meta, examples } = defineExamples(
   {
     preview: () => <Demo />,
@@ -59,6 +64,6 @@ export const { meta, examples } = defineExamples(
 </Toolbar>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SortMenu options={[{ id: "name", label: "Name" }]} value={{ field: "name", direction: "asc" }} defaultValue={{ field: "name", direction: "asc" }} onChange={() => {}} />), code: "<SortMenu options={[{ id: \"name\", label: \"Name\" }]} value={{ field: \"name\", direction: \"asc\" }} defaultValue={{ field: \"name\", direction: \"asc\" }} />" },
+    { name: "Literal anatomy", description: "One controlled sort menu; the trigger and the applied order follow each choice.", render: () => <LiteralAnatomy />, code: "<SortMenu options={[{ id: \"name\", label: \"Name\" }]} value={{ field: \"name\", direction: \"asc\" }} defaultValue={{ field: \"name\", direction: \"asc\" }} />" },
   ],
 );

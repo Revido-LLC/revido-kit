@@ -48,6 +48,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   if (!component) notFound();
   const related = component.related.map(name => ({ name, path: relatedComponentPath(name, registry.components) }));
   const items = toIndexComponents(registry.components);
+  const current = items.find(item => item.slug === slug)!;
   const around = jobNeighbors(items, slug);
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
   const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
@@ -70,14 +71,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     ]} />
     <Page>
       <ComponentHeader
-        component={items.find(item => item.slug === slug)!}
+        component={current}
         prev={around?.prev ?? null}
         next={around?.next ?? null}
         actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={componentImport(component)} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : undefined} />}
       />
       {parent && parentPath ? <Prose><p>See <Link href={parentPath}>{parent}</Link> for the complete composition.</p></Prose>
         : (component.hasPreview || revDraftSlugs.has(slug)) && <ComponentPreview slug={slug}/>}
-      <ExampleBlocks slug={slug} component={component.component} controls={component.controls as unknown as PreviewControls} previewPolicy={previewPolicy} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: 'recipe' in example ? String(example.recipe) : example.code, runnable: 'recipe' in example }))} />
+      <ExampleBlocks slug={slug} parentSlug={current.parent?.slug} component={component.component} controls={component.controls as unknown as PreviewControls} previewPolicy={previewPolicy} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: 'recipe' in example ? String(example.recipe) : example.code, runnable: 'recipe' in example }))} />
       <Prose>
         <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}>{item}</li>)}</ul>
         {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}>{item}</li>)}</ul></>}

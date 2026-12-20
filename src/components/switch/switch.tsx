@@ -21,6 +21,7 @@ export function switchTrackClassName({
     size === "sm" ? "h-(--size-step-4) w-(--size-step-7)" : "h-(--size-step-4-5) w-(--size-step-8)",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
+    isHovered && !isDisabled && "shadow-control-hover",
     isFocusVisible && "ring-3 ring-ring/35",
     isDisabled && "opacity-50",
   );
@@ -131,7 +132,6 @@ export function Switch({
           hasLabel
             ? cn(
                 "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
-                "hover:bg-background-hover pressed:bg-background-active",
                 controlHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,

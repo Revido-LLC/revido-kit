@@ -45,6 +45,15 @@ const GAP: Record<ButtonGroupGap, string> = {
 };
 
 /**
+ * A vertical stack always uses control corners, whatever the group's shape:
+ * a pill on the block axis reads as an egg, and the outer edge of a column is
+ * a rectangle. First/last keep the shared outer radius; every interior corner
+ * is squared so neighbours meet flat.
+ */
+const ATTACHED_VERTICAL_CORNERS =
+  "[&>*:first-child]:rounded-t-control [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:rounded-t-none [&>*:last-child]:rounded-b-control";
+
+/**
  * Outer corners keep the group's shape while interior corners are squared.
  * The `:not()` selectors outrank a child's own `rounded-*` utility, so an
  * attached group joins whatever Button shape the children carry.
@@ -53,14 +62,12 @@ const ATTACHED_CORNERS: Record<ButtonGroupShape, Record<ButtonGroupOrientation, 
   pill: {
     horizontal:
       "[&>*:first-child]:rounded-s-pill [&>*:not(:last-child)]:rounded-e-none [&>*:not(:first-child)]:rounded-s-none [&>*:last-child]:rounded-e-pill",
-    vertical:
-      "[&>*:first-child]:rounded-ss-pill [&>*:first-child]:rounded-se-pill [&>*:not(:last-child)]:rounded-es-none [&>*:not(:last-child)]:rounded-ee-none [&>*:not(:first-child)]:rounded-ss-none [&>*:not(:first-child)]:rounded-se-none [&>*:last-child]:rounded-es-pill [&>*:last-child]:rounded-ee-pill",
+    vertical: ATTACHED_VERTICAL_CORNERS,
   },
   control: {
     horizontal:
       "[&>*:first-child]:rounded-s-control [&>*:not(:last-child)]:rounded-e-none [&>*:not(:first-child)]:rounded-s-none [&>*:last-child]:rounded-e-control",
-    vertical:
-      "[&>*:first-child]:rounded-ss-control [&>*:first-child]:rounded-se-control [&>*:not(:last-child)]:rounded-es-none [&>*:not(:last-child)]:rounded-ee-none [&>*:not(:first-child)]:rounded-ss-none [&>*:not(:first-child)]:rounded-se-none [&>*:last-child]:rounded-es-control [&>*:last-child]:rounded-ee-control",
+    vertical: ATTACHED_VERTICAL_CORNERS,
   },
 };
 
@@ -139,8 +146,15 @@ export function ButtonGroup({
         data-shape={shape}
         className={cn(
           "inline-flex min-w-0",
-          orientation === "horizontal" ? "flex-row items-stretch" : "flex-col items-stretch",
-          isAttached ? cn(ATTACHED_CORNERS[shape ?? "pill"][orientation], ATTACHED_SEAM[orientation]) : GAP[gap],
+          orientation === "horizontal" ? "flex-row items-stretch" : "flex-col items-stretch [&>*]:w-full",
+          isAttached
+            ? cn(
+                ATTACHED_CORNERS[shape ?? "pill"][orientation],
+                ATTACHED_SEAM[orientation],
+                // The focused button owns the seam: lift it so its ring is not clipped by a neighbour.
+                orientation === "vertical" && "[&>*:focus-visible]:z-raised",
+              )
+            : GAP[gap],
           className,
         )}
       >

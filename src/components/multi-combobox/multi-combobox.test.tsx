@@ -125,6 +125,32 @@ describe("MultiComboBox", () => {
     unmount();
     expect(requests[1]!.signal.aborted).toBe(true);
   });
+  it("gives retry, create and disabled options hover, pressed and disabled cues", () => {
+    render(<MultiComboBox label="Owners" items={buildOptions()} loadError="Unavailable" onRetry={() => {}} onCreate={() => {}} />);
+    type("Linus");
+    for (const name of ["Retry", "Create “Linus”"]) {
+      expect(screen.getByRole("button", { name })).toHaveClass(
+        "hover:bg-background-hover",
+        "pressed:bg-background-active",
+        "disabled:cursor-not-allowed",
+        "disabled:opacity-50",
+        "duration-(--duration-fast)",
+        "motion-reduce:transition-none",
+      );
+    }
+    expect(screen.getByRole("option", { name: "Linus" })).toHaveClass(
+      "hover:bg-background-hover",
+      "pressed:bg-background-active",
+      "disabled:cursor-not-allowed",
+      "disabled:opacity-50",
+    );
+  });
+  it("dims locked selected tags while removing the remove affordance", () => {
+    render(<MultiComboBox label="Owners" items={buildOptions()} defaultSelectedKeys={["ada"]} isDisabled />);
+    const tag = screen.getByText("Ada").closest('[data-disabled="true"]');
+    expect(tag).toHaveClass("opacity-60");
+    expect(screen.queryByRole("button", { name: "Remove Ada" })).toBeNull();
+  });
 });
 
 describe("MultiComboBox shape", () => {

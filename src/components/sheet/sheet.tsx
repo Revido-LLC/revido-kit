@@ -262,12 +262,12 @@ function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
     <div
       data-slot="sheet-grabber"
       aria-hidden="true"
-      className="flex h-(--size-step-7) shrink-0 touch-none items-center justify-center"
+      className="group/sheet-grabber flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => { start.current = null; }}
     >
-      <span className="h-(--size-step-1) w-(--size-step-9) rounded-full bg-foreground-tertiary" />
+      <span className="h-(--size-step-1) w-(--size-step-9) rounded-full bg-foreground-tertiary transition-colors duration-(--duration-fast) ease-standard hover:bg-border-strong active:bg-foreground-tertiary group-hover/sheet-grabber:bg-border-strong group-active/sheet-grabber:bg-foreground-tertiary motion-reduce:transition-none" />
     </div>
   );
 }

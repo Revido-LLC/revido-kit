@@ -367,5 +367,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-item-content/literal-anatomy#projects` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
-- `option-item-content/literal-anatomy#in-progress` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.
+- `option-item-content/literal-anatomy#projects` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `option-item-content/literal-anatomy#in-progress` — Row, registered icon name, leading and property primitives side by side; the Status property is live.

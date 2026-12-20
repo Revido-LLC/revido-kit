@@ -43,8 +43,11 @@ describe("frozen semantic baseline", () => {
   // Deliberate dark-mode changes: the four feedback roles were re-tuned, and muted/secondary
   // were lifted a step because they equalled the card/popover surfaces they sit on.
   const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary)$/;
+  // Deliberate interactive-state token changes in both modes (Hendriks audit):
+  // border-strong separated from input, and hover/active/selected steps widened.
+  const INTERACTIVE_STATE_CHANGES = /^(background-hover|background-active|background-selected|accent|border-strong|sidebar-accent)$/;
 
-  it("preserves every resolved value except the deliberate dark-mode changes", () => {
+  it("preserves every resolved value except the deliberate dark-mode and interactive-state changes", () => {
     const before = semanticValues(baseline);
     const after = semanticValues(JSON.parse(renderTokensJson(revidoTheme, clampColors)));
     const changed: string[] = [];
@@ -52,7 +55,7 @@ describe("frozen semantic baseline", () => {
       const next = after.get(name);
       if (!next) { changed.push(`${name}: missing`); continue; }
       for (const mode of MODES) {
-        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name))) {
+        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name)) && !INTERACTIVE_STATE_CHANGES.test(name)) {
           changed.push(`${name} ${mode}: ${old[mode]} → ${next[mode]}`);
         }
       }

@@ -154,7 +154,7 @@ export function TagField({
                 type="button"
                 aria-label={t("Remove {tag}", { tag })}
                 onClick={() => remove(tag)}
-                className="inline-flex cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+                className="inline-flex cursor-pointer items-center justify-center rounded-sm p-0.5 outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none"
               >
                 <X aria-hidden />
               </button>

@@ -115,7 +115,7 @@ export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttrib
 const features = tableFeatures({});
 const same = (a: DataGridValue, b: DataGridValue) => JSON.stringify(a) === JSON.stringify(b);
 const keyFor = (row: string, column: string) => JSON.stringify([row, column]);
-const actionClass = "rounded-pill px-2 py-1 text-xs text-foreground-secondary outline-none hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35 disabled:opacity-50";
+const actionClass = "rounded-pill px-2 py-1 text-xs text-foreground-secondary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover pressed:bg-background-active active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:pointer-events-none disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none";
 
 interface Save extends DataGridCellCommit {
   status: "pending" | "saved" | "error";
@@ -201,9 +201,11 @@ interface GridCellProps extends HTMLAttributes<HTMLDivElement> {
 function GridCell({ active, cellRef, activate, className, children, ...props }: GridCellProps) {
   const { pressProps } = usePress({ onPressStart: activate, preventFocusOnPress: true });
   const { focusProps } = useFocusRing();
+  // Restricted cells stay navigable, but cannot be edited: no hover/press fill should imply otherwise.
+  const restricted = props["aria-disabled"] !== undefined || props["aria-readonly"] !== undefined;
   return <div {...mergeProps(pressProps, focusProps, props)} ref={cellRef} role="gridcell" tabIndex={active ? 0 : -1}
     aria-selected={active} data-slot="data-grid-cell" data-active={active || undefined}
-    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35", tableStyle.row, rowState,
+    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35", tableStyle.row, restricted ? "focus-visible:bg-background-hover selected:bg-background-selected" : rowState,
       active && "z-raised ring-2 ring-inset ring-ring", className)}>{children}</div>;
 }
 
@@ -477,14 +479,17 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
 function ColumnResize({ label, value, min, max, isDisabled, onResize }: { label: string; value: number; min: number; max: number; isDisabled: boolean; onResize: (next: number) => void }) {
   const t = useKitMessages();
   const drag = useRef<{ x: number; value: number }>(null);
+  const [dragging, setDragging] = useState(false);
   const { focusProps } = useFocusRing();
+  const stopDragging = () => { drag.current = null; setDragging(false); };
   return <div {...focusProps} role="separator" aria-label={t("Resize {label}", { label })} aria-orientation="vertical" aria-valuenow={value} aria-valuemin={min} aria-valuemax={max} aria-disabled={isDisabled || undefined}
-    tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" className={
+    tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" data-dragging={dragging || undefined} className={cn(
       // position-exception: cell editor, error and resize handle overlay grid cells
-      "absolute inset-y-0 end-0 w-(--size-step-2) cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
-    }
+      "absolute inset-y-0 end-0 w-(--size-step-2) touch-none outline-none transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none",
+      isDisabled ? "cursor-default opacity-50" : "cursor-col-resize hover:bg-border-strong active:bg-primary data-[dragging]:bg-primary",
+    )}
     onKeyDown={(event) => { if (isDisabled) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); onResize(value + (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 40 : 10)); } }}
-    onPointerDown={(event) => { if (isDisabled) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, value }; event.currentTarget.setPointerCapture?.(event.pointerId); }}
+    onPointerDown={(event) => { if (isDisabled) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, value }; setDragging(true); event.currentTarget.setPointerCapture?.(event.pointerId); }}
     onPointerMove={(event) => { if (drag.current) onResize(drag.current.value + event.clientX - drag.current.x); }}
-    onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }} />;
+    onPointerUp={stopDragging} onPointerCancel={stopDragging} onLostPointerCapture={stopDragging} />;
 }

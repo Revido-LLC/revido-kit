@@ -176,17 +176,22 @@ export function ExampleBlocks({slug, parentSlug, component, controls, previewPol
   useEffect(() => {
     let active = true;
     setLive(null);
+    let usedParentFallback = false;
     loadPreview(slug)
       .then(module => {
         if (!active) return null;
-        // A part's own module may have no live examples; fall back to the parent's so the page is not code-only.
+        // A part's own module may have no live examples; fall back to the parent's so shared interactive demos render.
         if (!parentSlug || parentSlug === slug || (module?.examples.length ?? 0) > 0) return module;
+        usedParentFallback = true;
         return loadPreview(parentSlug);
       })
       .then(module => {
         if (!active) return;
         const meta = module?.meta as unknown as {playground?: LiveModule['playground']; playgroundCode?: LiveModule['playgroundCode']} | undefined;
-        setLive({examples: previewAbove ? [] : module?.examples ?? [], playground: meta?.playground, playgroundCode: meta?.playgroundCode});
+        const rawExamples = previewAbove ? [] : module?.examples ?? [];
+        // Never overwrite a subcomponent's own code-only "Literal anatomy" block with its parent's anatomy snippet.
+        const filteredExamples = usedParentFallback ? rawExamples.filter(example => example.name !== 'Literal anatomy') : rawExamples;
+        setLive({examples: filteredExamples, playground: meta?.playground, playgroundCode: meta?.playgroundCode});
       })
       .catch(() => { if (active) setLive({examples: []}); });
     return () => { active = false; };

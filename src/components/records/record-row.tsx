@@ -27,10 +27,10 @@ export function RecordRowVisual({ summary }: { summary: RecordSummary }) {
     </span>
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="flex min-w-0 items-center gap-2">
-        <span data-slot="record-row-title" className="min-w-0 flex-1 truncate font-medium text-foreground">{summary.title}</span>
+        <span data-slot="record-row-title" className="min-w-(--size-step-12) flex-1 truncate font-medium text-foreground">{summary.title}</span>
         {summary.identifier ? <span className="hidden shrink-0 text-2xs font-medium text-foreground-tertiary tabular-nums @[32rem]:inline">{summary.identifier}</span> : null}
         {summary.status ? <span className="max-w-(--size-step-28) shrink-0 truncate text-xs text-foreground-secondary" title={summary.status.label}>{summary.status.label}</span> : null}
-        {summary.metric ? <span data-slot="record-row-metric" className="min-w-0 max-w-(--size-step-64) shrink-0 truncate text-end text-xs text-foreground-secondary tabular-nums" title={summary.metric.value}>{summary.metric.value}</span> : null}
+        {summary.metric ? <span data-slot="record-row-metric" className="min-w-0 max-w-(--size-step-64) shrink truncate text-end text-xs text-foreground-secondary tabular-nums" title={summary.metric.value}>{summary.metric.value}</span> : null}
       </span>
       <span aria-hidden className="flex min-w-0 gap-1 text-xs text-foreground-secondary">
         <span className="shrink-0">{type}</span>

@@ -118,6 +118,19 @@ describe("Button", () => {
     expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
     expect(buttonVariants({ size: "md" })).toContain("h-control-height-md");
   });
+
+  it("uses swift transitions and crisp hover/pressed tones across variants", () => {
+    render(<><Button variant="secondary">Secondary</Button><Button variant="danger">Danger</Button><Button variant="link">Link</Button></>);
+    const secondary = screen.getByRole("button", { name: "Secondary" });
+    const danger = screen.getByRole("button", { name: "Danger" });
+    const link = screen.getByRole("button", { name: "Link" });
+    for (const button of [secondary, danger, link]) {
+      expect(button).toHaveClass("duration-(--duration-fast)", "ease-standard", "motion-reduce:transition-none");
+    }
+    expect(secondary).toHaveClass("hover:bg-secondary-hover", "pressed:bg-background-active");
+    expect(danger).toHaveClass("hover:bg-destructive-subtle-hover", "pressed:bg-destructive/25");
+    expect(link).toHaveClass("hover:text-primary-text-hover", "pressed:opacity-75");
+  });
 });
 
 describe("Button disabledReason", () => {

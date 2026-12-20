@@ -287,14 +287,14 @@ export function ListRow({
         // fixed 36px row overflow into the next one.
         "group flex min-h-row min-w-0 items-center gap-3 rounded-control px-3 outline-none",
         subtitle != null ? "py-2" : "py-1",
-        "transition-colors duration-(--duration-fast) ease-standard",
-        "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+        "transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+        "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
         // In a divided list the row spans the card: card inset, taller rows, a hairline between.
         "group-data-divided/list-view:rounded-none group-data-divided/list-view:px-6 group-data-divided/list-view:py-3",
         "group-data-divided/list-view:border-b group-data-divided/list-view:border-border-subtle group-data-divided/list-view:last:border-b-0",
         "group-data-divided/list-view:focus-visible:ring-inset",
         "selected:bg-background-selected selected:hover:bg-background-selected",
-        "disabled:opacity-50",
+        "disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50",
         // Grab cursor only while the row can really be dragged (`allows-dragging` is absent when locked).
         "allows-dragging:cursor-grab dragging:cursor-grabbing dragging:opacity-50 drop-target:bg-background-hover",
         className,
@@ -307,7 +307,7 @@ export function ListRow({
             slot="drag"
             data-slot="list-row-drag-handle"
             isDisabled={reorder.isDisabled}
-            className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-control text-foreground-tertiary outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:opacity-50"
+            className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-sm text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50"
           >
             <GripVertical aria-hidden className="size-(--size-step-4)" />
           </AriaButton>

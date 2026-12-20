@@ -174,7 +174,8 @@ export function CommandItem({ className, leading, description, disabledReason, t
       }}
       className={cn(
         "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
-        "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
+        "transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+        "data-[selected=true]:bg-background-hover active:bg-background-active data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
         className,
       )}

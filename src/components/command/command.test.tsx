@@ -104,6 +104,8 @@ describe("Command", () => {
     const leads = screen.getByRole("option", { name: "Leads" });
     expect(leads).toHaveAttribute("data-selected", "true");
     expect(leads.className).toContain("data-[selected=true]:bg-background-hover");
+    expect(leads.className).toContain("active:bg-background-active");
+    expect(leads.className).toContain("duration-(--duration-fast) ease-standard motion-reduce:transition-none");
     fireEvent.keyDown(input, { key: "Enter" });
     expect(onSelect).toHaveBeenCalledWith("Leads");
   });

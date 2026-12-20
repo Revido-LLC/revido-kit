@@ -13,6 +13,14 @@ function surfaceToken(classes: string): string {
 }
 
 describe("segment surfaces", () => {
+  it("gives segments a pressed tint with a fast eased transition", () => {
+    const segment = segmentStyles.segment.join(" ");
+    expect(segment).toContain("pressed:bg-background-active");
+    expect(segment).toContain("duration-(--duration-fast)");
+    expect(segment).toContain("ease-standard");
+    expect(segment).toContain("motion-reduce:transition-none");
+  });
+
   it("paints the selected pill on a different surface from its track, in every theme and mode", () => {
     const track = surfaceToken(segmentStyles.track);
     const pill = surfaceToken(segmentStyles.pill);

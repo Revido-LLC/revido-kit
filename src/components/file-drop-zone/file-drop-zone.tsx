@@ -1,6 +1,7 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
+import { UploadCloud } from "lucide-react";
 import { useId, useState, type HTMLAttributes, type Ref } from "react";
 import { Button as AriaButton, DropZone, FileTrigger } from "react-aria-components";
 import { cn } from "../../lib/cn";
@@ -67,7 +68,14 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
       catch { setErrors([t("Could not read the dropped files. Choose the files again.")]); }
       finally { setReading(false); }
     }}
-    className={cn("flex flex-col items-center gap-2 rounded-card border border-dashed border-input bg-background-raised p-6 text-body text-foreground outline-none transition-opacity duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/35 data-[drop-target]:border-ring data-[drop-target]:bg-primary-subtle disabled:opacity-50", reading && "opacity-70", className)}>
+    className={cn("group flex flex-col items-center gap-2 rounded-card border border-dashed border-input bg-background-raised p-6 text-body text-foreground outline-none transition-opacity duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/35 data-[drop-target]:border-ring data-[drop-target]:bg-primary-subtle disabled:opacity-50", reading && "opacity-70", className)}>
+    <span
+      aria-hidden
+      data-slot="file-drop-zone-icon"
+      className="flex size-10 items-center justify-center rounded-full border border-border bg-background-raised text-foreground-secondary transition-colors duration-(--duration-fast) ease-standard group-hover:border-primary/45 group-hover:text-primary-text group-data-[drop-target]:border-primary/60 group-data-[drop-target]:text-primary-text motion-reduce:transition-none"
+    >
+      <UploadCloud className="size-(--size-step-5)" strokeWidth={1.5} />
+    </span>
     <span className="font-medium">{label}</span>
     {children ?? <span className="text-foreground-tertiary">{t("Drop files here or choose files")}</span>}
     <span id={`${id}-help`} className="text-xs text-foreground-tertiary">

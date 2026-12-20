@@ -10,6 +10,7 @@ import {
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { chipRemoveButton } from "../../lib/surface-styles";
 import { badgeVariants, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
@@ -141,7 +142,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
             className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35", locked && "opacity-60")}>
             <span>{item.label}</span>
-            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={controlAffordanceVariants({ size, shape })}><X aria-hidden /></AriaButton> : null}
+            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton> : null}
           </Tag>}
         </TagList>
       </TagGroup>}</ComboBoxValue> : null}

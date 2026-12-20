@@ -15737,6 +15737,20 @@
             "description": "`default` cobalt text; `subtle` secondary text for dense UI and metadata.",
             "default": "default"
           },
+          "size": {
+            "type": "string",
+            "enum": [
+              "body",
+              "inherit",
+              "label",
+              "lg",
+              "md",
+              "sm",
+              "xs"
+            ],
+            "description": "Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`.",
+            "default": "inherit"
+          },
           "underline": {
             "type": "boolean",
             "description": "Show the animated underline. Set to false for wordmarks and labelled navigation.",
@@ -29419,6 +29433,10 @@
             "x-kit": "node",
             "description": "Visible label. Without one, pass `aria-label`."
           },
+          "labelAction": {
+            "x-kit": "node",
+            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+          },
           "description": {
             "x-kit": "node",
             "description": "Helper text under the field (linked via aria-describedby)."
@@ -29549,6 +29567,7 @@
       },
       "slots": [
         "label",
+        "labelAction",
         "description",
         "errorMessage",
         "startAdornment",
@@ -39509,6 +39528,25 @@
             "props": {
               "href": "https://react-spectrum.adobe.com/react-aria/",
               "children": "React Aria docs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "link/label-size#label",
+      "description": "`size=\"label\"` matches <Label>, so a link can sit inline next to a field label.",
+      "spec": {
+        "kitVersion": "0.31.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Link",
+            "props": {
+              "size": "label",
+              "href": "/forgot-password",
+              "children": "Forgot password?"
             }
           }
         }

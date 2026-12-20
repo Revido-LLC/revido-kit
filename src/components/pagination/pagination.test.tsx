@@ -14,7 +14,7 @@ describe("Pagination", () => {
     const currentPage = screen.getByRole("button", { name: "Page 2" });
     expect(currentPage).toHaveAttribute("aria-current", "page");
     expect(currentPage).toHaveClass(
-      "aria-[current=page]:cursor-default",
+      "aria-[current=page]:hover:bg-background-active",
       "aria-[current=page]:hover:bg-background-active",
       "aria-[current=page]:pressed:bg-background-active",
     );

@@ -36,6 +36,7 @@ owns the label and error rendering.
 | `errorMessage` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` |  | Shown when the field is invalid; defaults to the browser/validator message. |
 | `inputClassName` | `string` |  | Classes for the input/textarea element (className styles the wrapper). |
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
+| `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). |
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected text field input. |
 | `prefix` | `string` |  | Flush leading segment separated by a divider inside the field frame, such as `"https://"`. Single-line only; JSON-composable. |
@@ -99,7 +100,7 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
@@ -119,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `label`, `description`, `errorMessage`, `startAdornment`, `endAdornment`
+- Slots: `label`, `labelAction`, `description`, `errorMessage`, `startAdornment`, `endAdornment`
 
 ### Props schema
 
@@ -130,6 +131,10 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Without one, pass `aria-label`."
+    },
+    "labelAction": {
+      "x-kit": "node",
+      "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
     },
     "description": {
       "x-kit": "node",

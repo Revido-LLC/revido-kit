@@ -317,7 +317,7 @@ describe("DataGrid", () => {
     expect(cell.className.split(" ")).not.toContain("pressed:bg-background-active");
     const resize = screen.getByRole("separator", { name: "Resize Name" });
     expect(resize).toHaveAttribute("aria-disabled", "true");
-    expect(resize).toHaveClass("cursor-default", "opacity-50");
+    expect(resize).toHaveClass("cursor-not-allowed", "opacity-50");
     expect(resize.className).not.toContain("cursor-col-resize");
     expect(resize.className).not.toContain("hover:bg-border-strong");
   });

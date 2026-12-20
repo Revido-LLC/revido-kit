@@ -16187,6 +16187,11 @@
           "code": "<TextField label=\"Project name\" description=\"Visible to the client.\" />\n<TextField label=\"Email\" type=\"email\" isRequired errorMessage=\"Enter a valid email.\" />"
         },
         {
+          "name": "Label action",
+          "description": "`labelAction` sits at the end of the label row, for a secondary action such as a password reset link.",
+          "code": "<TextField\n  label=\"Password\"\n  type=\"password\"\n  labelAction={<Link size=\"label\" href=\"/forgot-password\">Forgot password?</Link>}\n/>"
+        },
+        {
           "name": "Units inside the field",
           "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
           "code": "<TextField label=\"Unit price\" startAdornment=\"€\" endAdornment=\"EUR\" inputClassName=\"text-end\" />"
@@ -17816,6 +17821,11 @@
           "name": "External",
           "description": "Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.",
           "code": "<Link href=\"https://react-spectrum.adobe.com/react-aria/\">React Aria docs</Link>"
+        },
+        {
+          "name": "Label size",
+          "description": "`size=\"label\"` matches <Label>, so a link can sit inline next to a field label.",
+          "code": "<Label htmlFor=\"password\">Password</Label>\n<Link size=\"label\" href=\"/forgot-password\">Forgot password?</Link>"
         }
       ],
       "props": [
@@ -17838,6 +17848,14 @@
           "type": "boolean",
           "required": false,
           "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\nDefaults to true for absolute `http(s)://` hrefs.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"body\" | \"inherit\" | \"label\" | \"lg\" | \"md\" | \"sm\" | \"xs\"",
+          "required": false,
+          "default": "\"inherit\"",
+          "description": "Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`.",
           "source": "kit"
         },
         {
@@ -35948,6 +35966,13 @@
           "type": "ReactNode",
           "required": false,
           "description": "Visible label. Without one, pass `aria-label`.",
+          "source": "kit"
+        },
+        {
+          "name": "labelAction",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\").",
           "source": "kit"
         },
         {

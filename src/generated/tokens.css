@@ -92,17 +92,18 @@
   --background-dialog: var(--gray-25);
   --background-sunken: var(--gray-100);
   --background-input-subtle: var(--gray-50);
-  --background-hover: oklch(0.13 0.0044 75 / 4.5%);
-  --background-active: oklch(0.13 0.0044 75 / 8%);
-  --background-selected: oklch(0.548 0.205 269.41 / 10%);
+  --background-hover: oklch(0.13 0.0044 75 / 6%);
+  --background-active: oklch(0.13 0.0044 75 / 11%);
+  --background-selected: oklch(0.548 0.205 269.41 / 12%);
   --card: var(--gray-0);
   --card-foreground: var(--gray-950);
   --popover: var(--gray-0);
   --popover-foreground: var(--gray-950);
   --secondary: var(--gray-100);
+  --secondary-hover: var(--gray-150);
   --secondary-foreground: var(--gray-950);
   --muted: var(--gray-100);
-  --accent: oklch(0.13 0.0044 75 / 4.5%);
+  --accent: oklch(0.13 0.0044 75 / 6%);
   --accent-foreground: var(--gray-950);
   --background-secondary: var(--gray-100); /* deprecated → --background-sunken */
   --foreground: var(--gray-950);
@@ -113,7 +114,7 @@
   --muted-foreground: var(--gray-600);
   --border: oklch(0.13 0.0044 75 / 9%);
   --border-subtle: oklch(0.13 0.0044 75 / 6%);
-  --border-strong: oklch(0.13 0.0044 75 / 15%);
+  --border-strong: oklch(0.13 0.0044 75 / 26%);
   --border-graphic: var(--gray-500);
   --input: oklch(0.13 0.0044 75 / 15%);
   --ring: var(--brand-500);
@@ -122,7 +123,8 @@
   --primary-hover: var(--brand-600);
   --primary-subtle: oklch(0.548 0.205 269.41 / 10%);
   --primary-text: var(--brand-600);
-  --badge-neutral: color-mix(in srgb, oklch(0.13 0.0044 75) 8%, oklch(0.99 0.0022 75));
+  --primary-text-hover: var(--brand-700);
+  --badge-neutral: color-mix(in srgb, oklch(0.13 0.0044 75) 11%, oklch(0.99 0.0022 75));
   --badge-primary: color-mix(in srgb, oklch(0.548 0.205 269.41) 10%, oklch(0.99 0.0022 75));
   --destructive: var(--error-500);
   --destructive-subtle: oklch(0.6 0.15 27 / 10%);
@@ -140,6 +142,7 @@
   --info-subtle: oklch(0.6 0.15 245 / 10%);
   --info-foreground: var(--gray-0);
   --badge-info: color-mix(in srgb, oklch(0.6 0.15 245) 10%, oklch(0.99 0.0022 75));
+  --destructive-subtle-hover: oklch(0.6 0.15 27 / 18%);
   --category-1: oklch(0.5 0.15 300);
   --badge-category-1: color-mix(in srgb, oklch(0.6 0.15 300) 10%, oklch(0.99 0.0022 75));
   --category-2: oklch(0.5 0.0863 190);
@@ -161,7 +164,7 @@
   --overlay-heavy: oklch(0.13 0.0044 75 / 60%);
   --sidebar: var(--gray-75);
   --sidebar-foreground: var(--gray-700);
-  --sidebar-accent: oklch(0.13 0.0044 75 / 8%);
+  --sidebar-accent: oklch(0.13 0.0044 75 / 11%);
   --sidebar-accent-foreground: var(--gray-950);
   --sidebar-border: oklch(0.13 0.0044 75 / 6%);
   --sidebar-ring: var(--brand-500);
@@ -292,17 +295,18 @@
   --background-dialog: var(--gray-850);
   --background-sunken: var(--gray-975);
   --background-input-subtle: var(--gray-925);
-  --background-hover: oklch(1 0 75 / 6%);
-  --background-active: oklch(1 0 75 / 10%);
-  --background-selected: oklch(0.548 0.205 269.41 / 20%);
+  --background-hover: oklch(1 0 75 / 8%);
+  --background-active: oklch(1 0 75 / 14%);
+  --background-selected: oklch(0.548 0.205 269.41 / 22%);
   --card: var(--gray-900);
   --card-foreground: var(--gray-100);
   --popover: var(--gray-850);
   --popover-foreground: var(--gray-100);
   --secondary: var(--gray-800);
+  --secondary-hover: var(--gray-700);
   --secondary-foreground: var(--gray-100);
   --muted: var(--gray-850);
-  --accent: oklch(1 0 75 / 6%);
+  --accent: oklch(1 0 75 / 8%);
   --accent-foreground: var(--gray-100);
   --background-secondary: var(--gray-975); /* deprecated → --background-sunken */
   --foreground: var(--gray-100);
@@ -313,7 +317,7 @@
   --muted-foreground: var(--gray-450);
   --border: oklch(1 0 75 / 8%);
   --border-subtle: oklch(1 0 75 / 5.5%);
-  --border-strong: oklch(1 0 75 / 14%);
+  --border-strong: oklch(1 0 75 / 24%);
   --border-graphic: var(--gray-600);
   --input: oklch(1 0 75 / 12%);
   --ring: var(--brand-400);
@@ -322,7 +326,8 @@
   --primary-hover: var(--brand-400);
   --primary-subtle: oklch(0.548 0.205 269.41 / 20%);
   --primary-text: var(--brand-300);
-  --badge-neutral: color-mix(in srgb, oklch(1 0 75) 10%, oklch(0.165 0.005 75));
+  --primary-text-hover: var(--brand-200);
+  --badge-neutral: color-mix(in srgb, oklch(1 0 75) 14%, oklch(0.165 0.005 75));
   --badge-primary: color-mix(in srgb, oklch(0.548 0.205 269.41) 20%, oklch(0.165 0.005 75));
   --destructive: var(--error-400);
   --destructive-subtle: oklch(0.65 0.15 27 / 18%);
@@ -340,6 +345,7 @@
   --info-subtle: oklch(0.65 0.15 245 / 18%);
   --info-foreground: var(--gray-1000);
   --badge-info: color-mix(in srgb, oklch(0.65 0.15 245) 18%, oklch(0.165 0.005 75));
+  --destructive-subtle-hover: oklch(0.65 0.15 27 / 28%);
   --category-1: oklch(0.78 0.13 300);
   --badge-category-1: color-mix(in srgb, oklch(0.65 0.15 300) 18%, oklch(0.165 0.005 75));
   --category-2: oklch(0.78 0.13 190);
@@ -352,7 +358,7 @@
   --overlay-heavy: oklch(0.13 0.0044 75 / 72%);
   --sidebar: var(--gray-975);
   --sidebar-foreground: var(--gray-300);
-  --sidebar-accent: oklch(1 0 75 / 10%);
+  --sidebar-accent: oklch(1 0 75 / 14%);
   --sidebar-accent-foreground: var(--gray-100);
   --sidebar-border: oklch(1 0 75 / 5.5%);
   --sidebar-ring: var(--brand-400);

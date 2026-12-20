@@ -486,7 +486,7 @@ function ColumnResize({ label, value, min, max, isDisabled, onResize }: { label:
     tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" data-dragging={dragging || undefined} className={cn(
       // position-exception: cell editor, error and resize handle overlay grid cells
       "absolute inset-y-0 end-0 w-(--size-step-2) touch-none outline-none transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none",
-      isDisabled ? "cursor-default opacity-50" : "cursor-col-resize hover:bg-border-strong active:bg-primary data-[dragging]:bg-primary",
+      isDisabled ? "cursor-not-allowed opacity-50" : "cursor-col-resize hover:bg-border-strong active:bg-primary data-[dragging]:bg-primary",
     )}
     onKeyDown={(event) => { if (isDisabled) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); onResize(value + (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 40 : 10)); } }}
     onPointerDown={(event) => { if (isDisabled) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, value }; setDragging(true); event.currentTarget.setPointerCapture?.(event.pointerId); }}

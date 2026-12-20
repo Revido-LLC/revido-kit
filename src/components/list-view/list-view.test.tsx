@@ -218,6 +218,15 @@ describe("ListView reorder", () => {
     const { container } = render(list(ABC, { onReorder: vi.fn() }));
     expect(container.querySelector('[data-slot="list-row"]')?.className).toContain("dragging:opacity-50");
     expect(container.querySelector('[data-slot="list-row"]')?.className).toContain("drop-target:bg-background-hover");
+    expect(container.querySelector('[data-slot="list-row"]')).toHaveClass("pressed:bg-background-active", "disabled:cursor-not-allowed", "data-disabled:cursor-not-allowed");
+    expect(container.querySelector('[data-slot="list-row-drag-handle"]')).toHaveClass(
+      "rounded-sm",
+      "hover:bg-background-hover",
+      "active:bg-background-active",
+      "duration-(--duration-fast)",
+      "ease-standard",
+      "motion-reduce:transition-none",
+    );
     const { container: line } = render(
       <DropIndicatorContext.Provider value={{ render: (props) => <div data-slot={props["data-slot" as keyof typeof props] as string} className={props.className as string} /> }}>
         <ListDropIndicator target={{ type: "item", key: "A", dropPosition: "before" }} />

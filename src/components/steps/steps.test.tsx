@@ -33,6 +33,13 @@ describe("Steps", () => {
     rerender(<Steps steps={STEPS} currentStep="carrier" onStepPress={onStepPress} />);
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(2);
+    expect(buttons[0]).toHaveClass(
+      "hover:bg-background-hover",
+      "pressed:bg-background-active",
+      "duration-(--duration-fast)",
+      "ease-standard",
+      "motion-reduce:transition-none",
+    );
     fireEvent.click(buttons[1]!);
     expect(onStepPress).toHaveBeenCalledWith("parcels");
   });

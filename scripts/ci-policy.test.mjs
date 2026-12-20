@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
+import { runInNewContext } from 'node:vm';
 import { classifyChanges, classifyEvent } from './ci-policy.mjs';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const ci = read('.github/workflows/ci.yml');
@@ -80,8 +81,44 @@ test('a change decides which checks it needs, failing open to more checks', () =
   assert.deepEqual(classifyChanges(['sitemap.xml']),{kit:true,site:true},'a path merely starting with "site" is not site/');
   assert.deepEqual(classifyChanges(['docs-extra/a.md']),{kit:true,site:true},'a path merely starting with "docs" is not docs/');
 });
+test('routine pull requests run no validation until merge-ready is requested', () => {
+  const gate = "contains(github.event.pull_request.labels.*.name, 'merge-ready')"
+  const evaluate = (expression, { event = 'pull_request', base = 'staging', labels = [], fork = false } = {}) => runInNewContext(
+    expression.replace(
+      /github\.event\.pull_request\.labels\.\*\.name/g,
+      '(github.event.pull_request.labels ?? []).map((label) => label.name)',
+    ),
+    {
+      always: () => true,
+      contains: (list, value) => list.includes(value),
+      github: {
+        event_name: event,
+        base_ref: base,
+        repository: repo,
+        event: { pull_request: { labels: labels.map((name) => ({ name })), head: { repo: { full_name: fork ? 'another/fork' : repo } } } },
+      },
+    },
+  )
+  const changes = /^\s+if: (.+)$/m.exec(job('changes'))[1]
+  const gateJob = /^\s+if: (.+)$/m.exec(job('kit-checks'))[1]
+  assert.ok(changes.includes(gate), 'changes is gated on merge-ready')
+  // main is the default branch here: there is no promotion PR to exempt.
+  assert.ok(!changes.includes("github.base_ref == 'main'"), 'no main exemption')
+  assert.equal(evaluate(changes), false, 'an unlabeled PR runs no validation')
+  assert.equal(evaluate(changes, { labels: ['merge-ready'] }), true, 'a labeled PR validates')
+  assert.equal(evaluate(changes, { fork: true }), true, 'a fork PR keeps its behavior')
+  assert.equal(evaluate(changes, { event: 'push' }), false, 'changes stays PR-only')
+  // A skipped required check counts as satisfied, so the aggregate must RUN
+  // and fail for an unrequested merge.
+  assert.equal(evaluate(gateJob, { event: 'push' }), true, 'pushes are not gated')
+  const checks = job('kit-checks')
+  assert.ok(checks.includes('Require a merge request'), 'the aggregate fails an unrequested merge')
+  assert.ok(checks.includes("!contains(github.event.pull_request.labels.*.name, 'merge-ready')"))
+  assert.ok(checks.includes('exit 1'))
+});
 test('required gate passes only when every job this change needs passed', () => {
-  const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');
+  // Only the aggregate script itself: the gate step that follows it is YAML, not shell.
+  const gate = job('kit-checks').split('        run: |\n')[1].split('\n      - name:')[0].split('\n').map(x => x.trimStart()).join('\n');
   const S = 'success', K = 'skipped', F = 'failure';
   // [name, event, changes, needKit, needSite, trusted, contract, static, test, smoke, site, expected exit status]
   const push = (name, trusted, contract, st, te, sm, site, status) => [name,'push',K,'','',trusted,contract,st,te,sm,site,status];

@@ -3,6 +3,10 @@
   "version": "0.32.0",
   "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "MIT",
+  "author": {
+    "name": "Revido",
+    "url": "https://revido.co"
+  },
   "homepage": "https://kit.revido.co",
   "keywords": [
     "react",

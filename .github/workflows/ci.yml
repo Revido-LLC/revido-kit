@@ -1,6 +1,7 @@
 name: Kit checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main, staging]
 permissions:
@@ -49,8 +50,12 @@ jobs:
   # Playwright version, so there is no flaky apt/browser download (that step swung between 22s and 9min).
   # Browser jobs pin Ubuntu 24.04: ubuntu-latest became 26.04 in November 2026 and Playwright 1.59 cannot
   # install Chromium there. Move to ubuntu-latest and a newer image together with a Playwright upgrade.
+  # CI economy: routine pull requests run no cloud validation. Adding the
+  # `merge-ready` label validates the test-merge commit (refs/pull/<n>/merge);
+  # a push to a labeled PR revalidates it. Pushes, promotion PRs into main and
+  # fork PRs keep their current behavior.
   changes:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -191,3 +196,11 @@ jobs:
           [ "$CHANGES_RESULT" = success ] || exit 1
           [ "$TRUSTED_RESULT" = skipped ] && [ "$CONTRACT_RESULT" = skipped ] || exit 1
           passed "$STATIC_RESULT" "$NEED_KIT" && passed "$TEST_RESULT" "$NEED_KIT" && passed "$SMOKE_RESULT" "$NEED_KIT" && passed "$SITE_RESULT" "$NEED_SITE" || exit 1
+
+      # CI economy: GitHub treats a SKIPPED required check as satisfied, so an
+      # unrequested merge must FAIL here, never skip.
+      - name: Require a merge request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.labels.*.name, 'merge-ready')
+        run: |
+          echo '::error::Cloud validation was not requested. Add the `merge-ready` label to validate this pull request before merging.'
+          exit 1

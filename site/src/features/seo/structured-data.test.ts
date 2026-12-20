@@ -44,7 +44,7 @@ describe('structured data',()=>{
  });
 
  it('ties the site to the npm package it documents',()=>{
-  expect(kitPackageJsonLd('0.23.1')).toMatchObject({'@type':'SoftwareSourceCode',name:'@revido/kit',version:'0.23.1',sameAs:['https://www.npmjs.com/package/@revido/kit'],license:'https://opensource.org/licenses/MIT',publisher:{'@type':'Organization',name:'Revido',logo:'https://kit.revido.co/apple-icon.png'}});
+  expect(kitPackageJsonLd('0.23.1')).toMatchObject({'@type':'SoftwareSourceCode',name:'@revido/kit',version:'0.23.1',sameAs:['https://www.npmjs.com/package/@revido/kit','https://github.com/Revido-LLC/revido-kit'],license:'https://opensource.org/licenses/MIT',publisher:{'@type':'Organization',name:'Revido',logo:'https://kit.revido.co/apple-icon.png'}});
  });
 
  it('gives component, docs and example articles their own share card as the article image',()=>{

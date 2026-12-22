@@ -2474,6 +2474,13 @@
           "source": "kit"
         },
         {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Address of the picture. While it loads, or if it fails, the fallback shows.",
+          "source": "kit"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": false,

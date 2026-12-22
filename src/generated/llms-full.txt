@@ -4774,6 +4774,7 @@ The Avatar's image. Only rendered once it has loaded; until then (or on error) t
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `onLoadingStatusChange` | `((status: AvatarImageStatus) => void)` |  | Called as the image moves through loading → loaded/error (Radix-compatible). |
+| `src` | `string` |  | Address of the picture. While it loads, or if it fails, the fallback shows. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -4819,6 +4820,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "src": {
+      "type": "string",
+      "description": "Address of the picture. While it loads, or if it fails, the fallback shows."
+    },
     "children": {
       "x-kit": "node"
     },

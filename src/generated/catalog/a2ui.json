@@ -1628,6 +1628,10 @@
     "AvatarImage": {
       "type": "object",
       "properties": {
+        "src": {
+          "type": "string",
+          "description": "Address of the picture. While it loads, or if it fails, the fallback shows."
+        },
         "children": {
           "x-kit": "node"
         },

@@ -167,8 +167,8 @@ function ExampleBlock({example, loading, onDemand, previewAbove}: {example: Pair
   );
 }
 
-/** One Preview | Code block per documented example; the live render is paired to the documentation by name. */
 /**
+ * One Preview | Code block per documented example; the live render is paired to the documentation by name.
  * `previewAbove` is for pages whose live examples already render full width at the top of the page: the blocks then
  * show only the code and point there, so no example is rendered twice.
  */
@@ -186,22 +186,18 @@ export function ExampleBlocks({slug, parentSlug, component, controls, previewPol
   useEffect(() => {
     let active = true;
     setLive(null);
-    let usedParentFallback = false;
     loadPreview(slug)
       .then(module => {
         if (!active) return null;
         // A part's own module may have no live examples; fall back to the parent's so shared interactive demos render.
         if (!parentSlug || parentSlug === slug || (module?.examples.length ?? 0) > 0) return module;
-        usedParentFallback = true;
         return loadPreview(parentSlug);
       })
       .then(module => {
         if (!active) return;
         const meta = module?.meta as unknown as {playground?: LiveModule['playground']; playgroundCode?: LiveModule['playgroundCode']} | undefined;
         const rawExamples = previewAbove ? [] : module?.examples ?? [];
-        // Never overwrite a subcomponent's own code-only "Literal anatomy" block with its parent's anatomy snippet.
-        const filteredExamples = usedParentFallback ? rawExamples.filter(example => example.name !== 'Literal anatomy') : rawExamples;
-        setLive({examples: filteredExamples, playground: meta?.playground, playgroundCode: meta?.playgroundCode});
+        setLive({examples: rawExamples, playground: meta?.playground, playgroundCode: meta?.playgroundCode});
       })
       .catch(() => { if (active) setLive({examples: []}); });
     return () => { active = false; };

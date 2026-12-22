@@ -38,5 +38,8 @@ for (const [path, text] of files) {
   mkdirSync(dirname(target), {recursive: true});
   writeFileSync(target, text);
 }
-if (proof) writeFileSync(proofPath, JSON.stringify(proof) + '\n');
+// The commit lets the release workflow tell whether the live site is behind; it is only known in a release build.
+const commit = process.env.KIT_SITE_COMMIT;
+if (commit && !/^[0-9a-f]{40}$/.test(commit)) throw new Error('KIT_SITE_COMMIT must be a full commit SHA');
+if (proof) writeFileSync(proofPath, JSON.stringify({...proof, ...(commit ? {commit} : {})}) + '\n');
 console.log(`[agent-docs] wrote ${files.size} files to public/ (llms.txt, llms-full.txt, search-index.json + component pages)`);

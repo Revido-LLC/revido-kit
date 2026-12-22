@@ -1,5 +1,3 @@
-import ts from "typescript";
-
 /**
  * A textual edit over a half-open range of a source string: `source[start, end)`
  * becomes `text`. Offsets refer to the ORIGINAL source, which is what lets a
@@ -47,10 +45,4 @@ export function applyReplacements(source: string, replacements: readonly TextRep
     previous = replacement;
   }
   return result;
-}
-
-/** Parses a Kit source string the same way the docs and manifest scripts do. */
-export function parseSource(fileName: string, content: string): ts.SourceFile {
-  const scriptKind = /\.(?:tsx|jsx)$/.test(fileName) ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-  return ts.createSourceFile(fileName, content, ts.ScriptTarget.Latest, true, scriptKind);
 }

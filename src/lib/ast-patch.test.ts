@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyReplacements, parseSource, type TextReplacement } from "./ast-patch";
+import { applyReplacements, type TextReplacement } from "./ast-patch";
 
 const replace = (source: string, needle: string, text: string): TextReplacement => {
   const start = source.indexOf(needle);
@@ -58,18 +58,5 @@ describe("applyReplacements", () => {
 
   it("rejects non-integer offsets", () => {
     expect(() => applyReplacements("abc", [{ start: 0.5, end: 1, text: "" }])).toThrow(/non-integer/);
-  });
-});
-
-describe("parseSource", () => {
-  it("parses TSX into a source file with statements", () => {
-    const source = parseSource("fixture.tsx", "export const value = <div />;\n");
-    expect(source.statements).toHaveLength(1);
-    expect(source.fileName).toBe("fixture.tsx");
-  });
-
-  it("parses plain TypeScript", () => {
-    const source = parseSource("fixture.ts", "export const value: number = 1;\n");
-    expect(source.statements).toHaveLength(1);
   });
 });

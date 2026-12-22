@@ -10,11 +10,13 @@
 .example-block{display:flex;flex-direction:column;gap:12px}
 .example-block-head h3{margin:0;font-size:15px}
 .example-block-head p{margin:4px 0 0;max-width:70ch;color:var(--site-muted);font-size:13px;line-height:1.6}
-.example-canvas{display:flex;align-items:center;justify-content:safe center;min-block-size:128px;margin-block-start:12px;padding:clamp(16px,3vw,32px);overflow:auto;background:var(--background-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-dialog)}
+.example-canvas{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-block-size:128px;margin-block-start:12px;padding:clamp(16px,3vw,32px);overflow:auto;background:var(--background-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-dialog)}
 /* The matrix supplies its own surface, dividers, and horizontal scrolling. */
-.example-canvas:has(> [data-slot=example-matrix]){display:grid;grid-template-columns:minmax(0,1fr);min-block-size:0;padding:0;border:0;background:transparent;overflow:visible}
+.example-canvas:has(>.preview-stage>[data-slot=example-matrix]){min-block-size:0;padding:0;border:0;background:transparent;overflow:visible}
+.example-canvas>.preview-stage:has(>[data-slot=example-matrix]){inline-size:100%}
+.playground-canvas{margin-block-start:0;min-block-size:160px}
 .example-note{margin:0;color:var(--site-muted);font-size:13px}
-.example-code{min-inline-size:0;display:grid;border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
+.example-code{min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
 [data-slot=tab-panel] .example-code{margin-block-start:12px}
 .example-code-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper)}
 .example-code pre{margin:0;padding:16px;overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.7}

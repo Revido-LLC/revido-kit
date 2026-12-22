@@ -1,6 +1,7 @@
 import {Badge, Card, Link} from '@revido/kit';
 import {exampleLabel} from './browse';
 import {ComponentThumbnail} from './component-thumbnail';
+import {RegistryText} from './registry-text';
 import type {IndexComponent} from './index-model';
 
 const partLabel = (count: number) => `+${count} ${count === 1 ? 'part' : 'parts'}`;
@@ -17,7 +18,7 @@ export function IndexCard({component, size = 'standard'}: {component: IndexCompo
         <Link variant="subtle" href={`/components/${component.slug}`} className="components-card-link">
           <strong>{component.component}</strong>
           {component.parent ? <span className="components-card-part">Part of {component.parent.name}</span> : null}
-          <span className="components-card-use">{component.useWhen}</span>
+          <span className="components-card-use"><RegistryText links={false}>{component.useWhen}</RegistryText></span>
           <span className="components-card-meta">
             {component.status === 'beta' ? <Badge tone="warning">Beta</Badge> : null}
             <span>{exampleLabel(component.exampleCount)}</span>

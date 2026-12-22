@@ -1,0 +1,135 @@
+# Ships kit.revido.co when the Kit it documents is on npm and the builder already serves that version.
+# While either is missing it reports why and changes nothing. A failed check after the deploy rolls it back.
+name: Site release
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-release
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: vars.KIT_SITE_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      version: ${{ steps.plan.outputs.version }}
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - id: plan
+        run: node scripts/automation/site-release.mjs plan
+  build:
+    needs: plan
+    if: needs.plan.outputs.action == 'deploy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      # Full history: the sitemap dates every page from git.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build against the published npm artifact
+        run: pnpm --filter @revido-kit/site build:public
+        env:
+          KIT_SITE_COMMIT: ${{ needs.plan.outputs.commit }}
+      - name: Require the builder to match this build
+        run: node scripts/automation/site-release.mjs match site/out/kit-release.json
+      - name: Keep the scripts that open tabs still need
+        run: node scripts/automation/keep-live-chunks.mjs site/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: site/out/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  deploy:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: kit-site-production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      VERSION: ${{ needs.plan.outputs.version }}
+      COMMIT: ${{ needs.plan.outputs.commit }}
+      ROUTES: ${{ vars.STUDIO_ROUTE_VERSIONS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-out
+          path: site/out
+      - name: Require the deploy token
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo '::error::Add CLOUDFLARE_API_TOKEN to the kit-site-production environment. See docs/automation.md.'; exit 1; }
+      - name: Install the deploy tool
+        run: npm install --global --ignore-scripts=false wrangler@4.176.2
+      - id: previous
+        name: Remember the version to return to
+        working-directory: site
+        run: |
+          id=$(wrangler deployments status --config wrangler.production.jsonc --json | node -e 'const s=JSON.parse(require("fs").readFileSync(0));process.stdout.write([...s.versions].sort((a,b)=>b.percentage-a.percentage)[0].version_id)')
+          [ -n "$id" ]
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - id: deploy
+        name: Deploy
+        working-directory: site
+        run: |
+          set -- --config wrangler.production.jsonc --keep-vars
+          if [ -n "$ROUTES" ]; then set -- "$@" --var "STUDIO_ROUTE_VERSIONS:$ROUTES"; fi
+          wrangler deploy "$@"
+      - name: Check the live site
+        run: node scripts/automation/site-release.mjs verify "$VERSION" "$COMMIT"
+      - name: Return to the previous version
+        if: failure() && steps.previous.outputs.id != '' && steps.deploy.outcome != 'skipped'
+        working-directory: site
+        env:
+          PREVIOUS: ${{ steps.previous.outputs.id }}
+        run: wrangler rollback "$PREVIOUS" --config wrangler.production.jsonc --yes --message "Automatic rollback of Kit $VERSION"
+  promote:
+    needs: [plan, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: Offer staging for main
+        run: |
+          ahead=$(gh api "repos/$GH_REPO/compare/main...staging" --jq .ahead_by)
+          open=$(gh pr list --base main --head staging --state open --json number --jq length)
+          if [ "$ahead" -gt 0 ] && [ "$open" = 0 ]; then
+            gh pr create --base main --head staging --title "Promote Kit $VERSION to main" --body "kit.revido.co and npm run $VERSION. This records it on the default branch; merge it with a merge commit."
+          fi

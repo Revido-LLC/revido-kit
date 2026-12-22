@@ -1,0 +1,50 @@
+# Measures how well an agent builds screens with the packed Kit. Spends model usage, so it has its own switch.
+name: Agent evals
+on:
+  schedule:
+    - cron: '11 3 1 * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Task numbers, such as 03,05 (empty runs all)
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: agent-evals
+jobs:
+  run:
+    if: vars.KIT_EVALS == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --ipc=host
+    timeout-minutes: 180
+    environment: kit-evals
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: npm install --global @anthropic-ai/claude-code@2.1.355
+      - name: Run the tasks
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo '::error::Add ANTHROPIC_API_KEY to the kit-evals environment. See docs/automation.md.'; exit 1; }
+          pnpm eval --agent=claude --min-pass=0.7 ${ONLY:+"--only=$ONLY"}
+      - if: always()
+        run: cat evals/kit/results/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-evals
+          path: evals/kit/results/
+          retention-days: 90

@@ -1,0 +1,127 @@
+import { mkdtempSync, readdirSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+// @ts-expect-error -- plain JavaScript module without types
+import { assetPaths, keepLiveChunks } from "./automation/keep-live-chunks.mjs";
+// @ts-expect-error -- plain JavaScript module without types
+import { forbiddenPaths, GENERATED_PATHS, onlyVersionChanged, planSiteRelease, siteProblems } from "./automation/policy.mjs";
+// @ts-expect-error -- plain JavaScript module without types
+import { movePin } from "./automation/upgrade-consumer.mjs";
+import { renderAllDocs } from "./build-docs";
+
+const root = resolve(__dirname, "..");
+const workflow = (name: string) => readFileSync(resolve(root, ".github/workflows", name), "utf8");
+
+describe("what automation may change", () => {
+  it("lets a docs refresh touch generated files only", () => {
+    expect(forbiddenPaths("generated", ["src/generated/llms.txt", "site/src/generated/preview-map.ts", "LOCALIZATION.md", "skills/revido-kit/SKILL.md"])).toEqual([]);
+    const refused = ["src/index.ts", "package.json", ".github/workflows/ci.yml", "scripts/build-docs.ts", "src/generated-not/x", "skills/revido-kit/other.md"];
+    expect(forbiddenPaths("generated", refused)).toEqual(refused);
+  });
+
+  it("lets a release also touch the version, changelog and changesets, but no dependency", () => {
+    expect(forbiddenPaths("release", ["package.json", "CHANGELOG.md", ".changeset/a.md"])).toEqual([]);
+    expect(forbiddenPaths("release", ["pnpm-lock.yaml"])).toEqual(["pnpm-lock.yaml"]);
+    expect(() => forbiddenPaths("other", [])).toThrow(/Unknown/);
+    const pkg = (extra: object) => JSON.stringify({ name: "a", version: "1.0.0", dependencies: { b: "1" }, ...extra });
+    expect(onlyVersionChanged(pkg({}), pkg({ version: "1.1.0" }))).toBe(true);
+    expect(onlyVersionChanged(pkg({}), pkg({}))).toBe(false);
+    expect(onlyVersionChanged(pkg({}), pkg({ version: "1.1.0", dependencies: { b: "2" } }))).toBe(false);
+  });
+
+  it("knows every file the docs build writes", async () => {
+    const paths = Object.keys(await renderAllDocs()).map((path) => (path.startsWith("../../") ? path.slice(6) : `src/generated/${path}`));
+    expect(forbiddenPaths("generated", paths)).toEqual([]);
+    for (const path of GENERATED_PATHS) expect(existsSync(resolve(root, path)), path).toBe(true);
+  }, 120_000);
+});
+
+describe("when the site may ship", () => {
+  const ready = { version: "1.1.0", commit: "abcdef1234", published: true, live: { version: "1.0.0", commit: "0" }, builder: { kitVersion: "1.1.0", generationEnabled: true } };
+  const action = (change: object) => planSiteRelease({ ...ready, ...change }).action;
+
+  it("waits until npm and the builder are both ready", () => {
+    expect(action({})).toBe("deploy");
+    expect(action({ published: false })).toBe("wait");
+    expect(action({ builder: null })).toBe("wait");
+    expect(action({ builder: { kitVersion: "1.0.0", generationEnabled: true } })).toBe("wait");
+    expect(action({ builder: { kitVersion: "1.1.0", generationEnabled: false } })).toBe("wait");
+  });
+
+  it("ships page changes for the current version, once", () => {
+    const live = { version: "1.1.0", commit: "older" }, builder = { kitVersion: "1.1.0", generationEnabled: false };
+    expect(action({ live, builder })).toBe("deploy");
+    expect(action({ live: { ...live, commit: "abcdef1234" }, builder })).toBe("none");
+  });
+
+  it("explains every problem a visitor would meet", () => {
+    const healthy = { pages: [{ path: "/", status: 200 }], release: { version: "1.0.0", docsHash: "h" }, latest: "1.0.0", manifest: { kitVersion: "1.0.0", kitDocsHash: "h" }, health: { status: "ok", generationEnabled: true } };
+    expect(siteProblems(healthy)).toEqual([]);
+    for (const [change, text] of [
+      [{ pages: [{ path: "/docs", status: 0 }] }, "/docs answers nothing"],
+      [{ release: null }, "kit-release.json is missing"],
+      [{ latest: "1.1.0" }, "npm installs 1.1.0"],
+      [{ manifest: { kitVersion: "0.9.0", kitDocsHash: "h" } }, "composer cannot connect"],
+      [{ manifest: { kitVersion: "1.0.0", kitDocsHash: "x" } }, "different Kit files"],
+      [{ health: { status: "degraded", generationEnabled: false } }, "generation is off"],
+    ] as const) expect(siteProblems({ ...healthy, ...change }).join(" "), text).toContain(text);
+  });
+});
+
+describe("keeping older tabs working", () => {
+  it("follows scripts from pages into the chunks they load", async () => {
+    expect(assetPaths('src="/_next/static/chunks/a.js" ["static/chunks/b.js","static/media/f.woff2"] /_next/static/../../x.js')).toEqual(["/_next/static/chunks/a.js", "/_next/static/chunks/b.js", "/_next/static/media/f.woff2"]);
+    const site: Record<string, string> = {
+      "/sitemap.xml": "<loc>https://kit.revido.co/docs</loc>", "/": '"/_next/static/chunks/a.js"', "/docs": '"/_next/static/chunks/c.js"',
+      "/_next/static/chunks/a.js": '"static/chunks/b.js"', "/_next/static/chunks/b.js": "", "/_next/static/chunks/c.js": "",
+    };
+    const out = mkdtempSync(join(tmpdir(), "kit-chunks-"));
+    try {
+      expect(await keepLiveChunks(out, async (path: string) => site[path] ?? null)).toBe(3);
+      expect(readdirSync(join(out, "_next/static/chunks")).sort()).toEqual(["a.js", "b.js", "c.js"]);
+      expect(await keepLiveChunks(out, async (path: string) => site[path] ?? null)).toBe(0);
+    } finally {
+      rmSync(out, { recursive: true });
+    }
+  });
+});
+
+describe("consumer pins", () => {
+  it("moves only an exact, older pin", () => {
+    const pkg = (version: string) => `{"dependencies":{"@revido/kit": "${version}"}}`;
+    expect(movePin(pkg("0.31.0"), "0.32.0")).toEqual({ from: "0.31.0", source: pkg("0.32.0") });
+    expect(movePin(pkg("0.32.0"), "0.32.0")).toBeNull();
+    expect(movePin(pkg("1.0.0"), "0.40.0")).toBeNull();
+    expect(() => movePin(pkg("^0.31.0"), "0.32.0")).toThrow(/exact/);
+    expect(() => movePin("{}", "0.32.0")).toThrow(/does not depend/);
+  });
+});
+
+describe("automation workflows", () => {
+  const files = ["maintenance.yml", "automation-merge.yml", "site-release.yml", "site-monitor.yml", "evals.yml", "consumer-upgrades.yml"];
+
+  it("stay off until an owner turns them on, with a read-only default token", () => {
+    for (const file of files) {
+      const source = workflow(file);
+      expect(source, file).toMatch(/\n {4}if: vars\.KIT_[A-Z_]+ (==|!=) /);
+      expect(source, file).toMatch(/\npermissions:\n {2}contents: read\n/);
+      expect(source, file).not.toMatch(/pull_request_target|self-hosted|write-all/);
+      expect(readFileSync(resolve(root, "docs/automation.md"), "utf8"), file).toContain(`\`${file}\``);
+    }
+  });
+
+  it("never put untrusted text straight into a shell script", () => {
+    for (const file of files) for (const [, script] of workflow(file).matchAll(/\n +(?:- )?run: (\|\n(?: {10,}.*\n|\n)+|.*\n)/g)) expect(script, file).not.toMatch(/\$\{\{/);
+  });
+
+  it("keep secrets away from jobs that run package code", () => {
+    const build = workflow("site-release.yml").split("\n  build:\n")[1]!.split("\n  deploy:\n")[0]!;
+    expect(build).toContain("pnpm install");
+    expect(build).not.toMatch(/secrets\.|github\.token/);
+    const prepare = workflow("maintenance.yml").split("\n  prepare:\n")[1]!.split("\n  propose:\n")[0]!;
+    expect(prepare).toContain("pnpm install");
+    expect(prepare).not.toMatch(/secrets\.|github\.token|: write/);
+    expect(workflow("maintenance.yml").split("\n  propose:\n")[1]).not.toMatch(/pnpm|npm (install|ci)/);
+  });
+});

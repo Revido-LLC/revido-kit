@@ -23,7 +23,7 @@ test('pull-request jobs use credential-free hosted runners and never touch priva
     const body = job(name);
     assert.ok(body, `${name} exists`);
     assert.match(body,/runs-on: ubuntu-24\.04/,name);
-    assert.match(body,/if: github.event_name == 'pull_request'/,name);
+    assert.match(body,name === 'changes' ? /if: github\.event_name == 'workflow_dispatch' \|\| \(github\.event_name == 'pull_request' && / : /if: github\.event_name != 'push' && needs\.changes\.outputs\.kit == 'true'/,name);
     assert.match(body,/persist-credentials: false/,name);
     assert.doesNotMatch(body,/secrets\.|environment:|id-token:|boat|celesto|self-hosted/,name);
   }
@@ -35,6 +35,8 @@ test('pull-request jobs use credential-free hosted runners and never touch priva
 });
 test('pull requests keep every Kit check, now split across parallel jobs', () => {
   assert.match(job('pr-kit-static'),/node --test scripts\/ci-policy\.test\.mjs/);
+  // Stale generated docs reached the published package once; both gates now compare them with a fresh build.
+  for (const name of ['pr-kit-static','package']) assert.match(job(name),/pnpm check:generated/,name);
   for (const command of ['pnpm typecheck','pnpm --filter @revido-kit/playground build']) assert.ok(job('pr-kit-static').includes(command),command);
   assert.match(job('pr-kit-smoke'),/pnpm smoke/);
   // The unit tests are sharded; every shard in the command must be in the matrix or tests silently go unrun.
@@ -107,7 +109,8 @@ test('routine pull requests run no validation until merge-ready is requested', (
   assert.equal(evaluate(changes), false, 'an unlabeled PR runs no validation')
   assert.equal(evaluate(changes, { labels: ['merge-ready'] }), true, 'a labeled PR validates')
   assert.equal(evaluate(changes, { fork: true }), true, 'a fork PR keeps its behavior')
-  assert.equal(evaluate(changes, { event: 'push' }), false, 'changes stays PR-only')
+  assert.equal(evaluate(changes, { event: 'push' }), false, 'changes never runs for a push')
+  assert.equal(evaluate(changes, { event: 'workflow_dispatch' }), true, 'a branch pushed by automation can be validated')
   // A skipped required check counts as satisfied, so the aggregate must RUN
   // and fail for an unrequested merge.
   assert.equal(evaluate(gateJob, { event: 'push' }), true, 'pushes are not gated')
@@ -146,6 +149,8 @@ test('required gate passes only when every job this change needs passed', () => 
     pr('docs-only PR passes with everything skipped', S, 'false', 'false', K, K, K, K, 0),
     pr('a job that was not needed may still pass', S, 'false', 'false', S, K, K, K, 0),
     pr('a job that was not needed still fails the gate if it fails', S, 'false', 'false', F, K, K, K, 1),
+    ['dispatched checks pass when everything passes','workflow_dispatch',S,'true','true',K,K,S,S,S,S,0],
+    ['dispatched checks fail when a shard fails','workflow_dispatch',S,'true','true',K,K,S,F,S,S,1],
     pr('PR fails when change detection fails', F, 'true', 'true', S, S, S, S, 1),
     pr('PR fails when change detection was skipped', K, 'true', 'true', S, S, S, S, 1),
     pr('PR fails if a push-only job ran', S, 'true', 'true', S, S, S, S, 1, S),

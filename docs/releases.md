@@ -5,6 +5,9 @@ under the MIT license. Published versions of `@revido-llc/kit` remain available
 for existing installs. GitHub Packages consumers upgrade separately through
 their normal release process.
 
+[Automation](automation.md) prepares, tests and stages releases and ships the site once an owner turns it on. The
+steps below are the same process by hand, and explain what the automation checks.
+
 ## Development
 
 Use Node 22 and pnpm 9.15. Run `pnpm install --frozen-lockfile`, `pnpm build`,

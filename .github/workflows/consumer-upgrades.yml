@@ -1,0 +1,66 @@
+# Offers the newest published Kit to the apps that use it, as one pull request per repository. Never merges.
+name: Consumer upgrades
+on:
+  schedule:
+    - cron: '29 6 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: consumer-upgrades
+jobs:
+  upgrade:
+    if: vars.KIT_CONSUMER_REPOS != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: kit-consumers
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: ${{ fromJSON(vars.KIT_CONSUMER_REPOS || '[]') }}
+    env:
+      GH_TOKEN: ${{ secrets.KIT_CONSUMER_TOKEN }}
+      REPOSITORY: ${{ matrix.repository }}
+      BRANCH: automation/revido-kit
+    steps:
+      - name: Require the repository token
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo '::error::Add KIT_CONSUMER_TOKEN to the kit-consumers environment. See docs/automation.md.'; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          token: ${{ secrets.KIT_CONSUMER_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: .kit-automation
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: corepack enable
+      - id: upgrade
+        name: Move the exact pin
+        env:
+          GH_TOKEN: ''
+        run: node .kit-automation/scripts/automation/upgrade-consumer.mjs
+      - name: Open or update the pull request
+        if: steps.upgrade.outputs.to != ''
+        env:
+          FROM: ${{ steps.upgrade.outputs.from }}
+          TO: ${{ steps.upgrade.outputs.to }}
+        run: |
+          set -eu
+          rm -rf .kit-automation
+          git config user.name 'revido-kit automation'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$BRANCH"
+          git add --all
+          git commit -m "chore: upgrade @revido/kit to $TO"
+          gh auth setup-git
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          number=$(gh pr list --repo "$REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          body="Moves @revido/kit from $FROM to $TO. Read the [changes](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md), then check your main screens before merging."
+          if [ -n "$number" ]; then gh pr edit "$number" --repo "$REPOSITORY" --title "chore: upgrade @revido/kit to $TO" --body "$body"
+          else gh pr create --repo "$REPOSITORY" --head "$BRANCH" --title "chore: upgrade @revido/kit to $TO" --body "$body"; fi

@@ -30,6 +30,10 @@ longer download browsers with apt on every run (that step varied between 22 seco
 A policy test fails if the image tag, the Playwright version or the shard matrix drift apart.
 Move the browser jobs off Ubuntu 24.04 only together with a Playwright upgrade.
 
+`pr-kit-static` runs `pnpm check:generated`, which builds and then fails if a committed generated file was out of
+date. Branches pushed by [automation](automation.md) start the same checks with `workflow_dispatch`, because GitHub
+starts no workflow for a push made with the workflow token.
+
 ## After merge
 
 Pushes to `main` and `staging` run `package` on Boat Large (component tests, TypeScript,

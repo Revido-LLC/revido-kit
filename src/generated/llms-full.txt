@@ -16,7 +16,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 ## Find a component
 
-- `npx revido find <words>` searches the installed Kit; `npx revido docs <Component>` prints its page. Both read the version in node_modules.
+- `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.
 - `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.
 
 ## Tokens
@@ -1206,7 +1206,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -1986,7 +1986,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `address-fields/follows-the-country` — The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes. (documented: Prop onChange is not settable; use component events/actions.)
+- `address-fields/follows-the-country` — The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.
 
 ## Unsupported props
 
@@ -11742,7 +11742,7 @@ Save the value from onChange; the swatch and the hex field both follow it.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" />
+<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" onChange={setColor} />
 ```
 
 ## Tokens
@@ -14203,7 +14203,7 @@ plain text there rather than a `progressbar`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `string` |  | Accessible name for progress; defaults to the localized "Loading…" message. |
+| `label` | `string` |  | Text shown when there are no children; defaults to the localized "Loading…" message. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -14260,7 +14260,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+      "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message."
     },
     "children": {
       "x-kit": "node"
@@ -21206,6 +21206,7 @@ Usage fragment · Supply the application values shown below.
     { id: "owner", label: "Owner" },
     { id: "due", label: "Due date" },
   ]}
+  onChange={setDisplay}
 />
 ```
 
@@ -29743,6 +29744,7 @@ Place FieldError inside a field; it stays hidden until that field is invalid.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
+// Inside a field with isInvalid; on its own it shows nothing.
 <FieldError>Choose a billing contact before you send the invoice.</FieldError>
 ```
 
@@ -30533,6 +30535,7 @@ Usage fragment · Supply the application values shown below.
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
 />
 ```
 
@@ -30548,6 +30551,7 @@ Usage fragment · Supply the application values shown below.
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{}}
+  onChange={setFilters}
 />
 ```
 
@@ -30563,6 +30567,7 @@ Usage fragment · Supply the application values shown below.
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
 />
 ```
 
@@ -48485,7 +48490,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -48572,7 +48577,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `property-link/url-value` — Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails. (documented: Prop value is not a literal or binding.)
+- `property-link/empty-and-disabled` — Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.
 
 ## Unsupported props
 
@@ -53736,7 +53741,7 @@ Let people click the title to rename the record without opening a form.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EditableTitle value="Client portal launch" />
+<EditableTitle value="Client portal launch" onChange={setTitle} />
 ```
 
 ## Tokens
@@ -59427,6 +59432,7 @@ Usage fragment · Supply the application values shown below.
 <SegmentedControl
   aria-label="Task layout"
   value="list"
+  onChange={setLayout}
   options={[
     { value: "list", label: "List" },
     { value: "board", label: "Board" },
@@ -64762,6 +64768,7 @@ Usage fragment · Supply the application values shown below.
   ]}
   value={{ field: "name", direction: "asc" }}
   defaultValue={{ field: "name", direction: "asc" }}
+  onChange={setSort}
 />
 ```
 

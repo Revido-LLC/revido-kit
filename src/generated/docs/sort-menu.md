@@ -81,6 +81,7 @@ Usage fragment · Supply the application values shown below.
   ]}
   value={{ field: "name", direction: "asc" }}
   defaultValue={{ field: "name", direction: "asc" }}
+  onChange={setSort}
 />
 ```
 

@@ -30,7 +30,7 @@ plain text there rather than a `progressbar`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `string` |  | Accessible name for progress; defaults to the localized "Loading…" message. |
+| `label` | `string` |  | Text shown when there are no children; defaults to the localized "Loading…" message. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -87,7 +87,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+      "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message."
     },
     "children": {
       "x-kit": "node"

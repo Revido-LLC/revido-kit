@@ -5071,7 +5071,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+          "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message."
         },
         "children": {
           "x-kit": "node"

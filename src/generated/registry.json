@@ -6928,7 +6928,7 @@
         {
           "name": "Client brand color",
           "description": "Save the value from onChange; the swatch and the hex field both follow it.",
-          "code": "<ColorPicker aria-label=\"Client brand color\" value=\"hsl(210, 50%, 50%)\" />"
+          "code": "<ColorPicker aria-label=\"Client brand color\" value=\"hsl(210, 50%, 50%)\" onChange={setColor} />"
         }
       ],
       "props": [
@@ -8088,7 +8088,7 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for progress; defaults to the localized \"Loading…\" message.",
+          "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message.",
           "source": "kit"
         },
         {
@@ -12190,7 +12190,7 @@
         {
           "name": "Show or hide properties",
           "description": "Offer only the options your view supports; here people choose which properties each row shows.",
-          "code": "<DisplayOptions\n  value={{ properties: [\"owner\"] }}\n  defaultValue={{ properties: [\"owner\"] }}\n  properties={[\n    { id: \"owner\", label: \"Owner\" },\n    { id: \"due\", label: \"Due date\" },\n  ]}\n/>"
+          "code": "<DisplayOptions\n  value={{ properties: [\"owner\"] }}\n  defaultValue={{ properties: [\"owner\"] }}\n  properties={[\n    { id: \"owner\", label: \"Owner\" },\n    { id: \"due\", label: \"Due date\" },\n  ]}\n  onChange={setDisplay}\n/>"
         }
       ],
       "props": [
@@ -14061,7 +14061,7 @@
         {
           "name": "Message for a missing value",
           "description": "Place FieldError inside a field; it stays hidden until that field is invalid.",
-          "code": "<FieldError>Choose a billing contact before you send the invoice.</FieldError>"
+          "code": "// Inside a field with isInvalid; on its own it shows nothing.\n<FieldError>Choose a billing contact before you send the invoice.</FieldError>"
         }
       ],
       "props": [
@@ -14616,17 +14616,17 @@
         {
           "name": "Filter tasks by status",
           "description": "Use FilterBar when the button and its applied filters belong on one line.",
-          "code": "<FilterBar\n  fields={[\n    { id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }, { value: \"done\", label: \"Done\" }] },\n  ]}\n  value={{ status: { values: [\"open\"] } }}\n/>"
+          "code": "<FilterBar\n  fields={[\n    { id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }, { value: \"done\", label: \"Done\" }] },\n  ]}\n  value={{ status: { values: [\"open\"] } }}\n  onChange={setFilters}\n/>"
         },
         {
           "name": "Filter button for a toolbar",
           "description": "Place FilterButton in a crowded toolbar and show the applied filters somewhere else.",
-          "code": "<FilterButton\n  fields={[\n    { id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }, { value: \"done\", label: \"Done\" }] },\n  ]}\n  value={{}}\n/>"
+          "code": "<FilterButton\n  fields={[\n    { id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }, { value: \"done\", label: \"Done\" }] },\n  ]}\n  value={{}}\n  onChange={setFilters}\n/>"
         },
         {
           "name": "Applied filters as chips",
           "description": "Render FilterChips under a toolbar so people can change or remove each applied filter.",
-          "code": "<FilterChips\n  fields={[\n    { id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }, { value: \"done\", label: \"Done\" }] },\n  ]}\n  value={{ status: { values: [\"open\"] } }}\n/>"
+          "code": "<FilterChips\n  fields={[\n    { id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }, { value: \"done\", label: \"Done\" }] },\n  ]}\n  value={{ status: { values: [\"open\"] } }}\n  onChange={setFilters}\n/>"
         }
       ],
       "props": [
@@ -27984,7 +27984,7 @@
         {
           "name": "Rename in place",
           "description": "Let people click the title to rename the record without opening a form.",
-          "code": "<EditableTitle value=\"Client portal launch\" />"
+          "code": "<EditableTitle value=\"Client portal launch\" onChange={setTitle} />"
         }
       ],
       "props": [
@@ -30037,7 +30037,7 @@
         {
           "name": "List or board",
           "description": "Offer two or three views of the same data, and keep the chosen one in state or the URL.",
-          "code": "<SegmentedControl\n  aria-label=\"Task layout\"\n  value=\"list\"\n  options={[\n    { value: \"list\", label: \"List\" },\n    { value: \"board\", label: \"Board\" },\n  ]}\n/>"
+          "code": "<SegmentedControl\n  aria-label=\"Task layout\"\n  value=\"list\"\n  onChange={setLayout}\n  options={[\n    { value: \"list\", label: \"List\" },\n    { value: \"board\", label: \"Board\" },\n  ]}\n/>"
         }
       ],
       "props": [
@@ -33127,7 +33127,7 @@
         {
           "name": "Sort clients",
           "description": "List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.",
-          "code": "<SortMenu\n  options={[\n    { id: \"name\", label: \"Name\" },\n    { id: \"revenue\", label: \"Revenue\" },\n  ]}\n  value={{ field: \"name\", direction: \"asc\" }}\n  defaultValue={{ field: \"name\", direction: \"asc\" }}\n/>"
+          "code": "<SortMenu\n  options={[\n    { id: \"name\", label: \"Name\" },\n    { id: \"revenue\", label: \"Revenue\" },\n  ]}\n  value={{ field: \"name\", direction: \"asc\" }}\n  defaultValue={{ field: \"name\", direction: \"asc\" }}\n  onChange={setSort}\n/>"
         }
       ],
       "props": [

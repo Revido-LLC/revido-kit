@@ -122,6 +122,7 @@ Place FieldError inside a field; it stays hidden until that field is invalid.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
+// Inside a field with isInvalid; on its own it shows nothing.
 <FieldError>Choose a billing contact before you send the invoice.</FieldError>
 ```
 

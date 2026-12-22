@@ -100,6 +100,7 @@ Usage fragment · Supply the application values shown below.
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
 />
 ```
 
@@ -115,6 +116,7 @@ Usage fragment · Supply the application values shown below.
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{}}
+  onChange={setFilters}
 />
 ```
 
@@ -130,6 +132,7 @@ Usage fragment · Supply the application values shown below.
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
 />
 ```
 

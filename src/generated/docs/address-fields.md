@@ -146,7 +146,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -926,7 +926,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `address-fields/follows-the-country` — The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes. (documented: Prop onChange is not settable; use component events/actions.)
+- `address-fields/follows-the-country` — The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.
 
 ## Unsupported props
 

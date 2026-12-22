@@ -76,7 +76,7 @@ Save the value from onChange; the swatch and the hex field both follow it.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" />
+<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" onChange={setColor} />
 ```
 
 ## Tokens

@@ -16,7 +16,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 
 ## Find a component
 
-- `npx revido find <words>` searches the installed Kit; `npx revido docs <Component>` prints its page. Both read the version in node_modules.
+- `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.
 - `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.
 
 ## Tokens

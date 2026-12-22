@@ -173,7 +173,7 @@ Let people click the title to rename the record without opening a form.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EditableTitle value="Client portal launch" />
+<EditableTitle value="Client portal launch" onChange={setTitle} />
 ```
 
 ## Tokens

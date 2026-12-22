@@ -5519,7 +5519,7 @@
         "properties": {
           "label": {
             "type": "string",
-            "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+            "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message."
           },
           "children": {
             "x-kit": "node"
@@ -33559,6 +33559,25 @@
   },
   "candidates": [
     {
+      "id": "address-fields/follows-the-country",
+      "description": "The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.",
+      "spec": {
+        "kitVersion": "0.32.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AddressFields",
+            "props": {
+              "value": {
+                "country": "US"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "alert-dialog/destructive",
       "description": "Danger confirm, Cancel focused, never closes on backdrop click.",
       "spec": {
@@ -42702,6 +42721,25 @@
             "type": "PropertyValue",
             "props": {
               "children": "Marco Silva"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "property-link/empty-and-disabled",
+      "description": "Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.",
+      "spec": {
+        "kitVersion": "0.32.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "PropertyLink",
+            "props": {
+              "label": "Preview link",
+              "value": "",
+              "isDisabled": true
             }
           }
         }

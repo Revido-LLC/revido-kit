@@ -132,6 +132,7 @@ Usage fragment · Supply the application values shown below.
     { id: "owner", label: "Owner" },
     { id: "due", label: "Due date" },
   ]}
+  onChange={setDisplay}
 />
 ```
 

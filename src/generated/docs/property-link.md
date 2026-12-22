@@ -88,7 +88,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -175,7 +175,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `property-link/url-value` — Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails. (documented: Prop value is not a literal or binding.)
+- `property-link/empty-and-disabled` — Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.
 
 ## Unsupported props
 

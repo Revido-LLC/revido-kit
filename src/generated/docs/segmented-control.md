@@ -106,6 +106,7 @@ Usage fragment · Supply the application values shown below.
 <SegmentedControl
   aria-label="Task layout"
   value="list"
+  onChange={setLayout}
   options={[
     { value: "list", label: "List" },
     { value: "board", label: "Board" },

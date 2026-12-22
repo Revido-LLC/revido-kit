@@ -153,8 +153,8 @@ describe("judging a maintenance patch", () => {
   /** A small repository with the real scripts, and `gh` and `git push` replaced by nothing. */
   function propose(change: (dir: string) => void, kind = "generated") {
     const dir = mkdtempSync(join(tmpdir(), "kit-patch-"));
-    // Inside a git hook these variables point at the real repository.
-    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_"))) as NodeJS.ProcessEnv;
+    // Inside a git hook these variables point at the real repository; a personal git config can add hooks or signing.
+    const env = { ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_"))), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" } as unknown as NodeJS.ProcessEnv;
     const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, encoding: "utf8", env });
     try {
       cpSync(resolve(root, "scripts/automation"), join(dir, "scripts/automation"), { recursive: true });
@@ -162,7 +162,7 @@ describe("judging a maintenance patch", () => {
         mkdirSync(resolve(dir, path, ".."), { recursive: true });
         writeFileSync(join(dir, path), text);
       }
-      git("init", "-q", "-b", "staging"); git("config", "user.name", "test"); git("config", "user.email", "test@example.com"); git("config", "commit.gpgsign", "false");
+      git("init", "-q", "-b", "staging"); git("config", "user.name", "test"); git("config", "user.email", "test@example.com");
       git("add", "-A"); git("commit", "-qm", "base");
       git("init", "-q", "--bare", ".origin"); git("remote", "add", "origin", join(dir, ".origin"));
       change(dir);

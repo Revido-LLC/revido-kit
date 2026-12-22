@@ -82,7 +82,7 @@ jobs:
         env:
           BUILT: ${{ needs.prepare.outputs.sha }}
         run: |
-          [ "$(git rev-parse HEAD)" = "$BUILT" ] || { echo '::error::The branch moved while the patch was being built. Run this workflow again.'; exit 1; }
+          [ "$(git rev-parse HEAD)" = "$BUILT" ] || { echo '::error::The branch moved while the patch was being built. Re-run all jobs, not only this one.'; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

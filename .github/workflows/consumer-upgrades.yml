@@ -61,8 +61,10 @@ jobs:
           gh auth setup-git
           # Compare the pin, not the tree: pushing again for every unrelated commit would rerun checks and drop approvals.
           pin='const p = JSON.parse(require("fs").readFileSync(0)); p.dependencies?.["@revido/kit"] ?? p.devDependencies?.["@revido/kit"]'
-          if git fetch --depth 1 origin "refs/heads/$BRANCH" 2>/dev/null && [ "$(git show FETCH_HEAD:package.json | node -p "$pin")" = "$TO" ]; then
-            echo "$BRANCH already moves to $TO." >> "$GITHUB_STEP_SUMMARY"
+          # In any state: an upgrade someone closed stays closed, and one that never got its pull request still gets it.
+          offered=$(gh pr list --repo "$REPOSITORY" --head "$BRANCH" --state all --json title --jq 'any(.[]; .title | endswith(" " + env.TO))')
+          if [ "$offered" = true ] && git fetch --depth 1 origin "refs/heads/$BRANCH" 2>/dev/null && [ "$(git show FETCH_HEAD:package.json | node -p "$pin")" = "$TO" ]; then
+            echo "The upgrade to $TO was already offered." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git push --force origin "HEAD:refs/heads/$BRANCH"

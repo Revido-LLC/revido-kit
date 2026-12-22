@@ -313,3 +313,30 @@ describe("command parsing", () => {
     expect(captured.out.join("\n")).toMatch(/--dry-run writes no files/);
   });
 });
+
+describe("in an app that has only the Kit", () => {
+  /** Every module a file loads when it runs: type-only imports disappear in the build. */
+  const loads = (file: string) => {
+    const source = readFileSync(file, "utf8");
+    return [
+      ...source.matchAll(/^(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']/gm),
+      ...source.matchAll(/\b(?:import|require)\s*\(\s*["']([^"']+)["']/g),
+    ].map((match) => match[1]!);
+  };
+
+  it("loads nothing but Node and its own files, so no command needs a package the app may lack", () => {
+    const pending = [join(import.meta.dirname, "index.ts")];
+    const seen = new Set<string>();
+    const packages: string[] = [];
+    for (let file = pending.pop(); file; file = pending.pop()) {
+      if (seen.has(file)) continue;
+      seen.add(file);
+      for (const specifier of loads(file)) {
+        if (specifier.startsWith(".")) pending.push(`${join(file, "..", specifier)}.ts`);
+        else if (!specifier.startsWith("node:")) packages.push(`${relative(import.meta.dirname, file)} loads ${specifier}`);
+      }
+    }
+    expect([...seen].map((file) => relative(import.meta.dirname, file))).toContain(join("..", "lib", "ast-patch.ts"));
+    expect(packages).toEqual([]);
+  });
+});

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, CommentVisibilityBadge, usePendingEdits, useRecordPendingEdits } from "@revido/kit";`
-- Live docs: /design/components/record-drawer
+- Live docs: https://kit.revido.co/components/record-drawer
 
 Non-modal record layout on Peek. Without identity the title shares the toolbar;
 with a breadcrumb or record ID it occupies a separate row above the content.
@@ -181,11 +181,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 

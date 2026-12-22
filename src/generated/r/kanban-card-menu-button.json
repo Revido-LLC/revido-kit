@@ -17,13 +17,13 @@
     {
       "path": "components/kanban-card-menu-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kanban-card-menu-button\nimport { KanbanCardMenuButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCardMenuButton label=\"Card actions\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-menu-button\nimport { KanbanCardMenuButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCardMenuButton label=\"Card actions\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/kanban-card-menu-button",
+    "docs": "https://kit.revido.co/components/kanban-card-menu-button",
     "import": "import { KanbanCardMenuButton } from \"@revido/kit\";"
   }
 }

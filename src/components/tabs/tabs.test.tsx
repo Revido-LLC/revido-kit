@@ -64,7 +64,7 @@ describe("TabList overflow", () => {
     const more = within(screen.getByRole("tablist")).getByRole("tab", { name: "More sections" });
     expect(more).toHaveAttribute("aria-haspopup", "menu");
     expect(more).toHaveAttribute("aria-selected", "false");
-    expect(more).toHaveClass("rounded-pill", "h-control-height-md", "focus-visible:ring-3");
+    expect(more).toHaveClass("rounded-pill", "h-control-height-md", "focus-visible:ring-2");
     expect(more.querySelector('[data-slot="tab-overflow-badge"]')).toHaveClass("bg-primary");
   });
 
@@ -349,7 +349,7 @@ describe("Tabs", () => {
       expect(list).not.toHaveClass("bg-background-sunken");
       const overview = screen.getByRole("tab", { name: "Overview" });
       expect(overview).toHaveAttribute("aria-selected", "true");
-      expect(overview).toHaveClass("text-foreground-secondary", "selected:text-foreground", "selected:font-medium", "h-control-height-md", "focus-visible:ring-3");
+      expect(overview).toHaveClass("text-foreground-secondary", "selected:text-foreground", "selected:font-medium", "h-control-height-md", "focus-visible:ring-2");
       expect(overview).not.toHaveClass("selected:bg-background-raised");
       expect(indicator()).toHaveClass("bottom-0", "h-(--size-step-0-5)!", "bg-foreground", "rounded-none", "shadow-none");
       expect(indicator()?.style.width).toBe("70px");
@@ -407,5 +407,14 @@ describe("Tabs", () => {
       expect(screen.getByRole("tab", { name: "Overview" }).className).toContain("selected:bg-background-raised");
       expect(document.querySelector('[data-slot="tab-list-frame"]')).not.toHaveAttribute("data-pill");
     });
+  });
+});
+
+describe("Tabs without panels", () => {
+  it("only points aria-controls at a panel that exists", async () => {
+    const { rerender } = render(<Tabs><TabList aria-label="Views"><Tab id="a">A</Tab><Tab id="b">B</Tab></TabList></Tabs>);
+    for (const tab of screen.getAllByRole("tab")) expect(tab).not.toHaveAttribute("aria-controls");
+    rerender(<Tabs><TabList aria-label="Views"><Tab id="a">A</Tab><Tab id="b">B</Tab></TabList><TabPanel id="a">First</TabPanel><TabPanel id="b">Second</TabPanel></Tabs>);
+    await waitFor(() => expect(screen.getByRole("tab", { name: "A" })).toHaveAttribute("aria-controls", screen.getByRole("tabpanel").id));
   });
 });

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandDialog } from "@revido/kit";`
-- Live docs: /design/components/command-dialog
+- Live docs: https://kit.revido.co/components/command-dialog
 
 The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
 Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
@@ -41,7 +41,7 @@ it opens.
 | `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Command](/design/components/command.md) for the complete composition.
+See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
 ## Examples
 
@@ -78,10 +78,10 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Dialog](/design/components/dialog.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Kbd](/design/components/kbd.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 

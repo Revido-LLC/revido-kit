@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { DescriptionList } from "@revido/kit";`
-- Live docs: /design/components/description-list
+- Live docs: https://kit.revido.co/components/description-list
 
 Read-only terms and details for a settings or summary card: a semantic `<dl>` with `<dt>` and `<dd>` pairs.
 One column when its container is narrow, two columns from the container's `md` width, so it fits a card in a
@@ -101,10 +101,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [PropertyGrid](/design/components/property-grid.md)
-- [StatGroup](/design/components/stat-group.md)
-- [Card](/design/components/card.md)
-- [Badge](/design/components/badge.md)
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md)
+- [StatGroup](https://kit.revido.co/components/stat-group.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 

@@ -23,7 +23,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/field-error",
+    "docs": "https://kit.revido.co/components/field-error",
     "import": "import { FieldError } from \"@revido/kit\";"
   }
 }

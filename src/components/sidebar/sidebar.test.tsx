@@ -94,7 +94,7 @@ describe("Sidebar", () => {
     expect(item).toHaveAttribute("aria-disabled", "true");
     expect(item).toHaveAccessibleDescription("Preview paused");
     expect(item).toHaveClass("pointer-coarse:min-h-(--size-step-11)", "aria-disabled:hover:bg-transparent", "aria-disabled:hover:text-sidebar-foreground");
-    expect(screen.getByLabelText("Pinned")).toBeInTheDocument();
+    expect(item).toHaveAccessibleName(/Pinned/);
     expect(screen.getByLabelText("Updated today")).toBeInTheDocument();
     fireEvent.click(item);
     expect(onPress).not.toHaveBeenCalled();

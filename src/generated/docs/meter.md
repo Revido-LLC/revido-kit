@@ -5,7 +5,13 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { Meter } from "@revido/kit";`
-- Live docs: /design/components/meter
+- Live docs: https://kit.revido.co/components/meter
+
+Thin single or stacked progress with named segment tooltips and an accessible
+full breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.
+Use for a known scale, or for progress toward a goal that values may pass (set `target`,
+optionally with `markers` and projected segments). Show unavailable text when scope is
+unknown, and use Spinner for indeterminate work. Invalid or overflowing values throw RangeError.
 
 ## When to use
 
@@ -153,20 +159,20 @@ Usage fragment · Supply the application values shown below.
 - `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
-- `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
+- `--foreground-quaternary` — Disabled text and decorative icons only. Fails AA on purpose: never use it for text someone must read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 
-- [ProgressPill](/design/components/progress-pill.md)
-- [Tooltip](/design/components/tooltip.md)
-- [StatCard](/design/components/stat-card.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
 
 ## Agent readiness
 

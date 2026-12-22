@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useState, type HTMLAttributes, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
@@ -77,10 +78,11 @@ export function ComboChart({
   ref,
   ...props
 }: ComboChartProps) {
+  const t = useKitMessages();
   const { locale } = useLocale();
   const format =
     valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
-  const name = ariaLabel ?? title ?? "Combo chart";
+  const name = ariaLabel ?? title ?? t("Combo chart");
 
   const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(() => new Set());
 
@@ -196,7 +198,7 @@ export function ComboChart({
             aria-label={columnLabel}
             data-slot="combo-chart-target"
             onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
-            className="relative flex h-(--size-step-40) w-full items-stretch justify-center gap-0.5 rounded-sm outline-none hover:bg-background-hover/50 focus-visible:ring-3 focus-visible:ring-ring/35"
+            className="relative flex h-(--size-step-40) w-full items-stretch justify-center gap-0.5 rounded-sm outline-none hover:bg-background-hover/50 focus-visible:ring-2 focus-visible:ring-ring"
           >
             {barSeries.map((item) => {
               const toneIndex = seriesIndexById.get(item.id) ?? 0;
@@ -278,7 +280,7 @@ export function ComboChart({
               aria-pressed={visible}
               onPress={() => toggleSeries(item.id)}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 py-0.5 text-body outline-none transition-opacity hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+                "inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 py-0.5 text-body outline-none transition-opacity hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
                 visible ? "text-foreground-secondary" : "text-foreground-tertiary opacity-45",
               )}
             >
@@ -294,7 +296,7 @@ export function ComboChart({
           data-slot="combo-chart-empty"
           className="py-8 text-center text-body text-foreground-tertiary"
         >
-          No data to display
+          {t("No data to display")}
         </p>
       ) : (
         <div className="flex gap-2 pt-5">
@@ -413,10 +415,10 @@ export function ComboChart({
         </div>
       )}
 
-      <table aria-label={`${name} data`} className="sr-only">
+      <table aria-label={t("{name} data", { name })} className="sr-only">
         <thead>
           <tr>
-            <th scope="col">Category</th>
+            <th scope="col">{t("Category")}</th>
             {series.map((item) => (
               <th key={item.id} scope="col">
                 {item.label}

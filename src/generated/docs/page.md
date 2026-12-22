@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido/kit";`
-- Live docs: /design/components/page
+- Live docs: https://kit.revido.co/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
 → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
@@ -175,10 +175,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 

@@ -1,3 +1,4 @@
+import { createKitMessageFormatter, type KitMessageFormatter, type KitMessageKey } from "../../lib/messages";
 /** Plain record data. Field names and meanings mirror the Portal RecordSummary contract without a package dependency. */
 export type RecordType = "person" | "client" | "deal" | "proposal" | "project" | "feature" | "module" | "task" | "bug" | "meeting" | "doc";
 export interface RecordRef { type: RecordType; id: string }
@@ -20,7 +21,9 @@ export type RecordResult = { status: "ok"; summary: RecordSummary } | { status: 
 export interface RecordSectionData { key: string; title: string; fields?: RecordSummary["fields"]; records?: RecordSummary[]; content?: string; status?: "ok" | "error" }
 export interface RecordDetail { sections: RecordSectionData[] }
 export type RecordDetailResult = { status: "ok"; detail: RecordDetail } | { status: "unavailable" } | { status: "error" };
-export const recordTypeLabel = (summary: RecordSummary): string => summary.typeLabel ?? ({ person: "Person", client: "Client", deal: "Deal", proposal: "Proposal", project: "Project", feature: "Feature", module: "Module", task: "Task", bug: "Bug", meeting: "Meeting", doc: "Doc" } as const)[summary.type];
-const contextLabels: Record<RecordType, string> = { person: "Role", client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Assignee", bug: "Project", meeting: "Client", doc: "Folder" };
-export const recordContextLabel = (summary: RecordSummary): string => summary.contextLabel ?? (summary.typeLabel === "Contact" ? "Client" : contextLabels[summary.type]);
+export const recordTypeNames = { person: "Person", client: "Client", deal: "Deal", proposal: "Proposal", project: "Project", feature: "Feature", module: "Module", task: "Task", bug: "Bug", meeting: "Meeting", doc: "Doc" } as const satisfies Record<RecordType, KitMessageKey>;
+const contextNames = { person: "Role", client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Assignee", bug: "Project", meeting: "Client", doc: "Folder" } as const satisfies Record<RecordType, KitMessageKey>;
+/** Readable record type. Pass `useKitMessages()` to translate the Kit's own names; `summary.typeLabel` always wins. */
+export const recordTypeLabel = (summary: RecordSummary, t: KitMessageFormatter = createKitMessageFormatter()): string => summary.typeLabel ?? t(recordTypeNames[summary.type]);
+export const recordContextLabel = (summary: RecordSummary, t: KitMessageFormatter = createKitMessageFormatter()): string => summary.contextLabel ?? t(summary.typeLabel === "Contact" ? "Client" : contextNames[summary.type]);
 export const recordKey = (record: RecordRef) => `${record.type}:${record.id}`;

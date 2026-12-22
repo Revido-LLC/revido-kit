@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { Message, MessageMark, MessageCopyButton, MessageEditButton, MessageGroup } from "@revido/kit";`
-- Live docs: /design/components/message
+- Live docs: https://kit.revido.co/components/message
 
 One turn in a conversation. Use for assistant replies and raised user cards;
 use TypingIndicator before the assistant has begun a reply.
@@ -175,12 +175,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Conversation](/design/components/conversation.md)
-- [AttachmentCard](/design/components/attachment-card.md)
-- [Prose](/design/components/prose.md)
-- [TypingIndicator](/design/components/typing-indicator.md)
-- [WorkSteps](/design/components/work-steps.md)
-- [Avatar](/design/components/avatar.md)
+- [Conversation](https://kit.revido.co/components/conversation.md)
+- [AttachmentCard](https://kit.revido.co/components/attachment-card.md)
+- [Prose](https://kit.revido.co/components/prose.md)
+- [TypingIndicator](https://kit.revido.co/components/typing-indicator.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
 
 ## Agent readiness
 

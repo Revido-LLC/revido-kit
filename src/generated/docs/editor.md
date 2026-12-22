@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido/kit/editor";`
-- Live docs: /design/components/editor
+- Live docs: https://kit.revido.co/components/editor
 
 Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
 Localize toolbar, menu, media and announcement copy through `KitProvider messages`
@@ -461,13 +461,13 @@ import { EditorReadOnly } from "@revido/kit/editor";
 
 ## Related
 
-- [Popover](/design/components/popover.md)
-- [Toolbar](/design/components/toolbar.md)
-- [TextField](/design/components/text-field.md)
-- [Menu](/design/components/menu.md)
-- [Avatar](/design/components/avatar.md)
-- [Badge](/design/components/badge.md)
-- [Switch](/design/components/switch.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Switch](https://kit.revido.co/components/switch.md)
 
 ## Agent readiness
 

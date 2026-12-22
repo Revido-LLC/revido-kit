@@ -17,13 +17,13 @@
     {
       "path": "components/callout.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/callout\nimport { Callout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" title=\"Requirements missing\">Complete the handoff to continue.</Callout>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/callout\nimport { Callout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" title=\"Requirements missing\">Complete the handoff to continue.</Callout>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
-    "docs": "/design/components/callout",
+    "docs": "https://kit.revido.co/components/callout",
     "import": "import { Callout } from \"@revido/kit\";"
   }
 }

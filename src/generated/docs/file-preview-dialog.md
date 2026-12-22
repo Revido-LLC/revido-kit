@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Overlays
 - Import: `import { FilePreviewDialog } from "@revido/kit";`
-- Live docs: /design/components/file-preview-dialog
+- Live docs: https://kit.revido.co/components/file-preview-dialog
 
 Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,
 loading/error states, unsupported-type fallback, and a download footer action.
@@ -104,11 +104,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [FilePreview](/design/components/file-preview.md)
-- [Dialog](/design/components/dialog.md)
-- [EmptyState](/design/components/empty-state.md)
-- [Notice](/design/components/notice.md)
-- [Badge](/design/components/badge.md)
+- [FilePreview](https://kit.revido.co/components/file-preview.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
+- [Notice](https://kit.revido.co/components/notice.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 

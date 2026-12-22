@@ -39,8 +39,8 @@ export function CursorPagination({ hasPrevious, hasNext, onPrevious, onNext, isP
     <nav aria-label={t("Pagination")} className="flex items-center justify-between gap-2 text-xs tabular-nums">
       <span className="min-w-0 truncate text-foreground-tertiary" title={typeof summary === "string" ? summary : undefined}>{summary}</span>
       <div className="flex shrink-0 items-center gap-1">
-        <Button variant="ghost" size="icon-sm" aria-label={previousLabel} disabled={isPending || !hasPrevious} onPress={onPrevious}><ChevronLeft aria-hidden /></Button>
-        <Button variant="ghost" size="icon-sm" aria-label={nextLabel} disabled={isPending || !hasNext} onPress={onNext}><ChevronRight aria-hidden /></Button>
+        <Button variant="ghost" size="icon-sm" aria-label={previousLabel} disabled={isPending || !hasPrevious} onPress={onPrevious}><ChevronLeft aria-hidden className="rtl:rotate-180" /></Button>
+        <Button variant="ghost" size="icon-sm" aria-label={nextLabel} disabled={isPending || !hasNext} onPress={onNext}><ChevronRight aria-hidden className="rtl:rotate-180" /></Button>
       </div>
     </nav>
   </div>;

@@ -60,13 +60,13 @@ const iconButtonClassName = cn(
   "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-pill text-foreground-tertiary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+  "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 const captionClassName = cn(
   "inline-flex h-control-compact cursor-pointer items-center gap-1.5 rounded-pill px-2 text-body font-semibold text-foreground outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
-  "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+  "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
   "aria-expanded:bg-background-hover",
 );
 
@@ -130,7 +130,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
       <div className="flex min-w-0 items-center gap-1">
         {view === "month" ? (
           <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>
-            <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
+            <ChevronLeft aria-hidden className="size-(--size-step-4) rtl:rotate-180" strokeWidth={1.5} />
           </AriaButton>
         ) : null}
         {view === "day" ? (
@@ -157,10 +157,10 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
         {view === "day" ? (
           <>
             <AriaButton slot="previous" className={iconButtonClassName}>
-              <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
+              <ChevronLeft aria-hidden className="size-(--size-step-4) rtl:rotate-180" strokeWidth={1.5} />
             </AriaButton>
             <AriaButton slot="next" className={iconButtonClassName}>
-              <ChevronRight aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
+              <ChevronRight aria-hidden className="size-(--size-step-4) rtl:rotate-180" strokeWidth={1.5} />
             </AriaButton>
           </>
         ) : (
@@ -171,7 +171,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
               onPress={() => move(-1)}
               className={iconButtonClassName}
             >
-              <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
+              <ChevronLeft aria-hidden className="size-(--size-step-4) rtl:rotate-180" strokeWidth={1.5} />
             </AriaButton>
             <AriaButton
               slot={null}
@@ -179,7 +179,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
               onPress={() => move(1)}
               className={iconButtonClassName}
             >
-              <ChevronRight aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
+              <ChevronRight aria-hidden className="size-(--size-step-4) rtl:rotate-180" strokeWidth={1.5} />
             </AriaButton>
           </>
         )}
@@ -200,7 +200,7 @@ function pickerItemClassName(isSelected: boolean, isCurrent: boolean) {
   return cn(
     "relative inline-flex h-(--size-step-9) cursor-pointer items-center justify-center rounded-pill text-body outline-none",
     "transition-colors duration-(--duration-fast) ease-standard",
-    "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+    "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
     isSelected
       ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover"
       : "text-foreground hover:bg-background-hover pressed:bg-background-active",
@@ -240,7 +240,7 @@ function MonthPicker({ onDone }: { onDone: () => void }) {
               }}
               className={pickerItemClassName(item.id === value, isSameMonth(item.date, now))}
             >
-              {/* en-GB abbreviates September as "Sept"; keep every month at three letters. */}
+              {/* copy-exception: en-GB abbreviates September as "Sept"; keep every month at three letters. */}
               <span className="capitalize">{item.formatted === "Sept" ? "Sep" : item.formatted}</span>
             </AriaButton>
           ))}
@@ -341,7 +341,7 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
       "after:absolute after:bottom-1 after:size-(--size-step-1) after:rounded-pill after:bg-current after:content-['']",
     muted && "text-foreground-quaternary",
     isUnavailable && "line-through",
-    isFocusVisible && "z-raised ring-3 ring-ring/35",
+    isFocusVisible && "z-raised ring-2 ring-ring",
   );
 }
 
@@ -361,7 +361,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
       <CalendarGrid offset={{ months: offset }} weekdayStyle="short" className="border-collapse [&_td]:p-0 [&_td]:py-0.5">
         <CalendarGridHeader>
           {(day) => (
-            <CalendarHeaderCell className="size-(--size-step-9) pb-2 text-2xs font-medium text-foreground-quaternary">
+            <CalendarHeaderCell className="size-(--size-step-9) pb-2 text-2xs font-medium text-foreground-tertiary">
               {day}
             </CalendarHeaderCell>
           )}
@@ -383,7 +383,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
 const footerButtonClassName = cn(
   "inline-flex h-control-compact cursor-pointer items-center rounded-pill px-2.5 text-xs font-medium text-foreground-secondary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
-  "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+  "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
   "disabled:cursor-not-allowed disabled:opacity-50",
 );
 
@@ -484,7 +484,7 @@ function Presets({ presets }: { presets: RangePreset[] }) {
             }}
             className={cn(
               "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-start text-body outline-none",
-              "transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35",
+              "transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-2 focus-visible:ring-ring",
               "disabled:cursor-not-allowed disabled:opacity-50",
               active
                 ? "bg-background-selected font-medium text-foreground"

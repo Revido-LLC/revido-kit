@@ -16,13 +16,13 @@
     {
       "path": "components/attachment-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/attachment-card\nimport { AttachmentCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentCard item={{ id: \"report\", name: \"quarterly-financial-report.pdf\", type: \"application/pdf\", size: 12288, href: \"/report.pdf\" }} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-card\nimport { AttachmentCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentCard item={{ id: \"report\", name: \"quarterly-financial-report.pdf\", type: \"application/pdf\", size: 12288, href: \"/report.pdf\" }} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/attachment-card",
+    "docs": "https://kit.revido.co/components/attachment-card",
     "import": "import { AttachmentCard } from \"@revido/kit\";"
   }
 }

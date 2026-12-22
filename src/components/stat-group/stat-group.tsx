@@ -78,9 +78,9 @@ function StatTileSurface({ label, value, unit, isOpen, onToggle, layout }: StatG
       "before:pointer-events-none before:absolute before:inset-x-2 before:bottom-0 before:h-px before:bg-border-subtle",
       layout,
       interactiveMotion,
-      "hover:bg-background-hover active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", isOpen && "bg-background-selected hover:bg-background-selected")}>
-    <dt className="order-last min-w-0 text-balance text-2xs leading-4 text-foreground-tertiary">{label}</dt>
-    <dd className="min-w-0 whitespace-nowrap text-sm leading-5 font-medium tabular-nums text-foreground">{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-2xs font-normal text-foreground-tertiary">{unit}</span></> : null}</dd>
+      "hover:bg-background-hover active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring", isOpen && "bg-background-selected hover:bg-background-selected")}>
+    <span data-slot="stat-group-label" className="order-last min-w-0 text-balance text-2xs leading-4 text-foreground-tertiary">{label}</span>
+    <span data-slot="stat-group-value" className="min-w-0 whitespace-nowrap text-sm leading-5 font-medium tabular-nums text-foreground">{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-2xs font-normal text-foreground-tertiary">{unit}</span></> : null}</span>
   </div>;
 }
 
@@ -103,13 +103,13 @@ function StatTile({ label, value, unit, hint, valueText, layout }: StatGroupItem
  * use PropertyGrid for prose properties.
  */
 export function StatGroup({ items, layout = "tiles", className, ref, ...props }: StatGroupProps) {
-  if (layout === "rows") return <dl {...props} ref={ref} role="group" data-slot="stat-group" data-layout="rows" className={cn("grid min-w-0 gap-y-0.5", className)}>
+  if (layout === "rows") return <dl {...props} ref={ref} data-slot="stat-group" data-layout="rows" className={cn("grid min-w-0 gap-y-0.5", className)}>
     {items.map(({ label, value, unit }) => <div key={label} data-slot="stat-group-item" data-empty={value == null || undefined} className="grid min-h-control-height-sm min-w-0 items-center gap-2" style={{ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" }}>
       <dt title={label} className="min-w-0 truncate text-xs leading-4 text-foreground-tertiary">{label}</dt>
       <dd className={cn("min-w-0 truncate text-xs leading-4 font-normal tabular-nums", value == null ? "text-foreground-tertiary" : "text-foreground-secondary", railValueInset, railValueSlot, "has-[>[data-slot=button]:not([data-size^=icon])]:ps-0")}>{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-foreground-tertiary">{unit}</span></> : null}</dd>
     </div>)}
   </dl>;
-  return <dl {...props} ref={ref} role="group" data-slot="stat-group" data-layout="tiles" className={cn("@container/stat-group flex min-w-0 flex-wrap rounded-card border border-border-subtle bg-background-canvas p-1", className)}>
+  return <div {...props as HTMLAttributes<HTMLDivElement>} ref={ref as Ref<HTMLDivElement>} role="group" data-slot="stat-group" data-layout="tiles" className={cn("@container/stat-group flex min-w-0 flex-wrap rounded-card border border-border-subtle bg-background-canvas p-1", className)}>
     {items.map((item, index) => <StatTile key={item.label} {...item} layout={tileLayout(index, items.length)} />)}
-  </dl>;
+  </div>;
 }

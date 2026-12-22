@@ -45,7 +45,8 @@ describe("frozen semantic baseline", () => {
   const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary)$/;
   // Deliberate interactive-state token changes in both modes (Hendriks audit):
   // border-strong separated from input, and hover/active/selected steps widened.
-  const INTERACTIVE_STATE_CHANGES = /^(background-hover|background-active|background-selected|accent|border-strong|sidebar-accent)$/;
+  // primary-hover now moves away from its label colour, so the label keeps AA for any brand.
+  const INTERACTIVE_STATE_CHANGES = /^(primary-hover|background-hover|background-active|background-selected|accent|border-strong|sidebar-accent)$/;
 
   it("preserves every resolved value except the deliberate dark-mode and interactive-state changes", () => {
     const before = semanticValues(baseline);
@@ -63,13 +64,21 @@ describe("frozen semantic baseline", () => {
     expect(changed).toEqual([]);
   });
 
+  // Danger text moved one scale step lighter: at the original step it fell below AA on its own
+  // soft hover fill inside popovers and dialogs. The other roles stay within a tuning nudge.
+  const TOLERANCE = {
+    destructive: { chroma: 0.045, lightness: 0.085 },
+    success: { chroma: 0.035, lightness: 0.04 },
+    warning: { chroma: 0.035, lightness: 0.04 },
+    info: { chroma: 0.035, lightness: 0.04 },
+  } as const;
   for (const role of ["destructive", "success", "warning", "info"] as const) {
     it(`${role} dark color stays near its original saturation and lightness`, () => {
       const old = lch(semanticValues(baseline).get(role)!.dark);
       const current = semanticValues(JSON.parse(renderTokensJson(revidoTheme, clampColors))).get(role)!;
       const next = lch(current.dark);
-      expect(Math.abs(next.c - old.c), `${role} chroma: ${old.c} → ${next.c}`).toBeLessThanOrEqual(0.035);
-      expect(Math.abs(next.l - old.l), `${role} lightness: ${old.l} → ${next.l}`).toBeLessThanOrEqual(0.04);
+      expect(Math.abs(next.c - old.c), `${role} chroma: ${old.c} → ${next.c}`).toBeLessThanOrEqual(TOLERANCE[role].chroma);
+      expect(Math.abs(next.l - old.l), `${role} lightness: ${old.l} → ${next.l}`).toBeLessThanOrEqual(TOLERANCE[role].lightness);
     });
   }
 });

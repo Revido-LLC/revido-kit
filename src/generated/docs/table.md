@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "@revido/kit";`
-- Live docs: /design/components/table
+- Live docs: https://kit.revido.co/components/table
 
 Plain semantic table using the same header and row surfaces as DataTable.
 
@@ -60,8 +60,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DataTable](/design/components/data-table.md)
-- [DataGrid](/design/components/data-grid.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [DataGrid](https://kit.revido.co/components/data-grid.md)
 
 ## Agent readiness
 

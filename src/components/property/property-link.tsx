@@ -49,7 +49,7 @@ export function PropertyLink({ label, value, onChange, onBlur, placeholder: plac
   const [open, setOpen] = useState(false);
   const display = value.trim().replace(/^https?:\/\//i, "").replace(/\/$/, "");
   return <span data-slot="property-link" data-empty={!display || undefined} className="min-w-0">
-    <Button ref={triggerRef} id={controlId} data-empty={!display || undefined} variant={variant === "ghost" ? "ghost" : "outline"} size={controlSize === "compact" ? "sm" : controlSize} aria-label={t("Edit {label}", { label })} title={value || emptyLabel} aria-haspopup="dialog" aria-expanded={open} disabled={isDisabled} onPress={() => setOpen(true)} className={cn(controlVariants({ size: controlSize, variant }), "max-w-full min-w-0 justify-start leading-4 font-normal", inRail && variant === "ghost" && railValueControl, !display && "text-foreground-quaternary")}>
+    <Button ref={triggerRef} id={controlId} data-empty={!display || undefined} variant={variant === "ghost" ? "ghost" : "outline"} size={controlSize === "compact" ? "sm" : controlSize} aria-label={t("Edit {label}", { label })} title={value || emptyLabel} aria-haspopup="dialog" aria-expanded={open} disabled={isDisabled} onPress={() => setOpen(true)} className={cn(controlVariants({ size: controlSize, variant }), "max-w-full min-w-0 justify-start leading-4 font-normal", inRail && variant === "ghost" && railValueControl, !display && "text-foreground-tertiary")}>
       <span className="truncate">{display || emptyLabel}</span>
     </Button>
     <Popover triggerRef={triggerRef} isOpen={open} onOpenChange={setOpen} aria-label={t("Edit {label}", { label })} placement="bottom start" size="xs" className="p-2">

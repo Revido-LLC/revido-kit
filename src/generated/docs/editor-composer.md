@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { EditorComposer } from "@revido/kit/editor";`
-- Live docs: /design/components/editor-composer
+- Live docs: https://kit.revido.co/components/editor-composer
 
 Roomy conversation input with persisted resize, attachments and toolbar slots. Use for messages and comments; use Editor for document editing.
 
@@ -66,7 +66,7 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `resizeLabel` | `string` | `"Resize composer"` | Resize handle name. Pass a translation for non-English UIs. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
 | `sendAction` | `{ onPress: () => void; isDisabled?: boolean; loading?: boolean; label?: string; describedBy?: string; }` |  | Send action. The button also calls `onSubmit` when this is omitted. |
-| `sendLabel` | `string` | `"Send"` | Accessible send name. Pass a translation for non-English UIs. |
+| `sendLabel` | `string` | `"Send comment"` | Accessible send name. Pass a translation for non-English UIs. |
 | `size` | `"default" \| "compact"` | `"default"` | Compact uses smaller padding and a 28px send button. |
 | `slashCommands` | `boolean` | `true` | Keep the built-in formatting / menu in editors that use it. |
 | `sources` | `ReferenceSource<unknown>[]` |  | Extends EditorProvider sources, overriding an existing source with the same id. |
@@ -141,13 +141,13 @@ export default function ProjectComment() {
 
 ## Related
 
-- [Popover](/design/components/popover.md)
-- [Toolbar](/design/components/toolbar.md)
-- [TextField](/design/components/text-field.md)
-- [Menu](/design/components/menu.md)
-- [Avatar](/design/components/avatar.md)
-- [Badge](/design/components/badge.md)
-- [Switch](/design/components/switch.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Switch](https://kit.revido.co/components/switch.md)
 
 ## Agent readiness
 
@@ -336,7 +336,7 @@ export default function ProjectComment() {
     "sendLabel": {
       "type": "string",
       "description": "Accessible send name. Pass a translation for non-English UIs.",
-      "default": "Send"
+      "default": "Send comment"
     },
     "dropLabel": {
       "type": "string",

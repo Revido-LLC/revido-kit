@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Popover, PopoverTrigger } from "@revido/kit";`
-- Live docs: /design/components/popover
+- Live docs: https://kit.revido.co/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
 small forms, previews. Interactive contents are wrapped in a dialog, so focus
@@ -115,9 +115,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Tooltip](/design/components/tooltip.md)
-- [Dialog](/design/components/dialog.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

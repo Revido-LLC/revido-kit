@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Navigation
 - Import: `import { SortMenu } from "@revido/kit";`
-- Live docs: /design/components/sort-menu
+- Live docs: https://kit.revido.co/components/sort-menu
 
 Order a list: pick a field and a direction. The button stays a quiet
 **Sort** while the default order applies; once changed it turns cobalt and
@@ -84,9 +84,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [FilterBar](/design/components/filter-bar.md)
-- [DisplayOptions](/design/components/display-options.md)
-- [Toolbar](/design/components/toolbar.md)
+- [FilterBar](https://kit.revido.co/components/filter-bar.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
 
 ## Agent readiness
 

@@ -149,7 +149,7 @@ describe("Command", () => {
     expect(screen.getByRole("option", { name: "Clients" })).toBeInTheDocument();
   });
 
-  it("lets the app own filtering with shouldFilter={false} and shows CommandLoading as a progressbar", () => {
+  it("lets the app own filtering with shouldFilter={false} and shows CommandLoading as plain text in the listbox", () => {
     render(
       <Command label="Commands" shouldFilter={false}>
         <CommandInput />
@@ -158,7 +158,8 @@ describe("Command", () => {
         </CommandList>
       </Command>,
     );
-    expect(screen.getByRole("progressbar", { name: "Loading…" })).toHaveTextContent("Searching…");
+    expect(screen.getByRole("listbox").querySelector('[data-slot="command-loading"]')).toHaveTextContent("Searching…");
+    expect(screen.queryByRole("progressbar")).toBeNull();
   });
 
   it("names the search through the label for assistive tech", () => {
@@ -263,5 +264,16 @@ describe("CommandDialog", () => {
     const list = document.querySelector('[data-slot="command-list"]')!;
     expect(list).toHaveAttribute("data-size", "lg");
     expect(list.className).toContain("max-h-[60vh]");
+  });
+});
+
+describe("Command listbox structure", () => {
+  it("puts only options and groups in the listbox, with or without a search", () => {
+    render(<Command label="Actions"><CommandInput /><CommandList><CommandGroup heading="One"><CommandItem>Open</CommandItem></CommandGroup><CommandSeparator /><CommandGroup heading="Two"><CommandItem>Close</CommandItem></CommandGroup></CommandList></Command>);
+    const listbox = screen.getByRole("listbox");
+    expect(listbox.querySelectorAll('[role="separator"], [role="progressbar"]')).toHaveLength(0);
+    expect(listbox.querySelector("[cmdk-separator]")).toHaveAttribute("aria-hidden", "true");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "open" } });
+    expect(listbox.querySelector("[cmdk-separator]")).toBeNull();
   });
 });

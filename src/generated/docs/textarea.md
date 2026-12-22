@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { Textarea } from "@revido/kit";`
-- Live docs: /design/components/textarea
+- Live docs: https://kit.revido.co/components/textarea
 
 Multi-line text input: a native `<textarea>` (every textarea prop and
 `ref`) styled like Input, with four rows by default and growing with its content
@@ -64,14 +64,14 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
-- [Input](/design/components/input.md)
-- [TextField](/design/components/text-field.md)
+- [Input](https://kit.revido.co/components/input.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
 
 ## Agent readiness
 

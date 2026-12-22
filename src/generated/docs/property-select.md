@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { PropertySelect } from "@revido/kit";`
-- Live docs: /design/components/property-select
+- Live docs: https://kit.revido.co/components/property-select
 
 Bordered, optically centred 28px property chip for a record's status, priority or assignee.
 Opens a selectable list, searchable past seven options. Use field layout in
@@ -763,18 +763,18 @@ export default function CompactControls() {
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [PropertyField](/design/components/property-field.md)
-- [PropertyGrid](/design/components/property-grid.md)
-- [Avatar](/design/components/avatar.md)
-- [Select](/design/components/select.md)
-- [RecordDrawer](/design/components/record-drawer.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
 
 ## Agent readiness
 

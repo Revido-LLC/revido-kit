@@ -17,13 +17,13 @@
     {
       "path": "components/dialog-description.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/dialog-description\nimport { DialogDescription, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-description\nimport { DialogDescription, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/dialog-description",
+    "docs": "https://kit.revido.co/components/dialog-description",
     "import": "import { DialogDescription } from \"@revido/kit\";"
   }
 }

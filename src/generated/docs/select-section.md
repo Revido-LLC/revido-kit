@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { SelectSection } from "@revido/kit";`
-- Live docs: /design/components/select-section
+- Live docs: https://kit.revido.co/components/select-section
 
 A titled group of SelectItems.
 
@@ -33,7 +33,7 @@ A titled group of SelectItems.
 | `id` | `Key` |  | Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key. |
 | `title` | `ReactNode` |  | Small heading above the group. |
 
-See [Select](/design/components/select.md) for the complete composition.
+See [Select](https://kit.revido.co/components/select.md) for the complete composition.
 
 ## Examples
 
@@ -62,10 +62,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [ComboBox](/design/components/combo-box.md)
-- [RadioGroup](/design/components/radio-group.md)
-- [Menu](/design/components/menu.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

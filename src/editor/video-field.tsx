@@ -54,7 +54,7 @@ export function VideoField({
         autoFocus
         isInvalid={invalid}
         errorMessage={t("Use a YouTube, Vimeo, or Loom URL.")}
-        placeholder="https://…"
+        placeholder={t("https://…")}
       />
       <div className="flex justify-end gap-1">
         <Button variant="ghost" size="xs" onPress={onClose}>

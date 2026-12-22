@@ -16,13 +16,13 @@
     {
       "path": "components/icon-tile.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/icon-tile\nimport { IconTile } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <IconTile as={Inbox} tone=\"primary\" />\n    <IconTile as={Check} tone=\"success\" shape=\"circle\" variant=\"solid\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/icon-tile\nimport { IconTile } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <IconTile as={Inbox} tone=\"primary\" />\n    <IconTile as={Check} tone=\"success\" shape=\"circle\" variant=\"solid\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/icon-tile",
+    "docs": "https://kit.revido.co/components/icon-tile",
     "import": "import { IconTile } from \"@revido/kit\";"
   }
 }

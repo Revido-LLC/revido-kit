@@ -140,7 +140,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
         <TagList items={selected} className="flex flex-wrap gap-1">
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
-            className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35", locked && "opacity-60")}>
+            className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-2 focus-visible:ring-ring", locked && "opacity-60")}>
             <span>{item.label}</span>
             {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton> : null}
           </Tag>}
@@ -175,12 +175,12 @@ function LoadFailure({ message, isDisabled, onRetry }: { message: string; isDisa
   const t = useKitMessages();
   return <div role="alert" className="flex items-center gap-2 text-xs text-destructive">{message}
     <AriaButton slot={null} isDisabled={isDisabled} onPress={onRetry}
-      className="rounded-pill px-1.5 underline outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50">{t("Retry")}</AriaButton>
+      className="rounded-pill px-1.5 underline outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">{t("Retry")}</AriaButton>
   </div>;
 }
 
 function CreateAction({ query, label, isDisabled, onCreate }: { query: string; label: string; isDisabled: boolean; onCreate: (query: string) => void }) {
   const state = useContext(ComboBoxStateContext);
   return <AriaButton slot={null} isDisabled={isDisabled} onPress={() => { state?.close(); onCreate(query); }}
-    className="w-full border-t border-border-subtle p-2 text-start text-body text-primary-text outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50">{label} “{query}”</AriaButton>;
+    className="w-full border-t border-border-subtle p-2 text-start text-body text-primary-text outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">{label} “{query}”</AriaButton>;
 }

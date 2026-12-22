@@ -17,13 +17,13 @@
     {
       "path": "components/kanban-empty-state.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kanban-empty-state\nimport { KanbanEmptyState, KanbanColumn } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanColumn name=\"Doing\" count={0} statusIcon=\"in-progress\" setNodeRef={setNodeRef} isOver={isOver}>\n      <KanbanEmptyState isOver={isOver} message=\"No items\" onAction={addItem} actionLabel=\"Add item\" />\n    </KanbanColumn>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-empty-state\nimport { KanbanEmptyState, KanbanColumn } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanColumn name=\"Doing\" count={0} statusIcon=\"in-progress\" setNodeRef={setNodeRef} isOver={isOver}>\n      <KanbanEmptyState isOver={isOver} message=\"No items\" onAction={addItem} actionLabel=\"Add item\" />\n    </KanbanColumn>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/kanban-empty-state",
+    "docs": "https://kit.revido.co/components/kanban-empty-state",
     "import": "import { KanbanEmptyState } from \"@revido/kit\";"
   }
 }

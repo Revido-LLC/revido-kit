@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SegmentedControl } from "@revido/kit";`
-- Live docs: /design/components/segmented-control
+- Live docs: https://kit.revido.co/components/segmented-control
 
 An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
 or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
@@ -116,9 +116,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tabs](/design/components/tabs.md)
-- [Switch](/design/components/switch.md)
-- [Select](/design/components/select.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
+- [Switch](https://kit.revido.co/components/switch.md)
+- [Select](https://kit.revido.co/components/select.md)
 
 ## Agent readiness
 

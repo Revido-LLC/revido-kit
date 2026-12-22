@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Feedback
 - Import: `import { ProgressRing } from "@revido/kit";`
-- Live docs: /design/components/progress-ring
+- Live docs: https://kit.revido.co/components/progress-ring
 
 Circular or half-circle gauge for KPI ratios, usage quotas, and goal completion.
 Use Meter for multi-segment or target-tick scales, ProgressPill for table cells,
@@ -69,7 +69,7 @@ Usage fragment · Supply the application values shown below.
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
@@ -77,10 +77,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Meter](/design/components/meter.md)
-- [ProgressPill](/design/components/progress-pill.md)
-- [Spinner](/design/components/spinner.md)
-- [StatCard](/design/components/stat-card.md)
+- [Meter](https://kit.revido.co/components/meter.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
+- [Spinner](https://kit.revido.co/components/spinner.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
 
 ## Agent readiness
 

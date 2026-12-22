@@ -63,7 +63,7 @@ export function RadioCard({ ref, title, description, leading, trailing, classNam
                         pressed ? "border-border-strong bg-background-active" : hovered ? "border-border-strong bg-background-hover" : undefined,
                       ),
                 ),
-            state.isFocusVisible && (state.isInvalid && !state.isSelected ? "ring-3 ring-destructive/25" : "ring-3 ring-ring/35"),
+            state.isFocusVisible && (state.isInvalid && !state.isSelected ? "ring-2 ring-destructive" : "ring-2 ring-ring"),
             state.isDisabled && "cursor-not-allowed opacity-50",
             className,
           );

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido/kit";`
-- Live docs: /design/components/filter-bar
+- Live docs: https://kit.revido.co/components/filter-bar
 
 Linear-style filtering for lists and boards: **Filter** opens a searchable
 list of fields → pick values (with counts; several = "is any of"); typing
@@ -128,10 +128,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [SortMenu](/design/components/sort-menu.md)
-- [DisplayOptions](/design/components/display-options.md)
-- [Toolbar](/design/components/toolbar.md)
-- [Command](/design/components/command.md)
+- [SortMenu](https://kit.revido.co/components/sort-menu.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [Command](https://kit.revido.co/components/command.md)
 
 ## Agent readiness
 

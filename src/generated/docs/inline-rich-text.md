@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { InlineRichText } from "@revido/kit";`
-- Live docs: /design/components/inline-rich-text
+- Live docs: https://kit.revido.co/components/inline-rich-text
 
 One short model- or user-written value with links and bold. Use in table cells,
 fields and rows; multi-paragraph content belongs in Prose, and known URLs use Link.
@@ -93,9 +93,9 @@ const columns = helper.columns([
 
 ## Related
 
-- [Link](/design/components/link.md)
-- [Prose](/design/components/prose.md)
-- [DataTable](/design/components/data-table.md)
+- [Link](https://kit.revido.co/components/link.md)
+- [Prose](https://kit.revido.co/components/prose.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
 
 ## Agent readiness
 

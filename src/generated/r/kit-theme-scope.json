@@ -22,7 +22,7 @@
   "meta": {
     "category": "layout",
     "status": "beta",
-    "docs": "/design/components/kit-theme-scope",
+    "docs": "https://kit.revido.co/components/kit-theme-scope",
     "import": "import { KitThemeScope } from \"@revido/kit\";"
   }
 }

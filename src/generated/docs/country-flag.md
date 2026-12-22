@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { CountryFlag } from "@revido/kit";`
-- Live docs: /design/components/country-flag
+- Live docs: https://kit.revido.co/components/country-flag
 
 A small SVG country flag. Use it beside a country name (pickers, address and phone fields, tables).
 It is SVG on purpose: emoji flags render as two letters on Windows. The flag is decorative
@@ -64,9 +64,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [CountrySelect](/design/components/country-select.md)
-- [AddressFields](/design/components/address-fields.md)
-- [PhoneField](/design/components/phone-field.md)
+- [CountrySelect](https://kit.revido.co/components/country-select.md)
+- [AddressFields](https://kit.revido.co/components/address-fields.md)
+- [PhoneField](https://kit.revido.co/components/phone-field.md)
 
 ## Agent readiness
 

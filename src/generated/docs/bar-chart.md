@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { BarChart } from "@revido/kit";`
-- Live docs: /design/components/bar-chart
+- Live docs: https://kit.revido.co/components/bar-chart
 
 A single-series comparison with thin cobalt bars, a zero baseline, keyboard
 tooltips and a screen-reader data table. Use for distributions or sequences;
@@ -95,15 +95,15 @@ Usage fragment · Supply the application values shown below.
 - `--chart-1` — Chart series 1 (sequential cobalt). (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 
 ## Related
 
-- [GroupedBarChart](/design/components/grouped-bar-chart.md)
-- [StatCard](/design/components/stat-card.md)
-- [Tooltip](/design/components/tooltip.md)
-- [EmptyState](/design/components/empty-state.md)
+- [GroupedBarChart](https://kit.revido.co/components/grouped-bar-chart.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
 
 ## Agent readiness
 

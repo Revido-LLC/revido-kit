@@ -16,13 +16,13 @@
     {
       "path": "components/inline-status.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/inline-status\nimport { InlineStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineStatus tone=\"success\">Measurements complete</InlineStatus>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/inline-status\nimport { InlineStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineStatus tone=\"success\">Measurements complete</InlineStatus>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/inline-status",
+    "docs": "https://kit.revido.co/components/inline-status",
     "import": "import { InlineStatus } from \"@revido/kit\";"
   }
 }

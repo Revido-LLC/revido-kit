@@ -7,7 +7,7 @@ renders nothing — for record pages whose body shows its own record heading
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageTitle } from "@revido/kit";`
-- Live docs: /design/components/page-title
+- Live docs: https://kit.revido.co/components/page-title
 
 Names the page in the `PageBar` (title, count, accessory, ancestors) and
 renders nothing — for record pages whose body shows its own record heading
@@ -35,7 +35,7 @@ renders nothing — for record pages whose body shows its own record heading
 | `ancestors` | `{ label: string; href?: string; }[]` |  | Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). |
 | `count` | `number` |  | Numeric total shown by page title; provide it when users need the size of the associated set. |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
@@ -57,10 +57,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 

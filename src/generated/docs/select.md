@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { Select, SelectItem, SelectSection } from "@revido/kit";`
-- Live docs: /design/components/select
+- Live docs: https://kit.revido.co/components/select
 
 Pick one option from a list in a popover. Trigger is 32px (28 compact),
 6px radius, raised surface; options are 28px rows with a check mark,
@@ -134,10 +134,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [ComboBox](/design/components/combo-box.md)
-- [RadioGroup](/design/components/radio-group.md)
-- [Menu](/design/components/menu.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

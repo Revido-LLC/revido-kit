@@ -6,7 +6,7 @@ plus **Clear filters**.
 - Status: **stable**
 - Category: Navigation
 - Import: `import { FilterChips } from "@revido/kit";`
-- Live docs: /design/components/filter-chips
+- Live docs: https://kit.revido.co/components/filter-chips
 
 The active filters as editable chips — field · operator · values · remove —
 plus **Clear filters**. Renders nothing when no filter applies.
@@ -36,7 +36,7 @@ plus **Clear filters**. Renders nothing when no filter applies.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 
-See [FilterBar](/design/components/filter-bar.md) for the complete composition.
+See [FilterBar](https://kit.revido.co/components/filter-bar.md) for the complete composition.
 
 ## Examples
 
@@ -67,10 +67,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [SortMenu](/design/components/sort-menu.md)
-- [DisplayOptions](/design/components/display-options.md)
-- [Toolbar](/design/components/toolbar.md)
-- [Command](/design/components/command.md)
+- [SortMenu](https://kit.revido.co/components/sort-menu.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [Command](https://kit.revido.co/components/command.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { StatusIcon, StatusLabel } from "@revido/kit";`
-- Live docs: /design/components/status-icon
+- Live docs: https://kit.revido.co/components/status-icon
 
 Linear-style status glyph, drawn per status **category**: backlog (dashed
 ring), todo (ring), in progress (half), in review (three quarters), done
@@ -93,11 +93,11 @@ Usage fragment · Supply the application values shown below.
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 

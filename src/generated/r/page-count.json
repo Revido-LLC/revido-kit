@@ -17,13 +17,13 @@
     {
       "path": "components/page-count.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-count\nimport { PageCount } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageCount title=\"Drafts\" count={1} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-count\nimport { PageCount } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageCount title=\"Drafts\" count={1} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/page-count",
+    "docs": "https://kit.revido.co/components/page-count",
     "import": "import { PageCount } from \"@revido/kit\";"
   }
 }

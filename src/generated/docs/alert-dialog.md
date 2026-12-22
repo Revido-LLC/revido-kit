@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { AlertDialog } from "@revido/kit";`
-- Live docs: /design/components/alert-dialog
+- Live docs: https://kit.revido.co/components/alert-dialog
 
 Confirmation dialog (`role="alertdialog"`) for decisions that need an
 explicit answer — usually before something destructive. Small, never closes
@@ -140,10 +140,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [Button](/design/components/button.md)
-- [HoldToConfirmButton](/design/components/hold-to-confirm-button.md)
-- [Toaster](/design/components/toaster.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [HoldToConfirmButton](https://kit.revido.co/components/hold-to-confirm-button.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 

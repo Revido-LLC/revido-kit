@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { ComboBox } from "@revido/kit";`
-- Live docs: /design/components/combo-box
+- Live docs: https://kit.revido.co/components/combo-box
 
 A text input with a filtered option list: type to narrow, arrows to move,
 Enter to pick. Same option rows as Select (check, semantic leading, description,
@@ -121,8 +121,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Select](/design/components/select.md)
-- [SearchField](/design/components/search-field.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [SearchField](https://kit.revido.co/components/search-field.md)
 
 ## Agent readiness
 

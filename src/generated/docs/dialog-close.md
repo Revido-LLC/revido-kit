@@ -6,7 +6,7 @@ Sheet or Popover.
 - Status: **stable**
 - Category: Overlays
 - Import: `import { DialogClose } from "@revido/kit";`
-- Live docs: /design/components/dialog-close
+- Live docs: https://kit.revido.co/components/dialog-close
 
 A Kit `Button` (secondary by default) that closes the surrounding Dialog,
 Sheet or Popover. Its `onPress` still runs first.
@@ -43,7 +43,7 @@ Sheet or Popover. Its `onPress` still runs first.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Dialog](/design/components/dialog.md) for the complete composition.
+See [Dialog](https://kit.revido.co/components/dialog.md) for the complete composition.
 
 ## Examples
 
@@ -68,10 +68,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Sheet](/design/components/sheet.md)
-- [Popover](/design/components/popover.md)
-- [CommandDialog](/design/components/command-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md)
 
 ## Agent readiness
 

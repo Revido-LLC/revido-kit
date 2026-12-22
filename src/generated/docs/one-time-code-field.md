@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { OneTimeCodeField } from "@revido/kit";`
-- Live docs: /design/components/one-time-code-field
+- Live docs: https://kit.revido.co/components/one-time-code-field
 
 A segmented one-time-code input: one box per digit for 2FA / TOTP,
 email or SMS verification codes. Typing advances, Backspace on an empty box
@@ -90,13 +90,13 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [TextField](/design/components/text-field.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
 
 ## Agent readiness
 

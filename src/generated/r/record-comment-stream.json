@@ -18,13 +18,13 @@
     {
       "path": "components/record-comment-stream.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-comment-stream\nimport { RecordCommentStream, RecordDrawer, RecordSection, RecordPropertyBarEnd, RecordDecisionBar, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-comment-stream\nimport { RecordCommentStream, RecordDrawer, RecordSection, RecordPropertyBarEnd, RecordDecisionBar, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/record-comment-stream",
+    "docs": "https://kit.revido.co/components/record-comment-stream",
     "import": "import { RecordCommentStream } from \"@revido/kit\";"
   }
 }

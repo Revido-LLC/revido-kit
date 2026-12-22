@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { CheckboxGroup } from "@revido/kit";`
-- Live docs: /design/components/checkbox-group
+- Live docs: https://kit.revido.co/components/checkbox-group
 
 A labelled set of checkboxes whose selected `value`s are one string array.
 Use for "pick any" questions (notification channels, visible columns).
@@ -85,13 +85,13 @@ export default function NotificationChannels() {
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
-- [Switch](/design/components/switch.md)
-- [RadioGroup](/design/components/radio-group.md)
+- [Switch](https://kit.revido.co/components/switch.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { PropertyValue } from "@revido/kit";`
-- Live docs: /design/components/property-value
+- Live docs: https://kit.revido.co/components/property-value
 
 Quiet read-only record value with tabular numerals, optionally led by an icon.
 Use for computed facts in a property rail; use PropertySelect or
@@ -141,9 +141,9 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [PropertyNumber](/design/components/property-number.md)
-- [PropertyField](/design/components/property-field.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [PropertyNumber](https://kit.revido.co/components/property-number.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
 
 ## Agent readiness
 

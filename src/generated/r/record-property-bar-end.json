@@ -18,13 +18,13 @@
     {
       "path": "components/record-property-bar-end.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/record-property-bar-end",
+    "docs": "https://kit.revido.co/components/record-property-bar-end",
     "import": "import { RecordPropertyBarEnd } from \"@revido/kit\";"
   }
 }

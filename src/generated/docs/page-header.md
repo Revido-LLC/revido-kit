@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { PageHeader } from "@revido/kit";`
-- Live docs: /design/components/page-header
+- Live docs: https://kit.revido.co/components/page-header
 
 Declares the page: its title, count and page actions.
 
@@ -144,11 +144,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [PageBar](/design/components/page-bar.md)
-- [SidebarItem](/design/components/sidebar-item.md)
-- [Badge](/design/components/badge.md)
-- [Menu](/design/components/menu.md)
-- [Conversation](/design/components/conversation.md)
+- [PageBar](https://kit.revido.co/components/page-bar.md)
+- [SidebarItem](https://kit.revido.co/components/sidebar-item.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Conversation](https://kit.revido.co/components/conversation.md)
 
 ## Agent readiness
 

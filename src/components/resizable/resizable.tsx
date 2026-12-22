@@ -63,7 +63,7 @@ export function ResizableHandle({ className, ...props }: ResizableHandleProps) {
         // position-exception: drag target and grip overlay the divider
         "before:absolute before:top-1/2 before:left-1/2 before:z-raised before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-pill before:bg-border-strong before:content-[''] before:transition-colors aria-[orientation=vertical]:before:h-(--size-step-6) aria-[orientation=vertical]:before:w-(--size-step-1) aria-[orientation=horizontal]:before:h-(--size-step-1) aria-[orientation=horizontal]:before:w-(--size-step-6) data-[separator=hover]:before:bg-foreground-tertiary data-[separator=active]:before:bg-primary",
         "data-[separator=hover]:bg-border-strong data-[separator=active]:bg-primary",
-        "focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
+        "focus-visible:bg-primary focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
       {...props}

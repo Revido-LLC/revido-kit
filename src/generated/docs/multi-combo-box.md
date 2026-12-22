@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { MultiComboBox } from "@revido/kit";`
-- Live docs: /design/components/multi-combo-box
+- Live docs: https://kit.revido.co/components/multi-combo-box
 
 Search and select several records, displayed as removable, keyboard-navigable chips.
 Use for tags, people or linked records, including async searches. Use ComboBox for
@@ -112,9 +112,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ComboBox](/design/components/combo-box.md)
-- [CheckboxGroup](/design/components/checkbox-group.md)
-- [DataGrid](/design/components/data-grid.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [CheckboxGroup](https://kit.revido.co/components/checkbox-group.md)
+- [DataGrid](https://kit.revido.co/components/data-grid.md)
 
 ## Agent readiness
 

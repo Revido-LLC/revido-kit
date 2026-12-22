@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandLoading, CommandEmpty, CommandSeparator } from "@revido/kit";`
-- Live docs: /design/components/command
+- Live docs: https://kit.revido.co/components/command
 
 A searchable list of actions (cmdk): type to filter, arrows to move, Enter
 to run. The building block of the ⌘K palette and inline "jump to" pickers.
@@ -140,10 +140,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Dialog](/design/components/dialog.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Kbd](/design/components/kbd.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
@@ -71,10 +72,11 @@ export function StackedBarChart({
   ref,
   ...props
 }: StackedBarChartProps) {
+  const t = useKitMessages();
   const { locale } = useLocale();
   const format =
     valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
-  const name = ariaLabel ?? title ?? "Stacked bar chart";
+  const name = ariaLabel ?? title ?? t("Stacked bar chart");
   const vertical = orientation === "vertical";
   const totalOf = (category: StackedBarChartCategory) =>
     series.reduce((sum, item) => sum + drawnValue(category.values[item.id]), 0);
@@ -106,7 +108,7 @@ export function StackedBarChart({
             data-slot="stacked-bar-chart-target"
             onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
             className={cn(
-              "relative block shrink-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+              "relative block shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
               vertical ? "w-full" : "h-control",
             )}
             style={vertical ? { height: size } : { width: size }}
@@ -250,7 +252,7 @@ export function StackedBarChart({
           data-slot="stacked-bar-chart-empty"
           className="py-8 text-center text-body text-foreground-tertiary"
         >
-          No data to display
+          {t("No data to display")}
         </p>
       ) : vertical ? (
         <div className="flex gap-2 pt-5">
@@ -357,21 +359,21 @@ export function StackedBarChart({
             }
           >
             {ticks.map((tick, index) => (
-              <span key={index}>{format(tick)}</span>
+              <span key={index} className={index % 2 ? "max-sm:hidden" : undefined}>{format(tick)}</span>
             ))}
           </div>
         </div>
       )}
-      <table aria-label={`${name} data`} className="sr-only">
+      <table aria-label={t("{name} data", { name })} className="sr-only">
         <thead>
           <tr>
-            <th scope="col">Category</th>
+            <th scope="col">{t("Category")}</th>
             {series.map((item) => (
               <th key={item.id} scope="col">
                 {item.label}
               </th>
             ))}
-            <th scope="col">Total</th>
+            <th scope="col">{t("Total")}</th>
           </tr>
         </thead>
         <tbody>

@@ -3,7 +3,8 @@
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { ChevronDown } from "lucide-react";
-import { useContext, useId, type ReactNode, type Ref } from "react";
+import { useContext, useId, useRef, type ComponentProps, type ReactNode, type Ref } from "react";
+import { useInteractOutside } from "react-aria";
 import {
   Button as AriaButton,
   Collection,
@@ -265,9 +266,7 @@ export function Select({
         <ChevronDown aria-hidden className="text-foreground-tertiary" />
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
-          that fights the parent modal (ComboBox already sets this via context). */}
-      <Popover {...placementProps} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <SelectPopover {...placementProps}>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}
@@ -275,7 +274,20 @@ export function Select({
         ) : (
           <ListBox className={listBoxClassName}>{children}</ListBox>
         )}
-      </Popover>
+      </SelectPopover>
     </AriaSelect>
   );
+}
+
+/**
+ * Non-modal, so a Select nested in a Sheet or Dialog mounts no underlay that fights the parent modal (ComboBox sets
+ * this through context). React Aria never dismisses a non-modal popover on an outside press, and as the topmost
+ * overlay it also keeps a parent Popover open, so the list closes itself. A press on the trigger counts as outside
+ * too, which is how the trigger closes an open list.
+ */
+function SelectPopover(props: ComponentProps<typeof Popover>) {
+  const state = useContext(SelectStateContext);
+  const ref = useRef<HTMLElement>(null);
+  useInteractOutside({ ref, isDisabled: !state?.isOpen, onInteractOutside: () => state?.close() });
+  return <Popover {...props} ref={ref} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName} />;
 }

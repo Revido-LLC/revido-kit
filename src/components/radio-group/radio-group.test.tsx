@@ -119,9 +119,9 @@ describe("radioCircleClassName", () => {
 
   it("uses a destructive ring for an invalid focused radio and shortens motion", () => {
     const invalid = radioCircleClassName({ ...base, isInvalid: true, isFocusVisible: true });
-    expect(invalid).toContain("ring-destructive/25");
-    expect(invalid).not.toContain("ring-ring/35");
-    expect(radioCircleClassName({ ...base, isFocusVisible: true })).toContain("ring-ring/35");
+    expect(invalid).toContain("ring-2 ring-destructive");
+    expect(invalid).not.toContain("ring-ring");
+    expect(radioCircleClassName({ ...base, isFocusVisible: true })).toContain("ring-ring");
     const hovered = radioCircleClassName({ ...base, isHovered: true });
     expect(hovered).toContain("duration-(--duration-fast)");
     expect(hovered).toContain("motion-reduce:transition-none");

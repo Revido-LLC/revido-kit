@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { SelectItem } from "@revido/kit";`
-- Live docs: /design/components/select-item
+- Live docs: https://kit.revido.co/components/select-item
 
 One shared option row in a Select, ComboBox or custom ListBox.
 
@@ -51,7 +51,7 @@ One shared option row in a Select, ComboBox or custom ListBox.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
-See [Select](/design/components/select.md) for the complete composition.
+See [Select](https://kit.revido.co/components/select.md) for the complete composition.
 
 ## Examples
 
@@ -80,10 +80,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [ComboBox](/design/components/combo-box.md)
-- [RadioGroup](/design/components/radio-group.md)
-- [Menu](/design/components/menu.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

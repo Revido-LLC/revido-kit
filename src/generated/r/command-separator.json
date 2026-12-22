@@ -17,13 +17,13 @@
     {
       "path": "components/command-separator.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/command-separator\nimport { CommandSeparator, Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandLoading } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value=\"draft\">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label=\"Loading choices\" /></CommandList></Command>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-separator\nimport { CommandSeparator, Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandLoading } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value=\"draft\">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label=\"Loading choices\" /></CommandList></Command>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/command-separator",
+    "docs": "https://kit.revido.co/components/command-separator",
     "import": "import { CommandSeparator } from \"@revido/kit\";"
   }
 }

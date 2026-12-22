@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { chipRemoveButton } from "../../lib/surface-styles";
@@ -32,7 +33,10 @@ export interface AttachmentListProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** A wrapping row of draft chips or sent file cards. Use chips beneath a composer and cards below message text. */
-export function AttachmentList({ items, onRemove, onRetry, onOpen, openLabel, variant = "chip", maxVisible, moreLabel = (count) => `+${count} more`, typeLabel, "aria-label": label = "Attachments", className, ref, ...props }: AttachmentListProps) {
+export function AttachmentList({ items, onRemove, onRetry, onOpen, openLabel, variant = "chip", maxVisible, moreLabel: moreLabelOverride, typeLabel, "aria-label": labelOverride, className, ref, ...props }: AttachmentListProps) {
+  const t = useKitMessages();
+  const label = labelOverride ?? t("Attachments");
+  const moreLabel = moreLabelOverride ?? ((count: number) => t("+{count} more", { count }));
   if (!items.length) return null;
   const shown = variant === "card" && maxVisible !== undefined ? items.slice(0, Math.max(0, maxVisible)) : items;
   const hidden = items.length - shown.length;

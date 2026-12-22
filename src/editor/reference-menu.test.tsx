@@ -74,7 +74,7 @@ describe("ReferenceMenu", () => {
     render(<ReferenceMenu state={{ ...state, trigger: "@", items: [{ id: "__error", label: "Couldn't search. Try again." }] }} optionPrefix="reference" />);
     const row = screen.getByRole("option", { name: "Couldn't search. Try again." });
     expect(row).toHaveTextContent("↻ Couldn't search. Try again.");
-    expect(row).toHaveClass("focus-visible:ring-3");
+    expect(row).toHaveClass("focus-visible:ring-2");
   });
   it("hides the pinned tip in short mode so a result row has the available height", () => {
     const state = menu([{ id: "person", label: "People", loading: false, items: [{ id: "person:1", label: "Admin User" }] }]);

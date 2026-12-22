@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Checklist } from "@revido/kit";`
-- Live docs: /design/components/checklist
+- Live docs: https://kit.revido.co/components/checklist
 
 Readiness in a Callout. Use compact chips for a header, grouped rows for details; use Checkbox for editable toggles.
 
@@ -35,7 +35,7 @@ Readiness in a Callout. Use compact chips for a header, grouped rows for details
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Callout](/design/components/callout.md) for the complete composition.
+See [Callout](https://kit.revido.co/components/callout.md) for the complete composition.
 
 ## Examples
 
@@ -63,10 +63,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [RecordDrawer](/design/components/record-drawer.md)
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Toaster](/design/components/toaster.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 

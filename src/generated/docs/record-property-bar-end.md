@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordPropertyBarEnd } from "@revido/kit";`
-- Live docs: /design/components/record-property-bar-end
+- Live docs: https://kit.revido.co/components/record-property-bar-end
 
 Inline property-bar group for progress or a compact summary, immediately after the chips.
 
@@ -29,7 +29,7 @@ Inline property-bar group for progress or a compact summary, immediately after t
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the record property bar end; provide it when composing its body or slots. |
 
-See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
 ## Examples
 
@@ -54,11 +54,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 

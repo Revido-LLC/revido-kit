@@ -17,13 +17,13 @@
     {
       "path": "components/alert-dialog.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/alert-dialog\nimport { AlertDialog, DialogTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\nimport { AlertDialog, DialogTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/alert-dialog",
+    "docs": "https://kit.revido.co/components/alert-dialog",
     "import": "import { AlertDialog } from \"@revido/kit\";"
   }
 }

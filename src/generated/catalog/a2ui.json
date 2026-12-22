@@ -5082,7 +5082,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Shown while results load (async search)."
+      "description": "Shown while results load (async search); put it in the list."
     },
     "CommandSeparator": {
       "type": "object",
@@ -9672,7 +9672,7 @@
         "sendLabel": {
           "type": "string",
           "description": "Accessible send name. Pass a translation for non-English UIs.",
-          "default": "Send"
+          "default": "Send comment"
         },
         "dropLabel": {
           "type": "string",

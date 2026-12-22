@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { DataTable, createDataTableColumnHelper } from "@revido/kit";`
-- Live docs: /design/components/data-table
+- Live docs: https://kit.revido.co/components/data-table
 
 ## When to use
 
@@ -196,11 +196,11 @@ const columns = helper.columns([
 
 ## Related
 
-- [Pagination](/design/components/pagination.md)
-- [ListView](/design/components/list-view.md)
-- [Checkbox](/design/components/checkbox.md)
-- [Badge](/design/components/badge.md)
-- [EmptyState](/design/components/empty-state.md)
+- [Pagination](https://kit.revido.co/components/pagination.md)
+- [ListView](https://kit.revido.co/components/list-view.md)
+- [Checkbox](https://kit.revido.co/components/checkbox.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
 
 ## Agent readiness
 

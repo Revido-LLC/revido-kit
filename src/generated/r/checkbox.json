@@ -21,7 +21,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/checkbox",
+    "docs": "https://kit.revido.co/components/checkbox",
     "import": "import { Checkbox } from \"@revido/kit\";"
   }
 }

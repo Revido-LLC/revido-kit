@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Actions
 - Import: `import { BulkActionBar } from "@revido/kit";`
-- Live docs: /design/components/bulk-action-bar
+- Live docs: https://kit.revido.co/components/bulk-action-bar
 
 Floating bar for acting on selected rows: fixed to the bottom centre of the
 viewport, with the selection count, a Clear control, the visible actions and
@@ -65,9 +65,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DataTable](/design/components/data-table.md)
-- [Pagination](/design/components/pagination.md)
-- [Menu](/design/components/menu.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [Pagination](https://kit.revido.co/components/pagination.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

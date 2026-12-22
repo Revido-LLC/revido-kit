@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Notice } from "@revido/kit";`
-- Live docs: /design/components/notice
+- Live docs: https://kit.revido.co/components/notice
 
 A quiet icon-and-text notice for a record rail or inline exception, with an
 optional action. Text wraps at narrow widths instead of clipping.
@@ -89,8 +89,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Callout](/design/components/callout.md)
-- [InlineStatus](/design/components/inline-status.md)
+- [Callout](https://kit.revido.co/components/callout.md)
+- [InlineStatus](https://kit.revido.co/components/inline-status.md)
 
 ## Agent readiness
 

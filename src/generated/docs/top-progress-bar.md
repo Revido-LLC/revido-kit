@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { TopProgressBar } from "@revido/kit";`
-- Live docs: /design/components/top-progress-bar
+- Live docs: https://kit.revido.co/components/top-progress-bar
 
 A 2px primary bar for page-level loading. Its parent places it at the viewport top
 (navigations, route data). Appears only after `delay`, trickles toward 90%
@@ -70,8 +70,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Skeleton](/design/components/skeleton.md)
-- [Spinner](/design/components/spinner.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
+- [Spinner](https://kit.revido.co/components/spinner.md)
 
 ## Agent readiness
 

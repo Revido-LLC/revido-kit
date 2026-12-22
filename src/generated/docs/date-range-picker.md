@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { DateRangePicker } from "@revido/kit";`
-- Live docs: /design/components/date-range-picker
+- Live docs: https://kit.revido.co/components/date-range-picker
 
 Start and end date segments in one field with a range-calendar popover.
 Use for periods (reporting ranges, leave, sprint dates).
@@ -102,8 +102,8 @@ export default function RangeFormats() {
 
 ## Related
 
-- [Calendar](/design/components/calendar.md)
-- [RangeCalendar](/design/components/range-calendar.md)
+- [Calendar](https://kit.revido.co/components/calendar.md)
+- [RangeCalendar](https://kit.revido.co/components/range-calendar.md)
 
 ## Agent readiness
 

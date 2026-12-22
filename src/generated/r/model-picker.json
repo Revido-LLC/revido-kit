@@ -22,7 +22,7 @@
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/model-picker",
+    "docs": "https://kit.revido.co/components/model-picker",
     "import": "import { ModelPicker } from \"@revido/kit\";"
   }
 }

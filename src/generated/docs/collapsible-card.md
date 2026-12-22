@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { CollapsibleCard } from "@revido/kit";`
-- Live docs: /design/components/collapsible-card
+- Live docs: https://kit.revido.co/components/collapsible-card
 
 A Card whose body can be expanded or collapsed from a trailing header chevron.
 When collapsed, the body unmounts so hidden controls are removed from the tab order.
@@ -112,9 +112,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
-- [Disclosure](/design/components/disclosure.md)
-- [Callout](/design/components/callout.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [Callout](https://kit.revido.co/components/callout.md)
 
 ## Agent readiness
 

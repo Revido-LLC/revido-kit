@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Overlays
 - Import: `import { AttachmentPreview } from "@revido/kit";`
-- Live docs: /design/components/attachment-preview
+- Live docs: https://kit.revido.co/components/attachment-preview
 
 ## When to use
 
@@ -113,11 +113,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AttachmentCard](/design/components/attachment-card.md)
-- [AttachmentChip](/design/components/attachment-chip.md)
-- [Dialog](/design/components/dialog.md)
-- [Skeleton](/design/components/skeleton.md)
-- [EmptyState](/design/components/empty-state.md)
+- [AttachmentCard](https://kit.revido.co/components/attachment-card.md)
+- [AttachmentChip](https://kit.revido.co/components/attachment-chip.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
 
 ## Agent readiness
 

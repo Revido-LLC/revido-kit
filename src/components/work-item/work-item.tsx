@@ -242,7 +242,7 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
           </div>
         </div> : onOpen ? <Button ref={openRef} variant="ghost" aria-label={name} data-work-item-open={item.id} className={cn("w-full min-w-0 flex-1 shrink justify-start gap-2 overflow-hidden rounded-control px-0 text-start hover:bg-transparent", compact ? "h-control" : "h-row")} onPress={() => onOpen(item)} onKeyDown={(event) => {
           if (event.key === "F2" && onNameChange) { event.preventDefault(); event.stopPropagation(); begin(); }
-        }}>{title}</Button> : <div ref={summaryRef} data-slot="work-item-summary" tabIndex={onNameChange ? 0 : undefined} className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35" onKeyDown={(event) => {
+        }}>{title}</Button> : <div ref={summaryRef} data-slot="work-item-summary" tabIndex={onNameChange ? 0 : undefined} className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring" onKeyDown={(event) => {
           if (event.key === "F2" && onNameChange) { event.preventDefault(); event.stopPropagation(); begin(); }
         }}>{title}</div>}
         {!editing && onNameChange && <Button ref={pencilRef} variant="ghost" size="icon-xs" aria-label={t("Rename {name}", { name })} className={cn("text-foreground-tertiary", REVEAL_RENAME)} onPress={begin}><Icon as={Pencil} size="xs" /></Button>}

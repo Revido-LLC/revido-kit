@@ -6,7 +6,7 @@ paired with a sibling `<label htmlFor>`).
 - Status: **stable**
 - Category: Forms
 - Import: `import { RadioGroupItem } from "@revido/kit";`
-- Live docs: /design/components/radio-group-item
+- Live docs: https://kit.revido.co/components/radio-group-item
 
 Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
 paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
@@ -39,7 +39,7 @@ paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
 | `onPress` | `((e: PressEvent) => void)` |  | Handler that is called when the press is released over the target. |
 | `render` | `DOMRenderFunction<"div", RadioFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
-See [RadioGroup](/design/components/radio-group.md) for the complete composition.
+See [RadioGroup](https://kit.revido.co/components/radio-group.md) for the complete composition.
 
 ## Examples
 
@@ -62,13 +62,13 @@ Usage fragment · Supply the application values shown below.
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 
-- [Select](/design/components/select.md)
-- [Checkbox](/design/components/checkbox.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [Checkbox](https://kit.revido.co/components/checkbox.md)
 
 ## Agent readiness
 

@@ -15,13 +15,13 @@
     {
       "path": "components/review-values.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/review-values\nimport { ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewValues items={[{ label: \"Status\", value: \"Ready\" }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-values\nimport { ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewValues items={[{ label: \"Status\", value: \"Ready\" }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/review-values",
+    "docs": "https://kit.revido.co/components/review-values",
     "import": "import { ReviewValues } from \"@revido/kit\";"
   }
 }

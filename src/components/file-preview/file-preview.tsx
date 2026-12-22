@@ -82,7 +82,7 @@ function ZoomImage({ src, name, onError }: { src: string; name: string; onError:
   // Fit fills the preview's box (no scrolling) so the image's max size resolves against a definite height; zoom scrolls.
   return <div className={cn("flex min-h-0 min-w-0 flex-1 scrollbar-subtle", zoomed ? "items-start justify-start overflow-auto" : "items-center justify-center overflow-hidden p-4")}>
     <button type="button" aria-label={zoomed ? t("Fit to view") : t("Zoom in")} aria-pressed={zoomed} onClick={() => setZoomed(value => !value)}
-      className={cn("shrink-0 rounded-control outline-none transition-opacity duration-(--duration-fast) ease-standard hover:opacity-95 active:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none", zoomed ? "cursor-zoom-out" : "flex h-full w-full min-h-0 min-w-0 cursor-zoom-in items-center justify-center")}>
+      className={cn("shrink-0 rounded-control outline-none transition-opacity duration-(--duration-fast) ease-standard hover:opacity-95 active:opacity-85 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", zoomed ? "cursor-zoom-out" : "flex h-full w-full min-h-0 min-w-0 cursor-zoom-in items-center justify-center")}>
       <img src={src} alt={name} onError={onError} draggable={false} className={cn("block", zoomed ? "max-w-none" : "max-h-full max-w-full object-contain")} />
     </button>
   </div>;
@@ -98,7 +98,7 @@ function TextBody({ blob, name, text, onError }: { blob?: Blob; name: string; te
     return () => { live = false; };
   }, [blob, text, onError]);
   if (content === undefined) return <div className="flex flex-col gap-2 p-4"><Skeleton className="h-(--size-step-3) w-3/4" /><Skeleton className="h-(--size-step-3) w-2/3" /><Skeleton className="h-(--size-step-3) w-1/2" /></div>;
-  return <pre tabIndex={0} aria-label={name} className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-ring/35">{content}</pre>;
+  return <pre tabIndex={0} aria-label={name} className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-2 focus-visible:ring-ring">{content}</pre>;
 }
 
 type PdfDocument = { numPages: number; getPage(n: number): Promise<PdfPage> };
@@ -203,7 +203,7 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
         </Tooltip>
       </div>
     </div>
-    <div ref={scroller} tabIndex={0} aria-label={name} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35">
+    <div ref={scroller} tabIndex={0} aria-label={name} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto outline-none scrollbar-subtle focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
       {!doc ? <div className="self-center flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}
       <div ref={pagesRef} className={cn("flex flex-col gap-3 p-4", ZOOMS[zoom]! <= 1 ? "items-center" : "items-start")} />
       {doc && total > maxPages ? <p className="px-4 pb-4 text-center text-xs text-foreground-tertiary">{t("Showing {shown} of {total} pages. Download the file to see the rest.", { shown: maxPages, total })}</p> : null}

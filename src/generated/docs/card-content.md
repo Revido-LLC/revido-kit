@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardContent } from "@revido/kit";`
-- Live docs: /design/components/card-content
+- Live docs: https://kit.revido.co/components/card-content
 
 Main body of a Card. Owns horizontal + bottom padding only (`px-6 pb-6`) so
 it sits flush under CardHeader. Prefer CardHeader + CardTitle for titled
@@ -30,7 +30,7 @@ cards; if this is the first child (no CardHeader), pass `className="pt-6"`.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Card](/design/components/card.md) for the complete composition.
+See [Card](https://kit.revido.co/components/card.md) for the complete composition.
 
 ## Examples
 
@@ -92,8 +92,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

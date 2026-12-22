@@ -16,13 +16,13 @@
     {
       "path": "components/step-dots.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/step-dots\nimport { StepDots } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StepDots count={4} defaultStep={2} />\n    <StepDots count={4} defaultStep={2} variant=\"lines\" />\n    <StepDots count={4} defaultStep={1} framed />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/step-dots\nimport { StepDots } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StepDots count={4} defaultStep={2} />\n    <StepDots count={4} defaultStep={2} variant=\"lines\" />\n    <StepDots count={4} defaultStep={1} framed />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "beta",
-    "docs": "/design/components/step-dots",
+    "docs": "https://kit.revido.co/components/step-dots",
     "import": "import { StepDots } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { WorkItemRow, WorkItemList } from "@revido/kit";`
-- Live docs: /design/components/work-item-row
+- Live docs: https://kit.revido.co/components/work-item-row
 
 Shared related-work row: leading → identifier → truncated title → aligned metadata →
 reviewer → quick actions. Kit status/assignee/priority controls and SP/progress
@@ -108,12 +108,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [InlineAddRow](/design/components/inline-add-row.md)
-- [Option](/design/components/option.md)
-- [StatusIcon](/design/components/status-icon.md)
-- [Avatar](/design/components/avatar.md)
-- [ProgressPill](/design/components/progress-pill.md)
-- [PropertySelect](/design/components/property-select.md)
+- [InlineAddRow](https://kit.revido.co/components/inline-add-row.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordCommentStream } from "@revido/kit";`
-- Live docs: /design/components/record-comment-stream
+- Live docs: https://kit.revido.co/components/record-comment-stream
 
 One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.
 
@@ -37,7 +37,7 @@ One chronological conversation after the record body: quiet interleaved events, 
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 | `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
 
-See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
 ## Examples
 
@@ -62,11 +62,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 

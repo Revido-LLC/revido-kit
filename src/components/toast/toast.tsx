@@ -17,7 +17,7 @@ const TOKEN_VARS = {
 } as CSSProperties;
 
 /** Shared Kit interaction states for sonner's own buttons (action, cancel, close). */
-const toastButtonState = "outline-none transition-[background-color,color,opacity] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none";
+const toastButtonState = "outline-none transition-[background-color,color,opacity] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none";
 
 /**
  * Mount once near the app root; then call `toast("Saved")`,

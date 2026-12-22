@@ -64,7 +64,7 @@ describe("Meter", () => {
   it("makes the interactive bar's hover, press, focus and open states visible", () => {
     const { container } = render(<Meter label="Features" value={6} max={26} segments={segments} />);
     const bar = screen.getByRole("progressbar");
-    expect(bar).toHaveClass("cursor-pointer", "hover:bg-background-hover", "pressed:bg-background-active", "focus-visible:ring-3", "focus-visible:ring-ring/35");
+    expect(bar).toHaveClass("cursor-pointer", "hover:bg-background-hover", "pressed:bg-background-active", "focus-visible:ring-2", "focus-visible:ring-ring");
     expect(bar).not.toHaveClass("bg-background-hover");
     fireEvent.mouseEnter(container.querySelector('[data-meter-segment="claimed"]')!);
     expect(screen.getByRole("tooltip")).toHaveTextContent("Claimed · 2 of 26 · 8%");
@@ -149,7 +149,7 @@ describe("Meter", () => {
     render(<Meter label="Quiet" value={50} tooltip={false} />);
     const bar = screen.getByRole("progressbar");
     expect(bar).not.toHaveAttribute("tabindex");
-    for (const token of ["cursor-pointer", "hover:bg-background-hover", "pressed:bg-background-active", "focus-visible:ring-3", "focus-visible:ring-ring/35"]) expect(bar).not.toHaveClass(token);
+    for (const token of ["cursor-pointer", "hover:bg-background-hover", "pressed:bg-background-active", "focus-visible:ring-2", "focus-visible:ring-ring"]) expect(bar).not.toHaveClass(token);
     fireEvent.mouseEnter(bar);
     expect(screen.queryByRole("tooltip")).toBeNull();
     fireEvent.click(bar.querySelector('[data-meter-segment="value"]')!);

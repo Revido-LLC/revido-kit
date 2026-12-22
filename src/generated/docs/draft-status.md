@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { DraftStatus } from "@revido/kit";`
-- Live docs: /design/components/draft-status
+- Live docs: https://kit.revido.co/components/draft-status
 
 Quiet, polite autosave feedback. A failed transport never disables its editor.
 
@@ -59,8 +59,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Editor](/design/components/editor.md)
-- [ChatThread](/design/components/chat-thread.md)
+- [Editor](https://kit.revido.co/components/editor.md)
+- [ChatThread](https://kit.revido.co/components/chat-thread.md)
 
 ## Agent readiness
 

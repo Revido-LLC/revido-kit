@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { KanbanCardHeader } from "@revido/kit";`
-- Live docs: /design/components/kanban-card-header
+- Live docs: https://kit.revido.co/components/kanban-card-header
 
 First row: display id on the left, actions on the right. Renders nothing when empty.
 
@@ -32,7 +32,7 @@ First row: display id on the left, actions on the right. Renders nothing when em
 | `trailing` | `ReactNode` |  | Right-aligned slot: a menu button, quick-open, or counts. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
 ## Examples
 
@@ -53,14 +53,14 @@ Usage fragment · Supply the application values shown below.
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `border-border-subtle`
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [Page](/design/components/page.md)
-- [StatusIcon](/design/components/status-icon.md)
-- [Tooltip](/design/components/tooltip.md)
-- [Card](/design/components/card.md)
+- [Page](https://kit.revido.co/components/page.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 

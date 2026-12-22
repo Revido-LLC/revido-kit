@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardTitle } from "@revido/kit";`
-- Live docs: /design/components/card-title
+- Live docs: https://kit.revido.co/components/card-title
 
 Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page outline needs one.
 
@@ -29,7 +29,7 @@ Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page o
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Card](/design/components/card.md) for the complete composition.
+See [Card](https://kit.revido.co/components/card.md) for the complete composition.
 
 ## Examples
 
@@ -91,8 +91,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

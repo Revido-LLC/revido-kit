@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Callout, Checklist, ChecklistProgress } from "@revido/kit";`
-- Live docs: /design/components/callout
+- Live docs: https://kit.revido.co/components/callout
 
 Inline context, feedback or a recoverable problem within a region.
 Use Checklist for readiness, Toaster for transient feedback and AlertDialog
@@ -180,10 +180,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [RecordDrawer](/design/components/record-drawer.md)
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Toaster](/design/components/toaster.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 

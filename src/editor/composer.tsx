@@ -36,7 +36,7 @@ export function EditorComposer({
   minHeight = 64,
   maxHeight = 480,
   sendLabel,
-  dropLabel = "Drop files to attach",
+  dropLabel: dropLabelOverride,
   resizeLabel,
   containerRef,
   className,
@@ -45,7 +45,7 @@ export function EditorComposer({
   /** Toolbar slots for model choice and context usage. */
   footer?: { left?: ReactNode; right?: ReactNode };
   /** Send action. The button also calls `onSubmit` when this is omitted. */
-  sendAction?: { /** Called on press. */ onPress: () => void; /** Blocks sending. */ isDisabled?: boolean; /** Shows pending state. */ loading?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Send" */ label?: string; /** ID of an inline notice that explains why Send is blocked. */ describedBy?: string };
+  sendAction?: { /** Called on press. */ onPress: () => void; /** Blocks sending. */ isDisabled?: boolean; /** Shows pending state. */ loading?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Send comment" */ label?: string; /** ID of an inline notice that explains why Send is blocked. */ describedBy?: string };
   /**
    * Replaces the send button while a response can be stopped.
    * Takes precedence over `sendAction`. Remove it when there is nothing to stop.
@@ -87,7 +87,7 @@ export function EditorComposer({
   minHeight?: number;
   /** Maximum expanded editor height in CSS pixels. @default 480 */
   maxHeight?: number;
-  /** Accessible send name. Pass a translation for non-English UIs. @default "Send" */
+  /** Accessible send name. Pass a translation for non-English UIs. @default "Send comment" */
   sendLabel?: string;
   /** Polite drag overlay. Pass a translation for non-English UIs. @default "Drop files to attach" */
   dropLabel?: string;
@@ -97,6 +97,7 @@ export function EditorComposer({
   containerRef?: Ref<HTMLDivElement>;
 }) {
   const t = useKitMessages();
+  const dropLabel = dropLabelOverride ?? t("Drop files to attach");
   const [focused, setFocused] = useState(false);
   const [draggingFiles, setDraggingFiles] = useState(false);
   const [draftHasContent, setDraftHasContent] = useState(Boolean(props.defaultMarkdown?.trim()));
@@ -135,7 +136,7 @@ export function EditorComposer({
   };
   // A built-in send exists only when the app passes `sendAction` (as before the
   // redesign), so composers with their own send button never show two.
-  const send = stopAction ? <Button variant="primary" size={compact ? "icon-sm" : "icon"} aria-label={stopAction.label ?? "Stop"} disabled={stopAction.isDisabled} onPress={stopAction.onPress} className="rounded-pill"><Square aria-hidden className="size-(--size-step-3-5) fill-current" /></Button> : sendAction ? <Button
+  const send = stopAction ? <Button variant="primary" size={compact ? "icon-sm" : "icon"} aria-label={stopAction.label ?? t("Stop")} disabled={stopAction.isDisabled} onPress={stopAction.onPress} className="rounded-pill"><Square aria-hidden className="size-(--size-step-3-5) fill-current" /></Button> : sendAction ? <Button
     // Empty or busy: still focusable and announced (aria-disabled, as before the
     // redesign), muted rather than primary, and presses are ignored.
     variant={canSend && !sendAction.loading ? "primary" : "ghost"}
@@ -184,7 +185,7 @@ export function EditorComposer({
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       className={cn(
-        "relative rounded-dialog border border-border bg-background-raised text-body shadow-card transition-[box-shadow] duration-(--duration-fast) focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25 focus-within:shadow-popover",
+        "relative rounded-dialog border border-border bg-background-raised text-body shadow-card transition-[box-shadow] duration-(--duration-fast) focus-within:border-ring focus-within:ring-2 focus-within:ring-ring focus-within:shadow-popover",
         compact ? "px-3 pt-2 pb-1" : "px-4 pt-3 pb-2",
         elevation === "raised" && "shadow-popover",
         className
@@ -200,7 +201,7 @@ export function EditorComposer({
         tabIndex={0}
         data-slot="editor-composer-resize"
         // The composer sits at the bottom and grows upward, so the grip is on its top edge.
-        className="absolute top-0 left-1/2 z-raised flex h-(--size-step-3) w-(--size-step-16) -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
+        className="absolute top-0 left-1/2 z-raised flex h-(--size-step-3) w-(--size-step-16) -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:opacity-100 motion-reduce:transition-none"
         onKeyDown={(event) => {
           const next =
             event.key === "ArrowUp"
@@ -263,7 +264,7 @@ export function EditorComposer({
           data-slot="editor-composer-footer"
           className="flex items-center gap-1"
         >
-          <div className="flex min-w-0 items-center gap-1">{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? "Attach file"} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Tooltip content={attachAction.label ?? "Attach file"}><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? "Attach file"} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()} className="rounded-pill"><Plus aria-hidden /></Button></Tooltip></> : null}{footer?.left}</div>
+          <div className="flex min-w-0 items-center gap-1">{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Tooltip content={attachAction.label ?? t("Attach file")}><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()} className="rounded-pill"><Plus aria-hidden /></Button></Tooltip></> : null}{footer?.left}</div>
           <div className="flex flex-1 shrink-0 items-center justify-end gap-1">{footer?.right}{!compact && send ? <span data-slot="editor-composer-send">{send}</span> : null}</div>
         </div>
       ) : null}

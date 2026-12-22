@@ -6,7 +6,7 @@ by a soft cobalt band (previewed while you hover after the first click).
 - Status: **stable**
 - Category: Forms
 - Import: `import { RangeCalendar } from "@revido/kit";`
-- Live docs: /design/components/range-calendar
+- Live docs: https://kit.revido.co/components/range-calendar
 
 Calendar for picking a start and end date: cobalt caps at the ends joined
 by a soft cobalt band (previewed while you hover after the first click).
@@ -46,7 +46,7 @@ In forms use DateRangePicker.
 | `render` | `DOMRenderFunction<"div", RangeCalendarRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `value` | `RangeValue<T>` |  | The current value (controlled). |
 
-See [Calendar](/design/components/calendar.md) for the complete composition.
+See [Calendar](https://kit.revido.co/components/calendar.md) for the complete composition.
 
 ## Examples
 
@@ -71,14 +71,14 @@ Usage fragment · Supply the application values shown below.
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 12%) / dark oklch(0.548 0.205 269.41 / 22%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
+- `--foreground-quaternary` — Disabled text and decorative icons only. Fails AA on purpose: never use it for text someone must read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 
-- [DatePicker](/design/components/date-picker.md)
-- [DateRangePicker](/design/components/date-range-picker.md)
+- [DatePicker](https://kit.revido.co/components/date-picker.md)
+- [DateRangePicker](https://kit.revido.co/components/date-range-picker.md)
 
 ## Agent readiness
 

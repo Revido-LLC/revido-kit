@@ -64,7 +64,7 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
       data-gutter={laneGutter ? "edge" : "inset"}
       data-page-edge={breakout ? "" : undefined}
       className={cn(
-        "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+        "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none focus-visible:ring-2 focus-visible:ring-ring",
         laneGutter ? "px-4 md:px-6 scroll-px-4 md:scroll-px-6" : "px-0 scroll-px-0",
         // In a bleeding Page the board breaks out of the page padding and keeps a lane gutter instead.
         // spacing-exception: breakout — padding cannot widen a child
@@ -133,6 +133,11 @@ export interface KanbanColumnProps extends Omit<ComponentProps<"section">, "chil
   children?: ReactNode;
 }
 
+/** The number is part of the name; labels such as "3 features in Todo" already say it. */
+function secondaryCountName({ value, label }: { value: number | string; label: string }) {
+  return label.includes(String(value)) ? label : `${label}: ${value}`;
+}
+
 /**
  * A status lane with a labelled header and independently scrolling body.
  * Width is the --kanban-column-width token, defaulting to 80 spacing units
@@ -152,7 +157,7 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
         {tooltip ? <Tooltip content={tooltip} placement="bottom"><Button variant="ghost" size="icon-xs" aria-label={tooltip}><Icon as={Info} size="sm" tone="tertiary" /></Button></Tooltip> : null}
         <div className="flex flex-1 items-center justify-end gap-1">
           {secondaryCount ? <Tooltip content={secondaryCount.label} placement="bottom">
-            <Button variant="ghost" size="xs" aria-label={secondaryCount.label} className="text-xs tabular-nums text-foreground-tertiary">({secondaryCount.value})</Button>
+            <Button variant="ghost" size="xs" aria-label={secondaryCountName(secondaryCount)} className="text-xs tabular-nums text-foreground-tertiary">({secondaryCount.value})</Button>
           </Tooltip> : null}
           {trailing}
           {addAction ? <Button type="button" variant="ghost" size="icon-xs" aria-label={addAction.label} onPress={addAction.onPress}><Icon as={Plus} /></Button> : null}

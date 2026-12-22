@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { Badge } from "@revido/kit";`
-- Live docs: /design/components/badge
+- Live docs: https://kit.revido.co/components/badge
 
 A pill-shaped label: tint + text for a category, count or state.
 
@@ -134,8 +134,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [StatusLabel](/design/components/status-label.md)
-- [Kbd](/design/components/kbd.md)
+- [StatusLabel](https://kit.revido.co/components/status-label.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 

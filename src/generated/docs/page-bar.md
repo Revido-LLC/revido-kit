@@ -7,7 +7,7 @@ page's h1 by default), the page's count, the page's actions (from `PageHeader`, 
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageBar } from "@revido/kit";`
-- Live docs: /design/components/page-bar
+- Live docs: https://kit.revido.co/components/page-bar
 
 The app shell's compact top bar: breadcrumb trail ending in the page title (the
 page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
@@ -43,7 +43,7 @@ has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-b
 | `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title. |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
@@ -85,10 +85,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 

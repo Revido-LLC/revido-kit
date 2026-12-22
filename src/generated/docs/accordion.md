@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@revido/kit";`
-- Live docs: /design/components/accordion
+- Live docs: https://kit.revido.co/components/accordion
 
 A stack of collapsible sections, built on React Aria's DisclosureGroup. Use
 it for secondary detail that can hide (settings groups, filters, FAQ blocks),
@@ -144,16 +144,16 @@ const [keys, setKeys] = useState<Set<string>>(new Set(["general"]));
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-step-4` — Kit inner-part size scale step 4 (16px). Parent layouts own component dimensions. (1rem)
 
 ## Related
 
-- [Disclosure](/design/components/disclosure.md)
-- [Tabs](/design/components/tabs.md)
-- [Card](/design/components/card.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 

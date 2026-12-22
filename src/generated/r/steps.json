@@ -16,13 +16,13 @@
     {
       "path": "components/steps.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/steps\nimport { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/steps\nimport { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "beta",
-    "docs": "/design/components/steps",
+    "docs": "https://kit.revido.co/components/steps",
     "import": "import { Steps } from \"@revido/kit\";"
   }
 }

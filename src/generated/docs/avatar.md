@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido/kit";`
-- Live docs: /design/components/avatar
+- Live docs: https://kit.revido.co/components/avatar
 
 A person's or company's picture with an initials fallback on an opaque neutral
 tint. People are circles, companies rounded squares (`shape="company"`).
@@ -108,7 +108,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 

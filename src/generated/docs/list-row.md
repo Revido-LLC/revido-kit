@@ -6,7 +6,7 @@ property slots.
 - Status: **stable**
 - Category: Data display
 - Import: `import { ListRow } from "@revido/kit";`
-- Live docs: /design/components/list-row
+- Live docs: https://kit.revido.co/components/list-row
 
 One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing
 property slots. Interactive controls inside `trailing` / `leading` should
@@ -58,7 +58,7 @@ on mouse and on touch (long press); controls inside the row never start a drag.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
-See [ListView](/design/components/list-view.md) for the complete composition.
+See [ListView](https://kit.revido.co/components/list-view.md) for the complete composition.
 
 ## Examples
 
@@ -91,11 +91,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ListRow](/design/components/list-row.md)
-- [DataTable](/design/components/data-table.md)
-- [StatusLabel](/design/components/status-label.md)
-- [Badge](/design/components/badge.md)
-- [Peek](/design/components/peek.md)
+- [ListRow](https://kit.revido.co/components/list-row.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [StatusLabel](https://kit.revido.co/components/status-label.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Peek](https://kit.revido.co/components/peek.md)
 
 ## Agent readiness
 

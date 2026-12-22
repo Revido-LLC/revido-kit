@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { DialogTitle } from "@revido/kit";`
-- Live docs: /design/components/dialog-title
+- Live docs: https://kit.revido.co/components/dialog-title
 
 The dialog's accessible name (16px semibold). Required unless `aria-label` is set.
 
@@ -31,7 +31,7 @@ The dialog's accessible name (16px semibold). Required unless `aria-label` is se
 | `render` | `DOMRenderFunction<"h1", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
 
-See [Dialog](/design/components/dialog.md) for the complete composition.
+See [Dialog](https://kit.revido.co/components/dialog.md) for the complete composition.
 
 ## Examples
 
@@ -56,10 +56,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Sheet](/design/components/sheet.md)
-- [Popover](/design/components/popover.md)
-- [CommandDialog](/design/components/command-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md)
 
 ## Agent readiness
 

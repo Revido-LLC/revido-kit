@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { PropertyField } from "@revido/kit";`
-- Live docs: /design/components/property-field
+- Live docs: https://kit.revido.co/components/property-field
 
 Quiet sentence-case label and a record property control, stacked or in a row.
 Property controls inherit its generated id; pass htmlFor for other controls.
@@ -167,9 +167,9 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
 
 ## Related
 
-- [PropertyGrid](/design/components/property-grid.md)
-- [PropertyNumber](/design/components/property-number.md)
-- [PropertySelect](/design/components/property-select.md)
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md)
+- [PropertyNumber](https://kit.revido.co/components/property-number.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
 
 ## Agent readiness
 

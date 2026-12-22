@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekClose } from "@revido/kit";`
-- Live docs: /design/components/peek-close
+- Live docs: https://kit.revido.co/components/peek-close
 
 ## When to use
 
@@ -41,7 +41,7 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Peek](/design/components/peek.md) for the complete composition.
+See [Peek](https://kit.revido.co/components/peek.md) for the complete composition.
 
 ## Examples
 
@@ -71,10 +71,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Sheet](/design/components/sheet.md)
-- [ListView](/design/components/list-view.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [Dialog](/design/components/dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [ListView](https://kit.revido.co/components/list-view.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

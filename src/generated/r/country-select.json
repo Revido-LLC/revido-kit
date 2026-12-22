@@ -17,13 +17,13 @@
     {
       "path": "components/country-select.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/country-select\nimport { CountrySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [country, setCountry] = useState<string | null>(\"NL\");\n    <CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/country-select\nimport { CountrySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [country, setCountry] = useState<string | null>(\"NL\");\n    <CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/country-select",
+    "docs": "https://kit.revido.co/components/country-select",
     "import": "import { CountrySelect } from \"@revido/kit\";"
   }
 }

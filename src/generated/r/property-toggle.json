@@ -15,13 +15,13 @@
     {
       "path": "components/property-toggle.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/property-toggle\nimport { PropertyToggle, Icon } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [billable, setBillable] = useState(false);\n      return <PropertyToggle label=\"Billable\" icon={<Icon as={Receipt} tone=\"tertiary\" />}\n        isSelected={billable} onChange={setBillable}\n        isDisabled={false} disabledReason=\"Only finance can change billing\" />;\n    }\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-toggle\nimport { PropertyToggle, Icon } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [billable, setBillable] = useState(false);\n      return <PropertyToggle label=\"Billable\" icon={<Icon as={Receipt} tone=\"tertiary\" />}\n        isSelected={billable} onChange={setBillable}\n        isDisabled={false} disabledReason=\"Only finance can change billing\" />;\n    }\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/property-toggle",
+    "docs": "https://kit.revido.co/components/property-toggle",
     "import": "import { PropertyToggle } from \"@revido/kit\";"
   }
 }

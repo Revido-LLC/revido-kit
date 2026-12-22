@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { AvatarImage } from "@revido/kit";`
-- Live docs: /design/components/avatar-image
+- Live docs: https://kit.revido.co/components/avatar-image
 
 The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows.
 
@@ -29,7 +29,7 @@ The Avatar's image. Only rendered once it has loaded; until then (or on error) t
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Avatar](/design/components/avatar.md) for the complete composition.
+See [Avatar](https://kit.revido.co/components/avatar.md) for the complete composition.
 
 ## Examples
 
@@ -55,7 +55,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { EditableTitle } from "@revido/kit";`
-- Live docs: /design/components/editable-title
+- Live docs: https://kit.revido.co/components/editable-title
 
 Inline record title editor for peek headers and create forms.
 
@@ -97,15 +97,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 
 ## Related
 
-- [TextField](/design/components/text-field.md)
-- [Sheet](/design/components/sheet.md)
-- [Peek](/design/components/peek.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Peek](https://kit.revido.co/components/peek.md)
 
 ## Agent readiness
 

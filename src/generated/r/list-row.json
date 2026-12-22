@@ -18,13 +18,13 @@
     {
       "path": "components/list-row.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/list-row\nimport { ListRow, Card, CardHeader, CardTitle, CardAction, Button, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n        <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n      </CardHeader>\n      <ListView aria-label=\"Recent shipments\" divided>\n        <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n      </ListView>\n    </Card>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/list-row\nimport { ListRow, Card, CardHeader, CardTitle, CardAction, Button, ListView } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle size=\"large\"><h2>Recent shipments</h2></CardTitle>\n        <CardAction><Button variant=\"outline\" size=\"sm\" href=\"/shipments\">All shipments</Button></CardAction>\n      </CardHeader>\n      <ListView aria-label=\"Recent shipments\" divided>\n        <ListRow id=\"1\" title=\"Femke Jansen\" subtitle=\"Utrecht · DPD\" href=\"/shipments/1\" />\n      </ListView>\n    </Card>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/list-row",
+    "docs": "https://kit.revido.co/components/list-row",
     "import": "import { ListRow } from \"@revido/kit\";"
   }
 }

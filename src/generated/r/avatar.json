@@ -14,13 +14,13 @@
     {
       "path": "components/avatar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/avatar\nimport { Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name=\"Ada Lovelace\" size=\"md\" />\n    <Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar\nimport { Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name=\"Ada Lovelace\" size=\"md\" />\n    <Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/avatar",
+    "docs": "https://kit.revido.co/components/avatar",
     "import": "import { Avatar } from \"@revido/kit\";"
   }
 }

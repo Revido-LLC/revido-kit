@@ -18,13 +18,13 @@
     {
       "path": "components/timeline.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/timeline\nimport { Timeline } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Timeline items={events} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/timeline\nimport { Timeline } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Timeline items={events} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/timeline",
+    "docs": "https://kit.revido.co/components/timeline",
     "import": "import { Timeline } from \"@revido/kit\";"
   }
 }

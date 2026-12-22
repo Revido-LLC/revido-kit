@@ -20,7 +20,7 @@ export const buttonVariants = cvaMerged(
   [
     "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium",
     "transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-    "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+    "outline-none focus-visible:ring-2 focus-visible:ring-ring",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     actionIconColor,
@@ -33,7 +33,7 @@ export const buttonVariants = cvaMerged(
     variants: {
       /** Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. */
       variant: {
-        primary: `bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 ${pressShadow}`,
+        primary: `bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${pressShadow}`,
         secondary: `bg-secondary text-secondary-foreground hover:bg-secondary-hover pressed:bg-background-active ${pressShadow}`,
         outline: `border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active ${pressShadow}`,
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
@@ -306,8 +306,8 @@ export function Button({
             // position-exception: loading/icon-pending spinner overlays the reserved button label
             "absolute"
           } />
-          {/* Keeps the label's width while hidden, so the button doesn't jump. */}
-          <span className="invisible contents">{children}</span>
+          {/* Transparent, not `invisible`: the label keeps its width and still names the button for screen readers. */}
+          <span data-slot="button-loading-label" className="inline-flex min-w-0 items-center justify-center [gap:inherit] opacity-0">{children}</span>
         </>
       ) : (
         children

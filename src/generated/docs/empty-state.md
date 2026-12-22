@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { EmptyState } from "@revido/kit";`
-- Live docs: /design/components/empty-state
+- Live docs: https://kit.revido.co/components/empty-state
 
 Empty result: icon + one line + optional action. Use when a list, board or
 search has nothing to show — never a spinner or skeleton for “no data”.
@@ -117,9 +117,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Skeleton](/design/components/skeleton.md)
-- [Button](/design/components/button.md)
-- [Card](/design/components/card.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 

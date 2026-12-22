@@ -15,13 +15,13 @@
     {
       "path": "components/range-calendar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/range-calendar\nimport { RangeCalendar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RangeCalendar aria-label=\"Reporting period\" visibleMonths={2} presets value={range} onChange={setRange} />\n    // Your own (translated) presets:\n    <RangeCalendar presets={[{ label: \"Deze week\", range: (t) => ({ start: startOfWeek(t, \"nl-NL\"), end: t }) }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/range-calendar\nimport { RangeCalendar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RangeCalendar aria-label=\"Reporting period\" visibleMonths={2} presets value={range} onChange={setRange} />\n    // Your own (translated) presets:\n    <RangeCalendar presets={[{ label: \"Deze week\", range: (t) => ({ start: startOfWeek(t, \"nl-NL\"), end: t }) }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/range-calendar",
+    "docs": "https://kit.revido.co/components/range-calendar",
     "import": "import { RangeCalendar } from \"@revido/kit\";"
   }
 }

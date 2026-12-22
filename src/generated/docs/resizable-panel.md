@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { ResizablePanel } from "@revido/kit";`
-- Live docs: /design/components/resizable-panel
+- Live docs: https://kit.revido.co/components/resizable-panel
 
 One pane of a `ResizableGroup`. Give it a stable `id` (layouts are keyed by
 it) and sizes like `defaultSize="30%"`, `minSize="240px"`, `maxSize="50%"`.
@@ -32,7 +32,7 @@ it) and sizes like `defaultSize="30%"`, `minSize="240px"`, `maxSize="50%"`.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ResizableGroup](/design/components/resizable-group.md) for the complete composition.
+See [ResizableGroup](https://kit.revido.co/components/resizable-group.md) for the complete composition.
 
 ## Examples
 
@@ -59,11 +59,11 @@ Usage fragment · Supply the application values shown below.
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [Sheet](/design/components/sheet.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
 
 ## Agent readiness
 

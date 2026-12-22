@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekTitle } from "@revido/kit";`
-- Live docs: /design/components/peek-title
+- Live docs: https://kit.revido.co/components/peek-title
 
 ## When to use
 
@@ -31,7 +31,7 @@
 | `render` | `DOMRenderFunction<"h1", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
 
-See [Peek](/design/components/peek.md) for the complete composition.
+See [Peek](https://kit.revido.co/components/peek.md) for the complete composition.
 
 ## Examples
 
@@ -55,10 +55,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Sheet](/design/components/sheet.md)
-- [ListView](/design/components/list-view.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [Dialog](/design/components/dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [ListView](https://kit.revido.co/components/list-view.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

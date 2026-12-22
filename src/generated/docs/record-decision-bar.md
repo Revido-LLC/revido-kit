@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordDecisionBar } from "@revido/kit";`
-- Live docs: /design/components/record-decision-bar
+- Live docs: https://kit.revido.co/components/record-decision-bar
 
 The current viewer's decision: one primary, one secondary and a concise reason.
 
@@ -33,7 +33,7 @@ The current viewer's decision: one primary, one secondary and a concise reason.
 | `secondary` | `RecordCta` |  | Secondary action in record decision bar; provide it when an alternative next step is available. |
 | `tone` | `"info" \| "warning"` | `"info"` | Semantic colour treatment for the record decision bar; choose it to convey status or action intent. |
 
-See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
 ## Examples
 
@@ -58,11 +58,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 

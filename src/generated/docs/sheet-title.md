@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { SheetTitle } from "@revido/kit";`
-- Live docs: /design/components/sheet-title
+- Live docs: https://kit.revido.co/components/sheet-title
 
 The sheet's accessible name. Same as `DialogTitle`.
 
@@ -32,7 +32,7 @@ The sheet's accessible name. Same as `DialogTitle`.
 | `render` | `DOMRenderFunction<"h1", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
 
-See [Sheet](/design/components/sheet.md) for the complete composition.
+See [Sheet](https://kit.revido.co/components/sheet.md) for the complete composition.
 
 ## Examples
 
@@ -64,9 +64,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [DialogTrigger](/design/components/dialog-trigger.md)
-- [ResizableGroup](/design/components/resizable-group.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [DialogTrigger](https://kit.revido.co/components/dialog-trigger.md)
+- [ResizableGroup](https://kit.revido.co/components/resizable-group.md)
 
 ## Agent readiness
 

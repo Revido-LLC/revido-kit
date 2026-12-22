@@ -19,13 +19,13 @@
     {
       "path": "components/conversation-outline-menu.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/conversation-outline-menu\nimport { ConversationOutlineMenu, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title=\"Portal access overview\" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: \"Sources\" }]} overflowActions={[{ label: \"Export\" }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-outline-menu\nimport { ConversationOutlineMenu, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title=\"Portal access overview\" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: \"Sources\" }]} overflowActions={[{ label: \"Export\" }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/conversation-outline-menu",
+    "docs": "https://kit.revido.co/components/conversation-outline-menu",
     "import": "import { ConversationOutlineMenu } from \"@revido/kit\";"
   }
 }

@@ -16,13 +16,13 @@
     {
       "path": "components/context-menu.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/context-menu\nimport { ContextMenu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const menu = useContextMenu();\n    <div {...menu.triggerProps}>…</div>\n    <ContextMenu {...menu.menuProps} onAction={run}>\n      <MenuItem id=\"open\">Open</MenuItem>\n    </ContextMenu>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/context-menu\nimport { ContextMenu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const menu = useContextMenu();\n    <div {...menu.triggerProps}>…</div>\n    <ContextMenu {...menu.menuProps} onAction={run}>\n      <MenuItem id=\"open\">Open</MenuItem>\n    </ContextMenu>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/context-menu",
+    "docs": "https://kit.revido.co/components/context-menu",
     "import": "import { ContextMenu } from \"@revido/kit\";"
   }
 }

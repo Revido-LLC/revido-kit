@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { GroupedBarChart } from "@revido/kit";`
-- Live docs: /design/components/grouped-bar-chart
+- Live docs: https://kit.revido.co/components/grouped-bar-chart
 
 Side-by-side bars for two or more series sharing a category axis (e.g. revenue
 and profit by month). Prefer `BarChart` for a single series. Bars draw
@@ -105,14 +105,14 @@ Usage fragment · Supply the application values shown below.
 - `--chart-2` — Chart series 2 (sequential cobalt). (oklch(0.79 0.1055 269.41) / dark oklch(0.875 0.0607 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [BarChart](/design/components/bar-chart.md)
-- [StackedBarChart](/design/components/stacked-bar-chart.md)
-- [StatCard](/design/components/stat-card.md)
-- [Tooltip](/design/components/tooltip.md)
+- [BarChart](https://kit.revido.co/components/bar-chart.md)
+- [StackedBarChart](https://kit.revido.co/components/stacked-bar-chart.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

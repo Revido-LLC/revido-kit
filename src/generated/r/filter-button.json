@@ -17,13 +17,13 @@
     {
       "path": "components/filter-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/filter-button\nimport { FilterButton, Toolbar, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n    {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-button\nimport { FilterButton, Toolbar, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n    {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/filter-button",
+    "docs": "https://kit.revido.co/components/filter-button",
     "import": "import { FilterButton } from \"@revido/kit\";"
   }
 }

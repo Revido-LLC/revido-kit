@@ -345,17 +345,20 @@ export function Peek({
       const max = window.innerWidth * MAX_WIDTH_RATIO;
       setWidth(Math.min(max, Math.max(MIN_WIDTH_PX, startWidth + delta)));
     };
-    const onUp = (upEvent: PointerEvent) => {
-      handle.releasePointerCapture(upEvent.pointerId);
+    // A touch drag the browser takes over ends in `pointercancel`, never `pointerup`.
+    const onEnd = (endEvent: PointerEvent) => {
+      if (handle.hasPointerCapture?.(endEvent.pointerId)) handle.releasePointerCapture(endEvent.pointerId);
       document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerup", onUp);
+      document.removeEventListener("pointerup", onEnd);
+      document.removeEventListener("pointercancel", onEnd);
       setWidth((current) => {
         if (current !== null) writeCookieWidth(widthCookie, current);
         return current;
       });
     };
     document.addEventListener("pointermove", onMove);
-    document.addEventListener("pointerup", onUp);
+    document.addEventListener("pointerup", onEnd);
+    document.addEventListener("pointercancel", onEnd);
   };
 
   // Same spring for enter and exit so close mirrors open (slide from/to the right).
@@ -417,10 +420,10 @@ export function Peek({
                     // direction-exception: peek resizes from the physical left edge
 
                     // position-exception: resize handle overlaps the Peek edge
-                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 touch-none cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
                     // position-exception: the after pseudo-element widens the drag target past the visible edge
                     "after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']",
-                    "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
+                    "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-2 focus-visible:ring-ring",
                   )}
                   onPointerDown={onResizePointerDown}
                   onKeyDown={(event) => {

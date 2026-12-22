@@ -331,7 +331,7 @@ function FieldPicker({
                       ) : null}
                       <ChevronRight
                         aria-hidden
-                        className="size-(--size-step-3-5) shrink-0 text-foreground-tertiary"
+                        className="size-(--size-step-3-5) shrink-0 text-foreground-tertiary rtl:rotate-180"
                       />
                     </span>
                   </CommandItem>
@@ -382,7 +382,7 @@ function FieldPicker({
           }}
           className="self-start text-foreground-tertiary sm:hidden"
         >
-          <ArrowLeft /> {t("All filters")}</Button>
+          <ArrowLeft aria-hidden className="rtl:rotate-180" /> {t("All filters")}</Button>
         {active ? (
           <OptionList
             isDisabled={isDisabled}
@@ -435,7 +435,7 @@ function FieldPicker({
 const segment = cn(
   "inline-flex h-full shrink-0 items-center gap-1.5 px-2 outline-none",
   interactiveMotion,
-  "focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35",
+  "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
 );
 
 function FilterChip({

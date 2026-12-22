@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Toaster, toast } from "@revido/kit";`
-- Live docs: /design/components/toaster
+- Live docs: https://kit.revido.co/components/toaster
 
 Mount once near the app root; then call `toast("Saved")`,
 `toast.success(…)`, `toast.error(…)` or `toast.promise(…)` from anywhere.
@@ -81,7 +81,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
 
 ## Agent readiness
 

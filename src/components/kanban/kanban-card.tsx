@@ -50,7 +50,7 @@ export function KanbanCard({ className, isDragging, isOverlay, isSelected, setNo
         if (ref) ref.current = node;
       }}
       className={cn(
-        "group gap-2 p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+        "group gap-2 p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring",
         interactiveMotion,
         isSelected && "border-primary bg-primary-subtle",
         isDragging && "opacity-50",
@@ -107,7 +107,7 @@ export function KanbanCardMenuButton({
       variant="ghost"
       size="icon-xs"
       aria-label={label}
-      className={cn("text-foreground-quaternary hover:text-foreground", interactiveMotion, className)}
+      className={cn("text-foreground-tertiary hover:text-foreground", interactiveMotion, className)}
       onClick={(event) => {
         event.stopPropagation();
         onClick?.(event);

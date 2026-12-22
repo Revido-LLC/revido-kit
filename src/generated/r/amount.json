@@ -18,13 +18,13 @@
     {
       "path": "components/amount.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/amount\nimport { Amount } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Amount value={-1.5} signDisplay=\"exceptZero\" tone=\"sign\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/amount\nimport { Amount } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Amount value={-1.5} signDisplay=\"exceptZero\" tone=\"sign\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/amount",
+    "docs": "https://kit.revido.co/components/amount",
     "import": "import { Amount } from \"@revido/kit\";"
   }
 }

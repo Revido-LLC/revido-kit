@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Tooltip } from "@revido/kit";`
-- Live docs: /design/components/tooltip
+- Live docs: https://kit.revido.co/components/tooltip
 
 A short text hint for an icon-only or truncated control, optionally with its
 keyboard shortcut. Opens after 500ms of hover or on keyboard focus.
@@ -92,9 +92,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Kbd](/design/components/kbd.md)
-- [Button](/design/components/button.md)
-- [Popover](/design/components/popover.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Popover](https://kit.revido.co/components/popover.md)
 
 ## Agent readiness
 

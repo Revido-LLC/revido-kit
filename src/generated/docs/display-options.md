@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { DisplayOptions } from "@revido/kit";`
-- Live docs: /design/components/display-options
+- Live docs: https://kit.revido.co/components/display-options
 
 Everything about how a list looks, in one compact panel (Linear's Display):
 one row per setting, every choice a dropdown — **Layout** (Board / List),
@@ -137,9 +137,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [FilterBar](/design/components/filter-bar.md)
-- [SegmentedControl](/design/components/segmented-control.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [FilterBar](https://kit.revido.co/components/filter-bar.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
 
 ## Agent readiness
 

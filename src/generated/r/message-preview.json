@@ -15,13 +15,13 @@
     {
       "path": "components/message-preview.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/message-preview\nimport { MessagePreview, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-preview\nimport { MessagePreview, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/message-preview",
+    "docs": "https://kit.revido.co/components/message-preview",
     "import": "import { MessagePreview } from \"@revido/kit\";"
   }
 }

@@ -14,13 +14,13 @@
     {
       "path": "components/separator.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/separator\nimport { Separator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Separator />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/separator\nimport { Separator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Separator />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "beta",
-    "docs": "/design/components/separator",
+    "docs": "https://kit.revido.co/components/separator",
     "import": "import { Separator } from \"@revido/kit\";"
   }
 }

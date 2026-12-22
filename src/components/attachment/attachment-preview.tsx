@@ -1,5 +1,7 @@
 "use client";
 
+import type { KitMessageKey } from "../../lib/messages";
+import { useKitMessages } from "../../providers/kit-messages";
 import { CircleAlert, Download, FileQuestion, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { createElement, useEffect, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
@@ -118,7 +120,7 @@ function markdownNodes(tokens: Token[]): ReactNode {
       case "link": {
         const link = token as Tokens.Link;
         const children = markdownNodes(link.tokens);
-        return safeMarkdownHref(link.href) ? <AriaLink key={key} href={link.href} rel="noopener noreferrer" className="text-primary-text underline outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{children}</AriaLink> : <span key={key}>{children}</span>;
+        return safeMarkdownHref(link.href) ? <AriaLink key={key} href={link.href} rel="noopener noreferrer" className="text-primary-text underline outline-none focus-visible:ring-2 focus-visible:ring-ring">{children}</AriaLink> : <span key={key}>{children}</span>;
       }
       case "image": return <span key={key}>{(token as Tokens.Image).text}</span>;
       case "table": {
@@ -154,7 +156,21 @@ export function isEmbeddableSource(src: string): boolean {
   }
 }
 
-export function AttachmentPreview({ item, content, onOpenChange, downloadHref, items, onNavigate, typeLabel, downloadLabel = "Download", closeLabel = "Close", openInNewTabLabel = "Open in new tab", loadingLabel = "Loading preview", unavailableLabel = "Preview unavailable", errorLabel = "Could not preview this file", retryLabel = "Retry", truncatedLabel = "Showing the first part of this file.", previousLabel = "Previous file", nextLabel = "Next file", positionLabel = (index, total) => `${index} of ${total}`, sheetLabel = (index) => `Sheet ${index}`, sheetsLabel = "Sheets", className, ref, ...props }: AttachmentPreviewProps) {
+export function AttachmentPreview({ item, content, onOpenChange, downloadHref, items, onNavigate, typeLabel, downloadLabel: downloadLabelOverride, closeLabel: closeLabelOverride, openInNewTabLabel: openInNewTabLabelOverride, loadingLabel: loadingLabelOverride, unavailableLabel: unavailableLabelOverride, errorLabel: errorLabelOverride, retryLabel: retryLabelOverride, truncatedLabel: truncatedLabelOverride, previousLabel: previousLabelOverride, nextLabel: nextLabelOverride, positionLabel: positionLabelOverride, sheetLabel: sheetLabelOverride, sheetsLabel: sheetsLabelOverride, className, ref, ...props }: AttachmentPreviewProps) {
+  const t = useKitMessages();
+  const downloadLabel = downloadLabelOverride ?? t("Download");
+  const closeLabel = closeLabelOverride ?? t("Close");
+  const openInNewTabLabel = openInNewTabLabelOverride ?? t("Open in new tab");
+  const loadingLabel = loadingLabelOverride ?? t("Loading preview");
+  const unavailableLabel = unavailableLabelOverride ?? t("Preview unavailable");
+  const errorLabel = errorLabelOverride ?? t("Could not preview this file");
+  const retryLabel = retryLabelOverride ?? t("Retry");
+  const truncatedLabel = truncatedLabelOverride ?? t("Showing the first part of this file.");
+  const previousLabel = previousLabelOverride ?? t("Previous file");
+  const nextLabel = nextLabelOverride ?? t("Next file");
+  const sheetsLabel = sheetsLabelOverride ?? t("Sheets");
+  const positionLabel = positionLabelOverride ?? ((current: number, total: number) => t("{current} of {total}", { current, total }));
+  const sheetLabel = sheetLabelOverride ?? ((sheet: number) => t("Sheet {index}", { index: sheet }));
   const { locale } = useLocale();
   const index = item && items ? items.findIndex((file) => file.id === item.id) : -1;
   const canNavigate = Boolean(items && items.length >= 2 && index >= 0 && onNavigate);
@@ -180,7 +196,7 @@ export function AttachmentPreview({ item, content, onOpenChange, downloadHref, i
   const truncated = (content.kind === "text" || content.kind === "table") && content.truncated;
   const body = content.kind === "image" ? <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto"><img src={content.src} alt={content.alt ?? item.name} className="max-h-full max-w-full object-contain" /></div>
     : content.kind === "pdf" && !isEmbeddableSource(content.src) ? <EmptyState icon={FileQuestion} title={unavailableLabel} density="compact" className="flex-1" />
-    : content.kind === "pdf" ? <div className="flex min-h-0 flex-1 flex-col gap-2"><iframe title={item.name} src={content.src} referrerPolicy="no-referrer" className="min-h-0 w-full flex-1 rounded-card border border-border" /><AriaLink href={content.src} target="_blank" rel="noopener noreferrer" className="self-start text-xs text-primary-text underline outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{openInNewTabLabel}</AriaLink></div>
+    : content.kind === "pdf" ? <div className="flex min-h-0 flex-1 flex-col gap-2"><iframe title={item.name} src={content.src} referrerPolicy="no-referrer" className="min-h-0 w-full flex-1 rounded-card border border-border" /><AriaLink href={content.src} target="_blank" rel="noopener noreferrer" className="self-start text-xs text-primary-text underline outline-none focus-visible:ring-2 focus-visible:ring-ring">{openInNewTabLabel}</AriaLink></div>
     : content.kind === "text" ? content.format === "markdown" ? <Prose density="compact" className="min-h-0 flex-1 overflow-auto">{markdownNodes(marked.lexer(content.text))}</Prose> : <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-foreground">{content.text}</pre>
     : content.kind === "table" ? content.sheets.length > 1 ? <Tabs key={item.id} defaultSelectedKey="0" className="min-h-0 flex-1"><TabList aria-label={sheetsLabel}>{content.sheets.map((sheet, sheetIndex) => <Tab key={sheetIndex} id={String(sheetIndex)}>{sheet.name ?? sheetLabel(sheetIndex + 1)}</Tab>)}</TabList>{content.sheets.map((sheet, sheetIndex) => <TabPanel key={sheetIndex} id={String(sheetIndex)} className="min-h-0 flex-1"><SheetTable sheet={sheet} /></TabPanel>)}</Tabs> : content.sheets[0] ? <SheetTable sheet={content.sheets[0]} /> : <EmptyState icon={FileQuestion} title={unavailableLabel} density="compact" />
     : content.kind === "loading" ? <div role="status" aria-label={loadingLabel} className="flex flex-1 flex-col gap-3"><Skeleton className="h-(--size-step-8) w-2/3" /><Skeleton className="h-(--size-step-4) w-full" /><Skeleton className="h-(--size-step-4) w-3/4" /></div>
@@ -194,12 +210,12 @@ export function AttachmentPreview({ item, content, onOpenChange, downloadHref, i
       <div data-slot="attachment-preview-frame" className={cn("flex min-h-0 flex-1 flex-col", fillsFrame ? "h-(--size-step-160) max-h-full" : "max-h-(--size-step-160)")}>
       <DialogHeader className="flex-row items-center gap-3 border-b border-border pb-3">
         <Icon aria-hidden className="size-(--size-step-5) shrink-0 text-foreground-tertiary" />
-        <div className="min-w-0 flex-1"><DialogTitle title={item.name} className="truncate">{middleName(item.name)}</DialogTitle><p className="text-xs text-foreground-tertiary">{typeLabel ?? attachmentTypeLabel(item)} · {formatFileSize(item.size, locale)}</p></div>
+        <div className="min-w-0 flex-1"><DialogTitle title={item.name} className="truncate">{middleName(item.name)}</DialogTitle><p className="text-xs text-foreground-tertiary">{typeLabel ?? t(attachmentTypeLabel(item) as KitMessageKey)} · {formatFileSize(item.size, locale)}</p></div>
         {downloadHref ? <AriaLink href={downloadHref} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary", size: "sm" })}><Download aria-hidden className="size-(--size-step-4)" />{downloadLabel}</AriaLink> : null}
         <Button variant="ghost" size="icon-sm" aria-label={closeLabel} onPress={() => onOpenChange(false)}><X aria-hidden /></Button>
       </DialogHeader>
       <DialogBody className="min-h-0 flex-1 pt-3">{body}{truncated ? <p className="shrink-0 text-xs text-foreground-tertiary">{truncatedLabel}</p> : null}</DialogBody>
-      {canNavigate ? <div className="flex shrink-0 items-center justify-center gap-3 border-t border-border px-5 py-2"><Button variant="ghost" size="icon-sm" aria-label={previousLabel} disabled={index === 0} onPress={() => navigate(-1)}><ChevronLeft aria-hidden /></Button><span className="text-xs text-foreground-tertiary">{positionLabel(index + 1, items!.length)}</span><Button variant="ghost" size="icon-sm" aria-label={nextLabel} disabled={index === items!.length - 1} onPress={() => navigate(1)}><ChevronRight aria-hidden /></Button></div> : null}
+      {canNavigate ? <div className="flex shrink-0 items-center justify-center gap-3 border-t border-border px-5 py-2"><Button variant="ghost" size="icon-sm" aria-label={previousLabel} disabled={index === 0} onPress={() => navigate(-1)}><ChevronLeft aria-hidden className="rtl:rotate-180" /></Button><span className="text-xs text-foreground-tertiary">{positionLabel(index + 1, items!.length)}</span><Button variant="ghost" size="icon-sm" aria-label={nextLabel} disabled={index === items!.length - 1} onPress={() => navigate(1)}><ChevronRight aria-hidden className="rtl:rotate-180" /></Button></div> : null}
       </div>
     </div>
   </Dialog>;

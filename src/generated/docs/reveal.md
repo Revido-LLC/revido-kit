@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Reveal } from "@revido/kit";`
-- Live docs: /design/components/reveal
+- Live docs: https://kit.revido.co/components/reveal
 
 A CSS-only entrance. Server-rendered content becomes visible without hydration.
 
@@ -59,7 +59,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Skeleton](/design/components/skeleton.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

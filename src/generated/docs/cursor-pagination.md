@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CursorPagination } from "@revido/kit";`
-- Live docs: /design/components/cursor-pagination
+- Live docs: https://kit.revido.co/components/cursor-pagination
 
 Previous/next navigation for opaque cursor windows without a known total.
 The app owns cursors, history and the summary. Use Pagination for counted
@@ -40,7 +40,7 @@ pages; this footer intentionally shows no page numbers or size picker.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Pagination](/design/components/pagination.md) for the complete composition.
+See [Pagination](https://kit.revido.co/components/pagination.md) for the complete composition.
 
 ## Examples
 
@@ -63,9 +63,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DataTable](/design/components/data-table.md)
-- [Select](/design/components/select.md)
-- [Button](/design/components/button.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

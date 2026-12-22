@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatThread, ChatBubble, ChatMessageGroup, ChatDaySeparator, ChatUnreadDivider, ChatSystemNotice, ChatComposerShell } from "@revido/kit";`
-- Live docs: /design/components/chat-thread
+- Live docs: https://kit.revido.co/components/chat-thread
 
 Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,
 and announce only appended messages (history never re-announces). Set a height with className.
@@ -113,11 +113,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Avatar](/design/components/avatar.md)
-- [Editor](/design/components/editor.md)
-- [Timeline](/design/components/timeline.md)
-- [Badge](/design/components/badge.md)
-- [Tooltip](/design/components/tooltip.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Editor](https://kit.revido.co/components/editor.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

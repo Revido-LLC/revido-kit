@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { AuthLayout } from "@revido/kit";`
-- Live docs: /design/components/auth-layout
+- Live docs: https://kit.revido.co/components/auth-layout
 
 Responsive frame for sign-in, recovery and workspace setup outside an app
 shell. Owns readable widths, heading hierarchy and the gap between form
@@ -77,10 +77,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
-- [TextField](/design/components/text-field.md)
-- [Button](/design/components/button.md)
-- [Page](/design/components/page.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Page](https://kit.revido.co/components/page.md)
 
 ## Agent readiness
 

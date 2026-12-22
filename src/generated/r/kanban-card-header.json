@@ -17,13 +17,13 @@
     {
       "path": "components/kanban-card-header.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kanban-card-header\nimport { KanbanCardHeader, KanbanCard, KanbanCardTitle, KanbanCardTags, KanbanCardTag, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-header\nimport { KanbanCardHeader, KanbanCard, KanbanCardTitle, KanbanCardTags, KanbanCardTag, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/kanban-card-header",
+    "docs": "https://kit.revido.co/components/kanban-card-header",
     "import": "import { KanbanCardHeader } from \"@revido/kit\";"
   }
 }

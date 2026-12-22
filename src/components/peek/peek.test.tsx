@@ -162,3 +162,22 @@ describe("peekWidthFromCookie", () => {
     expect(peekWidthFromCookie(undefined, "revido-peek-width", 480)).toBe(480);
   });
 });
+
+describe("Peek resize", () => {
+  it.each(["pointerup", "pointercancel"])("stops following the pointer after %s", async (end) => {
+    HTMLElement.prototype.setPointerCapture = () => {};
+    HTMLElement.prototype.releasePointerCapture = () => {};
+    render(<Peek defaultOpen><PeekTitle>Alpha</PeekTitle></Peek>);
+    const handle = await screen.findByRole("separator");
+    const panel = document.querySelector<HTMLElement>('[data-slot="peek"]')!;
+    const send = (type: string, clientX: number, target: Element | Document) => fireEvent(target, Object.assign(new MouseEvent(type, { bubbles: true, clientX }), { pointerId: 1 }));
+    send("pointerdown", 500, handle);
+    send("pointermove", 400, document);
+    const width = panel.style.width;
+    send(end, 400, handle);
+    send("pointermove", 100, document);
+    expect(panel.style.width).toBe(width);
+    // Without this the browser takes a touch drag for scrolling and cancels it.
+    expect(handle).toHaveClass("touch-none");
+  });
+});

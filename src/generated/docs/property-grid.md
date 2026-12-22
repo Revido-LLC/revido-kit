@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { PropertyGrid } from "@revido/kit";`
-- Live docs: /design/components/property-grid
+- Live docs: https://kit.revido.co/components/property-grid
 
 One or two tightly spaced columns of record properties. Use inside a
 compact Disclosure. RecordDrawer rail placement always uses one shared label track.
@@ -102,8 +102,8 @@ export default function PropertyAnatomy() {
 
 ## Related
 
-- [PropertyField](/design/components/property-field.md)
-- [Disclosure](/design/components/disclosure.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
 
 ## Agent readiness
 

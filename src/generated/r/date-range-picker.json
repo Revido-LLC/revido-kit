@@ -21,7 +21,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/date-range-picker",
+    "docs": "https://kit.revido.co/components/date-range-picker",
     "import": "import { DateRangePicker } from \"@revido/kit\";"
   }
 }

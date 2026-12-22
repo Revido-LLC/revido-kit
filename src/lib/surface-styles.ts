@@ -16,7 +16,7 @@ export const interactiveMotion =
 
 /** Keyboard focus ring with native :focus-visible fallback for [data-rac] elements. */
 export const focusRing =
-  "outline-none focus-visible:ring-3 focus-visible:ring-ring/28 [&:focus-visible]:ring-3 [&:focus-visible]:ring-ring/28";
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring [&:focus-visible]:ring-2 [&:focus-visible]:ring-ring";
 
 /** Shared disabled state suppressing cursor and shadow lift. */
 export const disabledState =

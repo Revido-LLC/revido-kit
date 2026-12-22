@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@revido/kit";`
-- Live docs: /design/components/card
+- Live docs: https://kit.revido.co/components/card
 
 A surface that groups related content: 8px radius, card background, 1px
 border, soft shadow in light mode. `variant="interactive"` adds a hover
@@ -192,8 +192,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

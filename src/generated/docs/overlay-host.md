@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { OverlayHost } from "@revido/kit";`
-- Live docs: /design/components/overlay-host
+- Live docs: https://kit.revido.co/components/overlay-host
 
 Renders the Kit overlays (Popover, Menu, Select, Tooltip, FilterButton…)
 opened inside `children` into this subtree instead of `document.body`.
@@ -48,9 +48,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [Popover](/design/components/popover.md)
-- [Menu](/design/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

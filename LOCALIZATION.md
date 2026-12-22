@@ -30,106 +30,155 @@ KitRenderer's `renderPlaceholder(type, diagnostics)` replaces the entire fallbac
 <KitRenderer spec={spec} renderPlaceholder={() => <p role="status">Deze inhoud is niet beschikbaar.</p>} />
 ```
 
-## Every new override
+## Every message key
+
+This table is generated from the source by `pnpm build`; do not edit it.
 
 For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvider.messages[key]` or nested `KitProvider.messages[key]`). File names identify the components and their internal parts; e.g. `display-options/display-options` is DisplayOptions. All listed keys retain their exact English default. These include accessible names, tooltips, live announcements, action labels, errors and empty states. Pure priority/keyboard helpers use their `messages` argument instead.
 
+<!-- generated:messages -->
 | Component / implementation | Message keys |
 |---|---|
-| draft-status/draft-status | `Loading draft…`; `Saved`; `Saving…`; `Offline · retrying`; `Not saved · retry`; `Retry` |
+| agent/bridge | `failed` |
 | agent/data-table-target | `clear row selection`; `clear the row filter`; `filter rows by “{query}”`; `select {count} rows`; `sort {column} ascending`; `sort {column} descending` |
 | agent/proposal | `A person must review this suggestion`; `Accept`; `Accept suggestion`; `Couldn't save the decision. {error}`; `Reject`; `Reject suggestion`; `The selection mode changed.`; `The suggested option is no longer available.`; `The suggested tab is no longer available.`; `The suggested value is outside the current bounds.`; `There is no record in the suggested direction.`; `This control is disabled.`; `This drawer is closed.`; `This record changed. Review a new suggestion.`; `This suggestion belongs to a different record or field.`; `This suggestion's target is no longer mounted.`; `Try again.`; `{actor} suggests`; `{actor} suggests {description}` |
-| agent/targets | `None`; `add a comment: {body}`; `close this record`; `collapse this section`; `expand this section`; `navigate to the next record`; `navigate to the previous record`; `open this record`; `select the {key} tab`; `set {label} to {value}` |
-| agent/use-agent-proposals | `Awaiting reviewer` |
+| agent/runtime | `failed` |
+| agent/targets | `None`; `Step {current} of {total}`; `add a comment: {body}`; `close this record`; `collapse this section`; `expand this section`; `failed`; `navigate to the next record`; `navigate to the previous record`; `open this record`; `select the {key} tab`; `set {label} to {value}` |
+| agent/types | `failed` |
+| agent/use-agent-proposals | `Awaiting reviewer`; `failed` |
+| address-fields/address-data | `MD` |
+| address-fields/address-fields | `Address`; `Choose an option from the list.`; `Country`; `This state doesn't match the postal code.`; `Use a format like {example}.`; `Use at most {maxLength} characters.`; `{label} is required.`; `{postcode} is in {state}.` |
+| address-fields/address-format | `Addition`; `Address line 3`; `Apartment, suite, etc.`; `Area`; `City`; `County`; `Department`; `District`; `Do/Si`; `Eircode`; `Emirate`; `House number`; `Island`; `Neighbourhood`; `Oblast`; `PIN code`; `Parish`; `Post town`; `Postal code`; `Prefecture`; `Province`; `Sorting code`; `State`; `Street`; `Street address`; `Suburb`; `Townland`; `Village / township`; `ZIP code` |
+| address-fields/address-messages | `Address line 3`; `Apartment, suite, etc.`; `District`; `Do/Si`; `Eircode`; `House number`; `Oblast`; `PIN code`; `Post town`; `Postal code`; `Sorting code`; `Street address`; `Townland`; `Village / township`; `ZIP code` |
+| address-fields/us-zip-states | `MD` |
 | alert-dialog/alert-dialog | `Cancel`; `Confirm`; `Delete`; `Press and hold the button for {seconds} seconds to confirm.` |
 | amount/amount | `Not available` |
+| attachment/attachment-card | `CSV`; `Excel`; `File`; `MD`; `Open {name}`; `PDF`; `Word` |
+| attachment/attachment-chip | `Open {name}`; `Remove {name}`; `Retry {name}` |
+| attachment/attachment-list | `+{count} more`; `Attachments` |
+| attachment/attachment-preview | `Close`; `Could not preview this file`; `Download`; `Loading preview`; `Next file`; `Open in new tab`; `Preview unavailable`; `Previous file`; `Retry`; `Sheet {index}`; `Sheets`; `Showing the first part of this file.`; `{current} of {total}` |
 | avatar/avatar | `{count} more` |
-| bar-chart/bar-chart | `Label`; `No data to display`; `Value`; `{name} data` |
+| bar-chart/bar-chart | `Bar chart`; `Label`; `No data to display`; `Value`; `{name} data` |
 | breadcrumbs/breadcrumbs | `Breadcrumbs`; `Show hidden breadcrumbs` |
-| button/button | `(opens in a new tab)` |
+| bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
+| button/button | `(opens in a new tab)`; `Enter` |
 | button/hold-to-confirm-button | `Press and hold for {seconds} seconds to confirm.` |
 | calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `Last 30 days`; `Last 7 days`; `Last month`; `Later years`; `Next year`; `Pick an end date`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Year to date`; `{count} day`; `{count} days` |
 | callout/callout | `Dismiss message`; `Hide details`; `Show details` |
 | callout/checklist | `Add`; `Blocked`; `Done`; `Missing`; `Open`; `Optional`; `Requirements`; `Requirements ready`; `Show {count} more requirements`; `To do`; `{action} {label}`; `{count} done` |
+| card/collapsible-card | `Hide details`; `Show details` |
+| chat/chat-message-actions | `Message actions`; `More message actions`; `React`; `Reply` |
+| chat/chat-reaction-picker | `Choose a reaction`; `Emoji results`; `More emoji`; `No emoji found`; `Quick reactions`; `React with {emoji}`; `Search emoji` |
+| chat/chat-reply-preview | `Audio`; `Cancel editing`; `Cancel reply`; `Document`; `Editing message`; `Photo`; `Replying to {sender}`; `Video` |
+| chat/chat-thread | `1 new message`; `Chat messages`; `Could not load older messages. Try again.`; `Jump to latest`; `Load older messages`; `Loading older messages…`; `{count} new messages` |
+| chat/chat | `1 new message`; `Media unavailable`; `Message attachments`; `Open {name}`; `Reply to {sender}: {text}`; `Retry`; `Retry sending message`; `This message was deleted`; `Unsupported message`; `delivered`; `edited`; `failed`; `read`; `sending`; `sent`; `{count} new messages`; `{emoji}, {count} reactions`; `{sender}, {time}: {text}`; `{sender}, {time}: {text}, {status}` |
+| chat/group-chat-messages | `Today`; `Yesterday` |
+| citation-marker/citation-marker | `Source {number}: {title}` |
 | color-picker/color-picker | `Hex`; `Hue`; `Preset colors`; `Saturation and brightness`; `Use {color}` |
-| combobox/combobox | `Loading`; `Loading…`; `No results` |
-| bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
-| steps/steps | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
-| step-dots/step-dots | `Steps`; `Step {current} of {total}` |
-| tag-field/tag-field | `Remove {tag}` |
+| combo-chart/combo-chart | `Category`; `Combo chart`; `No data to display`; `{name} data` |
+| combobox/combobox | `Enter`; `Loading`; `Loading…`; `No results` |
 | command/command | `Command palette`; `Loading…` |
-| data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
-| data-table/data-table | `Loading`; `Loading {label}`; `Select {row}` |
-| date-picker/date-picker | `Add date`; `Add dates`; `Clear`; `Done`; `End`; `End date`; `Start`; `Start date` |
+| context-meter/context-meter | `Context used`; `Estimating…` |
+| conversation-empty/conversation-empty | `Suggestions` |
+| conversation/conversation-outline | `Your messages`; `Your questions` |
+| conversation/conversation | `Conversation`; `Jump to latest` |
+| data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Enter`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Tab`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
+| data-table/data-table | `Loading`; `Loading {label}`; `No rows`; `Select {row}` |
+| date-picker/date-picker | `Add date`; `Add dates`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |
 | description-list/description-list | `None` |
 | dialog/dialog | `Cancel` |
 | disclosure/disclosure | `No {label} yet`; `items`; `{count} items` |
 | display-options/display-options | `Ascending`; `Ascending — click for descending`; `Descending`; `Descending — click for ascending`; `Display`; `Display options`; `Display properties`; `Grouping`; `Layout`; `No grouping`; `Ordering`; `Reset to default`; `Show empty groups`; `{label}, customised` |
-| editable-title/editable-title | `Name…` |
+| draft-status/draft-status | `Loading draft…`; `Not saved · retry`; `Offline · retrying`; `Retry`; `Saved`; `Saving…` |
+| editable-title/editable-title | `Edit {label}`; `Enter`; `Name…` |
 | file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{label} errors` |
-| filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
-| inline-add-row/inline-add-row | `Could not create the item. Try again.`; `Open full form` |
+| file-preview/file-preview-dialog | `Download`; `Download the file to open it on your device.`; `Loading preview…`; `Preview isn't available for {type} files`; `Preview unavailable` |
+| file-preview/file-preview | `1 page`; `Archive`; `File`; `Fit to view`; `Fit to width`; `Loading preview…`; `PDF`; `Page {page} of {total}`; `Presentation`; `Showing {shown} of {total} pages. Download the file to see the rest.`; `Spreadsheet`; `Zoom in`; `Zoom out`; `{count} pages` |
+| filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Backspace`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
+| grouped-bar-chart/grouped-bar-chart | `Category`; `Grouped bar chart`; `No data to display`; `{name} data` |
+| hover-card/hover-card | `Preview` |
+| image-viewer/image-viewer | `Close`; `Image`; `Next`; `Previous` |
+| inline-add-row/inline-add-row | `Could not create the item. Try again.`; `Enter`; `Open full form` |
 | input/text-field | `Copied`; `Copy value`; `Copy {label}` |
-| kanban/kanban | `Add item`; `Drop here`; `Kanban board` |
 | kanban/kanban-card | `Card actions` |
+| kanban/kanban | `Add item`; `Drop here`; `Kanban board` |
 | kbd/kbd | `Alt`; `Backspace`; `Ctrl`; `Del`; `Enter`; `Esc`; `Shift`; `Space`; `Tab`; `Win` |
 | link/link | `(opens in a new tab)` |
-| list-view/list-view | `Move up`; `Move down`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
+| list-view/list-view | `Move down`; `Move up`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
 | menu/menu | `Context menu` |
-| meter/meter | `Not started`; `Remaining`; `projected` |
-| multi-combobox/multi-combobox | `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
-| one-time-code-field/one-time-code-field | `Digit {index} of {count}` |
+| message/message-group | `Answer actions`; `Copy answer` |
+| message/message | `+{count} more`; `Attachments`; `Copied`; `Copy`; `Couldn't copy`; `Edit`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.`; `failed` |
+| meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
+| model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
+| multi-combobox/multi-combobox | `Backspace`; `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
+| one-time-code-field/one-time-code-field | `Backspace`; `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
-| page/page-bar and page/page-header | `Back`; `Back to {label}`; `Breadcrumb`; `More page actions`; `Your questions`; `previous page` |
-| page/page-header | `More page actions` |
-| conversation/conversation-outline | `Your questions` |
-| message/message-group | `Copy answer` |
-| phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
-| address-fields/address-fields | `Address`; `Country`; field labels `Street`; `Street address`; `House number`; `Addition`; `Apartment, suite, etc.`; `Address line 3`; `City`; `District`; `Post town`; `Suburb`; `Neighbourhood`; `Townland`; `Village / township`; `Area`; `County`; `Department`; `Do/Si`; `Emirate`; `Island`; `Oblast`; `Parish`; `Prefecture`; `Province`; `State`; `Postal code`; `ZIP code`; `PIN code`; `Eircode`; `Sorting code`; errors `{label} is required.`; `Use a format like {example}.`; `Choose an option from the list.`; `Use at most {maxLength} characters.` (Dutch catalog: `addressMessagesNl`) |
+| page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
+| page/page-header | `Back`; `More page actions`; `Your questions` |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
-| peek/peek | `Resize peek` |
+| peek/peek | `Enter`; `Resize peek`; `Tab` |
+| phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
 | progress-pill/progress-pill | `Progress` |
 | progress-ring/progress-ring | `Progress` |
-| property/property-link | `Add link`; `Edit {label}`; `https://…` |
-| property/property-select | `Choose {label}`; `No options found.`; `Search {label}`; `Search…` |
+| property/property-link | `Add link`; `Edit {label}`; `Enter`; `https://…` |
+| property/property-select | `Choose {label}`; `No options found.`; `None`; `Search {label}`; `Search…`; `Select…` |
 | record-drawer/comment-visibility-badge | `Internal`; `Internal because the parent comment is internal`; `Internal — click to share with the client`; `Internal — only the team can see this comment`; `Shared`; `Shared — click to make internal` |
 | record-drawer/record-actions | `Couldn't save.`; `Couldn't save. Try again.`; `Retry`; `{label} completed` |
 | record-drawer/record-comments-layout | `Activity`; `Activity filter`; `Activity filters`; `All`; `Comment stream`; `Comments`; `Fields`; `Hide changes`; `Jump to latest`; `New`; `Record activity`; `Show {count} earlier update`; `Show {count} earlier updates`; `Status`; `and {count} more change`; `and {count} more changes`; `comment`; `event`; `{count} more replies`; `{kind} {date}` |
-| record-drawer/record-drawer | `Action in progress`; `Discard`; `Discard changes?`; `Keep editing`; `Leave anyway`; `Record`; `Record properties`; `The action is still running. Leaving this record will not cancel it.`; `Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again.` |
+| record-drawer/record-drawer | `Action in progress`; `Discard`; `Discard changes?`; `Enter`; `Keep editing`; `Leave anyway`; `Record`; `Record properties`; `The action is still running. Leaving this record will not cancel it.`; `Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again.` |
+| record-drawer/record-event-line | `Time unavailable` |
 | record-drawer/record-footer | `Cancel` |
-| record-drawer/record-header | `Back`; `Close`; `Collapse`; `Copy link`; `Copying link…`; `Couldn't copy link`; `Expand`; `Link to {label} copied`; `More actions`; `Next record`; `Previous record`; `Record actions`; `{current} of {total}` |
-| records/record-list | `1 record`; `{count} records`; `This record isn't available to you`; `1 record isn't available to you`; `{count} records aren't available to you`; `Couldn't load this record`; `Couldn't load these records`; `Couldn't load 1 record`; `Couldn't load {count} records`; `Retry`; `Retrying…`; `Show {count} more` |
-| records/record-peek | `Ask Rev about this`; `Open page`; `This record isn't available to you`; `Couldn't load this record`; `Couldn't load this section`; `Retry`; `Retrying…` |
-| hover-card/hover-card | `Preview` |
+| record-drawer/record-header | `Back`; `Close`; `Collapse`; `Copy link`; `Copying link…`; `Couldn't copy link`; `Esc`; `Expand`; `Link to {label} copied`; `More actions`; `Next record`; `Previous record`; `Record actions`; `{current} of {total}` |
+| records/record-card | `Enter` |
+| records/record-list | `1 record`; `1 record isn't available to you`; `Couldn't load 1 record`; `Couldn't load these records`; `Couldn't load this record`; `Couldn't load {count} records`; `Retry`; `Retrying…`; `Show {count} more`; `This record isn't available to you`; `{count} records`; `{count} records aren't available to you` |
+| records/record-peek | `Ask Rev about this`; `Couldn't load this record`; `Couldn't load this section`; `Open page`; `Record`; `Retry`; `Retrying…`; `This record isn't available to you` |
+| records/record-row | `Enter` |
+| records/types | `Assignee`; `Bug`; `Client`; `Deal`; `Doc`; `Feature`; `Folder`; `Main contact`; `Meeting`; `Module`; `Person`; `Project`; `Proposal`; `Role`; `Task` |
 | search-field/search-field | `Search` |
 | select/select | `Select…` |
+| setup-checklist/setup-checklist | `Done`; `Remaining`; `{count} more` |
 | sidebar/sidebar | `Close navigation`; `Collapse sidebar`; `Expand sidebar`; `Open navigation` |
 | sort-menu/sort-menu | `Ascending`; `Descending`; `Direction`; `Order by`; `Reset to default`; `Sort`; `Sort by`; `{label}: default order`; `{label}: {field}, {direction}` |
 | spinner/spinner | `Loading` |
 | split-button/split-button | `Done`; `More options`; `Unable to complete the action. Try again.`; `{label} actions` |
-| timeline/timeline | `Activity`; `Earlier`; `Show less`; `Time unavailable` |
+| stacked-bar-chart/stacked-bar-chart | `Category`; `No data to display`; `Stacked bar chart`; `Total`; `{name} data` |
+| step-dots/step-dots | `Step {current} of {total}`; `Steps` |
+| steps/steps | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
+| tabs/tabs | `Enter`; `More`; `More sections` |
+| tag-field/tag-field | `Backspace`; `Enter`; `Remove {tag}`; `Tab` |
+| tier-stepper/tier-stepper | `Decrease {label}`; `Increase {label}` |
+| timeline/timeline | `Activity`; `Earlier`; `Show less`; `Show {count} more`; `Time unavailable` |
 | top-progress-bar/top-progress-bar | `Loading` |
-| work-item/work-item | `Could not save the name. Try again.`; `Rename {name}` |
+| typing-indicator/typing-indicator | `Assistant is responding` |
 | work-item/work-item-columns | `0 SP`; `Estimate: 0 story points`; `Priority: {label}`; `Progress`; `Progress · {progress}%` |
+| work-item/work-item | `Could not save the name. Try again.`; `Enter`; `Rename {name}` |
+| work-steps/work-steps | `1 step`; `Assistant is responding`; `Thinking`; `Worked for {duration} · {steps}`; `Writing the answer`; `{count} not completed`; `{count} steps` |
 | compose/renderer | `Can't render {type}` |
-| editor/agent-target | `Accept`; `Accept suggestion`; `Could not apply this suggestion`; `Reject`; `Reject suggestion`; `Rev is writing…`; `The original anchor is missing or ambiguous. This suggestion is appended at the end for review.`; `{actor} suggests an edit` |
-| editor/composer | `Resize composer`; `Send`; `Send comment` |
+| editor/agent-controller | `failed` |
+| editor/agent-target | `Accept`; `Accept suggestion`; `Could not apply this suggestion`; `Reject`; `Reject suggestion`; `Rev is writing…`; `The original anchor is missing or ambiguous. This suggestion is appended at the end for review.`; `failed`; `{actor} suggests an edit` |
+| editor/composer | `Attach file`; `Drop files to attach`; `Resize composer`; `Send comment`; `Stop` |
 | editor/context-format-menu | `Comment`; `Format`; `Format text`; `Link`; `Turn into` |
-| editor/editor | `Embed video`; `Upload image`; `Upload video`; `Write, or type / for commands`; `{count} words` |
+| editor/editor | `Embed video`; `Enter`; `Upload image`; `Upload video`; `Write, or type / for commands`; `{count} words` |
 | editor/extensions/inline-image | `Alt text`; `Cancel`; `Caption`; `Edit image`; `Image width`; `Save image`; `{width} pixels` |
-| editor/extensions/slash-commands | `Bullet list`; `Code block`; `Divider`; `Embed a YouTube, Vimeo or Loom video`; `Heading {level}`; `Highlight a quotation`; `Image`; `Large section heading`; `Medium section heading`; `Numbered list`; `Ordered list of items`; `Organize content in rows and columns`; `Plain text paragraph`; `Quote`; `Separate sections with a line`; `Small section heading`; `Table`; `Task list`; `Text`; `Track items with checkboxes`; `Unordered list of items`; `Upload a video file`; `Upload an image`; `Upload video`; `Video`; `Write a block of code` |
+| editor/extensions/slash-commands | `Basic blocks`; `Bullet list`; `Code block`; `Divider`; `Embed a YouTube, Vimeo or Loom video`; `Heading {level}`; `Highlight a quotation`; `Image`; `Large section heading`; `Lists`; `Medium section heading`; `Numbered list`; `Ordered list of items`; `Organize content in rows and columns`; `Other`; `Plain text paragraph`; `Quote`; `Separate sections with a line`; `Small section heading`; `Table`; `Task list`; `Text`; `Track items with checkboxes`; `Unordered list of items`; `Upload a video file`; `Upload an image`; `Upload video`; `Video`; `Write a block of code` |
+| editor/extensions/suggestions | `Enter`; `Tab` |
+| editor/extensions/task-item | `Task item checkbox for {task}`; `Untitled task` |
 | editor/extensions/upload-image | `Choose a video file`; `Choose an image file`; `Image upload isn't enabled here`; `Video upload isn't enabled here` |
 | editor/extensions/upload-placeholder | `Image upload failed`; `Remove`; `Retry`; `Uploading {label}`; `Uploading {label} · {progress}%`; `Video upload failed` |
-| editor/fixed-toolbar | `Align center`; `Align justify`; `Align left`; `Align right`; `Bold`; `Bullet list`; `Clear formatting`; `Code`; `Default`; `Editor formatting`; `Font`; `Font size`; `Highlight color`; `Italic`; `Link`; `Numbered list`; `Quote`; `Redo`; `Strikethrough`; `Text color`; `Underline`; `Undo` |
+| editor/fixed-toolbar | `Align center`; `Align justify`; `Align left`; `Align right`; `Bold`; `Bullet list`; `Clear formatting`; `Code`; `Editor formatting`; `Italic`; `Link`; `Numbered list`; `Quote`; `Redo`; `Strikethrough`; `Underline`; `Undo` |
 | editor/format-bar | `Comment`; `Format`; `Link`; `Text formatting`; `Turn into` |
-| editor/link-field | `Apply link`; `Cancel`; `Link URL`; `Use https://, mailto:, or a relative URL.` |
+| editor/link-field | `Apply link`; `Cancel`; `Enter`; `Link URL`; `Use https://, mailto:, or a relative URL.`; `https://…` |
 | editor/media-session | `Image unavailable`; `Loading image…`; `Loading video…`; `Video unavailable` |
-| editor/read-only | `Completed`; `Incomplete` |
-| editor/reference-menu | `Loading {label}`; `No results`; `No {label} results`; `References` |
+| editor/read-only | `Completed`; `Enter`; `Incomplete` |
+| editor/reference-chip | `Open` |
+| editor/reference-menu | `References`; `{label}, opens in a new tab` |
 | editor/slash-menu | `Basic blocks`; `Insert block`; `Insert {label}`; `Lists`; `Other` |
-| editor/suggestion-menu | `No results` |
-| editor/video-field | `Cancel`; `Embed video`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL` |
+| editor/suggestion-menu | `All`; `Filter by type`; `More`; `More filters`; `No results match "{query}"`; `No results yet`; `No {label} match "{query}"`; `No {label} yet`; `Or type a type word and a space, like {example}. Type words: {words}. Control, Shift and the arrow keys change the filter.`; `Searching…`; `Tip: type deal acme to search deals only`; `Tip: type doc onboarding to search docs only` |
+| editor/text-style-controls | `Default`; `Font`; `Font size`; `Highlight color`; `Text color` |
+| editor/types | `Basic blocks`; `Lists`; `Other` |
+| editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
+<!-- /generated:messages -->
 
 ## Existing overrides retained
 

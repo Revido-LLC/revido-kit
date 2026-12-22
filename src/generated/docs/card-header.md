@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardHeader } from "@revido/kit";`
-- Live docs: /design/components/card-header
+- Live docs: https://kit.revido.co/components/card-header
 
 Title row of a Card; puts a CardAction in a right-hand column automatically.
 
@@ -29,7 +29,7 @@ Title row of a Card; puts a CardAction in a right-hand column automatically.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Card](/design/components/card.md) for the complete composition.
+See [Card](https://kit.revido.co/components/card.md) for the complete composition.
 
 ## Examples
 
@@ -91,8 +91,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { CommentVisibilityBadge } from "@revido/kit";`
-- Live docs: /design/components/comment-visibility-badge
+- Live docs: https://kit.revido.co/components/comment-visibility-badge
 
 One visibility treatment for comments and replies. Only authors receive the optional toggle; shared static comments need no badge.
 
@@ -32,7 +32,7 @@ One visibility treatment for comments and replies. Only authors receive the opti
 | `isDisabled` | `boolean` |  | Disable interaction with the comment visibility badge; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction. |
 
-See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
 ## Examples
 
@@ -58,11 +58,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 

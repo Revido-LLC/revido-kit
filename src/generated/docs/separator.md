@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { Separator } from "@revido/kit";`
-- Live docs: /design/components/separator
+- Live docs: https://kit.revido.co/components/separator
 
 A 1px quiet-but-legible rule (`border-strong`) between groups of content (React Aria Separator:
 `<hr>` horizontally, `role="separator"` vertically).
@@ -65,7 +65,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 

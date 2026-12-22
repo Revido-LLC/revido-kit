@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Navigation
 - Import: `import { CommandTrigger } from "@revido/kit";`
-- Live docs: /design/components/command-trigger
+- Live docs: https://kit.revido.co/components/command-trigger
 
 Visible, keyboard-accessible front door to a command palette. It owns no search data or routing.
 
@@ -62,8 +62,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Command](/design/components/command.md)
-- [SearchField](/design/components/search-field.md)
+- [Command](https://kit.revido.co/components/command.md)
+- [SearchField](https://kit.revido.co/components/search-field.md)
 
 ## Agent readiness
 

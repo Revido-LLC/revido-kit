@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Feedback
 - Import: `import { WorkSteps } from "@revido/kit";`
-- Live docs: /design/components/work-steps
+- Live docs: https://kit.revido.co/components/work-steps
 
 Ordered work steps for an assistant reply. Use while work is running to show
 the current action and elapsed time, then as an expandable finished summary.
@@ -92,10 +92,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Message](/design/components/message.md)
-- [TypingIndicator](/design/components/typing-indicator.md)
-- [Timeline](/design/components/timeline.md)
-- [Spinner](/design/components/spinner.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [TypingIndicator](https://kit.revido.co/components/typing-indicator.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
+- [Spinner](https://kit.revido.co/components/spinner.md)
 
 ## Agent readiness
 

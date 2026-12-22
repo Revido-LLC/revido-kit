@@ -41,7 +41,7 @@ export const fieldControlVariants = ({ size, variant, shape }: { size?: ControlS
 
 /** Classes for the bare `<input>` inside a field frame. */
 export const fieldInputClassName =
-  "h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-quaternary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden";
+  "h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden";
 
 export type FieldSize = ControlSize;
 

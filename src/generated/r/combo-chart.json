@@ -17,13 +17,13 @@
     {
       "path": "components/combo-chart.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/combo-chart\nimport { ComboChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboChart\n      data={months}\n      series={[\n        { id: \"revenue\", label: \"Revenue\", mark: \"bar\", tone: 1 },\n        { id: \"net\", label: \"Net cash flow\", mark: \"both\", tone: 2 },\n        { id: \"target\", label: \"Target\", mark: \"line\", tone: 3, dashed: true },\n      ]}\n      valueFormat={money}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/combo-chart\nimport { ComboChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboChart\n      data={months}\n      series={[\n        { id: \"revenue\", label: \"Revenue\", mark: \"bar\", tone: 1 },\n        { id: \"net\", label: \"Net cash flow\", mark: \"both\", tone: 2 },\n        { id: \"target\", label: \"Target\", mark: \"line\", tone: 3, dashed: true },\n      ]}\n      valueFormat={money}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/combo-chart",
+    "docs": "https://kit.revido.co/components/combo-chart",
     "import": "import { ComboChart } from \"@revido/kit\";"
   }
 }

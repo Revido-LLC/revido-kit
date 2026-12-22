@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Overlays
 - Import: `import { ImageViewerCounter } from "@revido/kit";`
-- Live docs: /design/components/image-viewer-counter
+- Live docs: https://kit.revido.co/components/image-viewer-counter
 
 The position of the current image ("2 / 3"). Rendered inside the lightbox;
 place it anywhere in the surrounding {@link ImageViewer} tree to show it
@@ -31,7 +31,7 @@ elsewhere too.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ImageViewer](/design/components/image-viewer.md) for the complete composition.
+See [ImageViewer](https://kit.revido.co/components/image-viewer.md) for the complete composition.
 
 ## Examples
 
@@ -54,9 +54,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [FilePreview](/design/components/file-preview.md)
+- [FilePreview](https://kit.revido.co/components/file-preview.md)
 - Attachment (not in the Kit yet)
-- [Dialog](/design/components/dialog.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

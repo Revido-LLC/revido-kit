@@ -19,13 +19,13 @@
     {
       "path": "components/message-mark.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/message-mark\nimport { MessageMark } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageMark tone=\"brand\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-mark\nimport { MessageMark } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageMark tone=\"brand\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/message-mark",
+    "docs": "https://kit.revido.co/components/message-mark",
     "import": "import { MessageMark } from \"@revido/kit\";"
   }
 }

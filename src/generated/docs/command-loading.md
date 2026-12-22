@@ -1,13 +1,14 @@
 # CommandLoading
 
-> Shown while results load (async search).
+> Shown while results load (async search); put it in the list.
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandLoading } from "@revido/kit";`
-- Live docs: /design/components/command-loading
+- Live docs: https://kit.revido.co/components/command-loading
 
-Shown while results load (async search). Renders as a progressbar; put it in the list.
+Shown while results load (async search); put it in the list. A listbox may only contain options and groups, so this is
+plain text there rather than a `progressbar`.
 
 ## When to use
 
@@ -33,7 +34,7 @@ Shown while results load (async search). Renders as a progressbar; put it in the
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Command](/design/components/command.md) for the complete composition.
+See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
 ## Examples
 
@@ -65,10 +66,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Dialog](/design/components/dialog.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Kbd](/design/components/kbd.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 

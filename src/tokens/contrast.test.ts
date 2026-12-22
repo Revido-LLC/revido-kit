@@ -60,7 +60,7 @@ describe("contrastReport", () => {
       for (const result of report) {
         const { solid } = resolver(theme, result.mode);
         const foreground = solid(result.foreground, result.background);
-        const background = solid(result.background);
+        const background = solid(result.background, result.over);
         const expected = wcagContrast(foreground, background);
         const delta = Math.abs(contrastRatio(foreground, background) - expected);
         maxDelta = Math.max(maxDelta, delta);
@@ -69,6 +69,13 @@ describe("contrastReport", () => {
       }
     }
     expect(maxDelta).toBeLessThanOrEqual(0.02);
+  });
+  it("keeps focus rings, primary hover and danger text readable for every brand", () => {
+    for (const brand of ["#FFFFFF", "#000000", "#FACC15", "#16A34A", "#EA580C", "#7C3AED", "#A3E635", "#3354F4"]) {
+      const theme = createTheme({ name: "acme", colors: { brand } });
+      const failures = contrastReport(theme).filter(({ foreground, background, pass }) => !pass && (foreground === "ring" || background === "primary-hover" || foreground === "destructive"));
+      expect(failures, brand).toEqual([]);
+    }
   });
   it("reports a failure for a sufficiently light brand when one exists", () => {
     const failures = ["#FACC15", "#FFFF00", "#A3E635"].map((brand) => ({ brand, failures: contrastReport(createTheme({ name: "acme", colors: { brand } })).filter((result) => !result.pass) }));

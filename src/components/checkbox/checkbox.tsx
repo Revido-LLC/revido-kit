@@ -56,7 +56,7 @@ export function checkboxBoxClassName({
                     : undefined,
               ),
         ),
-    isFocusVisible && (isInvalid && !filled ? "ring-2 ring-destructive/25" : "border-ring ring-2 ring-ring/28"),
+    isFocusVisible && (isInvalid && !filled ? "ring-2 ring-destructive" : cn("border-ring ring-2 ring-ring", filled && "ring-offset-2 ring-offset-background")),
     isDisabled && "opacity-50 shadow-none",
   );
 }

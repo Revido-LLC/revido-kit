@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { PropertyLink } from "@revido/kit";`
-- Live docs: /design/components/property-link
+- Live docs: https://kit.revido.co/components/property-link
 
 Ghost link/reference value with a compact TextField popover. Use inside
 PropertyField for preview URLs, branches and evidence links; use Link for
@@ -82,9 +82,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [PropertyField](/design/components/property-field.md)
-- [TextField](/design/components/text-field.md)
-- [Link](/design/components/link.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Link](https://kit.revido.co/components/link.md)
 
 ## Agent readiness
 

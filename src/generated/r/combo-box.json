@@ -15,13 +15,13 @@
     {
       "path": "components/combo-box.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/combo-box\nimport { ComboBox } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboBox label=\"Client\" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/combo-box\nimport { ComboBox } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboBox label=\"Client\" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/combo-box",
+    "docs": "https://kit.revido.co/components/combo-box",
     "import": "import { ComboBox } from \"@revido/kit\";"
   }
 }

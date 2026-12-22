@@ -393,7 +393,7 @@ describe("Button pending", () => {
     expect(button).toHaveAttribute("aria-busy", "true");
     expect(button).toHaveAttribute("aria-disabled", "true");
     expect(button.querySelector('[data-slot="spinner"]')).not.toBeNull();
-    expect(screen.getByTestId("arrow").parentElement).toHaveClass("invisible");
+    expect(screen.getByTestId("arrow").parentElement).toHaveClass("opacity-0");
   });
 });
 
@@ -590,3 +590,11 @@ describe("Button forwards what its parent injects to the element it renders", ()
   });
 });
 
+describe("Button accessible name while busy", () => {
+  it.each(["loading", "pending"] as const)("keeps its label with `%s`", (state) => {
+    render(<Button {...{ [state]: true }}>Save</Button>);
+    expect(screen.getByRole("button")).toHaveAccessibleName("Save");
+    // `invisible` (visibility: hidden) would remove the name for assistive technology.
+    expect(screen.getByText("Save").closest(".invisible")).toBeNull();
+  });
+});

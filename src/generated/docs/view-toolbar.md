@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { ViewToolbar } from "@revido/kit";`
-- Live docs: /design/components/view-toolbar
+- Live docs: https://kit.revido.co/components/view-toolbar
 
 The one row under a list page's title bar that controls what the list
 shows and how: search, Filter and the Display control (layout, grouping,
@@ -113,10 +113,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DisplayOptions](/design/components/display-options.md)
-- [FilterBar](/design/components/filter-bar.md)
-- [SearchField](/design/components/search-field.md)
-- [Toolbar](/design/components/toolbar.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [FilterBar](https://kit.revido.co/components/filter-bar.md)
+- [SearchField](https://kit.revido.co/components/search-field.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
 
 ## Agent readiness
 

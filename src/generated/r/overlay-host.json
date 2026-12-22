@@ -16,13 +16,13 @@
     {
       "path": "components/overlay-host.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/overlay-host\nimport { OverlayHost, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OverlayHost><Button>Open menu</Button></OverlayHost>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/overlay-host\nimport { OverlayHost, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OverlayHost><Button>Open menu</Button></OverlayHost>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/overlay-host",
+    "docs": "https://kit.revido.co/components/overlay-host",
     "import": "import { OverlayHost } from \"@revido/kit\";"
   }
 }

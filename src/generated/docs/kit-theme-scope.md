@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { KitThemeScope } from "@revido/kit";`
-- Live docs: /design/components/kit-theme-scope
+- Live docs: https://kit.revido.co/components/kit-theme-scope
 
 Scope a theme to a subtree and its overlays. The overlay host escapes
 clipping containers and stays inside an existing modal boundary.
@@ -63,9 +63,9 @@ export default function ThemedDrawer() {
 
 ## Related
 
-- [KitProvider](/design/components/kit-provider.md)
-- [OverlayHost](/design/components/overlay-host.md)
-- [Sheet](/design/components/sheet.md)
+- [KitProvider](https://kit.revido.co/components/kit-provider.md)
+- [OverlayHost](https://kit.revido.co/components/overlay-host.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
 
 ## Agent readiness
 

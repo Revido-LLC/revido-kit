@@ -15,13 +15,13 @@
     {
       "path": "components/label.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/label\nimport { Label, Input, TextField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Label htmlFor=\"email\" isRequired>Email</Label>\n    <Input id=\"email\" type=\"email\" required />\n    \n    {/* Kit fields show the marker from their own isRequired */}\n    <TextField label=\"Company\" isRequired />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/label\nimport { Label, Input, TextField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Label htmlFor=\"email\" isRequired>Email</Label>\n    <Input id=\"email\" type=\"email\" required />\n    \n    {/* Kit fields show the marker from their own isRequired */}\n    <TextField label=\"Company\" isRequired />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/label",
+    "docs": "https://kit.revido.co/components/label",
     "import": "import { Label } from \"@revido/kit\";"
   }
 }

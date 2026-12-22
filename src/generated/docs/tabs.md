@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido/kit";`
-- Live docs: /design/components/tabs
+- Live docs: https://kit.revido.co/components/tabs
 
 Segmented tabs — the one tab system in the Kit: a pill track with the
 selected tab raised. Switches between views of the same object (Overview /
@@ -145,9 +145,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Toolbar](/design/components/toolbar.md)
-- [Button](/design/components/button.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

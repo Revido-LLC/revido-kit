@@ -137,6 +137,13 @@ describe("automation workflows", () => {
     for (const step of deploy.split(/\n {6}- /).filter((part) => /npm install/.test(part))) expect(step).not.toMatch(/secrets\./);
   });
 
+  it("lets the writing job choose its own commit", () => {
+    const propose = workflow("maintenance.yml").split("\n  propose:\n")[1]!;
+    expect(propose).not.toMatch(/ref: \$\{\{ needs\./);
+    expect(propose.indexOf("git rev-parse HEAD")).toBeLessThan(propose.indexOf("open-pr.sh"));
+    expect(propose).toContain("git rev-parse HEAD");
+  });
+
   it("never sends people to an npm name the Kit does not own", () => {
     for (const file of ["README.md", "skills/revido-kit/SKILL.md", "skills/revido-kit/references/components.md", "src/generated/llms.txt", "src/generated/llms-full.txt"]) expect(readFileSync(resolve(root, file), "utf8"), file).not.toMatch(/npx (?:-y )?revido\b/);
   });
@@ -146,14 +153,16 @@ describe("judging a maintenance patch", () => {
   /** A small repository with the real scripts, and `gh` and `git push` replaced by nothing. */
   function propose(change: (dir: string) => void, kind = "generated") {
     const dir = mkdtempSync(join(tmpdir(), "kit-patch-"));
-    const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, encoding: "utf8" });
+    // Inside a git hook these variables point at the real repository.
+    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_"))) as NodeJS.ProcessEnv;
+    const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, encoding: "utf8", env });
     try {
       cpSync(resolve(root, "scripts/automation"), join(dir, "scripts/automation"), { recursive: true });
       for (const [path, text] of [["src/generated/a.md", "one\n"], ["src/guard.test.ts", "guard\n".repeat(20)], ["package.json", '{"version":"1.0.0"}\n'], ["CHANGELOG.md", "# Kit\n"]] as const) {
         mkdirSync(resolve(dir, path, ".."), { recursive: true });
         writeFileSync(join(dir, path), text);
       }
-      git("init", "-q", "-b", "staging"); git("config", "user.name", "test"); git("config", "user.email", "test@example.com");
+      git("init", "-q", "-b", "staging"); git("config", "user.name", "test"); git("config", "user.email", "test@example.com"); git("config", "commit.gpgsign", "false");
       git("add", "-A"); git("commit", "-qm", "base");
       git("init", "-q", "--bare", ".origin"); git("remote", "add", "origin", join(dir, ".origin"));
       change(dir);
@@ -163,7 +172,7 @@ describe("judging a maintenance patch", () => {
       git("reset", "-q", "--hard");
       mkdirSync(join(dir, ".origin/bin"));
       writeFileSync(join(dir, ".origin/bin/gh"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
-      const result = spawnSync("bash", ["scripts/automation/open-pr.sh"], { cwd: dir, encoding: "utf8", env: { ...process.env, KIND: kind, PATCH: patch, GH_TOKEN: "x", PATH: `${join(dir, ".origin/bin")}:${process.env.PATH}` } });
+      const result = spawnSync("bash", ["scripts/automation/open-pr.sh"], { cwd: dir, encoding: "utf8", env: { ...env, KIND: kind, PATCH: patch, GH_TOKEN: "x", PATH: `${join(dir, ".origin/bin")}:${process.env.PATH}` } });
       return { status: result.status, output: result.stdout + result.stderr, pushed: git("ls-remote", "origin").trim() !== "" };
     } finally {
       rmSync(dir, { recursive: true, force: true });

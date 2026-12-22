@@ -3,7 +3,7 @@
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { ChevronDown } from "lucide-react";
-import { useContext, useId, useRef, type ComponentProps, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useId, useRef, type ComponentProps, type ReactNode, type Ref } from "react";
 import { useInteractOutside } from "react-aria";
 import {
   Button as AriaButton,
@@ -290,14 +290,16 @@ function SelectPopover(props: ComponentProps<typeof Popover>) {
   const state = useContext(SelectStateContext);
   const triggerRef = useSlottedContext(PopoverContext)?.triggerRef;
   const ref = useRef<HTMLElement>(null);
-  const triggerToggles = useRef(false);
-  // Never disabled: a press that closes the list on blur would leave the hook waiting for its click, and that click
-  // would then close the list the next time it opens. While the list is closed `ref` is empty, so nothing fires.
+  const isOpen = state?.isOpen ?? false;
+  // Whether the press in progress began outside this open list. The hook reports a press on its click, which can come
+  // late or never (a drag), so without this a press that already closed the list would close it again once reopened.
+  const dismisses = useRef(false);
+  useEffect(() => { if (!isOpen) dismisses.current = false; }, [isOpen]);
   useInteractOutside({
     ref,
     // A tap on the trigger toggles the list by itself; closing it here first would make that tap open it again.
-    onInteractOutsideStart: (event) => { triggerToggles.current = event.pointerType === "touch" && Boolean(triggerRef?.current?.contains(event.target as Node)); },
-    onInteractOutside: () => { if (!triggerToggles.current) state?.close(); },
+    onInteractOutsideStart: (event) => { dismisses.current = isOpen && !(event.pointerType === "touch" && triggerRef?.current?.contains(event.target as Node)); },
+    onInteractOutside: () => { if (dismisses.current) state?.close(); },
   });
   return <Popover {...props} ref={ref} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName} />;
 }

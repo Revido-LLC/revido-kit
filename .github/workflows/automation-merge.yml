@@ -48,6 +48,6 @@ jobs:
           gh workflow run ci.yml --ref staging
           if [ "$kind" = release ]; then
             merged=$(gh pr view "$number" --json mergeCommit --jq '.mergeCommit.oid // empty')
-            [ -n "$merged" ]
+            [ -n "$merged" ] || { echo '::error::Merged, but GitHub did not name the merge commit. Run release.yml on staging by hand.'; exit 1; }
             gh workflow run release.yml --ref staging -f version="$(git show "$SHA:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')" -f commit="$merged" -f publish=true
           fi

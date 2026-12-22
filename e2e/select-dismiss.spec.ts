@@ -21,6 +21,21 @@ test("opens again after another control dismissed it", async ({ page }) => {
   await expect(list(page)).toBeVisible();
 });
 
+test("opens again after an outside press that never became a click", async ({ page }) => {
+  const other = (await page.getByText("Other control").boundingBox())!;
+  const box = (await trigger(page).boundingBox())!;
+  const pressTrigger = () => page.mouse.click(box.x + 20, box.y + box.height / 2, { delay: 60 });
+  await pressTrigger();
+  await expect(list(page)).toBeVisible();
+  // Starting a native drag ends in no click; swallowing this one leaves the same state behind.
+  await page.evaluate(() => window.addEventListener("click", (event) => event.stopImmediatePropagation(), { capture: true, once: true }));
+  await page.mouse.click(other.x + 4, other.y + 4, { delay: 60 });
+  await expect(list(page)).toBeHidden();
+  await pressTrigger();
+  await page.waitForTimeout(250);
+  await expect(list(page)).toBeVisible();
+});
+
 test("closes with a second click on its trigger and with a press on empty space", async ({ page }) => {
   const box = (await trigger(page).boundingBox())!;
   const press = () => page.mouse.click(box.x + 20, box.y + box.height / 2);

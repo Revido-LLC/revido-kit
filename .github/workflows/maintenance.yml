@@ -73,9 +73,16 @@ jobs:
       pull-requests: write
       actions: write
     steps:
+      # This job picks the commit itself. The one the build reports only has to agree: repository code ran there, so
+      # trusting it would let that code choose an older, weaker copy of the check below.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.prepare.outputs.sha }}
+          ref: ${{ github.event.pull_request.head.sha || 'staging' }}
+      - name: Require the commit the patch was made from
+        env:
+          BUILT: ${{ needs.prepare.outputs.sha }}
+        run: |
+          [ "$(git rev-parse HEAD)" = "$BUILT" ] || { echo '::error::The branch moved while the patch was being built. Run this workflow again.'; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

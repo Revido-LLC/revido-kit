@@ -316,8 +316,13 @@ describe("command parsing", () => {
 
 describe("in an app that has only the Kit", () => {
   /** Every module a file loads when it runs: type-only imports disappear in the build. */
-  const loads = (file: string) =>
-    [...readFileSync(file, "utf8").matchAll(/^(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?"([^"]+)"/gm)].map((match) => match[1]!);
+  const loads = (file: string) => {
+    const source = readFileSync(file, "utf8");
+    return [
+      ...source.matchAll(/^(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']/gm),
+      ...source.matchAll(/\b(?:import|require)\s*\(\s*["']([^"']+)["']/g),
+    ].map((match) => match[1]!);
+  };
 
   it("loads nothing but Node and its own files, so no command needs a package the app may lack", () => {
     const pending = [join(import.meta.dirname, "index.ts")];

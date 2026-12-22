@@ -1,4 +1,9 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, type Page} from '@playwright/test';
+
+/** Hold the builder in its connecting state: without a builder at all, the page switches to its "unavailable" content. */
+async function keepBuilderConnecting(page: Page) {
+  for (const path of ['**/api/health', '**/api/studio-manifest']) await page.route(path, () => undefined);
+}
 
 test('the workspace renders the example before hydration', async ({browser}) => {
   const context = await browser.newContext({javaScriptEnabled: false});
@@ -35,6 +40,7 @@ test('edits a task in a Kit Sheet and filters the Tasks view', async ({page}) =>
 test('prompt presets stay local', async ({page}) => {
   let composeRequests = 0;
   page.on('request', request => {if (request.url().includes('/api/compose')) composeRequests++;});
+  await keepBuilderConnecting(page);
   await page.goto('/');
   await page.getByRole('link',{name:'Start building'}).click();
   await expect(page).toHaveURL(/#builder$/);
@@ -103,6 +109,7 @@ test('Kit table keeps its semantic surface and readable headers in both themes',
 
 test('the Kit composer wraps the prompt and Send and keeps a phone-sized target in RTL', async ({page})=>{
   await page.setViewportSize({width:438,height:614});
+  await keepBuilderConnecting(page);
   await page.goto('/');
   await page.evaluate(()=>{document.documentElement.dir='rtl';});
   await page.getByRole('link',{name:'Build with this style'}).click();

@@ -41,8 +41,6 @@ export type Controls = Record<string, Control>;
  * blocks read it instead of keeping their own lists.
  */
 export interface PreviewPolicy {
-  /** The preview sizes itself to its container (a full-width row, a track) instead of its content. */
-  fluid?: boolean;
   /** The preview opens, focuses or scrolls the moment it renders; unprompted previews must wait for a click. */
   actsOnMount?: boolean;
 }
@@ -60,7 +58,7 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   description: string;
   /** Compact canvas thumbnail: one idea, about five items, fits a 320px card. Full matrices belong in examples. */
   preview?: () => ReactNode;
-  /** How the live preview behaves on mount (fluid sizing, acts without a click). */
+  /** How the live preview behaves on mount (whether it acts without a click). */
   previewPolicy?: PreviewPolicy;
   whenToUse: string[];
   whenNotToUse: string[];

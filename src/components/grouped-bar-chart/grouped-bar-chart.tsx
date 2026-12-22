@@ -327,28 +327,31 @@ export function GroupedBarChart({
           </div>
         </div>
       )}
-      <table aria-label={t("{name} data", { name })} className="sr-only">
-        <thead>
-          <tr>
-            <th scope="col">{t("Category")}</th>
-            {series.map((item) => (
-              <th key={item.id} scope="col">
-                {item.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((category, index) => (
-            <tr key={`${category.label}-${index}`}>
-              <th scope="row">{category.label}</th>
+      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
+      <div className="sr-only">
+        <table aria-label={t("{name} data", { name })}>
+          <thead>
+            <tr>
+              <th scope="col">{t("Category")}</th>
               {series.map((item) => (
-                <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
+                <th key={item.id} scope="col">
+                  {item.label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((category, index) => (
+              <tr key={`${category.label}-${index}`}>
+                <th scope="row">{category.label}</th>
+                {series.map((item) => (
+                  <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

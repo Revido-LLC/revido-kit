@@ -15,7 +15,7 @@ Fixes from a full review of the Kit, and an easier Kit for coding agents.
 - Timeline, StatGroup, CommandLoading and CommandSeparator use valid list and listbox structure. StatGroup tiles are now `div`s; `layout="rows"` is still a `dl`.
 - Kanban announces the secondary count's number, and Sidebar announces `badgeLabel`.
 - Comfortable density: `lg` controls are 44px, so they differ from `md`.
-- Charts: the BarChart axis uses round steps, and long axes and legends fit on phones.
+- Charts: the BarChart axis uses round steps, and long axes and legends fit on phones. The hidden data table no longer makes a page scroll sideways.
 - Previous, next and disclosure icons point the right way in right-to-left layouts.
 - Placeholders and other small text use a readable color.
 

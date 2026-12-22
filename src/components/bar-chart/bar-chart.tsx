@@ -191,10 +191,13 @@ export function BarChart({
           </div>
         </div>
       )}
-      <table aria-label={t("{name} data", { name })} className="sr-only">
-        <thead><tr><th scope="col">{t("Label")}</th><th scope="col">{t("Value")}</th></tr></thead>
-        <tbody>{data.map(({ label, value }, index) => <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
-      </table>
+      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
+      <div className="sr-only">
+        <table aria-label={t("{name} data", { name })}>
+          <thead><tr><th scope="col">{t("Label")}</th><th scope="col">{t("Value")}</th></tr></thead>
+          <tbody>{data.map(({ label, value }, index) => <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
+        </table>
+      </div>
     </div>
   );
 }

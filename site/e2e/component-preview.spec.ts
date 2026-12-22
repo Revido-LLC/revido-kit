@@ -22,8 +22,6 @@ test.describe('every component page, as shipped',()=>{
  test.describe.configure({mode:'parallel'});
  const SHARDS=4;
  const TABS=2;
- // The chart's visually hidden data table is wider than a phone. Remove this once the chart in src/ is fixed.
- const KNOWN_OVERFLOW:ReadonlySet<string>=new Set(['stacked-bar-chart']);
  for(let shard=0;shard<SHARDS;shard++){
   test(`previews keep their room and nothing scrolls sideways (${shard+1}/${SHARDS})`,async({context})=>{
    test.skip(!existsSync(new URL('../out/components/button.html',import.meta.url)),'needs the production export: run pnpm build first');
@@ -48,7 +46,7 @@ test.describe('every component page, as shipped',()=>{
       await tab.setViewportSize({width,height:900});
       for(const problem of await tab.evaluate(scanStages))problems.push(`${slug} at ${width}px: ${problem}`);
       const extra=await overflow(tab);
-      if(extra>0&&!KNOWN_OVERFLOW.has(slug))problems.push(`${slug} at ${width}px: the page scrolls sideways by ${extra}px`);
+      if(extra>0)problems.push(`${slug} at ${width}px: the page scrolls sideways by ${extra}px`);
      }
      scanned++;
     }

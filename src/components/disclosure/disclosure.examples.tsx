@@ -36,7 +36,18 @@ export const { meta, examples } = defineExamples(
     playground: ({ density, count, withActions }) => <TaskList key={count} density={density as (typeof DENSITIES)[number]} initialCount={count} withAdd={withActions} />,
   },
   [
-    { name: "Literal content", description: "A portable section with a literal count; bind creation actions in the consuming app.", render: () => <Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>, code: `<Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>` },
+    {
+      name: "Questions for the client",
+      description: "Add a count so people know how much is inside before they open the section.",
+      render: () => (
+        <Disclosure title="Questions for the client" count={2}>
+          Which logo goes on the invoice, and who approves the final copy?
+        </Disclosure>
+      ),
+      code: `<Disclosure title="Questions for the client" count={2}>
+  Which logo goes on the invoice, and who approves the final copy?
+</Disclosure>`,
+    },
     { name: "List with count and add",
     description: "Shows list with count and add with Disclosure. Use it for child lists: pass count including zero and addAction for creation.", render: () => <TaskList />, code: `<Disclosure title="Tasks" count={tasks.length} addAction={{ label: "Add task", onPress: addTask, shortcut: "T" }}>
   {taskList}

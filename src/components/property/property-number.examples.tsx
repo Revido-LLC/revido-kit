@@ -49,6 +49,11 @@ export const { meta, examples } = defineExamples(
     { name: "Disabled",
     description: "Shows disabled with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.", render: () => <NumberDemo settings={{ ...DEFAULTS, disabled: true }} />, code: numberCode({ ...DEFAULTS, disabled: true }) },
 
-    { name: "Literal anatomy", description: "Bind a localized number property in the consuming app.", render: () => (<PropertyNumber label="Estimate" value={3} suffix="points" onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyNumber } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n  const [value, setValue] = useState<number | null>(3);\n  return <PropertyNumber label=\"Estimate\" value={value} suffix=\"points\" onChange={setValue} />;\n}" },
+    {
+      name: "Hours logged",
+      description: "Spell out the unit in the suffix when a bare number could mean hours, days or points.",
+      render: () => <PropertyNumber label="Hours logged" value={6} suffix="hours" onChange={() => {}} />,
+      code: "import { useState } from \"react\";\nimport { PropertyNumber } from \"@revido/kit\";\nexport default function HoursLogged() {\n  const [value, setValue] = useState<number | null>(6);\n  return <PropertyNumber label=\"Hours logged\" value={value} suffix=\"hours\" onChange={setValue} />;\n}",
+    },
   ],
 );

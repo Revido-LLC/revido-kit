@@ -319,6 +319,11 @@ export const { meta, examples } = defineExamples(
 </Button>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<HoldToConfirmButton variant="danger" onConfirm={() => {}}>Delete draft</HoldToConfirmButton>), code: "<HoldToConfirmButton variant=\"danger\">Delete draft</HoldToConfirmButton>" },
+    {
+      name: "Hold to delete",
+      description: "Use HoldToConfirmButton when a single stray click could remove someone's work.",
+      render: () => <HoldToConfirmButton variant="danger" onConfirm={() => {}}>Delete project</HoldToConfirmButton>,
+      code: `<HoldToConfirmButton variant="danger">Delete project</HoldToConfirmButton>`,
+    },
   ],
 );

@@ -151,7 +151,33 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
 />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DialogTrigger><Button variant="danger">Delete draft</Button><AlertDialog title="Delete draft?" description="This draft will be removed." danger onConfirm={() => {}} /></DialogTrigger>), code: "<AlertDialog title=\"Delete draft?\" description=\"This draft will be removed.\" danger />" },
+    {
+      name: "Leave without saving",
+      description: "Name both buttons after what they do, so nobody has to work out what Cancel would cancel.",
+      render: () => (
+        <DialogTrigger>
+          <Button variant="outline">Close proposal</Button>
+          <AlertDialog
+            danger
+            title="Leave without saving?"
+            description="Your changes to the Harbor Studio proposal will be lost."
+            confirmLabel="Discard changes"
+            cancelLabel="Keep editing"
+            onConfirm={() => {}}
+          />
+        </DialogTrigger>
+      ),
+      code: `<DialogTrigger>
+  <Button variant="outline">Close proposal</Button>
+  <AlertDialog
+    danger
+    title="Leave without saving?"
+    description="Your changes to the Harbor Studio proposal will be lost."
+    confirmLabel="Discard changes"
+    cancelLabel="Keep editing"
+  />
+</DialogTrigger>`,
+    },
     {
       name: "App-owned persistence",
       description: "Both actions and Escape are disabled while saving. A handled failure stays open; the app closes only after persistence succeeds.",

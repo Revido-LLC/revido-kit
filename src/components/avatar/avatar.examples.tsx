@@ -84,7 +84,35 @@ export const { meta, examples } = defineExamples(
 </AvatarGroup>`,
     },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<AvatarGroup><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>), code: "<AvatarGroup><Avatar name=\"Ada Lovelace\" /><Avatar name=\"Grace Hopper\" /></AvatarGroup>" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>), code: "<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>" },
+    {
+      name: "Small project team",
+      description: "List the avatars by hand when the team is small enough to show everyone.",
+      render: () => (
+        <AvatarGroup>
+          <Avatar name="Priya Nair" />
+          <Avatar name="Marco Silva" />
+          <Avatar name="Lena Fischer" />
+        </AvatarGroup>
+      ),
+      code: `<AvatarGroup>
+  <Avatar name="Priya Nair" />
+  <Avatar name="Marco Silva" />
+  <Avatar name="Lena Fischer" />
+</AvatarGroup>`,
+    },
+    {
+      name: "Initials without a photo",
+      description: "Compose the image and fallback parts yourself when you need control over the initials.",
+      render: () => (
+        <Avatar>
+          <AvatarImage alt="Priya Nair" />
+          <AvatarFallback>PN</AvatarFallback>
+        </Avatar>
+      ),
+      code: `<Avatar>
+  <AvatarImage alt="Priya Nair" />
+  <AvatarFallback>PN</AvatarFallback>
+</Avatar>`,
+    },
   ],
 );

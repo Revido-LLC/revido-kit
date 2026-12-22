@@ -206,6 +206,19 @@ export const { meta, examples } = defineExamples(
 </SplitButton>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SplitButton label="Save" href="/drafts"><MenuItem id="view">View drafts</MenuItem></SplitButton>), code: "<SplitButton label=\"Save\" href=\"/drafts\"><MenuItem id=\"view\">View drafts</MenuItem></SplitButton>" },
+    {
+      name: "Main action as a link",
+      description: "Pass href when the main action opens a page, and keep the other ways to start in the menu.",
+      render: () => (
+        <SplitButton label="New invoice" href="/invoices/new">
+          <MenuItem id="duplicate">Duplicate the last invoice</MenuItem>
+          <MenuItem id="import">Import from a file</MenuItem>
+        </SplitButton>
+      ),
+      code: `<SplitButton label="New invoice" href="/invoices/new">
+  <MenuItem id="duplicate">Duplicate the last invoice</MenuItem>
+  <MenuItem id="import">Import from a file</MenuItem>
+</SplitButton>`,
+    },
   ],
 );

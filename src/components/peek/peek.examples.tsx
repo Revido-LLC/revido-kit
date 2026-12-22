@@ -4,6 +4,7 @@ import { PeekDescription, PeekTitle } from "./peek";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
+import { DialogTrigger } from "../dialog/dialog";
 import { EditableTitle } from "../editable-title/editable-title";
 import { Peek, PeekBody, PeekClose, PeekFooter, PeekHeader } from "./peek";
 
@@ -92,6 +93,37 @@ export const { meta, examples } = defineExamples(
       code: `<Peek isOpen={open} onOpenChange={setOpen} defaultExpanded aria-label="Task peek">…</Peek>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>), code: "<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>" },
+    {
+      name: "Client summary",
+      description: "Open a short summary while the page behind it stays in place.",
+      render: () => (
+        <DialogTrigger>
+          <Button variant="outline">View client</Button>
+          <Peek>
+            <PeekHeader>
+              <PeekTitle>Harbor Studio</PeekTitle>
+              <PeekDescription>Client since March 2024</PeekDescription>
+            </PeekHeader>
+            <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+            <PeekFooter>
+              <PeekClose>Close</PeekClose>
+            </PeekFooter>
+          </Peek>
+        </DialogTrigger>
+      ),
+      code: `<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>`,
+    },
   ],
 );

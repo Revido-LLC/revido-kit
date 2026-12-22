@@ -169,10 +169,71 @@ export const { meta, examples } = defineExamples(
 </ContextMenu>`,
     },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>), code: "<MenuTrigger><Button variant=\"outline\">Actions</Button><Menu aria-label=\"Draft actions\"><MenuSection title=\"Draft\"><MenuItem id=\"open\">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id=\"more\">More</MenuItem><Menu aria-label=\"More actions\"><MenuItem id=\"archive\">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ContextMenu position={null} onClose={() => {}}><MenuItem id="open">Open</MenuItem></ContextMenu>), code: "<ContextMenu position={{ x: 0, y: 0 }}><MenuItem id=\"open\">Open</MenuItem></ContextMenu>" },
+    {
+      name: "Actions with a submenu",
+      description: "Keep everyday actions at the top and move a set of choices into a submenu.",
+      render: () => (
+        <MenuTrigger>
+          <Button variant="outline">Project actions</Button>
+          <Menu aria-label="Project actions">
+            <MenuSection title="Client portal">
+              <MenuItem id="rename">Rename</MenuItem>
+            </MenuSection>
+            <MenuSeparator />
+            <SubmenuTrigger>
+              <MenuItem id="status">Change status</MenuItem>
+              <Menu aria-label="Change status">
+                <MenuItem id="active">Active</MenuItem>
+                <MenuItem id="on-hold">On hold</MenuItem>
+              </Menu>
+            </SubmenuTrigger>
+          </Menu>
+        </MenuTrigger>
+      ),
+      code: `<MenuTrigger>
+  <Button variant="outline">Project actions</Button>
+  <Menu aria-label="Project actions">
+    <MenuSection title="Client portal">
+      <MenuItem id="rename">Rename</MenuItem>
+    </MenuSection>
+    <MenuSeparator />
+    <SubmenuTrigger>
+      <MenuItem id="status">Change status</MenuItem>
+      <Menu aria-label="Change status">
+        <MenuItem id="active">Active</MenuItem>
+        <MenuItem id="on-hold">On hold</MenuItem>
+      </Menu>
+    </SubmenuTrigger>
+  </Menu>
+</MenuTrigger>`,
+    },
+    {
+      name: "Menu at a set position",
+      description: "Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.",
+      render: () => <PositionedMenu />,
+      code: `<ContextMenu position={{ x: 240, y: 160 }}>
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy">Copy link</MenuItem>
+</ContextMenu>`,
+    },
   ],
 );
+
+function PositionedMenu() {
+  const menu = useContextMenu();
+  return (
+    <>
+      <Button variant="outline" onClick={(event) => {
+        const { left, bottom } = event.currentTarget.getBoundingClientRect();
+        menu.openAt({ x: left, y: bottom });
+      }}>Open task menu</Button>
+      <ContextMenu {...menu.menuProps}>
+        <MenuItem id="open">Open task</MenuItem>
+        <MenuItem id="copy">Copy link</MenuItem>
+      </ContextMenu>
+    </>
+  );
+}
 
 function ContextMenuExample() {
   const menu = useContextMenu();

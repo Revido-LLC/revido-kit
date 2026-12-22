@@ -46,7 +46,16 @@ export const { meta, examples } = defineExamples(
 <NextTopProgressBar />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<TopProgressBar active={false} />), code: "<TopProgressBar active={false} />" },
+    {
+      name: "Page still loading",
+      description: "Name what is loading in the label, because screen readers announce it and the bar has no text.",
+      render: () => (
+        <div className="w-full">
+          <TopProgressBar active label="Loading invoices" />
+        </div>
+      ),
+      code: `<TopProgressBar active label="Loading invoices" />`,
+    },
   ],
 );
 

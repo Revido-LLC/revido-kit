@@ -155,17 +155,34 @@ export const { meta, examples } = defineExamples(
       code: `<ComboChart data={[{ label: "Jul", values: { revenue: 0, net: 0 } }]} series={series} />`,
     },
     {
-      name: "Literal anatomy",
-      description: "Static component anatomy; bind onCategoryPress in the consuming app.",
+      name: "Logged hours against plan",
+      description: "Draw what happened as bars and the plan as a dashed line on the same scale.",
       render: () => (
         <ComboChart
-          aria-label="Revenue and target by month"
-          data={months.slice(0, 2)}
-          series={series}
-          valueFormat={money}
+          aria-label="Logged and planned hours by week"
+          data={[
+            { label: "Week 1", values: { logged: 58, planned: 64 } },
+            { label: "Week 2", values: { logged: 71, planned: 64 } },
+            { label: "Week 3", values: { logged: 49, planned: 56 } },
+          ]}
+          series={[
+            { id: "logged", label: "Logged", mark: "bar", tone: 1 },
+            { id: "planned", label: "Planned", mark: "line", tone: 3, dashed: true },
+          ]}
         />
       ),
-      code: `<ComboChart aria-label="Revenue and target by month" data={months} series={series} />`,
+      code: `<ComboChart
+  aria-label="Logged and planned hours by week"
+  data={[
+    { label: "Week 1", values: { logged: 58, planned: 64 } },
+    { label: "Week 2", values: { logged: 71, planned: 64 } },
+    { label: "Week 3", values: { logged: 49, planned: 56 } },
+  ]}
+  series={[
+    { id: "logged", label: "Logged", mark: "bar", tone: 1 },
+    { id: "planned", label: "Planned", mark: "line", tone: 3, dashed: true },
+  ]}
+/>`,
     },
   ],
 );

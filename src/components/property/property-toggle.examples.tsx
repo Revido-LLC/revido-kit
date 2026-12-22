@@ -58,6 +58,11 @@ export default function Example() {
   </PropertyField>;
 }` },
 
-    { name: "Literal anatomy", description: "Bind an immediate boolean property in the consuming app.", render: () => (<PropertyToggle label="Archived" isSelected={false} onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyToggle } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n  const [selected, setSelected] = useState(false);\n  return <PropertyToggle label=\"Archived\" isSelected={selected} onChange={setSelected} />;\n}" },
+    {
+      name: "Share with the client",
+      description: "Use a toggle for a yes or no property that takes effect as soon as it is pressed.",
+      render: () => <PropertyToggle label="Visible to client" isSelected onChange={() => {}} />,
+      code: "import { useState } from \"react\";\nimport { PropertyToggle } from \"@revido/kit\";\nexport default function ClientVisibility() {\n  const [selected, setSelected] = useState(true);\n  return <PropertyToggle label=\"Visible to client\" isSelected={selected} onChange={setSelected} />;\n}",
+    },
   ],
 );

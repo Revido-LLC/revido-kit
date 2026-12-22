@@ -116,7 +116,38 @@ export const { meta, examples } = defineExamples(
       code: '<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">\n  <DialogBody>{image}</DialogBody>\n</Dialog>',
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>), code: "<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>" },
+    {
+      name: "Invoice details",
+      description: "Compose these parts when people read a record and then return to the page.",
+      render: () => (
+        <DialogTrigger>
+          <Button variant="outline">View invoice</Button>
+          <Dialog>
+            <DialogHeader>
+              <DialogTitle>Invoice INV-204</DialogTitle>
+              <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+            </DialogHeader>
+            <DialogBody>Design work, due on October 31.</DialogBody>
+            <DialogFooter>
+              <DialogClose>Close</DialogClose>
+            </DialogFooter>
+          </Dialog>
+        </DialogTrigger>
+      ),
+      code: `<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>`,
+    },
   ],
 );
 

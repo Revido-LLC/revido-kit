@@ -20,7 +20,7 @@ describe("Timeline examples", () => {
     expect(container.querySelectorAll('[data-slot="timeline-item"]')).toHaveLength(3);
   });
   it("lists the dated-values example by name", () => {
-    expect(examples.map((example) => example.name)).toEqual(["Markers and tones", "Collapsed history", "Dated values per row", "Literal history", "Literal event", "Dutch labels (nl-NL)", "Date and time per row"]);
+    expect(examples.map((example) => example.name)).toEqual(["Markers and tones", "Collapsed history", "Dated values per row", "Invoice history", "Latest update only", "Dutch labels (nl-NL)", "Date and time per row"]);
   });
   it("shows the full date and time on each row with timeFormat dateTime", () => {
     const { container } = render(<>{examples[6]!.render()}</>);

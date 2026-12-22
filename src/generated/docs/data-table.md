@@ -73,14 +73,25 @@
 
 ## Examples
 
-### Literal rows and columns
+### Team members and roles
 
-JSON-safe accessor keys and scalar rows; use a helper for application renderers.
+Point each column at a field with accessorKey when the cells only show plain text.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />
+<DataTable
+  aria-label="Team members"
+  data={[
+    { id: "priya", name: "Priya Nair", role: "Product designer" },
+    { id: "marco", name: "Marco Silva", role: "Engineer" },
+    { id: "lena", name: "Lena Fischer", role: "Project lead" },
+  ]}
+  columns={[
+    { accessorKey: "name", header: "Name", enableSorting: true },
+    { accessorKey: "role", header: "Role" },
+  ]}
+/>
 ```
 
 ### Sortable + paginated
@@ -821,7 +832,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `data-table/literal-rows-and-columns` — JSON-safe accessor keys and scalar rows; use a helper for application renderers.
+- `data-table/team-members-and-roles` — Point each column at a field with accessorKey when the cells only show plain text.
 
 ## Unsupported props
 

@@ -69,14 +69,14 @@ Usage fragment · Supply the application values shown below.
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
 ```
 
-### Literal anatomy
+### Client brand color
 
-One controlled picker; the swatch and hex follow every choice.
+Save the value from onChange; the swatch and the hex field both follow it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ColorPicker aria-label="Custom color" value="hsl(210, 50%, 50%)" />
+<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" />
 ```
 
 ## Tokens
@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `color-picker/literal-anatomy` — One controlled picker; the swatch and hex follow every choice.
+- `color-picker/client-brand-color` — Save the value from onChange; the swatch and the hex field both follow it.
 
 ## Unsupported props
 

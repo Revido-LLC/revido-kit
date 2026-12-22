@@ -88,34 +88,49 @@ Usage fragment · Supply the application values shown below.
 // Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />
 ```
 
-### Literal anatomy 1
+### Filter tasks by status
 
-Interactive component anatomy; the preview owns its filter state.
+Use FilterBar when the button and its applied filters belong on one line.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterBar
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+/>
 ```
 
-### Literal anatomy 2
+### Filter button for a toolbar
 
-Interactive component anatomy; the preview owns its filter state.
+Place FilterButton in a crowded toolbar and show the applied filters somewhere else.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterButton
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{}}
+/>
 ```
 
-### Literal anatomy 3
+### Applied filters as chips
 
-Interactive component anatomy; the preview owns its filter state.
+Render FilterChips under a toolbar so people can change or remove each applied filter.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterChips
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+/>
 ```
 
 ## Tokens
@@ -559,7 +574,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-bar/literal-anatomy-1` — Interactive component anatomy; the preview owns its filter state.
+- `filter-bar/filter-tasks-by-status` — Use FilterBar when the button and its applied filters belong on one line.
 
 ## Unsupported props
 

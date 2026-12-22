@@ -118,14 +118,21 @@ Usage fragment · Supply the application values shown below.
 <DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
-### Literal anatomy
+### Show or hide properties
 
-A controlled Display control; toggling Owner updates the trigger and the panel.
+Offer only the options your view supports; here people choose which properties each row shows.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} />
+<DisplayOptions
+  value={{ properties: ["owner"] }}
+  defaultValue={{ properties: ["owner"] }}
+  properties={[
+    { id: "owner", label: "Owner" },
+    { id: "due", label: "Due date" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -760,7 +767,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `display-options/literal-anatomy` — A controlled Display control; toggling Owner updates the trigger and the panel.
+- `display-options/show-or-hide-properties` — Offer only the options your view supports; here people choose which properties each row shows.
 
 ## Unsupported props
 

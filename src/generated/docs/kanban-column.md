@@ -208,7 +208,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-column/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `kanban-column/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 

@@ -252,7 +252,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-close/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-close/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 

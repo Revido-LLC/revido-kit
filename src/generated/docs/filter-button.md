@@ -522,7 +522,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-button/literal-anatomy-2` — Interactive component anatomy; the preview owns its filter state.
+- `filter-button/filter-button-for-a-toolbar` — Place FilterButton in a crowded toolbar and show the applied filters somewhere else.
 
 ## Unsupported props
 

@@ -95,34 +95,34 @@ Usage fragment · Supply the application values shown below.
 <div className={fieldControlVariants({ size: "compact" })}>…</div>
 ```
 
-### Literal anatomy 1
+### Label for a custom control
 
-Static component anatomy; bind events in the consuming app.
+Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldLabel>Name</FieldLabel>
+<FieldLabel>Billing contact</FieldLabel>
 ```
 
-### Literal anatomy 2
+### Hint for a custom control
 
-Static component anatomy; bind events in the consuming app.
+Tell people where their answer will show up, in one short sentence under the control.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldDescription>Use a short descriptive name.</FieldDescription>
+<FieldDescription>Clients see this name on every invoice.</FieldDescription>
 ```
 
-### Static anatomy
+### Message for a missing value
 
-A literal starting point; bind selection and validation in the consuming app.
+Place FieldError inside a field; it stays hidden until that field is invalid.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldError>Choose a value.</FieldError>
+<FieldError>Choose a billing contact before you send the invoice.</FieldError>
 ```
 
 ## Tokens
@@ -176,7 +176,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `field-label/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `field-label/label-for-a-custom-control` — Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.
 
 ## Unsupported props
 

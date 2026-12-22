@@ -89,14 +89,25 @@ Usage fragment · Supply the application values shown below.
 <GroupedBarChart data={[{ label: "Jul", values: { revenue: 0, profit: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Tasks opened and closed
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Put two counts side by side to see whether the team keeps up with new work.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<GroupedBarChart aria-label="Revenue and profit by month" data={months} series={series} />
+<GroupedBarChart
+  aria-label="Tasks opened and closed by week"
+  data={[
+    { label: "Week 1", values: { opened: 18, closed: 12 } },
+    { label: "Week 2", values: { opened: 14, closed: 17 } },
+    { label: "Week 3", values: { opened: 9, closed: 15 } },
+  ]}
+  series={[
+    { id: "opened", label: "Opened", tone: 1 },
+    { id: "closed", label: "Closed", tone: 2 },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -238,6 +249,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `grouped-bar-chart/orientations` — Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.
+- `grouped-bar-chart/tasks-opened-and-closed` — Put two counts side by side to see whether the team keeps up with new work.
 
 ## Unsupported props
 

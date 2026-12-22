@@ -107,14 +107,17 @@ Usage fragment · Supply the application values shown below.
 </RadioGroup>
 ```
 
-### Literal anatomy
+### Project visibility
 
-Static component anatomy; bind events in the consuming app.
+Preselect the safest choice so people can move on without having to decide.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>
+<RadioGroup label="Who can see this project?" defaultValue="team">
+  <RadioGroupItem value="team">Everyone on the team</RadioGroupItem>
+  <RadioGroupItem value="invited">Only people I invite</RadioGroupItem>
+</RadioGroup>
 ```
 
 ## Tokens
@@ -259,7 +262,7 @@ Usage fragment · Supply the application values shown below.
 - `radio-group/basic` — Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 - `radio-group/with-descriptions` — Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 - `radio-group/horizontal` — Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
-- `radio-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `radio-group/project-visibility` — Preselect the safest choice so people can move on without having to decide.
 
 ## Unsupported props
 

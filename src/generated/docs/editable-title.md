@@ -246,7 +246,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `editable-title/record-drawer/literal-title` — A title value; bind changes in the consuming app.
+- `editable-title/record-drawer/rename-in-place` — Let people click the title to rename the record without opening a form.
 
 ## Unsupported props
 

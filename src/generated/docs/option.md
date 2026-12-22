@@ -94,16 +94,16 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={statusOption("active", "In progress", "in-progress").leading} presentation="value" />
 ```
 
-### Literal anatomy
+### Option marks outside a picker
 
-Row, registered icon name, leading and property primitives side by side; the Status property is live.
+Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
 <PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```

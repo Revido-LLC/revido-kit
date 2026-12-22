@@ -114,4 +114,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select-section/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select-section/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.

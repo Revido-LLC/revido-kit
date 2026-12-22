@@ -18,7 +18,7 @@
     {
       "path": "components/record-property-bar-end.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n      <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n      <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n      <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n      <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n      <RecordFooter primary={{ label: \"Start build\" }} />\n    </RecordDrawer>\n  );\n}\n"
     }
   ],
   "meta": {

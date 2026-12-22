@@ -17,7 +17,7 @@
     {
       "path": "components/kanban-card-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-footer\nimport { KanbanCardFooter, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-footer\nimport { KanbanCardFooter, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard>\n      <KanbanCardHeader id=\"LEAD-8\" />\n      <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>\n      <KanbanCardTags>\n        <KanbanCardTag>Design</KanbanCardTag>\n      </KanbanCardTags>\n      <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>\n    </KanbanCard>\n  );\n}\n"
     }
   ],
   "meta": {

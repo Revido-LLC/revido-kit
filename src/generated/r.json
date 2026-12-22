@@ -3506,7 +3506,7 @@
         {
           "path": "components/command-separator.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-separator\nimport { CommandSeparator, Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandLoading } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value=\"draft\">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label=\"Loading choices\" /></CommandList></Command>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-separator\nimport { CommandSeparator, Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandLoading } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command>\n      <CommandInput />\n      <CommandList>\n        <CommandEmpty>No matching commands.</CommandEmpty>\n        <CommandGroup>\n          <CommandItem value=\"new-project\">New project</CommandItem>\n          <CommandItem value=\"invite\">Invite a teammate</CommandItem>\n        </CommandGroup>\n        <CommandSeparator />\n        <CommandLoading label=\"Loading recent projects\" />\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3942,7 +3942,7 @@
         {
           "path": "components/data-table.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-table\nimport { DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"People\" data={[{ id: \"ada\", name: \"Ada\", role: \"Engineer\" }, { id: \"grace\", name: \"Grace\", role: \"Lead\" }]} columns={[{ accessorKey: \"name\", header: \"Name\", enableSorting: true }, { accessorKey: \"role\", header: \"Role\" }]} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-table\nimport { DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable\n      aria-label=\"Team members\"\n      data={[\n        { id: \"priya\", name: \"Priya Nair\", role: \"Product designer\" },\n        { id: \"marco\", name: \"Marco Silva\", role: \"Engineer\" },\n        { id: \"lena\", name: \"Lena Fischer\", role: \"Project lead\" },\n      ]}\n      columns={[\n        { accessorKey: \"name\", header: \"Name\", enableSorting: true },\n        { accessorKey: \"role\", header: \"Role\" },\n      ]}\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4112,7 +4112,7 @@
         {
           "path": "components/dialog-close.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-close\nimport { DialogClose, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-close\nimport { DialogClose, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4141,7 +4141,7 @@
         {
           "path": "components/dialog-description.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-description\nimport { DialogDescription, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-description\nimport { DialogDescription, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4170,7 +4170,7 @@
         {
           "path": "components/dialog-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-footer\nimport { DialogFooter, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-footer\nimport { DialogFooter, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4199,7 +4199,7 @@
         {
           "path": "components/dialog-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-header\nimport { DialogHeader, DialogTrigger, Button, Dialog, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-header\nimport { DialogHeader, DialogTrigger, Button, Dialog, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4228,7 +4228,7 @@
         {
           "path": "components/dialog-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-title\nimport { DialogTitle, DialogTrigger, Button, Dialog, DialogHeader, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-title\nimport { DialogTitle, DialogTrigger, Button, Dialog, DialogHeader, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4285,7 +4285,7 @@
         {
           "path": "components/disclosure.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/disclosure\nimport { Disclosure } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Tasks\" count={3}>Three tasks ready for review.</Disclosure>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/disclosure\nimport { Disclosure } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Questions for the client\" count={2}>\n      Which logo goes on the invoice, and who approves the final copy?\n    </Disclosure>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4524,7 +4524,7 @@
         {
           "path": "components/empty-state.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/empty-state\nimport { EmptyState } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmptyState icon=\"folder-open\" title=\"No projects\" description=\"Start a project to organise modules, features and tasks.\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/empty-state\nimport { EmptyState } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmptyState\n      icon=\"folder-open\"\n      title=\"No projects yet\"\n      description=\"Start a project to plan its features and tasks in one place.\"\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5206,7 +5206,7 @@
         {
           "path": "components/kanban-card-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-footer\nimport { KanbanCardFooter, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-footer\nimport { KanbanCardFooter, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard>\n      <KanbanCardHeader id=\"LEAD-8\" />\n      <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>\n      <KanbanCardTags>\n        <KanbanCardTag>Design</KanbanCardTag>\n      </KanbanCardTags>\n      <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>\n    </KanbanCard>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5235,7 +5235,7 @@
         {
           "path": "components/kanban-card-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-header\nimport { KanbanCardHeader, KanbanCard, KanbanCardTitle, KanbanCardTags, KanbanCardTag, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-header\nimport { KanbanCardHeader, KanbanCard, KanbanCardTitle, KanbanCardTags, KanbanCardTag, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard>\n      <KanbanCardHeader id=\"LEAD-8\" />\n      <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>\n      <KanbanCardTags>\n        <KanbanCardTag>Design</KanbanCardTag>\n      </KanbanCardTags>\n      <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>\n    </KanbanCard>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5264,7 +5264,7 @@
         {
           "path": "components/kanban-card-menu-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-menu-button\nimport { KanbanCardMenuButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCardMenuButton label=\"Card actions\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-menu-button\nimport { KanbanCardMenuButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCardMenuButton label=\"Actions for Fernwood rebrand\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5293,7 +5293,7 @@
         {
           "path": "components/kanban-card-tag.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-tag\nimport { KanbanCardTag, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-tag\nimport { KanbanCardTag, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard>\n      <KanbanCardHeader id=\"LEAD-8\" />\n      <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>\n      <KanbanCardTags>\n        <KanbanCardTag>Design</KanbanCardTag>\n      </KanbanCardTags>\n      <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>\n    </KanbanCard>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5322,7 +5322,7 @@
         {
           "path": "components/kanban-card-tags.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-tags\nimport { KanbanCardTags, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTag, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-tags\nimport { KanbanCardTags, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTag, KanbanCardFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard>\n      <KanbanCardHeader id=\"LEAD-8\" />\n      <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>\n      <KanbanCardTags>\n        <KanbanCardTag>Design</KanbanCardTag>\n      </KanbanCardTags>\n      <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>\n    </KanbanCard>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6302,7 +6302,7 @@
         {
           "path": "components/option-leading-content.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/option-leading-content\nimport { type OptionLeadingContent, OptionItemContent, PriorityIcon, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Ada\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/option-leading-content\nimport { type OptionLeadingContent, OptionItemContent, PriorityIcon, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6446,7 +6446,7 @@
         {
           "path": "components/page-count.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-count\nimport { PageCount } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageCount title=\"Drafts\" count={1} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-count\nimport { PageCount } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageCount title=\"Clients\" count={18} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6534,7 +6534,7 @@
         {
           "path": "components/page-inset.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-inset\nimport { PageInset, PageProvider, PageBar, PageContent, Page, PageHeader, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-inset\nimport { PageInset, PageProvider, PageBar, PageContent, Page, PageHeader, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageProvider>\n      <PageBar crumbs={[{ label: \"Invoices\" }]} />\n      <PageContent>\n        <Page>\n          <PageHeader title=\"Invoices\" count={12} />\n          <PageSummary items={[{ label: \"Overdue\", value: \"1\", tone: \"danger\" }, { label: \"Due this week\", value: \"3\" }]} />\n          <PageInset>Harbor Studio has one overdue invoice.</PageInset>\n        </Page>\n      </PageContent>\n    </PageProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6621,7 +6621,7 @@
         {
           "path": "components/page-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-title\nimport { PageTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageTitle title=\"Drafts\" count={1} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-title\nimport { PageTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageTitle title=\"Clients\" count={18} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6765,7 +6765,7 @@
         {
           "path": "components/peek-description.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-description\nimport { PeekDescription, Peek, PeekHeader, PeekTitle, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-description\nimport { PeekDescription, DialogTrigger, Button, Peek, PeekHeader, PeekTitle, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View client</Button>\n      <Peek>\n        <PeekHeader>\n          <PeekTitle>Harbor Studio</PeekTitle>\n          <PeekDescription>Client since March 2024</PeekDescription>\n        </PeekHeader>\n        <PeekBody>Two active projects and one unpaid invoice.</PeekBody>\n        <PeekFooter>\n          <PeekClose>Close</PeekClose>\n        </PeekFooter>\n      </Peek>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6794,7 +6794,7 @@
         {
           "path": "components/peek-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-footer\nimport { PeekFooter, Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-footer\nimport { PeekFooter, DialogTrigger, Button, Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View client</Button>\n      <Peek>\n        <PeekHeader>\n          <PeekTitle>Harbor Studio</PeekTitle>\n          <PeekDescription>Client since March 2024</PeekDescription>\n        </PeekHeader>\n        <PeekBody>Two active projects and one unpaid invoice.</PeekBody>\n        <PeekFooter>\n          <PeekClose>Close</PeekClose>\n        </PeekFooter>\n      </Peek>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6852,7 +6852,7 @@
         {
           "path": "components/peek-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-title\nimport { PeekTitle, Peek, PeekHeader, PeekDescription, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-title\nimport { PeekTitle, DialogTrigger, Button, Peek, PeekHeader, PeekDescription, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View client</Button>\n      <Peek>\n        <PeekHeader>\n          <PeekTitle>Harbor Studio</PeekTitle>\n          <PeekDescription>Client since March 2024</PeekDescription>\n        </PeekHeader>\n        <PeekBody>Two active projects and one unpaid invoice.</PeekBody>\n        <PeekFooter>\n          <PeekClose>Close</PeekClose>\n        </PeekFooter>\n      </Peek>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6969,7 +6969,7 @@
         {
           "path": "components/priority-icon.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/priority-icon\nimport { type PriorityIcon, OptionItemContent, OptionLeadingContent, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Ada\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/priority-icon\nimport { type PriorityIcon, OptionItemContent, OptionLeadingContent, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7554,7 +7554,7 @@
         {
           "path": "components/record-comment-stream.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-comment-stream\nimport { RecordCommentStream, RecordDrawer, RecordSection, RecordPropertyBarEnd, RecordDecisionBar, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-comment-stream\nimport { RecordCommentStream, RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n      <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n      <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n      <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n      <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n      <RecordFooter primary={{ label: \"Start build\" }} />\n    </RecordDrawer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7762,7 +7762,7 @@
         {
           "path": "components/record-property-bar-end.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n      <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n      <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n      <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n      <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n      <RecordFooter primary={{ label: \"Start build\" }} />\n    </RecordDrawer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9732,7 +9732,7 @@
         {
           "path": "components/timeline-item.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/timeline-item\nimport { TimelineItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimelineItem as=\"div\" event={{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\" }} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/timeline-item\nimport { TimelineItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimelineItem\n      as=\"div\"\n      event={{ id: \"moved\", actor: \"Marco Silva\", action: \"moved this task to review\", createdAt: \"2026-10-12T10:00:00Z\" }}\n    />\n  );\n}\n"
         }
       ],
       "meta": {

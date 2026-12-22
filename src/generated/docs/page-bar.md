@@ -176,7 +176,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-bar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-bar/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ## Unsupported props
 

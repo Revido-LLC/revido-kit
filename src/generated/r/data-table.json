@@ -18,7 +18,7 @@
     {
       "path": "components/data-table.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-table\nimport { DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"People\" data={[{ id: \"ada\", name: \"Ada\", role: \"Engineer\" }, { id: \"grace\", name: \"Grace\", role: \"Lead\" }]} columns={[{ accessorKey: \"name\", header: \"Name\", enableSorting: true }, { accessorKey: \"role\", header: \"Role\" }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-table\nimport { DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataTable\n      aria-label=\"Team members\"\n      data={[\n        { id: \"priya\", name: \"Priya Nair\", role: \"Product designer\" },\n        { id: \"marco\", name: \"Marco Silva\", role: \"Engineer\" },\n        { id: \"lena\", name: \"Lena Fischer\", role: \"Project lead\" },\n      ]}\n      columns={[\n        { accessorKey: \"name\", header: \"Name\", enableSorting: true },\n        { accessorKey: \"role\", header: \"Role\" },\n      ]}\n    />\n  );\n}\n"
     }
   ],
   "meta": {

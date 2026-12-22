@@ -346,7 +346,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select-item/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select-item/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.
 
 ## Unsupported props
 

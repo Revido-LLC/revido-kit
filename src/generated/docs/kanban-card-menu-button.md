@@ -45,14 +45,14 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 3
+### Card actions button
 
 Shows KanbanCardMenuButton in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCardMenuButton label="Card actions" />
+<KanbanCardMenuButton label="Actions for Fernwood rebrand" />
 ```
 
 ## Tokens
@@ -209,7 +209,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-menu-button/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-menu-button/card-actions-button` — Name the card in the label, because a board repeats this button on every card.
 
 ## Unsupported props
 

@@ -103,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `popover-trigger/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `popover-trigger/payment-terms` — Tuck a short explanation behind a button when only some people need it.
 
 ## Unsupported props
 

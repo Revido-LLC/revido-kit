@@ -16,7 +16,7 @@
     {
       "path": "components/empty-state.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/empty-state\nimport { EmptyState } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmptyState icon=\"folder-open\" title=\"No projects\" description=\"Start a project to organise modules, features and tasks.\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/empty-state\nimport { EmptyState } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmptyState\n      icon=\"folder-open\"\n      title=\"No projects yet\"\n      description=\"Start a project to plan its features and tasks in one place.\"\n    />\n  );\n}\n"
     }
   ],
   "meta": {

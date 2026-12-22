@@ -106,4 +106,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-provider/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-provider/page-with-key-figures` — Put the numbers people check first between the header and the content.

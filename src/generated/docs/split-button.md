@@ -141,14 +141,17 @@ Usage fragment · Supply the application values shown below.
 </SplitButton>
 ```
 
-### Literal anatomy
+### Main action as a link
 
-Static component anatomy; bind events in the consuming app.
+Pass href when the main action opens a page, and keep the other ways to start in the menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SplitButton label="Save" href="/drafts"><MenuItem id="view">View drafts</MenuItem></SplitButton>
+<SplitButton label="New invoice" href="/invoices/new">
+  <MenuItem id="duplicate">Duplicate the last invoice</MenuItem>
+  <MenuItem id="import">Import from a file</MenuItem>
+</SplitButton>
 ```
 
 ## Tokens
@@ -306,7 +309,7 @@ Usage fragment · Supply the application values shown below.
 
 - `split-button/feedback-and-disabled-states#save-2` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
 - `split-button/feedback-and-disabled-states#save-3` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
-- `split-button/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `split-button/main-action-as-a-link` — Pass href when the main action opens a page, and keep the other ways to start in the menu.
 
 ## Unsupported props
 

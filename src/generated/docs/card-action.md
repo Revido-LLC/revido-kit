@@ -125,7 +125,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `card-action/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-action/project-summary` — Put one action in the header when the whole card stands for a single record.
 
 ## Unsupported props
 

@@ -187,7 +187,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 

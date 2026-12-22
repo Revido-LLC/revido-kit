@@ -104,7 +104,7 @@ export default function InvoiceReference() {
 
 ## Candidates
 
-- `field-description/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `field-description/hint-for-a-custom-control` — Tell people where their answer will show up, in one short sentence under the control.
 
 ## Unsupported props
 

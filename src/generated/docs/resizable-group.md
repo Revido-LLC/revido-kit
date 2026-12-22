@@ -57,14 +57,30 @@ Usage fragment · Supply the application values shown below.
 </ResizableGroup>
 ```
 
-### Literal anatomy
+### Projects beside details
 
-Static component anatomy; bind events in the consuming app.
+Let people choose how much room the list and the open record each get.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>
+<ResizableGroup>
+  <ResizablePanel>
+    <ListView aria-label="Projects">
+      <ListRow id="portal" title="Client portal" />
+      <ListRow id="rebrand" title="Fernwood rebrand" />
+    </ListView>
+  </ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel>
+    <Card>
+      <CardHeader>
+        <CardTitle>Client portal</CardTitle>
+      </CardHeader>
+      <CardContent>Launches in November.</CardContent>
+    </Card>
+  </ResizablePanel>
+</ResizableGroup>
 ```
 
 ## Tokens
@@ -113,7 +129,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `resizable-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `resizable-group/projects-beside-details` — Let people choose how much room the list and the open record each get.
 
 ## Unsupported props
 

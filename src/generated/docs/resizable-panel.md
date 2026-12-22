@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `resizable-panel/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `resizable-panel/projects-beside-details` — Let people choose how much room the list and the open record each get.
 
 ## Unsupported props
 

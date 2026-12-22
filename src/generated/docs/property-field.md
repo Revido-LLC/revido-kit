@@ -149,15 +149,17 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Editable text property
 
-Static component anatomy; bind events in the consuming app.
+Put any Kit input inside PropertyField to line it up with the other properties in a rail.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyField, Input } from "@revido/kit";
-export default function PropertyAnatomy() { return <PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>; }
+export default function BillingContact() {
+  return <PropertyField label="Billing contact"><Input defaultValue="Priya Nair" /></PropertyField>;
+}
 ```
 
 ## Tokens
@@ -239,4 +241,4 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
 
 ## Candidates
 
-- `property-field/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-field/editable-text-property` — Put any Kit input inside PropertyField to line it up with the other properties in a rail.

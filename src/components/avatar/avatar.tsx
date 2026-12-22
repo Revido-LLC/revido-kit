@@ -118,6 +118,8 @@ export function Avatar({ size, shape, src, name, className, children, ...props }
 }
 
 export interface AvatarImageProps extends ComponentProps<"img"> {
+  /** Address of the picture. While it loads, or if it fails, the fallback shows. */
+  src?: string;
   /** Called as the image moves through loading → loaded/error (Radix-compatible). */
   onLoadingStatusChange?: (status: AvatarImageStatus) => void;
 }

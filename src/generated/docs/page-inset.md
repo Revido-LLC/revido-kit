@@ -35,14 +35,23 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy 1
+### Page with key figures
 
 Shows PageInset in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
+<PageProvider>
+  <PageBar crumbs={[{ label: "Invoices" }]} />
+  <PageContent>
+    <Page>
+      <PageHeader title="Invoices" count={12} />
+      <PageSummary items={[{ label: "Overdue", value: "1", tone: "danger" }, { label: "Due this week", value: "3" }]} />
+      <PageInset>Harbor Studio has one overdue invoice.</PageInset>
+    </Page>
+  </PageContent>
+</PageProvider>
 ```
 
 ## Tokens
@@ -90,4 +99,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-inset/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-inset/page-with-key-figures` — Put the numbers people check first between the header and the content.

@@ -80,14 +80,21 @@ Usage fragment · Supply the application values shown below.
 <BarChart data={[]} title="Projects by status" />
 ```
 
-### Literal anatomy
+### Open invoices by client
 
-Static component anatomy; bind events in the consuming app.
+Pass label and value pairs to compare one number across a handful of clients.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<BarChart aria-label="Work by stage" data={[{ label: "Planned", value: 12 }, { label: "Complete", value: 8 }]} />
+<BarChart
+  aria-label="Open invoices by client"
+  data={[
+    { label: "Oakline", value: 7 },
+    { label: "Brightside", value: 5 },
+    { label: "Fernwood", value: 2 },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -177,7 +184,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `bar-chart/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `bar-chart/open-invoices-by-client` — Pass label and value pairs to compare one number across a handful of clients.
 
 ## Unsupported props
 

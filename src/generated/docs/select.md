@@ -111,14 +111,22 @@ Usage fragment · Supply the application values shown below.
 </Select>
 ```
 
-### Literal anatomy
+### Invoice status by stage
 
-Static component anatomy; bind events in the consuming app.
+Group the options with SelectSection when a short list falls into clear stages.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Select label="Status" defaultSelectedKey="todo"><SelectSection title="Workflow"><SelectItem id="todo">Todo</SelectItem><SelectItem id="done">Done</SelectItem></SelectSection></Select>
+<Select label="Invoice status" defaultSelectedKey="sent">
+  <SelectSection title="Open">
+    <SelectItem id="draft">Draft</SelectItem>
+    <SelectItem id="sent">Sent</SelectItem>
+  </SelectSection>
+  <SelectSection title="Closed">
+    <SelectItem id="paid">Paid</SelectItem>
+  </SelectSection>
+</Select>
 ```
 
 ## Tokens
@@ -703,7 +711,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.
 
 ## Unsupported props
 

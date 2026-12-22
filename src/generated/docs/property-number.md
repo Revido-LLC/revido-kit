@@ -157,18 +157,18 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Hours logged
 
-Bind a localized number property in the consuming app.
+Spell out the unit in the suffix when a bare number could mean hours, days or points.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
 import { PropertyNumber } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [value, setValue] = useState<number | null>(3);
-  return <PropertyNumber label="Estimate" value={value} suffix="points" onChange={setValue} />;
+export default function HoursLogged() {
+  const [value, setValue] = useState<number | null>(6);
+  return <PropertyNumber label="Hours logged" value={value} suffix="hours" onChange={setValue} />;
 }
 ```
 
@@ -323,7 +323,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `property-number/literal-anatomy` — Bind a localized number property in the consuming app.
+- `property-number/hours-logged` — Spell out the unit in the suffix when a bare number could mean hours, days or points.
 
 ## Unsupported props
 

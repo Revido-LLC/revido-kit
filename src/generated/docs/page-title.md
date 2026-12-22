@@ -39,14 +39,14 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy 2
+### Title for the page bar
 
 Shows PageTitle in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageTitle title="Drafts" count={1} />
+<PageTitle title="Clients" count={18} />
 ```
 
 ## Tokens
@@ -126,4 +126,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-title/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `page-title/title-for-the-page-bar` — Render PageTitle on a record page to name it in the bar when the body already shows its own heading.

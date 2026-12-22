@@ -105,7 +105,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `submenu-trigger/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `submenu-trigger/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ## Unsupported props
 

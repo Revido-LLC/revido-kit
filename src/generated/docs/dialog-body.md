@@ -93,7 +93,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-body/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-body/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

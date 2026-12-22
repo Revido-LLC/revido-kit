@@ -81,18 +81,21 @@ export default function TrackingProperties() {
 }
 ```
 
-### Literal anatomy
+### Estimate beside its owner
 
-Static component anatomy; bind events in the consuming app.
+Mix editable and read-only properties in one grid; the labels and values still line up.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
-import { PropertyGrid, PropertyField, PropertyNumber } from "@revido/kit";
-export default function PropertyAnatomy() {
- const [value, setValue] = useState<number | null>(3);
- return <PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;
+import { PropertyGrid, PropertyField, PropertyNumber, PropertyValue } from "@revido/kit";
+export default function TaskEstimate() {
+  const [value, setValue] = useState<number | null>(3);
+  return <PropertyGrid>
+    <PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField>
+    <PropertyField label="Owner"><PropertyValue>Marco Silva</PropertyValue></PropertyField>
+  </PropertyGrid>;
 }
 ```
 
@@ -146,4 +149,4 @@ export default function PropertyAnatomy() {
 
 ## Candidates
 
-- `property-grid/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-grid/estimate-beside-its-owner` — Mix editable and read-only properties in one grid; the labels and values still line up.

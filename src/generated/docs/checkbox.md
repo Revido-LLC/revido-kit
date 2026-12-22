@@ -130,19 +130,23 @@ Usage fragment · Supply the application values shown below.
 <Checkbox isSelected={all} isIndeterminate={some && !all} onChange={selectAll}>All tasks</Checkbox>
 ```
 
-### Literal anatomy
+### Email preferences
 
-Static component anatomy; bind events in the consuming app.
+Set defaultValue on the group to start with some of the boxes checked.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CheckboxGroup label="Notifications" defaultValue={["updates"]}><Checkbox value="updates">Updates</Checkbox><Checkbox value="comments">Comments</Checkbox></CheckboxGroup>
+<CheckboxGroup label="Email me about" defaultValue={["invoices"]}>
+  <Checkbox value="invoices">Paid invoices</Checkbox>
+  <Checkbox value="comments">New comments</Checkbox>
+  <Checkbox value="digest">Weekly project digest</Checkbox>
+</CheckboxGroup>
 ```
 
-### Static anatomy
+### Check mark without a control
 
-A literal starting point; bind selection and validation in the consuming app.
+Draw only the tick in a row that already handles selection, so there is one control to focus.
 
 Usage fragment · Supply the application values shown below.
 
@@ -283,7 +287,7 @@ Usage fragment · Supply the application values shown below.
 - `checkbox/states#indeterminate` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/states#disabled` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/with-description` — Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.
-- `checkbox/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `checkbox/email-preferences` — Set defaultValue on the group to start with some of the boxes checked.
 
 ## Unsupported props
 

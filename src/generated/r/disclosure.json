@@ -16,7 +16,7 @@
     {
       "path": "components/disclosure.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/disclosure\nimport { Disclosure } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Tasks\" count={3}>Three tasks ready for review.</Disclosure>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/disclosure\nimport { Disclosure } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Questions for the client\" count={2}>\n      Which logo goes on the invoice, and who approves the final copy?\n    </Disclosure>\n  );\n}\n"
     }
   ],
   "meta": {

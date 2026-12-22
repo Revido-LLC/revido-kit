@@ -96,14 +96,21 @@ Usage fragment · Supply the application values shown below.
 <SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
 ```
 
-### Literal anatomy
+### List or board
 
-One controlled switcher; the sliding pill follows the selected layout.
+Offer two or three views of the same data, and keep the chosen one in state or the URL.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SegmentedControl aria-label="Layout" value="list" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />
+<SegmentedControl
+  aria-label="Task layout"
+  value="list"
+  options={[
+    { value: "list", label: "List" },
+    { value: "board", label: "Board" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -441,7 +448,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `segmented-control/literal-anatomy` — One controlled switcher; the sliding pill follows the selected layout.
+- `segmented-control/list-or-board` — Offer two or three views of the same data, and keep the chosen one in state or the URL.
 
 ## Unsupported props
 

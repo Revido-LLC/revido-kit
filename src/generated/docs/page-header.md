@@ -318,7 +318,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-header/page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-header/page/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ## Unsupported props
 

@@ -176,14 +176,17 @@ Usage fragment · Supply the application values shown below.
 </ListView>
 ```
 
-### Literal anatomy
+### Unpaid invoices
 
-Static component anatomy; bind events in the consuming app.
+Write the rows by hand when a list is short and fixed; pass items when it can change.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>
+<ListView aria-label="Unpaid invoices">
+  <ListRow id="inv-204" title="Harbor Studio" subtitle="INV-204" trailing="Due October 31" />
+  <ListRow id="inv-207" title="Fernwood" subtitle="INV-207" trailing="Due November 4" />
+</ListView>
 ```
 
 ## Tokens
@@ -364,7 +367,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `list-view/icon-beside-first-line` — A two-line row keeps its leading icon beside the title.
-- `list-view/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `list-view/unpaid-invoices` — Write the rows by hand when a list is short and fixed; pass items when it can change.
 
 ## Unsupported props
 

@@ -190,7 +190,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-footer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-footer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 

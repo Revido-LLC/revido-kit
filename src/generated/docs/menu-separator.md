@@ -121,4 +121,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-separator/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `menu-separator/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.

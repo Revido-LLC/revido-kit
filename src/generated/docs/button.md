@@ -225,14 +225,14 @@ Usage fragment · Supply the application values shown below.
 </Button>
 ```
 
-### Literal anatomy
+### Hold to delete
 
-Static component anatomy; bind events in the consuming app.
+Use HoldToConfirmButton when a single stray click could remove someone's work.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<HoldToConfirmButton variant="danger">Delete draft</HoldToConfirmButton>
+<HoldToConfirmButton variant="danger">Delete project</HoldToConfirmButton>
 ```
 
 ## Tokens

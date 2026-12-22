@@ -208,7 +208,7 @@ const menu = useContextMenu();
 
 ## Candidates
 
-- `context-menu/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `context-menu/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 ## Unsupported props
 

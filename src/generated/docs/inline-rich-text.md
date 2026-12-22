@@ -45,7 +45,7 @@ Usage fragment · Supply the application values shown below.
 <InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>
 ```
 
-### Kept literal
+### Unsupported markup stays text
 
 Unsupported Markdown and HTML-like text remain ordinary text.
 
@@ -137,7 +137,7 @@ const columns = helper.columns([
 ## Candidates
 
 - `inline-rich-text/link-and-bold` — Short record links stay together and bold adds emphasis without collapsing the words around them.
-- `inline-rich-text/kept-literal` — Unsupported Markdown and HTML-like text remain ordinary text.
+- `inline-rich-text/unsupported-markup-stays-text` — Unsupported Markdown and HTML-like text remain ordinary text.
 
 ## Unsupported props
 

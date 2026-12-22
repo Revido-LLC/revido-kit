@@ -97,14 +97,16 @@ Usage fragment · Supply the application values shown below.
 </ViewToolbar>
 ```
 
-### Literal anatomy
+### Search only
 
-Static component anatomy; bind events in the consuming app.
+Start with a search field and add filters or display options once the list needs them.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>
+<ViewToolbar aria-label="Invoice list controls">
+  <SearchField aria-label="Search invoices" placeholder="Search invoices" />
+</ViewToolbar>
 ```
 
 ## Tokens
@@ -168,4 +170,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `view-toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `view-toolbar/search-only` — Start with a search field and add filters or display options once the list needs them.

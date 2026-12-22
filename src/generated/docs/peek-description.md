@@ -33,14 +33,26 @@ See [Peek](https://kit.revido.co/components/peek.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy
+### Client summary
 
 Shows PeekDescription in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -90,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-description/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-description/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 

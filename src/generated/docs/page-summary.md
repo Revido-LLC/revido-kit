@@ -140,4 +140,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-summary/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-summary/page-with-key-figures` — Put the numbers people check first between the header and the content.

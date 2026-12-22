@@ -18,7 +18,7 @@
     {
       "path": "components/timeline-item.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/timeline-item\nimport { TimelineItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimelineItem as=\"div\" event={{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\" }} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/timeline-item\nimport { TimelineItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimelineItem\n      as=\"div\"\n      event={{ id: \"moved\", actor: \"Marco Silva\", action: \"moved this task to review\", createdAt: \"2026-10-12T10:00:00Z\" }}\n    />\n  );\n}\n"
     }
   ],
   "meta": {

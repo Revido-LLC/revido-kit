@@ -673,21 +673,6 @@ export default function RecordProperties() {
 }
 ```
 
-### Literal anatomy
-
-A controlled property value; bind persistence in the consuming app.
-
-Usage fragment · Supply the application values shown below.
-
-```tsx
-import { useState } from "react";
-import { PropertySelect } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [value, setValue] = useState<string | null>("todo");
-  return <PropertySelect label="Status" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} value={value} onChange={setValue} />;
-}
-```
-
 ### Grouped people with roles
 
 Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.
@@ -1366,7 +1351,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `property-select/option/literal-anatomy#status` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `property-select/option/option-marks-outside-a-picker#status` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 ## Unsupported props
 

@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `radio-group-item/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `radio-group-item/project-visibility` — Preselect the safest choice so people can move on without having to decide.
 
 ## Unsupported props
 

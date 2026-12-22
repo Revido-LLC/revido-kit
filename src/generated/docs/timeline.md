@@ -74,24 +74,32 @@ Usage fragment · Supply the application values shown below.
 <Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
 ```
 
-### Literal history
+### Invoice history
 
-Pass dated event objects directly; now defaults to the current time.
+Pass plain event objects with a date; each row shows who did what and how long ago.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />
+<Timeline
+  items={[
+    { id: "paid", actor: "Harbor Studio", action: "paid the invoice", createdAt: "2026-10-14T09:30:00Z", leading: { kind: "status", category: "done" } },
+    { id: "sent", actor: "Priya Nair", action: "sent the invoice", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Priya Nair" } },
+  ]}
+/>
 ```
 
-### Literal event
+### Latest update only
 
-Use as=div when embedding an event outside a list.
+Set as to div when you show one event outside a list, such as the last change on a card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
+<TimelineItem
+  as="div"
+  event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+/>
 ```
 
 ### Dutch labels (nl-NL)
@@ -370,7 +378,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `timeline/literal-history` — Pass dated event objects directly; now defaults to the current time.
+- `timeline/invoice-history` — Pass plain event objects with a date; each row shows who did what and how long ago.
 
 ## Unsupported props
 

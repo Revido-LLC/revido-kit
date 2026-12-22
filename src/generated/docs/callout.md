@@ -148,19 +148,25 @@ Usage fragment · Supply the application values shown below.
 </Callout>
 ```
 
-### Literal requirements
+### Checklist before launch
 
-Render requirement states from JSON data; use href for an editing destination.
+Show what is done and what is missing, and give each open item an href to the place where it gets fixed.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />
+<Checklist
+  items={[
+    { id: "criteria", label: "Acceptance criteria", state: "done" },
+    { id: "review", label: "Client review", state: "done" },
+    { id: "preview", label: "Preview link", state: "missing", href: "/preview" },
+  ]}
+/>
 ```
 
-### Literal progress
+### Launch readiness count
 
-Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.
 
 Usage fragment · Supply the application values shown below.
 

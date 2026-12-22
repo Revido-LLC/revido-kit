@@ -209,7 +209,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `range-calendar/static-anatomy-2` — A literal starting point; bind selection and validation in the consuming app.
+- `range-calendar/time-off-dates` — Leave the range calendar open when people compare several start and end dates.
 
 ## Unsupported props
 

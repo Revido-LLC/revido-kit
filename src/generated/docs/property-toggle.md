@@ -139,18 +139,18 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Share with the client
 
-Bind an immediate boolean property in the consuming app.
+Use a toggle for a yes or no property that takes effect as soon as it is pressed.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
 import { PropertyToggle } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [selected, setSelected] = useState(false);
-  return <PropertyToggle label="Archived" isSelected={selected} onChange={setSelected} />;
+export default function ClientVisibility() {
+  const [selected, setSelected] = useState(true);
+  return <PropertyToggle label="Visible to client" isSelected={selected} onChange={setSelected} />;
 }
 ```
 
@@ -258,7 +258,7 @@ export default function PropertyAnatomy() {
 
 ## Candidates
 
-- `property-toggle/literal-anatomy` — Bind an immediate boolean property in the consuming app.
+- `property-toggle/share-with-the-client` — Use a toggle for a yes or no property that takes effect as soon as it is pressed.
 
 ## Unsupported props
 

@@ -116,8 +116,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-list/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `command-list/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `command-list/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
+- `command-list/client-search-dialog` — Wrap it in a DialogTrigger when a visible button opens the search.
 
 ## Unsupported props
 

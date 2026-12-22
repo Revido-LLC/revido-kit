@@ -32,7 +32,7 @@ See [Option](https://kit.revido.co/components/option.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Option marks outside a picker
 
 Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.
 
@@ -41,7 +41,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
 <PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
@@ -271,4 +271,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-leading-content/literal-anatomy#option-leading-content` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `option-leading-content/option-marks-outside-a-picker#option-leading-content` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.

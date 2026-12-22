@@ -34,14 +34,21 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 2
+### Card built from parts
 
 Shows KanbanCardTags in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
 ## Tokens
@@ -92,7 +99,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-tags/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-tags/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 

@@ -70,7 +70,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Palette dialog
 
-Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.
+Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.
 
 Usage fragment · Supply the application values shown below.
 
@@ -111,24 +111,44 @@ Usage fragment · Supply the application values shown below.
 </Command>
 ```
 
-### Literal anatomy 1
+### Commands while loading
 
-Static component anatomy; bind events in the consuming app.
+Show the commands you have, with a loading row for results still on their way.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
+<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No matching commands.</CommandEmpty>
+    <CommandGroup>
+      <CommandItem value="new-project">New project</CommandItem>
+      <CommandItem value="invite">Invite a teammate</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandLoading label="Loading recent projects" />
+  </CommandList>
+</Command>
 ```
 
-### Literal anatomy 2
+### Client search dialog
 
-Static component anatomy; bind events in the consuming app.
+Wrap it in a DialogTrigger when a visible button opens the search.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>
+<DialogTrigger>
+  <Button variant="outline">Find a client</Button>
+  <CommandDialog label="Find a client">
+    <CommandInput />
+    <CommandList>
+      <CommandItem value="harbor-studio">Harbor Studio</CommandItem>
+      <CommandItem value="fernwood">Fernwood</CommandItem>
+    </CommandList>
+  </CommandDialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -193,7 +213,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 

@@ -129,7 +129,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card-content/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
 - `card-content/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
-- `card-content/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-content/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card-content/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props

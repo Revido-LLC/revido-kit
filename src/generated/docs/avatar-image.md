@@ -112,7 +112,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-image/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar-image/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 

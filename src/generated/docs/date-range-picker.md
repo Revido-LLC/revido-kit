@@ -275,7 +275,7 @@ export default function RangeFormats() {
 
 ## Candidates
 
-- `date-range-picker/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `date-range-picker/report-period` — Say what the range affects in the description, so people know what will change.
 - `date-range-picker/ghost-rail-values#ghost-2` — Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.
 
 ## Unsupported props

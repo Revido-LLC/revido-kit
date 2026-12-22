@@ -117,7 +117,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-trigger/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
-- `dialog-trigger/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-trigger/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

@@ -38,14 +38,17 @@ See [Timeline](https://kit.revido.co/components/timeline.md) for the complete co
 
 ## Examples
 
-### Literal event
+### Latest update only
 
 Shows TimelineItem in the Timeline pattern. Use it when composing that part of Timeline.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
+<TimelineItem
+  as="div"
+  event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+/>
 ```
 
 ## Tokens
@@ -277,7 +280,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `timeline-item/literal-event` — Use as=div when embedding an event outside a list.
+- `timeline-item/latest-update-only` — Set as to div when you show one event outside a list, such as the last change on a card.
 
 ## Unsupported props
 

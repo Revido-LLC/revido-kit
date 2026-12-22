@@ -120,15 +120,17 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Plain text value
 
-Static component anatomy; bind events in the consuming app.
+Show a fact that people can read here but have to change somewhere else.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyValue } from "@revido/kit";
-export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }
+export default function ProjectClient() {
+  return <PropertyValue>Harbor Studio</PropertyValue>;
+}
 ```
 
 ## Tokens
@@ -369,4 +371,4 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 ## Candidates
 
 - `property-value/no-value-yet` — Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
-- `property-value/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-value/plain-text-value` — Show a fact that people can read here but have to change somewhere else.

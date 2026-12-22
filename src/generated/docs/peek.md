@@ -85,14 +85,26 @@ Usage fragment · Supply the application values shown below.
 <Peek isOpen={open} onOpenChange={setOpen} defaultExpanded aria-label="Task peek">…</Peek>
 ```
 
-### Literal anatomy
+### Client summary
 
-Static component anatomy; bind events in the consuming app.
+Open a short summary while the page behind it stays in place.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -204,7 +216,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 

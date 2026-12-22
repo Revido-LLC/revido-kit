@@ -93,24 +93,24 @@ Usage fragment · Supply the application values shown below.
 <Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />
 ```
 
-### Static anatomy 1
+### Project start date
 
-A literal starting point; bind selection and validation in the consuming app.
+Keep the calendar open on the page when choosing a date is the main task.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Calendar aria-label="Choose a date" />
+<Calendar aria-label="Project start date" />
 ```
 
-### Static anatomy 2
+### Time off dates
 
-A literal starting point; bind selection and validation in the consuming app.
+Leave the range calendar open when people compare several start and end dates.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RangeCalendar aria-label="Choose a date range" />
+<RangeCalendar aria-label="Time off dates" />
 ```
 
 ## Tokens
@@ -208,7 +208,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `calendar/static-anatomy-1` — A literal starting point; bind selection and validation in the consuming app.
+- `calendar/project-start-date` — Keep the calendar open on the page when choosing a date is the main task.
 
 ## Unsupported props
 

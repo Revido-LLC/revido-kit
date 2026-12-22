@@ -52,14 +52,14 @@ Usage fragment · Supply the application values shown below.
 <NextTopProgressBar />
 ```
 
-### Literal anatomy
+### Page still loading
 
-Static component anatomy; bind events in the consuming app.
+Name what is loading in the label, because screen readers announce it and the bar has no text.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TopProgressBar active={false} />
+<TopProgressBar active label="Loading invoices" />
 ```
 
 ## Tokens
@@ -112,4 +112,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `top-progress-bar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `top-progress-bar/page-still-loading` — Name what is loading in the label, because screen readers announce it and the bar has no text.

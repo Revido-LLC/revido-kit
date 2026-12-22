@@ -114,14 +114,19 @@ Usage fragment · Supply the application values shown below.
 </Toolbar>
 ```
 
-### Literal anatomy
+### Actions in two groups
 
-Static component anatomy; bind events in the consuming app.
+Separate the buttons that change the view from the ones that do something with it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>
+<Toolbar aria-label="Invoice actions">
+  <Button variant="outline">Filter</Button>
+  <Button variant="outline">Sort</Button>
+  <ToolbarSeparator />
+  <Button variant="ghost">Export</Button>
+</Toolbar>
 ```
 
 ## Tokens
@@ -180,7 +185,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toolbar/actions-in-two-groups` — Separate the buttons that change the view from the ones that do something with it.
 
 ## Unsupported props
 

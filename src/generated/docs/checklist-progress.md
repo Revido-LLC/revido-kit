@@ -93,4 +93,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checklist-progress/literal-progress` — Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+- `checklist-progress/launch-readiness-count` — Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.

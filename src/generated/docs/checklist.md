@@ -184,7 +184,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checklist/literal-requirements` — Render requirement states from JSON data; use href for an editing destination.
+- `checklist/checklist-before-launch` — Show what is done and what is missing, and give each open item an href to the place where it gets fixed.
 
 ## Unsupported props
 

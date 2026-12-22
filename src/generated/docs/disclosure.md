@@ -62,14 +62,16 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 
 ## Examples
 
-### Literal content
+### Questions for the client
 
-A portable section with a literal count; bind creation actions in the consuming app.
+Add a count so people know how much is inside before they open the section.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>
+<Disclosure title="Questions for the client" count={2}>
+  Which logo goes on the invoice, and who approves the final copy?
+</Disclosure>
 ```
 
 ### List with count and add
@@ -317,7 +319,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `disclosure/literal-content` — A portable section with a literal count; bind creation actions in the consuming app.
+- `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
 
 ## Unsupported props
 

@@ -31,9 +31,9 @@ Check / dash glyph for a checkbox box — used by DataTable selection slots.
 
 ## Examples
 
-### Static anatomy
+### Check mark without a control
 
-A literal starting point; bind selection and validation in the consuming app.
+Draw only the tick in a row that already handles selection, so there is one control to focus.
 
 Usage fragment · Supply the application values shown below.
 
@@ -84,4 +84,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checkbox-indicator/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `checkbox-indicator/check-mark-without-a-control` — Draw only the tick in a row that already handles selection, so there is one control to focus.

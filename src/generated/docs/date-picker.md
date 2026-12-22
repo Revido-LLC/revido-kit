@@ -148,14 +148,14 @@ Usage fragment · Supply the application values shown below.
 <DatePicker label="Deadline" minValue={start} errorMessage="Pick a date after the start." />
 ```
 
-### Static anatomy
+### Report period
 
-A literal starting point; bind selection and validation in the consuming app.
+Say what the range affects in the description, so people know what will change.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DateRangePicker label="Dates" />
+<DateRangePicker label="Report period" description="Applies to every chart on this page." />
 ```
 
 ### Ghost rail values

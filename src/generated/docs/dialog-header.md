@@ -33,14 +33,26 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogHeader in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -91,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-header/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-header/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

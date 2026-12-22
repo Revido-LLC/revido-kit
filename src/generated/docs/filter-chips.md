@@ -494,7 +494,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-chips/literal-anatomy-3` — Interactive component anatomy; the preview owns its filter state.
+- `filter-chips/applied-filters-as-chips` — Render FilterChips under a toolbar so people can change or remove each applied filter.
 
 ## Unsupported props
 

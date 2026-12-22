@@ -2106,14 +2106,23 @@ Usage fragment · Supply the application values shown below.
 />
 ```
 
-### Literal anatomy
+### Leave without saving
 
-Static component anatomy; bind events in the consuming app.
+Name both buttons after what they do, so nobody has to work out what Cancel would cancel.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<AlertDialog title="Delete draft?" description="This draft will be removed." danger />
+<DialogTrigger>
+  <Button variant="outline">Close proposal</Button>
+  <AlertDialog
+    danger
+    title="Leave without saving?"
+    description="Your changes to the Harbor Studio proposal will be lost."
+    confirmLabel="Discard changes"
+    cancelLabel="Keep editing"
+  />
+</DialogTrigger>
 ```
 
 ### App-owned persistence
@@ -2267,7 +2276,7 @@ Usage fragment · Supply the application values shown below.
 
 - `alert-dialog/destructive` — Danger confirm, Cancel focused, never closes on backdrop click.
 - `alert-dialog/hold-to-confirm` — confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.
-- `alert-dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `alert-dialog/leave-without-saving` — Name both buttons after what they do, so nobody has to work out what Cancel would cancel.
 
 ## Unsupported props
 
@@ -4380,24 +4389,31 @@ Usage fragment · Supply the application values shown below.
 </AvatarGroup>
 ```
 
-### Literal anatomy 1
+### Small project team
 
-Static component anatomy; bind events in the consuming app.
+List the avatars by hand when the team is small enough to show everyone.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<AvatarGroup><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>
+<AvatarGroup>
+  <Avatar name="Priya Nair" />
+  <Avatar name="Marco Silva" />
+  <Avatar name="Lena Fischer" />
+</AvatarGroup>
 ```
 
-### Literal anatomy 2
+### Initials without a photo
 
-Static component anatomy; bind events in the consuming app.
+Compose the image and fallback parts yourself when you need control over the initials.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>
+<Avatar>
+  <AvatarImage alt="Priya Nair" />
+  <AvatarFallback>PN</AvatarFallback>
+</Avatar>
 ```
 
 ## Tokens
@@ -4487,8 +4503,8 @@ Usage fragment · Supply the application values shown below.
 
 - `avatar/sizes-and-shapes#md` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
 - `avatar/sizes-and-shapes#lg` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
-- `avatar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `avatar/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
+- `avatar/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 
@@ -4591,7 +4607,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-fallback/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar-fallback/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 
@@ -4722,7 +4738,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-group/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `avatar-group/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
 
 ## Unsupported props
 
@@ -4844,7 +4860,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-image/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar-image/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 
@@ -5175,14 +5191,21 @@ Usage fragment · Supply the application values shown below.
 <BarChart data={[]} title="Projects by status" />
 ```
 
-### Literal anatomy
+### Open invoices by client
 
-Static component anatomy; bind events in the consuming app.
+Pass label and value pairs to compare one number across a handful of clients.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<BarChart aria-label="Work by stage" data={[{ label: "Planned", value: 12 }, { label: "Complete", value: 8 }]} />
+<BarChart
+  aria-label="Open invoices by client"
+  data={[
+    { label: "Oakline", value: 7 },
+    { label: "Brightside", value: 5 },
+    { label: "Fernwood", value: 2 },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -5272,7 +5295,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `bar-chart/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `bar-chart/open-invoices-by-client` — Pass label and value pairs to compare one number across a handful of clients.
 
 ## Unsupported props
 
@@ -6118,14 +6141,14 @@ Usage fragment · Supply the application values shown below.
 </Button>
 ```
 
-### Literal anatomy
+### Hold to delete
 
-Static component anatomy; bind events in the consuming app.
+Use HoldToConfirmButton when a single stray click could remove someone's work.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<HoldToConfirmButton variant="danger">Delete draft</HoldToConfirmButton>
+<HoldToConfirmButton variant="danger">Delete project</HoldToConfirmButton>
 ```
 
 ## Tokens
@@ -6695,24 +6718,24 @@ Usage fragment · Supply the application values shown below.
 <Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />
 ```
 
-### Static anatomy 1
+### Project start date
 
-A literal starting point; bind selection and validation in the consuming app.
+Keep the calendar open on the page when choosing a date is the main task.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Calendar aria-label="Choose a date" />
+<Calendar aria-label="Project start date" />
 ```
 
-### Static anatomy 2
+### Time off dates
 
-A literal starting point; bind selection and validation in the consuming app.
+Leave the range calendar open when people compare several start and end dates.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RangeCalendar aria-label="Choose a date range" />
+<RangeCalendar aria-label="Time off dates" />
 ```
 
 ## Tokens
@@ -6810,7 +6833,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `calendar/static-anatomy-1` — A literal starting point; bind selection and validation in the consuming app.
+- `calendar/project-start-date` — Keep the calendar open on the page when choosing a date is the main task.
 
 ## Unsupported props
 
@@ -6971,19 +6994,25 @@ Usage fragment · Supply the application values shown below.
 </Callout>
 ```
 
-### Literal requirements
+### Checklist before launch
 
-Render requirement states from JSON data; use href for an editing destination.
+Show what is done and what is missing, and give each open item an href to the place where it gets fixed.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />
+<Checklist
+  items={[
+    { id: "criteria", label: "Acceptance criteria", state: "done" },
+    { id: "review", label: "Client review", state: "done" },
+    { id: "preview", label: "Preview link", state: "missing", href: "/preview" },
+  ]}
+/>
 ```
 
-### Literal progress
+### Launch readiness count
 
-Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.
 
 Usage fragment · Supply the application values shown below.
 
@@ -7332,14 +7361,22 @@ Usage fragment · Supply the application values shown below.
 </Card>
 ```
 
-### Literal anatomy
+### Project summary
 
-Static component anatomy; bind events in the consuming app.
+Put one action in the header when the whole card stands for a single record.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>
+<Card>
+  <CardHeader>
+    <CardTitle>Client portal</CardTitle>
+    <CardAction>
+      <Button variant="ghost" size="sm">Edit</Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent>The design is approved and the build starts on Monday.</CardContent>
+</Card>
 ```
 
 ### Stored brand preview
@@ -7477,7 +7514,7 @@ Usage fragment · Supply the application values shown below.
 - `card/interactive` — Hover strengthens the border; put the link or button inside.
 - `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
 - `card/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
-- `card/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props
@@ -7613,7 +7650,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `card-action/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-action/project-summary` — Put one action in the header when the whole card stands for a single record.
 
 ## Unsupported props
 
@@ -7752,7 +7789,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card-content/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
 - `card-content/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
-- `card-content/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-content/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card-content/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props
@@ -8182,7 +8219,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card-header/interactive` — Hover strengthens the border; put the link or button inside.
 - `card-header/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
-- `card-header/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-header/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card-header/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props
@@ -8330,7 +8367,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card-title/interactive` — Hover strengthens the border; put the link or button inside.
 - `card-title/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
-- `card-title/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-title/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card-title/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props
@@ -10522,19 +10559,23 @@ Usage fragment · Supply the application values shown below.
 <Checkbox isSelected={all} isIndeterminate={some && !all} onChange={selectAll}>All tasks</Checkbox>
 ```
 
-### Literal anatomy
+### Email preferences
 
-Static component anatomy; bind events in the consuming app.
+Set defaultValue on the group to start with some of the boxes checked.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CheckboxGroup label="Notifications" defaultValue={["updates"]}><Checkbox value="updates">Updates</Checkbox><Checkbox value="comments">Comments</Checkbox></CheckboxGroup>
+<CheckboxGroup label="Email me about" defaultValue={["invoices"]}>
+  <Checkbox value="invoices">Paid invoices</Checkbox>
+  <Checkbox value="comments">New comments</Checkbox>
+  <Checkbox value="digest">Weekly project digest</Checkbox>
+</CheckboxGroup>
 ```
 
-### Static anatomy
+### Check mark without a control
 
-A literal starting point; bind selection and validation in the consuming app.
+Draw only the tick in a row that already handles selection, so there is one control to focus.
 
 Usage fragment · Supply the application values shown below.
 
@@ -10675,7 +10716,7 @@ Usage fragment · Supply the application values shown below.
 - `checkbox/states#indeterminate` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/states#disabled` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/with-description` — Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.
-- `checkbox/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `checkbox/email-preferences` — Set defaultValue on the group to start with some of the boxes checked.
 
 ## Unsupported props
 
@@ -10869,7 +10910,7 @@ export default function NotificationChannels() {
 
 ## Candidates
 
-- `checkbox-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `checkbox-group/email-preferences` — Set defaultValue on the group to start with some of the boxes checked.
 
 ## Unsupported props
 
@@ -10912,9 +10953,9 @@ Check / dash glyph for a checkbox box — used by DataTable selection slots.
 
 ## Examples
 
-### Static anatomy
+### Check mark without a control
 
-A literal starting point; bind selection and validation in the consuming app.
+Draw only the tick in a row that already handles selection, so there is one control to focus.
 
 Usage fragment · Supply the application values shown below.
 
@@ -10965,7 +11006,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checkbox-indicator/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `checkbox-indicator/check-mark-without-a-control` — Draw only the tick in a row that already handles selection, so there is one control to focus.
 
 ---
 
@@ -11155,7 +11196,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checklist/literal-requirements` — Render requirement states from JSON data; use href for an editing destination.
+- `checklist/checklist-before-launch` — Show what is done and what is missing, and give each open item an href to the place where it gets fixed.
 
 ## Unsupported props
 
@@ -11262,7 +11303,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checklist-progress/literal-progress` — Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+- `checklist-progress/launch-readiness-count` — Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.
 
 ---
 
@@ -11482,15 +11523,15 @@ Usage fragment · Supply the application values shown below.
 </CollapsibleCard>
 ```
 
-### Literal anatomy
+### Billing notes
 
-Static component anatomy; bind onExpandedChange in the consuming app.
+Let people fold away reference text they only need now and then.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CollapsibleCard title="Summary" description="Static preview">
-  <p>Ready for review.</p>
+<CollapsibleCard title="Billing notes" description="Harbor Studio">
+  Invoices go out on the first working day of the month and are due within 30 days.
 </CollapsibleCard>
 ```
 
@@ -11511,7 +11552,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -11608,7 +11649,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `collapsible-card/with-summary-badge` — Places a concise status chip beside the trailing chevron so key context stays visible when collapsed. (documented: Prop summary is not a literal or binding.)
+- `collapsible-card/billing-notes` — Let people fold away reference text they only need now and then.
 
 ## Unsupported props
 
@@ -11689,14 +11730,14 @@ Usage fragment · Supply the application values shown below.
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
 ```
 
-### Literal anatomy
+### Client brand color
 
-One controlled picker; the swatch and hex follow every choice.
+Save the value from onChange; the swatch and the hex field both follow it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ColorPicker aria-label="Custom color" value="hsl(210, 50%, 50%)" />
+<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" />
 ```
 
 ## Tokens
@@ -11803,7 +11844,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `color-picker/literal-anatomy` — One controlled picker; the swatch and hex follow every choice.
+- `color-picker/client-brand-color` — Save the value from onChange; the swatch and the hex field both follow it.
 
 ## Unsupported props
 
@@ -11914,14 +11955,22 @@ Usage fragment · Supply the application values shown below.
 <ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />
 ```
 
-### Literal anatomy
+### Project owner
 
-Static component anatomy; bind events in the consuming app.
+Pass id and label pairs when people know the name they are looking for and would rather type it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />
+<ComboBox
+  label="Project owner"
+  placeholder="Search people"
+  items={[
+    { id: "priya", label: "Priya Nair" },
+    { id: "marco", label: "Marco Silva" },
+    { id: "lena", label: "Lena Fischer" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -12536,7 +12585,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `combo-box/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `combo-box/project-owner` — Pass id and label pairs when people know the name they are looking for and would rather type it.
 
 ## Unsupported props
 
@@ -12640,14 +12689,25 @@ Usage fragment · Supply the application values shown below.
 <ComboChart data={[{ label: "Jul", values: { revenue: 0, net: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Logged hours against plan
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Draw what happened as bars and the plan as a dashed line on the same scale.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ComboChart aria-label="Revenue and target by month" data={months} series={series} />
+<ComboChart
+  aria-label="Logged and planned hours by week"
+  data={[
+    { label: "Week 1", values: { logged: 58, planned: 64 } },
+    { label: "Week 2", values: { logged: 71, planned: 64 } },
+    { label: "Week 3", values: { logged: 49, planned: 56 } },
+  ]}
+  series={[
+    { id: "logged", label: "Logged", mark: "bar", tone: 1 },
+    { id: "planned", label: "Planned", mark: "line", tone: 3, dashed: true },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -12669,7 +12729,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -12803,7 +12863,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `combo-chart/positive-and-negative-values` — Draws positive bars upward and negative bars downward from an emphasized zero baseline, overlaid with a dashed target line. (documented: Prop data is not a literal or binding.)
+- `combo-chart/logged-hours-against-plan` — Draw what happened as bars and the plan as a dashed line on the same scale.
 
 ## Unsupported props
 
@@ -12887,7 +12947,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Palette dialog
 
-Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.
+Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.
 
 Usage fragment · Supply the application values shown below.
 
@@ -12928,24 +12988,44 @@ Usage fragment · Supply the application values shown below.
 </Command>
 ```
 
-### Literal anatomy 1
+### Commands while loading
 
-Static component anatomy; bind events in the consuming app.
+Show the commands you have, with a loading row for results still on their way.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
+<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No matching commands.</CommandEmpty>
+    <CommandGroup>
+      <CommandItem value="new-project">New project</CommandItem>
+      <CommandItem value="invite">Invite a teammate</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandLoading label="Loading recent projects" />
+  </CommandList>
+</Command>
 ```
 
-### Literal anatomy 2
+### Client search dialog
 
-Static component anatomy; bind events in the consuming app.
+Wrap it in a DialogTrigger when a visible button opens the search.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>
+<DialogTrigger>
+  <Button variant="outline">Find a client</Button>
+  <CommandDialog label="Find a client">
+    <CommandInput />
+    <CommandList>
+      <CommandItem value="harbor-studio">Harbor Studio</CommandItem>
+      <CommandItem value="fernwood">Fernwood</CommandItem>
+    </CommandList>
+  </CommandDialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -13010,7 +13090,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 
@@ -13180,7 +13260,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 ## Candidates
 
-- `command-dialog/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `command-dialog/client-search-dialog` — Wrap it in a DialogTrigger when a visible button opens the search.
 
 ## Unsupported props
 
@@ -13299,7 +13379,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-empty/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-empty/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 
@@ -13419,7 +13499,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-group/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-group/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 
@@ -13592,8 +13672,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-input/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `command-input/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `command-input/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
+- `command-input/client-search-dialog` — Wrap it in a DialogTrigger when a visible button opens the search.
 
 ## Unsupported props
 
@@ -13950,8 +14030,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-item/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `command-item/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `command-item/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
+- `command-item/client-search-dialog` — Wrap it in a DialogTrigger when a visible button opens the search.
 
 ## Unsupported props
 
@@ -14077,8 +14157,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-list/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `command-list/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `command-list/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
+- `command-list/client-search-dialog` — Wrap it in a DialogTrigger when a visible button opens the search.
 
 ## Unsupported props
 
@@ -14195,7 +14275,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-loading/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-loading/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 
@@ -14241,14 +14321,25 @@ See [Command](https://kit.revido.co/components/command.md) for the complete comp
 
 ## Examples
 
-### Literal anatomy 1
+### Commands while loading
 
 Shows CommandSeparator in the Command pattern. Use it when composing that part of Command.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
+<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No matching commands.</CommandEmpty>
+    <CommandGroup>
+      <CommandItem value="new-project">New project</CommandItem>
+      <CommandItem value="invite">Invite a teammate</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandLoading label="Loading recent projects" />
+  </CommandList>
+</Command>
 ```
 
 ## Tokens
@@ -14297,7 +14388,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-separator/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-separator/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 
@@ -14909,7 +15000,7 @@ const menu = useContextMenu();
 
 ## Candidates
 
-- `context-menu/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `context-menu/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 ## Unsupported props
 
@@ -17770,14 +17861,25 @@ Usage fragment · Supply the application values shown below.
 
 ## Examples
 
-### Literal rows and columns
+### Team members and roles
 
-JSON-safe accessor keys and scalar rows; use a helper for application renderers.
+Point each column at a field with accessorKey when the cells only show plain text.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />
+<DataTable
+  aria-label="Team members"
+  data={[
+    { id: "priya", name: "Priya Nair", role: "Product designer" },
+    { id: "marco", name: "Marco Silva", role: "Engineer" },
+    { id: "lena", name: "Lena Fischer", role: "Project lead" },
+  ]}
+  columns={[
+    { accessorKey: "name", header: "Name", enableSorting: true },
+    { accessorKey: "role", header: "Role" },
+  ]}
+/>
 ```
 
 ### Sortable + paginated
@@ -18518,7 +18620,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `data-table/literal-rows-and-columns` — JSON-safe accessor keys and scalar rows; use a helper for application renderers.
+- `data-table/team-members-and-roles` — Point each column at a field with accessorKey when the cells only show plain text.
 
 ## Unsupported props
 
@@ -18707,14 +18809,14 @@ Usage fragment · Supply the application values shown below.
 <DatePicker label="Deadline" minValue={start} errorMessage="Pick a date after the start." />
 ```
 
-### Static anatomy
+### Report period
 
-A literal starting point; bind selection and validation in the consuming app.
+Say what the range affects in the description, so people know what will change.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DateRangePicker label="Dates" />
+<DateRangePicker label="Report period" description="Applies to every chart on this page." />
 ```
 
 ### Ghost rail values
@@ -19209,7 +19311,7 @@ export default function RangeFormats() {
 
 ## Candidates
 
-- `date-range-picker/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `date-range-picker/report-period` — Say what the range affects in the description, so people know what will change.
 - `date-range-picker/ghost-rail-values#ghost-2` — Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.
 
 ## Unsupported props
@@ -19508,14 +19610,26 @@ Usage fragment · Supply the application values shown below.
 </Dialog>
 ```
 
-### Literal anatomy
+### Invoice details
 
-Static component anatomy; bind events in the consuming app.
+Compose these parts when people read a record and then return to the page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -19649,7 +19763,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
-- `dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -19755,7 +19869,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-body/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-body/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -19812,14 +19926,26 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogClose in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -20014,7 +20140,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-close/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-close/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -20063,14 +20189,26 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogDescription in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -20121,7 +20259,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-description/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-description/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -20164,14 +20302,26 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogFooter in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -20222,7 +20372,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-footer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-footer/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -20265,14 +20415,26 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogHeader in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -20323,7 +20485,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-header/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-header/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -20368,14 +20530,26 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogTitle in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -20427,7 +20601,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-title/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-title/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -20554,7 +20728,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-trigger/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
-- `dialog-trigger/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-trigger/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 
@@ -20626,14 +20800,16 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 
 ## Examples
 
-### Literal content
+### Questions for the client
 
-A portable section with a literal count; bind creation actions in the consuming app.
+Add a count so people know how much is inside before they open the section.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>
+<Disclosure title="Questions for the client" count={2}>
+  Which logo goes on the invoice, and who approves the final copy?
+</Disclosure>
 ```
 
 ### List with count and add
@@ -20881,7 +21057,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `disclosure/literal-content` — A portable section with a literal count; bind creation actions in the consuming app.
+- `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
 
 ## Unsupported props
 
@@ -21011,14 +21187,21 @@ Usage fragment · Supply the application values shown below.
 <DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
-### Literal anatomy
+### Show or hide properties
 
-A controlled Display control; toggling Owner updates the trigger and the panel.
+Offer only the options your view supports; here people choose which properties each row shows.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} />
+<DisplayOptions
+  value={{ properties: ["owner"] }}
+  defaultValue={{ properties: ["owner"] }}
+  properties={[
+    { id: "owner", label: "Owner" },
+    { id: "due", label: "Due date" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -21653,7 +21836,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `display-options/literal-anatomy` — A controlled Display control; toggling Owner updates the trigger and the panel.
+- `display-options/show-or-hide-properties` — Offer only the options your view supports; here people choose which properties each row shows.
 
 ## Unsupported props
 
@@ -22040,7 +22223,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `editable-title/record-drawer/literal-title` — A title value; bind changes in the consuming app.
+- `editable-title/record-drawer/rename-in-place` — Let people click the title to rename the record without opening a form.
 
 ## Unsupported props
 
@@ -22411,7 +22594,7 @@ let restored;
 try { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }
 ```
 
-### WhatsApp reply with literal typing
+### WhatsApp reply without autoformatting
 
 Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.
 
@@ -28956,14 +29139,18 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 
 ## Examples
 
-### Literal icon
+### No projects yet
 
-A registered icon name and literal text compose without application callbacks.
+Name an icon from the Kit set, then say what belongs here and how to start.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />
+<EmptyState
+  icon="folder-open"
+  title="No projects yet"
+  description="Start a project to plan its features and tasks in one place."
+/>
 ```
 
 ### Collapsed empty default
@@ -29165,7 +29352,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `empty-state/literal-icon` — A registered icon name and literal text compose without application callbacks.
+- `empty-state/no-projects-yet` — Name an icon from the Kit set, then say what belongs here and how to start.
 
 ## Unsupported props
 
@@ -29281,7 +29468,7 @@ export default function InvoiceReference() {
 
 ## Candidates
 
-- `field-description/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `field-description/hint-for-a-custom-control` — Tell people where their answer will show up, in one short sentence under the control.
 
 ## Unsupported props
 
@@ -29417,7 +29604,7 @@ export default function InvalidReference() {
 
 ## Candidates
 
-- `field-error/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `field-error/message-for-a-missing-value` — Place FieldError inside a field; it stays hidden until that field is invalid.
 
 ## Unsupported props
 
@@ -29524,34 +29711,34 @@ Usage fragment · Supply the application values shown below.
 <div className={fieldControlVariants({ size: "compact" })}>…</div>
 ```
 
-### Literal anatomy 1
+### Label for a custom control
 
-Static component anatomy; bind events in the consuming app.
+Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldLabel>Name</FieldLabel>
+<FieldLabel>Billing contact</FieldLabel>
 ```
 
-### Literal anatomy 2
+### Hint for a custom control
 
-Static component anatomy; bind events in the consuming app.
+Tell people where their answer will show up, in one short sentence under the control.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldDescription>Use a short descriptive name.</FieldDescription>
+<FieldDescription>Clients see this name on every invoice.</FieldDescription>
 ```
 
-### Static anatomy
+### Message for a missing value
 
-A literal starting point; bind selection and validation in the consuming app.
+Place FieldError inside a field; it stays hidden until that field is invalid.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldError>Choose a value.</FieldError>
+<FieldError>Choose a billing contact before you send the invoice.</FieldError>
 ```
 
 ## Tokens
@@ -29605,7 +29792,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `field-label/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `field-label/label-for-a-custom-control` — Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.
 
 ## Unsupported props
 
@@ -30329,34 +30516,49 @@ Usage fragment · Supply the application values shown below.
 // Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />
 ```
 
-### Literal anatomy 1
+### Filter tasks by status
 
-Interactive component anatomy; the preview owns its filter state.
+Use FilterBar when the button and its applied filters belong on one line.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterBar
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+/>
 ```
 
-### Literal anatomy 2
+### Filter button for a toolbar
 
-Interactive component anatomy; the preview owns its filter state.
+Place FilterButton in a crowded toolbar and show the applied filters somewhere else.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterButton
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{}}
+/>
 ```
 
-### Literal anatomy 3
+### Applied filters as chips
 
-Interactive component anatomy; the preview owns its filter state.
+Render FilterChips under a toolbar so people can change or remove each applied filter.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterChips
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+/>
 ```
 
 ## Tokens
@@ -30800,7 +31002,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-bar/literal-anatomy-1` — Interactive component anatomy; the preview owns its filter state.
+- `filter-bar/filter-tasks-by-status` — Use FilterBar when the button and its applied filters belong on one line.
 
 ## Unsupported props
 
@@ -31337,7 +31539,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-button/literal-anatomy-2` — Interactive component anatomy; the preview owns its filter state.
+- `filter-button/filter-button-for-a-toolbar` — Place FilterButton in a crowded toolbar and show the applied filters somewhere else.
 
 ## Unsupported props
 
@@ -31846,7 +32048,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-chips/literal-anatomy-3` — Interactive component anatomy; the preview owns its filter state.
+- `filter-chips/applied-filters-as-chips` — Render FilterChips under a toolbar so people can change or remove each applied filter.
 
 ## Unsupported props
 
@@ -31950,14 +32152,25 @@ Usage fragment · Supply the application values shown below.
 <GroupedBarChart data={[{ label: "Jul", values: { revenue: 0, profit: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Tasks opened and closed
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Put two counts side by side to see whether the team keeps up with new work.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<GroupedBarChart aria-label="Revenue and profit by month" data={months} series={series} />
+<GroupedBarChart
+  aria-label="Tasks opened and closed by week"
+  data={[
+    { label: "Week 1", values: { opened: 18, closed: 12 } },
+    { label: "Week 2", values: { opened: 14, closed: 17 } },
+    { label: "Week 3", values: { opened: 9, closed: 15 } },
+  ]}
+  series={[
+    { id: "opened", label: "Opened", tone: 1 },
+    { id: "closed", label: "Closed", tone: 2 },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -32099,6 +32312,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `grouped-bar-chart/orientations` — Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.
+- `grouped-bar-chart/tasks-opened-and-closed` — Put two counts side by side to see whether the team keeps up with new work.
 
 ## Unsupported props
 
@@ -32363,7 +32577,7 @@ const [confirmed, setConfirmed] = useState(0);
 
 ## Candidates
 
-- `hold-to-confirm-button/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `hold-to-confirm-button/hold-to-delete` — Use HoldToConfirmButton when a single stray click could remove someone's work.
 
 ## Unsupported props
 
@@ -33674,7 +33888,7 @@ Usage fragment · Supply the application values shown below.
 <InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>
 ```
 
-### Kept literal
+### Unsupported markup stays text
 
 Unsupported Markdown and HTML-like text remain ordinary text.
 
@@ -33766,7 +33980,7 @@ const columns = helper.columns([
 ## Candidates
 
 - `inline-rich-text/link-and-bold` — Short record links stay together and bold adds emphasis without collapsing the words around them.
-- `inline-rich-text/kept-literal` — Unsupported Markdown and HTML-like text remain ordinary text.
+- `inline-rich-text/unsupported-markup-stays-text` — Unsupported Markdown and HTML-like text remain ordinary text.
 
 ## Unsupported props
 
@@ -34279,34 +34493,48 @@ Usage fragment · Supply the application values shown below.
 </KanbanColumn>
 ```
 
-### Literal anatomy 1
+### Board with an empty column
 
-Static component anatomy; bind events in the consuming app.
+Keep a column on the board when it has no cards, and say so in plain words.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanBoard aria-label="Delivery"><KanbanColumn name="Todo" count={1}><WorkItemKanbanCard title="Draft proposal" /></KanbanColumn><KanbanColumn name="Done" count={0}><KanbanEmptyState message="No completed items" /></KanbanColumn></KanbanBoard>
+<KanbanBoard aria-label="Website launch" fill={false}>
+  <KanbanColumn name="In progress" statusIcon="in-progress" count={1}>
+    <WorkItemKanbanCard displayId="WEB-14" title="Write the pricing page" client="Harbor Studio" points="3 SP" />
+  </KanbanColumn>
+  <KanbanColumn name="Done" statusIcon="done" count={0}>
+    <KanbanEmptyState message="No finished tasks yet" />
+  </KanbanColumn>
+</KanbanBoard>
 ```
 
-### Literal anatomy 2
+### Card built from parts
 
-Static component anatomy; bind events in the consuming app.
+Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
-### Literal anatomy 3
+### Card actions button
 
-Static component anatomy; bind events in the consuming app.
+Name the card in the label, because a board repeats this button on every card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCardMenuButton label="Card actions" />
+<KanbanCardMenuButton label="Actions for Fernwood rebrand" />
 ```
 
 ## Tokens
@@ -34362,7 +34590,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-board/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `kanban-board/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 
@@ -34559,7 +34787,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 
@@ -34604,14 +34832,21 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 2
+### Card built from parts
 
 Shows KanbanCardFooter in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
 ## Tokens
@@ -34662,7 +34897,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-footer/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-footer/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 
@@ -34708,14 +34943,21 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 2
+### Card built from parts
 
 Shows KanbanCardHeader in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
 ## Tokens
@@ -34772,7 +35014,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-header/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-header/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 
@@ -34827,14 +35069,14 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 3
+### Card actions button
 
 Shows KanbanCardMenuButton in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCardMenuButton label="Card actions" />
+<KanbanCardMenuButton label="Actions for Fernwood rebrand" />
 ```
 
 ## Tokens
@@ -34991,7 +35233,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-menu-button/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-menu-button/card-actions-button` — Name the card in the label, because a board repeats this button on every card.
 
 ## Unsupported props
 
@@ -35042,14 +35284,21 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 2
+### Card built from parts
 
 Shows KanbanCardTag in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
 ## Tokens
@@ -35123,7 +35372,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-tag/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-tag/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 
@@ -35168,14 +35417,21 @@ See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the comp
 
 ## Examples
 
-### Literal anatomy 2
+### Card built from parts
 
 Shows KanbanCardTags in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
 ## Tokens
@@ -35226,7 +35482,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-tags/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-tags/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 
@@ -35330,7 +35586,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-title/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-title/card-built-from-parts` — Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 ## Unsupported props
 
@@ -35548,7 +35804,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-column/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `kanban-column/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 
@@ -35674,7 +35930,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-empty-state/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `kanban-empty-state/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 
@@ -36257,14 +36513,14 @@ Usage fragment · Supply the application values shown below.
 <Input id="email" type="email" />
 ```
 
-### Literal anatomy
+### Plain label
 
-Static component anatomy; bind events in the consuming app.
+Start with the default label, and add a tone or size only when the layout asks for one.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Label>Name</Label>
+<Label>Client name</Label>
 ```
 
 ## Tokens
@@ -36340,7 +36596,7 @@ Usage fragment · Supply the application values shown below.
 - `label/tone-and-size#default-label` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
 - `label/tone-and-size#muted` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
 - `label/tone-and-size#md` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
-- `label/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `label/plain-label` — Start with the default label, and add a tone or size only when the layout asks for one.
 
 ## Unsupported props
 
@@ -37057,7 +37313,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `list-row/icon-beside-first-line` — A two-line row keeps its leading icon beside the title.
-- `list-row/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `list-row/unpaid-invoices` — Write the rows by hand when a list is short and fixed; pass items when it can change.
 
 ## Unsupported props
 
@@ -37691,14 +37947,17 @@ Usage fragment · Supply the application values shown below.
 </ListView>
 ```
 
-### Literal anatomy
+### Unpaid invoices
 
-Static component anatomy; bind events in the consuming app.
+Write the rows by hand when a list is short and fixed; pass items when it can change.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>
+<ListView aria-label="Unpaid invoices">
+  <ListRow id="inv-204" title="Harbor Studio" subtitle="INV-204" trailing="Due October 31" />
+  <ListRow id="inv-207" title="Fernwood" subtitle="INV-207" trailing="Due November 4" />
+</ListView>
 ```
 
 ## Tokens
@@ -37879,7 +38138,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `list-view/icon-beside-first-line` — A two-line row keeps its leading icon beside the title.
-- `list-view/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `list-view/unpaid-invoices` — Write the rows by hand when a list is short and fixed; pass items when it can change.
 
 ## Unsupported props
 
@@ -38023,24 +38282,42 @@ const menu = useContextMenu();
 </ContextMenu>
 ```
 
-### Literal anatomy 1
+### Actions with a submenu
 
-Static component anatomy; bind events in the consuming app.
+Keep everyday actions at the top and move a set of choices into a submenu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>
+<MenuTrigger>
+  <Button variant="outline">Project actions</Button>
+  <Menu aria-label="Project actions">
+    <MenuSection title="Client portal">
+      <MenuItem id="rename">Rename</MenuItem>
+    </MenuSection>
+    <MenuSeparator />
+    <SubmenuTrigger>
+      <MenuItem id="status">Change status</MenuItem>
+      <Menu aria-label="Change status">
+        <MenuItem id="active">Active</MenuItem>
+        <MenuItem id="on-hold">On hold</MenuItem>
+      </Menu>
+    </SubmenuTrigger>
+  </Menu>
+</MenuTrigger>
 ```
 
-### Literal anatomy 2
+### Menu at a set position
 
-Static component anatomy; bind events in the consuming app.
+Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ContextMenu position={{ x: 0, y: 0 }}><MenuItem id="open">Open</MenuItem></ContextMenu>
+<ContextMenu position={{ x: 240, y: 160 }}>
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy">Copy link</MenuItem>
+</ContextMenu>
 ```
 
 ## Tokens
@@ -38205,7 +38482,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `menu/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ## Unsupported props
 
@@ -38565,8 +38842,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-item/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `menu-item/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `menu-item/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu-item/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 ## Unsupported props
 
@@ -38749,7 +39026,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-section/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `menu-section/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ## Unsupported props
 
@@ -38885,7 +39162,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-separator/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `menu-separator/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ---
 
@@ -39037,7 +39314,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-trigger/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `menu-trigger/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ## Unsupported props
 
@@ -42376,16 +42653,16 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={statusOption("active", "In progress", "in-progress").leading} presentation="value" />
 ```
 
-### Literal anatomy
+### Option marks outside a picker
 
-Row, registered icon name, leading and property primitives side by side; the Status property is live.
+Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
 <PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
@@ -43030,8 +43307,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-item-content/literal-anatomy#projects` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
-- `option-item-content/literal-anatomy#in-progress` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `option-item-content/option-marks-outside-a-picker#projects` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
+- `option-item-content/option-marks-outside-a-picker#in-progress` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 ---
 
@@ -43069,7 +43346,7 @@ See [Option](https://kit.revido.co/components/option.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Option marks outside a picker
 
 Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.
 
@@ -43078,7 +43355,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
 <PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
@@ -43308,7 +43585,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-leading-content/literal-anatomy#option-leading-content` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `option-leading-content/option-marks-outside-a-picker#option-leading-content` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 ---
 
@@ -43511,34 +43788,43 @@ Usage fragment · Supply the application values shown below.
 </PageContent>
 ```
 
-### Literal anatomy 1
+### Page with key figures
 
-Static component anatomy; bind events in the consuming app.
+Put the numbers people check first between the header and the content.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
+<PageProvider>
+  <PageBar crumbs={[{ label: "Invoices" }]} />
+  <PageContent>
+    <Page>
+      <PageHeader title="Invoices" count={12} />
+      <PageSummary items={[{ label: "Overdue", value: "1", tone: "danger" }, { label: "Due this week", value: "3" }]} />
+      <PageInset>Harbor Studio has one overdue invoice.</PageInset>
+    </Page>
+  </PageContent>
+</PageProvider>
 ```
 
-### Literal anatomy 2
+### Title for the page bar
 
-Static component anatomy; bind events in the consuming app.
+Render PageTitle on a record page to name it in the bar when the body already shows its own heading.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageTitle title="Drafts" count={1} />
+<PageTitle title="Clients" count={18} />
 ```
 
-### Literal anatomy 3
+### Item count badge
 
-Static component anatomy; bind events in the consuming app.
+Place PageCount after a heading you build yourself; screen readers hear the number with its title.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageCount title="Drafts" count={1} />
+<PageCount title="Clients" count={18} />
 ```
 
 ### Large page title
@@ -43635,7 +43921,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ## Unsupported props
 
@@ -43821,7 +44107,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-bar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-bar/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ## Unsupported props
 
@@ -43941,7 +44227,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-content/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-content/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ---
 
@@ -43979,14 +44265,14 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy 3
+### Item count badge
 
 Shows PageCount in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageCount title="Drafts" count={1} />
+<PageCount title="Clients" count={18} />
 ```
 
 ## Tokens
@@ -44033,7 +44319,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-count/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `page-count/item-count-badge` — Place PageCount after a heading you build yourself; screen readers hear the number with its title.
 
 ---
 
@@ -44461,7 +44747,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-header/page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-header/page/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ## Unsupported props
 
@@ -44508,14 +44794,23 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy 1
+### Page with key figures
 
 Shows PageInset in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
+<PageProvider>
+  <PageBar crumbs={[{ label: "Invoices" }]} />
+  <PageContent>
+    <Page>
+      <PageHeader title="Invoices" count={12} />
+      <PageSummary items={[{ label: "Overdue", value: "1", tone: "danger" }, { label: "Due this week", value: "3" }]} />
+      <PageInset>Harbor Studio has one overdue invoice.</PageInset>
+    </Page>
+  </PageContent>
+</PageProvider>
 ```
 
 ## Tokens
@@ -44563,7 +44858,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-inset/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-inset/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ---
 
@@ -44675,7 +44970,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-provider/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-provider/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ---
 
@@ -44821,7 +45116,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-summary/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-summary/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ---
 
@@ -44866,14 +45161,14 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy 2
+### Title for the page bar
 
 Shows PageTitle in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageTitle title="Drafts" count={1} />
+<PageTitle title="Clients" count={18} />
 ```
 
 ## Tokens
@@ -44953,7 +45248,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-title/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `page-title/title-for-the-page-bar` — Render PageTitle on a record page to name it in the bar when the body already shows its own heading.
 
 ---
 
@@ -45299,14 +45594,26 @@ Usage fragment · Supply the application values shown below.
 <Peek isOpen={open} onOpenChange={setOpen} defaultExpanded aria-label="Task peek">…</Peek>
 ```
 
-### Literal anatomy
+### Client summary
 
-Static component anatomy; bind events in the consuming app.
+Open a short summary while the page behind it stays in place.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -45418,7 +45725,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -45526,7 +45833,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-body/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-body/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -45788,7 +46095,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-close/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-close/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -45837,14 +46144,26 @@ See [Peek](https://kit.revido.co/components/peek.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy
+### Client summary
 
 Shows PeekDescription in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -45894,7 +46213,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-description/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-description/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -45937,14 +46256,26 @@ See [Peek](https://kit.revido.co/components/peek.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy
+### Client summary
 
 Shows PeekFooter in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -45994,7 +46325,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-footer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-footer/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -46100,7 +46431,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-header/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-header/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -46145,14 +46476,26 @@ See [Peek](https://kit.revido.co/components/peek.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy
+### Client summary
 
 Shows PeekTitle in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -46203,7 +46546,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-title/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-title/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 
@@ -46628,14 +46971,17 @@ Usage fragment · Supply the application values shown below.
 <Popover placement="top" aria-label="Details">…</Popover>
 ```
 
-### Literal anatomy
+### Payment terms
 
-Static component anatomy; bind events in the consuming app.
+Tuck a short explanation behind a button when only some people need it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>
+<PopoverTrigger>
+  <Button variant="outline">Payment terms</Button>
+  <Popover>Invoices are due 30 days after they are sent.</Popover>
+</PopoverTrigger>
 ```
 
 ## Tokens
@@ -46767,7 +47113,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
-- `popover/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `popover/payment-terms` — Tuck a short explanation behind a button when only some people need it.
 
 ## Unsupported props
 
@@ -46882,7 +47228,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `popover-trigger/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `popover-trigger/payment-terms` — Tuck a short explanation behind a button when only some people need it.
 
 ## Unsupported props
 
@@ -46923,7 +47269,7 @@ See [Option](https://kit.revido.co/components/option.md) for the complete compos
 
 ## Examples
 
-### Literal anatomy
+### Option marks outside a picker
 
 Shows PriorityIcon in the Option pattern. Use it when composing that part of Option.
 
@@ -46932,7 +47278,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
 <PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
@@ -46989,7 +47335,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `priority-icon/literal-anatomy#priority-icon` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `priority-icon/option-marks-outside-a-picker#priority-icon` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 ---
 
@@ -47793,15 +48139,17 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Editable text property
 
-Static component anatomy; bind events in the consuming app.
+Put any Kit input inside PropertyField to line it up with the other properties in a rail.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyField, Input } from "@revido/kit";
-export default function PropertyAnatomy() { return <PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>; }
+export default function BillingContact() {
+  return <PropertyField label="Billing contact"><Input defaultValue="Priya Nair" /></PropertyField>;
+}
 ```
 
 ## Tokens
@@ -47883,7 +48231,7 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
 
 ## Candidates
 
-- `property-field/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-field/editable-text-property` — Put any Kit input inside PropertyField to line it up with the other properties in a rail.
 
 ---
 
@@ -47970,18 +48318,21 @@ export default function TrackingProperties() {
 }
 ```
 
-### Literal anatomy
+### Estimate beside its owner
 
-Static component anatomy; bind events in the consuming app.
+Mix editable and read-only properties in one grid; the labels and values still line up.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
-import { PropertyGrid, PropertyField, PropertyNumber } from "@revido/kit";
-export default function PropertyAnatomy() {
- const [value, setValue] = useState<number | null>(3);
- return <PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;
+import { PropertyGrid, PropertyField, PropertyNumber, PropertyValue } from "@revido/kit";
+export default function TaskEstimate() {
+  const [value, setValue] = useState<number | null>(3);
+  return <PropertyGrid>
+    <PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField>
+    <PropertyField label="Owner"><PropertyValue>Marco Silva</PropertyValue></PropertyField>
+  </PropertyGrid>;
 }
 ```
 
@@ -48035,7 +48386,7 @@ export default function PropertyAnatomy() {
 
 ## Candidates
 
-- `property-grid/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-grid/estimate-beside-its-owner` — Mix editable and read-only properties in one grid; the labels and values still line up.
 
 ---
 
@@ -48384,18 +48735,18 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Hours logged
 
-Bind a localized number property in the consuming app.
+Spell out the unit in the suffix when a bare number could mean hours, days or points.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
 import { PropertyNumber } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [value, setValue] = useState<number | null>(3);
-  return <PropertyNumber label="Estimate" value={value} suffix="points" onChange={setValue} />;
+export default function HoursLogged() {
+  const [value, setValue] = useState<number | null>(6);
+  return <PropertyNumber label="Hours logged" value={value} suffix="hours" onChange={setValue} />;
 }
 ```
 
@@ -48550,7 +48901,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `property-number/literal-anatomy` — Bind a localized number property in the consuming app.
+- `property-number/hours-logged` — Spell out the unit in the suffix when a bare number could mean hours, days or points.
 
 ## Unsupported props
 
@@ -49233,21 +49584,6 @@ export default function RecordProperties() {
 }
 ```
 
-### Literal anatomy
-
-A controlled property value; bind persistence in the consuming app.
-
-Usage fragment · Supply the application values shown below.
-
-```tsx
-import { useState } from "react";
-import { PropertySelect } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [value, setValue] = useState<string | null>("todo");
-  return <PropertySelect label="Status" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} value={value} onChange={setValue} />;
-}
-```
-
 ### Grouped people with roles
 
 Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.
@@ -49926,7 +50262,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `property-select/option/literal-anatomy#status` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `property-select/option/option-marks-outside-a-picker#status` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
 
 ## Unsupported props
 
@@ -50075,18 +50411,18 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Share with the client
 
-Bind an immediate boolean property in the consuming app.
+Use a toggle for a yes or no property that takes effect as soon as it is pressed.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
 import { PropertyToggle } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [selected, setSelected] = useState(false);
-  return <PropertyToggle label="Archived" isSelected={selected} onChange={setSelected} />;
+export default function ClientVisibility() {
+  const [selected, setSelected] = useState(true);
+  return <PropertyToggle label="Visible to client" isSelected={selected} onChange={setSelected} />;
 }
 ```
 
@@ -50194,7 +50530,7 @@ export default function PropertyAnatomy() {
 
 ## Candidates
 
-- `property-toggle/literal-anatomy` — Bind an immediate boolean property in the consuming app.
+- `property-toggle/share-with-the-client` — Use a toggle for a yes or no property that takes effect as soon as it is pressed.
 
 ## Unsupported props
 
@@ -50324,15 +50660,17 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Plain text value
 
-Static component anatomy; bind events in the consuming app.
+Show a fact that people can read here but have to change somewhere else.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyValue } from "@revido/kit";
-export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }
+export default function ProjectClient() {
+  return <PropertyValue>Harbor Studio</PropertyValue>;
+}
 ```
 
 ## Tokens
@@ -50573,7 +50911,7 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 ## Candidates
 
 - `property-value/no-value-yet` — Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
-- `property-value/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-value/plain-text-value` — Show a fact that people can read here but have to change somewhere else.
 
 ---
 
@@ -51331,14 +51669,17 @@ Usage fragment · Supply the application values shown below.
 </RadioGroup>
 ```
 
-### Literal anatomy
+### Project visibility
 
-Static component anatomy; bind events in the consuming app.
+Preselect the safest choice so people can move on without having to decide.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>
+<RadioGroup label="Who can see this project?" defaultValue="team">
+  <RadioGroupItem value="team">Everyone on the team</RadioGroupItem>
+  <RadioGroupItem value="invited">Only people I invite</RadioGroupItem>
+</RadioGroup>
 ```
 
 ## Tokens
@@ -51483,7 +51824,7 @@ Usage fragment · Supply the application values shown below.
 - `radio-group/basic` — Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 - `radio-group/with-descriptions` — Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 - `radio-group/horizontal` — Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
-- `radio-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `radio-group/project-visibility` — Preselect the safest choice so people can move on without having to decide.
 
 ## Unsupported props
 
@@ -51617,7 +51958,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `radio-group-item/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `radio-group-item/project-visibility` — Preselect the safest choice so people can move on without having to decide.
 
 ## Unsupported props
 
@@ -51837,7 +52178,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `range-calendar/static-anatomy-2` — A literal starting point; bind selection and validation in the consuming app.
+- `range-calendar/time-off-dates` — Leave the range calendar open when people compare several start and end dates.
 
 ## Unsupported props
 
@@ -52611,14 +52952,20 @@ See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the co
 
 ## Examples
 
-### Literal anatomy
+### Record inside another panel
 
 Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+  <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+  <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+  <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+  <RecordFooter primary={{ label: "Start build" }} />
+</RecordDrawer>
 ```
 
 ## Tokens
@@ -52953,7 +53300,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `record-comment-stream/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-comment-stream/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 
@@ -53199,7 +53546,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-decision-bar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-decision-bar/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 
@@ -53361,24 +53708,30 @@ Usage fragment · Supply the application values shown below.
 <CommentVisibilityBadge isInternal inherited />
 ```
 
-### Literal anatomy
+### Record inside another panel
 
-Static component anatomy; bind events in the consuming app.
+Set embedded when the surface around it already owns focus and closing.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+  <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+  <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+  <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+  <RecordFooter primary={{ label: "Start build" }} />
+</RecordDrawer>
 ```
 
-### Literal title
+### Rename in place
 
-A title value; bind changes in the consuming app.
+Let people click the title to rename the record without opening a form.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EditableTitle value="Draft proposal" />
+<EditableTitle value="Client portal launch" />
 ```
 
 ## Tokens
@@ -53675,7 +54028,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `record-drawer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 
@@ -53881,7 +54234,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-footer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-footer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 
@@ -55788,14 +56141,20 @@ See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the co
 
 ## Examples
 
-### Literal anatomy
+### Record inside another panel
 
 Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+  <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+  <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+  <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+  <RecordFooter primary={{ label: "Start build" }} />
+</RecordDrawer>
 ```
 
 ## Tokens
@@ -55843,7 +56202,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-property-bar-end/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-property-bar-end/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ---
 
@@ -57354,7 +57713,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-section/record-drawer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-section/record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 
@@ -57423,14 +57782,30 @@ Usage fragment · Supply the application values shown below.
 </ResizableGroup>
 ```
 
-### Literal anatomy
+### Projects beside details
 
-Static component anatomy; bind events in the consuming app.
+Let people choose how much room the list and the open record each get.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>
+<ResizableGroup>
+  <ResizablePanel>
+    <ListView aria-label="Projects">
+      <ListRow id="portal" title="Client portal" />
+      <ListRow id="rebrand" title="Fernwood rebrand" />
+    </ListView>
+  </ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel>
+    <Card>
+      <CardHeader>
+        <CardTitle>Client portal</CardTitle>
+      </CardHeader>
+      <CardContent>Launches in November.</CardContent>
+    </Card>
+  </ResizablePanel>
+</ResizableGroup>
 ```
 
 ## Tokens
@@ -57479,7 +57854,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `resizable-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `resizable-group/projects-beside-details` — Let people choose how much room the list and the open record each get.
 
 ## Unsupported props
 
@@ -57592,7 +57967,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `resizable-handle/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `resizable-handle/projects-beside-details` — Let people choose how much room the list and the open record each get.
 
 ## Unsupported props
 
@@ -57702,7 +58077,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `resizable-panel/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `resizable-panel/projects-beside-details` — Let people choose how much room the list and the open record each get.
 
 ## Unsupported props
 
@@ -59037,14 +59412,21 @@ Usage fragment · Supply the application values shown below.
 <SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
 ```
 
-### Literal anatomy
+### List or board
 
-One controlled switcher; the sliding pill follows the selected layout.
+Offer two or three views of the same data, and keep the chosen one in state or the URL.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SegmentedControl aria-label="Layout" value="list" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />
+<SegmentedControl
+  aria-label="Task layout"
+  value="list"
+  options={[
+    { value: "list", label: "List" },
+    { value: "board", label: "Board" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -59382,7 +59764,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `segmented-control/literal-anatomy` — One controlled switcher; the sliding pill follows the selected layout.
+- `segmented-control/list-or-board` — Offer two or three views of the same data, and keep the chosen one in state or the URL.
 
 ## Unsupported props
 
@@ -59503,14 +59885,22 @@ Usage fragment · Supply the application values shown below.
 </Select>
 ```
 
-### Literal anatomy
+### Invoice status by stage
 
-Static component anatomy; bind events in the consuming app.
+Group the options with SelectSection when a short list falls into clear stages.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Select label="Status" defaultSelectedKey="todo"><SelectSection title="Workflow"><SelectItem id="todo">Todo</SelectItem><SelectItem id="done">Done</SelectItem></SelectSection></Select>
+<Select label="Invoice status" defaultSelectedKey="sent">
+  <SelectSection title="Open">
+    <SelectItem id="draft">Draft</SelectItem>
+    <SelectItem id="sent">Sent</SelectItem>
+  </SelectSection>
+  <SelectSection title="Closed">
+    <SelectItem id="paid">Paid</SelectItem>
+  </SelectSection>
+</Select>
 ```
 
 ## Tokens
@@ -60095,7 +60485,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.
 
 ## Unsupported props
 
@@ -60455,7 +60845,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select-item/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select-item/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.
 
 ## Unsupported props
 
@@ -60580,7 +60970,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select-section/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select-section/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.
 
 ---
 
@@ -64353,14 +64743,21 @@ Usage fragment · Supply the application values shown below.
 </Toolbar>
 ```
 
-### Literal anatomy
+### Sort clients
 
-One controlled sort menu; the trigger and the applied order follow each choice.
+List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SortMenu options={[{ id: "name", label: "Name" }]} value={{ field: "name", direction: "asc" }} defaultValue={{ field: "name", direction: "asc" }} />
+<SortMenu
+  options={[
+    { id: "name", label: "Name" },
+    { id: "revenue", label: "Revenue" },
+  ]}
+  value={{ field: "name", direction: "asc" }}
+  defaultValue={{ field: "name", direction: "asc" }}
+/>
 ```
 
 ## Tokens
@@ -64743,7 +65140,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sort-menu/literal-anatomy` — One controlled sort menu; the trigger and the applied order follow each choice.
+- `sort-menu/sort-clients` — List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.
 
 ## Unsupported props
 
@@ -65031,14 +65428,17 @@ Usage fragment · Supply the application values shown below.
 </SplitButton>
 ```
 
-### Literal anatomy
+### Main action as a link
 
-Static component anatomy; bind events in the consuming app.
+Pass href when the main action opens a page, and keep the other ways to start in the menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SplitButton label="Save" href="/drafts"><MenuItem id="view">View drafts</MenuItem></SplitButton>
+<SplitButton label="New invoice" href="/invoices/new">
+  <MenuItem id="duplicate">Duplicate the last invoice</MenuItem>
+  <MenuItem id="import">Import from a file</MenuItem>
+</SplitButton>
 ```
 
 ## Tokens
@@ -65196,7 +65596,7 @@ Usage fragment · Supply the application values shown below.
 
 - `split-button/feedback-and-disabled-states#save-2` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
 - `split-button/feedback-and-disabled-states#save-3` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
-- `split-button/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `split-button/main-action-as-a-link` — Pass href when the main action opens a page, and keep the other ways to start in the menu.
 
 ## Unsupported props
 
@@ -65301,14 +65701,25 @@ Usage fragment · Supply the application values shown below.
 <StackedBarChart data={[{ label: "Jul", values: { profit: 0, expenses: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Billable and internal hours
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Stack the parts when the weekly total matters as much as how it splits.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StackedBarChart aria-label="Revenue split into profit and expenses" data={months} series={series} />
+<StackedBarChart
+  aria-label="Billable and internal hours by week"
+  data={[
+    { label: "Week 1", values: { billable: 46, internal: 12 } },
+    { label: "Week 2", values: { billable: 58, internal: 9 } },
+    { label: "Week 3", values: { billable: 39, internal: 16 } },
+  ]}
+  series={[
+    { id: "billable", label: "Billable", tone: 1 },
+    { id: "internal", label: "Internal", tone: 4 },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -65450,6 +65861,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `stacked-bar-chart/orientations` — Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
+- `stacked-bar-chart/billable-and-internal-hours` — Stack the parts when the weekly total matters as much as how it splits.
 
 ## Unsupported props
 
@@ -66890,7 +67302,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `submenu-trigger/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `submenu-trigger/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ## Unsupported props
 
@@ -70175,24 +70587,32 @@ Usage fragment · Supply the application values shown below.
 <Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
 ```
 
-### Literal history
+### Invoice history
 
-Pass dated event objects directly; now defaults to the current time.
+Pass plain event objects with a date; each row shows who did what and how long ago.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />
+<Timeline
+  items={[
+    { id: "paid", actor: "Harbor Studio", action: "paid the invoice", createdAt: "2026-10-14T09:30:00Z", leading: { kind: "status", category: "done" } },
+    { id: "sent", actor: "Priya Nair", action: "sent the invoice", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Priya Nair" } },
+  ]}
+/>
 ```
 
-### Literal event
+### Latest update only
 
-Use as=div when embedding an event outside a list.
+Set as to div when you show one event outside a list, such as the last change on a card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
+<TimelineItem
+  as="div"
+  event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+/>
 ```
 
 ### Dutch labels (nl-NL)
@@ -70471,7 +70891,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `timeline/literal-history` — Pass dated event objects directly; now defaults to the current time.
+- `timeline/invoice-history` — Pass plain event objects with a date; each row shows who did what and how long ago.
 
 ## Unsupported props
 
@@ -70521,14 +70941,17 @@ See [Timeline](https://kit.revido.co/components/timeline.md) for the complete co
 
 ## Examples
 
-### Literal event
+### Latest update only
 
 Shows TimelineItem in the Timeline pattern. Use it when composing that part of Timeline.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
+<TimelineItem
+  as="div"
+  event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+/>
 ```
 
 ## Tokens
@@ -70760,7 +71183,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `timeline-item/literal-event` — Use as=div when embedding an event outside a list.
+- `timeline-item/latest-update-only` — Set as to div when you show one event outside a list, such as the last change on a card.
 
 ## Unsupported props
 
@@ -70832,14 +71255,18 @@ Usage fragment · Supply the application values shown below.
 toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ```
 
-### Literal anatomy
+### Toaster at the app root
 
-Static component anatomy; bind events in the consuming app.
+Mount one Toaster for the whole app, then call toast from any event handler.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Toaster />
+// Once, near the app root
+<Toaster position="bottom-center" />
+
+// Then in any event handler
+toast.success("Invoice INV-204 sent");
 ```
 
 ## Tokens
@@ -70892,7 +71319,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toaster/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toaster/toaster-at-the-app-root` — Mount one Toaster for the whole app, then call toast from any event handler.
 
 ## Unsupported props
 
@@ -71016,14 +71443,19 @@ Usage fragment · Supply the application values shown below.
 </Toolbar>
 ```
 
-### Literal anatomy
+### Actions in two groups
 
-Static component anatomy; bind events in the consuming app.
+Separate the buttons that change the view from the ones that do something with it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>
+<Toolbar aria-label="Invoice actions">
+  <Button variant="outline">Filter</Button>
+  <Button variant="outline">Sort</Button>
+  <ToolbarSeparator />
+  <Button variant="ghost">Export</Button>
+</Toolbar>
 ```
 
 ## Tokens
@@ -71082,7 +71514,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toolbar/actions-in-two-groups` — Separate the buttons that change the view from the ones that do something with it.
 
 ## Unsupported props
 
@@ -71178,7 +71610,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toolbar-separator/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toolbar-separator/actions-in-two-groups` — Separate the buttons that change the view from the ones that do something with it.
 
 ---
 
@@ -71246,14 +71678,16 @@ Usage fragment · Supply the application values shown below.
 </Tooltip>
 ```
 
-### Literal anatomy
+### What a button will do
 
-Static component anatomy; bind events in the consuming app.
+Add the detail a short label leaves out, and never hide something people must read.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Tooltip content="Open draft"><Button>Open</Button></Tooltip>
+<Tooltip content="Emails the invoice to Harbor Studio">
+  <Button>Send</Button>
+</Tooltip>
 ```
 
 ### Clipped text and links
@@ -71408,7 +71842,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tooltip/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `tooltip/what-a-button-will-do` — Add the detail a short label leaves out, and never hide something people must read.
 
 ## Unsupported props
 
@@ -71470,14 +71904,14 @@ Usage fragment · Supply the application values shown below.
 <NextTopProgressBar />
 ```
 
-### Literal anatomy
+### Page still loading
 
-Static component anatomy; bind events in the consuming app.
+Name what is loading in the label, because screen readers announce it and the bar has no text.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TopProgressBar active={false} />
+<TopProgressBar active label="Loading invoices" />
 ```
 
 ## Tokens
@@ -71530,7 +71964,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `top-progress-bar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `top-progress-bar/page-still-loading` — Name what is loading in the label, because screen readers announce it and the bar has no text.
 
 ---
 
@@ -71804,14 +72238,16 @@ Usage fragment · Supply the application values shown below.
 </ViewToolbar>
 ```
 
-### Literal anatomy
+### Search only
 
-Static component anatomy; bind events in the consuming app.
+Start with a search field and add filters or display options once the list needs them.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>
+<ViewToolbar aria-label="Invoice list controls">
+  <SearchField aria-label="Search invoices" placeholder="Search invoices" />
+</ViewToolbar>
 ```
 
 ## Tokens
@@ -71875,7 +72311,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `view-toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `view-toolbar/search-only` — Start with a search field and add filters or display options once the list needs them.
 
 ---
 
@@ -72116,7 +72552,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `work-item-kanban-card/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `work-item-kanban-card/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 

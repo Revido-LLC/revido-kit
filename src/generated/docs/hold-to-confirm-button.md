@@ -252,7 +252,7 @@ const [confirmed, setConfirmed] = useState(0);
 
 ## Candidates
 
-- `hold-to-confirm-button/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `hold-to-confirm-button/hold-to-delete` — Use HoldToConfirmButton when a single stray click could remove someone's work.
 
 ## Unsupported props
 

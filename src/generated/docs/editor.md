@@ -357,7 +357,7 @@ let restored;
 try { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }
 ```
 
-### WhatsApp reply with literal typing
+### WhatsApp reply without autoformatting
 
 Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.
 

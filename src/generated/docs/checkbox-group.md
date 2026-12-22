@@ -181,7 +181,7 @@ export default function NotificationChannels() {
 
 ## Candidates
 
-- `checkbox-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `checkbox-group/email-preferences` — Set defaultValue on the group to start with some of the boxes checked.
 
 ## Unsupported props
 

@@ -90,14 +90,25 @@ Usage fragment · Supply the application values shown below.
 <ComboChart data={[{ label: "Jul", values: { revenue: 0, net: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Logged hours against plan
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Draw what happened as bars and the plan as a dashed line on the same scale.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ComboChart aria-label="Revenue and target by month" data={months} series={series} />
+<ComboChart
+  aria-label="Logged and planned hours by week"
+  data={[
+    { label: "Week 1", values: { logged: 58, planned: 64 } },
+    { label: "Week 2", values: { logged: 71, planned: 64 } },
+    { label: "Week 3", values: { logged: 49, planned: 56 } },
+  ]}
+  series={[
+    { id: "logged", label: "Logged", mark: "bar", tone: 1 },
+    { id: "planned", label: "Planned", mark: "line", tone: 3, dashed: true },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -119,7 +130,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -253,7 +264,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `combo-chart/positive-and-negative-values` — Draws positive bars upward and negative bars downward from an emphasized zero baseline, overlaid with a dashed target line. (documented: Prop data is not a literal or binding.)
+- `combo-chart/logged-hours-against-plan` — Draw what happened as bars and the plan as a dashed line on the same scale.
 
 ## Unsupported props
 

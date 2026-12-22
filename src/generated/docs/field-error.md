@@ -126,7 +126,7 @@ export default function InvalidReference() {
 
 ## Candidates
 
-- `field-error/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `field-error/message-for-a-missing-value` — Place FieldError inside a field; it stays hidden until that field is invalid.
 
 ## Unsupported props
 

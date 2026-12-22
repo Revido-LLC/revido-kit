@@ -343,8 +343,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-item/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `menu-item/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `menu-item/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu-item/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 ## Unsupported props
 

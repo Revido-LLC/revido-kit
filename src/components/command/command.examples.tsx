@@ -134,7 +134,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Palette dialog",
       description:
-        "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.",
+        "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
       render: () => <DialogExample />,
       code: `const [open, setOpen] = useState(false);
 useShortcut("mod+k", () => setOpen((o) => !o));

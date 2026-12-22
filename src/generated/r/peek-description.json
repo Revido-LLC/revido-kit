@@ -17,7 +17,7 @@
     {
       "path": "components/peek-description.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-description\nimport { PeekDescription, Peek, PeekHeader, PeekTitle, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-description\nimport { PeekDescription, DialogTrigger, Button, Peek, PeekHeader, PeekTitle, PeekBody, PeekFooter, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View client</Button>\n      <Peek>\n        <PeekHeader>\n          <PeekTitle>Harbor Studio</PeekTitle>\n          <PeekDescription>Client since March 2024</PeekDescription>\n        </PeekHeader>\n        <PeekBody>Two active projects and one unpaid invoice.</PeekBody>\n        <PeekFooter>\n          <PeekClose>Close</PeekClose>\n        </PeekFooter>\n      </Peek>\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {

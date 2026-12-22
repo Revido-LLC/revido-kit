@@ -61,14 +61,18 @@ Usage fragment · Supply the application values shown below.
 toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ```
 
-### Literal anatomy
+### Toaster at the app root
 
-Static component anatomy; bind events in the consuming app.
+Mount one Toaster for the whole app, then call toast from any event handler.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Toaster />
+// Once, near the app root
+<Toaster position="bottom-center" />
+
+// Then in any event handler
+toast.success("Invoice INV-204 sent");
 ```
 
 ## Tokens
@@ -121,7 +125,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toaster/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toaster/toaster-at-the-app-root` — Mount one Toaster for the whole app, then call toast from any event handler.
 
 ## Unsupported props
 

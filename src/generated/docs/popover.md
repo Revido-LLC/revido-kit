@@ -95,14 +95,17 @@ Usage fragment · Supply the application values shown below.
 <Popover placement="top" aria-label="Details">…</Popover>
 ```
 
-### Literal anatomy
+### Payment terms
 
-Static component anatomy; bind events in the consuming app.
+Tuck a short explanation behind a button when only some people need it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>
+<PopoverTrigger>
+  <Button variant="outline">Payment terms</Button>
+  <Popover>Invoices are due 30 days after they are sent.</Popover>
+</PopoverTrigger>
 ```
 
 ## Tokens
@@ -234,7 +237,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
-- `popover/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `popover/payment-terms` — Tuck a short explanation behind a button when only some people need it.
 
 ## Unsupported props
 

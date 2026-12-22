@@ -349,7 +349,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `list-row/icon-beside-first-line` — A two-line row keeps its leading icon beside the title.
-- `list-row/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `list-row/unpaid-invoices` — Write the rows by hand when a list is short and fixed; pass items when it can change.
 
 ## Unsupported props
 

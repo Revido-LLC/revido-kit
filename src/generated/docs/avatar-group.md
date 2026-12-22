@@ -121,7 +121,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-group/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `avatar-group/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
 
 ## Unsupported props
 

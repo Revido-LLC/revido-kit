@@ -80,34 +80,48 @@ Usage fragment · Supply the application values shown below.
 </KanbanColumn>
 ```
 
-### Literal anatomy 1
+### Board with an empty column
 
-Static component anatomy; bind events in the consuming app.
+Keep a column on the board when it has no cards, and say so in plain words.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanBoard aria-label="Delivery"><KanbanColumn name="Todo" count={1}><WorkItemKanbanCard title="Draft proposal" /></KanbanColumn><KanbanColumn name="Done" count={0}><KanbanEmptyState message="No completed items" /></KanbanColumn></KanbanBoard>
+<KanbanBoard aria-label="Website launch" fill={false}>
+  <KanbanColumn name="In progress" statusIcon="in-progress" count={1}>
+    <WorkItemKanbanCard displayId="WEB-14" title="Write the pricing page" client="Harbor Studio" points="3 SP" />
+  </KanbanColumn>
+  <KanbanColumn name="Done" statusIcon="done" count={0}>
+    <KanbanEmptyState message="No finished tasks yet" />
+  </KanbanColumn>
+</KanbanBoard>
 ```
 
-### Literal anatomy 2
+### Card built from parts
 
-Static component anatomy; bind events in the consuming app.
+Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
-### Literal anatomy 3
+### Card actions button
 
-Static component anatomy; bind events in the consuming app.
+Name the card in the label, because a board repeats this button on every card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCardMenuButton label="Card actions" />
+<KanbanCardMenuButton label="Actions for Fernwood rebrand" />
 ```
 
 ## Tokens
@@ -163,7 +177,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-board/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `kanban-board/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 

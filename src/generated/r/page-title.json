@@ -17,7 +17,7 @@
     {
       "path": "components/page-title.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-title\nimport { PageTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageTitle title=\"Drafts\" count={1} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-title\nimport { PageTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageTitle title=\"Clients\" count={18} />\n  );\n}\n"
     }
   ],
   "meta": {

@@ -367,5 +367,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `option-item-content/literal-anatomy#projects` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
-- `option-item-content/literal-anatomy#in-progress` — Row, registered icon name, leading and property primitives side by side; the Status property is live.
+- `option-item-content/option-marks-outside-a-picker#projects` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.
+- `option-item-content/option-marks-outside-a-picker#in-progress` — Reuse the same marks in rows and summaries, so a value looks the same everywhere.

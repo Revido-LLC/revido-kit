@@ -137,7 +137,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card-title/interactive` — Hover strengthens the border; put the link or button inside.
 - `card-title/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
-- `card-title/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-title/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card-title/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props

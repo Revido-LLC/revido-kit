@@ -32,14 +32,14 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Literal anatomy 3
+### Item count badge
 
 Shows PageCount in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageCount title="Drafts" count={1} />
+<PageCount title="Clients" count={18} />
 ```
 
 ## Tokens
@@ -86,4 +86,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-count/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `page-count/item-count-badge` — Place PageCount after a heading you build yourself; screen readers hear the number with its title.

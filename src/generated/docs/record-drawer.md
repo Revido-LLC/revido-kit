@@ -150,24 +150,30 @@ Usage fragment · Supply the application values shown below.
 <CommentVisibilityBadge isInternal inherited />
 ```
 
-### Literal anatomy
+### Record inside another panel
 
-Static component anatomy; bind events in the consuming app.
+Set embedded when the surface around it already owns focus and closing.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+  <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+  <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+  <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+  <RecordFooter primary={{ label: "Start build" }} />
+</RecordDrawer>
 ```
 
-### Literal title
+### Rename in place
 
-A title value; bind changes in the consuming app.
+Let people click the title to rename the record without opening a form.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EditableTitle value="Draft proposal" />
+<EditableTitle value="Client portal launch" />
 ```
 
 ## Tokens
@@ -464,7 +470,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `record-drawer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 

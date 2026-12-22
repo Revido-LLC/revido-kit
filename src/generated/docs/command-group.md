@@ -110,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-group/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-group/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 

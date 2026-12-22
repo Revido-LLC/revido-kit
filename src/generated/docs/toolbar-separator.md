@@ -85,4 +85,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toolbar-separator/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toolbar-separator/actions-in-two-groups` — Separate the buttons that change the view from the ones that do something with it.

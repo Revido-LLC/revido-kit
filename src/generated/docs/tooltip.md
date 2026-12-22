@@ -62,14 +62,16 @@ Usage fragment · Supply the application values shown below.
 </Tooltip>
 ```
 
-### Literal anatomy
+### What a button will do
 
-Static component anatomy; bind events in the consuming app.
+Add the detail a short label leaves out, and never hide something people must read.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Tooltip content="Open draft"><Button>Open</Button></Tooltip>
+<Tooltip content="Emails the invoice to Harbor Studio">
+  <Button>Send</Button>
+</Tooltip>
 ```
 
 ### Clipped text and links
@@ -224,7 +226,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tooltip/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `tooltip/what-a-button-will-do` — Add the detail a short label leaves out, and never hide something people must read.
 
 ## Unsupported props
 

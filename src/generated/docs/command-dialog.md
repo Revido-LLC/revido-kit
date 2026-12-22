@@ -159,7 +159,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 ## Candidates
 
-- `command-dialog/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `command-dialog/client-search-dialog` — Wrap it in a DialogTrigger when a visible button opens the search.
 
 ## Unsupported props
 

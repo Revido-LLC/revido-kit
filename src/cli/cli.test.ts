@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { runCli } from "./index";
+import { pathToFileURL } from "node:url";
+import { registryCandidates } from "./commands/add-recipe";
+import { isEntry, runCli } from "./index";
 import { countKitCssImports, ensureKitCssImport } from "./commands/init";
 import { rewriteSpecifier } from "./commands/upgrade";
 import type { CliIO } from "./io";
@@ -213,6 +215,47 @@ describe("add-recipe", () => {
     const missing = capture();
     expect(await runCli(["add-recipe", "nope", "--cwd", dir], missing.overrides)).toBe(1);
     expect(missing.err.join("\n")).toMatch(/Unknown recipe "nope".*badge/);
+  });
+});
+
+describe("find and docs", () => {
+  const run = async (...argv: string[]) => {
+    const captured = capture();
+    return { code: await runCli(argv, captured.overrides), out: captured.out.join("\n"), err: captured.err.join("\n") };
+  };
+
+  it("finds a component by need, best match first", async () => {
+    expect((await run("find", "date", "range")).out.split("\n")[0]).toBe("DateRangePicker");
+    expect((await run("find", "DataTable")).out.split("\n")[0]).toBe("DataTable");
+  });
+
+  it("prints a component page by name or slug, and the index without a name", async () => {
+    for (const name of ["DateRangePicker", "date-range-picker"]) expect((await run("docs", name)).out).toMatch(/^# DateRangePicker/);
+    expect((await run("docs")).out).toMatch(/^# Revido Kit/);
+  });
+
+  it("suggests real names when one does not exist", async () => {
+    const missing = await run("docs", "DatePickr");
+    expect(missing.code).toBe(1);
+    expect(missing.err).toContain("No page for");
+    expect((await run("docs", "Date Range")).err).toMatch(/Did you mean .*DateRangePicker/);
+    expect((await run("find", "zzzzqqq")).code).toBe(1);
+  });
+});
+
+describe("running as an installed command", () => {
+  it("recognises itself through the node_modules/.bin symlink", () => {
+    const dir = tempDir();
+    const real = join(dir, "index.js"), link = join(dir, "revido");
+    writeFileSync(real, "");
+    symlinkSync(real, link);
+    expect(isEntry(link, pathToFileURL(real).href)).toBe(true);
+    expect(isEntry(join(dir, "other.js"), pathToFileURL(real).href)).toBe(false);
+    expect(isEntry(undefined, pathToFileURL(real).href)).toBe(false);
+  });
+
+  it("finds recipes in the published package layout", () => {
+    expect(registryCandidates("/app")).toContain(join("/app", "node_modules", "@revido", "kit", "dist", "generated", "r.json"));
   });
 });
 

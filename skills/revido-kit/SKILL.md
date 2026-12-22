@@ -11,6 +11,14 @@ description: Use when building, editing, or composing React UI screens, forms, d
 
 - **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
 
+## Look It Up Before You Write
+
+The installed package documents itself, for its exact version. Never guess a component name or prop:
+
+1. `npx revido find date range` searches components by need. The full list, with when to use and when not to use each, is [references/components.md](references/components.md).
+2. `npx revido docs DateRangePicker` prints props, keyboard behaviour and working examples. The same text is in `node_modules/@revido/kit/dist/generated/docs/<slug>.md`.
+3. Copy the closest example, then change it. `npx revido add-recipe <slug>` writes it into the project.
+
 ## Resolution Hierarchy
 
 When a screen needs colour, space, size or direction, resolve in this order and stop at the first step that fits:
@@ -62,7 +70,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.31.0",
+  "kitVersion": "0.32.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -90,16 +98,19 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 - **No raw `sonner` imports.** Mount Kit's `Toaster` once and call the `toast` re-exported from `@revido/kit`; never import `sonner` or add a second toaster.
 - **No `react-hook-form` assumptions.** Kit fields are React Aria: `onChange` delivers the typed value (string, boolean, `DateValue`, id), selects and tabs fire `onSelectionChange`, and state is controlled through `value`/`onChange` - not `register()` refs or `fieldState`.
 - **No Google Fonts Inter.** Google Fonts and Fontsource drop Inter's `cv11`/`ss01`. Use `revidoFont` from `@revido/kit/next/font` in Next.js, or `@revido/kit/css/fonts.css` elsewhere.
+- **State props.** Most components use React Aria names (`isDisabled`, `isOpen`, `isPending`). `Button`, `Checkbox`, `RadioGroup`, `Switch` and `Slider` take `disabled`; `Button` and `DataTable` take `loading`. Check the component page.
 - **Correct subpaths.** `@revido/kit` (UI), `@revido/kit/agent`, `@revido/kit/compose`, `@revido/kit/editor`, `@revido/kit/next` (client adapter), `@revido/kit/next/font` (server font), `@revido/kit/tokens`, `@revido/kit/manifest`, `@revido/kit/eslint`.
 
 ## Verification Gate
 
 1. Run `kitEslint` with `--max-warnings 0` (treats `revido-kit/no-kit-restyle` warnings as errors).
 2. Run TypeScript check (`tsc --noEmit`).
-3. Verify light and dark themes render with no console errors.
+3. Run the project's tests, then complete the main interaction in a browser at desktop and phone widths.
+4. Verify light and dark themes render with no console errors.
 
 ## References
 
+- [Choose a component](references/components.md) - every component, when to use it and when not to.
 - [Compose (`@revido/kit/compose`)](references/compose.md) - `PageSpec` JSON, validation, rendering and adapters.
 - [Agent actions (`@revido/kit/agent`)](references/agent-actions.md) - `defineAgentActions`, `useAgentTarget`, command validation and readiness.
 - [Theming](references/theming.md) - `createTheme`, `KitThemeScope`, token CSS, fonts and dark mode.

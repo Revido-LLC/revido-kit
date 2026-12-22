@@ -161,7 +161,9 @@ Options:
 ## For coding agents
 
 Start with `@revido/kit/llms.txt` and `@revido/kit/docs/<component>.md`
-(resolved through the installed package), or the matching component Markdown at `/design`.
+(resolved through the installed package), or the same pages at [kit.revido.co](https://kit.revido.co/llms.txt).
+`npx revido find <words>` searches the installed version and `npx revido docs <Component>`
+prints one page, so an agent never has to guess an API.
 When the Revido MCP gateway is connected, use `search_kit`,
 `get_kit_component`, `get_kit_tokens`, and `validate_kit_snippet` to look up
 components and tokens and check UI snippets. Run `validate_kit_snippet` (or the

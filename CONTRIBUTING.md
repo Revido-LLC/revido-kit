@@ -1,7 +1,7 @@
 # Building Revido Kit components
 
 Rules every Kit component follows. Humans and coding agents read this; the
-`/design` hub, generated docs and tests depend on it. Reference implementation:
+docs site, generated docs and tests depend on it. Reference implementation:
 `src/components/button/`.
 
 ## Files (one folder per component)
@@ -38,7 +38,19 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
   `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
-- **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.
+- **Focus**: `outline-none focus-visible:ring-2 focus-visible:ring-ring`, always at full
+  strength: the `ring` token is checked at 3:1 on every surface. Filled controls add
+  `ring-offset-2 ring-offset-background`. Text fields use the shared control styles.
+  `src/focus-and-direction.test.ts` guards this.
+- **Boolean state props** follow React Aria: `isDisabled`, `isPending`, `isExpanded`.
+  A few older components use the plain word; `src/vocabulary.test.ts` lists them and
+  accepts no new ones.
+- **Copy**: every word the Kit shows or announces goes through `t("…")` from
+  `useKitMessages()`, with its key in `src/lib/messages.ts`. `src/messages-guard.test.ts`
+  finds text that does not.
+- **Reading direction**: icons that mean previous, next or into need `rtl:rotate-180`.
+- **Lists**: a list or listbox owns only its items. Never put a role on `dl`, and never
+  nest a `section`, progress bar or separator between a list and its items.
 - **Align, don't nudge**: use flex/grid alignment and gaps. Small positional
   offsets and `absolute` layout are forbidden. Genuine overlays (badges,
   focus rings, fades, drag handles) need an adjacent
@@ -99,8 +111,7 @@ export const { meta, examples } = defineExamples(
 - `status` follows real usage, not confidence: **stable** once a product screen
   uses the component (directly, through a `ui/*` shim, or composed by another
   in-use Kit component); **beta** while it's complete and tested but not yet
-  adopted — its API may still change from first real use. A test
-  (`apps/web/scripts/design-status.test.ts`) tells you when to flip it.
+  adopted — its API may still change from first real use.
 - 2–5 examples: the variants matrix first, then states, then a realistic ERP use.
 - `code` is a short, idiomatic snippet an agent can paste.
 - Examples must render without app context (no data fetching, no next/*).

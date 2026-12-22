@@ -187,7 +187,7 @@ export function CommandItem({ className, leading, description, disabledReason, t
 }
 
 export interface CommandLoadingProps extends ComponentProps<typeof Cmdk.Loading> {
-  /** Accessible name for progress; defaults to the localized "Loading…" message. */
+  /** Text shown when there are no children; defaults to the localized "Loading…" message. */
   label?: string;
 }
 

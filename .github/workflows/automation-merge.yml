@@ -1,5 +1,5 @@
 # Merges the two branches automation owns once every Kit check passed on them. A release merge then stages the
-# package on npm, where a maintainer approves it: that approval is the only manual step of a release.
+# package on npm. A maintainer approves it there and moves the latest tag: see docs/releases.md.
 name: Merge automation
 on:
   workflow_run:
@@ -42,10 +42,12 @@ jobs:
           number=$(gh pr list --head "$BRANCH" --base staging --state open --json number,headRefOid,isCrossRepository --jq '.[] | select(.headRefOid == env.SHA and (.isCrossRepository | not)) | .number')
           [ -n "$number" ] || { echo 'No open pull request for this commit.' >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           base=$(git merge-base origin/staging "$SHA")
-          git diff --name-only -z "$base" "$SHA" | node scripts/automation/verify-change.mjs "$kind" "$base"
+          git diff --name-only --no-renames -z "$base" "$SHA" | node scripts/automation/verify-change.mjs "$kind" "$base"
           gh pr merge "$number" --squash --match-head-commit "$SHA"
           # A merge made with this token starts no workflows, so start the ones a person's merge would.
           gh workflow run ci.yml --ref staging
           if [ "$kind" = release ]; then
-            gh workflow run release.yml --ref staging -f version="$(git show "$SHA:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')" -f publish=true
+            merged=$(gh pr view "$number" --json mergeCommit --jq '.mergeCommit.oid // empty')
+            [ -n "$merged" ]
+            gh workflow run release.yml --ref staging -f version="$(git show "$SHA:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')" -f commit="$merged" -f publish=true
           fi

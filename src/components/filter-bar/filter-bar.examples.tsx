@@ -109,6 +109,7 @@ export const { meta, examples } = defineExamples(
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
 />`,
     },
     {
@@ -120,6 +121,7 @@ export const { meta, examples } = defineExamples(
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{}}
+  onChange={setFilters}
 />`,
     },
     {
@@ -131,6 +133,7 @@ export const { meta, examples } = defineExamples(
     { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
   ]}
   value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
 />`,
     },
   ],

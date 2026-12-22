@@ -13,12 +13,14 @@ import {
   ListBoxItem,
   ListBoxSection,
   Popover,
+  PopoverContext,
   Select as AriaSelect,
   SelectValue,
   SelectStateContext,
   type Key,
   type ListBoxItemProps,
   type SelectProps as AriaSelectProps,
+  useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
@@ -282,12 +284,20 @@ export function Select({
 /**
  * Non-modal, so a Select nested in a Sheet or Dialog mounts no underlay that fights the parent modal (ComboBox sets
  * this through context). React Aria never dismisses a non-modal popover on an outside press, and as the topmost
- * overlay it also keeps a parent Popover open, so the list closes itself. A press on the trigger counts as outside
- * too, which is how the trigger closes an open list.
+ * overlay it also keeps a parent Popover open, so the list closes itself.
  */
 function SelectPopover(props: ComponentProps<typeof Popover>) {
   const state = useContext(SelectStateContext);
+  const triggerRef = useSlottedContext(PopoverContext)?.triggerRef;
   const ref = useRef<HTMLElement>(null);
-  useInteractOutside({ ref, isDisabled: !state?.isOpen, onInteractOutside: () => state?.close() });
+  const triggerToggles = useRef(false);
+  // Never disabled: a press that closes the list on blur would leave the hook waiting for its click, and that click
+  // would then close the list the next time it opens. While the list is closed `ref` is empty, so nothing fires.
+  useInteractOutside({
+    ref,
+    // A tap on the trigger toggles the list by itself; closing it here first would make that tap open it again.
+    onInteractOutsideStart: (event) => { triggerToggles.current = event.pointerType === "touch" && Boolean(triggerRef?.current?.contains(event.target as Node)); },
+    onInteractOutside: () => { if (!triggerToggles.current) state?.close(); },
+  });
   return <Popover {...props} ref={ref} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName} />;
 }

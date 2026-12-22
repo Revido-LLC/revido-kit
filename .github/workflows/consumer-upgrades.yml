@@ -59,6 +59,10 @@ jobs:
           git add --all
           git commit -m "chore: upgrade @revido/kit to $TO"
           gh auth setup-git
+          if git fetch --depth 1 origin "refs/heads/$BRANCH" 2>/dev/null && git diff --quiet FETCH_HEAD HEAD; then
+            echo 'The open upgrade is already up to date.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git push --force origin "HEAD:refs/heads/$BRANCH"
           number=$(gh pr list --repo "$REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           body="Moves @revido/kit from $FROM to $TO. Read the [changes](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md), then check your main screens before merging."

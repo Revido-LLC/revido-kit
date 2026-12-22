@@ -120,7 +120,7 @@ describe("KanbanCard", () => {
 });
 
 describe("KanbanColumn secondary count", () => {
-  it.each([["Story points", "Story points: 8"], ["8 story points", "8 story points"]])("announces the number once for the label %s", (label, name) => {
+  it.each([["Story points", "Story points: 8"], ["8 story points", "8 story points"], ["Points planned for 2028", "Points planned for 2028: 8"], ["Points (8)", "Points (8)"], ["1.8 points each", "1.8 points each: 8"]])("announces the number once for the label %s", (label, name) => {
     render(<KanbanBoard><KanbanColumn name="Todo" count={3} secondaryCount={{ value: 8, label }} /></KanbanBoard>);
     expect(screen.getByRole("button", { name })).toBeVisible();
   });

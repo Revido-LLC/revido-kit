@@ -2,8 +2,10 @@
 # Commits a verified patch and opens or updates its pull request. Used by maintenance.yml only.
 # Env: KIND (generated|release), PATCH, GH_TOKEN, and TARGET_BRANCH when refreshing somebody's pull request.
 set -euo pipefail
-git apply --index --binary "$PATCH"
-git diff --cached --name-only -z | node scripts/automation/verify-change.mjs "$KIND"
+# Index only: the patch never reaches the working tree, so it cannot replace the scripts that judge it.
+git apply --cached --binary "$PATCH"
+# --no-renames: a moved file must also show the path it disappears from.
+git diff --cached --name-only --no-renames -z | node scripts/automation/verify-change.mjs "$KIND"
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 if [ -n "${TARGET_BRANCH:-}" ]; then
@@ -14,10 +16,10 @@ if [ -n "${TARGET_BRANCH:-}" ]; then
   exit 0
 fi
 branch="automation/$KIND"
-version=$(node -p 'require("./package.json").version')
+version=$(git show :package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).version')
 if [ "$KIND" = release ]; then
   title="chore(release): Kit $version"
-  body=$(printf 'Prepared from the pending changesets. After the checks pass this merges, and `Kit release` stages %s on npm, where a maintainer approves it.\n\n%s\n' "$version" "$(awk '/^## /{n++} n==1' CHANGELOG.md)")
+  body=$(printf 'Prepared from the pending changesets. After the checks pass this merges, and `Kit release` stages %s on npm, where a maintainer approves it.\n\n%s\n' "$version" "$(git show :CHANGELOG.md | awk '/^## /{n++} n==1')")
 else
   title='docs: refresh generated files'
   body='The committed docs no longer matched the source. This is the output of `pnpm check:generated`; nothing is written by hand.'

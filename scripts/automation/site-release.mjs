@@ -29,7 +29,9 @@ async function plan() {
   const version = JSON.parse(git('show', `${commit}:package.json`)).version;
   const [npm, live, builder] = await Promise.all([npmInfo(), liveRelease(), builderFor(version)]);
   if (!npm) throw new Error('npm did not answer.');
-  const decision = planSiteRelease({ version, commit, published: Object.hasOwn(npm.versions, version), live, builder });
+  // The build of that commit must know how to record itself, or every later run would deploy it again.
+  const supported = git('ls-tree', '--name-only', commit, 'scripts/automation/site-release.mjs') !== '';
+  const decision = planSiteRelease({ version, commit, published: Object.hasOwn(npm.versions, version), latest: npm['dist-tags']?.latest, supported, paused: (process.env.PAUSED_TITLES ?? '').includes(commit), live, builder });
   summary(`**${decision.action}**: ${decision.reason}`);
   output({ action: decision.action, version, commit });
 }

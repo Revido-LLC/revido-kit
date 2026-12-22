@@ -13,14 +13,14 @@ GitHub runs scheduled workflows from the default branch, `main`. They start afte
 | `maintenance.yml` | Weekdays, and on a `merge-ready` pull request | Rebuilds the docs. On a pull request it commits the refreshed files to that branch; on `staging` it opens a pull request. | No |
 | `maintenance.yml` | Tuesdays | When changesets are pending, opens the release pull request with the version, changelog and docs. | No |
 | `automation-merge.yml` | After the checks pass on those two branches | Merges them if they contain only the files `scripts/automation/policy.mjs` allows. After a release merge it starts `release.yml`. | No |
-| `release.yml` | After a release merge, or by hand | Tests the package again and stages it on npm. | **Yes: a maintainer approves it on npm** |
-| `site-release.yml` | Every 6 hours | Ships kit.revido.co once the version is on npm and the builder serves it. Checks the live site and rolls back if it is unhealthy. Then opens the pull request that promotes `staging` to `main`. | Merge that pull request |
+| `release.yml` | After a release merge, or by hand | Tests the package again and stages it on npm. | **Yes: a maintainer approves it on npm, then moves `latest`** ([releases](releases.md)) |
+| `site-release.yml` | Every 6 hours | Ships kit.revido.co once npm installs the version by default and the builder serves it. Checks the live site; if it is unhealthy, rolls back and pauses that commit with an issue. Then opens the pull request that promotes `staging` to `main`. | Merge that pull request |
 | `site-monitor.yml` | Every 6 hours | Checks pages, versions, the builder and generation. Keeps one issue open while something is wrong and closes it afterwards. | No |
 | `evals.yml` | Monthly | Asks an agent to build nine screens with the packed Kit and grades them. Fails below 70%. | No |
 | `consumer-upgrades.yml` | Wednesdays | Opens an upgrade pull request in every listed app. | Review and merge |
 
 The path from a merged feature to a live site is: changeset, Tuesday's release pull request, automatic merge, npm
-approval, the builder's own release, then the site. The release waits at the first step that is not ready and says why
+approval and the `latest` tag, the builder's own release, then the site. The release waits at the first step that is not ready and says why
 in the run summary.
 
 ## Which docs update themselves
@@ -60,12 +60,16 @@ Also needed:
 
 Setting a variable back to anything else stops that part at once.
 
+Site releases start with the first Kit release that contains this automation; until then they report "wait".
+
 ## Safety
 
 - Jobs that install or build packages have a read-only token and no secrets. They pass on a patch or an export, and a
-  separate job that runs no package code checks it and acts.
+  separate job that runs no package code checks it and acts. The patch is judged before any of it reaches that job's
+  files.
+- Two jobs hold a secret beside installed tools, the site deploy and the evals. Only the steps that need the secret see it.
 - Automatic merges are limited to generated files, and for a release to the version, `CHANGELOG.md` and the used
-  changesets. A dependency, source, script or workflow change always needs a person.
+  changesets. A release packs exactly the commit that was merged; if `staging` moved meanwhile, it stops. A dependency, source, script or workflow change always needs a person.
 - The merge policy is read from `staging`, so a branch cannot loosen the rules it is judged by.
 - Nothing here can approve an npm release, move npm's `latest` tag, or change the builder.
 

@@ -106,7 +106,8 @@ export const { meta, examples } = defineExamples(
           <FieldError>Choose a billing contact before you send the invoice.</FieldError>
         </TextField>
       ),
-      code: `<FieldError>Choose a billing contact before you send the invoice.</FieldError>`,
+      code: `// Inside a field with isInvalid; on its own it shows nothing.
+<FieldError>Choose a billing contact before you send the invoice.</FieldError>`,
     },
   ],
 );

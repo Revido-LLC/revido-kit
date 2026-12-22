@@ -272,6 +272,6 @@ export const { meta, examples } = defineExamples({
       name: "Rename in place",
       description: "Let people click the title to rename the record without opening a form.",
       render: () => <RenameTitle />,
-      code: `<EditableTitle value="Client portal launch" />`,
+      code: `<EditableTitle value="Client portal launch" onChange={setTitle} />`,
     },
 ]);

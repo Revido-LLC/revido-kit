@@ -84,6 +84,7 @@ export const { meta, examples } = defineExamples(
       code: `<SegmentedControl
   aria-label="Task layout"
   value="list"
+  onChange={setLayout}
   options={[
     { value: "list", label: "List" },
     { value: "board", label: "Board" },

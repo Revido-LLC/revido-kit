@@ -23,7 +23,13 @@ export interface RecordDetail { sections: RecordSectionData[] }
 export type RecordDetailResult = { status: "ok"; detail: RecordDetail } | { status: "unavailable" } | { status: "error" };
 export const recordTypeNames = { person: "Person", client: "Client", deal: "Deal", proposal: "Proposal", project: "Project", feature: "Feature", module: "Module", task: "Task", bug: "Bug", meeting: "Meeting", doc: "Doc" } as const satisfies Record<RecordType, KitMessageKey>;
 const contextNames = { person: "Role", client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Assignee", bug: "Project", meeting: "Client", doc: "Folder" } as const satisfies Record<RecordType, KitMessageKey>;
+const contextName = ({ type, typeLabel }: RecordSummary, t: KitMessageFormatter): string => {
+  if (typeLabel === "Contact") return t("Client");
+  return Object.hasOwn(contextNames, type) ? t(contextNames[type]) : "";
+};
+/** A newer server can send a type this Kit does not know yet; show it as it came instead of failing. */
+export const recordTypeName = (type: RecordType, t: KitMessageFormatter): string => Object.hasOwn(recordTypeNames, type) ? t(recordTypeNames[type]) : type;
 /** Readable record type. Pass `useKitMessages()` to translate the Kit's own names; `summary.typeLabel` always wins. */
-export const recordTypeLabel = (summary: RecordSummary, t: KitMessageFormatter = createKitMessageFormatter()): string => summary.typeLabel ?? t(recordTypeNames[summary.type]);
-export const recordContextLabel = (summary: RecordSummary, t: KitMessageFormatter = createKitMessageFormatter()): string => summary.contextLabel ?? t(summary.typeLabel === "Contact" ? "Client" : contextNames[summary.type]);
+export const recordTypeLabel = (summary: RecordSummary, t: KitMessageFormatter = createKitMessageFormatter()): string => summary.typeLabel ?? recordTypeName(summary.type, t);
+export const recordContextLabel = (summary: RecordSummary, t: KitMessageFormatter = createKitMessageFormatter()): string => summary.contextLabel ?? contextName(summary, t);
 export const recordKey = (record: RecordRef) => `${record.type}:${record.id}`;

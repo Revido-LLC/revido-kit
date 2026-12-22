@@ -135,7 +135,9 @@ export interface KanbanColumnProps extends Omit<ComponentProps<"section">, "chil
 
 /** The number is part of the name; labels such as "3 features in Todo" already say it. */
 function secondaryCountName({ value, label }: { value: number | string; label: string }) {
-  return label.includes(String(value)) ? label : `${label}: ${value}`;
+  // Whole numbers only: the 2 in "Points planned for 2026" is not a count of 2.
+  const number = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![\\p{L}\\p{N}]|\\p{N}[.,])${number}(?![\\p{L}\\p{N}]|[.,]\\p{N})`, "u").test(label) ? label : `${label}: ${value}`;
 }
 
 /**

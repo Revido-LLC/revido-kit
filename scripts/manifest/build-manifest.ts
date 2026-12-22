@@ -81,6 +81,8 @@ export function candidatesFromExample(componentSlug: string, example: Pick<Regis
     for (const attr of opening.attributes.properties) {
       if (ts.isJsxSpreadAttribute(attr)) { reason ||= "Spread props require application code."; continue; }
       const key = attr.name.getText(file);
+      // Controlled examples show where the new value goes; a spec binds the value itself, so the setter is not part of it.
+      if (key === "onChange" && attr.initializer && ts.isJsxExpression(attr.initializer) && attr.initializer.expression && ts.isIdentifier(attr.initializer.expression)) continue;
       if (blockedPropReason(key)) { reason ||= `Prop ${key} is not settable; use component events/actions.`; continue; }
       if (!attr.initializer) props[key] = true;
       else if (ts.isStringLiteral(attr.initializer)) props[key] = attr.initializer.text;

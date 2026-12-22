@@ -76,8 +76,9 @@ jobs:
         name: Decide which checks this change needs
         run: |
           set -eu
-          # A pull request checks out its merge commit; the first parent is the base branch tip.
-          if git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+          # A pull request checks out its merge commit; the first parent is the base branch tip. A dispatched run
+          # checks out the branch itself, whose tip may be any merge, so it always runs everything.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git rev-parse --verify --quiet HEAD^2 >/dev/null; then
             git diff -z --name-only HEAD^1 HEAD | node scripts/ci-changes.mjs >> "$GITHUB_OUTPUT"
           else
             printf 'kit=true\nsite=true\n' >> "$GITHUB_OUTPUT"

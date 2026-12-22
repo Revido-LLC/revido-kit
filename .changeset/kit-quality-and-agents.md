@@ -25,8 +25,8 @@ Fixes from a full review of the Kit, and an easier Kit for coding agents.
 
 **For coding agents**
 
-- `npx revido find <words>` searches the installed components and `npx revido docs <Component>` prints one page. The CLI is now a real `bin`, and `add-recipe` finds the installed registry.
+- `npx @revido/kit find <words>` searches the installed components and `npx @revido/kit docs <Component>` prints one page. The CLI is now a real `bin`, and `add-recipe` finds the installed registry.
 - The packaged skill includes `references/components.md`: every component, when to use it and when not to. It is also at `@revido/kit/skill/*`.
 - Links in `llms.txt` and the component pages open on kit.revido.co. The `kitVersion` in the skill's examples always matches the package.
 
-If your tests look for the `focus-visible:ring-3` class, a `dl` inside StatGroup tiles, or `role="progressbar"` on CommandLoading, update them.
+If your tests look for the `focus-visible:ring-3` class, a `dl` inside StatGroup tiles, or `role="progressbar"` on CommandLoading, update them. `label` on CommandLoading is now the text shown without children, not an accessible name.

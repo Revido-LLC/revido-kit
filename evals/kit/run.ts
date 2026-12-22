@@ -63,7 +63,7 @@ const check = (name: string, result: ReturnType<typeof run>): Check =>
 function stageTemplate(work: string): string {
   let tarball = options.tarball && resolve(options.tarball);
   if (!tarball) {
-    execFileSync("pnpm", ["pack", "--pack-destination", work], { cwd: REPO, stdio: "inherit" });
+    execFileSync("pnpm", ["pack", "--pack-destination", work], { cwd: REPO, stdio: "inherit", env: cleanEnv() });
     tarball = join(work, readdirSync(work).find((name) => name.endsWith(".tgz"))!);
   }
   const app = join(work, "template");
@@ -83,7 +83,7 @@ export default [
   writeFileSync(join(app, "app/page.tsx"), `export default function Page() {\n  return null;\n}\n`);
   writeFileSync(join(app, "AGENTS.md"), "# Agent notes\n\nThis app uses `@revido/kit`. Read `node_modules/@revido/kit/skills/revido-kit/SKILL.md` before writing UI.\n");
   writeFileSync(join(app, "CLAUDE.md"), "Read AGENTS.md.\n");
-  execFileSync("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile", "--config.auto-install-peers=false"], { cwd: app, stdio: "inherit" });
+  execFileSync("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile", "--config.auto-install-peers=false"], { cwd: app, stdio: "inherit", env: cleanEnv() });
   mkdirSync(join(app, ".claude/skills"), { recursive: true });
   symlinkSync("../../node_modules/@revido/kit/skills/revido-kit", join(app, ".claude/skills/revido-kit"));
   return app;
@@ -93,7 +93,7 @@ function askAgent(agent: string, prompt: string, cwd: string): Promise<Check> {
   const model = options.model ? ["--model", options.model] : [];
   const [command, args] = agent === "claude"
     ? ["claude", ["-p", "--permission-mode", "acceptEdits", "--setting-sources", "project", "--strict-mcp-config",
-      "--allowedTools", "Read,Glob,Grep,Edit,Write,Skill,Bash(npx revido:*),Bash(pnpm exec revido:*),Bash(pnpm exec tsc:*),Bash(pnpm exec eslint:*)", ...model]] as const
+      "--allowedTools", "Read,Glob,Grep,Edit,Write,Skill,Bash(npx @revido/kit:*),Bash(pnpm exec revido:*),Bash(pnpm exec tsc:*),Bash(pnpm exec eslint:*)", ...model]] as const
     : ["codex", ["exec", "--sandbox", "workspace-write", "--skip-git-repo-check", ...model, "-"]] as const;
   return new Promise((done) => {
     const child = spawn(command, args, { cwd, env: cleanEnv(agent === "claude" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY", ...(agent === "claude" ? [] : ["CODEX_API_KEY"])), stdio: ["pipe", "pipe", "pipe"] });

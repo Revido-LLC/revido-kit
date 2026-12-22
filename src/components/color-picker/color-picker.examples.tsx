@@ -54,7 +54,7 @@ export const { meta, examples } = defineExamples(
       name: "Client brand color",
       description: "Save the value from onChange; the swatch and the hex field both follow it.",
       render: () => <BrandColor />,
-      code: `<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" />`,
+      code: `<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" onChange={setColor} />`,
     },
   ],
 );

@@ -189,3 +189,12 @@ describe("unsafe record links", () => {
   });
 });
 
+
+describe("record types this Kit does not know", () => {
+  it("shows the type as it came instead of failing", () => {
+    const summary = { type: "invoice", id: "1", title: "INV-204", leading: { kind: "status", category: "todo" }, context: "Harbor Studio", fields: [] } as unknown as RecordSummary;
+    render(<RecordPreview summary={summary} />);
+    expect(screen.getByText("invoice")).toBeInTheDocument();
+    expect(screen.getByText("INV-204")).toBeInTheDocument();
+  });
+});

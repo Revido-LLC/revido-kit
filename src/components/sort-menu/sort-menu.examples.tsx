@@ -75,6 +75,7 @@ export const { meta, examples } = defineExamples(
   ]}
   value={{ field: "name", direction: "asc" }}
   defaultValue={{ field: "name", direction: "asc" }}
+  onChange={setSort}
 />`,
     },
   ],

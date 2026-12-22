@@ -173,6 +173,11 @@ export function isEntry(script: string | undefined, moduleUrl: string): boolean 
 
 const isMain = isEntry(process.argv[1], import.meta.url);
 if (isMain) {
+  // `revido docs button | head` closes the pipe early; that is not an error.
+  process.stdout.on("error", (error: NodeJS.ErrnoException) => {
+    if (error.code === "EPIPE") process.exit(0);
+    throw error;
+  });
   void runCli(process.argv.slice(2)).then((code) => {
     process.exitCode = code;
   });

@@ -138,6 +138,7 @@ export const { meta, examples } = defineExamples(
     { id: "owner", label: "Owner" },
     { id: "due", label: "Due date" },
   ]}
+  onChange={setDisplay}
 />`,
     },
   ],

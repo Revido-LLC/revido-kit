@@ -24,7 +24,7 @@ env:
   KIND: ${{ inputs.kind || (github.event.schedule == '47 5 * * 2' && 'release') || 'generated' }}
 jobs:
   prepare:
-    if: vars.KIT_AUTOMATION == 'true' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'merge-ready')))
+    if: vars.KIT_AUTOMATION == 'true' && (github.event_name != 'pull_request' || (github.event.pull_request.base.ref == 'staging' && github.event.pull_request.head.ref != 'main' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'merge-ready')))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:

@@ -67,7 +67,7 @@ describe("frozen semantic baseline", () => {
   // Danger text moved one scale step lighter: at the original step it fell below AA on its own
   // soft hover fill inside popovers and dialogs. The other roles stay within a tuning nudge.
   const TOLERANCE = {
-    destructive: { chroma: 0.045, lightness: 0.085 },
+    destructive: { chroma: 0.04, lightness: 0.081 },
     success: { chroma: 0.035, lightness: 0.04 },
     warning: { chroma: 0.035, lightness: 0.04 },
     info: { chroma: 0.035, lightness: 0.04 },

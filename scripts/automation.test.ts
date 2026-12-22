@@ -1,4 +1,5 @@
-import { mkdtempSync, readdirSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, existsSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -22,7 +23,8 @@ describe("what automation may change", () => {
 
   it("lets a release also touch the version, changelog and changesets, but no dependency", () => {
     expect(forbiddenPaths("release", ["package.json", "CHANGELOG.md", ".changeset/a.md"])).toEqual([]);
-    expect(forbiddenPaths("release", ["pnpm-lock.yaml"])).toEqual(["pnpm-lock.yaml"]);
+    expect(forbiddenPaths("release", ["pnpm-lock.yaml", ".changeset/config.json"])).toEqual(["pnpm-lock.yaml", ".changeset/config.json"]);
+    expect(forbiddenPaths("generated", [".changeset/a.md"])).toEqual([".changeset/a.md"]);
     expect(() => forbiddenPaths("other", [])).toThrow(/Unknown/);
     const pkg = (extra: object) => JSON.stringify({ name: "a", version: "1.0.0", dependencies: { b: "1" }, ...extra });
     expect(onlyVersionChanged(pkg({}), pkg({ version: "1.1.0" }))).toBe(true);
@@ -38,12 +40,14 @@ describe("what automation may change", () => {
 });
 
 describe("when the site may ship", () => {
-  const ready = { version: "1.1.0", commit: "abcdef1234", published: true, live: { version: "1.0.0", commit: "0" }, builder: { kitVersion: "1.1.0", generationEnabled: true } };
+  const ready = { version: "1.1.0", commit: "abcdef1234", published: true, latest: "1.1.0", supported: true, paused: false, live: { version: "1.0.0", commit: "0" }, builder: { kitVersion: "1.1.0", generationEnabled: true } };
   const action = (change: object) => planSiteRelease({ ...ready, ...change }).action;
 
   it("waits until npm and the builder are both ready", () => {
     expect(action({})).toBe("deploy");
     expect(action({ published: false })).toBe("wait");
+    expect(action({ latest: "1.0.0" })).toBe("wait");
+    expect(action({ supported: false })).toBe("wait");
     expect(action({ builder: null })).toBe("wait");
     expect(action({ builder: { kitVersion: "1.0.0", generationEnabled: true } })).toBe("wait");
     expect(action({ builder: { kitVersion: "1.1.0", generationEnabled: false } })).toBe("wait");
@@ -53,6 +57,8 @@ describe("when the site may ship", () => {
     const live = { version: "1.1.0", commit: "older" }, builder = { kitVersion: "1.1.0", generationEnabled: false };
     expect(action({ live, builder })).toBe("deploy");
     expect(action({ live: { ...live, commit: "abcdef1234" }, builder })).toBe("none");
+    // A failed deploy is not repeated until somebody closes its issue.
+    expect(action({ live, builder, paused: true })).toBe("wait");
   });
 
   it("explains every problem a visitor would meet", () => {
@@ -95,6 +101,9 @@ describe("consumer pins", () => {
     expect(movePin(pkg("1.0.0"), "0.40.0")).toBeNull();
     expect(() => movePin(pkg("^0.31.0"), "0.32.0")).toThrow(/exact/);
     expect(() => movePin("{}", "0.32.0")).toThrow(/does not depend/);
+    const both = (version: string, other: string) => `{"overrides":{"@revido/kit": "${other}"},"dependencies":{"@revido/kit": "${version}"}}`;
+    expect(movePin(both("0.31.0", "0.31.0"), "0.32.0")?.source).toBe(both("0.32.0", "0.32.0"));
+    expect(movePin(both("0.31.0", "$other"), "0.32.0")?.source).toBe(both("0.32.0", "$other"));
   });
 });
 
@@ -123,5 +132,64 @@ describe("automation workflows", () => {
     expect(prepare).toContain("pnpm install");
     expect(prepare).not.toMatch(/secrets\.|github\.token|: write/);
     expect(workflow("maintenance.yml").split("\n  propose:\n")[1]).not.toMatch(/pnpm|npm (install|ci)/);
+    const deploy = workflow("site-release.yml").split("\n  deploy:\n")[1]!.split("\n  pause:\n")[0]!;
+    expect(deploy.split("\n    steps:\n")[0], "no job-wide token").not.toMatch(/secrets\./);
+    for (const step of deploy.split(/\n {6}- /).filter((part) => /npm install/.test(part))) expect(step).not.toMatch(/secrets\./);
+  });
+
+  it("never sends people to an npm name the Kit does not own", () => {
+    for (const file of ["README.md", "skills/revido-kit/SKILL.md", "skills/revido-kit/references/components.md", "src/generated/llms.txt", "src/generated/llms-full.txt"]) expect(readFileSync(resolve(root, file), "utf8"), file).not.toMatch(/npx (?:-y )?revido\b/);
+  });
+});
+
+describe("judging a maintenance patch", () => {
+  /** A small repository with the real scripts, and `gh` and `git push` replaced by nothing. */
+  function propose(change: (dir: string) => void, kind = "generated") {
+    const dir = mkdtempSync(join(tmpdir(), "kit-patch-"));
+    const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, encoding: "utf8" });
+    try {
+      cpSync(resolve(root, "scripts/automation"), join(dir, "scripts/automation"), { recursive: true });
+      for (const [path, text] of [["src/generated/a.md", "one\n"], ["src/guard.test.ts", "guard\n".repeat(20)], ["package.json", '{"version":"1.0.0"}\n'], ["CHANGELOG.md", "# Kit\n"]] as const) {
+        mkdirSync(resolve(dir, path, ".."), { recursive: true });
+        writeFileSync(join(dir, path), text);
+      }
+      git("init", "-q", "-b", "staging"); git("config", "user.name", "test"); git("config", "user.email", "test@example.com");
+      git("add", "-A"); git("commit", "-qm", "base");
+      git("init", "-q", "--bare", ".origin"); git("remote", "add", "origin", join(dir, ".origin"));
+      change(dir);
+      git("add", "-A", "--", ".", ":(exclude).origin");
+      const patch = join(dir, ".origin", "change.patch");
+      writeFileSync(patch, git("diff", "--cached", "--binary"));
+      git("reset", "-q", "--hard");
+      mkdirSync(join(dir, ".origin/bin"));
+      writeFileSync(join(dir, ".origin/bin/gh"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+      const result = spawnSync("bash", ["scripts/automation/open-pr.sh"], { cwd: dir, encoding: "utf8", env: { ...process.env, KIND: kind, PATCH: patch, GH_TOKEN: "x", PATH: `${join(dir, ".origin/bin")}:${process.env.PATH}` } });
+      return { status: result.status, output: result.stdout + result.stderr, pushed: git("ls-remote", "origin").trim() !== "" };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  it("pushes a refresh of generated files", () => {
+    expect(propose((dir) => writeFileSync(join(dir, "src/generated/a.md"), "two\n"))).toMatchObject({ status: 0, pushed: true });
+  });
+
+  it("refuses a patch that rewrites its own judge, without running it", () => {
+    const result = propose((dir) => { writeFileSync(join(dir, "scripts/automation/verify-change.mjs"), "console.log('HIJACKED')\n"); });
+    expect(result).toMatchObject({ pushed: false });
+    expect(result.status).not.toBe(0);
+    expect(result.output).not.toContain("HIJACKED");
+  });
+
+  it("refuses a file moved out of the source into the generated folder", () => {
+    const result = propose((dir) => renameSync(join(dir, "src/guard.test.ts"), join(dir, "src/generated/guard.test.ts")));
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain("src/guard.test.ts");
+    expect(result.pushed).toBe(false);
+  });
+
+  it("lets a release change the version but no dependency", () => {
+    expect(propose((dir) => { writeFileSync(join(dir, "package.json"), '{"version":"1.1.0"}\n'); }, "release")).toMatchObject({ status: 0, pushed: true });
+    expect(propose((dir) => { writeFileSync(join(dir, "package.json"), '{"version":"1.1.0","dependencies":{"x":"1"}}\n'); }, "release").pushed).toBe(false);
   });
 });

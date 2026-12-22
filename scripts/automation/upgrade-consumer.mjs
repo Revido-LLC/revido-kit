@@ -10,13 +10,14 @@ const newer = (a, b) => {
   return index >= 0 && left[index] > right[index];
 };
 
-/** The new package.json text, or null when there is nothing to do. Only an exact, older pin is moved. */
+/** The new package.json text, or null when there is nothing to do. Only an exact, older pin is moved, together
+ * with any override that repeats it. */
 export function movePin(source, to) {
-  const match = /("@revido\/kit":\s*")([^"]+)(")/.exec(source);
-  if (!match) throw new Error('This repository does not depend on @revido/kit.');
-  const from = match[2];
+  const { dependencies, devDependencies } = JSON.parse(source);
+  const from = dependencies?.['@revido/kit'] ?? devDependencies?.['@revido/kit'];
+  if (!from) throw new Error('This repository does not depend on @revido/kit.');
   if (!/^\d+\.\d+\.\d+$/.test(from)) throw new Error(`Expected an exact version, found "${from}".`);
-  return newer(to, from) ? { from, source: source.replace(match[0], `${match[1]}${to}${match[3]}`) } : null;
+  return newer(to, from) ? { from, source: source.replace(/("@revido\/kit":\s*")([^"]+)(")/g, (entry, key, pin, end) => (pin === from ? `${key}${to}${end}` : entry)) } : null;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

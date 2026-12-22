@@ -165,10 +165,8 @@ describe("peekWidthFromCookie", () => {
 
 describe("Peek resize", () => {
   it.each(["pointerup", "pointercancel"])("stops following the pointer after %s", async (end) => {
-    HTMLElement.prototype.setPointerCapture = () => {};
-    HTMLElement.prototype.releasePointerCapture = () => {};
     render(<Peek defaultOpen><PeekTitle>Alpha</PeekTitle></Peek>);
-    const handle = await screen.findByRole("separator");
+    const handle = Object.assign(await screen.findByRole("separator"), { setPointerCapture: () => {}, releasePointerCapture: () => {} });
     const panel = document.querySelector<HTMLElement>('[data-slot="peek"]')!;
     const send = (type: string, clientX: number, target: Element | Document) => fireEvent(target, Object.assign(new MouseEvent(type, { bubbles: true, clientX }), { pointerId: 1 }));
     send("pointerdown", 500, handle);

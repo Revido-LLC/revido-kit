@@ -1,5 +1,6 @@
 import {expect,test,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
+import {scanStages} from './scan-stages';
 
 const realComponents=registry.components.filter(component=>component.hasPreview).length;
 const cards=(page:Page)=>page.locator('.components-main section[data-job] a[href^="/components/"]');
@@ -110,20 +111,20 @@ test.describe('components index',()=>{
   expect(notReady.sort()).toEqual([...ACTS_ON_MOUNT].sort());
  });
 
- test('no preview collapses to a sliver, so the fluid-previews list stays complete',async({page})=>{
+ test('no preview collapses to a sliver',async({page})=>{
   test.setTimeout(120000);
   await page.goto('/components');
   await loadEveryPreview(page);
+  expect(await page.evaluate(scanStages)).toEqual([]);
+  // A control with no width of its own, such as a slider, has no text to squeeze: check the box instead.
   const slivers=await page.locator('section[data-job] .components-card').evaluateAll(nodes=>nodes.flatMap(node=>{
    const stage=node.querySelector('[data-thumbnail="ready"] .thumbnail-stage');
    const slug=node.querySelector('a')?.getAttribute('href')?.replace('/components/','');
    if(!stage)return [];
    const {width,height}=stage.getBoundingClientRect();
-   // A collapsed fluid preview is a narrow, tall column (its text wraps a word per line) or a sliver under 40px.
-   // Components that are small by design (an indicator, a key hint, a label) are neither.
    return width<40||(width<90&&height>width*1.5)?[slug]:[];
   }));
-  expect(slivers,'a preview that sizes itself to its container needs adding to FLUID_PREVIEWS').toEqual([]);
+  expect(slivers).toEqual([]);
  });
 
  test('"/" focuses the search and the tab order runs search, theme, filters, then the cards',async({page})=>{

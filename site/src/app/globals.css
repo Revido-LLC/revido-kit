@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @import "@revido/kit/css";
+/* Defaults for what sits in a preview stage. They stay in the base layer so a preview's own utilities win. */
+@layer base{
+  :where(.preview-stage>*){margin-inline:auto;text-align:start}
+  :where(.preview-stage>.flex:not([data-slot],.flex-col)){justify-content:safe center}
+}
 *{box-sizing:border-box}body{margin:0;font-family:var(--font-sans),sans-serif}button,a{-webkit-tap-highlight-color:transparent}a:not([data-slot]){color:inherit;text-decoration:none}
 /* Public site identity, derived from the active Kit token palette. */
 :root {
@@ -97,7 +102,13 @@
 .full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}
 .doc-preview{border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
 .preview-label{padding:13px 18px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper);font-size:11px;letter-spacing:.08em;color:var(--site-muted);font-weight:650}
-.preview-content{min-block-size:160px;display:flex;align-items:center;justify-content:center;padding:clamp(16px,2vw,32px)}
+.preview-content{min-block-size:160px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:clamp(16px,2vw,32px)}
+/* Every live preview sits in this box (see preview-stage.tsx). Inline components are centred on the line and blocks keep
+   their natural width, never less than the floor. Two kinds of part have no natural width: one that measures its container
+   (Tailwind's @container) and one drawn along a track (a slider, meter, progress bar or resize handle). A preview holding
+   either takes the whole stage. */
+.preview-stage{inline-size:fit-content;min-inline-size:min(100%,10rem);max-inline-size:100%;margin-inline:auto;text-align:center}
+.preview-stage:has([class*="@container"],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){inline-size:100%}
 
 .mobile-menu-toggle{display:none}
 .mobile-navigation{display:flex;flex-direction:column;gap:2px}
@@ -209,6 +220,8 @@
 .components-card[data-size=large] .thumbnail{block-size:260px}
 .thumbnail:not([data-thumbnail=ready]){background-image:none}
 /* The preview keeps its natural size, then shrinks around its centre so it sits in the middle of the frame. */
-.thumbnail-stage{width:max-content;max-width:220%;padding:20px;transform:scale(var(--thumbnail-scale,.62));transform-origin:center;pointer-events:none}
-.thumbnail-stage[data-fluid]{min-inline-size:340px}
+.thumbnail-stage{inline-size:max-content;max-inline-size:220%;padding:20px;transform:scale(var(--thumbnail-scale,.62));transform-origin:center;pointer-events:none}
+.component-header code,.example-block-head code,[data-slot=live-examples] p code{padding-inline:4px;border-radius:4px;background:var(--background-sunken);font-size:.92em}
+.code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.thumbnail-stage:has([class*="@container"],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){min-inline-size:340px}
 .thumbnail-fallback{padding:14px;font-size:12px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}

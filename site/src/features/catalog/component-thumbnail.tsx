@@ -3,7 +3,9 @@ import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'reac
 import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import {PreviewBoundary} from './preview-boundary';
-import {actsOnMountPreview, isFluidPreview, type PreviewPolicy} from './preview-policy';
+import {PreviewStage} from './preview-stage';
+import {RegistryText} from './registry-text';
+import {actsOnMountPreview, type PreviewPolicy} from './preview-policy';
 import {useInView} from './use-in-view';
 
 type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
@@ -51,11 +53,12 @@ export function ComponentThumbnail({slug, fallback, maxScale = .9, previewPolicy
     return () => { active = false; };
   }, [inView, slug, previewPolicy]);
 
+  const summary = fallback ? <RegistryText links={false}>{fallback}</RegistryText> : null;
   return (
     <div ref={ref} data-thumbnail={state} className="thumbnail site-grid" aria-hidden="true" inert>
       {state === 'ready'
-        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage" data-fluid={isFluidPreview(slug, previewPolicy) || undefined}>{preview}</div></PreviewBoundary></KitProvider>
-        : <span className="thumbnail-fallback">{state === 'pending' ? '' : fallback}</span>}
+        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{summary}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage"><PreviewStage>{preview}</PreviewStage></div></PreviewBoundary></KitProvider>
+        : <span className="thumbnail-fallback">{state === 'pending' ? null : summary}</span>}
     </div>
   );
 }

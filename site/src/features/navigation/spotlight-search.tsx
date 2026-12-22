@@ -8,6 +8,7 @@ import {
 import {ArrowUpRight, Blocks, FileText, X} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {categoryLabel} from '../catalog/browse';
+import {RegistryText} from '../catalog/registry-text';
 import {searchComponents, type SearchComponent} from '../catalog/search';
 
 const shortcutKey = 'mod+k';
@@ -155,7 +156,7 @@ export function SpotlightSearch({components}: {components: readonly SearchCompon
             key={component.slug}
             value={`/components/${component.slug}`}
             leading={{kind:'icon', icon:<Icon as={Blocks} size="sm" tone="primary" />}}
-            description={searching ? component.description : undefined}
+            description={searching ? <RegistryText links={false}>{component.description}</RegistryText> : undefined}
             trailing={<span className="text-2xs text-foreground-secondary">{categoryLabel(component.category)}</span>}
             onSelect={() => router.push(`/components/${component.slug}`)}
           >{component.component}</CommandItem>)}

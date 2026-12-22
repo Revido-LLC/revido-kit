@@ -37,7 +37,7 @@ const columns = helper.columns([
     header: 'Status',
     cell: ({getValue}) => <Badge tone={statuses[getValue()].tone}>{statuses[getValue()].label}</Badge>,
   }),
-  helper.accessor('due', {header: 'Due'}),
+  helper.accessor('due', {header: 'Due', cell: ({getValue}) => <span className="whitespace-nowrap">{getValue()}</span>}),
   helper.accessor('owner', {
     header: 'Owner',
     cell: ({getValue}) => <span className="flex items-center gap-2"><Avatar name={getValue()} size="sm" /><span>{getValue()}</span></span>,

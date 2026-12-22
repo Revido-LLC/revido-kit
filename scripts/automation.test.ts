@@ -137,6 +137,12 @@ describe("automation workflows", () => {
     for (const step of deploy.split(/\n {6}- /).filter((part) => /npm install/.test(part))) expect(step).not.toMatch(/secrets\./);
   });
 
+  it("builds the site only from a commit that was merged", () => {
+    const build = workflow("site-release.yml").split("\n  build:\n")[1]!.split("\n  deploy:\n")[0]!;
+    expect(build.indexOf("merge-base --is-ancestor")).toBeGreaterThan(-1);
+    expect(build.indexOf("merge-base --is-ancestor")).toBeLessThan(build.indexOf("pnpm install"));
+  });
+
   it("shares no package cache with the default branch", () => {
     for (const name of files) expect(workflow(name), name).not.toMatch(/^\s+cache:/m);
   });

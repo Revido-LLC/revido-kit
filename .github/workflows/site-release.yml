@@ -50,9 +50,15 @@ jobs:
       # Full history: the sitemap dates every page from git.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.plan.outputs.commit }}
+          ref: staging
           fetch-depth: 0
           persist-credentials: false
+      - name: Take the planned commit, only if it was merged to staging
+        env:
+          COMMIT: ${{ needs.plan.outputs.commit }}
+        run: |
+          git merge-base --is-ancestor "$COMMIT" HEAD || { echo "::error::$COMMIT is not part of staging. Nothing was built."; exit 1; }
+          git switch --detach "$COMMIT"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:

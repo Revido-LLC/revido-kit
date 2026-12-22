@@ -80,12 +80,12 @@ function PresetsDemo() {
   </div>;
 }
 
-function LiteralAnatomy() {
+function OptionMarks() {
   const [status, setStatus] = useState<string | null>("todo");
   return <div className="flex flex-wrap items-center gap-4">
     <OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
     <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-    <OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+    <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
     <PriorityIcon level="high" />
     <PropertySelect label="Status" value={status} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} onChange={setStatus} />
   </div>;
@@ -186,12 +186,12 @@ const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.
     },
 
     {
-      name: "Literal anatomy",
-      description: "Row, registered icon name, leading and property primitives side by side; the Status property is live.",
-      render: () => <LiteralAnatomy />,
+      name: "Option marks outside a picker",
+      description: "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
+      render: () => <OptionMarks />,
       code: `<OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
-<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
 <PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />`,
     },

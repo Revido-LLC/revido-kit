@@ -113,6 +113,19 @@ export const { meta, examples } = defineExamples(
 </RadioGroup>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>), code: "<RadioGroup label=\"Visibility\" defaultValue=\"team\"><RadioGroupItem value=\"team\">Team</RadioGroupItem><RadioGroupItem value=\"private\">Private</RadioGroupItem></RadioGroup>" },
+    {
+      name: "Project visibility",
+      description: "Preselect the safest choice so people can move on without having to decide.",
+      render: () => (
+        <RadioGroup label="Who can see this project?" defaultValue="team">
+          <RadioGroupItem value="team">Everyone on the team</RadioGroupItem>
+          <RadioGroupItem value="invited">Only people I invite</RadioGroupItem>
+        </RadioGroup>
+      ),
+      code: `<RadioGroup label="Who can see this project?" defaultValue="team">
+  <RadioGroupItem value="team">Everyone on the team</RadioGroupItem>
+  <RadioGroupItem value="invited">Only people I invite</RadioGroupItem>
+</RadioGroup>`,
+    },
   ],
 );

@@ -60,6 +60,27 @@ export const { meta, examples } = defineExamples(
       code: `<BarChart data={[]} title="Projects by status" />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<BarChart aria-label="Work by stage" data={[{ label: "Planned", value: 12 }, { label: "Complete", value: 8 }]} />), code: "<BarChart aria-label=\"Work by stage\" data={[{ label: \"Planned\", value: 12 }, { label: \"Complete\", value: 8 }]} />" },
+    {
+      name: "Open invoices by client",
+      description: "Pass label and value pairs to compare one number across a handful of clients.",
+      render: () => (
+        <BarChart
+          aria-label="Open invoices by client"
+          data={[
+            { label: "Oakline", value: 7 },
+            { label: "Brightside", value: 5 },
+            { label: "Fernwood", value: 2 },
+          ]}
+        />
+      ),
+      code: `<BarChart
+  aria-label="Open invoices by client"
+  data={[
+    { label: "Oakline", value: 7 },
+    { label: "Brightside", value: 5 },
+    { label: "Fernwood", value: 2 },
+  ]}
+/>`,
+    },
   ],
 );

@@ -101,7 +101,12 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
 <DatePicker label="Deadline" minValue={start} errorMessage="Pick a date after the start." />`,
     },
 
-    { name: "Static anatomy", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<DateRangePicker label="Dates" />), code: "<DateRangePicker label=\"Dates\" />" },
+    {
+      name: "Report period",
+      description: "Say what the range affects in the description, so people know what will change.",
+      render: () => <DateRangePicker label="Report period" description="Applies to every chart on this page." />,
+      code: `<DateRangePicker label="Report period" description="Applies to every chart on this page." />`,
+    },
     { name: "Ghost rail values", description: "Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.", render: () => <div className="flex flex-col gap-2"><DatePicker aria-label="QA due" variant="ghost" emptyLabel="Add date" size="compact" suffix={<span className="text-2xs text-foreground-tertiary">Auto</span>} /><DateRangePicker aria-label="Dates" variant="ghost" size="compact" /></div>, code: '<DatePicker aria-label="QA due" variant="ghost" emptyLabel="Add date" size="compact" suffix={<span className="text-2xs text-foreground-tertiary">Auto</span>} />\n<DateRangePicker aria-label="Dates" variant="ghost" size="compact" />' },
   ],
 );

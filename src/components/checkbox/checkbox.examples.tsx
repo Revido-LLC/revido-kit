@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Space — toggle", "Tab — move focus"],
     tokens: ["primary", "primary-foreground", "foreground-tertiary", "background-control", "ring", "radius-control"],
     subcomponents: ["CheckboxGroup", "CheckboxIndicator", "checkboxBoxClassName"],
-    subcomponentPreviews: { CheckboxGroup: "Group", CheckboxIndicator: "Static anatomy" },
+    subcomponentPreviews: { CheckboxGroup: "Group", CheckboxIndicator: "Check mark without a control" },
     related: ["Switch", "RadioGroup"],
     preview: () => (
       <div className="flex items-center gap-4">
@@ -116,8 +116,28 @@ export const { meta, examples } = defineExamples(
       code: `<Checkbox isSelected={all} isIndeterminate={some && !all} onChange={selectAll}>All tasks</Checkbox>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<CheckboxGroup label="Notifications" defaultValue={["updates"]}><Checkbox value="updates">Updates</Checkbox><Checkbox value="comments">Comments</Checkbox></CheckboxGroup>), code: "<CheckboxGroup label=\"Notifications\" defaultValue={[\"updates\"]}><Checkbox value=\"updates\">Updates</Checkbox><Checkbox value=\"comments\">Comments</Checkbox></CheckboxGroup>" },
+    {
+      name: "Email preferences",
+      description: "Set defaultValue on the group to start with some of the boxes checked.",
+      render: () => (
+        <CheckboxGroup label="Email me about" defaultValue={["invoices"]}>
+          <Checkbox value="invoices">Paid invoices</Checkbox>
+          <Checkbox value="comments">New comments</Checkbox>
+          <Checkbox value="digest">Weekly project digest</Checkbox>
+        </CheckboxGroup>
+      ),
+      code: `<CheckboxGroup label="Email me about" defaultValue={["invoices"]}>
+  <Checkbox value="invoices">Paid invoices</Checkbox>
+  <Checkbox value="comments">New comments</Checkbox>
+  <Checkbox value="digest">Weekly project digest</Checkbox>
+</CheckboxGroup>`,
+    },
 
-    { name: "Static anatomy", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<CheckboxIndicator isSelected isIndeterminate={false} />), code: "<CheckboxIndicator isSelected isIndeterminate={false} />" },
+    {
+      name: "Check mark without a control",
+      description: "Draw only the tick in a row that already handles selection, so there is one control to focus.",
+      render: () => <CheckboxIndicator isSelected isIndeterminate={false} />,
+      code: `<CheckboxIndicator isSelected isIndeterminate={false} />`,
+    },
   ],
 );

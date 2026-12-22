@@ -20,22 +20,22 @@ const ACTIVE: FilterValue = {
   assignee: { values: ["Cleo"], operator: "is-not" },
 };
 
-const ANATOMY_FIELDS: FilterField[] = [{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }];
+const TASK_FIELDS: FilterField[] = [{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] }];
 
 /* Every anatomy sample owns its state so the docs preview really filters and removes. */
-function AnatomyFilterBar() {
-  const [value, setValue] = useState<FilterValue>({});
-  return <FilterBar fields={ANATOMY_FIELDS} value={value} onChange={setValue} />;
-}
-
-function AnatomyFilterButton() {
-  const [value, setValue] = useState<FilterValue>({});
-  return <FilterButton fields={ANATOMY_FIELDS} value={value} onChange={setValue} />;
-}
-
-function AnatomyFilterChips() {
+function TaskFilterBar() {
   const [value, setValue] = useState<FilterValue>({ status: { values: ["open"] } });
-  return <FilterChips fields={ANATOMY_FIELDS} value={value} onChange={setValue} />;
+  return <FilterBar fields={TASK_FIELDS} value={value} onChange={setValue} />;
+}
+
+function TaskFilterButton() {
+  const [value, setValue] = useState<FilterValue>({});
+  return <FilterButton fields={TASK_FIELDS} value={value} onChange={setValue} />;
+}
+
+function TaskFilterChips() {
+  const [value, setValue] = useState<FilterValue>({ status: { values: ["open"] } });
+  return <FilterChips fields={TASK_FIELDS} value={value} onChange={setValue} />;
 }
 
 export const { meta, examples } = defineExamples(
@@ -100,8 +100,38 @@ export const { meta, examples } = defineExamples(
       code: `<FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />\n// Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />`,
     },
 
-    { name: "Literal anatomy 1", description: "Interactive component anatomy; the preview owns its filter state.", render: () => <AnatomyFilterBar />, code: "<FilterBar fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
-    { name: "Literal anatomy 2", description: "Interactive component anatomy; the preview owns its filter state.", render: () => <AnatomyFilterButton />, code: "<FilterButton fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
-    { name: "Literal anatomy 3", description: "Interactive component anatomy; the preview owns its filter state.", render: () => <AnatomyFilterChips />, code: "<FilterChips fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
+    {
+      name: "Filter tasks by status",
+      description: "Use FilterBar when the button and its applied filters belong on one line.",
+      render: () => <TaskFilterBar />,
+      code: `<FilterBar
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+/>`,
+    },
+    {
+      name: "Filter button for a toolbar",
+      description: "Place FilterButton in a crowded toolbar and show the applied filters somewhere else.",
+      render: () => <TaskFilterButton />,
+      code: `<FilterButton
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{}}
+/>`,
+    },
+    {
+      name: "Applied filters as chips",
+      description: "Render FilterChips under a toolbar so people can change or remove each applied filter.",
+      render: () => <TaskFilterChips />,
+      code: `<FilterChips
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+/>`,
+    },
   ],
 );

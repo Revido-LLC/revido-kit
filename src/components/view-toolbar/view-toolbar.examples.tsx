@@ -110,6 +110,17 @@ export const { meta, examples } = defineExamples(
 </ViewToolbar>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>), code: "<ViewToolbar aria-label=\"Draft filters\"><SearchField aria-label=\"Search drafts\" /></ViewToolbar>" },
+    {
+      name: "Search only",
+      description: "Start with a search field and add filters or display options once the list needs them.",
+      render: () => (
+        <ViewToolbar aria-label="Invoice list controls">
+          <SearchField aria-label="Search invoices" placeholder="Search invoices" />
+        </ViewToolbar>
+      ),
+      code: `<ViewToolbar aria-label="Invoice list controls">
+  <SearchField aria-label="Search invoices" placeholder="Search invoices" />
+</ViewToolbar>`,
+    },
   ],
 );

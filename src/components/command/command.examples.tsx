@@ -4,6 +4,7 @@ import { FileText, FolderKanban, Plus, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
+import { DialogTrigger } from "../dialog/dialog";
 import { KbdGroup } from "../kbd/kbd";
 import {
   Command,
@@ -168,8 +169,62 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 </Command>`,
     },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>), code: "<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value=\"draft\">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label=\"Loading choices\" /></CommandList></Command>" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>), code: "<CommandDialog label=\"Find a record\"><CommandInput /><CommandList><CommandItem value=\"draft\">Open draft</CommandItem></CommandList></CommandDialog>" },
+    {
+      name: "Commands while loading",
+      description: "Show the commands you have, with a loading row for results still on their way.",
+      render: () => (
+        <Command>
+          <CommandInput />
+          <CommandList>
+            <CommandEmpty>No matching commands.</CommandEmpty>
+            <CommandGroup>
+              <CommandItem value="new-project">New project</CommandItem>
+              <CommandItem value="invite">Invite a teammate</CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandLoading label="Loading recent projects" />
+          </CommandList>
+        </Command>
+      ),
+      code: `<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No matching commands.</CommandEmpty>
+    <CommandGroup>
+      <CommandItem value="new-project">New project</CommandItem>
+      <CommandItem value="invite">Invite a teammate</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandLoading label="Loading recent projects" />
+  </CommandList>
+</Command>`,
+    },
+    {
+      name: "Client search dialog",
+      description: "Wrap it in a DialogTrigger when a visible button opens the search.",
+      render: () => (
+        <DialogTrigger>
+          <Button variant="outline">Find a client</Button>
+          <CommandDialog label="Find a client">
+            <CommandInput />
+            <CommandList>
+              <CommandItem value="harbor-studio">Harbor Studio</CommandItem>
+              <CommandItem value="fernwood">Fernwood</CommandItem>
+            </CommandList>
+          </CommandDialog>
+        </DialogTrigger>
+      ),
+      code: `<DialogTrigger>
+  <Button variant="outline">Find a client</Button>
+  <CommandDialog label="Find a client">
+    <CommandInput />
+    <CommandList>
+      <CommandItem value="harbor-studio">Harbor Studio</CommandItem>
+      <CommandItem value="fernwood">Fernwood</CommandItem>
+    </CommandList>
+  </CommandDialog>
+</DialogTrigger>`,
+    },
   ],
 );
 

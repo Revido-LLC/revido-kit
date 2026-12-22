@@ -213,9 +213,53 @@ export const { meta, examples } = defineExamples(
 </PageContent>`,
     },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>), code: "<PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageTitle title="Drafts" count={1} />), code: "<PageTitle title=\"Drafts\" count={1} />" },
-    { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageCount title="Drafts" count={1} />), code: "<PageCount title=\"Drafts\" count={1} />" },
+    {
+      name: "Page with key figures",
+      description: "Put the numbers people check first between the header and the content.",
+      render: () => (
+        <div className="flex w-full flex-col">
+          <PageProvider>
+            <PageBar crumbs={[{ label: "Invoices" }]} />
+            <PageContent>
+              <Page>
+                <PageHeader title="Invoices" count={12} />
+                <PageSummary items={[{ label: "Overdue", value: "1", tone: "danger" }, { label: "Due this week", value: "3" }]} />
+                <PageInset>Harbor Studio has one overdue invoice.</PageInset>
+              </Page>
+            </PageContent>
+          </PageProvider>
+        </div>
+      ),
+      code: `<PageProvider>
+  <PageBar crumbs={[{ label: "Invoices" }]} />
+  <PageContent>
+    <Page>
+      <PageHeader title="Invoices" count={12} />
+      <PageSummary items={[{ label: "Overdue", value: "1", tone: "danger" }, { label: "Due this week", value: "3" }]} />
+      <PageInset>Harbor Studio has one overdue invoice.</PageInset>
+    </Page>
+  </PageContent>
+</PageProvider>`,
+    },
+    {
+      name: "Title for the page bar",
+      description: "Render PageTitle on a record page to name it in the bar when the body already shows its own heading.",
+      render: () => (
+        <div className="w-full">
+          <PageProvider>
+            <PageBar crumbs={[{ label: "Clients" }]} />
+            <PageTitle title="Clients" count={18} />
+          </PageProvider>
+        </div>
+      ),
+      code: `<PageTitle title="Clients" count={18} />`,
+    },
+    {
+      name: "Item count badge",
+      description: "Place PageCount after a heading you build yourself; screen readers hear the number with its title.",
+      render: () => <PageCount title="Clients" count={18} />,
+      code: `<PageCount title="Clients" count={18} />`,
+    },
     {
       name: "Large page title",
       description: "`titleSize=\"large\"` sets the bar title and its ancestor trail to the page-title size, as one line.",

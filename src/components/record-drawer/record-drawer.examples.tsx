@@ -191,6 +191,11 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
   </div>;
 }
 
+function RenameTitle() {
+  const [title, setTitle] = useState("Client portal launch");
+  return <EditableTitle value={title} onChange={setTitle} />;
+}
+
 function RecordDrawerPreview() {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<string | null>("in_progress");
@@ -243,6 +248,30 @@ export const { meta, examples } = defineExamples({
   { name: "Decision with checklist", description: "Callout feedback and explicit readiness share the drawer banner gutter.", render: () => <RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={[{ id: "loom", label: "Video walkthrough", state: "done" }, { id: "preview", label: "Preview link", state: "missing", actionLabel: "Add", onAction: () => {} }]} primary={{ label: "Submit for QA", isDisabled: true, disabledReason: "Add the preview link first.", onPress: () => {} }} />, code: '<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />' },
 
     { name: "Comment visibility", description: "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.", render: () => <FixtureVisibility />, code: '<CommentVisibilityBadge isInternal />\n<CommentVisibilityBadge isInternal inherited />' },
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<RecordDrawer isOpen={false} onOpenChange={() => {}} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save", onPress: () => {} }} /></RecordDrawer>), code: "<RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>" },
-    { name: "Literal title", description: "A title value; bind changes in the consuming app.", render: () => <EditableTitle value="Draft proposal" onChange={() => {}} />, code: '<EditableTitle value="Draft proposal" />' },
+    {
+      name: "Record inside another panel",
+      description: "Set embedded when the surface around it already owns focus and closing.",
+      render: () => (
+        <RecordDrawer embedded isOpen recordType="feature" title="Client portal launch" onOpenChange={() => {}}>
+          <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+          <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+          <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+          <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+          <RecordFooter primary={{ label: "Start build", onPress: () => {} }} />
+        </RecordDrawer>
+      ),
+      code: `<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+  <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+  <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+  <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+  <RecordFooter primary={{ label: "Start build" }} />
+</RecordDrawer>`,
+    },
+    {
+      name: "Rename in place",
+      description: "Let people click the title to rename the record without opening a form.",
+      render: () => <RenameTitle />,
+      code: `<EditableTitle value="Client portal launch" />`,
+    },
 ]);

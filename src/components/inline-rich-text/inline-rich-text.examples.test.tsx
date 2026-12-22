@@ -18,7 +18,7 @@ describe("InlineRichText examples", () => {
   it("renders every example without app context", () => {
     for (const example of examples) {
       const { container, unmount } = render(<>{example.render()}</>);
-      if (example.name === "Kept literal") {
+      if (example.name === "Unsupported markup stays text") {
         expect(container).toHaveTextContent("<b>html</b>");
         expect(container.querySelector("b, a, strong")).toBeNull();
       } else {

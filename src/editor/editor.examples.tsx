@@ -492,7 +492,7 @@ const editorExamples = defineExamples(
       code: 'import { EditorComposer } from "@revido/kit/editor";\nimport { toHtml, fromHtml, fromMarkdown } from "@revido/kit/editor/codec";\n<EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;\n// Restore a received message; fromHtml throws a RangeError for input over its limits.\nlet restored;\ntry { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }',
     },
     {
-      name: "WhatsApp reply with literal typing",
+      name: "WhatsApp reply without autoformatting",
       description: "Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.",
       render: () => <ChannelReplyExample />,
       code: 'import { EditorComposer, type EditorHandle } from "@revido/kit/editor";\nimport { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido/kit/editor/codec";\nconst editor = useRef<EditorHandle>(null);\n<EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;\n// Restore transport markup with fromWhatsAppMarkup(text).',

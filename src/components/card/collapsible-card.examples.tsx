@@ -144,15 +144,17 @@ export const { meta, examples } = defineExamples(
 </CollapsibleCard>`,
     },
     {
-      name: "Literal anatomy",
-      description: "Static component anatomy; bind onExpandedChange in the consuming app.",
+      name: "Billing notes",
+      description: "Let people fold away reference text they only need now and then.",
       render: () => (
-        <CollapsibleCard title="Summary" description="Static preview" className="w-full max-w-sm">
-          <p className="text-body text-foreground-secondary">Ready for review.</p>
-        </CollapsibleCard>
+        <div className="w-full max-w-sm">
+          <CollapsibleCard title="Billing notes" description="Harbor Studio">
+            Invoices go out on the first working day of the month and are due within 30 days.
+          </CollapsibleCard>
+        </div>
       ),
-      code: `<CollapsibleCard title="Summary" description="Static preview">
-  <p>Ready for review.</p>
+      code: `<CollapsibleCard title="Billing notes" description="Harbor Studio">
+  Invoices go out on the first working day of the month and are due within 30 days.
 </CollapsibleCard>`,
     },
   ],

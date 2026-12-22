@@ -1,6 +1,8 @@
 "use client";
 
 import { defineExamples } from "../../lib/examples";
+import { Card, CardContent, CardHeader, CardTitle } from "../card/card";
+import { ListRow, ListView } from "../list-view/list-view";
 import { ResizableGroup, ResizableHandle, ResizablePanel } from "./resizable";
 
 const ORIENTATIONS = ["horizontal", "vertical"] as const;
@@ -86,6 +88,47 @@ export const { meta, examples } = defineExamples(
 </ResizableGroup>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>), code: "<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>" },
+    {
+      name: "Projects beside details",
+      description: "Let people choose how much room the list and the open record each get.",
+      render: () => (
+        <div className="h-(--size-step-40) w-full">
+          <ResizableGroup>
+            <ResizablePanel>
+              <ListView aria-label="Projects">
+                <ListRow id="portal" title="Client portal" />
+                <ListRow id="rebrand" title="Fernwood rebrand" />
+              </ListView>
+            </ResizablePanel>
+            <ResizableHandle />
+            <ResizablePanel>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Client portal</CardTitle>
+                </CardHeader>
+                <CardContent>Launches in November.</CardContent>
+              </Card>
+            </ResizablePanel>
+          </ResizableGroup>
+        </div>
+      ),
+      code: `<ResizableGroup>
+  <ResizablePanel>
+    <ListView aria-label="Projects">
+      <ListRow id="portal" title="Client portal" />
+      <ListRow id="rebrand" title="Fernwood rebrand" />
+    </ListView>
+  </ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel>
+    <Card>
+      <CardHeader>
+        <CardTitle>Client portal</CardTitle>
+      </CardHeader>
+      <CardContent>Launches in November.</CardContent>
+    </Card>
+  </ResizablePanel>
+</ResizableGroup>`,
+    },
   ],
 );

@@ -137,6 +137,10 @@ describe("automation workflows", () => {
     for (const step of deploy.split(/\n {6}- /).filter((part) => /npm install/.test(part))) expect(step).not.toMatch(/secrets\./);
   });
 
+  it("shares no package cache with the default branch", () => {
+    for (const name of files) expect(workflow(name), name).not.toMatch(/^\s+cache:/m);
+  });
+
   it("lets the writing job choose its own commit", () => {
     const propose = workflow("maintenance.yml").split("\n  propose:\n")[1]!;
     expect(propose).not.toMatch(/ref: \$\{\{ needs\./);

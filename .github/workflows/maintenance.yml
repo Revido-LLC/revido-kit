@@ -39,7 +39,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          # No cache: a scheduled run shares it with `main`, and this job runs code from another commit.
+          package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - name: Apply pending changesets
         if: env.KIND == 'release'

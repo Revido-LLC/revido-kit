@@ -6,7 +6,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageContent } from "@revido/kit";`
-- Live docs: /design/components/page-content
+- Live docs: https://kit.revido.co/components/page-content
 
 The scrolling, padded area under the `PageBar` that holds every route's
 `<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add
@@ -31,7 +31,7 @@ their own outer padding or scroll container.
 | `children` (required) | `ReactNode` |  | Content rendered inside the page content; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
@@ -73,10 +73,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 
@@ -110,4 +110,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-content/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-content/page-with-key-figures` — Put the numbers people check first between the header and the content.

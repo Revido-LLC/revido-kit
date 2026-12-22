@@ -21,7 +21,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/date-picker",
+    "docs": "https://kit.revido.co/components/date-picker",
     "import": "import { DatePicker } from \"@revido/kit\";"
   }
 }

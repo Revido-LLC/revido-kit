@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { AnnouncementBadge } from "@revido/kit";`
-- Live docs: /design/components/announcement-badge
+- Live docs: https://kit.revido.co/components/announcement-badge
 
 Compound pill pairing a short lead badge (`"New"`, `"v0.25"`) with an announcement
 message and an optional sanitized link. Use Badge for single tags and Notice for
@@ -79,15 +79,15 @@ Usage fragment · Supply the application values shown below.
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--badge-primary` — Opaque primary soft badge surface, including notification counts. (color-mix(in srgb, oklch(0.548 0.205 269.41) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.548 0.205 269.41) 20%, oklch(0.165 0.005 75)))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 
-- [Badge](/design/components/badge.md)
-- [Notice](/design/components/notice.md)
-- [Icon](/design/components/icon.md)
-- [Link](/design/components/link.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Notice](https://kit.revido.co/components/notice.md)
+- [Icon](https://kit.revido.co/components/icon.md)
+- [Link](https://kit.revido.co/components/link.md)
 
 ## Agent readiness
 

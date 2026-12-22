@@ -165,7 +165,7 @@ export function Disclosure({
                   // The chevron and count sit on the title's first line; padding centres that line in the control height.
                   "flex max-w-full cursor-pointer items-start gap-(--size-step-2) rounded-control py-[calc((var(--size-control-compact)-1lh)/2)] font-medium text-foreground-secondary outline-none",
                   compact ? "text-xs" : "text-body",
-                  "transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none",
+                  "transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
                 )}
               >
                 <span className="flex h-lh shrink-0 items-center"><ChevronDown aria-hidden data-slot="disclosure-chevron" className={cn("transition-transform duration-(--duration-base) ease-standard motion-reduce:transition-none", expanded ? "rotate-0" : "-rotate-90", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>

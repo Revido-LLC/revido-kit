@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@revido/kit";`
-- Live docs: /design/components/card
+- Live docs: https://kit.revido.co/components/card
 
 A surface that groups related content: 8px radius, card background, 1px
 border, soft shadow in light mode. `variant="interactive"` adds a hover
@@ -156,14 +156,22 @@ Usage fragment · Supply the application values shown below.
 </Card>
 ```
 
-### Literal anatomy
+### Project summary
 
-Static component anatomy; bind events in the consuming app.
+Put one action in the header when the whole card stands for a single record.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>
+<Card>
+  <CardHeader>
+    <CardTitle>Client portal</CardTitle>
+    <CardAction>
+      <Button variant="ghost" size="sm">Edit</Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent>The design is approved and the build starts on Monday.</CardContent>
+</Card>
 ```
 
 ### Stored brand preview
@@ -192,8 +200,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 
@@ -301,7 +309,7 @@ Usage fragment · Supply the application values shown below.
 - `card/interactive` — Hover strengthens the border; put the link or button inside.
 - `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
 - `card/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
-- `card/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props

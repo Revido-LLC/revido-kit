@@ -6,7 +6,7 @@ up/down chevron, one full-width press target that opens the account menu above i
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarAccount } from "@revido/kit";`
-- Live docs: /design/components/sidebar-account
+- Live docs: https://kit.revido.co/components/sidebar-account
 
 The account row at the foot of a sidebar: avatar, name (and an optional second line) and an
 up/down chevron, one full-width press target that opens the account menu above it. In the
@@ -42,7 +42,7 @@ mobile sheet on press, and that would close the menu it opens.
 | `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |
 | `isPending` | `boolean` | `false` | Something the menu started is on its way (sign-out): the row shows a spinner and is busy. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -76,9 +76,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

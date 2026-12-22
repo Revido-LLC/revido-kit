@@ -45,7 +45,7 @@ const stickyCellClassName =
 const stickyCellHoverClassName = "group-hover/row:before:bg-background-hover";
 const stickyShadowClassName =
 // position-exception: sticky cell state and scroll fade overlay table cells
-"after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-(--size-step-2) after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
+"after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-(--size-step-2) after:bg-linear-to-r rtl:after:bg-linear-to-l after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -201,8 +201,16 @@ export interface DataTableProps<TData extends { id: string }> {
   className?: string;
 }
 
-function selectionToRowState(selection: Selection, dataIds: string[], keyFor: (id: string) => string): RowSelectionState {
-  if (selection === "all") return Object.fromEntries(dataIds.map((id) => [id, true]));
+/**
+ * React Aria reports select-all as "all" and clear-all as an empty set. Both apply to the rows someone can see and
+ * select: disabled rows, other client pages and records held from other server pages keep the state they had.
+ */
+function selectionToRowState(selection: Selection, current: RowSelectionState, selectableIds: string[], keyFor: (id: string) => string): RowSelectionState {
+  if (selection === "all" || selection.size === 0) {
+    const onPage = new Set(selectableIds);
+    const kept = Object.keys(current).filter((id) => current[id] && !onPage.has(id));
+    return Object.fromEntries([...kept, ...(selection === "all" ? selectableIds : [])].map((id) => [id, true]));
+  }
   const prefix = keyFor("");
   // Controlled selection may retain records outside the current server page.
   return Object.fromEntries([...selection].flatMap((key) => String(key).startsWith(prefix) ? [[String(key).slice(prefix.length), true]] : []));
@@ -417,7 +425,7 @@ export function DataTable<TData extends { id: string }>({
       <div
         data-slot="data-table-scroll"
         style={maxHeight ? { maxHeight } : undefined}
-        onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
+        onScroll={(event) => setScrolled(event.currentTarget.scrollLeft !== 0)}
         className={cn("isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
       >
         <Table
@@ -435,7 +443,8 @@ export function DataTable<TData extends { id: string }>({
               ? (selection) => {
                   const next = selectionToRowState(
                     selection,
-                    data.map((row) => row.id),
+                    rowSelection,
+                    rows.flatMap((row) => isRowDisabled?.(row.original) ? [] : [row.id]),
                     rowKey,
                   );
                   changeSelection(next);
@@ -494,7 +503,7 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className={cn("group/sort inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none", end && "flex-row-reverse")}
+                      className={cn("group/sort inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
                       <table.FlexRender header={header} />
@@ -513,7 +522,7 @@ export function DataTable<TData extends { id: string }>({
               );
             })}
           </TableHeader>
-          <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
+          <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? t("No rows")}</div>}>
             {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={rowHeight} textValue={t("Loading")} isDisabled>
               {selectable ? <Cell key="select" style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {

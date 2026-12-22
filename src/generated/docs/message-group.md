@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { MessageGroup } from "@revido/kit";`
-- Live docs: /design/components/message-group
+- Live docs: https://kit.revido.co/components/message-group
 
 One assistant answer group with a whole-turn Copy action and model label.
 Use it around consecutive Rev messages from one model; start a new group
@@ -41,7 +41,7 @@ after a user turn or model notice. Do not wrap a user message in it.
 | `timeZone` | `string` |  | IANA time zone for the displayed time. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Message](/design/components/message.md) for the complete composition.
+See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
 
@@ -72,12 +72,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Conversation](/design/components/conversation.md)
-- [AttachmentCard](/design/components/attachment-card.md)
-- [Prose](/design/components/prose.md)
-- [TypingIndicator](/design/components/typing-indicator.md)
-- [WorkSteps](/design/components/work-steps.md)
-- [Avatar](/design/components/avatar.md)
+- [Conversation](https://kit.revido.co/components/conversation.md)
+- [AttachmentCard](https://kit.revido.co/components/attachment-card.md)
+- [Prose](https://kit.revido.co/components/prose.md)
+- [TypingIndicator](https://kit.revido.co/components/typing-indicator.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
 
 ## Agent readiness
 

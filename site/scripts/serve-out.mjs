@@ -26,6 +26,8 @@ createServer((request, response) => {
     response.end('Not found');
     return;
   }
-  response.writeHead(200, {'content-type': types[extname(file)] ?? 'application/octet-stream'});
+  // Hashed build assets never change, so the browser may keep them (and their compiled code) while a test scans many pages.
+  const cache = file.startsWith(join(root, '_next', 'static')) ? {'cache-control': 'public, max-age=31536000, immutable'} : {};
+  response.writeHead(200, {'content-type': types[extname(file)] ?? 'application/octet-stream', ...cache});
   response.end(readFileSync(file));
 }).listen(port, () => console.log(`Serving ${root} on http://localhost:${port}`));

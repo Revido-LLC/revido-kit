@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Button } from "../button/button";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import { Select, SelectItem, SelectSection, type SelectItems } from "./select";
 
 afterEach(cleanup);
@@ -182,5 +184,54 @@ describe("Select shape", () => {
     rerender(<Select aria-label="Status" items={STATUSES} shape="pill" />);
     expect(container.querySelector("[data-slot=select-trigger]")).toHaveClass("rounded-pill");
     expect(container.querySelector("[data-slot=select-trigger]")).not.toHaveClass("rounded-control");
+  });
+});
+
+/** A real mouse press on `target`, as React Aria sees it: pointer down, up, click. */
+function pressOn(target: Element) {
+  const init = { pointerId: 1, pointerType: "mouse", button: 0, buttons: 1, width: 1, height: 1, clientX: 1, clientY: 1 };
+  fireEvent.pointerDown(target, init);
+  fireEvent.pointerUp(target, { ...init, buttons: 0 });
+  fireEvent.click(target, { ...init, buttons: 0, detail: 1 });
+}
+
+const LAYOUTS: SelectItems = [
+  { id: "board", label: "Board" },
+  { id: "list", label: "List" },
+];
+
+describe("Select outside press", () => {
+  it("closes the open list on a press outside it", async () => {
+    render(<Select label="Layout" items={LAYOUTS} />);
+    open("Layout");
+    pressOn(document.body);
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+  });
+
+  it("closes inside a Popover and leaves the Popover for the next outside press", async () => {
+    render(
+      <PopoverTrigger>
+        <Button>Display</Button>
+        <Popover aria-label="Display options">
+          <Select label="Layout" items={LAYOUTS} />
+        </Popover>
+      </PopoverTrigger>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Display" }));
+    open("Layout");
+
+    pressOn(document.body);
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(screen.getByRole("dialog", { name: "Display options" })).toBeInTheDocument();
+
+    pressOn(document.body);
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Display options" })).toBeNull());
+  });
+
+  it("leaves its own trigger to toggle the list", async () => {
+    render(<Select label="Layout" items={LAYOUTS} />);
+    open("Layout");
+    pressOn(screen.getByRole("button", { name: /Layout/ }));
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 });

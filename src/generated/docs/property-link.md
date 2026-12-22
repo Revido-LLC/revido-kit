@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { PropertyLink } from "@revido/kit";`
-- Live docs: /design/components/property-link
+- Live docs: https://kit.revido.co/components/property-link
 
 Ghost link/reference value with a compact TextField popover. Use inside
 PropertyField for preview URLs, branches and evidence links; use Link for
@@ -82,13 +82,13 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [PropertyField](/design/components/property-field.md)
-- [TextField](/design/components/text-field.md)
-- [Link](/design/components/link.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Link](https://kit.revido.co/components/link.md)
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -175,7 +175,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `property-link/url-value` — Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails. (documented: Prop value is not a literal or binding.)
+- `property-link/empty-and-disabled` — Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.
 
 ## Unsupported props
 

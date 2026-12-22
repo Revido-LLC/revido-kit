@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Navigation
 - Import: `import { SortMenu } from "@revido/kit";`
-- Live docs: /design/components/sort-menu
+- Live docs: https://kit.revido.co/components/sort-menu
 
 Order a list: pick a field and a direction. The button stays a quiet
 **Sort** while the default order applies; once changed it turns cobalt and
@@ -67,14 +67,22 @@ Usage fragment · Supply the application values shown below.
 </Toolbar>
 ```
 
-### Literal anatomy
+### Sort clients
 
-One controlled sort menu; the trigger and the applied order follow each choice.
+List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SortMenu options={[{ id: "name", label: "Name" }]} value={{ field: "name", direction: "asc" }} defaultValue={{ field: "name", direction: "asc" }} />
+<SortMenu
+  options={[
+    { id: "name", label: "Name" },
+    { id: "revenue", label: "Revenue" },
+  ]}
+  value={{ field: "name", direction: "asc" }}
+  defaultValue={{ field: "name", direction: "asc" }}
+  onChange={setSort}
+/>
 ```
 
 ## Tokens
@@ -84,9 +92,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [FilterBar](/design/components/filter-bar.md)
-- [DisplayOptions](/design/components/display-options.md)
-- [Toolbar](/design/components/toolbar.md)
+- [FilterBar](https://kit.revido.co/components/filter-bar.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
 
 ## Agent readiness
 
@@ -457,7 +465,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sort-menu/literal-anatomy` — One controlled sort menu; the trigger and the applied order follow each choice.
+- `sort-menu/sort-clients` — List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.
 
 ## Unsupported props
 

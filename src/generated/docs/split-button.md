@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Actions
 - Import: `import { SplitButton } from "@revido/kit";`
-- Live docs: /design/components/split-button
+- Live docs: https://kit.revido.co/components/split-button
 
 A reusable primary-action-plus-options control: copy, save, export, create
 or merge. Both parts share Button's pill, variant and size; the chevron
@@ -141,34 +141,37 @@ Usage fragment · Supply the application values shown below.
 </SplitButton>
 ```
 
-### Literal anatomy
+### Main action as a link
 
-Static component anatomy; bind events in the consuming app.
+Pass href when the main action opens a page, and keep the other ways to start in the menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SplitButton label="Save" href="/drafts"><MenuItem id="view">View drafts</MenuItem></SplitButton>
+<SplitButton label="New invoice" href="/invoices/new">
+  <MenuItem id="duplicate">Duplicate the last invoice</MenuItem>
+  <MenuItem id="import">Import from a file</MenuItem>
+</SplitButton>
 ```
 
 ## Tokens
 
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41) / dark oklch(0.68 0.168 269.41))
+- `--primary-hover` — Hovered primary fill. Derived from the brand so the label keeps AA contrast. (oklch(0.488 0.205 269.41))
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Menu](/design/components/menu.md)
-- [Toaster](/design/components/toaster.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 
@@ -306,7 +309,7 @@ Usage fragment · Supply the application values shown below.
 
 - `split-button/feedback-and-disabled-states#save-2` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
 - `split-button/feedback-and-disabled-states#save-3` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
-- `split-button/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `split-button/main-action-as-a-link` — Pass href when the main action opens a page, and keep the other ways to start in the menu.
 
 ## Unsupported props
 

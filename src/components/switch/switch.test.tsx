@@ -69,7 +69,7 @@ describe("Switch", () => {
     fireEvent.keyDown(document.body, { key: "Tab" });
     act(() => toggle.focus());
     expect(toggle).toHaveFocus();
-    expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("ring-3", "ring-ring/35");
+    expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("ring-2", "ring-ring");
   });
 
   it("keeps a disabled label from changing the checked state", () => {

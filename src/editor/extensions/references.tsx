@@ -218,6 +218,7 @@ export function createReferenceSuggestions(options: { bridge: SuggestionBridge; 
                 options.bridge.publish(null);
                 return;
               }
+              // copy-exception: runs outside React, so apps translate it with the menu's errorLabel
               const errorText = menu?.errorLabel ?? (match.trigger === "$" ? "Couldn't load agents. Try again." : match.trigger === "/" ? "Couldn't load skills. Try again." : "Couldn't search. Try again.");
               const extra = error ? { id: "__retry", label: errorText } : !loading && !items.length && menu?.emptyAction && !match.query && !manualFilter ? { id: "__empty", label: menu.emptyAction.label } : null;
               const visibleItems = extra ? [...items, extra] : items;

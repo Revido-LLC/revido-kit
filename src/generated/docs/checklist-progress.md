@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { ChecklistProgress } from "@revido/kit";`
-- Live docs: /design/components/checklist-progress
+- Live docs: https://kit.revido.co/components/checklist-progress
 
 Slim segmented progress for an existing header; use with getChecklistSummary(items).
 
@@ -29,7 +29,7 @@ Slim segmented progress for an existing header; use with getChecklistSummary(ite
 | `done` (required) | `number` |  | Number of required items already complete; use it to show progress toward readiness. |
 | `total` (required) | `number` |  | Total required items; use it with done to show the completion ratio. |
 
-See [Callout](/design/components/callout.md) for the complete composition.
+See [Callout](https://kit.revido.co/components/callout.md) for the complete composition.
 
 ## Examples
 
@@ -57,10 +57,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [RecordDrawer](/design/components/record-drawer.md)
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Toaster](/design/components/toaster.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 
@@ -93,4 +93,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checklist-progress/literal-progress` — Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+- `checklist-progress/launch-readiness-count` — Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.

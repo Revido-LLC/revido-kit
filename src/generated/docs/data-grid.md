@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { DataGrid } from "@revido/kit";`
-- Live docs: /design/components/data-grid
+- Live docs: https://kit.revido.co/components/data-grid
 
 Spreadsheet editing for record collections, with typed field editors, optimistic
 persistence and fixed-height row windowing. Use for Airtable-style bulk data work;
@@ -113,16 +113,16 @@ Usage fragment · Supply the application values shown below.
 - `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 
 ## Related
 
-- [DataTable](/design/components/data-table.md)
-- [MultiComboBox](/design/components/multi-combo-box.md)
-- [NumberField](/design/components/number-field.md)
-- [DatePicker](/design/components/date-picker.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [MultiComboBox](https://kit.revido.co/components/multi-combo-box.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
+- [DatePicker](https://kit.revido.co/components/date-picker.md)
 
 ## Agent readiness
 

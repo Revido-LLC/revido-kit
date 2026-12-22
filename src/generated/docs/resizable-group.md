@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido/kit";`
-- Live docs: /design/components/resizable-group
+- Live docs: https://kit.revido.co/components/resizable-group
 
 Splits an area into panels the user can resize by dragging or with arrow
 keys on the handle: list + peek, sidebar + content, editor + preview.
@@ -57,14 +57,30 @@ Usage fragment · Supply the application values shown below.
 </ResizableGroup>
 ```
 
-### Literal anatomy
+### Projects beside details
 
-Static component anatomy; bind events in the consuming app.
+Let people choose how much room the list and the open record each get.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>
+<ResizableGroup>
+  <ResizablePanel>
+    <ListView aria-label="Projects">
+      <ListRow id="portal" title="Client portal" />
+      <ListRow id="rebrand" title="Fernwood rebrand" />
+    </ListView>
+  </ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel>
+    <Card>
+      <CardHeader>
+        <CardTitle>Client portal</CardTitle>
+      </CardHeader>
+      <CardContent>Launches in November.</CardContent>
+    </Card>
+  </ResizablePanel>
+</ResizableGroup>
 ```
 
 ## Tokens
@@ -72,11 +88,11 @@ Usage fragment · Supply the application values shown below.
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [Sheet](/design/components/sheet.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
 
 ## Agent readiness
 
@@ -113,7 +129,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `resizable-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `resizable-group/projects-beside-details` — Let people choose how much room the list and the open record each get.
 
 ## Unsupported props
 

@@ -1,3 +1,4 @@
+import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
@@ -27,7 +28,10 @@ const circumference = 2 * Math.PI * 7;
  * Small context usage ring for a conversation toolbar. Use alongside the
  * model picker; larger progress summaries should use Meter.
  */
-export function ContextMeter({ value, label, showLabel = "always", accessibleLabel = "Context used", tooltipText, loading = false, estimatingLabel = "Estimating…", className, ref, ...props }: ContextMeterProps) {
+export function ContextMeter({ value, label, showLabel = "always", accessibleLabel: accessibleLabelOverride, tooltipText, loading = false, estimatingLabel: estimatingLabelOverride, className, ref, ...props }: ContextMeterProps) {
+  const t = useKitMessages();
+  const accessibleLabel = accessibleLabelOverride ?? t("Context used");
+  const estimatingLabel = estimatingLabelOverride ?? t("Estimating…");
   const amount = loading || value == null ? null : Math.max(0, Math.min(100, value));
   const tone = amount != null && amount >= 95 ? "danger" : amount != null && amount >= 80 ? "warning" : "primary";
   return <Tooltip content={loading ? estimatingLabel : tooltipText}>

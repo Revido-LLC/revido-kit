@@ -15,13 +15,13 @@
     {
       "path": "components/notice.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/notice\nimport { Notice } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Notice tone=\"warning\">Review discrepancy</Notice>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/notice\nimport { Notice } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Notice tone=\"warning\">Review discrepancy</Notice>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
-    "docs": "/design/components/notice",
+    "docs": "https://kit.revido.co/components/notice",
     "import": "import { Notice } from \"@revido/kit\";"
   }
 }

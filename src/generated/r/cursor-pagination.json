@@ -16,13 +16,13 @@
     {
       "path": "components/cursor-pagination.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/cursor-pagination\nimport { CursorPagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel=\"Previous gaps\" nextLabel=\"Next gaps\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/cursor-pagination\nimport { CursorPagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel=\"Previous gaps\" nextLabel=\"Next gaps\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/cursor-pagination",
+    "docs": "https://kit.revido.co/components/cursor-pagination",
     "import": "import { CursorPagination } from \"@revido/kit\";"
   }
 }

@@ -201,9 +201,9 @@ describe("previewPolicy", () => {
       description: "An example.",
       whenToUse: [],
       whenNotToUse: [],
-      previewPolicy: { fluid: true, actsOnMount: true },
+      previewPolicy: { actsOnMount: true },
     }, []);
-    expect(meta.previewPolicy).toEqual({ fluid: true, actsOnMount: true });
+    expect(meta.previewPolicy).toEqual({ actsOnMount: true });
   });
 
   it("carries each declared policy into its registry entry", () => {

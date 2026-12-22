@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { DialogBody } from "@revido/kit";`
-- Live docs: /design/components/dialog-body
+- Live docs: https://kit.revido.co/components/dialog-body
 
 Scrollable content area between header and footer.
 
@@ -29,7 +29,7 @@ Scrollable content area between header and footer.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Dialog](/design/components/dialog.md) for the complete composition.
+See [Dialog](https://kit.revido.co/components/dialog.md) for the complete composition.
 
 ## Examples
 
@@ -56,10 +56,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Sheet](/design/components/sheet.md)
-- [Popover](/design/components/popover.md)
-- [CommandDialog](/design/components/command-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md)
 
 ## Agent readiness
 
@@ -93,7 +93,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-body/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-body/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

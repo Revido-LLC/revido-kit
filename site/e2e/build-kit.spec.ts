@@ -11,7 +11,7 @@ test('composer uses a labelled field, keeps its draft, and explains unavailable 
   const prompt=page.getByRole('textbox',{name:'What page do you want to build?'});
   await prompt.fill('A client directory');
   await expect(page.getByRole('button',{name:'Send'})).toBeDisabled();
-  await expect(page.getByText('Page generation is being connected.')).toBeVisible();
+  await expect(page.getByText('Connecting to the builder…')).toBeVisible();
   await page.reload();
   await expect(prompt).toHaveValue('A client directory');
 });

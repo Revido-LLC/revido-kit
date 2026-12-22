@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { ResponsivePanel } from "@revido/kit";`
-- Live docs: /design/components/responsive-panel
+- Live docs: https://kit.revido.co/components/responsive-panel
 
 Responsive presentation and focus containment, without owning data or save policy.
 
@@ -53,8 +53,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Sheet](/design/components/sheet.md)
-- [ChatComposerShell](/design/components/chat-composer-shell.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [ChatComposerShell](https://kit.revido.co/components/chat-composer-shell.md)
 
 ## Agent readiness
 

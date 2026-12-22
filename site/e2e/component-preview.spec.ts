@@ -1,4 +1,8 @@
-import {test,expect} from '@playwright/test';
+import {existsSync} from 'node:fs';
+import {test,expect,type Page} from '@playwright/test';
+import registry from '@revido/kit/registry.json' with {type:'json'};
+import {scanStages} from './scan-stages';
+
 test('shows the real component preview and fails closed for unknown pages',async({page})=>{
  await page.goto('/components/badge');
  // A freshly compiled page can take a while under a busy dev server (the whole suite runs in parallel), so allow headroom.
@@ -6,4 +10,107 @@ test('shows the real component preview and fails closed for unknown pages',async
  await expect(page.locator('.doc-preview [data-slot="badge"]').first()).toBeVisible({timeout:30000});
  const missing=await page.goto('/components/does-not-exist');
  expect(missing?.status()).toBe(404);
+});
+
+/** Whether the page scrolls sideways, and by how much. */
+const overflow=(page:Page)=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+
+// Every component page, on the production export. Each shard keeps a few tabs open and moves between pages through the
+// site's own router, so the app starts once per tab instead of once per page.
+test.describe('every component page, as shipped',()=>{
+ test.use({baseURL:'http://localhost:3188',viewport:{width:1280,height:900}});
+ test.describe.configure({mode:'parallel'});
+ const SHARDS=4;
+ const TABS=2;
+ for(let shard=0;shard<SHARDS;shard++){
+  test(`previews keep their room and nothing scrolls sideways (${shard+1}/${SHARDS})`,async({context})=>{
+   test.skip(!existsSync(new URL('../out/components/button.html',import.meta.url)),'needs the production export: run pnpm build first');
+   test.setTimeout(240000);
+   await context.route('**/api/**',route=>route.abort());
+   const queue=registry.components.map(item=>item.slug).filter((_,index)=>index%SHARDS===shard);
+   const expected=queue.length;
+   const problems:string[]=[];
+   let scanned=0;
+   await Promise.all(Array.from({length:TABS},async()=>{
+    const tab=await context.newPage();
+    await tab.goto('/docs');
+    await tab.waitForFunction(()=>Boolean((window as unknown as {next?:{router?:unknown}}).next?.router),undefined,{polling:50});
+    for(let slug=queue.shift();slug;slug=queue.shift()){
+     await tab.setViewportSize({width:1280,height:900});
+     await tab.evaluate(path=>(window as unknown as {next:{router:{push(path:string):void}}}).next.router.push(path),`/components/${slug}`);
+     await tab.waitForFunction(path=>location.pathname===path
+      &&document.querySelector('[data-component-header]')
+      &&!document.querySelector('[data-example-loading]')
+      &&!document.querySelector('.preview-stage')?.textContent?.startsWith('Loading preview'),`/components/${slug}`,{polling:50,timeout:20000});
+     for(const width of [1280,375]){
+      await tab.setViewportSize({width,height:900});
+      for(const problem of await tab.evaluate(scanStages))problems.push(`${slug} at ${width}px: ${problem}`);
+      const extra=await overflow(tab);
+      if(extra>0)problems.push(`${slug} at ${width}px: the page scrolls sideways by ${extra}px`);
+     }
+     scanned++;
+    }
+    await tab.close();
+   }));
+   expect(scanned).toBe(expected);
+   expect(problems.sort()).toEqual([]);
+  });
+ }
+
+ test('the scan notices a component that lost its room',async({page})=>{
+  await page.goto('/components/callout');
+  await expect(page.locator('.example-canvas [data-slot="callout"]').first()).toBeVisible();
+  expect(await page.evaluate(scanStages)).toEqual([]);
+  // The old stage: a centred flex row, where a component that measures its container shrinks to one letter per line.
+  await page.addStyleTag({content:'.preview-stage.preview-stage{inline-size:fit-content!important;min-inline-size:0!important}'});
+  expect(await page.evaluate(scanStages)).not.toEqual([]);
+ });
+
+ test('small components stay centred at their own size',async({page})=>{
+  for(const [slug,slot] of [['button','button'],['badge','badge'],['avatar','avatar']] as const){
+   await page.goto(`/components/${slug}`);
+   const box=page.locator('.preview-content');
+   const first=box.locator(`[data-slot="${slot}"]`).first();
+   await expect(first).toBeVisible();
+   const measured=await box.evaluate((element,name)=>{
+    const outer=element.getBoundingClientRect();
+    const items=[...element.querySelectorAll(`[data-slot="${name}"]`)].map(item=>item.getBoundingClientRect());
+    const start=Math.min(...items.map(item=>item.left));const end=Math.max(...items.map(item=>item.right));
+    return {offset:Math.abs((start+end)/2-(outer.left+outer.right)/2),widest:Math.max(...items.map(item=>item.width))};
+   },slot);
+   expect(measured.offset,`${slug} is centred`).toBeLessThan(24);
+   expect(measured.widest,`${slug} keeps its own width`).toBeLessThan(240);
+  }
+ });
+
+ test('no other page scrolls sideways on a phone',async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  for(const path of ['/','/docs','/components','/examples','/examples/invoice-review','/examples/event-explorer','/examples/monitor-settings','/build','/share']){
+   await page.goto(path);
+   await expect(page.locator('#main-content')).toBeVisible();
+   expect(await overflow(page),path).toBeLessThanOrEqual(0);
+  }
+ });
+
+ test('long code samples stay in their panel and scroll with the keyboard',async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/components/callout');
+  const panel=page.locator('.example-code').first();
+  const code=panel.locator('pre');
+  await expect(code).toHaveAttribute('tabindex','0');
+  const [box,inner]=[(await panel.boundingBox())!,(await code.boundingBox())!];
+  expect(inner.x+inner.width).toBeLessThanOrEqual(box.x+box.width+1);
+  await code.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(()=>code.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);
+ });
+
+ test('registry text shows inline code, not backticks',async({page})=>{
+  for(const slug of ['command','avatar','number-field']){
+   await page.goto(`/components/${slug}`);
+   await expect(page.locator('#main-content li code, .example-block-head code').first()).toBeAttached();
+   const raw=await page.locator('.component-header p, .example-block-head p, #main-content li').evaluateAll(nodes=>nodes.map(node=>node.textContent??'').filter(text=>text.includes('`')));
+   expect(raw,slug).toEqual([]);
+  }
+ });
 });

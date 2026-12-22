@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { Disclosure } from "@revido/kit";`
-- Live docs: /design/components/disclosure
+- Live docs: https://kit.revido.co/components/disclosure
 
 A collapsible record section with a count and independent header actions.
 Content stays mounted and hidden when collapsed. Use compact density for
@@ -62,14 +62,16 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 
 ## Examples
 
-### Literal content
+### Questions for the client
 
-A portable section with a literal count; bind creation actions in the consuming app.
+Add a count so people know how much is inside before they open the section.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>
+<Disclosure title="Questions for the client" count={2}>
+  Which logo goes on the invoice, and who approves the final copy?
+</Disclosure>
 ```
 
 ### List with count and add
@@ -155,16 +157,16 @@ Usage fragment · Supply the application values shown below.
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 - `--size-step-2` — Kit inner-part size scale step 2 (8px). Parent layouts own component dimensions. (0.5rem)
 
 ## Related
 
-- [Badge](/design/components/badge.md)
-- [PropertyGrid](/design/components/property-grid.md)
-- [RecordSection](/design/components/record-section.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md)
+- [RecordSection](https://kit.revido.co/components/record-section.md)
 
 ## Agent readiness
 
@@ -317,7 +319,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `disclosure/literal-content` — A portable section with a literal count; bind creation actions in the consuming app.
+- `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
 
 ## Unsupported props
 

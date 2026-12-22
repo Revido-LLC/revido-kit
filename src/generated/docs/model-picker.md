@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { ModelPicker } from "@revido/kit";`
-- Live docs: /design/components/model-picker
+- Live docs: https://kit.revido.co/components/model-picker
 
 Compact model choice for a conversation toolbar. Use when an application
 offers several models; a fixed model needs only a text label.
@@ -136,9 +136,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Popover](/design/components/popover.md)
-- [SearchField](/design/components/search-field.md)
-- [Button](/design/components/button.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [SearchField](https://kit.revido.co/components/search-field.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

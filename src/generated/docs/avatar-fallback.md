@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { AvatarFallback } from "@revido/kit";`
-- Live docs: /design/components/avatar-fallback
+- Live docs: https://kit.revido.co/components/avatar-fallback
 
 Initials (or an icon) shown while the image loads, or when there is none.
 
@@ -29,7 +29,7 @@ Initials (or an icon) shown while the image loads, or when there is none.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Avatar](/design/components/avatar.md) for the complete composition.
+See [Avatar](https://kit.revido.co/components/avatar.md) for the complete composition.
 
 ## Examples
 
@@ -55,7 +55,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 
@@ -93,7 +93,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-fallback/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar-fallback/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 

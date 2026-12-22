@@ -51,7 +51,7 @@ describe("Link", () => {
     render(<Link href="/" underline={false}>Home</Link>);
     const link = screen.getByRole("link", { name: "Home" });
     expect(link.className).not.toContain("linear-gradient");
-    expect(link).toHaveClass("focus-visible:ring-3", "pressed:opacity-70");
+    expect(link).toHaveClass("focus-visible:ring-2", "pressed:opacity-70");
     expect(link).not.toHaveAttribute("underline");
   });
 

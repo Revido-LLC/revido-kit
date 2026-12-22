@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { DatePicker, DateRangePicker } from "@revido/kit";`
-- Live docs: /design/components/date-picker
+- Live docs: https://kit.revido.co/components/date-picker
 
 A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
 optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
@@ -148,14 +148,14 @@ Usage fragment · Supply the application values shown below.
 <DatePicker label="Deadline" minValue={start} errorMessage="Pick a date after the start." />
 ```
 
-### Static anatomy
+### Report period
 
-A literal starting point; bind selection and validation in the consuming app.
+Say what the range affects in the description, so people know what will change.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DateRangePicker label="Dates" />
+<DateRangePicker label="Report period" description="Applies to every chart on this page." />
 ```
 
 ### Ghost rail values
@@ -181,8 +181,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Calendar](/design/components/calendar.md)
-- [RangeCalendar](/design/components/range-calendar.md)
+- [Calendar](https://kit.revido.co/components/calendar.md)
+- [RangeCalendar](https://kit.revido.co/components/range-calendar.md)
 
 ## Agent readiness
 

@@ -238,8 +238,9 @@ describe("Editor text style", () => {
 });
 
 describe("Editor text style toolbar", () => {
-  // The text style controls load on demand; wait for them before using the toolbar.
-  const controls = () => screen.findByRole("button", { name: "Text color" });
+  // The text style controls load on demand; load them up front so a slow import cannot outlast findByRole.
+  beforeAll(() => import("../text-style-controls").then(() => undefined));
+  const controls = () => screen.findByRole("button", { name: "Text color" }, { timeout: 5_000 });
   // A Select trigger is named by its value and then its label; colour pickers by their label.
   const label = (name: string) => new RegExp(`(^|\\s)${name}$`);
   it("offers font, size, text colour and highlight only when the profile allows text style", async () => {

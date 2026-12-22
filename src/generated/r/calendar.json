@@ -15,13 +15,13 @@
     {
       "path": "components/calendar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/calendar\nimport { Calendar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Calendar aria-label=\"Due date\" value={date} onChange={setDate} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/calendar\nimport { Calendar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Calendar aria-label=\"Due date\" value={date} onChange={setDate} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/calendar",
+    "docs": "https://kit.revido.co/components/calendar",
     "import": "import { Calendar } from \"@revido/kit\";"
   }
 }

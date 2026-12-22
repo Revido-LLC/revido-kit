@@ -6,7 +6,7 @@
 - **AccordionContent — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
 - **AccordionItem — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
 - **AccordionTrigger — documented:** No valid candidate tree: Element props require an app binding or do not satisfy the exported props schema.; Example requires local variables, functions or state.
-- **AddressFields — documented:** No valid candidate tree: Prop onChange is not settable; use component events/actions.; Example requires local variables, functions or state.; Prop value is not a literal or binding.; Prop messages is not a literal or binding.
+- **AddressFields — composable:** No declared agent action or target adapter.
 - **AlertDialog — composable:** No declared agent action or target adapter.
 - **Amount — composable:** No declared agent action or target adapter.
 - **AnnouncementBadge — composable:** No declared agent action or target adapter.
@@ -51,10 +51,10 @@
 - **Checklist — composable:** No declared agent action or target adapter.
 - **ChecklistProgress — composable:** No declared agent action or target adapter.
 - **CitationMarker — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.
-- **CollapsibleCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element p is outside the Kit catalog.; Prop isExpanded is not a literal or binding.
+- **CollapsibleCard — composable:** No declared agent action or target adapter.
 - **ColorPicker — composable:** No declared agent action or target adapter.
 - **ComboBox — composable:** No declared agent action or target adapter.
-- **ComboChart — documented:** No valid candidate tree: Prop data is not a literal or binding.; Prop series is not a literal or binding.
+- **ComboChart — composable:** No declared agent action or target adapter.
 - **Command — composable:** No declared agent action or target adapter.
 - **CommandDialog — composable:** No declared agent action or target adapter.
 - **CommandEmpty — composable:** No declared agent action or target adapter.
@@ -190,7 +190,7 @@
 - **PropertyEditor — documented:** No valid candidate tree: Prop defaultMarkdown is not a literal or binding.
 - **PropertyField — composable:** No declared agent action or target adapter.
 - **PropertyGrid — composable:** No declared agent action or target adapter.
-- **PropertyLink — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop onChange is not settable; use component events/actions.
+- **PropertyLink — composable:** No declared agent action or target adapter.
 - **PropertyNumber — agent-actionable:** propertyNumber.set.
 - **PropertySelect — agent-actionable:** propertySelect.set.
 - **PropertyToggle — composable:** No declared agent action or target adapter.

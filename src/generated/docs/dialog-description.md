@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { DialogDescription } from "@revido/kit";`
-- Live docs: /design/components/dialog-description
+- Live docs: https://kit.revido.co/components/dialog-description
 
 Supporting text under the title; wired to the dialog's `aria-describedby`.
 
@@ -29,18 +29,30 @@ Supporting text under the title; wired to the dialog's `aria-describedby`.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Dialog](/design/components/dialog.md) for the complete composition.
+See [Dialog](https://kit.revido.co/components/dialog.md) for the complete composition.
 
 ## Examples
 
-### Literal anatomy
+### Invoice details
 
 Shows DialogDescription in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -54,10 +66,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Sheet](/design/components/sheet.md)
-- [Popover](/design/components/popover.md)
-- [CommandDialog](/design/components/command-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md)
 
 ## Agent readiness
 
@@ -91,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `dialog-description/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-description/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

@@ -15,13 +15,13 @@
     {
       "path": "components/command-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/command-trigger\nimport { CommandTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CommandTrigger label=\"Search and commands\" shortcut=\"⌘ K\" onPress={open} onSearchText={openWithText} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-trigger\nimport { CommandTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CommandTrigger label=\"Search and commands\" shortcut=\"⌘ K\" onPress={open} onSearchText={openWithText} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "beta",
-    "docs": "/design/components/command-trigger",
+    "docs": "https://kit.revido.co/components/command-trigger",
     "import": "import { CommandTrigger } from \"@revido/kit\";"
   }
 }

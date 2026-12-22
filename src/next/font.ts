@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 
 /**
  * Inter 4.1 for Next.js apps, self-hosted from the Kit (rsms/inter, SIL OFL
- * 1.1 — packages/kit/fonts/LICENSE.txt): preloaded, `display: swap`, with
+ * 1.1 — fonts/LICENSE.txt): preloaded, `display: swap`, with
  * size-adjusted fallback metrics so text doesn't jump when it loads. Sets
  * `--font-inter`, which the Kit's `--font-sans` reads.
  *

@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { AttachmentList } from "@revido/kit";`
-- Live docs: /design/components/attachment-list
+- Live docs: https://kit.revido.co/components/attachment-list
 
 A wrapping row of draft chips or sent file cards. Use chips beneath a composer and cards below message text.
 
@@ -39,7 +39,7 @@ A wrapping row of draft chips or sent file cards. Use chips beneath a composer a
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [AttachmentChip](/design/components/attachment-chip.md) for the complete composition.
+See [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) for the complete composition.
 
 ## Examples
 
@@ -63,11 +63,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AttachmentList](/design/components/attachment-list.md)
-- [EditorComposer](/design/components/editor-composer.md)
-- [Message](/design/components/message.md)
-- [Button](/design/components/button.md)
-- [Tooltip](/design/components/tooltip.md)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
+- [EditorComposer](https://kit.revido.co/components/editor-composer.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

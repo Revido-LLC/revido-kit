@@ -19,7 +19,7 @@ export const segmentStyles = {
     "hover:text-foreground hover:not-selected:bg-background-hover pressed:bg-background-active selected:bg-background-raised selected:text-foreground selected:shadow-card",
     // Once the sliding pill is measured it paints the raised surface; the frame/track carries `group/segments` + `data-pill`.
     "group-data-pill/segments:selected:bg-transparent group-data-pill/segments:selected:shadow-none",
-    "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+    "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
   ],
   sizes: {

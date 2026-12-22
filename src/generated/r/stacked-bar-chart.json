@@ -17,13 +17,13 @@
     {
       "path": "components/stacked-bar-chart.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stacked-bar-chart\nimport { StackedBarChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StackedBarChart\n      data={[{ label: \"Oct\", values: { profit: 15661, expenses: 2400 } }]}\n      series={[\n        { id: \"profit\", label: \"Profit\", tone: 1 },\n        { id: \"expenses\", label: \"Expenses\", tone: 4 },\n      ]}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/stacked-bar-chart\nimport { StackedBarChart } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StackedBarChart\n      data={[{ label: \"Oct\", values: { profit: 15661, expenses: 2400 } }]}\n      series={[\n        { id: \"profit\", label: \"Profit\", tone: 1 },\n        { id: \"expenses\", label: \"Expenses\", tone: 4 },\n      ]}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/stacked-bar-chart",
+    "docs": "https://kit.revido.co/components/stacked-bar-chart",
     "import": "import { StackedBarChart } from \"@revido/kit\";"
   }
 }

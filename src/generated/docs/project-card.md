@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ProjectCard } from "@revido/kit";`
-- Live docs: /design/components/project-card
+- Live docs: https://kit.revido.co/components/project-card
 
 Summarise a project in an overview or list. Supply explicit status rather than
 inferring health, and use a normal Card for content unrelated to a project.
@@ -66,9 +66,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
-- [StatCard](/design/components/stat-card.md)
-- [Badge](/design/components/badge.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 

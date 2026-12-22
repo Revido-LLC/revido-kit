@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger, ContextMenu, useContextMenu } from "@revido/kit";`
-- Live docs: /design/components/menu
+- Live docs: https://kit.revido.co/components/menu
 
 A list of actions or options in a popover: row actions, "more" buttons,
 display options. Items support a leading icon, a trailing shortcut,
@@ -128,40 +128,58 @@ const menu = useContextMenu();
 </ContextMenu>
 ```
 
-### Literal anatomy 1
+### Actions with a submenu
 
-Static component anatomy; bind events in the consuming app.
+Keep everyday actions at the top and move a set of choices into a submenu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>
+<MenuTrigger>
+  <Button variant="outline">Project actions</Button>
+  <Menu aria-label="Project actions">
+    <MenuSection title="Client portal">
+      <MenuItem id="rename">Rename</MenuItem>
+    </MenuSection>
+    <MenuSeparator />
+    <SubmenuTrigger>
+      <MenuItem id="status">Change status</MenuItem>
+      <Menu aria-label="Change status">
+        <MenuItem id="active">Active</MenuItem>
+        <MenuItem id="on-hold">On hold</MenuItem>
+      </Menu>
+    </SubmenuTrigger>
+  </Menu>
+</MenuTrigger>
 ```
 
-### Literal anatomy 2
+### Menu at a set position
 
-Static component anatomy; bind events in the consuming app.
+Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ContextMenu position={{ x: 0, y: 0 }}><MenuItem id="open">Open</MenuItem></ContextMenu>
+<ContextMenu position={{ x: 240, y: 160 }}>
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy">Copy link</MenuItem>
+</ContextMenu>
 ```
 
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `z-popover`
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Command](/design/components/command.md)
-- [Popover](/design/components/popover.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Command](https://kit.revido.co/components/command.md)
+- [Popover](https://kit.revido.co/components/popover.md)
 
 ## Agent readiness
 
@@ -310,7 +328,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `menu/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 
 ## Unsupported props
 

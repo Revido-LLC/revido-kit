@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { SheetClose } from "@revido/kit";`
-- Live docs: /design/components/sheet-close
+- Live docs: https://kit.revido.co/components/sheet-close
 
 Closes the sheet. Same as `DialogClose`.
 
@@ -42,7 +42,7 @@ Closes the sheet. Same as `DialogClose`.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Sheet](/design/components/sheet.md) for the complete composition.
+See [Sheet](https://kit.revido.co/components/sheet.md) for the complete composition.
 
 ## Examples
 
@@ -83,9 +83,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [DialogTrigger](/design/components/dialog-trigger.md)
-- [ResizableGroup](/design/components/resizable-group.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [DialogTrigger](https://kit.revido.co/components/dialog-trigger.md)
+- [ResizableGroup](https://kit.revido.co/components/resizable-group.md)
 
 ## Agent readiness
 

@@ -17,13 +17,13 @@
     {
       "path": "components/select-item.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/select-item\nimport { SelectItem, Select, SelectSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Assignee\">\n      <SelectSection title=\"Design\"><SelectItem id=\"rodrigo\" leading={personOption({ id: \"rodrigo\", name: \"Rodrigo\" }).leading}>Rodrigo</SelectItem></SelectSection>\n    </Select>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/select-item\nimport { SelectItem, Select, SelectSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Assignee\">\n      <SelectSection title=\"Design\"><SelectItem id=\"rodrigo\" leading={personOption({ id: \"rodrigo\", name: \"Rodrigo\" }).leading}>Rodrigo</SelectItem></SelectSection>\n    </Select>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/select-item",
+    "docs": "https://kit.revido.co/components/select-item",
     "import": "import { SelectItem } from \"@revido/kit\";"
   }
 }

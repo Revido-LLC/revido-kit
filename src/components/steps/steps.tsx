@@ -101,7 +101,7 @@ export function Steps({ ref, steps, currentStep, onStepPress, className, "aria-l
               {state === "done" && onStepPress ? (
                 <AriaButton
                   onPress={() => onStepPress(step.id)}
-                  className="flex min-w-0 cursor-pointer items-center gap-2 rounded-control outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35"
+                  className="flex min-w-0 cursor-pointer items-center gap-2 rounded-control outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {content}
                 </AriaButton>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
@@ -69,10 +70,11 @@ export function GroupedBarChart({
   ref,
   ...props
 }: GroupedBarChartProps) {
+  const t = useKitMessages();
   const { locale } = useLocale();
   const format =
     valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
-  const name = ariaLabel ?? title ?? "Grouped bar chart";
+  const name = ariaLabel ?? title ?? t("Grouped bar chart");
   const vertical = orientation === "vertical";
 
   const { maximum, axisMaximum, ticks } = chartAxis(
@@ -106,7 +108,7 @@ export function GroupedBarChart({
           data-slot="grouped-bar-chart-target"
           onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
           className={cn(
-            "relative block outline-none hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+            "relative block outline-none hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
             // Fixed bar width so the cluster stays tight and centered under the category label.
             vertical ? "h-full w-(--size-step-5) shrink-0 rounded-sm" : "h-control w-full rounded-sm",
           )}
@@ -210,7 +212,7 @@ export function GroupedBarChart({
           data-slot="grouped-bar-chart-empty"
           className="py-8 text-center text-body text-foreground-tertiary"
         >
-          No data to display
+          {t("No data to display")}
         </p>
       ) : vertical ? (
         <div className="flex gap-2 pt-5">
@@ -320,33 +322,36 @@ export function GroupedBarChart({
             }
           >
             {ticks.map((tick, index) => (
-              <span key={index}>{format(tick)}</span>
+              <span key={index} className={index % 2 ? "max-sm:hidden" : undefined}>{format(tick)}</span>
             ))}
           </div>
         </div>
       )}
-      <table aria-label={`${name} data`} className="sr-only">
-        <thead>
-          <tr>
-            <th scope="col">Category</th>
-            {series.map((item) => (
-              <th key={item.id} scope="col">
-                {item.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((category, index) => (
-            <tr key={`${category.label}-${index}`}>
-              <th scope="row">{category.label}</th>
+      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
+      <div className="sr-only">
+        <table aria-label={t("{name} data", { name })}>
+          <thead>
+            <tr>
+              <th scope="col">{t("Category")}</th>
               {series.map((item) => (
-                <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
+                <th key={item.id} scope="col">
+                  {item.label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((category, index) => (
+              <tr key={`${category.label}-${index}`}>
+                <th scope="row">{category.label}</th>
+                {series.map((item) => (
+                  <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

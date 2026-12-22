@@ -333,7 +333,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 const itemClass = (isActive: boolean | undefined) =>
   cn(
     "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-(--size-step-11)",
-    "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/35",
+    "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
       ? "bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent"
@@ -364,7 +364,6 @@ function ItemContent({
     <>
       {icon ? (
         <span
-          aria-label={badgeLabel}
           aria-hidden
           className={cn(
             "flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)",
@@ -388,6 +387,8 @@ function ItemContent({
           {badge}
         </span>
       ) : null}
+      {/* Its own text, not the badge's: the rail hides the badge but should still announce it. */}
+      {badgeLabel ? <span className="sr-only">{badgeLabel}</span> : null}
       {trailing ? <span data-slot="sidebar-item-trailing" aria-label={trailingLabel} className="shrink-0 group-data-rail/sidebar:hidden">{trailing}</span> : null}
     </>
   );
@@ -709,7 +710,7 @@ export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label
       aria-busy={isPending || undefined}
       className={cn(
         "flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-start outline-none",
-        "transition-colors duration-(--duration-fast) hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+        "transition-colors duration-(--duration-fast) hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
         "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
         className,
       )}

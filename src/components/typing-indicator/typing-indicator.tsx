@@ -1,3 +1,4 @@
+import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { MessageMark } from "../message/message";
@@ -18,7 +19,9 @@ export interface TypingIndicatorProps extends HTMLAttributes<HTMLDivElement> {
  * The quiet wait before an assistant's first words. Use while awaiting a reply;
  * use WorkSteps once the assistant reports what it is doing.
  */
-export function TypingIndicator({ label = "Assistant is responding", avatar, busy = false, variant = "default", className, ref, ...props }: TypingIndicatorProps) {
+export function TypingIndicator({ label: labelOverride, avatar, busy = false, variant = "default", className, ref, ...props }: TypingIndicatorProps) {
+  const t = useKitMessages();
+  const label = labelOverride ?? t("Assistant is responding");
   if (variant === "inline") {
     return (
       <div ref={ref} role="status" aria-live="polite" data-slot="typing-indicator" data-variant="inline" className={cn("flex items-center gap-2 text-body text-foreground-secondary", className)} {...props}>

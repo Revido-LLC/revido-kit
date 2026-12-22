@@ -23,7 +23,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/field-label",
+    "docs": "https://kit.revido.co/components/field-label",
     "import": "import { FieldLabel } from \"@revido/kit\";"
   }
 }

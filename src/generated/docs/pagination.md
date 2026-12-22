@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { Pagination, CursorPagination } from "@revido/kit";`
-- Live docs: /design/components/pagination
+- Live docs: https://kit.revido.co/components/pagination
 
 A shared footer for paginated tables and lists: range or selection at the
 left, compact page controls at the right. Hides when there is only one
@@ -116,9 +116,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DataTable](/design/components/data-table.md)
-- [Select](/design/components/select.md)
-- [Button](/design/components/button.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

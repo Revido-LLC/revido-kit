@@ -179,7 +179,7 @@ export function TagField({
           onBlur={() => {
             if (draft.trim()) commit(draft);
           }}
-          className="h-(--size-step-6) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-quaternary disabled:cursor-not-allowed"
+          className="h-(--size-step-6) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed"
         />
       </div>
       {error ? (

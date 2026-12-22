@@ -11,3 +11,12 @@ controls for “Email digests” and “Display name”.
 - `kitEslint` clean with `--max-warnings 0`; `tsc` clean
 - Light + dark render without console errors
 - One `h1` via the page frame (no raw `<h1>` in the page body)
+
+## Checks
+
+- requires `<Page\b`
+- requires `width="narrow"`
+- requires `<PageHeader\b`
+- requires `<Switch\b`
+- requires `<TextField\b`
+- forbids `<h1[\s>]`

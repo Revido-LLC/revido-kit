@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarFooter } from "@revido/kit";`
-- Live docs: /design/components/sidebar-footer
+- Live docs: https://kit.revido.co/components/sidebar-footer
 
 Pinned bottom area (settings, account).
 
@@ -30,7 +30,7 @@ Pinned bottom area (settings, account).
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -64,9 +64,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
+import { chartAxis, drawnValue } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
 
@@ -39,21 +40,14 @@ export function BarChart({
   const t = useKitMessages();
   const { locale } = useLocale();
   const format = valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
-  const name = ariaLabel ?? title ?? "Bar chart";
-  const maximum = Math.max(0, ...data.map(({ value }) => Number.isFinite(value) ? value : 0));
+  const name = ariaLabel ?? title ?? t("Bar chart");
+  const { axisMaximum, ticks, maximum } = chartAxis(data.map(({ value }) => drawnValue(value)));
   const maximumIndex = data.findIndex(({ value }) => value === maximum);
   const highlightedIndex = highlight === undefined ? maximumIndex : data.findIndex(({ label }) => label === highlight);
   const vertical = orientation === "vertical";
-  const roughStep = maximum > 0 ? maximum / 4 : 1;
-  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
-  const niceStep = ([1, 2, 2.5, 5, 10].find((step) => step >= roughStep / magnitude) ?? 10) * magnitude;
-  // Counts never imply fractional projects; measurements can retain decimals.
-  const interval = data.every(({ value }) => Number.isInteger(value)) ? Math.max(1, niceStep) : niceStep;
-  const axisMaximum = interval * 4;
-  const ticks = Array.from({ length: 5 }, (_, index) => interval * index);
 
   function bar({ label, value }: BarChartProps["data"][number], index: number) {
-    const percentage = `${(Math.max(0, Number.isFinite(value) ? value : 0) / axisMaximum) * 100}%`;
+    const percentage = `${(drawnValue(value) / axisMaximum) * 100}%`;
     const emphasized = index === highlightedIndex;
     const directLabel = emphasized || index === maximumIndex || index === data.length - 1;
     const description = `${label}: ${format(value)}`;
@@ -64,7 +58,7 @@ export function BarChart({
           aria-label={description}
           data-slot="bar-chart-target"
           className={cn(
-            "relative block w-full rounded-sm outline-none hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+            "relative block w-full rounded-sm outline-none hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
             vertical ? "h-full min-w-(--size-step-8)" : "h-control",
           )}
         >
@@ -192,15 +186,18 @@ export function BarChart({
               </div>
             </div>
             <div aria-hidden className="flex justify-between text-2xs tabular-nums text-foreground-tertiary">
-              {ticks.map((tick, index) => <span key={index}>{format(tick)}</span>)}
+              {ticks.map((tick, index) => <span key={index} className={index % 2 ? "max-sm:hidden" : undefined}>{format(tick)}</span>)}
             </div>
           </div>
         </div>
       )}
-      <table aria-label={t("{name} data", { name })} className="sr-only">
-        <thead><tr><th scope="col">{t("Label")}</th><th scope="col">{t("Value")}</th></tr></thead>
-        <tbody>{data.map(({ label, value }, index) => <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
-      </table>
+      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
+      <div className="sr-only">
+        <table aria-label={t("{name} data", { name })}>
+          <thead><tr><th scope="col">{t("Label")}</th><th scope="col">{t("Value")}</th></tr></thead>
+          <tbody>{data.map(({ label, value }, index) => <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
+        </table>
+      </div>
     </div>
   );
 }

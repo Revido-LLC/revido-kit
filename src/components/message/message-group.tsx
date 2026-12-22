@@ -107,7 +107,7 @@ export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, 
   return <div ref={setRef} data-slot="message-group" className={cn("group/message-group relative flex min-w-0 flex-col gap-9", className)} {...props} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
     {modelNotice ? <ChatSystemNotice>{modelNotice}</ChatSystemNotice> : null}
     {children}
-    {!streaming && (groupCopy != null || model || shownTime) ? <div data-slot="message-group-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="group" aria-label="Answer actions" className={cn(
+    {!streaming && (groupCopy != null || model || shownTime) ? <div data-slot="message-group-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="group" aria-label={t("Answer actions")} className={cn(
     // position-exception: answer actions float below their message
     "pointer-events-none absolute start-0 bottom-0 z-raised flex min-h-(--size-step-7) max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-2 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message-group:pointer-events-auto pointer-fine:group-hover/message-group:opacity-100 group-focus-within/message-group:pointer-events-auto group-focus-within/message-group:opacity-100 motion-reduce:transition-none",
     // position-exception: with the avatar column shown (md+), the toolbar's time sits on the text gutter

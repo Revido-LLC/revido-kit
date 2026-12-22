@@ -16,13 +16,13 @@
     {
       "path": "components/accordion-content.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/accordion-content\nimport { AccordionContent, Accordion, AccordionItem, AccordionTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/accordion-content\nimport { AccordionContent, Accordion, AccordionItem, AccordionTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\" defaultExpandedKeys={[\"general\"]}>\n      <AccordionItem id=\"general\">\n        <AccordionTrigger>General</AccordionTrigger>\n        <AccordionContent>Workspace name, timezone and default language.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"members\">\n        <AccordionTrigger>Members</AccordionTrigger>\n        <AccordionContent>Invite teammates and manage their roles.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "beta",
-    "docs": "/design/components/accordion-content",
+    "docs": "https://kit.revido.co/components/accordion-content",
     "import": "import { AccordionContent } from \"@revido/kit\";"
   }
 }

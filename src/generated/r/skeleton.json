@@ -15,13 +15,13 @@
     {
       "path": "components/skeleton.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/skeleton\nimport { Skeleton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div role=\"status\" aria-label=\"Loading tasks\">\n      <Skeleton variant=\"list\" rows={3} />\n    </div>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/skeleton\nimport { Skeleton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div role=\"status\" aria-label=\"Loading tasks\">\n      <Skeleton variant=\"list\" rows={3} />\n    </div>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
-    "docs": "/design/components/skeleton",
+    "docs": "https://kit.revido.co/components/skeleton",
     "import": "import { Skeleton } from \"@revido/kit\";"
   }
 }

@@ -17,13 +17,13 @@
     {
       "path": "components/peek-header.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/peek-header\nimport { PeekHeader, Peek, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-header\nimport { PeekHeader, Peek, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/peek-header",
+    "docs": "https://kit.revido.co/components/peek-header",
     "import": "import { PeekHeader } from \"@revido/kit\";"
   }
 }

@@ -71,6 +71,29 @@ export const { meta, examples } = defineExamples(
       code: `<ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />), code: "<ComboBox label=\"Owner\" items={[{ id: \"ada\", label: \"Ada\" }, { id: \"grace\", label: \"Grace\" }]} />" },
+    {
+      name: "Project owner",
+      description: "Pass id and label pairs when people know the name they are looking for and would rather type it.",
+      render: () => (
+        <ComboBox
+          label="Project owner"
+          placeholder="Search people"
+          items={[
+            { id: "priya", label: "Priya Nair" },
+            { id: "marco", label: "Marco Silva" },
+            { id: "lena", label: "Lena Fischer" },
+          ]}
+        />
+      ),
+      code: `<ComboBox
+  label="Project owner"
+  placeholder="Search people"
+  items={[
+    { id: "priya", label: "Priya Nair" },
+    { id: "marco", label: "Marco Silva" },
+    { id: "lena", label: "Lena Fischer" },
+  ]}
+/>`,
+    },
   ],
 );

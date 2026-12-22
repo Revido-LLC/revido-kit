@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Dialog, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@revido/kit";`
-- Live docs: /design/components/dialog
+- Live docs: https://kit.revido.co/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
 10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
@@ -91,14 +91,26 @@ Usage fragment · Supply the application values shown below.
 </Dialog>
 ```
 
-### Literal anatomy
+### Invoice details
 
-Static component anatomy; bind events in the consuming app.
+Compose these parts when people read a record and then return to the page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+<DialogTrigger>
+  <Button variant="outline">View invoice</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Invoice INV-204</DialogTitle>
+      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Design work, due on October 31.</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -112,10 +124,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Sheet](/design/components/sheet.md)
-- [Popover](/design/components/popover.md)
-- [CommandDialog](/design/components/command-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md)
 
 ## Agent readiness
 
@@ -232,7 +244,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
-- `dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

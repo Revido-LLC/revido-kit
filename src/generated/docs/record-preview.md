@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { RecordPreview } from "@revido/kit";`
-- Live docs: /design/components/record-preview
+- Live docs: https://kit.revido.co/components/record-preview
 
 Read-only record preview body; its parent chooses the width.
 
@@ -68,9 +68,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [RecordChip](/design/components/record-chip.md)
-- [HoverCard](/design/components/hover-card.md)
-- [PropertyGrid](/design/components/property-grid.md)
+- [RecordChip](https://kit.revido.co/components/record-chip.md)
+- [HoverCard](https://kit.revido.co/components/hover-card.md)
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md)
 
 ## Agent readiness
 

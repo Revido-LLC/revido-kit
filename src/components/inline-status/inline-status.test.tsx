@@ -32,7 +32,7 @@ describe("InlineStatus", () => {
   it("distinguishes a tooltip caption's hover, press, keyboard focus and open states", () => {
     render(<InlineStatus tone="warning" tooltip="Missing: task estimates and delivery confirmations.">Partial · 8 missing</InlineStatus>);
     const trigger = screen.getByRole("button", { name: "Partial · 8 missing" });
-    expect(trigger).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-3", "focus-visible:ring-ring/35");
+    expect(trigger).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-2", "focus-visible:ring-ring");
     expect(trigger).not.toHaveClass("hover:bg-transparent");
     expect(trigger).not.toHaveClass("bg-background-hover");
     fireEvent.keyDown(document.body, { key: "Tab" });

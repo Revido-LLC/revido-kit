@@ -115,7 +115,13 @@ export function resolver(theme: ThemeInput, mode: Mode) {
 const SURFACES = ["background", "background-canvas", "background-raised", "background-sunken", "card", "popover"] as const;
 const TEXT = ["foreground", "foreground-secondary", "foreground-tertiary", "muted-foreground", "card-foreground", "popover-foreground", "primary-text", "destructive", "success", "warning", "info", "sidebar-foreground"] as const;
 
-export const CONTRAST_PAIRS: ReadonlyArray<{ foreground: string; background: string; minimum: number }> = [
+/** Surfaces a control can sit on; translucent fills are checked over each of them. */
+const CONTROL_SURFACES = ["background", "background-canvas", "background-raised", "background-dialog", "popover", "background-sunken"] as const;
+
+/** `over` is the surface beneath a translucent background; it defaults to the page. */
+export interface ContrastPair { foreground: string; background: string; minimum: number; over?: string }
+
+export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   ...SURFACES.flatMap((background) => TEXT.map((foreground) => ({ foreground, background, minimum: 4.5 }))),
   ...(["primary", "destructive", "success", "warning", "info"] as const).map((fill) => ({ foreground: `${fill}-foreground`, background: fill, minimum: 4.5 })),
   ...(["destructive", "success", "warning", "info"] as const).map((role) => ({ foreground: role, background: `${role}-subtle`, minimum: 4.5 })),
@@ -133,18 +139,21 @@ export const CONTRAST_PAIRS: ReadonlyArray<{ foreground: string; background: str
   { foreground: "muted-foreground", background: "muted", minimum: 4.5 },
   { foreground: "secondary-foreground", background: "secondary", minimum: 4.5 },
   ...(["background", "background-canvas"] as const).map((background) => ({ foreground: "border-graphic", background, minimum: 3 })),
-  { foreground: "ring", background: "background", minimum: 3 },
+  { foreground: "primary-foreground", background: "primary-hover", minimum: 4.5 },
+  ...(["background", "background-raised", "background-dialog", "popover"] as const).flatMap((over) =>
+    (["destructive-subtle", "destructive-subtle-hover"] as const).map((background) => ({ foreground: "destructive", background, over, minimum: 4.5 }))),
+  ...CONTROL_SURFACES.map((background) => ({ foreground: "ring", background, minimum: 3 })),
   { foreground: "primary", background: "background", minimum: 3 },
 ];
 
-export interface ContrastResult { mode: Mode; foreground: string; background: string; ratio: number; minimum: number; pass: boolean }
+export interface ContrastResult extends ContrastPair { mode: Mode; ratio: number; pass: boolean }
 
 export function contrastReport(theme: ThemeInput): ContrastResult[] {
   return (["light", "dark"] as const).flatMap((mode) => {
     const { solid } = resolver(theme, mode);
-    return CONTRAST_PAIRS.map(({ foreground, background, minimum }) => {
-      const ratio = contrastRatio(solid(foreground, background), solid(background));
-      return { mode, foreground, background, ratio: Number(ratio.toFixed(2)), minimum, pass: ratio >= minimum };
+    return CONTRAST_PAIRS.map(({ foreground, background, minimum, over }) => {
+      const ratio = contrastRatio(solid(foreground, background), solid(background, over));
+      return { mode, foreground, background, ...(over ? { over } : null), ratio: Number(ratio.toFixed(2)), minimum, pass: ratio >= minimum };
     });
   });
 }

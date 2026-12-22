@@ -41,10 +41,20 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
-      name: "Literal icon",
-      description: "A registered icon name and literal text compose without application callbacks.",
-      render: () => <EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />,
-      code: `<EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />`,
+      name: "No projects yet",
+      description: "Name an icon from the Kit set, then say what belongs here and how to start.",
+      render: () => (
+        <EmptyState
+          icon="folder-open"
+          title="No projects yet"
+          description="Start a project to plan its features and tasks in one place."
+        />
+      ),
+      code: `<EmptyState
+  icon="folder-open"
+  title="No projects yet"
+  description="Start a project to plan its features and tasks in one place."
+/>`,
     },
     {
       name: "Collapsed empty default",

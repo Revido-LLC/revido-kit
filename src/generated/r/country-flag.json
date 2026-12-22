@@ -16,13 +16,13 @@
     {
       "path": "components/country-flag.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/country-flag\nimport { CountryFlag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CountryFlag country=\"NL\" size=\"md\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/country-flag\nimport { CountryFlag } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CountryFlag country=\"NL\" size=\"md\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/country-flag",
+    "docs": "https://kit.revido.co/components/country-flag",
     "import": "import { CountryFlag } from \"@revido/kit\";"
   }
 }

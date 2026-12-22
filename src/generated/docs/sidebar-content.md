@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarContent } from "@revido/kit";`
-- Live docs: /design/components/sidebar-content
+- Live docs: https://kit.revido.co/components/sidebar-content
 
 Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 
@@ -30,7 +30,7 @@ Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -66,9 +66,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

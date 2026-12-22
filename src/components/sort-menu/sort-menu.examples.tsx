@@ -18,9 +18,9 @@ function Demo({ initial = DEFAULT }: { initial?: SortValue }) {
   return <SortMenu options={OPTIONS} value={value} defaultValue={DEFAULT} onChange={setValue} />;
 }
 
-function LiteralAnatomy() {
+function ClientSort() {
   const [value, setValue] = useState<SortValue>({ field: "name", direction: "asc" });
-  return <SortMenu options={[{ id: "name", label: "Name" }]} value={value} defaultValue={{ field: "name", direction: "asc" }} onChange={setValue} />;
+  return <SortMenu options={[{ id: "name", label: "Name" }, { id: "revenue", label: "Revenue" }]} value={value} defaultValue={{ field: "name", direction: "asc" }} onChange={setValue} />;
 }
 
 export const { meta, examples } = defineExamples(
@@ -64,6 +64,19 @@ export const { meta, examples } = defineExamples(
 </Toolbar>`,
     },
 
-    { name: "Literal anatomy", description: "One controlled sort menu; the trigger and the applied order follow each choice.", render: () => <LiteralAnatomy />, code: "<SortMenu options={[{ id: \"name\", label: \"Name\" }]} value={{ field: \"name\", direction: \"asc\" }} defaultValue={{ field: \"name\", direction: \"asc\" }} />" },
+    {
+      name: "Sort clients",
+      description: "List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.",
+      render: () => <ClientSort />,
+      code: `<SortMenu
+  options={[
+    { id: "name", label: "Name" },
+    { id: "revenue", label: "Revenue" },
+  ]}
+  value={{ field: "name", direction: "asc" }}
+  defaultValue={{ field: "name", direction: "asc" }}
+  onChange={setSort}
+/>`,
+    },
   ],
 );

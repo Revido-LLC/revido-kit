@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatReplyPreview } from "@revido/kit";`
-- Live docs: /design/components/chat-reply-preview
+- Live docs: https://kit.revido.co/components/chat-reply-preview
 
 Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel behavior; quotes in messages use ChatBubble.quote.
 
@@ -61,8 +61,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ChatComposerShell](/design/components/chat-composer-shell.md)
-- [ChatBubble](/design/components/chat-bubble.md)
+- [ChatComposerShell](https://kit.revido.co/components/chat-composer-shell.md)
+- [ChatBubble](https://kit.revido.co/components/chat-bubble.md)
 
 ## Agent readiness
 

@@ -6,7 +6,7 @@ group: "New shipment", "New invoice".
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarAction } from "@revido/kit";`
-- Live docs: /design/components/sidebar-action
+- Live docs: https://kit.revido.co/components/sidebar-action
 
 The one primary action of an app, at the top of the sidebar's content, above the first
 group: "New shipment", "New invoice". A full-width primary button; in the rail an icon
@@ -37,7 +37,7 @@ button with the name in a tooltip. Use at most one. Not for navigation to a list
 | `href` | `string` |  | Navigate through the Kit router. |
 | `onPress` | `(() => void)` |  | Run an in-app action instead of navigating. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -67,9 +67,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

@@ -40,7 +40,7 @@ export const { meta, examples } = defineExamples(
       code: `<InlineRichText>{"Milestone [M-9002](https://x.test/milestones/M-9002) is **on track** for Friday's release."}</InlineRichText>`,
     },
     {
-      name: "Kept literal",
+      name: "Unsupported markup stays text",
       description: "Unsupported Markdown and HTML-like text remain ordinary text.",
       render: () => <InlineRichText>{"~25–28% complete · 1. Core · <b>html</b>"}</InlineRichText>,
       code: `<InlineRichText>{"~25–28% complete · 1. Core · <b>html</b>"}</InlineRichText>`,

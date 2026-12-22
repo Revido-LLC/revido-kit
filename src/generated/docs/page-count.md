@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageCount } from "@revido/kit";`
-- Live docs: /design/components/page-count
+- Live docs: https://kit.revido.co/components/page-count
 
 A list page's item count after its title — the same badge on every page.
 
@@ -28,18 +28,18 @@ A list page's item count after its title — the same badge on every page.
 | `count` (required) | `number` |  | Numeric total shown by page count; provide it when users need the size of the associated set. |
 | `title` (required) | `string` |  | Visible title of the page count; provide it when the item needs a named heading. |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
-### Literal anatomy 3
+### Item count badge
 
 Shows PageCount in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageCount title="Drafts" count={1} />
+<PageCount title="Clients" count={18} />
 ```
 
 ## Tokens
@@ -50,10 +50,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 
@@ -86,4 +86,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-count/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `page-count/item-count-badge` — Place PageCount after a heading you build yourself; screen readers hear the number with its title.

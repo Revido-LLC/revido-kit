@@ -63,7 +63,7 @@ describe("input family contract", () => {
     }
   });
   it("keeps semantic heights and surfaces correct in every density", () => {
-    for (const [density, large] of [["compact", "2rem"], ["balanced", "2.5rem"], ["comfortable", "2.25rem"]] as const) {
+    for (const [density, large] of [["compact", "2rem"], ["balanced", "2.5rem"], ["comfortable", "2.75rem"]] as const) {
       const tokens = defineTokens({ ...revidoTheme, density });
       const get = (name: string) => tokens.find((token) => token.name === name)?.light;
       expect(get("size-control-lg")).toBe(large);
@@ -136,7 +136,7 @@ describe("motion contract", () => {
           expect(line, path).toMatch(/focus-visible:opacity-100|focus-within.*:opacity-100/);
         }
       }
-      expect(text, path).not.toMatch(/focus-visible:ring-(?:1|2|4)\b/);
+      expect(text, path).not.toMatch(/focus-visible:ring-(?:1|3|4)\b/);
       expect(text, path).not.toMatch(/disabled:opacity-(?:20|30|40|60|70|80|100)\b/);
     }
   });

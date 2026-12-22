@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { CountChip } from "@revido/kit";`
-- Live docs: /design/components/count-chip
+- Live docs: https://kit.revido.co/components/count-chip
 
 One readable count style: tabs, nav items, section headers and icon badges. Zero renders nothing for overlays.
 Not for status labels (use Badge) or metrics (use StatCard).
@@ -68,9 +68,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
-- [Tabs](/design/components/tabs.md)
-- [Sidebar](/design/components/sidebar.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 

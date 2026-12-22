@@ -155,7 +155,7 @@ export function Slider({
                   className={cn(
                     "size-(--size-step-4) rounded-pill border-2 border-primary bg-background-raised cursor-grab dragging:cursor-grabbing disabled:cursor-not-allowed",
                     "transition-[box-shadow] duration-(--duration-fast) ease-standard",
-                    "hover:ring-3 hover:ring-ring/20 focus-visible:ring-3 focus-visible:ring-ring/35 dragging:ring-3 dragging:ring-ring/35",
+                    "hover:ring-2 hover:ring-ring/20 focus-visible:ring-2 focus-visible:ring-ring dragging:ring-2 dragging:ring-ring",
                     // The track is as thick as the thumb, so the thumb sits centred at offset 0.
                     vertical ?
                     // direction-exception: slider track center uses physical coordinates

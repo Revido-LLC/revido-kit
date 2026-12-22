@@ -194,3 +194,13 @@ describe("Timeline labels", () => {
     expect(screen.getByText("Tijd onbekend")).toBeVisible();
   });
 });
+
+describe("Timeline structure", () => {
+  it("gives every list only list items and names the whole once", () => {
+    const { container } = render(<Timeline aria-label="History" now={now} items={[make("1"), make("2", "2026-10-11T11:00:00")]} />);
+    expect(screen.getByRole("group", { name: "History" })).toBeVisible();
+    for (const list of container.querySelectorAll("ol, ul, [role=list]")) {
+      for (const child of list.children) expect(child.tagName === "LI" || child.getAttribute("role") === "listitem", child.outerHTML.slice(0, 80)).toBe(true);
+    }
+  });
+});

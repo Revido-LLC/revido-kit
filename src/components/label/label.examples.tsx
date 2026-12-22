@@ -76,6 +76,11 @@ export const { meta, examples } = defineExamples(
 <Input id="email" type="email" />`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Label>Name</Label>), code: "<Label>Name</Label>" },
+    {
+      name: "Plain label",
+      description: "Start with the default label, and add a tone or size only when the layout asks for one.",
+      render: () => <Label>Client name</Label>,
+      code: `<Label>Client name</Label>`,
+    },
   ],
 );

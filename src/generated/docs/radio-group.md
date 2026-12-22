@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido/kit";`
-- Live docs: /design/components/radio-group
+- Live docs: https://kit.revido.co/components/radio-group
 
 Pick exactly one of a few visible options (2–5). Arrow keys move and select.
 
@@ -107,14 +107,17 @@ Usage fragment · Supply the application values shown below.
 </RadioGroup>
 ```
 
-### Literal anatomy
+### Project visibility
 
-Static component anatomy; bind events in the consuming app.
+Preselect the safest choice so people can move on without having to decide.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>
+<RadioGroup label="Who can see this project?" defaultValue="team">
+  <RadioGroupItem value="team">Everyone on the team</RadioGroupItem>
+  <RadioGroupItem value="invited">Only people I invite</RadioGroupItem>
+</RadioGroup>
 ```
 
 ## Tokens
@@ -123,13 +126,13 @@ Usage fragment · Supply the application values shown below.
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 
-- [Select](/design/components/select.md)
-- [Checkbox](/design/components/checkbox.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [Checkbox](https://kit.revido.co/components/checkbox.md)
 
 ## Agent readiness
 
@@ -259,7 +262,7 @@ Usage fragment · Supply the application values shown below.
 - `radio-group/basic` — Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 - `radio-group/with-descriptions` — Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
 - `radio-group/horizontal` — Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
-- `radio-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `radio-group/project-visibility` — Preselect the safest choice so people can move on without having to decide.
 
 ## Unsupported props
 

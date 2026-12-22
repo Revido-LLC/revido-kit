@@ -81,7 +81,7 @@ export function Link({ variant = "default", size = "inherit", underline = true, 
       data-size={size}
       className={cn(
         "cursor-pointer rounded-sm outline-none",
-        "focus-visible:ring-3 focus-visible:ring-ring/28 [&:focus-visible]:ring-3 [&:focus-visible]:ring-ring/28",
+        "focus-visible:ring-2 focus-visible:ring-ring [&:focus-visible]:ring-2 [&:focus-visible]:ring-ring",
         // An <a> has no native disabled attribute, so React Aria's `isDisabled`
         // arrives as data-disabled; keep both selectors so either state is inert.
         "disabled:pointer-events-none disabled:cursor-default disabled:opacity-50",

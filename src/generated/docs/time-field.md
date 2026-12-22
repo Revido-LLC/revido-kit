@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { TimeField } from "@revido/kit";`
-- Live docs: /design/components/time-field
+- Live docs: https://kit.revido.co/components/time-field
 
 A time-of-day field with editable hour, minute and optional second segments,
 a visible label and help/error rows. 32px, 6px radius.
@@ -110,8 +110,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DatePicker](/design/components/date-picker.md)
-- [NumberField](/design/components/number-field.md)
+- [DatePicker](https://kit.revido.co/components/date-picker.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
 
 ## Agent readiness
 

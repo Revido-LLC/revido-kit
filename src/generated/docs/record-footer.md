@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordFooter } from "@revido/kit";`
-- Live docs: /design/components/record-footer
+- Live docs: https://kit.revido.co/components/record-footer
 
 Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones.
 
@@ -32,7 +32,7 @@ Record create/edit footer: leading danger action, then cancel and primary. Stack
 | `hint` | `ReactNode` |  | Supporting hint beside record footer actions; provide it for validation or disabled-action reasons. |
 | `leading` | `RecordCta` |  | Content placed before the main label in record footer; use it for an icon, avatar or other identifier. |
 
-See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
 ## Examples
 
@@ -57,11 +57,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 
@@ -190,7 +190,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-footer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-footer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 

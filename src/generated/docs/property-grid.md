@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { PropertyGrid } from "@revido/kit";`
-- Live docs: /design/components/property-grid
+- Live docs: https://kit.revido.co/components/property-grid
 
 One or two tightly spaced columns of record properties. Use inside a
 compact Disclosure. RecordDrawer rail placement always uses one shared label track.
@@ -81,18 +81,21 @@ export default function TrackingProperties() {
 }
 ```
 
-### Literal anatomy
+### Estimate beside its owner
 
-Static component anatomy; bind events in the consuming app.
+Mix editable and read-only properties in one grid; the labels and values still line up.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
-import { PropertyGrid, PropertyField, PropertyNumber } from "@revido/kit";
-export default function PropertyAnatomy() {
- const [value, setValue] = useState<number | null>(3);
- return <PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;
+import { PropertyGrid, PropertyField, PropertyNumber, PropertyValue } from "@revido/kit";
+export default function TaskEstimate() {
+  const [value, setValue] = useState<number | null>(3);
+  return <PropertyGrid>
+    <PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField>
+    <PropertyField label="Owner"><PropertyValue>Marco Silva</PropertyValue></PropertyField>
+  </PropertyGrid>;
 }
 ```
 
@@ -102,8 +105,8 @@ export default function PropertyAnatomy() {
 
 ## Related
 
-- [PropertyField](/design/components/property-field.md)
-- [Disclosure](/design/components/disclosure.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
 
 ## Agent readiness
 
@@ -146,4 +149,4 @@ export default function PropertyAnatomy() {
 
 ## Candidates
 
-- `property-grid/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-grid/estimate-beside-its-owner` — Mix editable and read-only properties in one grid; the labels and values still line up.

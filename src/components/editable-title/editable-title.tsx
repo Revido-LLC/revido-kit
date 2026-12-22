@@ -233,7 +233,7 @@ export function EditableTitle({
       data-mode={mode}
       disabled={disabled}
       title={truncate && value ? value : undefined}
-      aria-label={ariaLabel ?? (value ? `Edit ${value}` : placeholder)}
+      aria-label={ariaLabel ?? (value ? t("Edit {label}", { label: value }) : placeholder)}
       onClick={() => {
         if (disabled) return;
         startingValue.current = value;
@@ -247,7 +247,7 @@ export function EditableTitle({
         size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
         truncate ? "truncate" : "line-clamp-2 break-words",
         "transition-colors duration-(--duration-fast) ease-standard",
-        "hover:border-border-subtle hover:bg-background-hover/60 focus-visible:ring-3 focus-visible:ring-ring/35",
+        "hover:border-border-subtle hover:bg-background-hover/60 focus-visible:ring-2 focus-visible:ring-ring",
         "disabled:cursor-not-allowed disabled:hover:border-transparent disabled:hover:bg-transparent",
         className,
       )}

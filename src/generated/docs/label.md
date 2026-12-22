@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { Label } from "@revido/kit";`
-- Live docs: /design/components/label
+- Live docs: https://kit.revido.co/components/label
 
 Field label (12px, medium, secondary text by default; `tone="muted"` for tertiary text, `size="md"` for body size). Inside a React Aria field
 (TextField, Select, …) it is wired automatically; on its own it is a plain
@@ -85,14 +85,14 @@ Usage fragment · Supply the application values shown below.
 <Input id="email" type="email" />
 ```
 
-### Literal anatomy
+### Plain label
 
-Static component anatomy; bind events in the consuming app.
+Start with the default label, and add a tone or size only when the layout asks for one.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Label>Name</Label>
+<Label>Client name</Label>
 ```
 
 ## Tokens
@@ -101,8 +101,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [TextField](/design/components/text-field.md)
-- [Input](/design/components/input.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Input](https://kit.revido.co/components/input.md)
 
 ## Agent readiness
 
@@ -168,7 +168,7 @@ Usage fragment · Supply the application values shown below.
 - `label/tone-and-size#default-label` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
 - `label/tone-and-size#muted` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
 - `label/tone-and-size#md` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
-- `label/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `label/plain-label` — Start with the default label, and add a tone or size only when the layout asks for one.
 
 ## Unsupported props
 

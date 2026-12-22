@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { CountrySelect } from "@revido/kit";`
-- Live docs: /design/components/country-select
+- Live docs: https://kit.revido.co/components/country-select
 
 A searchable country picker: the flag shows on every option and before the selected name, the value
 is the ISO alpha-2 code and names are localized with `Intl.DisplayNames` in the Kit locale. Type to
@@ -89,16 +89,16 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [CountryFlag](/design/components/country-flag.md)
-- [ComboBox](/design/components/combo-box.md)
-- [AddressFields](/design/components/address-fields.md)
-- [PhoneField](/design/components/phone-field.md)
+- [CountryFlag](https://kit.revido.co/components/country-flag.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [AddressFields](https://kit.revido.co/components/address-fields.md)
+- [PhoneField](https://kit.revido.co/components/phone-field.md)
 
 ## Agent readiness
 

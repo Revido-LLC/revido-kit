@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Overlays
 - Import: `import { ImageViewer, ImageViewerTrigger, ImageViewerCounter } from "@revido/kit";`
-- Live docs: /design/components/image-viewer
+- Live docs: https://kit.revido.co/components/image-viewer
 
 Full-screen image lightbox for a set of images. Trigger buttons open it at a
 chosen image; ← and → move between images with wrap-around, Escape or the
@@ -104,9 +104,9 @@ const [index, setIndex] = useState(0);
 
 ## Related
 
-- [FilePreview](/design/components/file-preview.md)
+- [FilePreview](https://kit.revido.co/components/file-preview.md)
 - Attachment (not in the Kit yet)
-- [Dialog](/design/components/dialog.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

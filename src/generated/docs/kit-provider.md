@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { KitProvider } from "@revido/kit";`
-- Live docs: /design/components/kit-provider
+- Live docs: https://kit.revido.co/components/kit-provider
 
 Root provider for Revido Kit. Wrap the app once.
 Lucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon
@@ -31,7 +31,7 @@ Also provides motion for the Kit's animated components (see `motion`).
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the kit provider; provide it when composing its body or slots. |
 | `locale` | `string` |  | BCP 47 locale for dates, numbers and calendars (e.g. "nl-NL"). Defaults to the browser locale. |
-| `messages` | `Partial<Record<"(opens in a new tab)" \| "{action} {label}" \| "{actor} suggests" \| "{actor} suggests {description}" \| "{actor} suggests an edit" \| "{column}, …` |  | Kit-owned visible and accessible copy; partial catalogs retain English defaults. |
+| `messages` | `Partial<Record<"(opens in a new tab)" \| "{action} {label}" \| "{actor} suggests" \| "{actor} suggests {description}" \| "{actor} suggests an edit" \| "{amount} c…` |  | Kit-owned visible and accessible copy; partial catalogs retain English defaults. |
 | `motion` | `boolean` | `true` | Sets up motion: `LazyMotion` with lazily loaded features, and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and Disclosure animate with motion's `m` components, which only move inside LazyMotion; without it a Sheet stays off-screen. Default `true`. Pass `false` only when the app already wraps the Kit in its own LazyMotion (the Revido ERP does). |
 | `navigate` | `((href: string) => void)` |  | Client-side navigation for every Kit link and `href` button. Framework-agnostic: pass your router's push (Next: use NextKitProvider). |
 | `useHref` | `((href: string) => string)` |  | Turns router hrefs into real hrefs (e.g. a basePath). |
@@ -50,8 +50,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [OverlayHost](/design/components/overlay-host.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [OverlayHost](https://kit.revido.co/components/overlay-host.md)
 
 ## Agent readiness
 

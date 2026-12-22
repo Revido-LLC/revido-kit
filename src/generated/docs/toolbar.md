@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Actions
 - Import: `import { Toolbar, ToolbarSeparator } from "@revido/kit";`
-- Live docs: /design/components/toolbar
+- Live docs: https://kit.revido.co/components/toolbar
 
 A row of controls that acts as one tab stop: Tab enters/leaves, arrow keys
 move between controls. For filter bars, display options and editor
@@ -114,14 +114,19 @@ Usage fragment · Supply the application values shown below.
 </Toolbar>
 ```
 
-### Literal anatomy
+### Actions in two groups
 
-Static component anatomy; bind events in the consuming app.
+Separate the buttons that change the view from the ones that do something with it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>
+<Toolbar aria-label="Invoice actions">
+  <Button variant="outline">Filter</Button>
+  <Button variant="outline">Sort</Button>
+  <ToolbarSeparator />
+  <Button variant="ghost">Export</Button>
+</Toolbar>
 ```
 
 ## Tokens
@@ -130,10 +135,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Menu](/design/components/menu.md)
-- [Select](/design/components/select.md)
-- [SegmentedControl](/design/components/segmented-control.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
 
 ## Agent readiness
 
@@ -180,7 +185,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toolbar/actions-in-two-groups` — Separate the buttons that change the view from the ones that do something with it.
 
 ## Unsupported props
 

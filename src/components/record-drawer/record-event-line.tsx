@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Bot, Circle } from "lucide-react";
 import type { ReactNode } from "react";
 import { useLocale } from "react-aria";
@@ -17,8 +18,9 @@ export interface EventTimeOptions {
 
 /** Internal activity line shared by single events and grouped changes. A trailing value sits before the time and never wraps. */
 export function EventLine({ item, children, time = {} }: { item: StreamItem; children?: ReactNode; time?: EventTimeOptions }) {
+  const t = useKitMessages();
   const { locale } = useLocale();
-  const { timeZone, timeFormat = "relative", timeUnavailableLabel = "Time unavailable" } = time;
+  const { timeZone, timeFormat = "relative", timeUnavailableLabel = t("Time unavailable") } = time;
   const event = item.event;
   const date = new Date(item.createdAt);
   const valid = !Number.isNaN(date.getTime());
@@ -41,7 +43,7 @@ export function EventLine({ item, children, time = {} }: { item: StreamItem; chi
     </div>
     {event?.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums leading-5 text-foreground">{event.trailing}</span> : null}
     {/* dateTime shows the full text already: no title or focus stop that would only repeat it. */}
-    <time tabIndex={timeFormat === "dateTime" ? undefined : 0} dateTime={valid ? item.createdAt : undefined} title={timeFormat === "dateTime" ? undefined : absolute} className="shrink-0 rounded-control text-2xs leading-5 text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{relative}</time>
+    <time tabIndex={timeFormat === "dateTime" ? undefined : 0} dateTime={valid ? item.createdAt : undefined} title={timeFormat === "dateTime" ? undefined : absolute} className="shrink-0 rounded-control text-2xs leading-5 text-foreground-tertiary outline-none focus-visible:ring-2 focus-visible:ring-ring">{relative}</time>
   </div>;
 }
 

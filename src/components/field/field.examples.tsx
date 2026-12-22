@@ -85,9 +85,29 @@ export const { meta, examples } = defineExamples(
       code: `<div className={fieldControlVariants({ size: "compact" })}>…</div>`,
     },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FieldLabel>Name</FieldLabel>), code: "<FieldLabel>Name</FieldLabel>" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FieldDescription>Use a short descriptive name.</FieldDescription>), code: "<FieldDescription>Use a short descriptive name.</FieldDescription>" },
+    {
+      name: "Label for a custom control",
+      description: "Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.",
+      render: () => <FieldLabel>Billing contact</FieldLabel>,
+      code: `<FieldLabel>Billing contact</FieldLabel>`,
+    },
+    {
+      name: "Hint for a custom control",
+      description: "Tell people where their answer will show up, in one short sentence under the control.",
+      render: () => <FieldDescription>Clients see this name on every invoice.</FieldDescription>,
+      code: `<FieldDescription>Clients see this name on every invoice.</FieldDescription>`,
+    },
 
-    { name: "Static anatomy", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<FieldError>Choose a value.</FieldError>), code: "<FieldError>Choose a value.</FieldError>" },
+    {
+      name: "Message for a missing value",
+      description: "Place FieldError inside a field; it stays hidden until that field is invalid.",
+      render: () => (
+        <TextField aria-label="Billing contact" isInvalid>
+          <FieldError>Choose a billing contact before you send the invoice.</FieldError>
+        </TextField>
+      ),
+      code: `// Inside a field with isInvalid; on its own it shows nothing.
+<FieldError>Choose a billing contact before you send the invoice.</FieldError>`,
+    },
   ],
 );

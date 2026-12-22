@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { StatGroup } from "@revido/kit";`
-- Live docs: /design/components/stat-group
+- Live docs: https://kit.revido.co/components/stat-group
 
 Compact metrics for a drawer or record summary. The default tiles put values
 first with labels below; layout="rows" uses the RecordDrawer rail label track.
@@ -117,9 +117,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [StatCard](/design/components/stat-card.md)
-- [Meter](/design/components/meter.md)
-- [Notice](/design/components/notice.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
+- [Meter](https://kit.revido.co/components/meter.md)
+- [Notice](https://kit.revido.co/components/notice.md)
 
 ## Agent readiness
 

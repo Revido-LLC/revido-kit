@@ -13,9 +13,29 @@ test('keeps one studio and its draft across workspace navigation without inferen
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/');await page.locator('revido-studio').waitFor({state:'attached'});await page.getByLabel('What page do you want to build?').fill('A project dashboard');
  await expect(page.getByRole('button', {name: 'Send'})).toBeDisabled();
+ await expect(page.getByRole('status').filter({hasText:'Page generation is unavailable right now.'})).toBeVisible();
  await page.getByRole('button',{name:'Toggle theme'}).click();
  await page.evaluate(()=>{(window as unknown as {studio:Element|null}).studio=document.querySelector('revido-studio')});
  await page.locator('#builder').getByRole('link',{name:'Read the quickstart'}).click();await expect(page).toHaveURL(/\/docs$/);
  await page.getByRole('link',{name:/Start building/}).click();await expect(page).toHaveURL(/\/build/);await expect(page.locator('#build-prompt')).toHaveValue('A project dashboard');
  expect(await page.evaluate(()=>(window as unknown as {studio:Element|null}).studio===document.querySelector('revido-studio'))).toBe(true);expect(requests).toBe(0);await page.goBack();await expect(page.locator('.site')).toHaveAttribute('data-theme','dark');
+});
+
+test('says plainly that generation is off and still offers starters, examples and an agent prompt',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);
+ const code=`customElements.define('revido-studio',class extends HTMLElement{async mount(options){this.textContent='Curated example';const root=this;return {setMode(){},selectSeed(){},reset(seed){root.textContent='Starter: '+(seed||'none')},setPrompt(){},async submit(){throw Error('unavailable')},playRecording(){},inspect(){},snapshot(){return {selectedVersionId:null,phase:'unavailable'}},destroy(){}}}});`;
+ const id='d'.repeat(40);
+ await page.route('**/api/studio-manifest',r=>r.fulfill({json:{apiVersion:1,kitVersion:kitPackage.version,catalogHash:'a'.repeat(64),studioBuildId:id,modulePath:`/studio-assets/releases/${id}/entry.js`,integrity:'sha256-'+createHash('sha256').update(code).digest('base64'),seedIds:['projects','clients','billing'],componentSlugs:['badge']}}));
+ await page.route('**/api/health',r=>r.fulfill({json:{status:'degraded',generationEnabled:false}}));
+ await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
+ await page.goto('/build');
+ await expect(page.getByRole('status').filter({hasText:'Page generation is unavailable right now.'})).toBeVisible({timeout:15000});
+ await expect(page.getByText('3 AI requests per session',{exact:false})).toHaveCount(0);
+ await page.getByRole('group',{name:'Starters'}).getByRole('button',{name:'Billing overview'}).click();
+ await expect(page.getByRole('region',{name:'Page preview'})).toContainText('Starter: billing');
+ await expect(page.locator('#main-content').getByRole('link',{name:'Run a working example'})).toHaveAttribute('href','/examples');
+ await page.getByRole('textbox',{name:'What page do you want to build?'}).fill('A client directory');
+ await expect(page.getByRole('button',{name:'Send'})).toBeDisabled();
+ await page.getByRole('button',{name:'Copy prompt for a coding agent'}).click();
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('A client directory');
 });

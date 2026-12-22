@@ -21,7 +21,7 @@ export function ReferenceChip({ attrs, sources = [], editable = false, onNavigat
   const href = isSafeRichUrl(target) ? target : undefined;
   const className = cn(
     recordChipClassName,
-    href && "cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+    href && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
   );
   const content = source?.renderChip?.(attrs) ?? attrs.label;
   const attributes = { "data-type": "reference", "data-reference-type": attrs.type, "data-id": attrs.id, "data-label": attrs.label, className };

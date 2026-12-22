@@ -15,13 +15,13 @@
     {
       "path": "components/number-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/number-field\nimport { NumberField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/number-field\nimport { NumberField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/number-field",
+    "docs": "https://kit.revido.co/components/number-field",
     "import": "import { NumberField } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { FileDropZone } from "@revido/kit";`
-- Live docs: /design/components/file-drop-zone
+- Live docs: https://kit.revido.co/components/file-drop-zone
 
 Accessible file intake through drag/drop or a keyboard-operated file chooser.
 Use for attachments and import files. This component validates and reports files;
@@ -78,13 +78,13 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 
 ## Related
 
-- [Button](/design/components/button.md)
+- [Button](https://kit.revido.co/components/button.md)
 - Progress (not in the Kit yet)
 
 ## Agent readiness

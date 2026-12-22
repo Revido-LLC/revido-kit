@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Feedback
 - Import: `import { SetupChecklist } from "@revido/kit";`
-- Live docs: /design/components/setup-checklist
+- Live docs: https://kit.revido.co/components/setup-checklist
 
 Reusable onboarding or setup checklist card built on CollapsibleCard and ChecklistProgress.
 Highlights the first incomplete step with a primary action button and surfaces optional
@@ -122,10 +122,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [CollapsibleCard](/design/components/collapsible-card.md)
-- [Checklist](/design/components/checklist.md)
-- [ChecklistProgress](/design/components/checklist-progress.md)
-- [Callout](/design/components/callout.md)
+- [CollapsibleCard](https://kit.revido.co/components/collapsible-card.md)
+- [Checklist](https://kit.revido.co/components/checklist.md)
+- [ChecklistProgress](https://kit.revido.co/components/checklist-progress.md)
+- [Callout](https://kit.revido.co/components/callout.md)
 
 ## Agent readiness
 

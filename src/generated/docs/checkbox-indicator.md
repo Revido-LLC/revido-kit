@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { CheckboxIndicator } from "@revido/kit";`
-- Live docs: /design/components/checkbox-indicator
+- Live docs: https://kit.revido.co/components/checkbox-indicator
 
 Check / dash glyph for a checkbox box — used by DataTable selection slots.
 
@@ -31,9 +31,9 @@ Check / dash glyph for a checkbox box — used by DataTable selection slots.
 
 ## Examples
 
-### Static anatomy
+### Check mark without a control
 
-A literal starting point; bind selection and validation in the consuming app.
+Draw only the tick in a row that already handles selection, so there is one control to focus.
 
 Usage fragment · Supply the application values shown below.
 
@@ -47,13 +47,13 @@ Usage fragment · Supply the application values shown below.
 - `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
-- [Switch](/design/components/switch.md)
-- [RadioGroup](/design/components/radio-group.md)
+- [Switch](https://kit.revido.co/components/switch.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
 
 ## Agent readiness
 
@@ -84,4 +84,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `checkbox-indicator/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `checkbox-indicator/check-mark-without-a-control` — Draw only the tick in a row that already handles selection, so there is one control to focus.

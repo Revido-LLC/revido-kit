@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatBubble } from "@revido/kit";`
-- Live docs: /design/components/chat-bubble
+- Live docs: https://kit.revido.co/components/chat-bubble
 
 One accessible chat article with grouped corners, media, reply and delivery metadata.
 Use in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.
@@ -58,7 +58,7 @@ Deleted/unsupported states suppress original content, attachments, quotes, react
 | `unsupported` | `boolean` |  | Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
 
@@ -86,11 +86,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Avatar](/design/components/avatar.md)
-- [Editor](/design/components/editor.md)
-- [Timeline](/design/components/timeline.md)
-- [Badge](/design/components/badge.md)
-- [Tooltip](/design/components/tooltip.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Editor](https://kit.revido.co/components/editor.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

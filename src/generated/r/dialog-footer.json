@@ -17,13 +17,13 @@
     {
       "path": "components/dialog-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/dialog-footer\nimport { DialogFooter, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-footer\nimport { DialogFooter, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/dialog-footer",
+    "docs": "https://kit.revido.co/components/dialog-footer",
     "import": "import { DialogFooter } from \"@revido/kit\";"
   }
 }

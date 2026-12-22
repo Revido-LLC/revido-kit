@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { StackedBarChart } from "@revido/kit";`
-- Live docs: /design/components/stacked-bar-chart
+- Live docs: https://kit.revido.co/components/stacked-bar-chart
 
 One bar per category, split into its series (e.g. revenue split into profit
 and expenses). The bar's length is the sum of its parts, and the total sits
@@ -92,14 +92,25 @@ Usage fragment · Supply the application values shown below.
 <StackedBarChart data={[{ label: "Jul", values: { profit: 0, expenses: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Billable and internal hours
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Stack the parts when the weekly total matters as much as how it splits.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StackedBarChart aria-label="Revenue split into profit and expenses" data={months} series={series} />
+<StackedBarChart
+  aria-label="Billable and internal hours by week"
+  data={[
+    { label: "Week 1", values: { billable: 46, internal: 12 } },
+    { label: "Week 2", values: { billable: 58, internal: 9 } },
+    { label: "Week 3", values: { billable: 39, internal: 16 } },
+  ]}
+  series={[
+    { id: "billable", label: "Billable", tone: 1 },
+    { id: "internal", label: "Internal", tone: 4 },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -108,14 +119,14 @@ Usage fragment · Supply the application values shown below.
 - `--chart-4` — Chart series 4 (sequential cobalt). (oklch(0.875 0.0607 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [GroupedBarChart](/design/components/grouped-bar-chart.md)
-- [BarChart](/design/components/bar-chart.md)
-- [StatCard](/design/components/stat-card.md)
-- [Tooltip](/design/components/tooltip.md)
+- [GroupedBarChart](https://kit.revido.co/components/grouped-bar-chart.md)
+- [BarChart](https://kit.revido.co/components/bar-chart.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 
@@ -241,6 +252,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `stacked-bar-chart/orientations` — Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
+- `stacked-bar-chart/billable-and-internal-hours` — Stack the parts when the weekly total matters as much as how it splits.
 
 ## Unsupported props
 

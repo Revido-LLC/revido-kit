@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ConversationOutlineButton } from "@revido/kit";`
-- Live docs: /design/components/conversation-outline-button
+- Live docs: https://kit.revido.co/components/conversation-outline-button
 
 Header control for a floating or docked panel with no outline gutter. Use it
 before the panel's other actions; use the page overflow submenu on a page.
@@ -32,7 +32,7 @@ before the panel's other actions; use the page overflow submenu on a page.
 | `scrollContainer` (required) | `RefObject<HTMLElement \| null>` |  | Scrolling log containing the question targets. |
 | `label` | `string` | `"Your questions"` | Accessible control name. |
 
-See [Conversation](/design/components/conversation.md) for the complete composition.
+See [Conversation](https://kit.revido.co/components/conversation.md) for the complete composition.
 
 ## Examples
 
@@ -58,12 +58,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Message](/design/components/message.md)
-- [TypingIndicator](/design/components/typing-indicator.md)
-- [WorkSteps](/design/components/work-steps.md)
-- [ConversationEmpty](/design/components/conversation-empty.md)
-- [Prose](/design/components/prose.md)
-- [InlineRichText](/design/components/inline-rich-text.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [TypingIndicator](https://kit.revido.co/components/typing-indicator.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [ConversationEmpty](https://kit.revido.co/components/conversation-empty.md)
+- [Prose](https://kit.revido.co/components/prose.md)
+- [InlineRichText](https://kit.revido.co/components/inline-rich-text.md)
 
 ## Agent readiness
 

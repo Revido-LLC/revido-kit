@@ -14,13 +14,13 @@
     {
       "path": "components/avatar-image.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/avatar-image\nimport { AvatarImage, Avatar, AvatarFallback } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name={user.name} src={user.avatarUrl} />\n    // shadcn-compatible compound form:\n    <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-image\nimport { AvatarImage, Avatar, AvatarFallback } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Avatar name={user.name} src={user.avatarUrl} />\n    // shadcn-compatible compound form:\n    <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/avatar-image",
+    "docs": "https://kit.revido.co/components/avatar-image",
     "import": "import { AvatarImage } from \"@revido/kit\";"
   }
 }

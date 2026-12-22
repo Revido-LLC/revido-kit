@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { PropertyToggle } from "@revido/kit";`
-- Live docs: /design/components/property-toggle
+- Live docs: https://kit.revido.co/components/property-toggle
 
 A bordered 28px pressed-pill toggle for an immediate record property such as Billable.
 Inside PropertyField it becomes a Switch aligned with other rail values.
@@ -139,18 +139,18 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Share with the client
 
-Bind an immediate boolean property in the consuming app.
+Use a toggle for a yes or no property that takes effect as soon as it is pressed.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { useState } from "react";
 import { PropertyToggle } from "@revido/kit";
-export default function PropertyAnatomy() {
-  const [selected, setSelected] = useState(false);
-  return <PropertyToggle label="Archived" isSelected={selected} onChange={setSelected} />;
+export default function ClientVisibility() {
+  const [selected, setSelected] = useState(true);
+  return <PropertyToggle label="Visible to client" isSelected={selected} onChange={setSelected} />;
 }
 ```
 
@@ -159,13 +159,13 @@ export default function PropertyAnatomy() {
 - `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
 ## Related
 
-- [PropertyField](/design/components/property-field.md)
-- [Switch](/design/components/switch.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [Switch](https://kit.revido.co/components/switch.md)
 
 ## Agent readiness
 
@@ -258,7 +258,7 @@ export default function PropertyAnatomy() {
 
 ## Candidates
 
-- `property-toggle/literal-anatomy` — Bind an immediate boolean property in the consuming app.
+- `property-toggle/share-with-the-client` — Use a toggle for a yes or no property that takes effect as soon as it is pressed.
 
 ## Unsupported props
 

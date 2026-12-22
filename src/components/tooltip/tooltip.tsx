@@ -119,6 +119,6 @@ function TooltipTarget({ children }: { children: ReactElement<{ className?: stri
   return cloneElement(children, {
     ...mergeProps(focusableProps, children.props),
     ref: mergeRefs(ref, children.props.ref),
-    className: cn("outline-none focus-visible:ring-3 focus-visible:ring-ring/35", children.props.className),
+    className: cn("outline-none focus-visible:ring-2 focus-visible:ring-ring", children.props.className),
   });
 }

@@ -66,8 +66,55 @@ export const { meta, examples } = defineExamples(
   <KanbanEmptyState isOver={isOver} message="No items" onAction={addItem} actionLabel="Add item" />
 </KanbanColumn>` },
 
-    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<KanbanBoard aria-label="Delivery"><KanbanColumn name="Todo" count={1}><WorkItemKanbanCard title="Draft proposal" /></KanbanColumn><KanbanColumn name="Done" count={0}><KanbanEmptyState message="No completed items" /></KanbanColumn></KanbanBoard>), code: "<KanbanBoard aria-label=\"Delivery\"><KanbanColumn name=\"Todo\" count={1}><WorkItemKanbanCard title=\"Draft proposal\" /></KanbanColumn><KanbanColumn name=\"Done\" count={0}><KanbanEmptyState message=\"No completed items\" /></KanbanColumn></KanbanBoard>" },
-    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>), code: "<KanbanCard><KanbanCardHeader id=\"TASK-1\" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>" },
-    { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<KanbanCardMenuButton label="Card actions" />), code: "<KanbanCardMenuButton label=\"Card actions\" />" },
+    {
+      name: "Board with an empty column",
+      description: "Keep a column on the board when it has no cards, and say so in plain words.",
+      render: () => (
+        <KanbanBoard aria-label="Website launch" fill={false}>
+          <KanbanColumn name="In progress" statusIcon="in-progress" count={1}>
+            <WorkItemKanbanCard displayId="WEB-14" title="Write the pricing page" client="Harbor Studio" points="3 SP" />
+          </KanbanColumn>
+          <KanbanColumn name="Done" statusIcon="done" count={0}>
+            <KanbanEmptyState message="No finished tasks yet" />
+          </KanbanColumn>
+        </KanbanBoard>
+      ),
+      code: `<KanbanBoard aria-label="Website launch" fill={false}>
+  <KanbanColumn name="In progress" statusIcon="in-progress" count={1}>
+    <WorkItemKanbanCard displayId="WEB-14" title="Write the pricing page" client="Harbor Studio" points="3 SP" />
+  </KanbanColumn>
+  <KanbanColumn name="Done" statusIcon="done" count={0}>
+    <KanbanEmptyState message="No finished tasks yet" />
+  </KanbanColumn>
+</KanbanBoard>`,
+    },
+    {
+      name: "Card built from parts",
+      description: "Compose the card parts when your record does not fit WorkItemKanbanCard.",
+      render: () => (
+        <KanbanCard>
+          <KanbanCardHeader id="LEAD-8" />
+          <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+          <KanbanCardTags>
+            <KanbanCardTag>Design</KanbanCardTag>
+          </KanbanCardTags>
+          <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+        </KanbanCard>
+      ),
+      code: `<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>`,
+    },
+    {
+      name: "Card actions button",
+      description: "Name the card in the label, because a board repeats this button on every card.",
+      render: () => <KanbanCardMenuButton label="Actions for Fernwood rebrand" />,
+      code: `<KanbanCardMenuButton label="Actions for Fernwood rebrand" />`,
+    },
   ],
 );

@@ -117,9 +117,9 @@ test.describe('catalog preview coverage',()=>{
  });
 
  test('code-only examples show their code without an empty preview tab',async({page})=>{
-  await page.goto('/components/record-property-bar-end');
-  const example=page.getByRole('region',{name:'Literal anatomy'});
-  await expect(example.locator('pre')).toContainText('RecordPropertyBarEnd');
+  await page.goto('/components/message-copy-button');
+  const example=page.getByRole('region',{name:'MessageCopyButton part'});
+  await expect(example.locator('pre')).toContainText('MessageCopyButton');
   await expect(example.getByRole('tab',{name:'Preview'})).toHaveCount(0);
  });
 

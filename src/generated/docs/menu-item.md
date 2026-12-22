@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { MenuItem } from "@revido/kit";`
-- Live docs: /design/components/menu-item
+- Live docs: https://kit.revido.co/components/menu-item
 
 One action or option in a `Menu`. Plain-string children set `textValue` for
 type-ahead; pass `textValue` yourself for rich content. Shows a check (multiple)
@@ -55,7 +55,7 @@ or trailing check (single) when the menu has a `selectionMode`.
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `T` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
-See [Menu](/design/components/menu.md) for the complete composition.
+See [Menu](https://kit.revido.co/components/menu.md) for the complete composition.
 
 ## Examples
 
@@ -74,16 +74,16 @@ Usage fragment · Supply the application values shown below.
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `z-popover`
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Command](/design/components/command.md)
-- [Popover](/design/components/popover.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Command](https://kit.revido.co/components/command.md)
+- [Popover](https://kit.revido.co/components/popover.md)
 
 ## Agent readiness
 
@@ -343,8 +343,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `menu-item/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `menu-item/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `menu-item/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu-item/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
 
 ## Unsupported props
 

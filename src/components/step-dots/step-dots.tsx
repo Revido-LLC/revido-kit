@@ -141,7 +141,7 @@ export function StepDots({
             onClick={() => activate(current)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
-              "group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+              "group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
               // position-exception: invisible touch-target pseudo-element; the button's own relative is its containing block
               "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]",
             )}

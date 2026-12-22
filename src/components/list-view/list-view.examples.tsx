@@ -221,6 +221,21 @@ export const { meta, examples } = defineExamples(
   {(item) => <ListRow id={item.id} title={item.title} />}
 </ListView>`,
     },
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>), code: "<ListView aria-label=\"Drafts\"><ListRow id=\"draft\" title=\"Draft proposal\" /></ListView>" },
+    {
+      name: "Unpaid invoices",
+      description: "Write the rows by hand when a list is short and fixed; pass items when it can change.",
+      render: () => (
+        <div className="w-full max-w-lg">
+          <ListView aria-label="Unpaid invoices">
+            <ListRow id="inv-204" title="Harbor Studio" subtitle="INV-204" trailing="Due October 31" />
+            <ListRow id="inv-207" title="Fernwood" subtitle="INV-207" trailing="Due November 4" />
+          </ListView>
+        </div>
+      ),
+      code: `<ListView aria-label="Unpaid invoices">
+  <ListRow id="inv-204" title="Harbor Studio" subtitle="INV-204" trailing="Due October 31" />
+  <ListRow id="inv-207" title="Fernwood" subtitle="INV-207" trailing="Due November 4" />
+</ListView>`,
+    },
   ],
 );

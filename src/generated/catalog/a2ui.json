@@ -1628,6 +1628,10 @@
     "AvatarImage": {
       "type": "object",
       "properties": {
+        "src": {
+          "type": "string",
+          "description": "Address of the picture. While it loads, or if it fails, the fallback shows."
+        },
         "children": {
           "x-kit": "node"
         },
@@ -5067,7 +5071,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+          "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message."
         },
         "children": {
           "x-kit": "node"
@@ -5082,7 +5086,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Shown while results load (async search)."
+      "description": "Shown while results load (async search); put it in the list."
     },
     "CommandSeparator": {
       "type": "object",
@@ -9672,7 +9676,7 @@
         "sendLabel": {
           "type": "string",
           "description": "Accessible send name. Pass a translation for non-English UIs.",
-          "default": "Send"
+          "default": "Send comment"
         },
         "dropLabel": {
           "type": "string",

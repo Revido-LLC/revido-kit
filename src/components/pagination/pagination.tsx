@@ -130,7 +130,7 @@ export function Pagination({
           ) : null}
           <Tooltip content={t("Previous page")}>
             <Button variant="ghost" size="icon-sm" aria-label={t("Previous page")} disabled={current === 1} aria-disabled={current === 1 || undefined} onPress={() => changePage(current - 1)}>
-              <ChevronLeft aria-hidden />
+              <ChevronLeft aria-hidden className="rtl:rotate-180" />
             </Button>
           </Tooltip>
           {!compact ? (
@@ -153,7 +153,7 @@ export function Pagination({
           <span data-slot="pagination-compact" aria-label={t("Page {page} of {count}", { page: current, count })} className={cn("whitespace-nowrap px-1 text-foreground-secondary", !compact && "@xl/pagination:hidden")}>{current} / {count}</span>
           <Tooltip content={t("Next page")}>
             <Button variant="ghost" size="icon-sm" aria-label={t("Next page")} disabled={current === count} aria-disabled={current === count || undefined} onPress={() => changePage(current + 1)}>
-              <ChevronRight aria-hidden />
+              <ChevronRight aria-hidden className="rtl:rotate-180" />
             </Button>
           </Tooltip>
         </div>

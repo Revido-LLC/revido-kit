@@ -19,7 +19,7 @@
 | Row states | `background-hover`, `background-active`, `background-selected` | Menu items, option items, list and table rows |
 | Backdrop | `overlay`, `overlay-heavy` | Modal backdrops |
 
-Choose a tier through `src/lib/surface-styles.ts`; do not choose a neighboring fill in each component. Controls use `radius-control`, cards `radius-card`, overlays `radius-dialog`, and pills `radius-pill`. Interactive controls use `focus-visible:ring-3 focus-visible:ring-ring/35` and disabled opacity 50%. The hover fill for interactive rows is `background-hover`.
+Choose a tier through `src/lib/surface-styles.ts`; do not choose a neighboring fill in each component. Controls use `radius-control`, cards `radius-card`, overlays `radius-dialog`, and pills `radius-pill`. Interactive controls use `focus-visible:ring-2 focus-visible:ring-ring` and disabled opacity 50%. The hover fill for interactive rows is `background-hover`.
 
 ## Motion
 

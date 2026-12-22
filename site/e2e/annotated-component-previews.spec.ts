@@ -81,7 +81,8 @@ test('the editable title stays centered when editing', async ({page}) => {
 test('editor previews are usable and read-only references open contextual popovers', async ({page}) => {
   await page.goto('/components/editor');
   const editor = page.locator('.doc-preview').getByRole('textbox',{name:'Delivery brief'});
-  await expect(editor).toBeVisible();
+  // The editor bundle loads after the page; this waits for it, and does not measure speed.
+  await expect(editor).toBeVisible({timeout:15_000});
   const task = editor.getByRole('checkbox',{name:/Review page structure/});
   await expect(task).toBeChecked();
   await expect(task.locator('xpath=ancestor::*[@data-slot="checkbox"]')).toHaveAttribute('data-state','checked');

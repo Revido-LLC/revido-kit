@@ -16,13 +16,13 @@
     {
       "path": "components/submenu-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/submenu-trigger\nimport { SubmenuTrigger, MenuTrigger, Button, Menu, MenuItem, MenuSeparator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/submenu-trigger\nimport { SubmenuTrigger, MenuTrigger, Button, Menu, MenuItem, MenuSeparator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "stable",
-    "docs": "/design/components/submenu-trigger",
+    "docs": "https://kit.revido.co/components/submenu-trigger",
     "import": "import { SubmenuTrigger } from \"@revido/kit\";"
   }
 }

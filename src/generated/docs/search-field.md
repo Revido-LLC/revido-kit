@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { SearchField } from "@revido/kit";`
-- Live docs: /design/components/search-field
+- Live docs: https://kit.revido.co/components/search-field
 
 A search input: leading magnifier, clear (×) button once there is text,
 Escape clears, Enter fires `onSubmit`. 32px tall, 6px radius.
@@ -117,14 +117,14 @@ Usage fragment · Supply the application values shown below.
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [ComboBox](/design/components/combo-box.md)
-- [Input](/design/components/input.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Input](https://kit.revido.co/components/input.md)
 
 ## Agent readiness
 

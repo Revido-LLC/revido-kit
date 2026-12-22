@@ -10,6 +10,8 @@ import {brandPromptSuffix, loadBrandGuide, saveBrandGuide, themeFromGuide, type 
 import {findTypeface} from '../brand/typefaces';
 import {quickProjectEdits, studioStarters, type StudioSeed} from './starters';
 type Mode='embedded'|'workspace'|'share';
+/** `unavailable`: the builder loaded, but AI page generation is switched off, so only its starters work. */
+export type GenerationState = 'connecting' | 'ready' | 'unavailable';
 type ChatTurn = {
   id: number;
   prompt: string;
@@ -19,7 +21,7 @@ type StudioContextValue = {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
   mounted: boolean;
-  generationAvailable: boolean;
+  generation: GenerationState;
   prompt: string;
   error: string;
   turns: readonly ChatTurn[];
@@ -50,7 +52,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  const toggleTheme=useCallback(()=>setTheme(previous=>{const next=previous==='light'?'dark':'light';try{localStorage.setItem('revido-kit-theme',next)}catch{}return next}),[]);
  useEffect(()=>{const query=matchMedia('(prefers-color-scheme: dark)');const update=()=>{let saved:string|null=null;try{saved=localStorage.getItem('revido-kit-theme')}catch{}setTheme(saved==='dark'||saved==='light'?saved:query.matches?'dark':'light')};update();query.addEventListener('change',update);return ()=>query.removeEventListener('change',update)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark')},[theme]);
- const [mounted,setMounted]=useState(false);const [generationAvailable,setGenerationAvailable]=useState(false);const [prompt,setPromptState]=useState('');const [error,setError]=useState('');const [brand,setBrandState]=useState<BrandGuide|null>(null);const brandRef=useRef<BrandGuide|null>(null);
+ const [mounted,setMounted]=useState(false);const [generation,setGeneration]=useState<GenerationState>('connecting');const [prompt,setPromptState]=useState('');const [error,setError]=useState('');const [brand,setBrandState]=useState<BrandGuide|null>(null);const brandRef=useRef<BrandGuide|null>(null);
  const [turns, setTurns] = useState<ChatTurn[]>([]);
  const [submitting, setSubmitting] = useState(false);
  const [starter, setStarter] = useState<StudioSeed>();
@@ -169,9 +171,9 @@ export function StudioProvider({children}:{children:React.ReactNode}){
      const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',options),fetch('/api/health',options)]);
      if(manifestResponse.status===404&&healthResponse.status===404){
       // No studio in this environment (local dev, or a deployment without
-      // the Worker). That is the designed "being connected" state — the
-      // curated example is the experience, not a connection error.
-      return;
+      // the Worker). That is not a connection error: the page says generation
+      // is unavailable and offers the starters it can show on its own.
+      setGeneration('unavailable');return;
      }
      if(!manifestResponse.ok||!healthResponse.ok)throw new Error('Studio unavailable');
      const health:unknown=await healthResponse.json();
@@ -194,7 +196,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
       if(!applyStarter(active,choice.seed)&&choice.explicit&&choice.seed&&!draft.current)setPrompt(studioStarters[choice.seed].prompt);
      }
      if(previewTheme.current)active.setTheme?.(previewTheme.current);
-     active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(healthReady);return;
+     active.setPrompt(draft.current);setMounted(true);setGeneration(healthReady?'ready':'unavailable');return;
     }catch{
      if(abort.signal.aborted)return;
      if(attempt===2){setError('The builder could not connect. Refresh the page to try again.');return}
@@ -204,7 +206,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
   }
   void init();return ()=>{abort.abort();container.removeEventListener('revido:fork',fork);if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
  },[applyStarter,router,setPrompt]);
- return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand,setPreviewTheme,openLiveData}}>{children}<div ref={parking} hidden/></Context.Provider>;
+ return <Context.Provider value={{theme,toggleTheme,mounted,generation,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand,setPreviewTheme,openLiveData}}>{children}<div ref={parking} hidden/></Context.Provider>;
 }
 export function useStudio(){const value=useContext(Context);if(!value)throw new Error('StudioProvider is required');return value}
 export function StudioSlot({mode,initialSeed,previewTheme}:{mode:Mode;initialSeed?:StudioSeed;previewTheme?:KitThemeSnapshot}){

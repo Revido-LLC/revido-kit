@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { RecordSection } from "@revido/kit";`
-- Live docs: /design/components/record-section
+- Live docs: https://kit.revido.co/components/record-section
 
 Collapsible child lists or compact property groups in a RecordDrawer.
 Lists pass count (including zero) and addAction for a consistent header and
@@ -110,13 +110,13 @@ Usage fragment · Supply the application values shown below.
 
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [RecordDrawer](/design/components/record-drawer.md)
-- [Disclosure](/design/components/disclosure.md)
-- [PropertyField](/design/components/property-field.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
 
 ## Agent readiness
 
@@ -243,7 +243,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-section/record-drawer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-section/record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 

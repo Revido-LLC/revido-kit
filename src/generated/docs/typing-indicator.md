@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Feedback
 - Import: `import { TypingIndicator } from "@revido/kit";`
-- Live docs: /design/components/typing-indicator
+- Live docs: https://kit.revido.co/components/typing-indicator
 
 The quiet wait before an assistant's first words. Use while awaiting a reply;
 use WorkSteps once the assistant reports what it is doing.
@@ -97,9 +97,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Message](/design/components/message.md)
-- [WorkSteps](/design/components/work-steps.md)
-- [Spinner](/design/components/spinner.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [Spinner](https://kit.revido.co/components/spinner.md)
 
 ## Agent readiness
 

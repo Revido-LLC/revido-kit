@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { Slider } from "@revido/kit";`
-- Live docs: /design/components/slider
+- Live docs: https://kit.revido.co/components/slider
 
 Pick a number (or a range with two thumbs) by dragging along a track:
 6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,
@@ -90,12 +90,12 @@ Usage fragment · Supply the application values shown below.
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 
-- [NumberField](/design/components/number-field.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
 
 ## Agent readiness
 

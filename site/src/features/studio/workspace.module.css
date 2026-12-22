@@ -60,6 +60,8 @@
 .welcome { display: flex; flex-direction: column; gap: 12px; }
 .form { display: flex; flex-direction: column; gap: 8px; }
 .suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
+.alternatives { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; }
+.handoff { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .message { overflow-wrap: anywhere; }
 .composer {
   padding: 7px;

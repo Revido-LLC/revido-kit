@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { CitationMarker } from "@revido/kit";`
-- Live docs: /design/components/citation-marker
+- Live docs: https://kit.revido.co/components/citation-marker
 
 Numbered source marker with a read-only preview and a source-open action.
 
@@ -51,12 +51,12 @@ Usage fragment · Supply the application values shown below.
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [HoverCard](/design/components/hover-card.md)
-- [Sheet](/design/components/sheet.md)
+- [HoverCard](https://kit.revido.co/components/hover-card.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
 
 ## Agent readiness
 

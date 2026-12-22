@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Callout, Checklist, ChecklistProgress } from "@revido/kit";`
-- Live docs: /design/components/callout
+- Live docs: https://kit.revido.co/components/callout
 
 Inline context, feedback or a recoverable problem within a region.
 Use Checklist for readiness, Toaster for transient feedback and AlertDialog
@@ -148,19 +148,25 @@ Usage fragment · Supply the application values shown below.
 </Callout>
 ```
 
-### Literal requirements
+### Checklist before launch
 
-Render requirement states from JSON data; use href for an editing destination.
+Show what is done and what is missing, and give each open item an href to the place where it gets fixed.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />
+<Checklist
+  items={[
+    { id: "criteria", label: "Acceptance criteria", state: "done" },
+    { id: "review", label: "Client review", state: "done" },
+    { id: "preview", label: "Preview link", state: "missing", href: "/preview" },
+  ]}
+/>
 ```
 
-### Literal progress
+### Launch readiness count
 
-Pass done and total counts from getChecklistSummary(items) to show readiness progress.
+Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.
 
 Usage fragment · Supply the application values shown below.
 
@@ -180,10 +186,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [RecordDrawer](/design/components/record-drawer.md)
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Toaster](/design/components/toaster.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 

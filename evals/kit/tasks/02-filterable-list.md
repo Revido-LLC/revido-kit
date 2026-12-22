@@ -10,3 +10,12 @@ and a `ListView` of 5 fixture rows (`ListRow` title + subtitle + trailing Badge)
 - Display control is a single DisplayOptions — not separate Board/List buttons
 - Empty state uses Kit `EmptyState` when the search matches nothing
 - `kitEslint` (`--max-warnings 0`, restyle warnings count) + `tsc` clean; axe serious = 0
+
+## Checks
+
+- requires `<PageHeader\b`
+- requires `<(ViewToolbar|FilterBar)\b`
+- requires `<DisplayOptions\b`
+- requires `<ListView\b`
+- requires `<ListRow\b`
+- requires `<EmptyState\b`

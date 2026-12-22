@@ -6,7 +6,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageSummary } from "@revido/kit";`
-- Live docs: /design/components/page-summary
+- Live docs: https://kit.revido.co/components/page-summary
 
 A list page's metrics in one quiet line under the `ViewToolbar` —
 "€48k pipeline · €21k forecast · 2 overdue". Not the item count (that's the
@@ -31,7 +31,7 @@ count badge next to the title) and not for KPIs that need a card.
 | `items` (required) | `PageSummaryItem[]` |  | Items rendered by the page summary; provide them when configuring its content. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
@@ -73,10 +73,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 
@@ -140,4 +140,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-summary/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-summary/page-with-key-figures` — Put the numbers people check first between the header and the content.

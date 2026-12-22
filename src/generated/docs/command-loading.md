@@ -1,13 +1,14 @@
 # CommandLoading
 
-> Shown while results load (async search).
+> Shown while results load (async search); put it in the list.
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandLoading } from "@revido/kit";`
-- Live docs: /design/components/command-loading
+- Live docs: https://kit.revido.co/components/command-loading
 
-Shown while results load (async search). Renders as a progressbar; put it in the list.
+Shown while results load (async search); put it in the list. A listbox may only contain options and groups, so this is
+plain text there rather than a `progressbar`.
 
 ## When to use
 
@@ -29,11 +30,11 @@ Shown while results load (async search). Renders as a progressbar; put it in the
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `string` |  | Accessible name for progress; defaults to the localized "Loading…" message. |
+| `label` | `string` |  | Text shown when there are no children; defaults to the localized "Loading…" message. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Command](/design/components/command.md) for the complete composition.
+See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
 ## Examples
 
@@ -65,10 +66,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Dialog](/design/components/dialog.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Kbd](/design/components/kbd.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 
@@ -86,7 +87,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+      "description": "Text shown when there are no children; defaults to the localized \"Loading…\" message."
     },
     "children": {
       "x-kit": "node"
@@ -106,7 +107,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-loading/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-loading/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 

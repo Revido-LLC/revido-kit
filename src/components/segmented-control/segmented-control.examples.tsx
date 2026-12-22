@@ -46,9 +46,9 @@ function TextOnlyExample() {
   );
 }
 
-function LiteralAnatomy() {
+function TaskLayout() {
   const [value, setValue] = useState<"list" | "board">("list");
-  return <SegmentedControl aria-label="Layout" value={value} onChange={setValue} options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />;
+  return <SegmentedControl aria-label="Task layout" value={value} onChange={setValue} options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />;
 }
 
 export const { meta, examples } = defineExamples(
@@ -77,6 +77,19 @@ export const { meta, examples } = defineExamples(
     { name: "Text only",
     description: "Shows text only with SegmentedControl. Use it for switching Board and List views of one collection.", render: () => <TextOnlyExample />, code: `<SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />` },
 
-    { name: "Literal anatomy", description: "One controlled switcher; the sliding pill follows the selected layout.", render: () => <LiteralAnatomy />, code: "<SegmentedControl aria-label=\"Layout\" value=\"list\" options={[{ value: \"list\", label: \"List\" }, { value: \"board\", label: \"Board\" }]} />" },
+    {
+      name: "List or board",
+      description: "Offer two or three views of the same data, and keep the chosen one in state or the URL.",
+      render: () => <TaskLayout />,
+      code: `<SegmentedControl
+  aria-label="Task layout"
+  value="list"
+  onChange={setLayout}
+  options={[
+    { value: "list", label: "List" },
+    { value: "board", label: "Board" },
+  ]}
+/>`,
+    },
   ],
 );

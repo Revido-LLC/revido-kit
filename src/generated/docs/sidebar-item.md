@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarItem } from "@revido/kit";`
-- Live docs: /design/components/sidebar-item
+- Live docs: https://kit.revido.co/components/sidebar-item
 
 One navigation row: icon + label, 32px, tinted when active. In the rail it
 shows the icon only, with the label as a right-hand tooltip and still in
@@ -46,7 +46,7 @@ the accessible name. Navigating closes a peeking sidebar.
 | `trailing` | `ReactNode` |  | Non-interactive trailing visual. Give it a label when it conveys information. |
 | `trailingLabel` | `string` |  | Text for the trailing control in the sidebar item; customize it for the surrounding action. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -77,9 +77,9 @@ const [active, setActive] = useState("home");
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

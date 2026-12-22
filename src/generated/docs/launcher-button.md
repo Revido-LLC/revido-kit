@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Actions
 - Import: `import { LauncherButton } from "@revido/kit";`
-- Live docs: /design/components/launcher-button
+- Live docs: https://kit.revido.co/components/launcher-button
 
 A floating pill that opens an assistant or composer: leading mark, a prompt with an
 optional hint line, and its shortcut. It sits on the popover tier so it reads above page
@@ -82,14 +82,14 @@ Usage fragment · Supply the application values shown below.
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [CommandTrigger](/design/components/command-trigger.md)
-- [KbdGroup](/design/components/kbd-group.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [CommandTrigger](https://kit.revido.co/components/command-trigger.md)
+- [KbdGroup](https://kit.revido.co/components/kbd-group.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { MessagePreview } from "@revido/kit";`
-- Live docs: /design/components/message-preview
+- Live docs: https://kit.revido.co/components/message-preview
 
 Prepared message presentation. Consumers own provenance, pricing, drafts and every action.
 
@@ -70,8 +70,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ChatBubble](/design/components/chat-bubble.md)
-- [Notice](/design/components/notice.md)
+- [ChatBubble](https://kit.revido.co/components/chat-bubble.md)
+- [Notice](https://kit.revido.co/components/notice.md)
 
 ## Agent readiness
 

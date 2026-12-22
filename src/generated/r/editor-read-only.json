@@ -26,7 +26,7 @@
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/editor-read-only",
+    "docs": "https://kit.revido.co/components/editor-read-only",
     "import": "import { EditorReadOnly } from \"@revido/kit/editor\";"
   }
 }

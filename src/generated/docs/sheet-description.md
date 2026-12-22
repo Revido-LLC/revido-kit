@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { SheetDescription } from "@revido/kit";`
-- Live docs: /design/components/sheet-description
+- Live docs: https://kit.revido.co/components/sheet-description
 
 Supporting text, wired to `aria-describedby`. Same as `DialogDescription`.
 
@@ -30,7 +30,7 @@ Supporting text, wired to `aria-describedby`. Same as `DialogDescription`.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Sheet](/design/components/sheet.md) for the complete composition.
+See [Sheet](https://kit.revido.co/components/sheet.md) for the complete composition.
 
 ## Examples
 
@@ -71,9 +71,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [DialogTrigger](/design/components/dialog-trigger.md)
-- [ResizableGroup](/design/components/resizable-group.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [DialogTrigger](https://kit.revido.co/components/dialog-trigger.md)
+- [ResizableGroup](https://kit.revido.co/components/resizable-group.md)
 
 ## Agent readiness
 

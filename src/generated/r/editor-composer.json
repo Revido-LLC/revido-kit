@@ -26,7 +26,7 @@
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/editor-composer",
+    "docs": "https://kit.revido.co/components/editor-composer",
     "import": "import { EditorComposer } from \"@revido/kit/editor\";"
   }
 }

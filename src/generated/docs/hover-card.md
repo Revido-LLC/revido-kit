@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Overlays
 - Import: `import { HoverCard } from "@revido/kit";`
-- Live docs: /design/components/hover-card
+- Live docs: https://kit.revido.co/components/hover-card
 
 Non-modal rich preview anchored beside a link or button; no controls belong in a record preview.
 
@@ -65,9 +65,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Popover](/design/components/popover.md)
-- [RecordPreview](/design/components/record-preview.md)
-- [Tooltip](/design/components/tooltip.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [RecordPreview](https://kit.revido.co/components/record-preview.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

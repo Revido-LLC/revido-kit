@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { PropertyValue } from "@revido/kit";`
-- Live docs: /design/components/property-value
+- Live docs: https://kit.revido.co/components/property-value
 
 Quiet read-only record value with tabular numerals, optionally led by an icon.
 Use for computed facts in a property rail; use PropertySelect or
@@ -120,15 +120,17 @@ export default function Example() {
 }
 ```
 
-### Literal anatomy
+### Plain text value
 
-Static component anatomy; bind events in the consuming app.
+Show a fact that people can read here but have to change somewhere else.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyValue } from "@revido/kit";
-export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }
+export default function ProjectClient() {
+  return <PropertyValue>Harbor Studio</PropertyValue>;
+}
 ```
 
 ## Tokens
@@ -141,9 +143,9 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [PropertyNumber](/design/components/property-number.md)
-- [PropertyField](/design/components/property-field.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [PropertyNumber](https://kit.revido.co/components/property-number.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
 
 ## Agent readiness
 
@@ -369,4 +371,4 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 ## Candidates
 
 - `property-value/no-value-yet` — Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
-- `property-value/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `property-value/plain-text-value` — Show a fact that people can read here but have to change somewhere else.

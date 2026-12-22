@@ -16,13 +16,13 @@
     {
       "path": "components/sidebar-account.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-account\nimport { SidebarAccount, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-account\nimport { SidebarAccount, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/sidebar-account",
+    "docs": "https://kit.revido.co/components/sidebar-account",
     "import": "import { SidebarAccount } from \"@revido/kit\";"
   }
 }

@@ -1,0 +1,100 @@
+# Keeps generated docs current and prepares releases. See docs/automation.md.
+# The build runs repository code with a read-only token and hands over a patch; a second job, which runs no
+# package code, checks that patch against scripts/automation/policy.mjs before it writes anything.
+name: Kit maintenance
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  schedule:
+    - cron: '17 4 * * 1-5'
+    - cron: '47 5 * * 2'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: What to prepare
+        type: choice
+        options: [generated, release]
+        default: generated
+permissions:
+  contents: read
+concurrency:
+  group: kit-maintenance-${{ github.event.pull_request.number || 'staging' }}
+  cancel-in-progress: false
+env:
+  KIND: ${{ inputs.kind || (github.event.schedule == '47 5 * * 2' && 'release') || 'generated' }}
+jobs:
+  prepare:
+    if: vars.KIT_AUTOMATION == 'true' && (github.event_name != 'pull_request' || (github.event.pull_request.base.ref == 'staging' && github.event.pull_request.head.ref != 'main' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'merge-ready')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      sha: ${{ steps.patch.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || 'staging' }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          # No cache: a scheduled run shares it with `main`, and this job runs code from another commit.
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Apply pending changesets
+        if: env.KIND == 'release'
+        run: |
+          if find .changeset -name '*.md' ! -name README.md | grep -q .; then pnpm exec changeset version
+          else echo 'No pending changesets: nothing to release.' >> "$GITHUB_STEP_SUMMARY"; fi
+      - run: pnpm build && pnpm --filter @revido-kit/site build:previews
+      - id: patch
+        name: Collect the changed files
+        run: |
+          git add --all
+          git diff --cached --binary > "$RUNNER_TEMP/change.patch"
+          if [ "$KIND" = release ] && git diff --cached --quiet -- package.json; then changed=false
+          elif [ -s "$RUNNER_TEMP/change.patch" ]; then changed=true; else changed=false; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git diff --cached --stat | tail -20 >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: maintenance-patch
+          path: ${{ runner.temp }}/change.patch
+          retention-days: 7
+  propose:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      # This job picks the commit itself. The one the build reports only has to agree: repository code ran there, so
+      # trusting it would let that code choose an older, weaker copy of the check below.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || 'staging' }}
+      - name: Require the commit the patch was made from
+        env:
+          BUILT: ${{ needs.prepare.outputs.sha }}
+        run: |
+          [ "$(git rev-parse HEAD)" = "$BUILT" ] || { echo '::error::The branch moved while the patch was being built. Re-run all jobs, not only this one.'; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: maintenance-patch
+          path: ${{ runner.temp }}
+      - name: Check the patch, then push it
+        env:
+          PATCH: ${{ runner.temp }}/change.patch
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/automation/open-pr.sh

@@ -17,13 +17,13 @@
     {
       "path": "components/kanban-column.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kanban-column\nimport { KanbanColumn, Page, KanbanBoard, WorkItemKanbanCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Page bleed fill>\n      <KanbanBoard aria-label=\"Project delivery\">\n        <KanbanColumn name=\"Todo\" count={items.length} addAction={{ label: \"Add to Todo\", onPress: addItem }}>\n          {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}\n        </KanbanColumn>\n      </KanbanBoard>\n    </Page>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-column\nimport { KanbanColumn, Page, KanbanBoard, WorkItemKanbanCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Page bleed fill>\n      <KanbanBoard aria-label=\"Project delivery\">\n        <KanbanColumn name=\"Todo\" count={items.length} addAction={{ label: \"Add to Todo\", onPress: addItem }}>\n          {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}\n        </KanbanColumn>\n      </KanbanBoard>\n    </Page>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/kanban-column",
+    "docs": "https://kit.revido.co/components/kanban-column",
     "import": "import { KanbanColumn } from \"@revido/kit\";"
   }
 }

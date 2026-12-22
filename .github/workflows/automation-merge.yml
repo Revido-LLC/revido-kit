@@ -1,0 +1,53 @@
+# Merges the two branches automation owns once every Kit check passed on them. A release merge then stages the
+# package on npm. A maintainer approves it there and moves the latest tag: see docs/releases.md.
+name: Merge automation
+on:
+  workflow_run:
+    workflows: [Kit checks]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: automation-merge
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: vars.KIT_AUTOMATION == 'true' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.head_branch == 'automation/generated' || github.event.workflow_run.head_branch == 'automation/release')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Take the policy from staging, not from the branch being judged
+        run: git show origin/staging:scripts/automation/policy.mjs > scripts/automation/policy.mjs && git show origin/staging:scripts/automation/verify-change.mjs > scripts/automation/verify-change.mjs
+      - name: Merge only what automation is allowed to change
+        run: |
+          set -eu
+          kind=${BRANCH#automation/}
+          number=$(gh pr list --head "$BRANCH" --base staging --state open --json number,headRefOid,isCrossRepository --jq '.[] | select(.headRefOid == env.SHA and (.isCrossRepository | not)) | .number')
+          [ -n "$number" ] || { echo 'No open pull request for this commit.' >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          base=$(git merge-base origin/staging "$SHA")
+          git diff --name-only --no-renames -z "$base" "$SHA" | node scripts/automation/verify-change.mjs "$kind" "$base"
+          gh pr merge "$number" --squash --match-head-commit "$SHA"
+          # A merge made with this token starts no workflows, so start the ones a person's merge would.
+          gh workflow run ci.yml --ref staging
+          if [ "$kind" = release ]; then
+            merged=$(gh pr view "$number" --json mergeCommit --jq '.mergeCommit.oid // empty')
+            [ -n "$merged" ] || { echo '::error::Merged, but GitHub did not name the merge commit. Run release.yml on staging by hand.'; exit 1; }
+            gh workflow run release.yml --ref staging -f version="$(git show "$SHA:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')" -f commit="$merged" -f publish=true
+          fi

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableHeader } from "@revido/kit";`
-- Live docs: /design/components/table-header
+- Live docs: https://kit.revido.co/components/table-header
 
 ## When to use
 
@@ -26,7 +26,7 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Table](/design/components/table.md) for the complete composition.
+See [Table](https://kit.revido.co/components/table.md) for the complete composition.
 
 ## Examples
 
@@ -49,8 +49,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DataTable](/design/components/data-table.md)
-- [DataGrid](/design/components/data-grid.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [DataGrid](https://kit.revido.co/components/data-grid.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { DateRangePicker } from "@revido/kit";`
-- Live docs: /design/components/date-range-picker
+- Live docs: https://kit.revido.co/components/date-range-picker
 
 Start and end date segments in one field with a range-calendar popover.
 Use for periods (reporting ranges, leave, sprint dates).
@@ -102,8 +102,8 @@ export default function RangeFormats() {
 
 ## Related
 
-- [Calendar](/design/components/calendar.md)
-- [RangeCalendar](/design/components/range-calendar.md)
+- [Calendar](https://kit.revido.co/components/calendar.md)
+- [RangeCalendar](https://kit.revido.co/components/range-calendar.md)
 
 ## Agent readiness
 
@@ -275,7 +275,7 @@ export default function RangeFormats() {
 
 ## Candidates
 
-- `date-range-picker/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `date-range-picker/report-period` — Say what the range affects in the description, so people know what will change.
 - `date-range-picker/ghost-rail-values#ghost-2` — Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.
 
 ## Unsupported props

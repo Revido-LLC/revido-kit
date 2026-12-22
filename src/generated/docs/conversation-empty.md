@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Feedback
 - Import: `import { ConversationEmpty } from "@revido/kit";`
-- Live docs: /design/components/conversation-empty
+- Live docs: https://kit.revido.co/components/conversation-empty
 
 Greeting and starter prompts at the beginning of a conversation. Use before
 any messages exist; use EmptyState for an empty list or search result.
@@ -89,8 +89,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Conversation](/design/components/conversation.md)
-- [EmptyState](/design/components/empty-state.md)
+- [Conversation](https://kit.revido.co/components/conversation.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
 
 ## Agent readiness
 

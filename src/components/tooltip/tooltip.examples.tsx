@@ -67,7 +67,18 @@ export const { meta, examples } = defineExamples(
 </Tooltip>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Tooltip content="Open draft"><Button>Open</Button></Tooltip>), code: "<Tooltip content=\"Open draft\"><Button>Open</Button></Tooltip>" },
+    {
+      name: "What a button will do",
+      description: "Add the detail a short label leaves out, and never hide something people must read.",
+      render: () => (
+        <Tooltip content="Emails the invoice to Harbor Studio">
+          <Button>Send</Button>
+        </Tooltip>
+      ),
+      code: `<Tooltip content="Emails the invoice to Harbor Studio">
+  <Button>Send</Button>
+</Tooltip>`,
+    },
     {
       name: "Clipped text and links",
       description: "Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.",

@@ -62,6 +62,30 @@ export const { meta, examples } = defineExamples({
     render: () => <Callout tone="warning" density="compact" collapsible defaultExpanded={expanded} title="Ready for QA Review — 2 to go" summary={({ isExpanded, setExpanded }) => <><ChecklistProgress {...getChecklistSummary(transitionItems)} />{!isExpanded ? <Checklist variant="compact" items={transitionItems} onShowAll={() => setExpanded(true)} /> : null}</>}><Checklist items={transitionItems} grouped /></Callout>,
     code: `<Callout tone="warning" collapsible defaultExpanded={${expanded}} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n  <Checklist items={requirements} grouped />\n</Callout>`,
   })),
-  { name: "Literal requirements", description: "Render requirement states from JSON data; use href for an editing destination.", render: () => <Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />, code: '<Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />' },
-  { name: "Literal progress", description: "Pass done and total counts from getChecklistSummary(items) to show readiness progress.", render: () => <ChecklistProgress done={2} total={3} />, code: '<ChecklistProgress done={2} total={3} />' },
+  {
+      name: "Checklist before launch",
+      description: "Show what is done and what is missing, and give each open item an href to the place where it gets fixed.",
+      render: () => (
+        <Checklist
+          items={[
+            { id: "criteria", label: "Acceptance criteria", state: "done" },
+            { id: "review", label: "Client review", state: "done" },
+            { id: "preview", label: "Preview link", state: "missing", href: "/preview" },
+          ]}
+        />
+      ),
+      code: `<Checklist
+  items={[
+    { id: "criteria", label: "Acceptance criteria", state: "done" },
+    { id: "review", label: "Client review", state: "done" },
+    { id: "preview", label: "Preview link", state: "missing", href: "/preview" },
+  ]}
+/>`,
+    },
+  {
+      name: "Launch readiness count",
+      description: "Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.",
+      render: () => <ChecklistProgress done={2} total={3} />,
+      code: `<ChecklistProgress done={2} total={3} />`,
+    },
 ]);

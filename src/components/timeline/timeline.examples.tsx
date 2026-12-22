@@ -40,8 +40,38 @@ export const { meta, examples } = defineExamples({
   { name: "Collapsed history",
   description: "Shows collapsed history with Timeline. Use it for status changes, audit logs and activity dialogs.", render: () => <Timeline items={events} limit={1} now={now} />, code: '<Timeline items={events} limit={1} />' },
   { name: "Dated values per row", description: "One end-aligned value per row; day groups and times in an explicit zone.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="time" />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />' },
-  { name: "Literal history", description: "Pass dated event objects directly; now defaults to the current time.", render: () => <Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />, code: '<Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />' },
-  { name: "Literal event", description: "Use as=div when embedding an event outside a list.", render: () => <TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />, code: '<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />' },
+  {
+      name: "Invoice history",
+      description: "Pass plain event objects with a date; each row shows who did what and how long ago.",
+      render: () => (
+        <Timeline
+          items={[
+            { id: "paid", actor: "Harbor Studio", action: "paid the invoice", createdAt: "2026-10-14T09:30:00Z", leading: { kind: "status", category: "done" } },
+            { id: "sent", actor: "Priya Nair", action: "sent the invoice", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Priya Nair" } },
+          ]}
+        />
+      ),
+      code: `<Timeline
+  items={[
+    { id: "paid", actor: "Harbor Studio", action: "paid the invoice", createdAt: "2026-10-14T09:30:00Z", leading: { kind: "status", category: "done" } },
+    { id: "sent", actor: "Priya Nair", action: "sent the invoice", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Priya Nair" } },
+  ]}
+/>`,
+    },
+  {
+      name: "Latest update only",
+      description: "Set as to div when you show one event outside a list, such as the last change on a card.",
+      render: () => (
+        <TimelineItem
+          as="div"
+          event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+        />
+      ),
+      code: `<TimelineItem
+  as="div"
+  event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+/>`,
+    },
   {
     name: "Dutch labels (nl-NL)",
     description: "Day titles and times follow the Kit locale (KitProvider locale). The strings the Kit cannot translate for you are props: pass each in your language.",

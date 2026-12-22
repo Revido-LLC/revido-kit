@@ -70,7 +70,20 @@ const [open, setOpen] = useState(false);
       code: `<Popover placement="top" aria-label="Details">…</Popover>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>), code: "<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>" },
+    {
+      name: "Payment terms",
+      description: "Tuck a short explanation behind a button when only some people need it.",
+      render: () => (
+        <PopoverTrigger>
+          <Button variant="outline">Payment terms</Button>
+          <Popover>Invoices are due 30 days after they are sent.</Popover>
+        </PopoverTrigger>
+      ),
+      code: `<PopoverTrigger>
+  <Button variant="outline">Payment terms</Button>
+  <Popover>Invoices are due 30 days after they are sent.</Popover>
+</PopoverTrigger>`,
+    },
   ],
 );
 

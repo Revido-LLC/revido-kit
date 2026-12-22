@@ -8,3 +8,13 @@ Build a "Workspace Quota & Webhooks" card using Kit `Page`, `Card`, `IconTile` (
 - Zero outer margins (`mt-*`/`mb-*`), zero `p-0` card slot overrides, zero palette classes
 - `kitEslint` clean with `--max-warnings 0`; `tsc` clean
 - Light + dark render without console errors
+
+## Checks
+
+- requires `<ProgressRing\b`
+- requires `<AnnouncementBadge\b`
+- requires `<StepDots\b`
+- requires `copyable`
+- forbids `<svg[\s>]`
+- forbids `\bm[tbxy]-\d`
+- forbids `navigator\.clipboard`

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { Select, SelectItem, SelectSection } from "@revido/kit";`
-- Live docs: /design/components/select
+- Live docs: https://kit.revido.co/components/select
 
 Pick one option from a list in a popover. Trigger is 32px (28 compact),
 6px radius, raised surface; options are 28px rows with a check mark,
@@ -111,14 +111,22 @@ Usage fragment · Supply the application values shown below.
 </Select>
 ```
 
-### Literal anatomy
+### Invoice status by stage
 
-Static component anatomy; bind events in the consuming app.
+Group the options with SelectSection when a short list falls into clear stages.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Select label="Status" defaultSelectedKey="todo"><SelectSection title="Workflow"><SelectItem id="todo">Todo</SelectItem><SelectItem id="done">Done</SelectItem></SelectSection></Select>
+<Select label="Invoice status" defaultSelectedKey="sent">
+  <SelectSection title="Open">
+    <SelectItem id="draft">Draft</SelectItem>
+    <SelectItem id="sent">Sent</SelectItem>
+  </SelectSection>
+  <SelectSection title="Closed">
+    <SelectItem id="paid">Paid</SelectItem>
+  </SelectSection>
+</Select>
 ```
 
 ## Tokens
@@ -134,10 +142,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Option](/design/components/option.md)
-- [ComboBox](/design/components/combo-box.md)
-- [RadioGroup](/design/components/radio-group.md)
-- [Menu](/design/components/menu.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 
@@ -703,7 +711,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `select/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `select/invoice-status-by-stage` — Group the options with SelectSection when a short list falls into clear stages.
 
 ## Unsupported props
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { TabList } from "@revido/kit";`
-- Live docs: /design/components/tab-list
+- Live docs: https://kit.revido.co/components/tab-list
 
 The track holding the `Tab`s. Needs an `aria-label`. The selected pill (or
 secondary underline) slides between tabs via `segment-indicator`.
@@ -39,7 +39,7 @@ an items render function) so trailing sections can move into the menu.
 | `items` | `Iterable<T>` |  | Item objects in the collection. |
 | `render` | `DOMRenderFunction<"div", TabListRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
-See [Tabs](/design/components/tabs.md) for the complete composition.
+See [Tabs](https://kit.revido.co/components/tabs.md) for the complete composition.
 
 ## Examples
 
@@ -81,9 +81,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Toolbar](/design/components/toolbar.md)
-- [Button](/design/components/button.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

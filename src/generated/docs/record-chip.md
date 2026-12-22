@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { RecordChip } from "@revido/kit";`
-- Live docs: /design/components/record-chip
+- Live docs: https://kit.revido.co/components/record-chip
 
 Read-only inline record reference for message and document prose.
 
@@ -103,8 +103,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [RecordPreview](/design/components/record-preview.md)
-- [HoverCard](/design/components/hover-card.md)
+- [RecordPreview](https://kit.revido.co/components/record-preview.md)
+- [HoverCard](https://kit.revido.co/components/hover-card.md)
 - ReferenceChip (not in the Kit yet)
 
 ## Agent readiness

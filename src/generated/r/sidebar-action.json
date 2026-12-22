@@ -16,13 +16,13 @@
     {
       "path": "components/sidebar-action.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/sidebar-action\nimport { SidebarAction, SidebarContent, SidebarGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarContent>\n      <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n      <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n    </SidebarContent>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-action\nimport { SidebarAction, SidebarContent, SidebarGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarContent>\n      <SidebarAction href=\"/book\" icon={<Plus />}>New shipment</SidebarAction>\n      <SidebarGroup label=\"Shipping\">…</SidebarGroup>\n    </SidebarContent>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/sidebar-action",
+    "docs": "https://kit.revido.co/components/sidebar-action",
     "import": "import { SidebarAction } from \"@revido/kit\";"
   }
 }

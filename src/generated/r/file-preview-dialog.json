@@ -18,13 +18,13 @@
     {
       "path": "components/file-preview-dialog.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-preview-dialog\nimport { FilePreviewDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-preview-dialog\nimport { FilePreviewDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "overlays",
     "status": "beta",
-    "docs": "/design/components/file-preview-dialog",
+    "docs": "https://kit.revido.co/components/file-preview-dialog",
     "import": "import { FilePreviewDialog } from \"@revido/kit\";"
   }
 }

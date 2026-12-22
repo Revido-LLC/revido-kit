@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ComboChart } from "@revido/kit";`
-- Live docs: /design/components/combo-chart
+- Live docs: https://kit.revido.co/components/combo-chart
 
 Multi-series combination chart supporting positive/negative bars and overlaid lines
 on a shared Y-axis with an emphasized zero baseline, interactive legend, and shared
@@ -90,14 +90,25 @@ Usage fragment · Supply the application values shown below.
 <ComboChart data={[{ label: "Jul", values: { revenue: 0, net: 0 } }]} series={series} />
 ```
 
-### Literal anatomy
+### Logged hours against plan
 
-Static component anatomy; bind onCategoryPress in the consuming app.
+Draw what happened as bars and the plan as a dashed line on the same scale.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ComboChart aria-label="Revenue and target by month" data={months} series={series} />
+<ComboChart
+  aria-label="Logged and planned hours by week"
+  data={[
+    { label: "Week 1", values: { logged: 58, planned: 64 } },
+    { label: "Week 2", values: { logged: 71, planned: 64 } },
+    { label: "Week 3", values: { logged: 49, planned: 56 } },
+  ]}
+  series={[
+    { id: "logged", label: "Logged", mark: "bar", tone: 1 },
+    { id: "planned", label: "Planned", mark: "line", tone: 3, dashed: true },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -108,18 +119,18 @@ Usage fragment · Supply the application values shown below.
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [BarChart](/design/components/bar-chart.md)
-- [GroupedBarChart](/design/components/grouped-bar-chart.md)
-- [StackedBarChart](/design/components/stacked-bar-chart.md)
-- [Tooltip](/design/components/tooltip.md)
+- [BarChart](https://kit.revido.co/components/bar-chart.md)
+- [GroupedBarChart](https://kit.revido.co/components/grouped-bar-chart.md)
+- [StackedBarChart](https://kit.revido.co/components/stacked-bar-chart.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -253,7 +264,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `combo-chart/positive-and-negative-values` — Draws positive bars upward and negative bars downward from an emphasized zero baseline, overlaid with a dashed target line. (documented: Prop data is not a literal or binding.)
+- `combo-chart/logged-hours-against-plan` — Draw what happened as bars and the plan as a dashed line on the same scale.
 
 ## Unsupported props
 

@@ -54,11 +54,11 @@ const common = [
   "aria-invalid:active:border-destructive data-invalid:active:border-destructive invalid:active:border-destructive",
   "aria-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive",
   "aria-invalid:focus:border-destructive data-invalid:focus:border-destructive invalid:focus:border-destructive",
-  "aria-invalid:focus:ring-destructive/25 data-invalid:focus:ring-destructive/25",
+  "aria-invalid:focus:ring-destructive/70 data-invalid:focus:ring-destructive/70",
   "aria-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive",
-  "aria-invalid:[&:focus:not(:disabled):not([data-disabled])]:ring-destructive/25 data-invalid:[&:focus:not(:disabled):not([data-disabled])]:ring-destructive/25",
+  "aria-invalid:[&:focus:not(:disabled):not([data-disabled])]:ring-destructive/70 data-invalid:[&:focus:not(:disabled):not([data-disabled])]:ring-destructive/70",
   "aria-invalid:focus-visible:border-destructive data-invalid:focus-visible:border-destructive",
-  "aria-invalid:focus-visible:ring-destructive/25 data-invalid:focus-visible:ring-destructive/25",
+  "aria-invalid:focus-visible:ring-destructive/70 data-invalid:focus-visible:ring-destructive/70",
   // Disabled & read-only suppress hover/press feedback.
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:shadow-none",
   "disabled:hover:shadow-none data-disabled:hover:shadow-none disabled:active:shadow-none data-disabled:active:shadow-none",
@@ -91,7 +91,7 @@ export const controlVariants = cva(common, {
 /** Bare text inputs use the same frame with placeholder and selection styling. */
 export const controlInputVariants = cva([
   ...common,
-  "w-full placeholder:text-foreground-quaternary selection:bg-primary selection:text-primary-foreground",
+  "w-full placeholder:text-foreground-tertiary selection:bg-primary selection:text-primary-foreground",
 ], {
   variants: {
     size: {
@@ -110,7 +110,7 @@ export const controlInputVariants = cva([
 export const controlMultilineVariants = cva([
   ...common,
   "rounded-control",
-  "w-full placeholder:text-foreground-quaternary selection:bg-primary selection:text-primary-foreground",
+  "w-full placeholder:text-foreground-tertiary selection:bg-primary selection:text-primary-foreground",
 ], {
   variants: {
     size: {
@@ -125,7 +125,7 @@ export const controlMultilineVariants = cva([
 });
 
 export const controlAffordanceVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none",
   { variants: { size: {
     sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
     md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",

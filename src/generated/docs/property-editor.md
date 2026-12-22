@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { PropertyEditor } from "@revido/kit";`
-- Live docs: /design/components/property-editor
+- Live docs: https://kit.revido.co/components/property-editor
 
 Compact rich-text value surface for a PropertyField. Its content grows in
 the space the parent provides without unmounting the editor or its draft.
@@ -68,9 +68,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [PropertyField](/design/components/property-field.md)
-- [Editor](/design/components/editor.md)
-- [Dialog](/design/components/dialog.md)
+- [PropertyField](https://kit.revido.co/components/property-field.md)
+- [Editor](https://kit.revido.co/components/editor.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

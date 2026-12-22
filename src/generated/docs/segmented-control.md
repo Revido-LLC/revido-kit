@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SegmentedControl } from "@revido/kit";`
-- Live docs: /design/components/segmented-control
+- Live docs: https://kit.revido.co/components/segmented-control
 
 An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
 or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
@@ -96,14 +96,22 @@ Usage fragment · Supply the application values shown below.
 <SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
 ```
 
-### Literal anatomy
+### List or board
 
-One controlled switcher; the sliding pill follows the selected layout.
+Offer two or three views of the same data, and keep the chosen one in state or the URL.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SegmentedControl aria-label="Layout" value="list" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />
+<SegmentedControl
+  aria-label="Task layout"
+  value="list"
+  onChange={setLayout}
+  options={[
+    { value: "list", label: "List" },
+    { value: "board", label: "Board" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -116,9 +124,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tabs](/design/components/tabs.md)
-- [Switch](/design/components/switch.md)
-- [Select](/design/components/select.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
+- [Switch](https://kit.revido.co/components/switch.md)
+- [Select](https://kit.revido.co/components/select.md)
 
 ## Agent readiness
 
@@ -441,7 +449,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `segmented-control/literal-anatomy` — One controlled switcher; the sliding pill follows the selected layout.
+- `segmented-control/list-or-board` — Offer two or three views of the same data, and keep the chosen one in state or the URL.
 
 ## Unsupported props
 

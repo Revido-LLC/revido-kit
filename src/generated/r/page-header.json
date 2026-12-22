@@ -18,13 +18,13 @@
     {
       "path": "components/page-header.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-header\nimport { PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-header\nimport { PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "beta",
-    "docs": "/design/components/page-header",
+    "docs": "https://kit.revido.co/components/page-header",
     "import": "import { PageHeader } from \"@revido/kit\";"
   }
 }

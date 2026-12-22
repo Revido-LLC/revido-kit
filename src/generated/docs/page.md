@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido/kit";`
-- Live docs: /design/components/page
+- Live docs: https://kit.revido.co/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
 → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
@@ -111,34 +111,43 @@ Usage fragment · Supply the application values shown below.
 </PageContent>
 ```
 
-### Literal anatomy 1
+### Page with key figures
 
-Static component anatomy; bind events in the consuming app.
+Put the numbers people check first between the header and the content.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
+<PageProvider>
+  <PageBar crumbs={[{ label: "Invoices" }]} />
+  <PageContent>
+    <Page>
+      <PageHeader title="Invoices" count={12} />
+      <PageSummary items={[{ label: "Overdue", value: "1", tone: "danger" }, { label: "Due this week", value: "3" }]} />
+      <PageInset>Harbor Studio has one overdue invoice.</PageInset>
+    </Page>
+  </PageContent>
+</PageProvider>
 ```
 
-### Literal anatomy 2
+### Title for the page bar
 
-Static component anatomy; bind events in the consuming app.
+Render PageTitle on a record page to name it in the bar when the body already shows its own heading.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageTitle title="Drafts" count={1} />
+<PageTitle title="Clients" count={18} />
 ```
 
-### Literal anatomy 3
+### Item count badge
 
-Static component anatomy; bind events in the consuming app.
+Place PageCount after a heading you build yourself; screen readers hear the number with its title.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PageCount title="Drafts" count={1} />
+<PageCount title="Clients" count={18} />
 ```
 
 ### Large page title
@@ -175,10 +184,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 
@@ -235,7 +244,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page/page-with-key-figures` — Put the numbers people check first between the header and the content.
 
 ## Unsupported props
 

@@ -160,10 +160,34 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
-      name: "Literal rows and columns",
-      description: "JSON-safe accessor keys and scalar rows; use a helper for application renderers.",
-      render: () => <DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />,
-      code: `<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />`,
+      name: "Team members and roles",
+      description: "Point each column at a field with accessorKey when the cells only show plain text.",
+      render: () => (
+        <DataTable
+          aria-label="Team members"
+          data={[
+            { id: "priya", name: "Priya Nair", role: "Product designer" },
+            { id: "marco", name: "Marco Silva", role: "Engineer" },
+            { id: "lena", name: "Lena Fischer", role: "Project lead" },
+          ]}
+          columns={[
+            { accessorKey: "name", header: "Name", enableSorting: true },
+            { accessorKey: "role", header: "Role" },
+          ]}
+        />
+      ),
+      code: `<DataTable
+  aria-label="Team members"
+  data={[
+    { id: "priya", name: "Priya Nair", role: "Product designer" },
+    { id: "marco", name: "Marco Silva", role: "Engineer" },
+    { id: "lena", name: "Lena Fischer", role: "Project lead" },
+  ]}
+  columns={[
+    { accessorKey: "name", header: "Name", enableSorting: true },
+    { accessorKey: "role", header: "Role" },
+  ]}
+/>`,
     },
     {
       name: "Sortable + paginated",

@@ -16,13 +16,13 @@
     {
       "path": "components/collapsible-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/collapsible-card\nimport { CollapsibleCard, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CollapsibleCard\n      title=\"QA readiness\"\n      description=\"Release 2.4\"\n      summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n    >\n      <p>One acceptance check remains before handoff.</p>\n    </CollapsibleCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/collapsible-card\nimport { CollapsibleCard, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CollapsibleCard\n      title=\"QA readiness\"\n      description=\"Release 2.4\"\n      summary={<Badge size=\"sm\" variant=\"soft\" tone=\"info\">3 of 4</Badge>}\n    >\n      <p>One acceptance check remains before handoff.</p>\n    </CollapsibleCard>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "beta",
-    "docs": "/design/components/collapsible-card",
+    "docs": "https://kit.revido.co/components/collapsible-card",
     "import": "import { CollapsibleCard } from \"@revido/kit\";"
   }
 }

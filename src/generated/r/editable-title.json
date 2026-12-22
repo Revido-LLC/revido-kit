@@ -22,7 +22,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/editable-title",
+    "docs": "https://kit.revido.co/components/editable-title",
     "import": "import { EditableTitle } from \"@revido/kit\";"
   }
 }

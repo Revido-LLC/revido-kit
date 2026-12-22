@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { Amount } from "@revido/kit";`
-- Live docs: /design/components/amount
+- Live docs: https://kit.revido.co/components/amount
 
 A tabular, locale-aware number display for quantities, money and signed changes.
 Use in table cells, stats and summaries; use NumberField to edit a value.
@@ -92,15 +92,15 @@ Usage fragment · Supply the application values shown below.
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 
 ## Related
 
-- [StatCard](/design/components/stat-card.md)
-- [StatGroup](/design/components/stat-group.md)
-- [Breakdown](/design/components/breakdown.md)
-- [NumberField](/design/components/number-field.md)
-- [Timeline](/design/components/timeline.md)
+- [StatCard](https://kit.revido.co/components/stat-card.md)
+- [StatGroup](https://kit.revido.co/components/stat-group.md)
+- [Breakdown](https://kit.revido.co/components/breakdown.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
 
 ## Agent readiness
 

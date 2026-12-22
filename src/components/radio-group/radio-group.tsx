@@ -48,7 +48,7 @@ export function radioCircleClassName({
                 pressed ? "border-border-strong bg-background-active" : hovered ? "border-border-strong bg-background-hover" : undefined,
               ),
         ),
-    isFocusVisible && (isInvalid && !isSelected ? "ring-3 ring-destructive/25" : "ring-3 ring-ring/35"),
+    isFocusVisible && (isInvalid && !isSelected ? "ring-2 ring-destructive" : cn("ring-2 ring-ring", isSelected && "ring-offset-2 ring-offset-background")),
     isDisabled && "opacity-50",
   );
 }

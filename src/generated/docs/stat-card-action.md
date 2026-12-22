@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { StatCardAction } from "@revido/kit";`
-- Live docs: /design/components/stat-card-action
+- Live docs: https://kit.revido.co/components/stat-card-action
 
 Compact ghost button for a StatCard footer. Uses the same pill chrome as
 `Button variant="ghost" size="xs"` so it reads as a control, not body text.
@@ -34,7 +34,7 @@ Prefer this over `Button variant="link"` inside metric cards.
 | `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
-See [StatCard](/design/components/stat-card.md) for the complete composition.
+See [StatCard](https://kit.revido.co/components/stat-card.md) for the complete composition.
 
 ## Examples
 
@@ -64,11 +64,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
-- [PageSummary](/design/components/page-summary.md)
-- [Badge](/design/components/badge.md)
-- [Button](/design/components/button.md)
-- [StatCardAction](/design/components/stat-card-action.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [PageSummary](https://kit.revido.co/components/page-summary.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [StatCardAction](https://kit.revido.co/components/stat-card-action.md)
 
 ## Agent readiness
 

@@ -175,7 +175,7 @@ describe("Calendar", () => {
     const headers = document.querySelectorAll("th");
     expect(headers).toHaveLength(7);
     for (const header of headers) {
-      expect(header).toHaveClass("text-2xs", "text-foreground-quaternary");
+      expect(header).toHaveClass("text-2xs", "text-foreground-tertiary");
       expect(header).not.toHaveClass("uppercase");
     }
     expect(document.querySelector('[data-slot="calendar-summary"]')).toHaveClass("font-medium", "text-foreground-secondary");

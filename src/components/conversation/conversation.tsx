@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
 import { cn } from "../../lib/cn";
@@ -41,12 +42,12 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  */
 export function Conversation({
   children,
-  "aria-label": label = "Conversation",
+  "aria-label": labelOverride,
   isBusy = false,
   width = "readable",
   density = "default",
   stickToBottom = true,
-  jumpToLatestLabel = "Jump to latest",
+  jumpToLatestLabel: jumpToLatestLabelOverride,
   scrollClassName,
   logRef: forwardedLogRef,
   onLogScroll,
@@ -56,6 +57,9 @@ export function Conversation({
   ref,
   ...props
 }: ConversationProps) {
+  const t = useKitMessages();
+  const label = labelOverride ?? t("Conversation");
+  const jumpToLatestLabel = jumpToLatestLabelOverride ?? t("Jump to latest");
   const logRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const pinned = useRef(true);
@@ -120,7 +124,7 @@ export function Conversation({
         // position-exception: outline, jump control and fade overlay the log
         "absolute end-3 top-3 z-raised hidden @[42rem]/conversation:flex"
       } /> : null}
-      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle px-4 pt-10 pb-6 outline-none md:px-6 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35", scrollClassName)}>
+      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle px-4 pt-10 pb-6 outline-none md:px-6 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", scrollClassName)}>
         <div ref={contentRef} data-slot="conversation-content" className={cn("flex w-full min-w-0 flex-col", width === "readable" && "max-w-(--conversation-width)", density === "compact" ? "gap-9" : "gap-10")}>
           {children}
         </div>

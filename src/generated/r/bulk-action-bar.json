@@ -16,13 +16,13 @@
     {
       "path": "components/bulk-action-bar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/bulk-action-bar\nimport { BulkActionBar, Button, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/bulk-action-bar\nimport { BulkActionBar, Button, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "beta",
-    "docs": "/design/components/bulk-action-bar",
+    "docs": "https://kit.revido.co/components/bulk-action-bar",
     "import": "import { BulkActionBar } from \"@revido/kit\";"
   }
 }

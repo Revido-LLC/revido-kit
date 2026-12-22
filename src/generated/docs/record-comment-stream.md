@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordCommentStream } from "@revido/kit";`
-- Live docs: /design/components/record-comment-stream
+- Live docs: https://kit.revido.co/components/record-comment-stream
 
 One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.
 
@@ -37,18 +37,24 @@ One chronological conversation after the record body: quiet interleaved events, 
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 | `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
 
-See [RecordDrawer](/design/components/record-drawer.md) for the complete composition.
+See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
 ## Examples
 
-### Literal anatomy
+### Record inside another panel
 
 Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
+  <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
+  <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
+  <RecordCommentStream items={[]} composer="Comments open when the build starts." />
+  <RecordFooter primary={{ label: "Start build" }} />
+</RecordDrawer>
 ```
 
 ## Tokens
@@ -62,11 +68,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Peek](/design/components/peek.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [PropertySelect](/design/components/property-select.md)
-- [Disclosure](/design/components/disclosure.md)
-- [ProgressPill](/design/components/progress-pill.md)
+- [Peek](https://kit.revido.co/components/peek.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
 
 ## Agent readiness
 
@@ -383,7 +389,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
-- `record-comment-stream/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-comment-stream/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
 
 ## Unsupported props
 

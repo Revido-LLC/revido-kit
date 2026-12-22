@@ -38,7 +38,7 @@ describe("surface-styles interactive primitives", () => {
   it("exposes tactile press shadow, modular row padding, and consistent focus/row/disabled helpers", () => {
     expect(pressShadow).toContain("shadow-control-active");
     expect(pressShadow).toContain(":active:");
-    expect(focusRing).toContain("ring-ring/28");
+    expect(focusRing).toContain("ring-ring");
     expect(disabledState).toContain("data-disabled:opacity-50");
     expect(rowState).toContain("hover:bg-background-hover");
     expect(rowState).toContain("active:bg-background-active");

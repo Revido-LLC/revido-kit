@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { createPortal } from "react-dom";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ListBox } from "react-aria-components";
@@ -38,6 +39,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
   placement?: MenuPlacement;
   anchorRef?: RefObject<HTMLElement | null>;
 }) {
+  const t = useKitMessages();
   const id = useId();
   const menuRef = useRef<HTMLDivElement>(null);
   const filterScroll = useRef<HTMLDivElement>(null);
@@ -130,25 +132,29 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     measureFilterOverflow();
   }, [state.filterId, layout?.width]);
   const typeWords = filters.flatMap((filter) => filter.typeWords ?? []).join(", ");
-  const filterRow = filters.length ? <div role="group" aria-label="Filter by type" aria-description={`Or type a type word and a space, like ${filters.some((filter) => filter.id === "deals") ? "deal acme" : "doc onboarding"}. Type words: ${typeWords}. Control, Shift and the arrow keys change the filter.`} className="relative shrink-0 border-b border-border-subtle">
-    <div ref={filterScroll} onScroll={measureFilterOverflow} className="flex gap-1 overflow-x-auto whitespace-nowrap p-1.5 pr-16 scrollbar-subtle">
-      {[{ id: "all", label: "All" }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn("shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover", partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
-    </div>{fade ? <button type="button" aria-label="More filters" onPointerDown={(event) => event.preventDefault()}
+  const filterRow = filters.length ? <div role="group" aria-label={t("Filter by type")} aria-description={t("Or type a type word and a space, like {example}. Type words: {words}. Control, Shift and the arrow keys change the filter.", { example: filters.some((filter) => filter.id === "deals") ? "deal acme" : "doc onboarding", words: typeWords })} className="relative shrink-0 border-b border-border-subtle">
+    <div ref={filterScroll} onScroll={measureFilterOverflow} className="flex gap-1 overflow-x-auto whitespace-nowrap p-1.5 pe-16 scrollbar-subtle">
+      {[{ id: "all", label: t("All") }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn("shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover", partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
+    </div>{fade ? <button type="button" aria-label={t("More filters")} onPointerDown={(event) => event.preventDefault()}
       onClick={() => { const row = filterScroll.current; if (!row) return;
         const next = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")].find((button) => button.offsetLeft + button.offsetWidth > row.scrollLeft + row.clientWidth - 56);
         row.scrollTo({ left: next ? next.offsetLeft - 6 : row.scrollLeft + row.clientWidth / 2, behavior: "smooth" }); }}
-      className="absolute inset-y-0 right-0 inline-flex w-(--size-step-14) items-center justify-center gap-0.5 bg-linear-to-l from-popover from-75% to-popover/90 text-xs font-medium text-foreground-secondary hover:text-foreground focus-visible:outline focus-visible:outline-ring">More <ChevronRight className="size-(--size-step-3)" aria-hidden="true" /></button> : null}
+      className="absolute inset-y-0 end-0 inline-flex w-(--size-step-14) items-center justify-center gap-0.5 bg-linear-to-l from-popover from-75% to-popover/90 rtl:bg-linear-to-r text-xs font-medium text-foreground-secondary hover:text-foreground focus-visible:outline focus-visible:outline-ring">{t("More")} <ChevronRight className="size-(--size-step-3) rtl:rotate-180" aria-hidden="true" /></button> : null}
   </div> : null;
   const loading = state.loading && !state.items.length;
+  const filterName = filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase();
+  const noMatch = state.query
+    ? filterName ? t('No {label} match "{query}"', { label: filterName, query: state.query }) : t('No results match "{query}"', { query: state.query })
+    : filterName ? t("No {label} yet", { label: filterName }) : t("No results yet");
   const results = <ListBox id={id} aria-label={label} render={(props) => <div {...props} aria-busy={state.loading || undefined} />} selectionMode="none" className={cn("min-h-0 p-1 outline-none", short ? "overflow-visible" : "flex-[0_1_auto] overflow-y-auto")} onAction={(key) => state.choose(state.items.findIndex((item) => item.id === key))}>
     {children ?? state.items.map((item, index) => <SelectItem key={item.id} id={item.id} textValue={item.label} description={item.description} leading={item.leading ?? (item.icon ? { kind: "icon", icon: item.icon } : undefined)} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} /> : <div {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} />} className={cn("min-w-0 pointer-coarse:min-h-(--size-step-11)", index === state.index && "bg-background-hover")}><span className="block min-w-0 truncate" title={item.label}>{item.render ?? item.label}</span></SelectItem>)}
   </ListBox>;
   return !portalHost || !layout ? null : createPortal(<div ref={menuRef} data-slot="editor-suggestion-menu" data-side={layout.side} data-short={short || undefined} aria-label={label} className={cn(popoverSurface, "fixed z-popover flex flex-col overflow-hidden rounded-control border border-border-subtle bg-popover text-popover-foreground shadow-popover transition-none", className)} style={{ ...kitLayerStyle, top: layout.top - hostRect.top, left: layout.left - hostRect.left, width: layout.width, maxHeight: layout.height }}>
     {short ? <div className="min-h-0 flex-[0_1_auto] overflow-y-auto">{filterRow}{results}</div> : <><div className="shrink-0 px-2 pt-2 text-xs font-semibold">{label}</div>{filterRow}{results}</>}
-    {loading ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.loadingLabel ?? "Searching…"}</div> : null}
-    {state.noMatch ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.query ? `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} match "${state.query}"` : `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} yet`}</div> : null}
-    {state.trigger === "@" && !state.query && filters.length && !short ? <div className="px-2 py-1 text-xs text-foreground-tertiary">Tip: type {filters.some((filter) => filter.id === "deals") ? "deal acme to search deals only" : "doc onboarding to search docs only"}</div> : null}
+    {loading ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.loadingLabel ?? t("Searching…")}</div> : null}
+    {state.noMatch ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{noMatch}</div> : null}
+    {state.trigger === "@" && !state.query && filters.length && !short ? <div className="px-2 py-1 text-xs text-foreground-tertiary">{t(filters.some((filter) => filter.id === "deals") ? "Tip: type deal acme to search deals only" : "Tip: type doc onboarding to search docs only")}</div> : null}
     {state.announcement ? <div role="status" aria-live="polite" className={state.announcement.startsWith("Pick an option") ? "px-2 py-1 text-xs text-foreground-tertiary" : "sr-only"}>{state.announcement}</div> : null}
-    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : <div className="[&_a]:rounded-control [&_a]:text-foreground-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a]:outline-none [&_a:hover]:text-foreground [&_a:focus-visible]:ring-3 [&_a:focus-visible]:ring-ring/35">{footer ?? state.footer}</div>}
+    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : <div className="[&_a]:rounded-control [&_a]:text-foreground-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a]:outline-none [&_a:hover]:text-foreground [&_a:focus-visible]:ring-2 [&_a:focus-visible]:ring-ring">{footer ?? state.footer}</div>}
   </div>, portalHost);
 }

@@ -1,7 +1,7 @@
 /**
- * Generates packages/kit/src/generated/* from the token source.
+ * Generates src/generated/* from the token source.
  *
- *   pnpm --filter @revido/kit build          # one-off
+ *   pnpm build          # one-off
  *   pnpm --filter @revido/kit dev            # watch: re-renders on token edits,
  *                                            # Next/Tailwind then hot-reload
  *

@@ -26,6 +26,7 @@ function Demo({ initial = [], hasSave = false, ...props }: Partial<MapAreaEditor
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Demo />,
     component: "MapAreaEditor",
     category: "forms",
     status: "beta",

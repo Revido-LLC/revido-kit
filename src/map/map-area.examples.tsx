@@ -47,6 +47,7 @@ function ChooseZone() {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <DeliveryZones />,
     component: "MapArea",
     category: "data-display",
     status: "beta",

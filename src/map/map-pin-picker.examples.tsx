@@ -23,6 +23,7 @@ function Demo({ start = null, ...props }: Partial<MapPinPickerProps> & { start?:
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Demo />,
     component: "MapPinPicker",
     category: "forms",
     status: "beta",

@@ -18824,7 +18824,7 @@
       "subcomponents": [],
       "controls": {},
       "hasPlayground": false,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/map/map-area.examples.tsx",
       "examples": [
         {
@@ -18935,7 +18935,7 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/map/map-area-editor.examples.tsx",
       "examples": [
         {
@@ -19165,7 +19165,7 @@
         }
       },
       "hasPlayground": true,
-      "hasPreview": false,
+      "hasPreview": true,
       "source": "src/map/map-pin-picker.examples.tsx",
       "examples": [
         {

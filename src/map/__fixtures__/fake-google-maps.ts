@@ -30,7 +30,6 @@ export class FakeMap {
     element.style.position = "relative";
     element.style.overflow = "hidden";
     element.addEventListener("click", (event) => {
-      if ((event.target as Element).closest("[data-fake-marker]")) return;
       const box = element.getBoundingClientRect();
       this.press(this.pointAt(event.clientX - box.left, event.clientY - box.top));
     });
@@ -67,24 +66,38 @@ export class FakeMap {
   layout() { for (const marker of this.markers) marker.layout(); }
 }
 
-class FakeMarker {
+/**
+ * A real element, like Google's: with `gmpClickable` it is a named button that fires `gmp-click` on a press, Enter or
+ * Space and keeps that press away from the map. Google also moves between markers with the arrow keys; this does not.
+ */
+class FakeMarker extends HTMLElement {
   private owner: FakeMap | null = null;
   private point: LatLng | null = null;
-  private readonly element = document.createElement("div");
-  zIndex: number | null = null;
-  constructor({ map, content }: { map: FakeMap; content: HTMLElement }) {
-    this.element.dataset.fakeMarker = "";
-    this.element.style.cssText = "position:absolute;transform:translate(-50%,-100%)";
-    this.element.append(content);
+  private layer: number | null = null;
+  constructor({ map, content, gmpClickable }: { map: FakeMap; content: HTMLElement; gmpClickable?: boolean }) {
+    super();
+    this.style.cssText = "position:absolute;transform:translate(-50%,-100%)";
+    this.append(content);
+    this.setAttribute("role", gmpClickable ? "button" : "img");
+    if (gmpClickable) {
+      this.tabIndex = 0;
+      this.style.cursor = "pointer";
+      this.addEventListener("click", (event) => { event.stopPropagation(); this.dispatchEvent(new Event("gmp-click")); });
+      this.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); this.dispatchEvent(new Event("gmp-click")); } });
+    }
     this.map = map;
   }
+  get title() { return this.getAttribute("title") ?? ""; }
+  set title(title: string) { this.setAttribute("title", title); this.setAttribute("aria-label", title); }
+  get zIndex() { return this.layer; }
+  set zIndex(layer: number | null) { this.layer = layer; this.layout(); }
   get map() { return this.owner; }
   set map(map: FakeMap | null) {
     this.owner?.markers.delete(this);
     this.owner = map;
-    if (!map) return this.element.remove();
+    if (!map) { this.remove(); return; }
     map.markers.add(this);
-    map.element.append(this.element);
+    map.element.append(this);
     this.layout();
   }
   get position() { return this.point; }
@@ -92,9 +105,9 @@ class FakeMarker {
   layout() {
     if (!this.owner || !this.point) return;
     const at = toWorld(this.point), center = toWorld(this.owner.center), scale = 2 ** this.owner.zoom;
-    this.element.style.left = `calc(50% + ${(at.x - center.x) * scale}px)`;
-    this.element.style.top = `calc(50% + ${(at.y - center.y) * scale}px)`;
-    this.element.style.zIndex = String(this.zIndex ?? 0);
+    this.style.left = `calc(50% + ${(at.x - center.x) * scale}px)`;
+    this.style.top = `calc(50% + ${(at.y - center.y) * scale}px)`;
+    this.style.zIndex = String(this.layer ?? 0);
   }
 }
 
@@ -123,6 +136,7 @@ export function installFakeGoogleMaps(): () => void {
   const host = globalThis as unknown as { google?: unknown };
   const before = host.google;
   FakeMap.created = [];
+  if (!customElements.get("gmp-advanced-marker")) customElements.define("gmp-advanced-marker", FakeMarker as unknown as CustomElementConstructor);
   const maps = { Map: FakeMap, Polyline: FakePolyline, TrafficLayer: FakeTrafficLayer, marker: { AdvancedMarkerElement: FakeMarker } };
   host.google = { maps: { ...maps, importLibrary: async () => maps } };
   return () => { host.google = before; };

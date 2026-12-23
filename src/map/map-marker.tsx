@@ -1,11 +1,10 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Button as AriaButton } from "react-aria-components";
 import { cn } from "../lib/cn";
-import { focusRing } from "../lib/surface-styles";
+import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { useGoogleMap } from "./map-context";
 import type { LatLng } from "./types";
 
@@ -39,49 +38,71 @@ export interface MapMarkerProps {
   onPress?: () => void;
 }
 
-/**
- * A pin on a MapView, optionally numbered. With `onPress` it is a real button with a target of at least 48 px, in the
- * tab order, that answers Enter and Space.
- */
-export function MapMarker({ position, label, number, icon: Icon, tone = "primary", isSelected = false, onPress }: MapMarkerProps) {
+/** What MapPinPicker needs beyond the public props. */
+export interface MarkerPinProps extends MapMarkerProps {
+  onKeyDown?: (event: KeyboardEvent) => void;
+}
+
+/** MapMarker with keyboard events, for the Kit's own map parts. */
+export function MarkerPin({ position, label, number, icon: Icon, tone = "primary", isSelected = false, onPress, onKeyDown }: MarkerPinProps) {
   const map = useGoogleMap();
   const [host] = useState(() => document.createElement("div"));
   const [marker, setMarker] = useState<google.maps.marker.AdvancedMarkerElement | null>(null);
   const { lat, lng } = position;
+  const name = number === undefined ? label : `${number}. ${label}`;
+  const isButton = Boolean(onPress);
+  const latest = useRef({ onPress, onKeyDown });
+  useIsomorphicLayoutEffect(() => { latest.current = { onPress, onKeyDown }; });
 
   useEffect(() => {
-    const created = new google.maps.marker.AdvancedMarkerElement({ map, content: host });
+    // Google moves focus between markers itself and reports a tap on foreign buttons as a tap on the map. Its own
+    // clickable marker is the only one that works with touch, mouse and keyboard, so that element is the button.
+    const created = new google.maps.marker.AdvancedMarkerElement({ map, content: host, gmpClickable: isButton });
+    created.dataset.slot = "map-marker";
+    // The focus ring is drawn around the pin instead of around the pin and its label.
+    created.style.outline = "none";
+    const press = () => latest.current.onPress?.();
+    const keyDown = (event: KeyboardEvent) => latest.current.onKeyDown?.(event);
+    if (isButton) {
+      created.addEventListener("gmp-click", press);
+      created.addEventListener("keydown", keyDown);
+    }
     setMarker(created);
     return () => {
+      created.removeEventListener("gmp-click", press);
+      created.removeEventListener("keydown", keyDown);
       created.map = null;
       setMarker(null);
     };
-  }, [map, host]);
+  }, [map, host, isButton]);
   useEffect(() => { if (marker) marker.position = { lat, lng }; }, [marker, lat, lng]);
   useEffect(() => { if (marker) marker.zIndex = isSelected ? SELECTED_LAYER : null; }, [marker, isSelected]);
+  useEffect(() => {
+    if (!marker) return;
+    marker.title = name;
+    if (isButton) marker.setAttribute("aria-pressed", String(isSelected));
+  }, [marker, name, isButton, isSelected]);
 
-  const name = number === undefined ? label : `${number}. ${label}`;
-  const shape = "flex min-h-(--size-step-12) min-w-(--size-step-12) flex-col items-center justify-end gap-1 font-sans";
-  const pin = (
-    <>
+  return createPortal(
+    <div data-tone={tone} className="flex min-h-(--size-step-12) min-w-(--size-step-12) flex-col items-center justify-end gap-1 font-sans">
       {isSelected ? <span aria-hidden className="max-w-(--size-step-56) truncate rounded-control border border-border bg-popover px-2 py-1 text-xs font-medium text-foreground shadow-popover">{label}</span> : null}
-      <span aria-hidden className="grid justify-items-center">
+      <span aria-hidden data-slot="map-marker-pin" className="grid justify-items-center rounded-control [[data-slot=map-marker]:focus-visible_&]:ring-2 [[data-slot=map-marker]:focus-visible_&]:ring-ring">
         <svg viewBox="0 0 36 44" className={cn("col-start-1 row-start-1 drop-shadow-sm", isSelected ? "h-(--size-step-14) w-(--size-step-12)" : "h-(--size-step-11) w-(--size-step-9)", TONES[tone].pin)}>
           <path d="M18 43C18 43 34 29.5 34 17.5A16 16 0 1 0 2 17.5C2 29.5 18 43 18 43Z" fill="currentColor" className="stroke-background-raised" strokeWidth={2} />
         </svg>
-        <span className={cn("col-start-1 row-start-1 flex items-center justify-center text-sm font-semibold tabular-nums [&_svg]:size-(--size-step-4)", isSelected ? "h-(--size-step-11)" : "h-(--size-step-9)", TONES[tone].content)}>
+        <span className={cn("relative col-start-1 row-start-1 flex items-center justify-center text-sm font-semibold tabular-nums [&_svg]:size-(--size-step-4)", isSelected ? "h-(--size-step-11)" : "h-(--size-step-9)", TONES[tone].content)}>
           {number ?? (Icon ? <Icon /> : <span className="size-(--size-step-2) rounded-pill bg-current" />)}
         </span>
       </span>
-    </>
-  );
-
-  return createPortal(
-    onPress ? (
-      <AriaButton data-slot="map-marker" data-tone={tone} aria-label={name} aria-pressed={isSelected} onPress={onPress} className={cn(shape, "cursor-pointer rounded-control", focusRing)}>{pin}</AriaButton>
-    ) : (
-      <div data-slot="map-marker" data-tone={tone} role="img" aria-label={name} className={shape}>{pin}</div>
-    ),
+    </div>,
     host,
   );
+}
+
+/**
+ * A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers
+ * Enter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.
+ */
+export function MapMarker(props: MapMarkerProps) {
+  return <MarkerPin {...props} />;
 }

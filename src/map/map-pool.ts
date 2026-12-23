@@ -18,7 +18,14 @@ export function takeMap(mapId: string, scheme: ColorScheme, options: google.maps
   }
   const element = document.createElement("div");
   element.style.height = "100%";
-  return { key, element, map: new google.maps.Map(element, { ...options, mapId, colorScheme: scheme === "dark" ? "DARK" : "LIGHT" }) };
+  const map = new google.maps.Map(element, {
+    ...options,
+    mapId,
+    colorScheme: scheme === "dark" ? "DARK" : "LIGHT",
+    // Image tiles look the same on every device. Vector tiles need WebGL, which weak phones lack or run out of.
+    renderingType: "RASTER" as google.maps.RenderingType,
+  });
+  return { key, element, map };
 }
 
 export function releaseMap(entry: PooledMap): void {

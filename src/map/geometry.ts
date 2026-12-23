@@ -36,19 +36,27 @@ export function offsetByPixels(point: LatLng, dx: number, dy: number, zoom: numb
   return fromWorld({ x: world.x + dx / scale, y: Math.max(0, Math.min(TILE, world.y + dy / scale)) });
 }
 
+export interface Padding { top: number; bottom: number; side: number }
+
 /**
  * The camera that shows every point inside a box, `padding` px clear of its edges. One point, or points almost on top
  * of each other, stop at `maxZoom` (street level) instead of zooming in until no street name is left.
  */
-export function cameraFor(points: readonly LatLng[], size: { width: number; height: number }, padding: number, maxZoom = 15): Camera | null {
+export function cameraFor(points: readonly LatLng[], size: { width: number; height: number }, padding: Padding, maxZoom = 15): Camera | null {
   if (!points.length) return null;
   const world = points.map(toWorld);
-  const xs = world.map(({ x }) => x), ys = world.map(({ y }) => y);
-  const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
-  const room = (length: number) => Math.max(length - padding * 2, length / 4, 1);
-  const zoomFor = (span: number, length: number) => span > 0 ? Math.log2(room(length) / span) : Infinity;
-  const zoom = Math.max(0, Math.min(maxZoom, Math.floor(zoomFor(right - left, size.width)), Math.floor(zoomFor(bottom - top, size.height))));
-  return { center: fromWorld({ x: (left + right) / 2, y: (top + bottom) / 2 }), zoom };
+  const ys = world.map(({ y }) => y), top = Math.min(...ys), bottom = Math.max(...ys);
+  // The world is round: start east of the widest empty stretch, so points on both sides of the 180th meridian stay together.
+  const xs = world.map(({ x }) => x).sort((a, b) => a - b);
+  let left = xs[0]!, right = xs[xs.length - 1]!, widest = TILE - (right - left);
+  for (let index = 1; index < xs.length; index += 1) {
+    const gap = xs[index]! - xs[index - 1]!;
+    if (gap > widest) { widest = gap; left = xs[index]!; right = xs[index - 1]! + TILE; }
+  }
+  const zoomFor = (span: number, length: number, taken: number) => span > 0 ? Math.floor(Math.log2(Math.max(length - taken, length / 4, 1) / span)) : Infinity;
+  const zoom = Math.max(0, Math.min(maxZoom, zoomFor(right - left, size.width, padding.side * 2), zoomFor(bottom - top, size.height, padding.top + padding.bottom)));
+  const lift = (padding.top - padding.bottom) / 2 / 2 ** zoom;
+  return { center: fromWorld({ x: (left + right) / 2, y: (top + bottom) / 2 - lift }), zoom };
 }
 
 /**

@@ -16,8 +16,8 @@ import { useMapConfig, useMapStatus } from "./map-provider";
 import { tokenColor, useColorScheme } from "./theme";
 import type { LatLng } from "./types";
 
-/** Room around fitted points: a selected marker with its name, and the zoom buttons. */
-const FIT_PADDING = 64;
+/** Room around fitted points: a selected pin with its name stands above its point, the zoom buttons take the side. */
+const FIT_PADDING = { top: 96, bottom: 32, side: 64 };
 
 export interface MapViewProps {
   /** What the map shows, for screen readers, e.g. "Today's deliveries". */

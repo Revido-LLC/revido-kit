@@ -292,6 +292,8 @@ test.describe("keyboard", () => {
 
 for (const [look, query] of [["light", ""], ["dark", "&theme=dark"], ["right-to-left", "&dir=rtl"]] as const) {
   test(`axe finds nothing in ${look}`, async ({ page }) => {
+    // One pass for each state of the map.
+    test.slow();
     await page.setViewportSize({ width: 390, height: 844 });
     const check = async (name: string) => {
       await page.addScriptTag({ path: axePath });

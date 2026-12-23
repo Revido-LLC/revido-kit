@@ -240,7 +240,7 @@ function nodeChecks(nextDir: string, viteDir: string) {
   if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");
   const callsGoogle = (page: string) => {
     const bundle = join(viteDir, "dist", page, "assets");
-    return readdirSync(bundle).some((file) => file.endsWith(".js") && readFileSync(join(bundle, file), "utf8").includes("maps.googleapis.com"));
+    return readdirSync(bundle).some((file) => file.endsWith(".js") && readFileSync(join(bundle, file), "utf8").includes("/maps/api/js"));
   };
   if (callsGoogle("no-map")) problems.push("an app that does not import @revido/kit/map still ships the Google Maps loader");
   // Without this the check above would also pass if the address moved or the bundle were somewhere else.

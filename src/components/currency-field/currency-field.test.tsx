@@ -257,6 +257,11 @@ describe("CurrencyField in forms", () => {
     expect(onChange).toHaveBeenLastCalledWith(3.8, { refusal: null });
   });
 
+  it("shows a NaN, which other number fields use for empty, as empty", () => {
+    render(<CurrencyField aria-label="Amount" value={Number.NaN} />);
+    expect(input()).toHaveValue("");
+  });
+
   it("gives a ref to the text input", () => {
     const ref = createRef<HTMLInputElement>();
     render(<CurrencyField aria-label="Amount" ref={ref} />);

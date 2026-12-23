@@ -55,7 +55,7 @@ export interface CurrencyFieldProps {
   description?: ReactNode;
   /** Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages. */
   errorMessage?: string | ((validation: CurrencyFieldValidation) => ReactNode);
-  /** The amount (controlled); `null` when empty. */
+  /** The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`. */
   value?: number | null;
   /** The initial amount (uncontrolled). */
   defaultValue?: number | null;
@@ -202,7 +202,7 @@ export function CurrencyField({
   const [validating, setValidating] = useState(false);
   // Controlled: show a value the parent sends that this field did not report.
   const [synced, setSynced] = useState(value);
-  if (value !== undefined && value !== synced) {
+  if (value !== undefined && !Object.is(value, synced)) {
     setSynced(value);
     if (!Object.is(value, state.value)) setState(textFromValue(value, options));
   }

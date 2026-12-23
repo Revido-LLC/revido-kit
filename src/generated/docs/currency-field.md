@@ -67,7 +67,7 @@ show an amount use Amount. Works in native forms (`name`) and with React Hook Fo
 | `shape` | `ControlShape` | `"control"` | Corner radius of the frame: `control` (default) for forms, `pill` for toolbars. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch. |
 | `startAdornment` | `ReactNode` |  | A unit before the amount. Replaces the currency symbol. |
-| `value` | `number` |  | The amount (controlled); `null` when empty. |
+| `value` | `number` |  | The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment; choose the variant that matches its context and emphasis. |
 
 ## Examples
@@ -189,7 +189,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "The amount (controlled); `null` when empty."
+      "description": "The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`."
     },
     "defaultValue": {
       "anyOf": [

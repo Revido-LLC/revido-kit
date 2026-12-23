@@ -185,6 +185,26 @@ describe("NumberField reading and stepping", () => {
     expect(onChange).toHaveBeenLastCalledWith(123);
   });
 
+  it.each([
+    ["en-US", "1,000", "1,0000", 10000],
+    ["en-US", "1,500", "1,5000", 15000],
+    ["en-US", "12,500", "12,50", 1250],
+    ["en-US", "1,000,000", "1,000,00", 100000],
+    ["de-DE", "1.000", "1.0000", 10000],
+  ])("goes on from thousands somebody typed: %s %s then %s", (locale, typed, next, number) => {
+    const onChange = vi.fn();
+    render(<I18nProvider locale={locale}><NumberField aria-label="Sum" defaultValue={7} onChange={onChange} /></I18nProvider>);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    act(() => input.focus());
+    for (let end = 1; end <= typed.length; end += 1) {
+      fireEvent.input(input, { target: { value: typed.slice(0, end) }, inputType: "insertText", data: typed[end - 1] });
+    }
+    const isLonger = next.length > typed.length;
+    fireEvent.input(input, { target: { value: next }, inputType: isLonger ? "insertText" : "deleteContentBackward", data: isLonger ? next.at(-1) : null });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenLastCalledWith(number);
+  });
+
   it("understands a pasted amount in either notation", () => {
     const onChange = show({});
     for (const text of ["12.500,00", "12,500.00", "12 500", "12,500"]) {

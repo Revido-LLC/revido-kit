@@ -6061,7 +6061,7 @@
               "type": "null"
             }
           ],
-          "description": "The amount (controlled); `null` when empty."
+          "description": "The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`."
         },
         "defaultValue": {
           "anyOf": [
@@ -15728,7 +15728,7 @@
           "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
           "default": []
         },
-        "start": {
+        "defaultCenter": {
           "type": "object",
           "properties": {
             "lat": {

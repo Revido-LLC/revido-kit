@@ -84,10 +84,12 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     setInputValue: (nextText) => {
       const event = edit.current;
       edit.current = null;
-      setShown((current) => ({
-        text: nextText,
-        inserted: Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join(""),
-      }));
+      setShown((current) => {
+        const inserted = Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join("");
+        // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
+        const isGrouped = text.decimalAt(nextText, inserted) === -1 && !Number.isNaN(text.parse(nextText, inserted));
+        return { text: nextText, inserted: isGrouped ? "" : inserted };
+      });
     },
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,

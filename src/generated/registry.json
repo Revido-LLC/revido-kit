@@ -10108,7 +10108,7 @@
           "name": "value",
           "type": "number",
           "required": false,
-          "description": "The amount (controlled); `null` when empty.",
+          "description": "The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`.",
           "source": "kit"
         },
         {
@@ -19282,8 +19282,8 @@
       "examples": [
         {
           "name": "New area",
-          "description": "An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
-          "code": "const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-128) min-w-0\">\n    <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />\n  </div>\n</MapProvider>"
+          "description": "An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-128) min-w-0\">\n    <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n  </div>\n</MapProvider>"
         },
         {
           "name": "Next to other areas",
@@ -19324,6 +19324,13 @@
           "source": "kit"
         },
         {
+          "name": "defaultCenter",
+          "type": "LatLng",
+          "required": false,
+          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`.",
+          "source": "kit"
+        },
+        {
           "name": "gestures",
           "type": "\"cooperative\" | \"greedy\"",
           "required": false,
@@ -19344,13 +19351,6 @@
           "required": false,
           "default": "[]",
           "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
-          "source": "kit"
-        },
-        {
-          "name": "start",
-          "type": "LatLng",
-          "required": false,
-          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`.",
           "source": "kit"
         },
         {

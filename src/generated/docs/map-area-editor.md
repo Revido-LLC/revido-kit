@@ -38,17 +38,17 @@ wrap on a phone. Use it for delivery zones and service areas; to only show areas
 | `label` (required) | `string` |  | What is being drawn, for screen readers, e.g. "Delivery zone North". |
 | `onChange` (required) | `(points: LatLng[]) => void` |  | Called once for every finished change, with corners rounded to 6 decimals (about 10 cm). An unfinished or crossing outline is passed on too: check it with `areaProblem` before you save. |
 | `value` (required) | `readonly LatLng[]` |  | The corners in order, or an empty array to start a new area. The shape closes itself. |
+| `defaultCenter` | `LatLng` |  | Where the map starts while there are no corners. Without it, the map starts at `others`. |
 | `gestures` | `"cooperative" \| "greedy"` |  | `cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only where the map fills the screen and there is no page to scroll. |
 | `isDisabled` | `boolean` | `false` | Shows the area without letting anyone change it. |
 | `others` | `readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]` | `[]` | Areas shown for reference, such as the neighbouring zones. They cannot be changed here. |
-| `start` | `LatLng` |  | Where the map starts while there are no corners. Without it, the map starts at `others`. |
 | `tone` | `MapAreaTone` | `1` | Colour of the area, from 1 to 8. |
 
 ## Examples
 
 ### New area
 
-An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.
+An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.
 
 Usage fragment · Supply the application values shown below.
 
@@ -57,7 +57,7 @@ const [points, setPoints] = useState<readonly LatLng[]>([]);
 
 <MapProvider apiKey={mapsKey} mapId={mapId}>
   <div className="flex h-(--size-step-128) min-w-0">
-    <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />
+    <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />
   </div>
 </MapProvider>
 ```
@@ -197,7 +197,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
       "default": []
     },
-    "start": {
+    "defaultCenter": {
       "type": "object",
       "properties": {
         "lat": {
@@ -295,7 +295,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-area-editor/new-area` — An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone. (documented: Example requires local variables, functions or state.)
+- `map-area-editor/new-area` — An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone. (documented: Example requires local variables, functions or state.)
 
 ## Unsupported props
 

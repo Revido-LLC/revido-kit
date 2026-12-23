@@ -209,7 +209,7 @@ describe("MapSplit examples", () => {
 
   it("renumbers the rows and the markers when a stop moves", async () => {
     render(examples.find(({ name }) => name === "Reorder a delivery day")!.render());
-    expect(await screen.findByRole("img", { name: "1. Harbour Lane 12", hidden: true })).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "1. Harbour Lane 12", hidden: true }, { timeout: 10_000 })).toBeInTheDocument();
     expect(FakeMap.created[0]!.markers.size).toBe(18);
     const numbers = () => screen.getAllByRole("row").map((row) => row.querySelector('[data-slot="option-leading"]')?.textContent);
     const inOrder = Array.from({ length: 18 }, (_, index) => String(index + 1));

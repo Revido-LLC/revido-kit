@@ -37,7 +37,7 @@ Use the Kit primitive and semantic props directly instead of custom wrappers, SV
 | Circular or half-circle quota dial | `<ProgressRing value={72} shape="circle" \| "arc" valueText="..." caption="..." />` | Hand-rolled `<svg>`, `valueFormatter` callbacks |
 | Linear multi-segment or target bar | `<Meter />`; table cell chip: `<ProgressPill />` | Custom CSS progress `<div>` |
 | Joined input prefix/suffix or copy button | `<TextField prefix="https://" suffix=".revido.co" copyable />` | Flex wrapper `<div>` + `<Input>` + manual copy handler |
-| Places on a map | `<MapView>` with `<MapMarker>` and `<MapRoute>` inside `<MapProvider>`; list next to it: `<MapSplit>` (all from `@revido/kit/map`) | A Google Maps package, an embedded `<iframe>`, an API key in the source |
+| Places on a map | `<MapView>` with `<MapMarker>` and `<MapRoute>` inside `<MapProvider>`; areas such as delivery zones: `<MapArea>`, drawn by people: `<MapAreaEditor>`; list next to it: `<MapSplit>` (all from `@revido/kit/map`) | A Google Maps package, an embedded `<iframe>`, an API key in the source |
 | Release / feature pill with safe link | `<AnnouncementBadge lead="New" title="..." icon="sparkles" href="/changelog" />` | Raw `<a>` + nested `<Badge>` |
 | Onboarding / carousel dot or line indicator | `<StepDots count={4} variant="dots" \| "lines" framed />` (`<AgentStepDots>` for `stepDots.goTo`) | Custom button dot rows |
 | Layered halo icon marker | `<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />` | `className="ring-4"` on `IconTile` |

@@ -7,8 +7,8 @@
 - Import: `import { MapMarker } from "@revido/kit/map";`
 - Live docs: https://kit.revido.co/components/map-marker
 
-A pin on a MapView, optionally numbered. With `onPress` it is a real button with a target of at least 48 px, in the
-tab order, that answers Enter and Space.
+A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers
+Enter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.
 
 ## When to use
 
@@ -31,10 +31,10 @@ tab order, that answers Enter and Space.
 | `label` (required) | `string` |  | Name of the place. Announced to screen readers, and shown above the pin while it is selected. |
 | `position` (required) | `LatLng` |  | Where the tip of the pin stands. |
 | `icon` | `LucideIcon` |  | Icon inside the pin when there is no number. |
-| `isSelected` | `boolean` | `false` | Shows the label, enlarges the pin and brings it to the front. |
+| `isSelected` | `boolean` |  | Shows the label, enlarges the pin and brings it to the front. |
 | `number` | `number` |  | Number inside the pin, such as the order of a stop. It is announced before the label. |
 | `onPress` | `(() => void)` |  | Makes the marker a button. Without it the marker is only a picture. |
-| `tone` | `MapMarkerTone` | `"primary"` | Colour of the pin. Say the meaning in `label` too: colour alone is not enough. |
+| `tone` | `MapMarkerTone` |  | Colour of the pin. Say the meaning in `label` too: colour alone is not enough. |
 
 ## Examples
 
@@ -120,13 +120,11 @@ Usage fragment · Supply the application values shown below.
         "warning",
         "danger"
       ],
-      "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
-      "default": "primary"
+      "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough."
     },
     "isSelected": {
       "type": "boolean",
-      "description": "Shows the label, enlarges the pin and brings it to the front.",
-      "default": false
+      "description": "Shows the label, enlarges the pin and brings it to the front."
     }
   },
   "additionalProperties": false,

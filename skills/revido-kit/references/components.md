@@ -30,6 +30,8 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **FileDropZone**: Collect attachments or import files before application-owned upload. Not for: Upload progress and existing attachments need a separate file list.
 - **Input**: New forms: TextField (label, description, error wired by React Aria). Not for: Numbers with steppers or currency — use NumberField.
 - **Label**: Naming a form control — every input needs a visible label or an aria-label. Not for: Section titles or headings — use heading text styles.
+- **MapAreaEditor** (`@revido/kit/map`): Drawing a delivery zone, a service area or a region. Not for: Showing areas without changing them: use MapView with MapArea.
+- **MapPinPicker** (`@revido/kit/map`): Setting an exact point that a street address cannot give, such as an entrance or a loading dock. Not for: Entering a postal address: use AddressFields.
 - **ModelPicker**: A conversation can switch between available AI models. Not for: Only one model is available; show its name as text.
 - **MultiComboBox**: Pick several tags, people or linked records from a searchable collection. Not for: One selection — use ComboBox.
 - **NumberField**: Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages. Not for: IDs, phone numbers, postcodes — use a text input.
@@ -80,6 +82,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **InlineStatus**: Measurement coverage and quiet status inside a Meter caption. Not for: Standalone categories — use Badge.
 - **Kbd**: Shortcuts in tooltips, menus, the command palette and the ? help sheet. Not for: Code or values — use `<code>`.
 - **ListView**: Issue / task / lead lists with inline status and assignee. Not for: Dense multi-column data — use DataTable.
+- **MapArea** (`@revido/kit/map`): Show areas on a map: delivery zones, service areas, sales regions. Not for: Drawing or changing an area: use MapAreaEditor.
 - **MapView** (`@revido/kit/map`): Show where records are: the stops of a day, a customer's address, a service area. Not for: A list of the same places next to the map — use MapSplit.
 - **Message**: Show a user turn or assistant reply in a conversation transcript. Not for: Before the first words of a reply, use TypingIndicator.
 - **MessagePreview**: Review a prepared reply before an explicit action. Not for: Sent chat messages: use ChatBubble.

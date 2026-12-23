@@ -840,10 +840,28 @@
         "description": "Work-item list (GridList) with 36px rows and trailing property slots."
       },
       {
+        "name": "map-area",
+        "type": "registry:ui",
+        "title": "MapArea",
+        "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do."
+      },
+      {
+        "name": "map-area-editor",
+        "type": "registry:ui",
+        "title": "MapAreaEditor",
+        "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard."
+      },
+      {
         "name": "map-marker",
         "type": "registry:ui",
         "title": "MapMarker",
         "description": "A pin on a MapView, optionally numbered."
+      },
+      {
+        "name": "map-pin-picker",
+        "type": "registry:ui",
+        "title": "MapPinPicker",
+        "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center."
       },
       {
         "name": "map-provider",
@@ -5757,6 +5775,62 @@
         "import": "import { ListView } from \"@revido/kit\";"
       }
     },
+    "map-area": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "map-area",
+      "type": "registry:ui",
+      "title": "MapArea",
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "map-area-editor",
+        "map-view",
+        "map-marker"
+      ],
+      "files": [
+        {
+          "path": "components/map-area.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area\nimport { MapArea, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapView label=\"Delivery zones\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n      {zones.map((zone) => (\n        <MapArea key={zone.id} points={zone.points} label={zone.label} tone={zone.tone} />\n      ))}\n    </MapView>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/map-area",
+        "import": "import { MapArea } from \"@revido/kit/map\";"
+      }
+    },
+    "map-area-editor": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "map-area-editor",
+      "type": "registry:ui",
+      "title": "MapAreaEditor",
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "map-area",
+        "map-pin-picker",
+        "map-view"
+      ],
+      "files": [
+        {
+          "path": "components/map-area-editor.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\nimport { MapAreaEditor, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    const [points, setPoints] = useState<readonly LatLng[]>([]);\n    \n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/map-area-editor",
+        "import": "import { MapAreaEditor } from \"@revido/kit/map\";"
+      }
+    },
     "map-marker": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "map-marker",
@@ -5783,6 +5857,32 @@
         "status": "beta",
         "docs": "https://kit.revido.co/components/map-marker",
         "import": "import { MapMarker } from \"@revido/kit/map\";"
+      }
+    },
+    "map-pin-picker": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "map-pin-picker",
+      "type": "registry:ui",
+      "title": "MapPinPicker",
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "address-fields"
+      ],
+      "files": [
+        {
+          "path": "components/map-pin-picker.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-pin-picker\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-120) min-w-0\">\n        <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/map-pin-picker",
+        "import": "import { MapPinPicker } from \"@revido/kit/map\";"
       }
     },
     "map-provider": {

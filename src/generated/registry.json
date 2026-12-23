@@ -18789,13 +18789,246 @@
       ]
     },
     {
+      "slug": "map-area",
+      "component": "MapArea",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.",
+      "docs": "A filled shape with an outline and a name on a MapView, such as a delivery zone. Areas without `onPress` let every\npress through to the map. To let people draw or change an area, use MapAreaEditor.",
+      "whenToUse": [
+        "Show areas on a map: delivery zones, service areas, sales regions.",
+        "Let someone choose one of several areas, with onPress and isSelected."
+      ],
+      "whenNotToUse": [
+        "Drawing or changing an area: use MapAreaEditor",
+        "One place: use MapMarker",
+        "A driven line: use MapRoute"
+      ],
+      "keyboard": [
+        "Tab: moves to the names of areas that have onPress; arrow keys move between them, as Google Maps does",
+        "Enter / Space: press the focused area"
+      ],
+      "tokens": [
+        "chart-cat-1",
+        "background-raised",
+        "popover",
+        "ring",
+        "size-step-12"
+      ],
+      "related": [
+        "MapAreaEditor",
+        "MapView",
+        "MapMarker"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/map/map-area.examples.tsx",
+      "examples": [
+        {
+          "name": "Delivery zones",
+          "description": "One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map.",
+          "code": "<MapView label=\"Delivery zones\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n  {zones.map((zone) => (\n    <MapArea key={zone.id} points={zone.points} label={zone.label} tone={zone.tone} />\n  ))}\n</MapView>"
+        },
+        {
+          "name": "Choose an area",
+          "description": "With onPress the shape and its name are one button. isSelected draws a heavier outline and is announced.",
+          "code": "<MapView label=\"Choose a delivery zone\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n  {zones.map((zone) => (\n    <MapArea\n      key={zone.id}\n      points={zone.points}\n      label={zone.label}\n      tone={zone.tone}\n      isSelected={zone.id === selectedId}\n      onPress={() => setSelectedId(zone.id)}\n    />\n  ))}\n</MapView>"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the area, drawn inside it and announced to screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "points",
+          "type": "readonly LatLng[]",
+          "required": true,
+          "description": "The corners in order. The shape closes itself, so the first corner does not have to be repeated.",
+          "source": "kit"
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws a heavier outline and fill, and brings the name to the front.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Makes the area a button: its shape can be pressed, and its name is the button for keyboards and screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapAreaTone",
+          "required": false,
+          "default": "1",
+          "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-area-editor",
+      "component": "MapAreaEditor",
+      "importPath": "@revido/kit/map",
+      "category": "forms",
+      "status": "beta",
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.",
+      "docs": "Lets someone draw an area on a map and change it, with a finger, a mouse or the keyboard: tap to add corners, drag\nthem, and tap the small handle in the middle of a side to add a corner there. It has its own MapView and undo. It\nfills a flex or grid parent; give that parent a height of 32rem or more, so the map keeps its size when the buttons\nwrap on a phone. Use it for delivery zones and service areas; to only show areas, use MapView with MapArea.",
+      "whenToUse": [
+        "Drawing a delivery zone, a service area or a region",
+        "Changing the border of an area next to its neighbours"
+      ],
+      "whenNotToUse": [
+        "Showing areas without changing them: use MapView with MapArea",
+        "Choosing one exact point: use MapPinPicker"
+      ],
+      "keyboard": [
+        "Tab: moves through the map, the corners and the middle handles in the order of the outline",
+        "Arrow keys: move the focused corner by 10 pixels; with Shift by 50",
+        "Enter / Space on a corner: select it; on a middle handle: add a corner there",
+        "Delete / Backspace: remove the focused corner",
+        "Escape: clear the selection",
+        "“Start with a square” draws the first four corners without a pointer"
+      ],
+      "tokens": [
+        "chart-cat-1",
+        "background-raised",
+        "background-control",
+        "destructive",
+        "ring",
+        "size-step-12"
+      ],
+      "related": [
+        "MapArea",
+        "MapPinPicker",
+        "MapView"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Delivery zone North"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": false,
+      "source": "src/map/map-area-editor.examples.tsx",
+      "examples": [
+        {
+          "name": "New area",
+          "description": "An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-128) min-w-0\">\n    <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "Next to other areas",
+          "description": "`others` shows the neighbouring zones for reference. Presses go through them to the map.",
+          "code": "<MapAreaEditor\n  label=\"Delivery zone North\"\n  value={points}\n  onChange={setPoints}\n  tone={1}\n  others={[{ id: \"south\", label: \"South\", points: south, tone: 2 }]}\n/>"
+        },
+        {
+          "name": "Check before saving",
+          "description": "`onChange` also passes on an outline that is not finished or crosses itself. `areaProblem` says what is wrong; the server should check it too.",
+          "code": "<MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} />\n<Button disabled={areaProblem(points) !== null} onPress={save}>Save zone</Button>"
+        },
+        {
+          "name": "Disabled",
+          "description": "Shows the area; nobody can change it.",
+          "code": "<MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} isDisabled />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being drawn, for screen readers, e.g. \"Delivery zone North\".",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(points: LatLng[]) => void",
+          "required": true,
+          "description": "Called once for every finished change, with corners rounded to 6 decimals (about 10 cm). An unfinished or crossing\noutline is passed on too: check it with `areaProblem` before you save.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "readonly LatLng[]",
+          "required": true,
+          "description": "The corners in order, or an empty array to start a new area. The shape closes itself.",
+          "source": "kit"
+        },
+        {
+          "name": "gestures",
+          "type": "\"cooperative\" | \"greedy\"",
+          "required": false,
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the area without letting anyone change it.",
+          "source": "kit"
+        },
+        {
+          "name": "others",
+          "type": "readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]",
+          "required": false,
+          "default": "[]",
+          "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
+          "source": "kit"
+        },
+        {
+          "name": "start",
+          "type": "LatLng",
+          "required": false,
+          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapAreaTone",
+          "required": false,
+          "default": "1",
+          "description": "Colour of the area, from 1 to 8.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "map-marker",
       "component": "MapMarker",
       "importPath": "@revido/kit/map",
       "category": "data-display",
       "status": "beta",
       "description": "A pin on a MapView, optionally numbered.",
-      "docs": "A pin on a MapView, optionally numbered. With `onPress` it is a real button with a target of at least 48 px, in the\ntab order, that answers Enter and Space.",
+      "docs": "A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers\nEnter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.",
       "whenToUse": [
         "Use MapMarker when composing MapView.",
         "Show where records are: the stops of a day, a customer's address, a service area.",
@@ -18864,7 +19097,6 @@
           "name": "isSelected",
           "type": "boolean",
           "required": false,
-          "default": "false",
           "description": "Shows the label, enlarges the pin and brings it to the front.",
           "source": "kit"
         },
@@ -18886,8 +19118,119 @@
           "name": "tone",
           "type": "MapMarkerTone",
           "required": false,
-          "default": "\"primary\"",
           "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-pin-picker",
+      "component": "MapPinPicker",
+      "importPath": "@revido/kit/map",
+      "category": "forms",
+      "status": "beta",
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center.",
+      "docs": "Lets someone choose one exact point on a map: with a tap, with the arrow keys, from the device's location or from the\ncenter of the map. It fills a flex or grid parent; give that parent a\nheight of 30rem or more, so the map keeps its size when the buttons wrap on a phone. Use it where a street address is not\nexact enough, such as an entrance or a loading dock. To show a place without changing it, use MapView with a MapMarker.",
+      "whenToUse": [
+        "Setting an exact point that a street address cannot give, such as an entrance or a loading dock",
+        "Correcting a point that was found from an address"
+      ],
+      "whenNotToUse": [
+        "Entering a postal address: use AddressFields",
+        "Showing places without changing them: use MapView with MapMarker"
+      ],
+      "keyboard": [
+        "Arrow keys: move the focused point by 10 pixels",
+        "Shift + arrow keys: move it by 50 pixels",
+        "Enter / Space on the point: center the map on it"
+      ],
+      "tokens": [
+        "background-sunken",
+        "primary",
+        "background-raised",
+        "ring"
+      ],
+      "related": [
+        "AddressFields"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Entrance of the building"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": false,
+      "source": "src/map/map-pin-picker.examples.tsx",
+      "examples": [
+        {
+          "name": "Empty",
+          "description": "No point yet: the map starts at defaultCenter. The parent gives the height; 30rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-120) min-w-0\">\n    <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "Placed",
+          "description": "Opens at the point, close enough to read street names.",
+          "code": "<MapPinPicker label=\"Entrance of the building\" value={{ lat: 52.3731, lng: 4.8926 }} onChange={setPoint} defaultCenter={city} />"
+        },
+        {
+          "name": "Disabled",
+          "description": "Shows the point; nobody can move it.",
+          "code": "<MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={city} isDisabled />"
+        },
+        {
+          "name": "With device location",
+          "description": "onLocate adds the button. Reject when the position is unavailable or not allowed, and the picker says so.",
+          "code": "<MapPinPicker\n  label=\"Entrance of the building\"\n  value={point}\n  onChange={setPoint}\n  defaultCenter={city}\n  onLocate={() => new Promise((resolve, reject) => {\n    navigator.geolocation.getCurrentPosition(\n      ({ coords }) => resolve({ lat: coords.latitude, lng: coords.longitude }),\n      reject,\n      { enableHighAccuracy: true, timeout: 10_000 },\n    );\n  })}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "defaultCenter",
+          "type": "LatLng",
+          "required": true,
+          "description": "Where the map starts while there is no point.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being placed, for screen readers, e.g. \"Entrance of the building\".",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: LatLng) => void",
+          "required": true,
+          "description": "Called with every new point, rounded to 6 decimals (about 10 cm).",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "LatLng | null",
+          "required": true,
+          "description": "The chosen point, or null while there is none.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the point without letting anyone move it.",
+          "source": "kit"
+        },
+        {
+          "name": "onLocate",
+          "type": "(() => Promise<LatLng>)",
+          "required": false,
+          "description": "Adds a \"Use my location\" button. Resolve with the device's position; reject when it is unavailable.",
           "source": "kit"
         }
       ]

@@ -414,7 +414,7 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 
 ## Maps
 
-`@revido/kit/map` shows Google Maps with Kit markers, routes and a list-and-map layout.
+`@revido/kit/map` shows Google Maps with Kit markers, routes, areas and a list-and-map layout.
 It is a separate entry: apps that do not import it ship none of it, and no Google or map
 package is needed. Google's own code loads with the first page that has a map on it, also when that
 map is still hidden behind a switch or a tab.
@@ -445,6 +445,10 @@ charges for each map it creates: the Kit creates one only when it becomes visibl
 closed maps again. If your app has a Content-Security-Policy, follow
 [Google's guide](https://developers.google.com/maps/documentation/javascript/content-security-policy)
 for what to allow.
+
+`MapArea` draws a named shape on a map, such as a delivery zone. `MapAreaEditor` lets people draw and
+change one with a finger, a mouse or the keyboard. Before you save an area, check it with
+`areaProblem(points)`: it returns `"too-few"`, `"crossing"` or `null`.
 
 `MapSplit` puts a list next to a map, and shows one at a time on small screens. `useMapStatus`
 tells you when a map cannot be shown, so you can offer something else.

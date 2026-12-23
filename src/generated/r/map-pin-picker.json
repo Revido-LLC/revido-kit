@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-pin-picker",
+  "type": "registry:ui",
+  "title": "MapPinPicker",
+  "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "address-fields"
+  ],
+  "files": [
+    {
+      "path": "components/map-pin-picker.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-pin-picker\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-120) min-w-0\">\n        <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/map-pin-picker",
+    "import": "import { MapPinPicker } from \"@revido/kit/map\";"
+  }
+}

@@ -635,6 +635,17 @@ export const kitMessageKeys = [
   "Tap the map or use the arrow keys to move the point.",
   "Couldn't find your location. Tap the map instead.",
   "List or map",
+  "Tap the map to add the first corner.",
+  "Tap the map to add the next corner.",
+  "Drag a corner to move it, or tap the map to add one.",
+  "Drag the corner or use the arrow keys to move it.",
+  "The outline crosses itself",
+  "This area has {count} corners, the most it can have.",
+  "Corner {index} of {total}",
+  "Add a corner between corners {from} and {to}",
+  "Arrow keys move this corner, Delete removes it.",
+  "Remove corner",
+  "Start with a square",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

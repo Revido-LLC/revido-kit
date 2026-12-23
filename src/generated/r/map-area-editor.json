@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-area-editor",
+  "type": "registry:ui",
+  "title": "MapAreaEditor",
+  "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "map-area",
+    "map-pin-picker",
+    "map-view"
+  ],
+  "files": [
+    {
+      "path": "components/map-area-editor.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\nimport { MapAreaEditor, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    const [points, setPoints] = useState<readonly LatLng[]>([]);\n    \n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/map-area-editor",
+    "import": "import { MapAreaEditor } from \"@revido/kit/map\";"
+  }
+}

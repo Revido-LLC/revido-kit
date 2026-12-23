@@ -185,13 +185,15 @@ describe("individual example entries", () => {
 describe("optional map entry", () => {
   it("documents every part with its own import path", () => {
     const registry = JSON.parse(files["registry.json"]!) as { components: { component: string; importPath?: string; status: string; props: { name: string; description?: string }[] }[] };
-    for (const name of ["MapView", "MapProvider", "MapMarker", "MapRoute", "MapSplit"]) {
+    for (const name of ["MapView", "MapProvider", "MapMarker", "MapRoute", "MapSplit", "MapArea", "MapAreaEditor"]) {
       const entry = registry.components.find((component) => component.component === name);
       expect(entry, name).toMatchObject({ importPath: "@revido/kit/map", status: "beta" });
       expect(entry!.props.length, name).toBeGreaterThan(0);
     }
     expect(files["docs/map-view.md"]).toContain('from "@revido/kit/map"');
     expect(files["docs/map-split.md"]).toContain('from "@revido/kit/map"');
+    expect(files["docs/map-area.md"]).toContain('from "@revido/kit/map"');
+    expect(files["docs/map-area-editor.md"]).toContain('from "@revido/kit/map"');
   });
 });
 

@@ -19224,6 +19224,21 @@
           "source": "kit"
         },
         {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultZoom",
+          "type": "number",
+          "required": false,
+          "default": "12",
+          "description": "Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address.",
+          "source": "kit"
+        },
+        {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,

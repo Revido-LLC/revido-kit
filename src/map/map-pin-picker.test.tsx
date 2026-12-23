@@ -6,6 +6,7 @@ import { KitProvider } from "../providers/kit-provider";
 import { FakeMap, installFakeGoogleMaps, stubLayout } from "./__fixtures__/fake-google-maps";
 import { offsetByPixels, roundPoint } from "./geometry";
 import { resetGoogleMapsLoader } from "./google-loader";
+import { MapArea } from "./map-area";
 import { MapPinPicker, type MapPinPickerProps } from "./map-pin-picker";
 import { resetMapPool } from "./map-pool";
 import { MapProvider } from "./map-provider";
@@ -70,6 +71,20 @@ describe("MapPinPicker", () => {
     expect(marker()).not.toHaveAttribute("aria-pressed");
     expect(hint()).toBe(MOVE);
     expect(map.moves).toEqual([]);
+  });
+
+  it("opens as close as asked while there is no point", async () => {
+    const { map } = await open({ defaultZoom: 18 });
+    expect(map.zoom).toBe(18);
+  });
+
+  it("shows areas for reference and still takes the press", async () => {
+    const area = [{ lat: 52.3, lng: 4.8 }, { lat: 52.3, lng: 5 }, { lat: 52.4, lng: 5 }];
+    const { map, onChange } = await open({ children: <MapArea points={area} label="North" /> });
+    expect(screen.getByText("North")).toBeInTheDocument();
+    expect(map.polygons.size).toBe(2);
+    act(() => map.press(POINT));
+    expect(onChange).toHaveBeenCalledWith(POINT);
   });
 
   it("opens at the point, at street level", async () => {

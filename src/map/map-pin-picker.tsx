@@ -1,7 +1,7 @@
 "use client";
 
 import { Crosshair, LocateFixed } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "../components/button/button";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../providers/kit-messages";
@@ -35,10 +35,14 @@ export interface MapPinPickerProps {
   onChange: (value: LatLng) => void;
   /** Where the map starts while there is no point. */
   defaultCenter: LatLng;
+  /** Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address. */
+  defaultZoom?: number;
   /** Adds a "Use my location" button. Resolve with the device's position; reject when it is unavailable. */
   onLocate?: () => Promise<LatLng>;
   /** Shows the point without letting anyone move it. */
   isDisabled?: boolean;
+  /** MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point. */
+  children?: ReactNode;
 }
 
 /** Hands the map to the picker, whose buttons and keys live outside the map. Null while there is no map. */
@@ -61,7 +65,7 @@ function showPoint(map: google.maps.Map, center: LatLng) {
  * size when the buttons wrap on a phone. Use it where a street address is not exact enough, such as an entrance or a
  * loading dock. To show a place without changing it, use MapView with a MapMarker.
  */
-export function MapPinPicker({ label, value, onChange, defaultCenter, onLocate, isDisabled = false }: MapPinPickerProps) {
+export function MapPinPicker({ label, value, onChange, defaultCenter, defaultZoom = 12, onLocate, isDisabled = false, children }: MapPinPickerProps) {
   const t = useKitMessages();
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [isLocating, setIsLocating] = useState(false);
@@ -161,8 +165,9 @@ export function MapPinPicker({ label, value, onChange, defaultCenter, onLocate, 
 
   return (
     <div data-slot="map-pin-picker" className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
-      <MapView label={label} defaultCenter={value ?? defaultCenter} defaultZoom={value ? STREET_ZOOM : undefined} onPress={isDisabled ? undefined : choose} className="min-h-(--size-step-64) rounded-card">
+      <MapView label={label} defaultCenter={value ?? defaultCenter} defaultZoom={value ? STREET_ZOOM : defaultZoom} onPress={isDisabled ? undefined : choose} className="min-h-(--size-step-64) rounded-card">
         <MapHandle onMap={setMap} />
+        {children}
         {value ? <MarkerPin position={value} label={label} onPress={isDisabled ? undefined : () => map?.moveCamera({ center: value })} onKeyDown={movePoint} /> : null}
         {isDisabled ? null : (
           <svg data-slot="map-pin-picker-crosshair" aria-hidden viewBox="0 0 24 24" fill="none" strokeLinecap="round" className="pointer-events-none z-raised col-start-1 row-start-1 size-(--size-step-6) place-self-center">

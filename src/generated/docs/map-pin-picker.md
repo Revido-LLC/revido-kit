@@ -36,6 +36,8 @@ loading dock. To show a place without changing it, use MapView with a MapMarker.
 | `label` (required) | `string` |  | What is being placed, for screen readers, e.g. "Entrance of the building". |
 | `onChange` (required) | `(value: LatLng) => void` |  | Called with every new point, rounded to 6 decimals (about 10 cm). |
 | `value` (required) | `LatLng \| null` |  | The chosen point, or null while there is none. |
+| `children` | `ReactNode` |  | MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point. |
+| `defaultZoom` | `number` | `12` | Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address. |
 | `isDisabled` | `boolean` | `false` | Shows the point without letting anyone move it. |
 | `onLocate` | `(() => Promise<LatLng>)` |  | Adds a "Use my location" button. Resolve with the device's position; reject when it is unavailable. |
 
@@ -115,6 +117,8 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
+- Slots: `children`
+
 ### Props schema
 
 ```json
@@ -170,10 +174,19 @@ Usage fragment · Supply the application values shown below.
       "additionalProperties": false,
       "description": "Where the map starts while there is no point."
     },
+    "defaultZoom": {
+      "type": "number",
+      "description": "Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address.",
+      "default": 12
+    },
     "isDisabled": {
       "type": "boolean",
       "description": "Shows the point without letting anyone move it.",
       "default": false
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point."
     }
   },
   "additionalProperties": false,

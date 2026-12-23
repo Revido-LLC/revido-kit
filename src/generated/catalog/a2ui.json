@@ -15689,10 +15689,19 @@
           "additionalProperties": false,
           "description": "Where the map starts while there is no point."
         },
+        "defaultZoom": {
+          "type": "number",
+          "description": "Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address.",
+          "default": 12
+        },
         "isDisabled": {
           "type": "boolean",
           "description": "Shows the point without letting anyone move it.",
           "default": false
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point."
         }
       },
       "additionalProperties": false,

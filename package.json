@@ -73,6 +73,7 @@
     },
     "./editor": "./src/editor/index.ts",
     "./editor/codec": "./src/editor/codec/index.ts",
+    "./map": "./src/map/index.ts",
     "./manifest": "./src/manifest/index.ts",
     "./manifest.json": "./src/generated/manifest.json",
     "./agent": "./src/agent/index.ts",
@@ -153,6 +154,10 @@
       "./editor/codec": {
         "types": "./dist/editor/codec/index.d.ts",
         "default": "./dist/editor/codec/index.js"
+      },
+      "./map": {
+        "types": "./dist/map/index.d.ts",
+        "default": "./dist/map/index.js"
       },
       "./manifest": {
         "types": "./dist/manifest/index.d.ts",
@@ -353,6 +358,7 @@
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/culori": "^4.0.0",
+    "@types/google.maps": "3.67.1",
     "@types/node": "^22.15.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

@@ -621,6 +621,20 @@ export const kitMessageKeys = [
   "No {label} match \"{query}\"",
   "No results match \"{query}\"",
   "No results yet",
+  "The map isn't set up yet",
+  "The map isn't available",
+  "You can keep working without it.",
+  "Couldn't load the map",
+  "Check your connection and try again.",
+  "No connection",
+  "The map comes back by itself when you're online.",
+  "Loading the map…",
+  "Use my location",
+  "Use the center of the map",
+  "Tap the map to set the point.",
+  "Tap the map or use the arrow keys to move the point.",
+  "Couldn't find your location. Tap the map instead.",
+  "List or map",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

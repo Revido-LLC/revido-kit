@@ -30,12 +30,13 @@ authentication in the app. Use Page inside an authenticated app shell.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  | Page heading. The layout renders the page's single h1. |
+| `title` (required) | `ReactNode` |  | Page heading: the page's single h1, unless `headingLevel` says otherwise. |
 | `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. |
 | `description` | `ReactNode` |  | Explain the current step, rather than repeating general product copy. |
 | `eyebrow` | `ReactNode` |  | Short context above the heading, such as “Get started”. |
 | `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -98,7 +99,20 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "title": {
       "x-kit": "node",
-      "description": "Page heading. The layout renders the page's single h1."
+      "description": "Page heading: the page's single h1, unless `headingLevel` says otherwise."
+    },
+    "headingLevel": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main.",
+      "default": 1
     },
     "eyebrow": {
       "x-kit": "node",

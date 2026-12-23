@@ -151,14 +151,14 @@ export default function Example() {
 
 ### Editable text property
 
-Put any Kit input inside PropertyField to line it up with the other properties in a rail.
+Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { PropertyField, Input } from "@revido/kit";
 export default function BillingContact() {
-  return <PropertyField label="Billing contact"><Input defaultValue="Priya Nair" /></PropertyField>;
+  return <PropertyField label="Billing contact" htmlFor="billing-contact"><Input id="billing-contact" defaultValue="Priya Nair" /></PropertyField>;
 }
 ```
 
@@ -241,4 +241,4 @@ export default function BillingContact() {
 
 ## Candidates
 
-- `property-field/editable-text-property` — Put any Kit input inside PropertyField to line it up with the other properties in a rail.
+- `property-field/editable-text-property` — Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.

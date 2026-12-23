@@ -2,6 +2,7 @@ import {existsSync} from 'node:fs';
 import {test,expect,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
 import {scanStages} from './scan-stages';
+import {scanStructure} from './scan-structure';
 
 test('shows the real component preview and fails closed for unknown pages',async({page})=>{
  await page.goto('/components/badge');
@@ -42,6 +43,7 @@ test.describe('every component page, as shipped',()=>{
       &&document.querySelector('[data-component-header]')
       &&!document.querySelector('[data-example-loading]')
       &&!document.querySelector('.preview-stage')?.textContent?.startsWith('Loading preview'),`/components/${slug}`,{polling:50,timeout:20000});
+     for(const problem of await tab.evaluate(scanStructure))problems.push(`${slug}: ${problem}`);
      for(const width of [1280,375]){
       await tab.setViewportSize({width,height:900});
       for(const problem of await tab.evaluate(scanStages))problems.push(`${slug} at ${width}px: ${problem}`);
@@ -103,6 +105,25 @@ test.describe('every component page, as shipped',()=>{
   await code.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(()=>code.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);
+ });
+
+ test('a code sample that is rewritten after the page loads still scrolls with the keyboard',async({page})=>{
+  // The DataTable sample becomes one long line once its demo has loaded, while its panel keeps the same size.
+  await page.goto('/components/data-table');
+  const code=page.getByRole('region',{name:'Try the props'}).locator('.example-code pre');
+  await expect(code).toContainText('Team members',{timeout:30000});
+  expect(await code.evaluate(element=>element.scrollWidth>element.clientWidth)).toBe(true);
+  await expect(code).toHaveAttribute('tabindex','0');
+ });
+
+ test('wide example grids scroll with the keyboard',async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/components/callout');
+  const grid=page.locator('.example-canvas [data-slot="example-matrix"]').first();
+  await expect(grid).toHaveAttribute('tabindex','0',{timeout:30000});
+  await grid.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(()=>grid.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);
  });
 
  test('registry text shows inline code, not backticks',async({page})=>{

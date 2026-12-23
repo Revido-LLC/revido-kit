@@ -23,11 +23,12 @@ function maxChannelDelta(a: { r: number; g: number; b: number }, b: { r: number;
 describe.each(THEMES)("%s theme interactive states", (label, theme) => {
   describe.each(MODES)("%s mode", (mode) => {
     it("orders border alphas strictly with a clear strong-hover delta", () => {
-      const order = ["border-subtle", "border", "input", "border-strong"].map((token) => alpha(theme, mode, token));
+      // In dark the control border is the strongest line: it alone has to reach 3:1.
+      const order = (mode === "light" ? ["border-subtle", "border", "input", "border-strong"] : ["border-subtle", "border", "border-strong", "input"]).map((token) => alpha(theme, mode, token));
       for (let i = 1; i < order.length; i++) {
         expect(order[i]!, `${label} ${mode}: ${i} must be stronger than ${i - 1}`).toBeGreaterThan(order[i - 1]!);
       }
-      expect(order[3]! - order[2]!, `${label} ${mode}: border-strong vs input`).toBeGreaterThanOrEqual(0.08);
+      expect(order[3]! - order[2]!, `${label} ${mode}: strongest vs next`).toBeGreaterThanOrEqual(0.08);
     });
 
     it("lifts the hover surface off the page and steps active visibly beyond hover", () => {

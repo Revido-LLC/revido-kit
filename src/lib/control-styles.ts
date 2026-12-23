@@ -35,14 +35,14 @@ const common = [
   // Hover: primary-tinted border + subtle lift shadow. Native :hover is included explicitly because
   // tailwindcss-react-aria-components gates hover: on [data-hovered] for [data-rac] elements.
   // Gated with :not(:focus) so hovering a focused input never overrides the focus state.
-  "hover:border-primary/45 hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-primary/45",
+  "hover:border-input-hover hover:shadow-control-hover",
+  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-hover",
   "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
   // Press / active: stronger primary border + tactile inset primary-tinted shadow.
-  "active:border-primary/75 active:shadow-control-active pressed:border-primary/75 pressed:shadow-control-active",
-  "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-primary/75",
+  "active:border-input-active active:shadow-control-active pressed:border-input-active pressed:shadow-control-active",
+  "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-active",
   "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-active",
-  "[&:has(:active)]:border-primary/75 [&:has(:active)]:shadow-control-active",
+  "[&:has(:active)]:border-input-active [&:has(:active)]:shadow-control-active",
   // Focus / focus-visible: vivid ring border + halo shadow (always wins on click or keyboard focus).
   "focus:border-ring focus:shadow-control-focus focus:ring-3 focus:ring-ring/28",
   "focus-visible:border-ring focus-visible:shadow-control-focus focus-visible:ring-3 focus-visible:ring-ring/28",

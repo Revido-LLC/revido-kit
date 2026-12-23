@@ -102,7 +102,7 @@ describe("radioCircleClassName", () => {
   it("adds pressed feedback only while enabled", () => {
     const pressed = radioCircleClassName({ ...base, isPressed: true });
     expect(pressed).toContain("bg-background-active");
-    expect(pressed).toContain("border-border-strong");
+    expect(pressed).toContain("border-input-active");
     expect(radioCircleClassName({ ...base, isPressed: true, isDisabled: true })).not.toContain("bg-background-active");
     expect(radioCircleClassName({ ...base, isSelected: true, isPressed: true })).toContain("brightness-90");
   });
@@ -111,7 +111,7 @@ describe("radioCircleClassName", () => {
     for (const state of [{ isHovered: true }, { isPressed: true }, { isHovered: true, isPressed: true }]) {
       const classes = radioCircleClassName({ ...base, isInvalid: true, ...state });
       expect(classes).toContain("border-destructive");
-      expect(classes).not.toContain("border-border-strong");
+      expect(classes).not.toContain("border-input-active");
       expect(classes).not.toContain("border-input");
     }
     expect(radioCircleClassName({ ...base, isInvalid: true, isHovered: true })).toContain("bg-background-hover");

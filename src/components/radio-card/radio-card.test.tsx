@@ -67,7 +67,7 @@ describe("RadioCard", () => {
     const card = document.querySelector('[data-slot="radio-card"]')!;
     expect(card).toHaveClass("border-destructive", "motion-reduce:transition-none");
     expect(card).not.toHaveClass("border-border");
-    expect(card).not.toHaveClass("border-border-strong");
+    expect(card).not.toHaveClass("border-input-active", "border-input-hover");
   });
 
   it("shows disabled feedback on a disabled card", () => {

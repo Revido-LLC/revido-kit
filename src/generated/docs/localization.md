@@ -30,6 +30,34 @@ KitRenderer's `renderPlaceholder(type, diagnostics)` replaces the entire fallbac
 <KitRenderer spec={spec} renderPlaceholder={() => <p role="status">Deze inhoud is niet beschikbaar.</p>} />
 ```
 
+## Languages the browser does not know
+
+Browsers have no data for some languages, and then quietly use English or codes: Chromium has none for Albanian (`sq`), Icelandic (`is`) or Macedonian (`mk`). An app in such a language supplies three things itself.
+
+- **Numbers:** `separators={{ decimal: ",", group: " " }}` on NumberField and CurrencyField.
+- **Countries:** `countryNames={{ AL: "Shqipëri" }}`, or a function, on PhoneField and CountrySelect.
+- **Dates and times:** message keys. They only take effect once translated; until then the browser's and React Aria's own words are used. A list has its names in the order of the key, separated by commas; a list with a name missing is ignored.
+
+```tsx
+const sq = {
+  "January, February, March, April, May, June, July, August, September, October, November, December":
+    "janar, shkurt, mars, prill, maj, qershor, korrik, gusht, shtator, tetor, nëntor, dhjetor",
+  "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec": "jan, shk, mar, pri, maj, qer, kor, gus, sht, tet, nën, dhj",
+  "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday": "e hënë, e martë, e mërkurë, e enjte, e premte, e shtunë, e diel",
+  "Mon, Tue, Wed, Thu, Fri, Sat, Sun": "Hën, Mar, Mër, Enj, Pre, Sht, Die",
+  "{month}/{day}/{year}": "{day}.{month}.{year}", // order and separators of a typed date
+  "{month} {year}": "{month} {year}", // calendar title
+  "{weekday}, {month} {day}, {year}": "{weekday}, {day} {month} {year}", // spoken name of a day
+  "{weekday}, {month} {day}": "{weekday}, {day} {month}", // summary under the calendar
+  "Previous": "Mbrapa", "Next": "Para", "Calendar": "Kalendari",
+  "Day": "Dita", "Month": "Muaji", "Year": "Viti", "Hour": "Ora", "Minute": "Minuta", "Second": "Sekonda",
+} satisfies KitMessages;
+```
+
+`dd`, `mm` and `yyyy` are the placeholders of an empty date, `Empty` its spoken value, and `Today, {date}`, `{date} selected`, `Today, {date} selected`, `First available date` and `Last available date` complete the spoken name of a day. `Increase {label}` and `Decrease {label}` name NumberField's buttons. The month names are Gregorian; other calendars keep the browser's names.
+
+React Aria's live announcements (the month after paging, the chosen date) and its hints for selecting a range cannot be replaced and stay in the languages it ships.
+
 ## Every message key
 
 This table is generated from the source by `pnpm build`; do not edit it.

@@ -10,7 +10,7 @@ const whole = (options: CurrencyTextOptions): CurrencyTextOptions => ({ ...optio
 /** A tiny input: `|` is the caret, `<` Backspace and `>` Delete. */
 function press(keys: string, options: CurrencyTextOptions, start = "|") {
   let caret = start.indexOf("|");
-  let state: CurrencyText = start === "|" ? EMPTY_TEXT : { ...EMPTY_TEXT, text: start.replace("|", ""), value: 0 };
+  let state: CurrencyText = start === "|" ? EMPTY_TEXT : { ...EMPTY_TEXT, text: start.replaceAll("|", ""), value: 0 };
   const steps: (number | null)[] = [];
   for (const key of keys) {
     const { text } = state;

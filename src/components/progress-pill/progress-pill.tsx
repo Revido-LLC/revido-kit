@@ -70,7 +70,7 @@ export function ProgressPill({ value, label: labelMessageOverride, detail, value
       className={cn(
         "inline-flex shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
         interactiveMotion,
-        "hover:bg-background-hover active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+        "hover:bg-background-hover active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
         variant === "outline" ? "border border-input py-1.25 hover:border-border-strong" : "bg-transparent py-1.5",
         className,
       )}

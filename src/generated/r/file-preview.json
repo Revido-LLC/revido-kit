@@ -16,13 +16,13 @@
     {
       "path": "components/file-preview.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-preview\nimport { FilePreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src={objectUrl} name=\"photo.jpg\" type=\"image/jpeg\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-preview\nimport { FilePreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src={objectUrl} name=\"photo.jpg\" type=\"image/jpeg\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/file-preview",
+    "docs": "https://kit.revido.co/components/file-preview",
     "import": "import { FilePreview } from \"@revido/kit\";"
   }
 }

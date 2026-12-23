@@ -15,13 +15,13 @@
     {
       "path": "components/link.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/link\nimport { Link } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Link href=\"/team/ana\">Ana</Link>\n    <Link variant=\"subtle\" href=\"/projects/42\">Website redesign</Link>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/link\nimport { Link } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Link href=\"/team/ana\">Ana</Link>\n    <Link variant=\"subtle\" href=\"/projects/42\">Website redesign</Link>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/link",
+    "docs": "https://kit.revido.co/components/link",
     "import": "import { Link } from \"@revido/kit\";"
   }
 }

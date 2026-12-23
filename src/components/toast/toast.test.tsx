@@ -40,7 +40,7 @@ describe("Toaster", () => {
     });
     expect(await screen.findByText("Saved")).toBeInTheDocument();
     const close = document.querySelector("[data-close-button]");
-    expect(close).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-3");
+    expect(close).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-2");
   });
 
   it("colours success and error icons by toast type", async () => {

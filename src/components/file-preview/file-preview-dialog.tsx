@@ -1,5 +1,6 @@
 "use client";
 
+import type { KitMessageKey } from "../../lib/messages";
 import { Download, FileText } from "lucide-react";
 import { type ReactNode } from "react";
 import { useLocale } from "react-aria";
@@ -118,7 +119,7 @@ export function FilePreviewDialog({
 }: FilePreviewDialogProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
-  const resolvedTypeLabel = typeLabel ?? filePreviewTypeLabel(type, name);
+  const resolvedTypeLabel = typeLabel ?? t(filePreviewTypeLabel(type, name) as KitMessageKey);
   const formattedSize = formatFileSize(size, locale);
   const hasMetadata = metadata != null && metadata.length > 0;
   const subtitle = hasMetadata

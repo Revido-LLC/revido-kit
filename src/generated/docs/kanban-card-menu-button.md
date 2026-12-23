@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { KanbanCardMenuButton } from "@revido/kit";`
-- Live docs: /design/components/kanban-card-menu-button
+- Live docs: https://kit.revido.co/components/kanban-card-menu-button
 
 The "⋯" button (or another icon via `children`). Pass `onClick` (it never bubbles to the card) or use it as a menu trigger.
 
@@ -41,18 +41,18 @@ The "⋯" button (or another icon via `children`). Pass `onClick` (it never bubb
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [KanbanBoard](/design/components/kanban-board.md) for the complete composition.
+See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
 ## Examples
 
-### Literal anatomy 3
+### Card actions button
 
 Shows KanbanCardMenuButton in the KanbanBoard pattern. Use it when composing that part of KanbanBoard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCardMenuButton label="Card actions" />
+<KanbanCardMenuButton label="Actions for Fernwood rebrand" />
 ```
 
 ## Tokens
@@ -62,14 +62,14 @@ Usage fragment · Supply the application values shown below.
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `border-border-subtle`
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [Page](/design/components/page.md)
-- [StatusIcon](/design/components/status-icon.md)
-- [Tooltip](/design/components/tooltip.md)
-- [Card](/design/components/card.md)
+- [Page](https://kit.revido.co/components/page.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 
@@ -209,7 +209,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-card-menu-button/literal-anatomy-3` — Static component anatomy; bind events in the consuming app.
+- `kanban-card-menu-button/card-actions-button` — Name the card in the label, because a board repeats this button on every card.
 
 ## Unsupported props
 

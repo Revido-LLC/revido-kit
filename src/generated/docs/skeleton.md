@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Skeleton } from "@revido/kit";`
-- Live docs: /design/components/skeleton
+- Live docs: https://kit.revido.co/components/skeleton
 
 A layout-shaped loading placeholder (pulsing sunken block; the pulse stops
 under reduced motion). Size it with className to match the content it
@@ -90,8 +90,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Spinner](/design/components/spinner.md)
-- [Card](/design/components/card.md)
+- [Spinner](https://kit.revido.co/components/spinner.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 

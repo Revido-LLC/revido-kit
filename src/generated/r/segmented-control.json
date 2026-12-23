@@ -16,13 +16,13 @@
     {
       "path": "components/segmented-control.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/segmented-control\nimport { SegmentedControl } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { value: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/segmented-control\nimport { SegmentedControl } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { value: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/segmented-control",
+    "docs": "https://kit.revido.co/components/segmented-control",
     "import": "import { SegmentedControl } from \"@revido/kit\";"
   }
 }

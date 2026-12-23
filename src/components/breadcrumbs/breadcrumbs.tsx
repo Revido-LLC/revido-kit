@@ -77,7 +77,7 @@ const CRUMB = cn(
   "inline-flex min-w-0 cursor-pointer items-center truncate rounded-pill text-foreground-tertiary outline-none",
   "transition-[background-color,color] duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
-  "focus-visible:ring-3 focus-visible:ring-ring/35",
+  "focus-visible:ring-2 focus-visible:ring-ring",
   "current:pointer-events-none current:font-medium current:text-foreground",
 );
 
@@ -153,7 +153,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
                 {renderEntry(entry)}
                 {entry === entries.at(-1) ? currentAction : null}
               </span>
-              <ChevronRight aria-hidden className={cn(SEPARATOR, sizes.separator, "group-last:hidden")} />
+              <ChevronRight aria-hidden className={cn(SEPARATOR, sizes.separator, "rtl:rotate-180 group-last:hidden")} />
             </AriaBreadcrumb>
           )}
         </AriaBreadcrumbs>
@@ -164,7 +164,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
             <li key={entry.id} className="flex min-w-0 items-center gap-0.5">
               {renderEntry(entry)}
               {entry === entries.at(-1) ? currentAction : null}
-              <ChevronRight aria-hidden className={cn(SEPARATOR, sizes.separator)} />
+              <ChevronRight aria-hidden className={cn(SEPARATOR, sizes.separator, "rtl:rotate-180")} />
             </li>
           ))}
         </ol>

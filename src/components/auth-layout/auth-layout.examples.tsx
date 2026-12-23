@@ -48,6 +48,7 @@ export const { meta, examples } = defineExamples(
       description: "Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell.",
       render: () => (
         <AuthLayout
+          headingLevel={4}
           title="Welcome back"
           eyebrow="Sign in"
           description="Continue to your workspace."
@@ -73,6 +74,7 @@ export const { meta, examples } = defineExamples(
         "The content column owns the gap even when chooser and error panels appear conditionally. Product authentication and workspace data stay in the app.",
       render: () => (
         <AuthLayout
+          headingLevel={4}
           title="Choose your workspace"
           description="Open an existing workspace or create a new one."
           header={<strong>Example app</strong>}

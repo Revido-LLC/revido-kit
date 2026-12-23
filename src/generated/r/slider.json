@@ -14,13 +14,13 @@
     {
       "path": "components/slider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/slider\nimport { Slider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Slider label=\"Confidence\" showValue value={value} onChange={setValue} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/slider\nimport { Slider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Slider label=\"Confidence\" showValue value={value} onChange={setValue} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/slider",
+    "docs": "https://kit.revido.co/components/slider",
     "import": "import { Slider } from \"@revido/kit\";"
   }
 }

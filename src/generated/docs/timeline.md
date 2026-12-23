@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { Timeline, TimelineItem } from "@revido/kit";`
-- Live docs: /design/components/timeline
+- Live docs: https://kit.revido.co/components/timeline
 
 A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream.
 
@@ -74,24 +74,32 @@ Usage fragment · Supply the application values shown below.
 <Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
 ```
 
-### Literal history
+### Invoice history
 
-Pass dated event objects directly; now defaults to the current time.
+Pass plain event objects with a date; each row shows who did what and how long ago.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />
+<Timeline
+  items={[
+    { id: "paid", actor: "Harbor Studio", action: "paid the invoice", createdAt: "2026-10-14T09:30:00Z", leading: { kind: "status", category: "done" } },
+    { id: "sent", actor: "Priya Nair", action: "sent the invoice", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Priya Nair" } },
+  ]}
+/>
 ```
 
-### Literal event
+### Latest update only
 
-Use as=div when embedding an event outside a list.
+Set as to div when you show one event outside a list, such as the last change on a card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
+<TimelineItem
+  as="div"
+  event={{ id: "moved", actor: "Marco Silva", action: "moved this task to review", createdAt: "2026-10-12T10:00:00Z" }}
+/>
 ```
 
 ### Dutch labels (nl-NL)
@@ -125,15 +133,15 @@ Usage fragment · Supply the application values shown below.
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 
 ## Related
 
-- [Callout](/design/components/callout.md)
-- [RecordDrawer](/design/components/record-drawer.md)
-- [StatusIcon](/design/components/status-icon.md)
-- [Avatar](/design/components/avatar.md)
-- [Amount](/design/components/amount.md)
+- [Callout](https://kit.revido.co/components/callout.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Amount](https://kit.revido.co/components/amount.md)
 
 ## Agent readiness
 
@@ -370,7 +378,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `timeline/literal-history` — Pass dated event objects directly; now defaults to the current time.
+- `timeline/invoice-history` — Pass plain event objects with a date; each row shows who did what and how long ago.
 
 ## Unsupported props
 

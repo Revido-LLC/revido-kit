@@ -74,6 +74,14 @@ export default function Example() {
   </PropertyGrid>;
 }` },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyField label="Owner"><Input defaultValue="Ada" /></PropertyField>), code: "import { PropertyField, Input } from \"@revido/kit\";\nexport default function PropertyAnatomy() { return <PropertyField label=\"Owner\"><Input defaultValue=\"Ada\" /></PropertyField>; }" },
+    {
+      name: "Editable text property",
+      description: "Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.",
+      render: () => <PropertyField label="Billing contact" htmlFor="property-example-billing-contact"><Input id="property-example-billing-contact" defaultValue="Priya Nair" /></PropertyField>,
+      code: `import { PropertyField, Input } from "@revido/kit";
+export default function BillingContact() {
+  return <PropertyField label="Billing contact" htmlFor="billing-contact"><Input id="billing-contact" defaultValue="Priya Nair" /></PropertyField>;
+}`,
+    },
   ],
 );

@@ -15,13 +15,13 @@
     {
       "path": "components/citation-marker.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/citation-marker\nimport { CitationMarker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/citation-marker\nimport { CitationMarker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/citation-marker",
+    "docs": "https://kit.revido.co/components/citation-marker",
     "import": "import { CitationMarker } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Popover, PopoverTrigger } from "@revido/kit";`
-- Live docs: /design/components/popover
+- Live docs: https://kit.revido.co/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
 small forms, previews. Interactive contents are wrapped in a dialog, so focus
@@ -95,14 +95,17 @@ Usage fragment · Supply the application values shown below.
 <Popover placement="top" aria-label="Details">…</Popover>
 ```
 
-### Literal anatomy
+### Payment terms
 
-Static component anatomy; bind events in the consuming app.
+Tuck a short explanation behind a button when only some people need it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>
+<PopoverTrigger>
+  <Button variant="outline">Payment terms</Button>
+  <Popover>Invoices are due 30 days after they are sent.</Popover>
+</PopoverTrigger>
 ```
 
 ## Tokens
@@ -115,9 +118,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Tooltip](/design/components/tooltip.md)
-- [Dialog](/design/components/dialog.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 
@@ -234,7 +237,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
-- `popover/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `popover/payment-terms` — Tuck a short explanation behind a button when only some people need it.
 
 ## Unsupported props
 

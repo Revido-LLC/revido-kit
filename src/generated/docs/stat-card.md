@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { StatCard, StatCardAction } from "@revido/kit";`
-- Live docs: /design/components/stat-card
+- Live docs: https://kit.revido.co/components/stat-card
 
 A single labelled metric on a Card surface — pipeline totals, forecast,
 overdue counts. Use in a `PageSummary` row or a metrics strip. Footer
@@ -97,11 +97,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
-- [PageSummary](/design/components/page-summary.md)
-- [Badge](/design/components/badge.md)
-- [Button](/design/components/button.md)
-- [StatCardAction](/design/components/stat-card-action.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [PageSummary](https://kit.revido.co/components/page-summary.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [StatCardAction](https://kit.revido.co/components/stat-card-action.md)
 
 ## Agent readiness
 

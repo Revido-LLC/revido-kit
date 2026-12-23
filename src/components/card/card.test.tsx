@@ -102,7 +102,7 @@ describe("Card", () => {
     expect(card.getAttribute("data-variant")).toBe("interactive");
     expect(card.className).toContain("hover:border-border-strong");
     expect(card.className).toContain("active:bg-background-hover");
-    expect(card.className).toContain("focus-within:ring-3");
+    expect(card.className).toContain("focus-within:ring-2");
     expect(card.className).toContain("focus-within:border-ring");
   });
 

@@ -46,7 +46,7 @@ export function LinkField({
           setUrl(v);
           setInvalid(false);
         }}
-        placeholder="https://…"
+        placeholder={t("https://…")}
         autoFocus
         isInvalid={invalid}
         errorMessage={t("Use https://, mailto:, or a relative URL.")}

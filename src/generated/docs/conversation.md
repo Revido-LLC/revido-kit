@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton } from "@revido/kit";`
-- Live docs: /design/components/conversation
+- Live docs: https://kit.revido.co/components/conversation
 
 Scrolling live log for one conversation. Use for a thread whose newest message
 arrives at the end; use ConversationEmpty before the first message exists.
@@ -127,12 +127,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Message](/design/components/message.md)
-- [TypingIndicator](/design/components/typing-indicator.md)
-- [WorkSteps](/design/components/work-steps.md)
-- [ConversationEmpty](/design/components/conversation-empty.md)
-- [Prose](/design/components/prose.md)
-- [InlineRichText](/design/components/inline-rich-text.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [TypingIndicator](https://kit.revido.co/components/typing-indicator.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [ConversationEmpty](https://kit.revido.co/components/conversation-empty.md)
+- [Prose](https://kit.revido.co/components/prose.md)
+- [InlineRichText](https://kit.revido.co/components/inline-rich-text.md)
 
 ## Agent readiness
 

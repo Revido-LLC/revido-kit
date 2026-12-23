@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Navigation
 - Import: `import { Steps } from "@revido/kit";`
-- Live docs: /design/components/steps
+- Live docs: https://kit.revido.co/components/steps
 
 Where a person is in a multi-step form (wizard): numbered steps in one
 horizontal row — done (check), current (highlighted, `aria-current="step"`)
@@ -98,9 +98,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [WorkSteps](/design/components/work-steps.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { ComboBox } from "@revido/kit";`
-- Live docs: /design/components/combo-box
+- Live docs: https://kit.revido.co/components/combo-box
 
 A text input with a filtered option list: type to narrow, arrows to move,
 Enter to pick. Same option rows as Select (check, semantic leading, description,
@@ -99,14 +99,22 @@ Usage fragment · Supply the application values shown below.
 <ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />
 ```
 
-### Literal anatomy
+### Project owner
 
-Static component anatomy; bind events in the consuming app.
+Pass id and label pairs when people know the name they are looking for and would rather type it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />
+<ComboBox
+  label="Project owner"
+  placeholder="Search people"
+  items={[
+    { id: "priya", label: "Priya Nair" },
+    { id: "marco", label: "Marco Silva" },
+    { id: "lena", label: "Lena Fischer" },
+  ]}
+/>
 ```
 
 ## Tokens
@@ -121,8 +129,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Select](/design/components/select.md)
-- [SearchField](/design/components/search-field.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [SearchField](https://kit.revido.co/components/search-field.md)
 
 ## Agent readiness
 
@@ -721,7 +729,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `combo-box/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `combo-box/project-owner` — Pass id and label pairs when people know the name they are looking for and would rather type it.
 
 ## Unsupported props
 

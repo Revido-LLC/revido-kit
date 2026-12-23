@@ -120,6 +120,29 @@ export const { meta, examples } = defineExamples(
 </Select>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Select label="Status" defaultSelectedKey="todo"><SelectSection title="Workflow"><SelectItem id="todo">Todo</SelectItem><SelectItem id="done">Done</SelectItem></SelectSection></Select>), code: "<Select label=\"Status\" defaultSelectedKey=\"todo\"><SelectSection title=\"Workflow\"><SelectItem id=\"todo\">Todo</SelectItem><SelectItem id=\"done\">Done</SelectItem></SelectSection></Select>" },
+    {
+      name: "Invoice status by stage",
+      description: "Group the options with SelectSection when a short list falls into clear stages.",
+      render: () => (
+        <Select label="Invoice status" defaultSelectedKey="sent">
+          <SelectSection title="Open">
+            <SelectItem id="draft">Draft</SelectItem>
+            <SelectItem id="sent">Sent</SelectItem>
+          </SelectSection>
+          <SelectSection title="Closed">
+            <SelectItem id="paid">Paid</SelectItem>
+          </SelectSection>
+        </Select>
+      ),
+      code: `<Select label="Invoice status" defaultSelectedKey="sent">
+  <SelectSection title="Open">
+    <SelectItem id="draft">Draft</SelectItem>
+    <SelectItem id="sent">Sent</SelectItem>
+  </SelectSection>
+  <SelectSection title="Closed">
+    <SelectItem id="paid">Paid</SelectItem>
+  </SelectSection>
+</Select>`,
+    },
   ],
 );

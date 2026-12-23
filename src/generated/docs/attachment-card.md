@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { AttachmentCard } from "@revido/kit";`
-- Live docs: /design/components/attachment-card
+- Live docs: https://kit.revido.co/components/attachment-card
 
 A sent file card or image thumbnail. Use below message text; draft uploads use AttachmentChip.
 
@@ -97,9 +97,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AttachmentChip](/design/components/attachment-chip.md)
-- [AttachmentList](/design/components/attachment-list.md)
-- [Message](/design/components/message.md)
+- [AttachmentChip](https://kit.revido.co/components/attachment-chip.md)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
+- [Message](https://kit.revido.co/components/message.md)
 
 ## Agent readiness
 

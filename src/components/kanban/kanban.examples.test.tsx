@@ -10,8 +10,8 @@ describe("KanbanBoard examples", () => {
     expect(meta.status).toBe("stable");
     for (const example of examples) {
       render(example.render());
-      if (example.name === "Literal anatomy 3") {
-        expect(screen.getByRole("button", { name: "Card actions" })).toHaveAttribute("data-slot", "button");
+      if (example.name === "Card actions button") {
+        expect(screen.getByRole("button", { name: "Actions for Fernwood rebrand" })).toHaveAttribute("data-slot", "button");
       } else {
         expect(document.querySelector('[data-slot="kanban-column"], [data-slot="kanban-card"]')).not.toBeNull();
       }

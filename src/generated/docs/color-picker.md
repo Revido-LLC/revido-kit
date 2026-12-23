@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { ColorPicker } from "@revido/kit";`
-- Live docs: /design/components/color-picker
+- Live docs: https://kit.revido.co/components/color-picker
 
 Swatch control opening a saturation/brightness area, hue slider, hex field
 and optional presets. Use for choosing an arbitrary color in a theme or
@@ -69,14 +69,14 @@ Usage fragment · Supply the application values shown below.
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
 ```
 
-### Literal anatomy
+### Client brand color
 
-One controlled picker; the swatch and hex follow every choice.
+Save the value from onChange; the swatch and the hex field both follow it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ColorPicker aria-label="Custom color" value="hsl(210, 50%, 50%)" />
+<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" onChange={setColor} />
 ```
 
 ## Tokens
@@ -85,15 +85,15 @@ Usage fragment · Supply the application values shown below.
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [Popover](/design/components/popover.md)
-- [TextField](/design/components/text-field.md)
-- [Select](/design/components/select.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Select](https://kit.revido.co/components/select.md)
 
 ## Agent readiness
 
@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `color-picker/literal-anatomy` — One controlled picker; the swatch and hex follow every choice.
+- `color-picker/client-brand-color` — Save the value from onChange; the swatch and the hex field both follow it.
 
 ## Unsupported props
 

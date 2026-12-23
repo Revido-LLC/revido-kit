@@ -17,13 +17,13 @@
     {
       "path": "components/page-inset.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/page-inset\nimport { PageInset, PageProvider, PageBar, PageContent, Page, PageHeader, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-inset\nimport { PageInset, PageProvider, PageBar, PageContent, Page, PageHeader, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageProvider>\n      <PageBar crumbs={[{ label: \"Invoices\" }]} />\n      <PageContent>\n        <Page>\n          <PageHeader title=\"Invoices\" count={12} />\n          <PageSummary items={[{ label: \"Overdue\", value: \"1\", tone: \"danger\" }, { label: \"Due this week\", value: \"3\" }]} />\n          <PageInset>Harbor Studio has one overdue invoice.</PageInset>\n        </Page>\n      </PageContent>\n    </PageProvider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/page-inset",
+    "docs": "https://kit.revido.co/components/page-inset",
     "import": "import { PageInset } from \"@revido/kit\";"
   }
 }

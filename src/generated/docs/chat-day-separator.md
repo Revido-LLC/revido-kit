@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatDaySeparator } from "@revido/kit";`
-- Live docs: /design/components/chat-day-separator
+- Live docs: https://kit.revido.co/components/chat-day-separator
 
 In-flow date row with a sticky opaque pill and a transparent, nonblocking band. Pass a groupChatMessages label, not unread state.
 
@@ -30,7 +30,7 @@ In-flow date row with a sticky opaque pill and a transparent, nonblocking band. 
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
 
@@ -63,11 +63,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Avatar](/design/components/avatar.md)
-- [Editor](/design/components/editor.md)
-- [Timeline](/design/components/timeline.md)
-- [Badge](/design/components/badge.md)
-- [Tooltip](/design/components/tooltip.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Editor](https://kit.revido.co/components/editor.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

@@ -2,16 +2,19 @@
  * Generates the Kit's documentation from the co-located `*.examples.tsx` files,
  * the components' TypeScript props/JSDoc and the generated tokens.
  *
- *   pnpm --filter @revido/kit build:docs
+ *   pnpm build:docs
  *
  * Outputs (committed; a test asserts they match a fresh run):
  *   src/generated/registry.json     every component: meta + example code + props
- *   src/generated/docs/<slug>.md    one Markdown page per component (served at /design/components/<slug>.md)
- *   src/generated/docs/index.json   the same Markdown + llms.txt, importable by the gated route handlers
+ *   src/generated/docs/<slug>.md    one Markdown page per component (served at kit.revido.co/components/<slug>.md)
+ *   src/generated/docs/index.json   the same Markdown + llms.txt, importable by route handlers
  *   src/generated/llms.txt          index of foundations and components for agents
  *   src/generated/llms-full.txt     llms.txt plus every component page, separated by `---`
  *   src/generated/search-index.json plain-prose excerpts per page for agent search
- *   src/generated/examples.ts       static import map of every examples file (the /design hub renders it live)
+ *   src/generated/examples.ts       static import map of every examples file (documentation sites render it live)
+ *
+ *   LOCALIZATION.md                 the message-key table, from `t("…")` calls
+ *   skills/revido-kit/**            the component picker and every `kitVersion` in the shipped skill
  *
  * New `src/components/<name>/<name>.examples.tsx` files are discovered automatically.
  */
@@ -29,12 +32,15 @@ import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
 import { loadActionDeclarations } from "./manifest/action-declarations";
 import type { ManifestComponent } from "../src/manifest/types";
 import { READINESS_GAPS } from "../src/manifest/readiness-gaps";
+import { kitMessageKeys } from "../src/lib/messages";
+import { messageUsage } from "./message-usage";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = resolve(root, "src");
 const COMPONENTS = resolve(SRC, "components");
 const GENERATED = resolve(SRC, "generated");
-const HUB = "/design";
+/** Where the component pages are public. Absolute, so links work from an installed package, npm and the site alike. */
+const HUB = "https://kit.revido.co";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -85,7 +91,7 @@ export interface RegistryComponent {
   previewPolicy?: ExamplesMeta["previewPolicy"];
   composedWith?: string;
   playgroundLayout?: "center" | "fill";
-  /** Examples file, relative to packages/kit. */
+  /** Examples file, relative to the repository root. */
   source: string;
   examples: RegistryExample[];
   props: PropDoc[];
@@ -449,13 +455,13 @@ function readFoundations(): Registry["foundations"] {
 // ─── Rendering ──────────────────────────────────────────────────────────
 
 const FOUNDATIONS = [
-  ["Colors", "colors", "Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark."],
-  ["Typography", "typography", "Inter type scale (11px floor, 13px body), weights and tabular numerals."],
-  ["Spacing & sizes", "spacing", "Control and row heights, layout sizes and the 4px spacing grid."],
-  ["Radius", "radius", "Pills for buttons and chips, 6px controls, 8px cards, 10px dialogs."],
-  ["Elevation", "elevation", "Card, popover and dialog shadows; dark mode separates by lightness + border."],
-  ["Motion", "motion", "Durations, easings and spring presets; reduced motion respected."],
-  ["Z-index", "z-index", "Overlay tiers: drawer < dialog < lightbox < confirmation < popover < toast."],
+  ["Colors", "Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark."],
+  ["Typography", "Inter type scale (11px floor, 13px body), weights and tabular numerals."],
+  ["Spacing & sizes", "Control and row heights, layout sizes and the 4px spacing grid."],
+  ["Radius", "Pills for buttons and chips, 6px controls, 8px cards, 10px dialogs."],
+  ["Elevation", "Card, popover and dialog shadows; dark mode separates by lightness + border."],
+  ["Motion", "Durations, easings and spring presets; reduced motion respected."],
+  ["Z-index", "Overlay tiers: drawer < dialog < lightbox < confirmation < popover < toast."],
 ] as const;
 
 const CATEGORY_LABELS: Record<ExamplesMeta["category"], string> = {
@@ -586,11 +592,11 @@ function renderLlms(components: RegistryComponent[]): string {
   const lines = [
     "# Revido Kit",
     "",
-    "> Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
+    "> Themable React Aria component system for application interfaces. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
     "",
-    'Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
+    'Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens. The same pages ship in the package as `@revido/kit/docs/<slug>.md` for the exact version you installed; live demos are at https://kit.revido.co/components.',
     "",
-    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
+    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.',
     "",
     'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.',
     "",
@@ -600,10 +606,15 @@ function renderLlms(components: RegistryComponent[]): string {
     "- Give the surrounding container ownership of its padding and the component ownership of its internal appearance. Check the rendered screen at desktop and phone widths in both themes.",
     "- Run the project checks and exercise the main interaction in a browser. Verify visible help and validation, keyboard access, and popover fit where the flow uses them.",
     "",
-    "## Foundations",
+    "## Find a component",
     "",
-    ...FOUNDATIONS.map(([name, slug, desc]) => `- [${name}](${HUB}/foundations/${slug}): ${desc}`),
-    `- [Tokens (DTCG JSON)](${HUB}/tokens.json): every semantic token with light/dark values and a description.`,
+    "- `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.",
+    "- `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.",
+    "",
+    "## Tokens",
+    "",
+    ...FOUNDATIONS.map(([name, desc]) => `- ${name}: ${desc}`),
+    "- Every semantic token with its light and dark value and a description: `@revido/kit/tokens.json`.",
     "",
     "## Components",
     "",
@@ -679,8 +690,8 @@ function renderExamplesModule(loaded: LoadedExamples[]): string {
   });
   const imports = [...new Map(entries.map((entry) => [entry.id, entry])).values()];
   return [
-    "// GENERATED by packages/kit/scripts/build-docs.ts — do not edit.",
-    "// Static import map of every Kit examples file; the /design hub renders it live (HMR).",
+    "// GENERATED by scripts/build-docs.ts — do not edit.",
+    "// Static import map of every Kit examples file; documentation sites render it live (HMR).",
     'import type { ReactNode } from "react";',
     'import type { Example, ExamplesMeta } from "../lib/examples";',
     'import { subcomponentExamples } from "../lib/examples";',
@@ -719,6 +730,42 @@ function publicSourceHash(): string {
   }
   for (const directory of [SRC, join(root, "fonts"), join(root, "eslint")]) add(directory);
   return hash.digest("hex");
+}
+
+/** Replace the text between `<!-- generated:<name> -->` and `<!-- /generated:<name> -->`. */
+export function replaceGenerated(source: string, name: string, content: string): string {
+  const open = `<!-- generated:${name} -->`, close = `<!-- /generated:${name} -->`;
+  const start = source.indexOf(open), end = source.indexOf(close);
+  if (start < 0 || end < start) throw new Error(`Missing ${open} … ${close}`);
+  return `${source.slice(0, start + open.length)}\n${content}\n${source.slice(end)}`;
+}
+
+/** Every `"kitVersion": "x.y.z"` in a shipped guide names the version it ships with, because validateSpec rejects others. */
+export const stampKitVersion = (markdown: string, version: string): string =>
+  markdown.replace(/("kitVersion":\s*")[^"]+(")/g, `$1${version}$2`);
+
+function localizationTable(): string {
+  return ["| Component / implementation | Message keys |", "|---|---|",
+    ...messageUsage(root, new Set(kitMessageKeys)).map(({ file, keys }) => `| ${file} | ${keys.map((key) => `\`${key.replaceAll("|", "\\|")}\``).join("; ")} |`)].join("\n");
+}
+
+/** One line per primary component: the shortest text that lets an agent choose correctly without opening every page. */
+function renderPicker(components: RegistryComponent[]): string {
+  const line = (text: string | undefined) => text?.replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  const lines = ["# Choose a component", "", "<!-- GENERATED by scripts/build-docs.ts from each component's examples file — do not edit. -->", "",
+    "Find the need, then open the component's page: `npx @revido/kit docs <Component>`, or `@revido/kit/docs/<slug>.md`.", ""];
+  for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
+    const items = components.filter((component) => component.category === category && component.status !== "deprecated");
+    if (!items.length) continue;
+    lines.push(`## ${label}`, "");
+    for (const component of items) {
+      const use = line(component.whenToUse[0]) ?? line(component.description);
+      const avoid = line(component.whenNotToUse[0]);
+      lines.push(`- **${component.component}**${component.importPath ? ` (\`${component.importPath}\`)` : ""}: ${use}.${avoid ? ` Not for: ${avoid}.` : ""}`);
+    }
+    lines.push("");
+  }
+  return `${lines.join("\n").trimEnd()}\n`;
 }
 
 /** Renders every generated docs file: path (relative to src/generated) → content. */
@@ -798,7 +845,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   const components = [...roots, ...childEntries].sort((a, b) => a.component.localeCompare(b.component));
 
   const registry: Registry = {
-    $description: "Revido Kit component registry. Generated by packages/kit/scripts/build-docs.ts from *.examples.tsx + TypeScript; do not edit.",
+    $description: "Revido Kit component registry. Generated by scripts/build-docs.ts from *.examples.tsx + TypeScript; do not edit.",
     components,
     foundations: readFoundations(),
   };
@@ -828,7 +875,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido/kit/manifest";` (also `@revido/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
   // One paste-able context file: the index, then every component page.
   const llmsFull = `${[llms.trimEnd(), ...components.map((c) => markdown[c.slug]!.trimEnd())].join("\n\n---\n\n")}\n`;
-  const localization = readFileSync(resolve(root, "LOCALIZATION.md"), "utf8");
+  const localization = replaceGenerated(readFileSync(resolve(root, "LOCALIZATION.md"), "utf8"), "messages", localizationTable());
+  const skill = (path: string) => stampKitVersion(readFileSync(resolve(root, "skills/revido-kit", path), "utf8"), version);
   const searchIndex: SearchIndexEntry[] = [
     ...components.map((c) => ({
       slug: c.slug,
@@ -841,7 +889,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     guideEntry("localization", localization),
   ];
 
-  /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
+  /** shadcn-compatible private registry items (`@revido/kit/r.json`). */
   const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido/kit"] as const)));
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
@@ -890,7 +938,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const rBundle = {
-    $description: "shadcn-compatible Kit registry items. Generated by build-docs.ts; served at /design/r/<slug>.json.",
+    $description: "shadcn-compatible Kit registry items. Generated by build-docs.ts; see `revido add-recipe`.",
     index: shadcnIndex,
     items: Object.fromEntries(
       Object.entries(shadcnItems).map(([slug, json]) => [slug, JSON.parse(json) as unknown]),
@@ -898,6 +946,11 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const files: Record<string, string> = {
+    // Paths are relative to src/generated; these live at the repository root because they ship from there.
+    "../../LOCALIZATION.md": localization,
+    "../../skills/revido-kit/SKILL.md": skill("SKILL.md"),
+    "../../skills/revido-kit/references/compose.md": skill("references/compose.md"),
+    "../../skills/revido-kit/references/components.md": renderPicker([...roots].sort((a, b) => a.component.localeCompare(b.component))),
     "docs/localization.md": localization,
     "manifest-unsupported.md": `# Manifest extraction gaps\n\nRuntime export gaps: ${READINESS_GAPS.length ? READINESS_GAPS.join(", ") : "none"}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
     "agent-readiness.md": readinessReport,

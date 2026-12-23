@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ReviewSummaryButton } from "@revido/kit";`
-- Live docs: /design/components/review-summary-button
+- Live docs: https://kit.revido.co/components/review-summary-button
 
 Multiline prepared content opener. A control-shaped focus/hover surface, separate from the commit action.
 
@@ -40,7 +40,7 @@ Multiline prepared content opener. A control-shaped focus/hover surface, separat
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ReviewRow](/design/components/review-row.md) for the complete composition.
+See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
 ## Examples
 
@@ -62,8 +62,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [MessagePreview](/design/components/message-preview.md)
-- [ListRowButton](/design/components/list-row-button.md)
+- [MessagePreview](https://kit.revido.co/components/message-preview.md)
+- [ListRowButton](https://kit.revido.co/components/list-row-button.md)
 
 ## Agent readiness
 

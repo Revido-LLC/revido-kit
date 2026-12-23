@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarSection } from "@revido/kit";`
-- Live docs: /design/components/sidebar-section
+- Live docs: https://kit.revido.co/components/sidebar-section
 
 A collapsible branch of the navigation (e.g. "Admin" with its pages). In
 the rail it is a single icon: pressing it peeks the full sidebar with the
@@ -38,7 +38,7 @@ section open, so nested pages stay one click away.
 | `isActive` | `boolean` |  | Highlights the header (e.g. the current page is inside the section). |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the sidebar section; use it to synchronize controlled state. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -66,9 +66,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

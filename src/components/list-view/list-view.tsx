@@ -307,7 +307,7 @@ export function ListRow({
             slot="drag"
             data-slot="list-row-drag-handle"
             isDisabled={reorder.isDisabled}
-            className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-sm text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-sm text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50"
           >
             <GripVertical aria-hidden className="size-(--size-step-4)" />
           </AriaButton>
@@ -363,7 +363,7 @@ export function ListRowGroup({ label, count, divided = false, className, ref, ..
       {...props}
     >
       <span>{label}</span>
-      {count != null ? <span className="tabular-nums text-foreground-quaternary">{count}</span> : null}
+      {count != null ? <span className="tabular-nums text-foreground-tertiary">{count}</span> : null}
     </div>
   );
 }

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { KanbanBoard, KanbanColumn, KanbanEmptyState, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag, KanbanCardFooter, KanbanCardMenuButton, WorkItemKanbanCard } from "@revido/kit";`
-- Live docs: /design/components/kanban-board
+- Live docs: https://kit.revido.co/components/kanban-board
 
 The horizontal board scroller. Use inside Page bleed fill for edge-to-edge
 lanes; first/last lanes and snap positions retain the 16px / md:24px gutter.
@@ -80,34 +80,48 @@ Usage fragment · Supply the application values shown below.
 </KanbanColumn>
 ```
 
-### Literal anatomy 1
+### Board with an empty column
 
-Static component anatomy; bind events in the consuming app.
+Keep a column on the board when it has no cards, and say so in plain words.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanBoard aria-label="Delivery"><KanbanColumn name="Todo" count={1}><WorkItemKanbanCard title="Draft proposal" /></KanbanColumn><KanbanColumn name="Done" count={0}><KanbanEmptyState message="No completed items" /></KanbanColumn></KanbanBoard>
+<KanbanBoard aria-label="Website launch" fill={false}>
+  <KanbanColumn name="In progress" statusIcon="in-progress" count={1}>
+    <WorkItemKanbanCard displayId="WEB-14" title="Write the pricing page" client="Harbor Studio" points="3 SP" />
+  </KanbanColumn>
+  <KanbanColumn name="Done" statusIcon="done" count={0}>
+    <KanbanEmptyState message="No finished tasks yet" />
+  </KanbanColumn>
+</KanbanBoard>
 ```
 
-### Literal anatomy 2
+### Card built from parts
 
-Static component anatomy; bind events in the consuming app.
+Compose the card parts when your record does not fit WorkItemKanbanCard.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+<KanbanCard>
+  <KanbanCardHeader id="LEAD-8" />
+  <KanbanCardTitle>Fernwood rebrand</KanbanCardTitle>
+  <KanbanCardTags>
+    <KanbanCardTag>Design</KanbanCardTag>
+  </KanbanCardTags>
+  <KanbanCardFooter>Proposal due Friday</KanbanCardFooter>
+</KanbanCard>
 ```
 
-### Literal anatomy 3
+### Card actions button
 
-Static component anatomy; bind events in the consuming app.
+Name the card in the label, because a board repeats this button on every card.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<KanbanCardMenuButton label="Card actions" />
+<KanbanCardMenuButton label="Actions for Fernwood rebrand" />
 ```
 
 ## Tokens
@@ -117,14 +131,14 @@ Usage fragment · Supply the application values shown below.
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `border-border-subtle`
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [Page](/design/components/page.md)
-- [StatusIcon](/design/components/status-icon.md)
-- [Tooltip](/design/components/tooltip.md)
-- [Card](/design/components/card.md)
+- [Page](https://kit.revido.co/components/page.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 
@@ -163,7 +177,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kanban-board/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `kanban-board/board-with-an-empty-column` — Keep a column on the board when it has no cards, and say so in plain words.
 
 ## Unsupported props
 

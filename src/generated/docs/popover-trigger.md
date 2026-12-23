@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PopoverTrigger } from "@revido/kit";`
-- Live docs: /design/components/popover-trigger
+- Live docs: https://kit.revido.co/components/popover-trigger
 
 Opens a `Popover` placed after its trigger. Same component as
 `DialogTrigger`; exported under this name for readability.
@@ -29,7 +29,7 @@ Opens a `Popover` placed after its trigger. Same component as
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
-See [Popover](/design/components/popover.md) for the complete composition.
+See [Popover](https://kit.revido.co/components/popover.md) for the complete composition.
 
 ## Examples
 
@@ -53,9 +53,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Tooltip](/design/components/tooltip.md)
-- [Dialog](/design/components/dialog.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 
@@ -103,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `popover-trigger/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `popover-trigger/payment-terms` — Tuck a short explanation behind a button when only some people need it.
 
 ## Unsupported props
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { AvatarGroup } from "@revido/kit";`
-- Live docs: /design/components/avatar-group
+- Live docs: https://kit.revido.co/components/avatar-group
 
 Overlapping stack of Avatars with a `+N` overflow chip. Each avatar gets a
 ring in the page background so the overlap reads; on a card, pass
@@ -33,7 +33,7 @@ ring in the page background so the overlap reads; on a card, pass
 | `size` | `AvatarSize` | `"md"` | Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Avatar](/design/components/avatar.md) for the complete composition.
+See [Avatar](https://kit.revido.co/components/avatar.md) for the complete composition.
 
 ## Examples
 
@@ -59,7 +59,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 
@@ -121,7 +121,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-group/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `avatar-group/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
 
 ## Unsupported props
 

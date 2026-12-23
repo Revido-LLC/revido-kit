@@ -3,7 +3,8 @@
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { ChevronDown } from "lucide-react";
-import { useContext, useId, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useId, useRef, type ComponentProps, type ReactNode, type Ref } from "react";
+import { useInteractOutside } from "react-aria";
 import {
   Button as AriaButton,
   Collection,
@@ -12,12 +13,14 @@ import {
   ListBoxItem,
   ListBoxSection,
   Popover,
+  PopoverContext,
   Select as AriaSelect,
   SelectValue,
   SelectStateContext,
   type Key,
   type ListBoxItemProps,
   type SelectProps as AriaSelectProps,
+  useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
@@ -265,9 +268,7 @@ export function Select({
         <ChevronDown aria-hidden className="text-foreground-tertiary" />
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
-          that fights the parent modal (ComboBox already sets this via context). */}
-      <Popover {...placementProps} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <SelectPopover {...placementProps}>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}
@@ -275,7 +276,30 @@ export function Select({
         ) : (
           <ListBox className={listBoxClassName}>{children}</ListBox>
         )}
-      </Popover>
+      </SelectPopover>
     </AriaSelect>
   );
+}
+
+/**
+ * Non-modal, so a Select nested in a Sheet or Dialog mounts no underlay that fights the parent modal (ComboBox sets
+ * this through context). React Aria never dismisses a non-modal popover on an outside press, and as the topmost
+ * overlay it also keeps a parent Popover open, so the list closes itself.
+ */
+function SelectPopover(props: ComponentProps<typeof Popover>) {
+  const state = useContext(SelectStateContext);
+  const triggerRef = useSlottedContext(PopoverContext)?.triggerRef;
+  const ref = useRef<HTMLElement>(null);
+  const isOpen = state?.isOpen ?? false;
+  // Whether the press in progress began outside this open list. The hook reports a press on its click, which can come
+  // late or never (a drag), so without this a press that already closed the list would close it again once reopened.
+  const dismisses = useRef(false);
+  useEffect(() => { if (!isOpen) dismisses.current = false; }, [isOpen]);
+  useInteractOutside({
+    ref,
+    // A tap on the trigger toggles the list by itself; closing it here first would make that tap open it again.
+    onInteractOutsideStart: (event) => { dismisses.current = isOpen && !(event.pointerType === "touch" && triggerRef?.current?.contains(event.target as Node)); },
+    onInteractOutside: () => { if (dismisses.current) state?.close(); },
+  });
+  return <Popover {...props} ref={ref} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName} />;
 }

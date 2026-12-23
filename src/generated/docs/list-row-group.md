@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { ListRowGroup } from "@revido/kit";`
-- Live docs: /design/components/list-row-group
+- Live docs: https://kit.revido.co/components/list-row-group
 
 Visual group heading above a block of `ListRow`s. Pass `divided` when the list below is a
 `divided` `ListView` in a `Card`, so the heading lines up with the rows. Not a RAC section —
@@ -38,7 +38,7 @@ place it above a `ListView`, one `ListView` per group (each group reorders on it
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ListView](/design/components/list-view.md) for the complete composition.
+See [ListView](https://kit.revido.co/components/list-view.md) for the complete composition.
 
 ## Examples
 
@@ -67,11 +67,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ListRow](/design/components/list-row.md)
-- [DataTable](/design/components/data-table.md)
-- [StatusLabel](/design/components/status-label.md)
-- [Badge](/design/components/badge.md)
-- [Peek](/design/components/peek.md)
+- [ListRow](https://kit.revido.co/components/list-row.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [StatusLabel](https://kit.revido.co/components/status-label.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Peek](https://kit.revido.co/components/peek.md)
 
 ## Agent readiness
 

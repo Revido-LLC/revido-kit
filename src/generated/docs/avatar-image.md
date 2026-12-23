@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { AvatarImage } from "@revido/kit";`
-- Live docs: /design/components/avatar-image
+- Live docs: https://kit.revido.co/components/avatar-image
 
 The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows.
 
@@ -26,10 +26,11 @@ The Avatar's image. Only rendered once it has loaded; until then (or on error) t
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `onLoadingStatusChange` | `((status: AvatarImageStatus) => void)` |  | Called as the image moves through loading → loaded/error (Radix-compatible). |
+| `src` | `string` |  | Address of the picture. While it loads, or if it fails, the fallback shows. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Avatar](/design/components/avatar.md) for the complete composition.
+See [Avatar](https://kit.revido.co/components/avatar.md) for the complete composition.
 
 ## Examples
 
@@ -55,7 +56,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 
@@ -71,6 +72,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "src": {
+      "type": "string",
+      "description": "Address of the picture. While it loads, or if it fails, the fallback shows."
+    },
     "children": {
       "x-kit": "node"
     },
@@ -112,7 +117,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-image/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar-image/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 

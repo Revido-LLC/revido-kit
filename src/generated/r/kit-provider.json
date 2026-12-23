@@ -15,13 +15,13 @@
     {
       "path": "components/kit-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/kit-provider\nimport { KitProvider, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider><Button>Save</Button></KitProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kit-provider\nimport { KitProvider, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider><Button>Save</Button></KitProvider>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "layout",
     "status": "stable",
-    "docs": "/design/components/kit-provider",
+    "docs": "https://kit.revido.co/components/kit-provider",
     "import": "import { KitProvider } from \"@revido/kit\";"
   }
 }

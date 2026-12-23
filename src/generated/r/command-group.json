@@ -17,13 +17,13 @@
     {
       "path": "components/command-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/command-group\nimport { CommandGroup, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-group\nimport { CommandGroup, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "navigation",
     "status": "stable",
-    "docs": "/design/components/command-group",
+    "docs": "https://kit.revido.co/components/command-group",
     "import": "import { CommandGroup } from \"@revido/kit\";"
   }
 }

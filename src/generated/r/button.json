@@ -17,13 +17,13 @@
     {
       "path": "components/button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Button size=\"xs\">Save</Button>\n    <Button size=\"sm\">Save</Button>\n    <Button>Save</Button>\n    <Button size=\"lg\">Save</Button>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"outline\">Export</Button>\n    <Button variant=\"ghost\">More</Button>\n    <Button variant=\"quiet\">Edit</Button>\n    <Button variant=\"danger\">Delete</Button>\n    <Button variant=\"link\">Learn more</Button>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Button size=\"xs\">Save</Button>\n    <Button size=\"sm\">Save</Button>\n    <Button>Save</Button>\n    <Button size=\"lg\">Save</Button>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"outline\">Export</Button>\n    <Button variant=\"ghost\">More</Button>\n    <Button variant=\"quiet\">Edit</Button>\n    <Button variant=\"danger\">Delete</Button>\n    <Button variant=\"link\">Learn more</Button>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "stable",
-    "docs": "/design/components/button",
+    "docs": "https://kit.revido.co/components/button",
     "import": "import { Button } from \"@revido/kit\";"
   }
 }

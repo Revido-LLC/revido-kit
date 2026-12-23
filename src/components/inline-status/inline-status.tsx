@@ -38,7 +38,7 @@ export interface InlineStatusProps extends HTMLAttributes<HTMLSpanElement> {
 export function InlineStatus({ tone = "neutral", icon, tooltip, children, className, ref, ...props }: InlineStatusProps) {
   const [isOpen, setOpen] = useState(false);
   const treatment = TONES[tone];
-  const status = <span {...props} ref={ref} data-slot="inline-status" data-tone={tone} className={cn("inline-flex min-w-0 items-start gap-1 rounded-sm text-2xs outline-none focus-visible:ring-3 focus-visible:ring-ring/35", treatment.classes, className)}>
+  const status = <span {...props} ref={ref} data-slot="inline-status" data-tone={tone} className={cn("inline-flex min-w-0 items-start gap-1 rounded-sm text-2xs outline-none focus-visible:ring-2 focus-visible:ring-ring", treatment.classes, className)}>
     {/* The icon centres on the first line of text, also when the text wraps to more lines. */}
     <span data-slot="inline-status-icon" className="flex h-lh shrink-0 items-center"><Icon as={icon ?? treatment.icon} size="xs" tone={treatment.iconTone} /></span>{children}
   </span>;

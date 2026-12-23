@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { AddressFields } from "@revido/kit";`
-- Live docs: /design/components/address-fields
+- Live docs: https://kit.revido.co/components/address-fields
 
 A postal address form that follows the selected country: which fields show, their order and
 rows, which are required, their labels (ZIP code, Eircode, State, Prefecture …), the postcode
@@ -132,21 +132,21 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [TextField](/design/components/text-field.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Select](/design/components/select.md)
-- [PhoneField](/design/components/phone-field.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [PhoneField](https://kit.revido.co/components/phone-field.md)
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -926,7 +926,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `address-fields/follows-the-country` — The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes. (documented: Prop onChange is not settable; use component events/actions.)
+- `address-fields/follows-the-country` — The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.
 
 ## Unsupported props
 

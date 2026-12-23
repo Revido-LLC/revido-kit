@@ -2,8 +2,10 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
 export interface AuthLayoutProps extends Omit<ComponentProps<"main">, "title"> {
-  /** Page heading. The layout renders the page's single h1. */
+  /** Page heading: the page's single h1, unless `headingLevel` says otherwise. */
   title: ReactNode;
+  /** Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main. */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Short context above the heading, such as “Get started”. */
   eyebrow?: ReactNode;
   /** Explain the current step, rather than repeating general product copy. */
@@ -24,6 +26,7 @@ export interface AuthLayoutProps extends Omit<ComponentProps<"main">, "title"> {
  */
 export function AuthLayout({
   title,
+  headingLevel = 1,
   eyebrow,
   description,
   header,
@@ -33,8 +36,11 @@ export function AuthLayout({
   className,
   ...props
 }: AuthLayoutProps) {
+  const Heading = `h${headingLevel}` as const;
+  // Both take the same props; the cast keeps the ref typed as it is for <main>.
+  const Root = (headingLevel === 1 ? "main" : "div") as "main";
   return (
-    <main
+    <Root
       {...props}
       data-slot="auth-layout"
       className={cn(
@@ -61,9 +67,9 @@ export function AuthLayout({
           {eyebrow ? (
             <p className="text-xs font-medium text-primary-text">{eyebrow}</p>
           ) : null}
-          <h1 className="break-words text-2xl font-semibold leading-tight tracking-tight">
+          <Heading className="break-words text-2xl font-semibold leading-tight tracking-tight">
             {title}
-          </h1>
+          </Heading>
           {description ? (
             <div className="text-sm leading-6 text-foreground-secondary">
               {description}
@@ -90,6 +96,6 @@ export function AuthLayout({
           {footer}
         </footer>
       ) : null}
-    </main>
+    </Root>
   );
 }

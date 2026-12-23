@@ -31,17 +31,23 @@ source instead - `src/tokens/definitions.ts`, component examples, manifest
 types - and regenerate. A hand edit is overwritten on the next build and fails
 the guard tests.
 
+`pnpm build` also writes the message table in `LOCALIZATION.md`, the component
+picker in `skills/revido-kit/references/components.md` and the `kitVersion`
+values in the skill. CI runs `pnpm check:generated` and fails when any of them
+is out of date. `docs/automation.md` describes what is refreshed automatically.
+
 ## Core commands
 
 | Command | Purpose |
 |---|---|
 | `pnpm build` | Regenerate tokens and docs into `src/generated/` |
+| `pnpm check:generated` | Build, then fail if a committed generated file was out of date |
+| `pnpm eval` | Check the agent eval tasks; `--agent=claude` runs them (spends model usage) |
 | `pnpm build:docs` | Regenerate docs, manifest and `llms.txt` only |
 | `pnpm typecheck` | `tsc --noEmit` for src and the build config |
 | `pnpm test` | Vitest: component, token, boundary and guard tests |
 | `pnpm build:package` | Build `dist/` for publishing |
 | `pnpm smoke` | Pack, install in fresh Next.js and Vite apps, browser-check (~3 min) |
-| `pnpm eval` | Run the Kit evals |
 
 ## Package subpaths
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekDescription } from "@revido/kit";`
-- Live docs: /design/components/peek-description
+- Live docs: https://kit.revido.co/components/peek-description
 
 ## When to use
 
@@ -29,18 +29,30 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Peek](/design/components/peek.md) for the complete composition.
+See [Peek](https://kit.revido.co/components/peek.md) for the complete composition.
 
 ## Examples
 
-### Literal anatomy
+### Client summary
 
 Shows PeekDescription in the Peek pattern. Use it when composing that part of Peek.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+<DialogTrigger>
+  <Button variant="outline">View client</Button>
+  <Peek>
+    <PeekHeader>
+      <PeekTitle>Harbor Studio</PeekTitle>
+      <PeekDescription>Client since March 2024</PeekDescription>
+    </PeekHeader>
+    <PeekBody>Two active projects and one unpaid invoice.</PeekBody>
+    <PeekFooter>
+      <PeekClose>Close</PeekClose>
+    </PeekFooter>
+  </Peek>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -53,10 +65,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Sheet](/design/components/sheet.md)
-- [ListView](/design/components/list-view.md)
-- [EditableTitle](/design/components/editable-title.md)
-- [Dialog](/design/components/dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [ListView](https://kit.revido.co/components/list-view.md)
+- [EditableTitle](https://kit.revido.co/components/editable-title.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 
@@ -90,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `peek-description/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `peek-description/client-summary` — Open a short summary while the page behind it stays in place.
 
 ## Unsupported props
 

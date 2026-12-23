@@ -6,22 +6,26 @@
  *   revido init [--yes] [--dry-run] [--cwd <dir>]
  *   revido upgrade [--force] [--dry-run]
  *   revido add-recipe <slug> [--force] [--registry <r.json>]
+ *   revido find <words>
+ *   revido docs [Component]
  *   revido help
  *
  * Parsing uses `node:util` parseArgs; every command also works when imported
  * (`runCli`) so tests can drive it without a subprocess.
  */
+import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { addRecipe } from "./commands/add-recipe";
+import { printDocs, printMatches } from "./commands/docs";
 import { initProject } from "./commands/init";
 import { upgradeProject } from "./commands/upgrade";
 import { createIO, type CliIO } from "./io";
 
 export type { CliIO } from "./io";
 
-export const CLI_COMMANDS = ["init", "upgrade", "add-recipe", "help"] as const;
+export const CLI_COMMANDS = ["init", "upgrade", "add-recipe", "find", "docs", "help"] as const;
 export type CliCommand = (typeof CLI_COMMANDS)[number];
 
 export interface CliOptions {
@@ -35,7 +39,7 @@ export interface CliOptions {
 
 export interface ParsedCli {
   command: CliCommand;
-  /** The command's positional argument (recipe slug for add-recipe). */
+  /** The command's positional argument (recipe slug, component name or search words). */
   argument?: string;
   options: CliOptions;
 }
@@ -54,7 +58,7 @@ export function parseCliArgs(argv: string[], cwd = process.cwd()): ParsedCli {
     },
   });
 
-  const [first, second] = positionals;
+  const [first, ...rest] = positionals;
   const command = first ?? "help";
   if (!(CLI_COMMANDS as readonly string[]).includes(command)) {
     throw new Error(`Unknown command "${command}". Run "revido help" to see the available commands.`);
@@ -62,7 +66,7 @@ export function parseCliArgs(argv: string[], cwd = process.cwd()): ParsedCli {
 
   return {
     command: command as CliCommand,
-    argument: second,
+    argument: rest.length ? rest.join(" ") : undefined,
     options: {
       yes: values.yes ?? false,
       dryRun: values["dry-run"] ?? false,
@@ -83,6 +87,8 @@ Commands:
   init                  Add the Kit stylesheet import to an app
   upgrade               Rewrite legacy Kit import paths
   add-recipe <slug>     Copy a registry recipe into the project
+  find <words>          Search the installed components
+  docs [Component]      Print a component page, or the full index
   help                  Show this message
 
 Options:
@@ -141,6 +147,13 @@ export async function runCli(argv: string[], overrides: Partial<CliIO> = {}): Pr
           io,
         );
         return 0;
+      case "find":
+        if (!parsed.argument) throw new Error("find needs words to search for: revido find date range");
+        printMatches(parsed.argument, io);
+        return 0;
+      case "docs":
+        printDocs(parsed.argument, io);
+        return 0;
     }
   } catch (error) {
     io.err(`error: ${message(error)}`);
@@ -148,8 +161,23 @@ export async function runCli(argv: string[], overrides: Partial<CliIO> = {}): Pr
   }
 }
 
-const isMain = process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+/** npm runs the bin through a symlink in node_modules/.bin, so compare real paths. */
+export function isEntry(script: string | undefined, moduleUrl: string): boolean {
+  if (script === undefined) return false;
+  try {
+    return realpathSync(script) === realpathSync(fileURLToPath(moduleUrl));
+  } catch {
+    return false;
+  }
+}
+
+const isMain = isEntry(process.argv[1], import.meta.url);
 if (isMain) {
+  // `revido docs button | head` closes the pipe early; that is not an error.
+  process.stdout.on("error", (error: NodeJS.ErrnoException) => {
+    if (error.code === "EPIPE") process.exit(0);
+    throw error;
+  });
   void runCli(process.argv.slice(2)).then((code) => {
     process.exitCode = code;
   });

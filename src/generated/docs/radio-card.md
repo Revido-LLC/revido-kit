@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { RadioCard, RadioCardGroup } from "@revido/kit";`
-- Live docs: /design/components/radio-card
+- Live docs: https://kit.revido.co/components/radio-card
 
 One option of a `RadioCardGroup`: a radio on a card surface with an optional
 leading logo, a title and description, and a trailing price. The selected
@@ -64,8 +64,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [RadioGroup](/design/components/radio-group.md)
-- [Select](/design/components/select.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
+- [Select](https://kit.revido.co/components/select.md)
 
 ## Agent readiness
 

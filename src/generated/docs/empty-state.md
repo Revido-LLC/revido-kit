@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { EmptyState } from "@revido/kit";`
-- Live docs: /design/components/empty-state
+- Live docs: https://kit.revido.co/components/empty-state
 
 Empty result: icon + one line + optional action. Use when a list, board or
 search has nothing to show — never a spinner or skeleton for “no data”.
@@ -48,14 +48,18 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 
 ## Examples
 
-### Literal icon
+### No projects yet
 
-A registered icon name and literal text compose without application callbacks.
+Name an icon from the Kit set, then say what belongs here and how to start.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />
+<EmptyState
+  icon="folder-open"
+  title="No projects yet"
+  description="Start a project to plan its features and tasks in one place."
+/>
 ```
 
 ### Collapsed empty default
@@ -117,9 +121,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Skeleton](/design/components/skeleton.md)
-- [Button](/design/components/button.md)
-- [Card](/design/components/card.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 
@@ -257,7 +261,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `empty-state/literal-icon` — A registered icon name and literal text compose without application callbacks.
+- `empty-state/no-projects-yet` — Name an icon from the Kit set, then say what belongs here and how to start.
 
 ## Unsupported props
 

@@ -15,13 +15,13 @@
     {
       "path": "components/table.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table\nimport { Table, TableHead, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TableHead align=\"end\">Total</TableHead>\n    <TableCell align=\"end\">12,50</TableCell>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table\nimport { Table, TableHead, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TableHead align=\"end\">Total</TableHead>\n    <TableCell align=\"end\">12,50</TableCell>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/table",
+    "docs": "https://kit.revido.co/components/table",
     "import": "import { Table } from \"@revido/kit\";"
   }
 }

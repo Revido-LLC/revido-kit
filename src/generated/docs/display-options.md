@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { DisplayOptions } from "@revido/kit";`
-- Live docs: /design/components/display-options
+- Live docs: https://kit.revido.co/components/display-options
 
 Everything about how a list looks, in one compact panel (Linear's Display):
 one row per setting, every choice a dropdown — **Layout** (Board / List),
@@ -118,14 +118,22 @@ Usage fragment · Supply the application values shown below.
 <DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
-### Literal anatomy
+### Show or hide properties
 
-A controlled Display control; toggling Owner updates the trigger and the panel.
+Offer only the options your view supports; here people choose which properties each row shows.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} />
+<DisplayOptions
+  value={{ properties: ["owner"] }}
+  defaultValue={{ properties: ["owner"] }}
+  properties={[
+    { id: "owner", label: "Owner" },
+    { id: "due", label: "Due date" },
+  ]}
+  onChange={setDisplay}
+/>
 ```
 
 ## Tokens
@@ -137,9 +145,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [FilterBar](/design/components/filter-bar.md)
-- [SegmentedControl](/design/components/segmented-control.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [FilterBar](https://kit.revido.co/components/filter-bar.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
 
 ## Agent readiness
 
@@ -760,7 +768,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `display-options/literal-anatomy` — A controlled Display control; toggling Owner updates the trigger and the panel.
+- `display-options/show-or-hide-properties` — Offer only the options your view supports; here people choose which properties each row shows.
 
 ## Unsupported props
 

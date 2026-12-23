@@ -86,7 +86,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
             {parent?.href ? (
               // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
               <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="md:hidden">
-                <ChevronLeft />
+                <ChevronLeft aria-hidden className="rtl:rotate-180" />
               </Button>
             ) : null}
             {ancestors.length > 0 ? (

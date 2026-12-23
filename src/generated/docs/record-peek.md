@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { RecordPeek } from "@revido/kit";`
-- Live docs: /design/components/record-peek
+- Live docs: https://kit.revido.co/components/record-peek
 
 Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace.
 
@@ -35,7 +35,7 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer. |
 
-See [RecordRow](/design/components/record-row.md) for the complete composition.
+See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
 
@@ -56,16 +56,16 @@ Usage fragment · Supply the application values shown below.
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
-- [ListRow](/design/components/list-row.md)
-- [WorkItemRow](/design/components/work-item-row.md)
-- [KanbanCard](/design/components/kanban-card.md)
-- [RecordDrawer](/design/components/record-drawer.md)
-- [HoverCard](/design/components/hover-card.md)
+- [ListRow](https://kit.revido.co/components/list-row.md)
+- [WorkItemRow](https://kit.revido.co/components/work-item-row.md)
+- [KanbanCard](https://kit.revido.co/components/kanban-card.md)
+- [RecordDrawer](https://kit.revido.co/components/record-drawer.md)
+- [HoverCard](https://kit.revido.co/components/hover-card.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardFooter } from "@revido/kit";`
-- Live docs: /design/components/card-footer
+- Live docs: https://kit.revido.co/components/card-footer
 
 Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
 Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
@@ -30,7 +30,7 @@ Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Card](/design/components/card.md) for the complete composition.
+See [Card](https://kit.revido.co/components/card.md) for the complete composition.
 
 ## Examples
 
@@ -92,8 +92,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

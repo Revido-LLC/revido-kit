@@ -6,7 +6,7 @@ that breaks out of the page padding to reach the panel edges.
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageEdge } from "@revido/kit";`
-- Live docs: /design/components/page-edge
+- Live docs: https://kit.revido.co/components/page-edge
 
 An edge surface inside a bleeding Page — a board, split view or full-width editor —
 that breaks out of the page padding to reach the panel edges. Nothing else does: the
@@ -32,7 +32,7 @@ wrapper. Kanban boards break out on their own; use PageInset inside for a readab
 | `children` (required) | `ReactNode` |  | Content rendered inside the page edge; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
@@ -61,10 +61,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 

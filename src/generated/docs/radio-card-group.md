@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { RadioCardGroup } from "@revido/kit";`
-- Live docs: /design/components/radio-card-group
+- Live docs: https://kit.revido.co/components/radio-card-group
 
 A RadioGroup whose options are full-width cards (`RadioCard`). Same props as
 RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.
@@ -52,7 +52,7 @@ carrier, a plan). For short text-only options use RadioGroup.
 | `validate` | `((value: string) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 
-See [RadioCard](/design/components/radio-card.md) for the complete composition.
+See [RadioCard](https://kit.revido.co/components/radio-card.md) for the complete composition.
 
 ## Examples
 
@@ -77,8 +77,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [RadioGroup](/design/components/radio-group.md)
-- [Select](/design/components/select.md)
+- [RadioGroup](https://kit.revido.co/components/radio-group.md)
+- [Select](https://kit.revido.co/components/select.md)
 
 ## Agent readiness
 

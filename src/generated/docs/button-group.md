@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Actions
 - Import: `import { ButtonGroup } from "@revido/kit";`
-- Live docs: /design/components/button-group
+- Live docs: https://kit.revido.co/components/button-group
 
 Lays out related Buttons in a row or column, optionally attached into one
 segmented control. Give the group an `aria-label` (or `aria-labelledby`)
@@ -134,10 +134,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Toolbar](/design/components/toolbar.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [SplitButton](/design/components/split-button.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [SplitButton](https://kit.revido.co/components/split-button.md)
 
 ## Agent readiness
 

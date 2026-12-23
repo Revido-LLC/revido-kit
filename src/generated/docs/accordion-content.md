@@ -6,7 +6,7 @@ DisclosurePanel.
 - Status: **beta**
 - Category: Layout
 - Import: `import { AccordionContent } from "@revido/kit";`
-- Live docs: /design/components/accordion-content
+- Live docs: https://kit.revido.co/components/accordion-content
 
 The panel of an {@link AccordionItem}, built on React Aria's
 DisclosurePanel. It stays mounted while collapsed (hidden by React Aria), so
@@ -38,7 +38,7 @@ wired by React Aria from the surrounding Disclosure.
 | `render` | `DOMRenderFunction<"div", DisclosurePanelRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `role` | `"group" \| "region"` | `'group'` | The accessibility role for the disclosure's panel. |
 
-See [Accordion](/design/components/accordion.md) for the complete composition.
+See [Accordion](https://kit.revido.co/components/accordion.md) for the complete composition.
 
 ## Examples
 
@@ -67,16 +67,16 @@ Usage fragment · Supply the application values shown below.
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-step-4` — Kit inner-part size scale step 4 (16px). Parent layouts own component dimensions. (1rem)
 
 ## Related
 
-- [Disclosure](/design/components/disclosure.md)
-- [Tabs](/design/components/tabs.md)
-- [Card](/design/components/card.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
+- [Card](https://kit.revido.co/components/card.md)
 
 ## Agent readiness
 

@@ -6,6 +6,8 @@ import {loadPreview} from './load-preview';
 import {revDraftSlugs} from './rev-draft-slugs';
 import {AddressPreview} from './address-preview';
 import {PreviewBoundary} from '../catalog/preview-boundary';
+import {PreviewStage} from '../catalog/preview-stage';
+import {RegistryText} from '../catalog/registry-text';
 
 export function ComponentPreview({slug}:{slug:string}){
  const [preview,setPreview]=useState<React.ReactNode>(null);const [examples,setExamples]=useState<{name:string;description?:string;render:()=>React.ReactNode}[]>([]);const [failed,setFailed]=useState(false);
@@ -25,7 +27,7 @@ export function ComponentPreview({slug}:{slug:string}){
  },[slug]);
  const unavailable = 'Preview unavailable. See the examples below.';
  return <section className="doc-preview"><div className="preview-label">LIVE PREVIEW</div><KitProvider>
-  <div className="preview-content"><PreviewBoundary key={slug} fallback={unavailable}>{slug==='address-fields'?<AddressPreview/>:failed?unavailable:preview??'Loading preview…'}</PreviewBoundary></div>
-  {examples.length>0?<div data-slot="live-examples" className="flex flex-col gap-4 border-bs border-border-subtle p-4 sm:p-6"><h2 className="text-lg font-semibold">Live examples</h2>{examples.map((example,index)=><section key={example.name} data-example={example.name} aria-label={example.name} className="flex flex-col gap-3 rounded-card border border-border-subtle bg-background p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div className="flex min-w-0 flex-col gap-1"><h3>{example.name}</h3>{example.description?<p className="text-xs text-foreground-secondary">{example.description}</p>:null}</div><Link href={`/preview/${slug}/${index}`} variant="subtle">Open full preview <Icon as={ArrowUpRight} size="xs"/></Link></div><div className="min-w-0">{example.render()}</div></section>)}</div>:null}
+  <div className="preview-content"><PreviewStage><PreviewBoundary key={slug} fallback={unavailable}>{slug==='address-fields'?<AddressPreview/>:failed?unavailable:preview??'Loading preview…'}</PreviewBoundary></PreviewStage></div>
+  {examples.length>0?<div data-slot="live-examples" className="flex flex-col gap-4 border-bs border-border-subtle p-4 sm:p-6"><h2 className="text-lg font-semibold">Live examples</h2>{examples.map((example,index)=><section key={example.name} data-example={example.name} aria-label={example.name} className="flex flex-col gap-3 rounded-card border border-border-subtle bg-background p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div className="flex min-w-0 flex-col gap-1"><h3>{example.name}</h3>{example.description?<p className="text-xs text-foreground-secondary"><RegistryText>{example.description}</RegistryText></p>:null}</div><Link href={`/preview/${slug}/${index}`} variant="subtle">Open full preview <Icon as={ArrowUpRight} size="xs"/></Link></div><div className="min-w-0">{example.render()}</div></section>)}</div>:null}
  </KitProvider></section>;
 }

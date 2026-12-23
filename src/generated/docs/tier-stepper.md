@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Forms
 - Import: `import { TierStepper } from "@revido/kit";`
-- Live docs: /design/components/tier-stepper
+- Live docs: https://kit.revido.co/components/tier-stepper
 
 An ordered, labelled tier control with a single keyboard stop.
 
@@ -68,12 +68,12 @@ Usage fragment · Supply the application values shown below.
 
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [NumberField](/design/components/number-field.md)
-- [Switch](/design/components/switch.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
+- [Switch](https://kit.revido.co/components/switch.md)
 
 ## Agent readiness
 

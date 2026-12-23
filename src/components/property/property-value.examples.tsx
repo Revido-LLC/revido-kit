@@ -84,6 +84,14 @@ export default function Example() {
   return <PropertyValue>{actual ?? "—"}</PropertyValue>;
 }` },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyValue>Ada</PropertyValue>), code: "import { PropertyValue } from \"@revido/kit\";\nexport default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }" },
+    {
+      name: "Plain text value",
+      description: "Show a fact that people can read here but have to change somewhere else.",
+      render: () => <PropertyValue>Harbor Studio</PropertyValue>,
+      code: `import { PropertyValue } from "@revido/kit";
+export default function ProjectClient() {
+  return <PropertyValue>Harbor Studio</PropertyValue>;
+}`,
+    },
   ],
 );

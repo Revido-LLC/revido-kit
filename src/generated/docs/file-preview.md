@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { FilePreview } from "@revido/kit";`
-- Live docs: /design/components/file-preview
+- Live docs: https://kit.revido.co/components/file-preview
 
 In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser
 viewer chrome, works on iOS), images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
@@ -93,9 +93,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [EmptyState](/design/components/empty-state.md)
-- [FilePreviewDialog](/design/components/file-preview-dialog.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
+- [FilePreviewDialog](https://kit.revido.co/components/file-preview-dialog.md)
 
 ## Agent readiness
 

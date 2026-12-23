@@ -15,13 +15,13 @@
     {
       "path": "components/draft-status.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/draft-status\nimport { DraftStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/draft-status\nimport { DraftStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
-    "docs": "/design/components/draft-status",
+    "docs": "https://kit.revido.co/components/draft-status",
     "import": "import { DraftStatus } from \"@revido/kit\";"
   }
 }

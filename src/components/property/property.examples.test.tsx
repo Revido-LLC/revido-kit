@@ -66,7 +66,7 @@ const invalidSingle = <PropertySelect label="Status" value={[]} options={[]} onC
     expect(examples.map((example) => example.name)).toEqual([
       "Status icons", "Priority icons", "Assignee avatars and Unassigned", "Labels with colour swatches",
       "Custom icons and tones", "Project and company avatars", "Due date with plain text values",
-      "Empty property and placeholder", "Disabled with reason", "Searchable people", "Rail field layout", "Record property bar", "Literal anatomy", "Grouped people with roles", "Compact icon controls",
+      "Empty property and placeholder", "Disabled with reason", "Searchable people", "Rail field layout", "Record property bar", "Grouped people with roles", "Compact icon controls",
     ]);
     for (const example of examples) {
       expect(example.code).toContain('from "@revido/kit"');

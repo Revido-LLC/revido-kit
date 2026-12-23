@@ -87,7 +87,7 @@ export function ConversationOutlineButton({ items, scrollContainer, label }: Con
 export function ConversationOutline({
   items,
   scrollContainer,
-  "aria-label": ariaLabel = "Your messages",
+  "aria-label": ariaLabelOverride,
   className,
   ref,
   onPointerEnter,
@@ -97,6 +97,8 @@ export function ConversationOutline({
   onKeyDown,
   ...props
 }: ConversationOutlineProps) {
+  const t = useKitMessages();
+  const ariaLabel = ariaLabelOverride ?? t("Your messages");
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const [current, setCurrent] = useState(0);
@@ -191,7 +193,7 @@ export function ConversationOutline({
           <OutlineAction
             aria-label={item.label}
             aria-current={current === index ? "location" : undefined}
-            className="flex h-(--size-step-2-5) w-(--size-step-6) items-center justify-end outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+            className="flex h-(--size-step-2-5) w-(--size-step-6) items-center justify-end outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onPointerEnter={() => setHovered(index)}
             onPointerLeave={() => setHovered(null)}
             onPress={() => navigate(item)}

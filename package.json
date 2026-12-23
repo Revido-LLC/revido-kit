@@ -1,6 +1,6 @@
 {
   "name": "@revido/kit",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "MIT",
   "author": {
@@ -83,6 +83,7 @@
     "./llms-full.txt": "./src/generated/llms-full.txt",
     "./search-index.json": "./src/generated/search-index.json",
     "./skill": "./skills/revido-kit/SKILL.md",
+    "./skill/*": "./skills/revido-kit/*",
     "./docs/*": "./src/generated/docs/*",
     "./agent/validate-command": "./src/agent/validate-command.ts",
     "./compose/validate-spec": "./src/compose/validate-spec.ts",
@@ -97,6 +98,9 @@
     "access": "public",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
+    "bin": {
+      "revido": "./dist/cli/index.js"
+    },
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
@@ -178,6 +182,7 @@
       "./llms-full.txt": "./dist/generated/llms-full.txt",
       "./search-index.json": "./dist/generated/search-index.json",
       "./skill": "./skills/revido-kit/SKILL.md",
+      "./skill/*": "./skills/revido-kit/*",
       "./docs/*": "./dist/generated/docs/*",
       "./agent/validate-command": {
         "types": "./dist/agent/validate-command.d.ts",
@@ -216,6 +221,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "build:docs": "tsx scripts/build-docs.ts",
+    "check:generated": "pnpm build && pnpm --filter @revido-kit/site build:previews && node scripts/automation/check-generated.mjs",
     "build:package": "tsx scripts/build-package.ts",
     "build:address-data": "tsx scripts/build-address-data.ts",
     "prepack": "pnpm run build:package",
@@ -341,6 +347,7 @@
     "pdfjs-dist": "^6.2.108"
   },
   "devDependencies": {
+    "axe-core": "4.11.4",
     "@arethetypeswrong/cli": "^0.18.5",
     "@playwright/test": "1.59.1",
     "@testing-library/jest-dom": "6.9.1",

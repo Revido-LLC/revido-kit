@@ -138,6 +138,6 @@ export function OptionItemContent({
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
     {list && selectionMode === "single" ? selection("single") : null}
-    {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary" /> : null}
+    {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary rtl:rotate-180" /> : null}
   </span>;
 }

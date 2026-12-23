@@ -11,6 +11,7 @@ const KINDS = ["message", "success", "error", "info", "warning"] as const;
 const PLAYGROUND = { toasterId: "kit-toast-playground" };
 const KINDS_ID = { toasterId: "kit-toast-kinds" };
 const UNDO_ID = { toasterId: "kit-toast-undo" };
+const ROOT_ID = { toasterId: "kit-toast-root" };
 
 export const { meta, examples } = defineExamples(
   {
@@ -93,6 +94,20 @@ toast.error("Couldn't save");`,
       code: `toast("Task archived", { action: { label: "Undo", onClick: restore } });`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Toaster />), code: "<Toaster />" },
+    {
+      name: "Toaster at the app root",
+      description: "Mount one Toaster for the whole app, then call toast from any event handler.",
+      render: () => (
+        <>
+          <Toaster id={ROOT_ID.toasterId} position="bottom-center" />
+          <Button variant="outline" onPress={() => toast.success("Invoice INV-204 sent", ROOT_ID)}>Send invoice</Button>
+        </>
+      ),
+      code: `// Once, near the app root
+<Toaster position="bottom-center" />
+
+// Then in any event handler
+toast.success("Invoice INV-204 sent");`,
+    },
   ],
 );

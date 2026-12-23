@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowUpRight, Sparkles, type LucideIcon } from "lucide-react";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "../../lib/cn";
@@ -44,12 +45,14 @@ export function ConversationEmpty({
   description,
   suggestions,
   onSuggestion,
-  suggestionsLabel = "Suggestions",
+  suggestionsLabel: suggestionsLabelOverride,
   align = "start",
   className,
   ref,
   ...props
 }: ConversationEmptyProps) {
+  const t = useKitMessages();
+  const suggestionsLabel = suggestionsLabelOverride ?? t("Suggestions");
   const Icon = icon == null ? Sparkles : typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   const visibleSuggestions = suggestions?.slice(0, 4) ?? [];
   const showSuggestions = Boolean(onSuggestion && visibleSuggestions.length);

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { WorkItemList } from "@revido/kit";`
-- Live docs: /design/components/work-item-list
+- Live docs: https://kit.revido.co/components/work-item-list
 
 Quiet, divider-free collection of related tasks, features, bugs or dependencies.
 Name the group with `aria-label` and compose WorkItemRow plus InlineAddRow.
@@ -35,7 +35,7 @@ selectable collections and DataTable for sortable, multi-column data.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [WorkItemRow](/design/components/work-item-row.md) for the complete composition.
+See [WorkItemRow](https://kit.revido.co/components/work-item-row.md) for the complete composition.
 
 ## Examples
 
@@ -64,12 +64,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [InlineAddRow](/design/components/inline-add-row.md)
-- [Option](/design/components/option.md)
-- [StatusIcon](/design/components/status-icon.md)
-- [Avatar](/design/components/avatar.md)
-- [ProgressPill](/design/components/progress-pill.md)
-- [PropertySelect](/design/components/property-select.md)
+- [InlineAddRow](https://kit.revido.co/components/inline-add-row.md)
+- [Option](https://kit.revido.co/components/option.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [ProgressPill](https://kit.revido.co/components/progress-pill.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
 
 ## Agent readiness
 

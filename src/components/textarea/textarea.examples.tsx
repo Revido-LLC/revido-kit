@@ -26,7 +26,7 @@ export const { meta, examples } = defineExamples(
       invalid: { type: "boolean", default: false },
     },
     playground: ({ placeholder, disabled, invalid }) => (
-      <Textarea className="w-(--size-step-80)" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
+      <Textarea className="w-(--size-step-80)" aria-label="Note" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
     ),
   },
   [

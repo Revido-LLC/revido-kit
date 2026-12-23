@@ -6,7 +6,7 @@ at a specific image (`index`).
 - Status: **beta**
 - Category: Overlays
 - Import: `import { ImageViewerTrigger } from "@revido/kit";`
-- Live docs: /design/components/image-viewer-trigger
+- Live docs: https://kit.revido.co/components/image-viewer-trigger
 
 A semantic button that opens the surrounding {@link ImageViewer}, optionally
 at a specific image (`index`). Style the thumbnail yourself through
@@ -33,7 +33,7 @@ at a specific image (`index`). Style the thumbnail yourself through
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ImageViewer](/design/components/image-viewer.md) for the complete composition.
+See [ImageViewer](https://kit.revido.co/components/image-viewer.md) for the complete composition.
 
 ## Examples
 
@@ -63,9 +63,9 @@ const items = [
 
 ## Related
 
-- [FilePreview](/design/components/file-preview.md)
+- [FilePreview](https://kit.revido.co/components/file-preview.md)
 - Attachment (not in the Kit yet)
-- [Dialog](/design/components/dialog.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 

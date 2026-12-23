@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { AlertCircle, Check, ChevronRight } from "lucide-react";
 import { useEffect, useId, useState, type HTMLAttributes, type Ref } from "react";
 import { cn } from "../../lib/cn";
@@ -73,15 +74,24 @@ export function WorkSteps({
   startedAt,
   durationMs,
   defaultOpen = false,
-  "aria-label": ariaLabel = "Assistant is responding",
-  thinkingLabel = "Thinking",
-  writingLabel = "Writing the answer",
-  summaryLabel = ({ duration, count }) => duration ? `Worked for ${duration} · ${count} ${count === 1 ? "step" : "steps"}` : `${count} ${count === 1 ? "step" : "steps"}`,
-  notCompletedLabel = (failed) => `${failed} not completed`,
+  "aria-label": ariaLabelOverride,
+  thinkingLabel: thinkingLabelOverride,
+  writingLabel: writingLabelOverride,
+  summaryLabel: summaryLabelOverride,
+  notCompletedLabel: notCompletedLabelOverride,
   className,
   ref,
   ...props
 }: WorkStepsProps) {
+  const t = useKitMessages();
+  const summaryLabel: NonNullable<WorkStepsProps["summaryLabel"]> = summaryLabelOverride ?? (({ duration, count }) => {
+    const total = count === 1 ? t("1 step") : t("{count} steps", { count });
+    return duration ? t("Worked for {duration} · {steps}", { duration, steps: total }) : total;
+  });
+  const notCompletedLabel = notCompletedLabelOverride ?? ((count: number) => t("{count} not completed", { count }));
+  const ariaLabel = ariaLabelOverride ?? t("Assistant is responding");
+  const thinkingLabel = thinkingLabelOverride ?? t("Thinking");
+  const writingLabel = writingLabelOverride ?? t("Writing the answer");
   const listId = useId();
   const [open, setOpen] = useState(defaultOpen);
   const [now, setNow] = useState(() => Date.now());
@@ -114,7 +124,7 @@ export function WorkSteps({
   const failed = steps.filter((step) => step.status === "error").length;
   return <div ref={ref} data-slot="work-steps" data-state="finished" className={cn("flex flex-col gap-1.5", className)} {...props}>
     <Button variant="ghost" size="xs" aria-expanded={open} aria-controls={open ? listId : undefined} onPress={() => setOpen((value) => !value)} className="ps-0 w-fit gap-1 text-foreground-tertiary">
-      <ChevronRight aria-hidden className={cn("size-(--size-step-3-5) transition-transform duration-(--duration-fast) motion-reduce:transition-none", open && "rotate-90")} strokeWidth={1.5} />
+      <ChevronRight aria-hidden className={cn("size-(--size-step-3-5) transition-transform duration-(--duration-fast) motion-reduce:transition-none", open ? "rotate-90" : "rtl:rotate-180")} strokeWidth={1.5} />
       {summaryLabel({ duration, count: steps.length })}
       {failed > 0 ? <> <span className="text-warning">({notCompletedLabel(failed)})</span></> : null}
     </Button>

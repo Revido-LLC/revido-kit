@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Actions
 - Import: `import { InlineAddRow } from "@revido/kit";`
-- Live docs: /design/components/inline-add-row
+- Live docs: https://kit.revido.co/components/inline-add-row
 
 Ghost add row at the end of a WorkItemList. Press to enter a name; Enter
 creates and keeps the empty field focused for the next record. Escape closes
@@ -96,10 +96,10 @@ const [open, setOpen] = useState(false);
 
 ## Related
 
-- [WorkItemRow](/design/components/work-item-row.md)
-- [WorkItemList](/design/components/work-item-list.md)
-- [TextField](/design/components/text-field.md)
-- [Button](/design/components/button.md)
+- [WorkItemRow](https://kit.revido.co/components/work-item-row.md)
+- [WorkItemList](https://kit.revido.co/components/work-item-list.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { Tab } from "@revido/kit";`
-- Live docs: /design/components/tab
+- Live docs: https://kit.revido.co/components/tab
 
 One segment. `id` links it to the `TabPanel` with the same id.
 
@@ -44,7 +44,7 @@ One segment. `id` links it to the `TabPanel` with the same id.
 | `routerOptions` | `undefined` |  | Options for the configured client side router. |
 | `target` | `HTMLAttributeAnchorTarget` |  | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 
-See [Tabs](/design/components/tabs.md) for the complete composition.
+See [Tabs](https://kit.revido.co/components/tabs.md) for the complete composition.
 
 ## Examples
 
@@ -86,9 +86,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Toolbar](/design/components/toolbar.md)
-- [Button](/design/components/button.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [Button](https://kit.revido.co/components/button.md)
 
 ## Agent readiness
 

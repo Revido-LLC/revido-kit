@@ -5,6 +5,7 @@ import { defineExamples } from "../../lib/examples";
 import { PropertyField, PropertyGrid } from "./property-field";
 import { PropertyNumber } from "./property-number";
 import { PropertyToggle } from "./property-toggle";
+import { PropertyValue } from "./property-value";
 
 function GridDemo({ columns = 2, preview = false }: { columns?: 1 | 2; preview?: boolean }) {
   const [estimate, setEstimate] = useState<number | null>(3.5);
@@ -51,6 +52,16 @@ export const { meta, examples } = defineExamples(
     { name: "Single column",
     description: "Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.", render: () => <GridDemo columns={1} />, code: gridCode(1) },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={3} onChange={() => {}} /></PropertyField></PropertyGrid>), code: "import { useState } from \"react\";\nimport { PropertyGrid, PropertyField, PropertyNumber } from \"@revido/kit\";\nexport default function PropertyAnatomy() {\n const [value, setValue] = useState<number | null>(3);\n return <PropertyGrid><PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;\n}" },
+    {
+      name: "Estimate beside its owner",
+      description: "Mix editable and read-only properties in one grid; the labels and values still line up.",
+      render: () => (
+        <PropertyGrid>
+          <PropertyField label="Estimate"><PropertyNumber label="Estimate" value={3} onChange={() => {}} /></PropertyField>
+          <PropertyField label="Owner"><PropertyValue>Marco Silva</PropertyValue></PropertyField>
+        </PropertyGrid>
+      ),
+      code: "import { useState } from \"react\";\nimport { PropertyGrid, PropertyField, PropertyNumber, PropertyValue } from \"@revido/kit\";\nexport default function TaskEstimate() {\n  const [value, setValue] = useState<number | null>(3);\n  return <PropertyGrid>\n    <PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={value} onChange={setValue} /></PropertyField>\n    <PropertyField label=\"Owner\"><PropertyValue>Marco Silva</PropertyValue></PropertyField>\n  </PropertyGrid>;\n}",
+    },
   ],
 );

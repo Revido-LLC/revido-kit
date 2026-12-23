@@ -156,10 +156,10 @@ const sameKeys = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === 
  * optionally with `markers` and projected segments). Show unavailable text when scope is
  * unknown, and use Spinner for indeterminate work. Invalid or overflowing values throw RangeError.
  */
-const defaultValueOfLabel = (value: string, total: string) => `${value} of ${total}`;
 
-export function Meter({ label, value, max, target, markers, showMarkLabels = false, showScaleLabels = false, valueFormat, remainderLabel, projectedLabel: projectedLabelMessageOverride, valueOfLabel = defaultValueOfLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
+export function Meter({ label, value, max, target, markers, showMarkLabels = false, showScaleLabels = false, valueFormat, remainderLabel, projectedLabel: projectedLabelMessageOverride, valueOfLabel: valueOfLabelOverride, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
   const t = useKitMessages();
+  const valueOfLabel = valueOfLabelOverride ?? ((amount: string, total: string) => t("{value} of {total}", { value: amount, total }));
   const projectedLabel = projectedLabelMessageOverride === undefined ? t("projected") : projectedLabelMessageOverride;
   const { focusProps, isFocusVisible } = useFocusRing();
   const { pressProps, isPressed } = usePress({ isDisabled: !tooltip, preventFocusOnPress: true });
@@ -266,7 +266,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       data-focus-visible={tooltip && isFocusVisible || undefined}
       data-pressed={isPressed || undefined}
     />}
-    className={cn("relative flex min-h-(--size-step-4) w-full rounded-pill outline-none", tooltip && "cursor-pointer hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", tooltip && isOpen && "bg-background-hover")}
+    className={cn("relative flex min-h-(--size-step-4) w-full rounded-pill outline-none", tooltip && "cursor-pointer hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring", tooltip && isOpen && "bg-background-hover")}
   >
     <span aria-hidden data-slot="meter-track" className={cn(
     // position-exception: meter track and markers overlay the numeric scale

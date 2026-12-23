@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandEmpty } from "@revido/kit";`
-- Live docs: /design/components/command-empty
+- Live docs: https://kit.revido.co/components/command-empty
 
 Shown when nothing matches the search.
 
@@ -32,7 +32,7 @@ Shown when nothing matches the search.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Command](/design/components/command.md) for the complete composition.
+See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
 ## Examples
 
@@ -70,10 +70,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Dialog](/design/components/dialog.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Kbd](/design/components/kbd.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 
@@ -107,7 +107,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-empty/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-empty/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 

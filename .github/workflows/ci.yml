@@ -4,6 +4,8 @@ on:
     types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main, staging]
+  # Automation starts the checks for the branches it pushes: a push made with the workflow token starts none.
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -39,7 +41,7 @@ jobs:
           cache: pnpm
       - run: node --test scripts/ci-policy.test.mjs
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - run: pnpm check:generated
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm --filter @revido-kit/playground build
@@ -55,7 +57,7 @@ jobs:
   # a push to a labeled PR revalidates it. Pushes, promotion PRs into main and
   # fork PRs keep their current behavior.
   changes:
-    if: github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready'))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'merge-ready')))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -74,15 +76,16 @@ jobs:
         name: Decide which checks this change needs
         run: |
           set -eu
-          # A pull request checks out its merge commit; the first parent is the base branch tip.
-          if git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+          # A pull request checks out its merge commit; the first parent is the base branch tip. A dispatched run
+          # checks out the branch itself, whose tip may be any merge, so it always runs everything.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git rev-parse --verify --quiet HEAD^2 >/dev/null; then
             git diff -z --name-only HEAD^1 HEAD | node scripts/ci-changes.mjs >> "$GITHUB_OUTPUT"
           else
             printf 'kit=true\nsite=true\n' >> "$GITHUB_OUTPUT"
           fi
   pr-kit-static:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'
+    if: github.event_name != 'push' && needs.changes.outputs.kit == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -96,12 +99,13 @@ jobs:
           cache: pnpm
       - run: node --test scripts/ci-policy.test.mjs
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      # Builds, then fails if a committed generated file was out of date.
+      - run: pnpm check:generated
       - run: pnpm typecheck
       - run: pnpm --filter @revido-kit/playground build
   pr-kit-test:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'
+    if: github.event_name != 'push' && needs.changes.outputs.kit == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -123,7 +127,7 @@ jobs:
       - run: pnpm exec vitest run --shard=${{ matrix.shard }}/4
   pr-kit-smoke:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'
+    if: github.event_name != 'push' && needs.changes.outputs.kit == 'true'
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble

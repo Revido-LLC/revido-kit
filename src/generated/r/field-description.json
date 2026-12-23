@@ -23,7 +23,7 @@
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/field-description",
+    "docs": "https://kit.revido.co/components/field-description",
     "import": "import { FieldDescription } from \"@revido/kit\";"
   }
 }

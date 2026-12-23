@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { FieldError } from "@revido/kit";`
-- Live docs: /design/components/field-error
+- Live docs: https://kit.revido.co/components/field-error
 
 Validation message for a field (12px, destructive). Only renders while the
 field is invalid; the text comes from `children` or native/`validate` errors.
@@ -63,17 +63,17 @@ export default function InvalidReference() {
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [Label](/design/components/label.md)
-- [TextField](/design/components/text-field.md)
-- [Select](/design/components/select.md)
-- [NumberField](/design/components/number-field.md)
+- [Label](https://kit.revido.co/components/label.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
 
 ## Agent readiness
 
@@ -126,7 +126,7 @@ export default function InvalidReference() {
 
 ## Candidates
 
-- `field-error/static-anatomy` — A literal starting point; bind selection and validation in the consuming app.
+- `field-error/message-for-a-missing-value` — Place FieldError inside a field; it stays hidden until that field is invalid.
 
 ## Unsupported props
 

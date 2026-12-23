@@ -178,7 +178,7 @@ export function ImageViewer({
                     onPress={previous}
                     disabled={count < 2}
                   >
-                    <ChevronLeft aria-hidden />
+                    <ChevronLeft aria-hidden className="rtl:rotate-180" />
                   </Button>
                   <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden">
                     {current ? (
@@ -197,7 +197,7 @@ export function ImageViewer({
                     onPress={next}
                     disabled={count < 2}
                   >
-                    <ChevronRight aria-hidden />
+                    <ChevronRight aria-hidden className="rtl:rotate-180" />
                   </Button>
                 </div>
                 {current?.caption ? (
@@ -231,7 +231,7 @@ export function ImageViewerTrigger({ index = 0, className, onClick, children, ..
       aria-expanded={viewer.isOpen}
       data-slot="image-viewer-trigger"
       className={cn(
-        "cursor-pointer rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+        "cursor-pointer rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
       onClick={(event) => {

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { Link } from "@revido/kit";`
-- Live docs: /design/components/link
+- Live docs: https://kit.revido.co/components/link
 
 Inline text navigation. In-app hrefs go through the Kit router (client-side
 in Next via NextKitProvider); external links open in a new tab with a ↗.
@@ -89,12 +89,12 @@ Usage fragment · Supply the application values shown below.
 
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 
 ## Agent readiness
 

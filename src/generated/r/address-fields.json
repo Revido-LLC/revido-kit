@@ -17,13 +17,13 @@
     {
       "path": "components/address-fields.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/address-fields\nimport { AddressFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/address-fields\nimport { AddressFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/address-fields",
+    "docs": "https://kit.revido.co/components/address-fields",
     "import": "import { AddressFields } from \"@revido/kit\";"
   }
 }

@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatComposerShell } from "@revido/kit";`
-- Live docs: /design/components/chat-composer-shell
+- Live docs: https://kit.revido.co/components/chat-composer-shell
 
 Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls.
 
@@ -33,7 +33,7 @@ Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply acc
 | `trailing` | `ReactNode` |  | Content placed after the main label in chat composer shell; use it for metadata or a secondary control. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ChatThread](/design/components/chat-thread.md) for the complete composition.
+See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
 
@@ -61,11 +61,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Avatar](/design/components/avatar.md)
-- [Editor](/design/components/editor.md)
-- [Timeline](/design/components/timeline.md)
-- [Badge](/design/components/badge.md)
-- [Tooltip](/design/components/tooltip.md)
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [Editor](https://kit.revido.co/components/editor.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
+- [Badge](https://kit.revido.co/components/badge.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

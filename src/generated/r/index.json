@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "revido-kit",
-  "homepage": "/design",
+  "homepage": "https://kit.revido.co",
   "items": [
     {
       "name": "accordion",
@@ -367,7 +367,7 @@
       "name": "command-loading",
       "type": "registry:ui",
       "title": "CommandLoading",
-      "description": "Shown while results load (async search)."
+      "description": "Shown while results load (async search); put it in the list."
     },
     {
       "name": "command-separator",

@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ConversationOutline } from "@revido/kit";`
-- Live docs: /design/components/conversation-outline
+- Live docs: https://kit.revido.co/components/conversation-outline
 
 Compact navigation for the user turns in a conversation. Use beside a long
 scrolling log; omit it when there are fewer than two user messages.
@@ -33,7 +33,7 @@ scrolling log; omit it when there are fewer than two user messages.
 | `aria-label` | `string` | `"Your messages"` | Accessible name. Pass a translation for non-English UIs. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Conversation](/design/components/conversation.md) for the complete composition.
+See [Conversation](https://kit.revido.co/components/conversation.md) for the complete composition.
 
 ## Examples
 
@@ -59,12 +59,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Message](/design/components/message.md)
-- [TypingIndicator](/design/components/typing-indicator.md)
-- [WorkSteps](/design/components/work-steps.md)
-- [ConversationEmpty](/design/components/conversation-empty.md)
-- [Prose](/design/components/prose.md)
-- [InlineRichText](/design/components/inline-rich-text.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [TypingIndicator](https://kit.revido.co/components/typing-indicator.md)
+- [WorkSteps](https://kit.revido.co/components/work-steps.md)
+- [ConversationEmpty](https://kit.revido.co/components/conversation-empty.md)
+- [Prose](https://kit.revido.co/components/prose.md)
+- [InlineRichText](https://kit.revido.co/components/inline-rich-text.md)
 
 ## Agent readiness
 

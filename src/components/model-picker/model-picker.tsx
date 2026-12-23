@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Check } from "lucide-react";
 import { useState, type HTMLAttributes, type Ref } from "react";
 import { Header, ListBox, ListBoxItem, ListBoxSection } from "react-aria-components";
@@ -69,15 +70,22 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   listLabel?: string;
 }
 
-const defaultTriggerLabel = (label: string) => `Model: ${label}`;
-const defaultContextLabel = (amount: string) => `${amount} context`;
-const defaultPriceLabel = (input: string, output: string) => `$${input} / $${output} per M`;
 
 /**
  * Compact model choice for a conversation toolbar. Use when an application
  * offers several models; a fixed model needs only a text label.
  */
-export function ModelPicker({ models, value, onChange, defaultModel, loading = false, disabled = false, size = "sm", variant = "ghost", triggerLabel = defaultTriggerLabel, selectLabel = "Select model", searchLabel = "Search models", emptyLabel = "No models match", loadingLabel = "Loading models…", defaultLabel = "Default", contextLabel = defaultContextLabel, priceLabel = defaultPriceLabel, listLabel = "Models", className, ref, ...props }: ModelPickerProps) {
+export function ModelPicker({ models, value, onChange, defaultModel, loading = false, disabled = false, size = "sm", variant = "ghost", triggerLabel: triggerLabelOverride, selectLabel: selectLabelOverride, searchLabel: searchLabelOverride, emptyLabel: emptyLabelOverride, loadingLabel: loadingLabelOverride, defaultLabel: defaultLabelOverride, contextLabel: contextLabelOverride, priceLabel: priceLabelOverride, listLabel: listLabelOverride, className, ref, ...props }: ModelPickerProps) {
+  const t = useKitMessages();
+  const priceLabel = priceLabelOverride ?? ((input: string, output: string) => t("${input} / ${output} per M", { input, output }));
+  const contextLabel = contextLabelOverride ?? ((amount: string) => t("{amount} context", { amount }));
+  const triggerLabel = triggerLabelOverride ?? ((label: string) => t("Model: {label}", { label }));
+  const selectLabel = selectLabelOverride ?? t("Select model");
+  const searchLabel = searchLabelOverride ?? t("Search models");
+  const emptyLabel = emptyLabelOverride ?? t("No models match");
+  const loadingLabel = loadingLabelOverride ?? t("Loading models…");
+  const defaultLabel = defaultLabelOverride ?? t("Default");
+  const listLabel = listLabelOverride ?? t("Models");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const { locale } = useLocale();

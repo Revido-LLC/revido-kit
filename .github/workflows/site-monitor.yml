@@ -1,0 +1,40 @@
+# Checks kit.revido.co four times a day and keeps one issue open while something is wrong.
+name: Site monitor
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: site-monitor
+jobs:
+  check:
+    if: vars.KIT_AUTOMATION == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: kit.revido.co needs attention
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - id: check
+        run: node scripts/automation/site-monitor.mjs
+      - name: Update the issue
+        env:
+          HEALTHY: ${{ steps.check.outputs.healthy }}
+        run: |
+          set -eu
+          number=$(gh issue list --state open --author 'github-actions[bot]' --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "$HEALTHY" = true ]; then
+            [ -z "$number" ] || gh issue close "$number" --comment 'The site is healthy again.'
+          elif [ -z "$number" ]; then gh issue create --title "$TITLE" --body-file site-problems.md
+          else gh issue edit "$number" --body-file site-problems.md; fi

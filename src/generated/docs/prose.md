@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { Prose } from "@revido/kit";`
-- Live docs: /design/components/prose
+- Live docs: https://kit.revido.co/components/prose
 
 Typography for rendered rich text in answers, documents and release notes. Use
 for multi-element content; a single line needs no Prose, and editable text uses the Kit editor.
@@ -98,9 +98,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Message](/design/components/message.md)
-- [InlineRichText](/design/components/inline-rich-text.md)
-- [Link](/design/components/link.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [InlineRichText](https://kit.revido.co/components/inline-rich-text.md)
+- [Link](https://kit.revido.co/components/link.md)
 
 ## Agent readiness
 

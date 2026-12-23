@@ -35,7 +35,7 @@ export function LauncherButton({ leading, title, description, shortcut, classNam
         "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         // Hover/press tints are translucent, so they're layered over the opaque popover fill rather than
         // replacing it; a floating launcher must never show the page through it.
-        "bg-linear-to-b hover:from-background-hover hover:to-background-hover pressed:from-background-active pressed:to-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+        "bg-linear-to-b hover:from-background-hover hover:to-background-hover pressed:from-background-active pressed:to-background-active focus-visible:ring-2 focus-visible:ring-ring",
         !leading && "ps-4",
         className,
       )}

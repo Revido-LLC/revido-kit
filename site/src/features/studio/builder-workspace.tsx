@@ -2,7 +2,7 @@
 
 import {Fragment, useMemo, useRef, useState, type CSSProperties} from 'react';
 import {ArrowUp, ArrowUpRight, Database, LayoutDashboard, MessageSquare, Plus, SwatchBook} from 'lucide-react';
-import {Badge, Button, Card, CardDescription, CardHeader, CardTitle, ChatComposerShell, Conversation, Icon, InlineStatus, Label, Link, Message, SegmentedControl, Textarea, TypingIndicator} from '@revido/kit';
+import {Badge, Button, Card, CardDescription, CardHeader, CardTitle, ChatComposerShell, Conversation, Icon, InlineStatus, Label, Link, Message, MessageCopyButton, SegmentedControl, Textarea, TypingIndicator} from '@revido/kit';
 import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {StudioSlot, useStudio} from './provider';
 import {BrandGuideDialog} from '../brand/brand-guide';
@@ -10,7 +10,9 @@ import {themeFromGuide} from '../brand/brand-model';
 import {AssistantMark} from '../brand/assistant-mark';
 import {defaultBrandDirection} from '../brand/brand-directions';
 import {ProjectWorkspace} from '../home/project-workspace';
-import {quickProjectEdits} from './starters';
+import {kitStarterUrl} from '../home/agent-start';
+import {builderAgentPrompt} from './agent-handoff';
+import {quickProjectEdits, studioStarters, type StudioSeed} from './starters';
 import styles from './workspace.module.css';
 
 const examples = [
@@ -19,6 +21,8 @@ const examples = [
   {label: 'Team workspace', prompt: 'Create a team directory and workspace overview.'},
 ];
 
+const starterIds = Object.keys(studioStarters) as StudioSeed[];
+
 type WorkspaceView = 'chat' | 'preview';
 const workspaceViews: {value: WorkspaceView; label: string}[] = [
   {value: 'chat', label: 'Chat'},
@@ -26,7 +30,7 @@ const workspaceViews: {value: WorkspaceView; label: string}[] = [
 ];
 
 export function BuilderWorkspace({home = false}: {home?: boolean}) {
-  const {mounted, generationAvailable, prompt, setPrompt, submit, submitting, turns, starter, startFresh, error, brand, setBrand, theme, openLiveData} = useStudio();
+  const {mounted, generation, prompt, setPrompt, submit, submitting, turns, starter, startFresh, error, brand, setBrand, theme, openLiveData} = useStudio();
   const [brandOpen, setBrandOpen] = useState(false);
   const [view, setView] = useState<WorkspaceView>('chat');
   const composer = useRef<HTMLTextAreaElement>(null);
@@ -35,6 +39,7 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
   const previewMode = previewGuide?.previewMode ?? theme;
   const previewTheme = useMemo(() => createKitThemeSnapshot(previewGuide ? themeFromGuide(previewGuide) : undefined, previewMode), [previewGuide, previewMode]);
   const previewStyle = { ...previewTheme.variables, colorScheme: previewMode } as CSSProperties;
+  const unavailable = generation === 'unavailable';
   const lastReply = turns.at(-1)?.reply;
   const Container = home ? 'section' : 'main';
   const Heading = home ? 'h2' : 'h1';
@@ -42,6 +47,12 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
   function fillComposer(value: string) {
     setPrompt(value);
     composer.current?.focus();
+  }
+
+  function openStarter(seed: StudioSeed) {
+    startFresh(seed);
+    setView('preview');
+    requestAnimationFrame(() => previewHeading.current?.focus());
   }
 
   const editingStarter = Boolean(starter) || (home && !mounted && turns.length === 0);
@@ -58,7 +69,9 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
       <header className={styles.heading}>
         <div>
           <Heading id="builder-title">{home ? 'Build with Kit' : 'Page builder'}</Heading>
-          <p>{home ? 'Tell the builder what to make or change in the preview.' : 'Build and refine a React page by chatting.'}</p>
+          <p>{unavailable
+            ? `Page generation is unavailable right now. You can still ${mounted ? 'open and download the starters' : 'try the working examples'}.`
+            : home ? 'Tell the builder what to make or change in the preview.' : 'Build and refine a React page by chatting.'}</p>
         </div>
         <Link href="/docs" variant="subtle">{home ? 'Read the quickstart' : 'Quickstart'} <Icon as={ArrowUpRight} size="sm" /></Link>
       </header>
@@ -87,7 +100,8 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
             footer={
               <form className={styles.form} onSubmit={event => {event.preventDefault(); submit();}}>
                 {error && <InlineStatus tone="danger" role="alert">{error}</InlineStatus>}
-                {!generationAvailable && !error && <InlineStatus tone="info" role="status">Page generation is being connected.</InlineStatus>}
+                {generation === 'connecting' && !error && <InlineStatus tone="info" role="status">Connecting to the builder…</InlineStatus>}
+                {unavailable && !error && <InlineStatus tone="warning" role="status">Page generation is unavailable right now.</InlineStatus>}
                 <ChatComposerShell
                   className={styles.composer}
                   editor={<>
@@ -117,17 +131,34 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
                     size="icon"
                     shape="control"
                     className={styles.send}
-                    disabled={!generationAvailable || (!submitting && !prompt.trim())}
+                    disabled={generation !== 'ready' || (!submitting && !prompt.trim())}
                     pending={submitting}
                   >
                     <Icon as={ArrowUp} size="md" tone="inherit" />
                   </Button>}
                 />
-                <p id="builder-quota" className={styles.quota}>3 AI requests per session each UTC day.</p>
+                {unavailable
+                  ? <div className={styles.handoff}>
+                      <p id="builder-quota" className={styles.quota}>Write your idea, then copy it as a prompt for your own coding agent.</p>
+                      <MessageCopyButton text={builderAgentPrompt(prompt)} label="Copy prompt for a coding agent" />
+                    </div>
+                  : <p id="builder-quota" className={styles.quota}>3 AI requests per session each UTC day.</p>}
               </form>
             }
           >
-            {turns.length === 0 && <div className={styles.welcome}>
+            {turns.length === 0 && unavailable && <div className={styles.welcome}>
+              <Message from="assistant" author="Revido Builder" identity="inline" avatar={<AssistantMark size="lg" />}>
+                I can’t create or change pages right now. {mounted ? 'Open a starter to see it in the preview, then download it as a React project.' : 'Try the example in the preview, run a working page, or start from the Next.js project.'}
+              </Message>
+              {mounted && <div className={styles.suggestions} role="group" aria-label="Starters">
+                {starterIds.map(seed => <Button key={seed} variant="outline" size="sm" onPress={() => openStarter(seed)}>{studioStarters[seed].title}</Button>)}
+              </div>}
+              <div className={styles.alternatives}>
+                <Link href="/examples">Run a working example <Icon as={ArrowUpRight} size="sm" /></Link>
+                <Link href={kitStarterUrl}>Get the Next.js starter</Link>
+              </div>
+            </div>}
+            {turns.length === 0 && !unavailable && <div className={styles.welcome}>
               <Message from="assistant" author="Revido Builder" identity="inline" avatar={<AssistantMark size="lg" />}>
                 {editingStarter ? 'What would you change about this screen?' : 'Describe a page to get started. Once it’s ready, tell me what you’d like to change.'}
               </Message>
@@ -159,8 +190,8 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
           </div>
           <div className={`site-grid ${styles.canvas}`} style={previewStyle} data-brand-preview={previewGuide ? previewMode : undefined}>
             <StudioSlot mode={home?'embedded':'workspace'} initialSeed={home?'projects':undefined} previewTheme={previewTheme} />
-            {!mounted && home && <ProjectWorkspace />}
-            {!mounted && !home && <Card className={styles.empty} padding="sm">
+            {!mounted && (home || unavailable) && <ProjectWorkspace />}
+            {!mounted && !home && !unavailable && <Card className={styles.empty} padding="sm">
               <CardHeader>
                 <CardTitle>{error ? 'Preview unavailable' : 'Your page will appear here'}</CardTitle>
                 <CardDescription>{error ? 'Refresh the page to reconnect.' : 'Send a message to start building.'}</CardDescription>

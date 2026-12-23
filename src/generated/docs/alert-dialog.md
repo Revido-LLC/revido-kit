@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { AlertDialog } from "@revido/kit";`
-- Live docs: /design/components/alert-dialog
+- Live docs: https://kit.revido.co/components/alert-dialog
 
 Confirmation dialog (`role="alertdialog"`) for decisions that need an
 explicit answer — usually before something destructive. Small, never closes
@@ -106,14 +106,23 @@ Usage fragment · Supply the application values shown below.
 />
 ```
 
-### Literal anatomy
+### Leave without saving
 
-Static component anatomy; bind events in the consuming app.
+Name both buttons after what they do, so nobody has to work out what Cancel would cancel.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<AlertDialog title="Delete draft?" description="This draft will be removed." danger />
+<DialogTrigger>
+  <Button variant="outline">Close proposal</Button>
+  <AlertDialog
+    danger
+    title="Leave without saving?"
+    description="Your changes to the Harbor Studio proposal will be lost."
+    confirmLabel="Discard changes"
+    cancelLabel="Keep editing"
+  />
+</DialogTrigger>
 ```
 
 ### App-owned persistence
@@ -140,10 +149,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [Button](/design/components/button.md)
-- [HoldToConfirmButton](/design/components/hold-to-confirm-button.md)
-- [Toaster](/design/components/toaster.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [HoldToConfirmButton](https://kit.revido.co/components/hold-to-confirm-button.md)
+- [Toaster](https://kit.revido.co/components/toaster.md)
 
 ## Agent readiness
 
@@ -267,7 +276,7 @@ Usage fragment · Supply the application values shown below.
 
 - `alert-dialog/destructive` — Danger confirm, Cancel focused, never closes on backdrop click.
 - `alert-dialog/hold-to-confirm` — confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.
-- `alert-dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `alert-dialog/leave-without-saving` — Name both buttons after what they do, so nobody has to work out what Cancel would cancel.
 
 ## Unsupported props
 

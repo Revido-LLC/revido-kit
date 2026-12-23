@@ -15,13 +15,13 @@
     {
       "path": "components/checkbox-indicator.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/checkbox-indicator\nimport { CheckboxIndicator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CheckboxIndicator isSelected isIndeterminate={false} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/checkbox-indicator\nimport { CheckboxIndicator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CheckboxIndicator isSelected isIndeterminate={false} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/checkbox-indicator",
+    "docs": "https://kit.revido.co/components/checkbox-indicator",
     "import": "import { CheckboxIndicator } from \"@revido/kit\";"
   }
 }

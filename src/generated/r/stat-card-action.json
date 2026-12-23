@@ -18,13 +18,13 @@
     {
       "path": "components/stat-card-action.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      pressable\n      label=\"Orders to process\"\n      value=\"13\"\n      action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      pressable\n      label=\"Orders to process\"\n      value=\"13\"\n      action={<StatCardAction href=\"/orders\">Process orders</StatCardAction>}\n    />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/stat-card-action",
+    "docs": "https://kit.revido.co/components/stat-card-action",
     "import": "import { StatCardAction } from \"@revido/kit\";"
   }
 }

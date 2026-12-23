@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import type { CliIO } from "../io";
+import { generatedDir } from "./docs";
 
 export interface RegistryFile {
   path: string;
@@ -49,7 +50,9 @@ export function registryCandidates(cwd: string): string[] {
   return [
     join(cwd, "r.json"),
     join(cwd, "src", "generated", "r.json"),
-    join(cwd, "node_modules", "@revido", "kit", "r.json"),
+    join(cwd, "node_modules", "@revido", "kit", "dist", "generated", "r.json"),
+    // The copy beside this CLI, for hoisted and workspace installs.
+    join(generatedDir(), "r.json"),
   ];
 }
 

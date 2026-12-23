@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { KbdGroup } from "@revido/kit";`
-- Live docs: /design/components/kbd-group
+- Live docs: https://kit.revido.co/components/kbd-group
 
 A row of keycaps for a shortcut. Pass `shortcut` for platform-aware keys
 (⌘ on mac, Ctrl elsewhere — hydration-safe), or Kbd children.
@@ -30,7 +30,7 @@ A row of keycaps for a shortcut. Pass `shortcut` for platform-aware keys
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Kbd](/design/components/kbd.md) for the complete composition.
+See [Kbd](https://kit.revido.co/components/kbd.md) for the complete composition.
 
 ## Examples
 
@@ -66,8 +66,8 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Menu](/design/components/menu.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

@@ -16,13 +16,13 @@
     {
       "path": "components/color-picker.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/color-picker\nimport { ColorPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/color-picker\nimport { ColorPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/color-picker",
+    "docs": "https://kit.revido.co/components/color-picker",
     "import": "import { ColorPicker } from \"@revido/kit\";"
   }
 }

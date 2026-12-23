@@ -112,7 +112,7 @@ export function ComponentsShell({components, children}: {components: readonly In
       </Sidebar>
       <div className="components-main">
         <PageContent className="catalog-content">
-          <div className="components-mobilebar"><SidebarTrigger label="Open components menu" /><span>Browse components</span></div>
+          <nav aria-label="Browse components" className="components-mobilebar"><SidebarTrigger label="Open components menu" /><span>Browse components</span></nav>
           {children}
         </PageContent>
       </div>

@@ -14,13 +14,13 @@
     {
       "path": "components/reveal.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/reveal\nimport { Reveal } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <p className=\"animate-enter\">Ready to read</p>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/reveal\nimport { Reveal } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <p className=\"animate-enter\">Ready to read</p>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "stable",
-    "docs": "/design/components/reveal",
+    "docs": "https://kit.revido.co/components/reveal",
     "import": "import { Reveal } from \"@revido/kit\";"
   }
 }

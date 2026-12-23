@@ -66,7 +66,7 @@ describe("BarChart", () => {
   it("exposes every label and formatted value in a screen-reader data table", () => {
     render(<BarChart data={data} valueFormat={(value) => `${value} SP`} title="Velocity" />);
     const table = screen.getByRole("table", { name: "Velocity data" });
-    expect(table).toHaveClass("sr-only");
+    expect(table.parentElement).toHaveClass("sr-only");
     expect(within(table).getAllByRole("row")).toHaveLength(data.length + 1);
     expect(within(table).getByRole("row", { name: "Sprint 3 0 SP" })).toBeInTheDocument();
   });

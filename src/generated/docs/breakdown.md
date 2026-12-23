@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { Breakdown } from "@revido/kit";`
-- Live docs: /design/components/breakdown
+- Live docs: https://kit.revido.co/components/breakdown
 
 How a number is produced: labelled calculation lines with optional + − × ÷
 operators, quiet source details, subtotal rules and a result under a rule.
@@ -92,10 +92,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Amount](/design/components/amount.md)
-- [DataTable](/design/components/data-table.md)
-- [PropertyGrid](/design/components/property-grid.md)
-- [StatGroup](/design/components/stat-group.md)
+- [Amount](https://kit.revido.co/components/amount.md)
+- [DataTable](https://kit.revido.co/components/data-table.md)
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md)
+- [StatGroup](https://kit.revido.co/components/stat-group.md)
 
 ## Agent readiness
 

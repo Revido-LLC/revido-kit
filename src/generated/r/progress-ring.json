@@ -17,13 +17,13 @@
     {
       "path": "components/progress-ring.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/progress-ring\nimport { ProgressRing } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProgressRing value={72} size=\"lg\" caption=\"Storage\" label=\"Storage quota\" />\n    <ProgressRing value={64} shape=\"arc\" size=\"lg\" caption=\"Monthly limit\" label=\"API quota\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/progress-ring\nimport { ProgressRing } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProgressRing value={72} size=\"lg\" caption=\"Storage\" label=\"Storage quota\" />\n    <ProgressRing value={64} shape=\"arc\" size=\"lg\" caption=\"Monthly limit\" label=\"API quota\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "feedback",
     "status": "beta",
-    "docs": "/design/components/progress-ring",
+    "docs": "https://kit.revido.co/components/progress-ring",
     "import": "import { ProgressRing } from \"@revido/kit\";"
   }
 }

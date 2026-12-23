@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardTitle } from "@revido/kit";`
-- Live docs: /design/components/card-title
+- Live docs: https://kit.revido.co/components/card-title
 
 Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page outline needs one.
 
@@ -29,7 +29,7 @@ Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page o
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Card](/design/components/card.md) for the complete composition.
+See [Card](https://kit.revido.co/components/card.md) for the complete composition.
 
 ## Examples
 
@@ -91,8 +91,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Separator](/design/components/separator.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Separator](https://kit.revido.co/components/separator.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 
@@ -137,7 +137,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card-title/interactive` — Hover strengthens the border; put the link or button inside.
 - `card-title/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
-- `card-title/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card-title/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card-title/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props

@@ -142,7 +142,17 @@ export const { meta, examples } = defineExamples(
       code: `<Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />`,
     },
 
-    { name: "Static anatomy 1", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<Calendar aria-label="Choose a date" />), code: "<Calendar aria-label=\"Choose a date\" />" },
-    { name: "Static anatomy 2", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<RangeCalendar aria-label="Choose a date range" />), code: "<RangeCalendar aria-label=\"Choose a date range\" />" },
+    {
+      name: "Project start date",
+      description: "Keep the calendar open on the page when choosing a date is the main task.",
+      render: () => <Calendar aria-label="Project start date" />,
+      code: `<Calendar aria-label="Project start date" />`,
+    },
+    {
+      name: "Time off dates",
+      description: "Leave the range calendar open when people compare several start and end dates.",
+      render: () => <RangeCalendar aria-label="Time off dates" />,
+      code: `<RangeCalendar aria-label="Time off dates" />`,
+    },
   ],
 );

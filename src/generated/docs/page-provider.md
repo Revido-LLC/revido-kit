@@ -7,7 +7,7 @@ one (a layout's header under a page's header).
 - Status: **stable**
 - Category: Layout
 - Import: `import { PageProvider } from "@revido/kit";`
-- Live docs: /design/components/page-provider
+- Live docs: https://kit.revido.co/components/page-provider
 
 Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page
 header owns the title, count and actions; unmounting restores the previous
@@ -31,7 +31,7 @@ one (a layout's header under a page's header). Wrap the app shell once.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the page provider; provide it when composing its body or slots. |
 
-See [Page](/design/components/page.md) for the complete composition.
+See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
 
@@ -73,10 +73,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ViewToolbar](/design/components/view-toolbar.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [SegmentedControl](/design/components/segmented-control.md)
-- [Sidebar](/design/components/sidebar.md)
+- [ViewToolbar](https://kit.revido.co/components/view-toolbar.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+- [Sidebar](https://kit.revido.co/components/sidebar.md)
 
 ## Agent readiness
 
@@ -106,4 +106,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-provider/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-provider/page-with-key-figures` — Put the numbers people check first between the header and the content.

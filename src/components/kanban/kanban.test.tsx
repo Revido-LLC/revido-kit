@@ -112,9 +112,16 @@ describe("KanbanCard", () => {
     expect(setNodeRef).toHaveBeenCalledWith(card);
     expect(card).toHaveAttribute("data-selected", "true");
     expect(card).toHaveAttribute("data-dragging", "true");
-    expect(card).toHaveClass("p-3", "gap-2", "opacity-50", "border-primary", "focus-visible:ring-3", "rounded-card");
+    expect(card).toHaveClass("p-3", "gap-2", "opacity-50", "border-primary", "focus-visible:ring-2", "rounded-card");
     rerender(<KanbanCard isOverlay aria-label="Issue">Card</KanbanCard>);
     expect(screen.getByLabelText("Issue")).toHaveClass("shadow-lg", "rotate-1");
     expect(screen.getByLabelText("Issue")).not.toHaveClass("opacity-50");
+  });
+});
+
+describe("KanbanColumn secondary count", () => {
+  it.each([["Story points", "Story points: 8"], ["8 story points", "8 story points"], ["Points planned for 2028", "Points planned for 2028: 8"], ["Points (8)", "Points (8)"], ["1.8 points each", "1.8 points each: 8"]])("announces the number once for the label %s", (label, name) => {
+    render(<KanbanBoard><KanbanColumn name="Todo" count={3} secondaryCount={{ value: 8, label }} /></KanbanBoard>);
+    expect(screen.getByRole("button", { name })).toBeVisible();
   });
 });

@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { ReviewValues } from "@revido/kit";`
-- Live docs: /design/components/review-values
+- Live docs: https://kit.revido.co/components/review-values
 
 Consumer-formatted values. No arithmetic, parsing, currencies or approval logic live here.
 
@@ -29,7 +29,7 @@ Consumer-formatted values. No arithmetic, parsing, currencies or approval logic 
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [ReviewRow](/design/components/review-row.md) for the complete composition.
+See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
 ## Examples
 
@@ -51,8 +51,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [MessagePreview](/design/components/message-preview.md)
-- [ListRowButton](/design/components/list-row-button.md)
+- [MessagePreview](https://kit.revido.co/components/message-preview.md)
+- [ListRowButton](https://kit.revido.co/components/list-row-button.md)
 
 ## Agent readiness
 

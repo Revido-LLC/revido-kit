@@ -15,13 +15,13 @@
     {
       "path": "components/radio-group-item.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/radio-group-item\nimport { RadioGroupItem, RadioGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup value={dest} onValueChange={setDest}>\n      <RadioGroupItem value=\"create\" id=\"dest-create\" />\n      <label htmlFor=\"dest-create\">Create new project</label>\n    </RadioGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-group-item\nimport { RadioGroupItem, RadioGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup value={dest} onValueChange={setDest}>\n      <RadioGroupItem value=\"create\" id=\"dest-create\" />\n      <label htmlFor=\"dest-create\">Create new project</label>\n    </RadioGroup>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "stable",
-    "docs": "/design/components/radio-group-item",
+    "docs": "https://kit.revido.co/components/radio-group-item",
     "import": "import { RadioGroupItem } from \"@revido/kit\";"
   }
 }

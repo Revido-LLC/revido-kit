@@ -34,9 +34,9 @@ function DutchDemo() {
   );
 }
 
-function LiteralAnatomy() {
+function VisibleProperties() {
   const [value, setValue] = useState<DisplayValue>({ properties: ["owner"] });
-  return <DisplayOptions value={value} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} onChange={setValue} />;
+  return <DisplayOptions value={value} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }, { id: "due", label: "Due date" }]} onChange={setValue} />;
 }
 
 function FullDemo() {
@@ -127,6 +127,19 @@ export const { meta, examples } = defineExamples(
       code: `<DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
     },
 
-    { name: "Literal anatomy", description: "A controlled Display control; toggling Owner updates the trigger and the panel.", render: () => <LiteralAnatomy />, code: "<DisplayOptions value={{ properties: [\"owner\"] }} defaultValue={{ properties: [\"owner\"] }} properties={[{ id: \"owner\", label: \"Owner\" }]} />" },
+    {
+      name: "Show or hide properties",
+      description: "Offer only the options your view supports; here people choose which properties each row shows.",
+      render: () => <VisibleProperties />,
+      code: `<DisplayOptions
+  value={{ properties: ["owner"] }}
+  defaultValue={{ properties: ["owner"] }}
+  properties={[
+    { id: "owner", label: "Owner" },
+    { id: "due", label: "Due date" },
+  ]}
+  onChange={setDisplay}
+/>`,
+    },
   ],
 );

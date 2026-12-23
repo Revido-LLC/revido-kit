@@ -222,7 +222,30 @@ export const { meta, examples } = defineExamples(
 </Card>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>), code: "<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant=\"ghost\">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>" },
+    {
+      name: "Project summary",
+      description: "Put one action in the header when the whole card stands for a single record.",
+      render: () => (
+        <Card>
+          <CardHeader>
+            <CardTitle>Client portal</CardTitle>
+            <CardAction>
+              <Button variant="ghost" size="sm">Edit</Button>
+            </CardAction>
+          </CardHeader>
+          <CardContent>The design is approved and the build starts on Monday.</CardContent>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader>
+    <CardTitle>Client portal</CardTitle>
+    <CardAction>
+      <Button variant="ghost" size="sm">Edit</Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent>The design is approved and the build starts on Monday.</CardContent>
+</Card>`,
+    },
     {
       name: "Stored brand preview",
       description: "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",

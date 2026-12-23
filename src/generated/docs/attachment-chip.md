@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Data display
 - Import: `import { AttachmentChip, AttachmentList } from "@revido/kit";`
-- Live docs: /design/components/attachment-chip
+- Live docs: https://kit.revido.co/components/attachment-chip
 
 Compact file summary for drafts and sent messages. Use it for one file in
 an AttachmentList; use a larger file preview when the content itself matters.
@@ -92,11 +92,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AttachmentList](/design/components/attachment-list.md)
-- [EditorComposer](/design/components/editor-composer.md)
-- [Message](/design/components/message.md)
-- [Button](/design/components/button.md)
-- [Tooltip](/design/components/tooltip.md)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
+- [EditorComposer](https://kit.revido.co/components/editor-composer.md)
+- [Message](https://kit.revido.co/components/message.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
 
 ## Agent readiness
 

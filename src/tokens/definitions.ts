@@ -15,7 +15,7 @@ import type { ThemeInput, TokenDef } from "./types";
  */
 
 const FEEDBACK = {
-  destructive: { scale: "error", hue: 27, darkLightness: 0.71 },
+  destructive: { scale: "error", hue: 27, darkLightness: 0.76 },
   success: { scale: "success", hue: 150, darkLightness: 0.76 },
   warning: { scale: "warning", hue: 70, darkLightness: 0.82 },
   info: { scale: "info", hue: 245, darkLightness: 0.76 },
@@ -28,7 +28,7 @@ const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
 const DENSITY = {
   compact: { control: 28, compact: 24, large: 32, row: 32 },
   balanced: { control: 32, compact: 28, large: 40, row: 36 },
-  comfortable: { control: 36, compact: 32, large: 36, row: 44 },
+  comfortable: { control: 36, compact: 32, large: 44, row: 44 },
 } as const;
 
 /** Existing inner-part dimensions, held on the Kit 4px scale. Roots never use these. */
@@ -93,9 +93,15 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   const brand = theme.colors.brand;
   const brandColor = typeof brand === "string" ? hexToOklch(brand) : brand;
   const brandLightness = brandColor.l;
-  const onBrand = brandLightness >= 0.55 ? n(1000) : n(0);
+  const onBrandIsDark = brandLightness >= 0.55;
+  const onBrand = onBrandIsDark ? n(1000) : n(0);
   /** Dark-mode brand fill stays ≥ 3:1 on the dark page even for deep brand hues. */
-  const darkPrimary = oklch(Math.max(brandLightness, 0.52), brandColor.c, brandColor.h);
+  const darkPrimaryLightness = Math.max(brandLightness, 0.52);
+  const darkPrimary = oklch(darkPrimaryLightness, brandColor.c, brandColor.h);
+  /** Hover moves the fill away from its text colour, so the label gains contrast for any brand. */
+  const primaryHover = (l: number) => oklch(onBrandIsDark ? Math.min(l + 0.06, 0.97) : Math.max(l - 0.06, 0.2), brandColor.c, brandColor.h);
+  /** Light-mode focus ring: the brand, darkened when it is too pale to reach 3:1 on every surface. */
+  const lightRing = oklch(Math.min(brandLightness, 0.58), brandColor.c, brandColor.h);
   /** Translucent neutral layers; the argument is a percentage. */
   const ink = (pct: number) => n(1000, pct / 100);
   const white = (pct: number) => n(0, pct / 100);
@@ -148,7 +154,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("foreground-tertiary", "color.foreground.tertiary", n(600), n(450),
       "Tertiary text: timestamps, IDs, helper text. AA on every surface."),
     color("foreground-quaternary", "color.foreground.quaternary", n(500), n(600),
-      "Disabled text, placeholders and decorative icons. Not for information that must be read."),
+      "Disabled text and decorative icons only. Fails AA on purpose: never use it for text someone must read."),
     color("foreground-on-accent", "color.foreground.on-accent", onBrand, onBrand, "Text on primary / destructive fills."),
     color("muted-foreground", "color.muted.foreground", n(600), n(450),
       "shadcn alias of foreground-tertiary — the most-used secondary text colour."),
@@ -160,13 +166,13 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("border-graphic", "color.border.graphic", n(500), n(600),
       "Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border."),
     color("input", "color.input.default", ink(15), white(12), "Form control border."),
-    color("ring", "color.ring.default", a(500), a(400),
-      "Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`."),
+    color("ring", "color.ring.default", lightRing, a(400),
+      "Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast."),
 
     // ── Accent (brand) ─────────────────────────────────────────────────────
     color("primary", "color.primary.default", a(500), darkPrimary, "Brand accent: primary buttons, focus, selection."),
     color("primary-foreground", "color.primary.foreground", onBrand, onBrand, "Text on primary fills."),
-    color("primary-hover", "color.primary.hover", a(600), a(400), "Hovered primary fill."),
+    color("primary-hover", "color.primary.hover", primaryHover(brandLightness), primaryHover(darkPrimaryLightness), "Hovered primary fill. Derived from the brand so the label keeps AA contrast."),
     color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
     color("primary-text-hover", "color.primary.textHover", a(700), a(200),
@@ -245,7 +251,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("sidebar-accent", "color.sidebar.accent", ink(11), white(14), "Active sidebar item."),
     color("sidebar-accent-foreground", "color.sidebar.accent-foreground", n(950), n(100), "Active sidebar item text."),
     color("sidebar-border", "color.sidebar.border", ink(6), white(5.5), "Sidebar separators."),
-    color("sidebar-ring", "color.sidebar.ring", a(500), a(400), "Sidebar focus ring."),
+    color("sidebar-ring", "color.sidebar.ring", lightRing, a(400), "Sidebar focus ring."),
 
     // ── Charts: cobalt shades first, categorical only for > 4 series ────────
     color("chart-1", "color.chart.1", a(500), a(400), "Chart series 1 (sequential cobalt)."),

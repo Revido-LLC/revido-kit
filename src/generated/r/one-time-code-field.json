@@ -14,13 +14,13 @@
     {
       "path": "components/one-time-code-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/one-time-code-field\nimport { OneTimeCodeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/one-time-code-field\nimport { OneTimeCodeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/one-time-code-field",
+    "docs": "https://kit.revido.co/components/one-time-code-field",
     "import": "import { OneTimeCodeField } from \"@revido/kit\";"
   }
 }

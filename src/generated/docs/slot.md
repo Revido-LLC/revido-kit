@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { Slot } from "@revido/kit";`
-- Live docs: /design/components/slot
+- Live docs: https://kit.revido.co/components/slot
 
 ## When to use
 
@@ -40,8 +40,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Link](/design/components/link.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Link](https://kit.revido.co/components/link.md)
 
 ## Agent readiness
 

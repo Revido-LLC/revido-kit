@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { Command as Cmdk } from "cmdk";
+import { Command as Cmdk, useCommandState } from "cmdk";
 import { Search } from "lucide-react";
 import { createContext, useCallback, useContext, useId, useMemo, type ComponentProps, type ReactNode, type Ref } from "react";
 import { mergeRefs } from "react-aria";
@@ -187,32 +187,39 @@ export function CommandItem({ className, leading, description, disabledReason, t
 }
 
 export interface CommandLoadingProps extends ComponentProps<typeof Cmdk.Loading> {
-  /** Accessible name for progress; defaults to the localized "Loading…" message. */
+  /** Text shown when there are no children; defaults to the localized "Loading…" message. */
   label?: string;
 }
 
-/** Shown while results load (async search). Renders as a progressbar; put it in the list. */
-export function CommandLoading({ className, label: labelMessageOverride, children, ...props }: CommandLoadingProps) {
+/**
+ * Shown while results load (async search); put it in the list. A listbox may only contain options and groups, so this is
+ * plain text there rather than a `progressbar`.
+ */
+export function CommandLoading({ className, label: labelMessageOverride, progress, children, ...props }: CommandLoadingProps) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Loading…") : labelMessageOverride;
   return (
-    <Cmdk.Loading
+    <div
+      cmdk-loading=""
       data-slot="command-loading"
-      label={label}
+      data-progress={progress}
       className={cn("py-6 text-center text-body text-foreground-tertiary", className)}
       {...props}
     >
       {children ?? label}
-    </Cmdk.Loading>
+    </div>
   );
 }
 
 export type CommandSeparatorProps = ComponentProps<typeof Cmdk.Separator>;
 
 /** A hairline between groups. */
-export function CommandSeparator({ className, ...props }: CommandSeparatorProps) {
+export function CommandSeparator({ className, alwaysRender, ...props }: CommandSeparatorProps) {
+  const searching = useCommandState((state) => Boolean(state.search));
+  if (searching && !alwaysRender) return null;
+  // A listbox may only own options and groups, and cmdk forces role="separator", so the hairline is decorative.
   return (
-    <Cmdk.Separator data-slot="command-separator" className={cn("flex h-[calc(0.5rem+1px)] items-center", className)} {...props}><span aria-hidden className="h-px w-full bg-border-subtle" /></Cmdk.Separator>
+    <div {...props} aria-hidden="true" cmdk-separator="" data-slot="command-separator" className={cn("flex h-[calc(0.5rem+1px)] items-center", className)}><span className="h-px w-full bg-border-subtle" /></div>
   );
 }
 

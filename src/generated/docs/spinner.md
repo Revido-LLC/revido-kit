@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Feedback
 - Import: `import { Spinner } from "@revido/kit";`
-- Live docs: /design/components/spinner
+- Live docs: https://kit.revido.co/components/spinner
 
 Indeterminate activity indicator. Use inside buttons and tiny inline waits;
 page and panel loading uses Skeleton (layout-shaped placeholders) instead.
@@ -75,8 +75,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Skeleton](/design/components/skeleton.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Skeleton](https://kit.revido.co/components/skeleton.md)
 
 ## Agent readiness
 

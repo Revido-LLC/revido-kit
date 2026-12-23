@@ -14,13 +14,13 @@
     {
       "path": "components/file-drop-zone.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/file-drop-zone\nimport { FileDropZone } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-drop-zone\nimport { FileDropZone } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "forms",
     "status": "beta",
-    "docs": "/design/components/file-drop-zone",
+    "docs": "https://kit.revido.co/components/file-drop-zone",
     "import": "import { FileDropZone } from \"@revido/kit\";"
   }
 }

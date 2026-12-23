@@ -146,7 +146,7 @@ function OverflowMenu({ secondary, overflow, leading, className, compact = false
   if (!secondary.length && !overflow.length && !leadingNode) return null;
   return <span className={className}><MenuTrigger isOpen={open} onOpenChange={(next) => { if (!next && switchingView.current) return; setOpen(next); if (!next) setQuestionsOpen(false); }}><Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}><MoreHorizontal /></Button><Menu key={questionsOpen ? "questions" : "actions"} placement="bottom end" aria-label={questionsOpen ? outlineLabel : t("More page actions")}>
     {compact && questionsOpen && outline ? <>
-      <MenuItem key="back" ref={questionsBackRef} leading={{ kind: "icon", icon: <ArrowLeft /> }} onAction={() => { switchView(false); requestAnimationFrame(() => questionsEntryRef.current?.focus()); }}>{t("Back")}</MenuItem>
+      <MenuItem key="back" ref={questionsBackRef} leading={{ kind: "icon", icon: <ArrowLeft className="rtl:rotate-180" /> }} onAction={() => { switchView(false); requestAnimationFrame(() => questionsEntryRef.current?.focus()); }}>{t("Back")}</MenuItem>
       <MenuSeparator />
       {outline.items.map((item) => <MenuItem key={item.targetId} onAction={() => { setOpen(false); setQuestionsOpen(false); jumpToQuestion(item, outline.scrollContainer); }}>{item.label}</MenuItem>)}
     </> : <>

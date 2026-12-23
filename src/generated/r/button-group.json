@@ -17,13 +17,13 @@
     {
       "path": "components/button-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/button-group\nimport { ButtonGroup, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ButtonGroup aria-label=\"Document actions\">\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button>Save</Button>\n    </ButtonGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button-group\nimport { ButtonGroup, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ButtonGroup aria-label=\"Document actions\">\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button>Save</Button>\n    </ButtonGroup>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "actions",
     "status": "beta",
-    "docs": "/design/components/button-group",
+    "docs": "https://kit.revido.co/components/button-group",
     "import": "import { ButtonGroup } from \"@revido/kit\";"
   }
 }

@@ -19,13 +19,13 @@
     {
       "path": "components/conversation.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/conversation\nimport { Conversation, Message, Button, WorkSteps, Prose, DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Conversation>\n      <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n      <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n        <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n        <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n        <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n      </Message>\n    </Conversation>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation\nimport { Conversation, Message, Button, WorkSteps, Prose, DataTable } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Conversation>\n      <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n      <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n        <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n        <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n        <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n      </Message>\n    </Conversation>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/conversation",
+    "docs": "https://kit.revido.co/components/conversation",
     "import": "import { Conversation } from \"@revido/kit\";"
   }
 }

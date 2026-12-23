@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Layout
 - Import: `import { CollapsibleCard } from "@revido/kit";`
-- Live docs: /design/components/collapsible-card
+- Live docs: https://kit.revido.co/components/collapsible-card
 
 A Card whose body can be expanded or collapsed from a trailing header chevron.
 When collapsed, the body unmounts so hidden controls are removed from the tab order.
@@ -89,15 +89,15 @@ Usage fragment · Supply the application values shown below.
 </CollapsibleCard>
 ```
 
-### Literal anatomy
+### Billing notes
 
-Static component anatomy; bind onExpandedChange in the consuming app.
+Let people fold away reference text they only need now and then.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CollapsibleCard title="Summary" description="Static preview">
-  <p>Ready for review.</p>
+<CollapsibleCard title="Billing notes" description="Harbor Studio">
+  Invoices go out on the first working day of the month and are due within 30 days.
 </CollapsibleCard>
 ```
 
@@ -112,13 +112,13 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Card](/design/components/card.md)
-- [Disclosure](/design/components/disclosure.md)
-- [Callout](/design/components/callout.md)
+- [Card](https://kit.revido.co/components/card.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+- [Callout](https://kit.revido.co/components/callout.md)
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -215,7 +215,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `collapsible-card/with-summary-badge` — Places a concise status chip beside the trailing chevron so key context stays visible when collapsed. (documented: Prop summary is not a literal or binding.)
+- `collapsible-card/billing-notes` — Let people fold away reference text they only need now and then.
 
 ## Unsupported props
 

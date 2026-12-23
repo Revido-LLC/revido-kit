@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido/kit";`
-- Live docs: /design/components/filter-bar
+- Live docs: https://kit.revido.co/components/filter-bar
 
 Linear-style filtering for lists and boards: **Filter** opens a searchable
 list of fields → pick values (with counts; several = "is any of"); typing
@@ -88,34 +88,52 @@ Usage fragment · Supply the application values shown below.
 // Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />
 ```
 
-### Literal anatomy 1
+### Filter tasks by status
 
-Interactive component anatomy; the preview owns its filter state.
+Use FilterBar when the button and its applied filters belong on one line.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterBar
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
+/>
 ```
 
-### Literal anatomy 2
+### Filter button for a toolbar
 
-Interactive component anatomy; the preview owns its filter state.
+Place FilterButton in a crowded toolbar and show the applied filters somewhere else.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterButton
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{}}
+  onChange={setFilters}
+/>
 ```
 
-### Literal anatomy 3
+### Applied filters as chips
 
-Interactive component anatomy; the preview owns its filter state.
+Render FilterChips under a toolbar so people can change or remove each applied filter.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+<FilterChips
+  fields={[
+    { id: "status", label: "Status", options: [{ value: "open", label: "Open" }, { value: "done", label: "Done" }] },
+  ]}
+  value={{ status: { values: ["open"] } }}
+  onChange={setFilters}
+/>
 ```
 
 ## Tokens
@@ -128,10 +146,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [SortMenu](/design/components/sort-menu.md)
-- [DisplayOptions](/design/components/display-options.md)
-- [Toolbar](/design/components/toolbar.md)
-- [Command](/design/components/command.md)
+- [SortMenu](https://kit.revido.co/components/sort-menu.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
+- [Command](https://kit.revido.co/components/command.md)
 
 ## Agent readiness
 
@@ -559,7 +577,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `filter-bar/literal-anatomy-1` — Interactive component anatomy; the preview owns its filter state.
+- `filter-bar/filter-tasks-by-status` — Use FilterBar when the button and its applied filters belong on one line.
 
 ## Unsupported props
 

@@ -115,7 +115,7 @@ export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttrib
 const features = tableFeatures({});
 const same = (a: DataGridValue, b: DataGridValue) => JSON.stringify(a) === JSON.stringify(b);
 const keyFor = (row: string, column: string) => JSON.stringify([row, column]);
-const actionClass = "rounded-pill px-2 py-1 text-xs text-foreground-secondary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover pressed:bg-background-active active:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35 disabled:pointer-events-none disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none";
+const actionClass = "rounded-pill px-2 py-1 text-xs text-foreground-secondary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover pressed:bg-background-active active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none";
 
 interface Save extends DataGridCellCommit {
   status: "pending" | "saved" | "error";
@@ -133,7 +133,7 @@ function CellValue<T>({ column, row, value }: { column: DataGridColumn<T>; row: 
   const t = useKitMessages();
   const { locale } = useLocale();
   if (column.render) return column.render(value, row);
-  if (value === null || value === "") return <span className="text-foreground-quaternary">—</span>;
+  if (value === null || value === "") return <span className="text-foreground-tertiary">—</span>;
   if (typeof value === "number") return Number.isFinite(value) ? <Amount value={value} format={formatFor(column)} /> : <span>—</span>;
   if (column.kind === "checkbox") return <span aria-label={value ? t("Checked") : t("Unchecked")}>{value ? "✓" : "—"}</span>;
   if (column.kind === "date" && typeof value === "string") {
@@ -205,7 +205,7 @@ function GridCell({ active, cellRef, activate, className, children, ...props }: 
   const restricted = props["aria-disabled"] !== undefined || props["aria-readonly"] !== undefined;
   return <div {...mergeProps(pressProps, focusProps, props)} ref={cellRef} role="gridcell" tabIndex={active ? 0 : -1}
     aria-selected={active} data-slot="data-grid-cell" data-active={active || undefined}
-    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35", tableStyle.row, restricted ? "focus-visible:bg-background-hover selected:bg-background-selected" : rowState,
+    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle px-2 text-body outline-none focus-visible:ring-2 focus-visible:ring-ring", tableStyle.row, restricted ? "focus-visible:bg-background-hover selected:bg-background-selected" : rowState,
       active && "z-raised ring-2 ring-inset ring-ring", className)}>{children}</div>;
 }
 
@@ -485,7 +485,7 @@ function ColumnResize({ label, value, min, max, isDisabled, onResize }: { label:
   return <div {...focusProps} role="separator" aria-label={t("Resize {label}", { label })} aria-orientation="vertical" aria-valuenow={value} aria-valuemin={min} aria-valuemax={max} aria-disabled={isDisabled || undefined}
     tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" data-dragging={dragging || undefined} className={cn(
       // position-exception: cell editor, error and resize handle overlay grid cells
-      "absolute inset-y-0 end-0 w-(--size-step-2) touch-none outline-none transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35 motion-reduce:transition-none",
+      "absolute inset-y-0 end-0 w-(--size-step-2) touch-none outline-none transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
       isDisabled ? "cursor-not-allowed opacity-50" : "cursor-col-resize hover:bg-border-strong active:bg-primary data-[dragging]:bg-primary",
     )}
     onKeyDown={(event) => { if (isDisabled) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); onResize(value + (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 40 : 10)); } }}

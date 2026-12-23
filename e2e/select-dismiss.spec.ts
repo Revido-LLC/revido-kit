@@ -1,0 +1,65 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** jsdom has no real press, blur and click order, so opening and dismissing a Select is proven in a browser. */
+const trigger = (page: Page) => page.locator('button[aria-haspopup="listbox"]');
+const list = (page: Page) => page.getByRole("listbox");
+
+test.beforeEach(async ({ page }) => { await page.goto("/select-dismiss.html"); });
+
+test("opens again after another control dismissed it", async ({ page }) => {
+  // Positions, not locators: an open list marks the rest of the page as covered for pointer checks.
+  const other = (await page.getByText("Other control").boundingBox())!;
+  const box = (await trigger(page).boundingBox())!;
+  const pressTrigger = () => page.mouse.click(box.x + 20, box.y + box.height / 2, { delay: 60 });
+  await pressTrigger();
+  await expect(list(page)).toBeVisible();
+  await page.mouse.click(other.x + 4, other.y + 4, { delay: 60 });
+  await expect(list(page)).toBeHidden();
+  // The very next press: a stale outside press from the dismissal used to close the list again on release.
+  await pressTrigger();
+  await page.waitForTimeout(250);
+  await expect(list(page)).toBeVisible();
+});
+
+test("opens again after an outside press that never became a click", async ({ page }) => {
+  const other = (await page.getByText("Other control").boundingBox())!;
+  const box = (await trigger(page).boundingBox())!;
+  const pressTrigger = () => page.mouse.click(box.x + 20, box.y + box.height / 2, { delay: 60 });
+  await pressTrigger();
+  await expect(list(page)).toBeVisible();
+  // Starting a native drag ends in no click; swallowing this one leaves the same state behind.
+  await page.evaluate(() => window.addEventListener("click", (event) => event.stopImmediatePropagation(), { capture: true, once: true }));
+  await page.mouse.click(other.x + 4, other.y + 4, { delay: 60 });
+  await expect(list(page)).toBeHidden();
+  await pressTrigger();
+  await page.waitForTimeout(250);
+  await expect(list(page)).toBeVisible();
+});
+
+test("closes with a second click on its trigger and with a press on empty space", async ({ page }) => {
+  const box = (await trigger(page).boundingBox())!;
+  const press = () => page.mouse.click(box.x + 20, box.y + box.height / 2);
+  await press();
+  await expect(list(page)).toBeVisible();
+  await press();
+  await expect(list(page)).toBeHidden();
+  await press();
+  await expect(list(page)).toBeVisible();
+  await page.mouse.click(700, 500);
+  await expect(list(page)).toBeHidden();
+});
+
+test.describe("touch", () => {
+  test.use({ hasTouch: true });
+  test("a second tap on the trigger closes it", async ({ page }) => {
+    const box = (await trigger(page).boundingBox())!;
+    const tap = () => page.touchscreen.tap(box.x + 20, box.y + box.height / 2);
+    await tap();
+    await expect(list(page)).toBeVisible();
+    await tap();
+    await page.waitForTimeout(250);
+    await expect(list(page)).toBeHidden();
+    await tap();
+    await expect(list(page)).toBeVisible();
+  });
+});

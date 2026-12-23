@@ -5,7 +5,7 @@
 - Status: **beta**
 - Category: Actions
 - Import: `import { ChatMessageActions } from "@revido/kit";`
-- Live docs: /design/components/chat-message-actions
+- Live docs: https://kit.revido.co/components/chat-message-actions
 
 Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the same Kit menu. Not a persistence API.
 
@@ -68,10 +68,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [ChatBubble](/design/components/chat-bubble.md)
-- [ChatReactionPicker](/design/components/chat-reaction-picker.md)
-- [ChatReplyPreview](/design/components/chat-reply-preview.md)
-- [Menu](/design/components/menu.md)
+- [ChatBubble](https://kit.revido.co/components/chat-bubble.md)
+- [ChatReactionPicker](https://kit.revido.co/components/chat-reaction-picker.md)
+- [ChatReplyPreview](https://kit.revido.co/components/chat-reply-preview.md)
+- [Menu](https://kit.revido.co/components/menu.md)
 
 ## Agent readiness
 

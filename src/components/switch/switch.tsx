@@ -22,7 +22,7 @@ export function switchTrackClassName({
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
     isHovered && !isDisabled && "shadow-control-hover",
-    isFocusVisible && "ring-3 ring-ring/35",
+    isFocusVisible && cn("ring-2 ring-ring", isSelected && "ring-offset-2 ring-offset-background"),
     isDisabled && "opacity-50",
   );
 }

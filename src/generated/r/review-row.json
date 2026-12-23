@@ -15,13 +15,13 @@
     {
       "path": "components/review-row.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/review-row\nimport { ReviewRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-row\nimport { ReviewRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/review-row",
+    "docs": "https://kit.revido.co/components/review-row",
     "import": "import { ReviewRow } from \"@revido/kit\";"
   }
 }

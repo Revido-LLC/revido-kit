@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { runCli } from "./index";
+import { pathToFileURL } from "node:url";
+import { registryCandidates } from "./commands/add-recipe";
+import { isEntry, runCli } from "./index";
 import { countKitCssImports, ensureKitCssImport } from "./commands/init";
 import { rewriteSpecifier } from "./commands/upgrade";
 import type { CliIO } from "./io";
@@ -216,6 +218,47 @@ describe("add-recipe", () => {
   });
 });
 
+describe("find and docs", () => {
+  const run = async (...argv: string[]) => {
+    const captured = capture();
+    return { code: await runCli(argv, captured.overrides), out: captured.out.join("\n"), err: captured.err.join("\n") };
+  };
+
+  it("finds a component by need, best match first", async () => {
+    expect((await run("find", "date", "range")).out.split("\n")[0]).toBe("DateRangePicker");
+    expect((await run("find", "DataTable")).out.split("\n")[0]).toBe("DataTable");
+  });
+
+  it("prints a component page by name or slug, and the index without a name", async () => {
+    for (const name of ["DateRangePicker", "date-range-picker"]) expect((await run("docs", name)).out).toMatch(/^# DateRangePicker/);
+    expect((await run("docs")).out).toMatch(/^# Revido Kit/);
+  });
+
+  it("suggests real names when one does not exist", async () => {
+    const missing = await run("docs", "DatePickr");
+    expect(missing.code).toBe(1);
+    expect(missing.err).toContain("No page for");
+    expect((await run("docs", "Date Range")).err).toMatch(/Did you mean .*DateRangePicker/);
+    expect((await run("find", "zzzzqqq")).code).toBe(1);
+  });
+});
+
+describe("running as an installed command", () => {
+  it("recognises itself through the node_modules/.bin symlink", () => {
+    const dir = tempDir();
+    const real = join(dir, "index.js"), link = join(dir, "revido");
+    writeFileSync(real, "");
+    symlinkSync(real, link);
+    expect(isEntry(link, pathToFileURL(real).href)).toBe(true);
+    expect(isEntry(join(dir, "other.js"), pathToFileURL(real).href)).toBe(false);
+    expect(isEntry(undefined, pathToFileURL(real).href)).toBe(false);
+  });
+
+  it("finds recipes in the published package layout", () => {
+    expect(registryCandidates("/app")).toContain(join("/app", "node_modules", "@revido", "kit", "dist", "generated", "r.json"));
+  });
+});
+
 describe("command parsing", () => {
   it("prints help for no command", async () => {
     const captured = capture();
@@ -268,5 +311,32 @@ describe("command parsing", () => {
     const captured = capture();
     expect(await runCli(["upgrade", "--dry-run", "--cwd", dir], captured.overrides)).toBe(0);
     expect(captured.out.join("\n")).toMatch(/--dry-run writes no files/);
+  });
+});
+
+describe("in an app that has only the Kit", () => {
+  /** Every module a file loads when it runs: type-only imports disappear in the build. */
+  const loads = (file: string) => {
+    const source = readFileSync(file, "utf8");
+    return [
+      ...source.matchAll(/^(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']/gm),
+      ...source.matchAll(/\b(?:import|require)\s*\(\s*["']([^"']+)["']/g),
+    ].map((match) => match[1]!);
+  };
+
+  it("loads nothing but Node and its own files, so no command needs a package the app may lack", () => {
+    const pending = [join(import.meta.dirname, "index.ts")];
+    const seen = new Set<string>();
+    const packages: string[] = [];
+    for (let file = pending.pop(); file; file = pending.pop()) {
+      if (seen.has(file)) continue;
+      seen.add(file);
+      for (const specifier of loads(file)) {
+        if (specifier.startsWith(".")) pending.push(`${join(file, "..", specifier)}.ts`);
+        else if (!specifier.startsWith("node:")) packages.push(`${relative(import.meta.dirname, file)} loads ${specifier}`);
+      }
+    }
+    expect([...seen].map((file) => relative(import.meta.dirname, file))).toContain(join("..", "lib", "ast-patch.ts"));
+    expect(packages).toEqual([]);
   });
 });

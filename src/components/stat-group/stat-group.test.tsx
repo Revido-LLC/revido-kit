@@ -10,8 +10,8 @@ afterEach(cleanup);
 describe("StatGroup", () => {
   it("renders semantic label/value rows with an empty marker", () => {
     const { container } = render(<StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} />);
-    const group = screen.getByRole("group");
-    expect(group).toHaveAttribute("data-slot", "stat-group");
+    const group = container.querySelector('[data-slot="stat-group"]')!;
+    expect(group.tagName).toBe("DL");
     expect(group).toHaveAttribute("data-layout", "rows");
     expect(container.querySelectorAll("dt, dd")).toHaveLength(4);
     expect(container.querySelector('[data-slot="stat-group-item"][data-empty="true"]')).toHaveTextContent("Hours—");
@@ -58,16 +58,18 @@ describe("StatGroup", () => {
     const { container } = render(<StatGroup aria-label="Tracking metrics" items={[
       { label: "Estimate", value: null }, { label: "Recorded", value: 0 }, { label: "Completed", value: "7 SP" },
     ]} />);
-    expect(screen.getByRole("group", { name: "Tracking metrics" }).tagName).toBe("DL");
+    expect(screen.getByRole("group", { name: "Tracking metrics" }).tagName).toBe("DIV");
+    // Each tile is a named group; a `dl` may not contain groups, and `dt`/`dd` may not live outside one.
+    expect(container.querySelector("dl, dt, dd")).toBeNull();
     const tiles = container.querySelectorAll('[data-slot="stat-group-item"]');
     expect(tiles).toHaveLength(3);
-    expect(tiles.item(0).querySelector("dd")).toHaveTextContent("—");
-    expect(tiles.item(1).querySelector("dd")).toHaveTextContent("0");
-    expect(tiles.item(2).querySelector("dd")).toHaveTextContent("7 SP");
+    expect(tiles.item(0).querySelector('[data-slot="stat-group-value"]')).toHaveTextContent("—");
+    expect(tiles.item(1).querySelector('[data-slot="stat-group-value"]')).toHaveTextContent("0");
+    expect(tiles.item(2).querySelector('[data-slot="stat-group-value"]')).toHaveTextContent("7 SP");
     for (const tile of tiles) expect(tile).toHaveClass("grow", "min-w-0", "after:bg-border-subtle", "before:bg-border-subtle");
-    expect(tiles.item(0).querySelector("dt")).toHaveClass("text-2xs", "order-last");
-    expect(tiles.item(0).querySelector("dd")).toHaveClass("text-sm", "tabular-nums", "whitespace-nowrap");
-    expect(tiles.item(0).querySelector("dd")).not.toHaveClass("truncate");
+    expect(tiles.item(0).querySelector('[data-slot="stat-group-label"]')).toHaveClass("text-2xs", "order-last");
+    expect(tiles.item(0).querySelector('[data-slot="stat-group-value"]')).toHaveClass("text-sm", "tabular-nums", "whitespace-nowrap");
+    expect(tiles.item(0).querySelector('[data-slot="stat-group-value"]')).not.toHaveClass("truncate");
   });
 
   it("wraps labels instead of cutting them off and exposes the hint from the whole tile", () => {
@@ -81,11 +83,11 @@ describe("StatGroup", () => {
       expect(tile.tagName).toBe("DIV");
       expect(tile).toHaveAttribute("tabindex", "0");
       expect(tile).toHaveClass("grow", "min-w-0");
-      const label = tile.querySelector("dt")!;
+      const label = tile.querySelector('[data-slot="stat-group-label"]')!;
       expect(label).toHaveClass("text-balance");
       expect(label.className).not.toMatch(/(?:^|\s)(?:truncate|whitespace-nowrap)(?:\s|$)/);
-      expect(tile.querySelector("dd")).toHaveClass("text-sm", "font-medium", "tabular-nums");
-      expect(tile).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-3", "focus-visible:ring-ring/35");
+      expect(tile.querySelector('[data-slot="stat-group-value"]')).toHaveClass("text-sm", "font-medium", "tabular-nums");
+      expect(tile).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-2", "focus-visible:ring-ring");
     }
     expect(screen.queryByRole("button")).toBeNull();
     expect(tiles.item(0)).toHaveAttribute("role", "group");
@@ -97,7 +99,7 @@ describe("StatGroup", () => {
       { label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,417.50" },
       { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" },
     ]} />);
-    expect(container.querySelector("dl")).toHaveClass("@container/stat-group", "flex-wrap");
+    expect(container.querySelector('[data-slot="stat-group"]')).toHaveClass("@container/stat-group", "flex-wrap");
     const tiles = [...container.querySelectorAll<HTMLElement>('[data-slot="stat-group-item"]')];
     // Narrow: two per row. The left tile of each pair rules off its neighbour; only the first row is underlined.
     expect(tiles.map((tile) => tile.classList.contains("basis-1/2"))).toEqual([true, true, true, true]);

@@ -83,4 +83,18 @@ describe("AuthLayout", () => {
       container.querySelector('[data-slot="auth-layout-aside"]'),
     ).toHaveClass("hidden", "lg:block");
   });
+
+  it("embeds in another page without a second main landmark or h1", () => {
+    const ref = { current: null };
+    render(
+      <main>
+        <h1>Examples</h1>
+        <AuthLayout ref={ref} id="demo" headingLevel={3} title="Welcome back">Form</AuthLayout>
+      </main>,
+    );
+    expect(ref.current).toHaveAttribute("id", "demo");
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 3, name: "Welcome back" })).toBeVisible();
+  });
 });

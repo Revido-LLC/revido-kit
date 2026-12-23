@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Actions
 - Import: `import { ToolbarSeparator } from "@revido/kit";`
-- Live docs: /design/components/toolbar-separator
+- Live docs: https://kit.revido.co/components/toolbar-separator
 
 A thin divider between groups of toolbar controls (orientation follows the toolbar).
 
@@ -30,7 +30,7 @@ A thin divider between groups of toolbar controls (orientation follows the toolb
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Toolbar](/design/components/toolbar.md) for the complete composition.
+See [Toolbar](https://kit.revido.co/components/toolbar.md) for the complete composition.
 
 ## Examples
 
@@ -57,10 +57,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Button](/design/components/button.md)
-- [Menu](/design/components/menu.md)
-- [Select](/design/components/select.md)
-- [SegmentedControl](/design/components/segmented-control.md)
+- [Button](https://kit.revido.co/components/button.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
 
 ## Agent readiness
 
@@ -85,4 +85,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `toolbar-separator/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `toolbar-separator/actions-in-two-groups` — Separate the buttons that change the view from the ones that do something with it.

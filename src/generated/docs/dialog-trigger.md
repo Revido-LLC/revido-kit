@@ -6,7 +6,7 @@ trigger (a Kit `Button` or any React Aria pressable).
 - Status: **stable**
 - Category: Overlays
 - Import: `import { DialogTrigger } from "@revido/kit";`
-- Live docs: /design/components/dialog-trigger
+- Live docs: https://kit.revido.co/components/dialog-trigger
 
 Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
 trigger (a Kit `Button` or any React Aria pressable). Owns the open state;
@@ -31,7 +31,7 @@ pass `isOpen`/`onOpenChange` to control it.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 
-See [Dialog](/design/components/dialog.md) for the complete composition.
+See [Dialog](https://kit.revido.co/components/dialog.md) for the complete composition.
 
 ## Examples
 
@@ -65,10 +65,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [AlertDialog](/design/components/alert-dialog.md)
-- [Sheet](/design/components/sheet.md)
-- [Popover](/design/components/popover.md)
-- [CommandDialog](/design/components/command-dialog.md)
+- [AlertDialog](https://kit.revido.co/components/alert-dialog.md)
+- [Sheet](https://kit.revido.co/components/sheet.md)
+- [Popover](https://kit.revido.co/components/popover.md)
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md)
 
 ## Agent readiness
 
@@ -117,7 +117,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-trigger/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
-- `dialog-trigger/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `dialog-trigger/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
 

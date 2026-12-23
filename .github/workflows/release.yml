@@ -6,6 +6,9 @@ on:
         description: Exact version already prepared in package.json
         type: string
         required: true
+      commit:
+        description: Commit that must be packed; the run stops if staging has moved (empty accepts the current one)
+        type: string
       publish:
         description: Publish the validated artifact publicly to npm
         type: boolean
@@ -21,6 +24,14 @@ jobs:
     runs-on: [self-hosted, celesto-large]
     timeout-minutes: 25
     steps:
+      - name: Require the reviewed commit
+        env:
+          EXPECTED_COMMIT: ${{ inputs.commit }}
+        run: |
+          if [ -n "$EXPECTED_COMMIT" ] && [ "$EXPECTED_COMMIT" != "$GITHUB_SHA" ]; then
+            echo "::error::staging moved from $EXPECTED_COMMIT to $GITHUB_SHA after the release merge. Review the new commits, then run this workflow by hand."
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

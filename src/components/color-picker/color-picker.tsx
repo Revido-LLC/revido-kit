@@ -38,7 +38,7 @@ export interface ColorPickerProps {
 
 const thumbStyles = cn(
   "size-(--size-step-4) rounded-pill border-2 border-background-raised shadow-card",
-  "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring",
 );
 
 /**
@@ -103,7 +103,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
                       key={preset}
                       color={preset}
                       aria-label={t("Use {color}", { color: preset })}
-                      className="size-(--size-step-6) cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
+                      className="size-(--size-step-6) cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <ColorSwatch className="size-full rounded-control" />
                     </ColorSwatchPickerItem>

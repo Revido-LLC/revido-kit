@@ -1,5 +1,6 @@
 import {Button, Card, Icon, Link, MessageCopyButton, PageInset, Prose} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
+import {CodeBlock} from '../../features/catalog/code-block';
 import {StructuredData} from '../../features/seo/json-ld';
 import {pageMetadata} from '../../features/seo/metadata';
 import {breadcrumbJsonLd, docsPageJsonLd} from '../../features/seo/structured-data';
@@ -42,20 +43,20 @@ export default function Docs() {
       <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
       <h2>1. Add styles</h2>
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>
-      <pre><code>{`@import "tailwindcss";\n@import "${installPackage}/css";`}</code></pre>
+      <CodeBlock label="Global stylesheet code">{`@import "tailwindcss";\n@import "${installPackage}/css";`}</CodeBlock>
       <p>The Kit stylesheet includes its tokens, theme and source scanning. For dark mode, put the <code>dark</code> class on the document&apos;s <code>html</code> element.</p>
       <h2>2. Load the font</h2>
       <p>For Next.js, load the Kit&apos;s self-hosted Inter font in the root layout:</p>
-      <pre><code>{`import { revidoFont } from "${installPackage}/next/font";\n\n<html className={revidoFont.variable}>\n  {/* Your application */}\n</html>`}</code></pre>
+      <CodeBlock label="Next.js font code">{`import { revidoFont } from "${installPackage}/next/font";\n\n<html className={revidoFont.variable}>\n  {/* Your application */}\n</html>`}</CodeBlock>
       <p>For other React setups, import the font stylesheet in your global CSS instead:</p>
-      <pre><code>{`@import "${installPackage}/css/fonts.css";`}</code></pre>
+      <CodeBlock label="Font stylesheet code">{`@import "${installPackage}/css/fonts.css";`}</CodeBlock>
       <h2>3. Wrap your app</h2>
       <p>The provider connects Kit navigation to your router and sets up motion. For Next.js App Router, wrap your application with the adapter:</p>
-      <pre><code>{`import { NextKitProvider } from "${installPackage}/next";\n\n<NextKitProvider>{children}</NextKitProvider>`}</code></pre>
+      <CodeBlock label="Next.js provider code">{`import { NextKitProvider } from "${installPackage}/next";\n\n<NextKitProvider>{children}</NextKitProvider>`}</CodeBlock>
       <p>For other React apps, use <code>KitProvider</code>. Pass its <code>navigate</code> callback to use your router for links and buttons with an <code>href</code>.</p>
-      <pre><code>{`import { KitProvider } from "${installPackage}";\n\n<KitProvider navigate={(href) => router.push(href)}>\n  {children}\n</KitProvider>`}</code></pre>
+      <CodeBlock label="React provider code">{`import { KitProvider } from "${installPackage}";\n\n<KitProvider navigate={(href) => router.push(href)}>\n  {children}\n</KitProvider>`}</CodeBlock>
       <h2>4. Use a component</h2>
-      <pre><code>{`import { Button } from "${installPackage}";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</code></pre>
+      <CodeBlock label="Button example code">{`import { Button } from "${installPackage}";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</CodeBlock>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
       <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>
       <h2 id="coding-agents">Use the Kit with AI agents</h2>
@@ -67,7 +68,7 @@ export default function Docs() {
       </ul>
       <h2>Compose a page</h2>
       <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data. Run these commands in the downloaded project.</p>
-      <pre><code>{'npm install\nnpm run dev'}</code></pre>
+      <CodeBlock label="Project commands code">{'npm install\nnpm run dev'}</CodeBlock>
       <Link href="/#builder">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
       <h2 id="badge">Badge for your README or footer</h2>
       <p>Using Revido Kit in your app? Add the light or dark badge to your README or site footer:</p>
@@ -75,9 +76,9 @@ export default function Docs() {
         <img src="/badge.svg" alt="Built with Revido Kit (light)" width={166} height={30} />
         <img src="/badge-dark.svg" alt="Built with Revido Kit (dark)" width={166} height={30} />
       </p>
-      <pre><code>{'[![Built with Revido Kit](https://kit.revido.co/badge.svg)](https://kit.revido.co)'}</code></pre>
-      <pre><code>{badgeHtmlSnippet}</code></pre>
-      <pre><code>{badgeDarkHtmlSnippet}</code></pre>
+      <CodeBlock label="Badge Markdown code">{'[![Built with Revido Kit](https://kit.revido.co/badge.svg)](https://kit.revido.co)'}</CodeBlock>
+      <CodeBlock label="Light badge HTML code">{badgeHtmlSnippet}</CodeBlock>
+      <CodeBlock label="Dark badge HTML code">{badgeDarkHtmlSnippet}</CodeBlock>
       </Prose>
     </Card>
     </PageInset>

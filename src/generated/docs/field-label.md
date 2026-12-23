@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Forms
 - Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido/kit";`
-- Live docs: /design/components/field-label
+- Live docs: https://kit.revido.co/components/field-label
 
 The visible label of a Kit form field (12px, medium). Inside a React Aria
 field (TextField, Select, …) it is wired to the control automatically.
@@ -95,51 +95,52 @@ Usage fragment · Supply the application values shown below.
 <div className={fieldControlVariants({ size: "compact" })}>…</div>
 ```
 
-### Literal anatomy 1
+### Label for a custom control
 
-Static component anatomy; bind events in the consuming app.
+Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldLabel>Name</FieldLabel>
+<FieldLabel>Billing contact</FieldLabel>
 ```
 
-### Literal anatomy 2
+### Hint for a custom control
 
-Static component anatomy; bind events in the consuming app.
+Tell people where their answer will show up, in one short sentence under the control.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldDescription>Use a short descriptive name.</FieldDescription>
+<FieldDescription>Clients see this name on every invoice.</FieldDescription>
 ```
 
-### Static anatomy
+### Message for a missing value
 
-A literal starting point; bind selection and validation in the consuming app.
+Place FieldError inside a field; it stays hidden until that field is invalid.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<FieldError>Choose a value.</FieldError>
+// Inside a field with isInvalid; on its own it shows nothing.
+<FieldError>Choose a billing contact before you send the invoice.</FieldError>
 ```
 
 ## Tokens
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
-- [Label](/design/components/label.md)
-- [TextField](/design/components/text-field.md)
-- [Select](/design/components/select.md)
-- [NumberField](/design/components/number-field.md)
+- [Label](https://kit.revido.co/components/label.md)
+- [TextField](https://kit.revido.co/components/text-field.md)
+- [Select](https://kit.revido.co/components/select.md)
+- [NumberField](https://kit.revido.co/components/number-field.md)
 
 ## Agent readiness
 
@@ -176,7 +177,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `field-label/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `field-label/label-for-a-custom-control` — Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.
 
 ## Unsupported props
 

@@ -16,9 +16,9 @@ function ColorPickerDemo({ presets }: { presets?: string[] }) {
   );
 }
 
-function LiteralAnatomy() {
+function BrandColor() {
   const [value, setValue] = useState("hsl(210, 50%, 50%)");
-  return <ColorPicker aria-label="Custom color" value={value} onChange={setValue} />;
+  return <ColorPicker aria-label="Client brand color" value={value} onChange={setValue} />;
 }
 
 export const { meta, examples } = defineExamples(
@@ -50,6 +50,11 @@ export const { meta, examples } = defineExamples(
       code: `<ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />`,
     },
 
-    { name: "Literal anatomy", description: "One controlled picker; the swatch and hex follow every choice.", render: () => <LiteralAnatomy />, code: "<ColorPicker aria-label=\"Custom color\" value=\"hsl(210, 50%, 50%)\" />" },
+    {
+      name: "Client brand color",
+      description: "Save the value from onChange; the swatch and the hex field both follow it.",
+      render: () => <BrandColor />,
+      code: `<ColorPicker aria-label="Client brand color" value="hsl(210, 50%, 50%)" onChange={setColor} />`,
+    },
   ],
 );

@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandSeparator } from "@revido/kit";`
-- Live docs: /design/components/command-separator
+- Live docs: https://kit.revido.co/components/command-separator
 
 A hairline between groups.
 
@@ -32,18 +32,29 @@ A hairline between groups.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
-See [Command](/design/components/command.md) for the complete composition.
+See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
 ## Examples
 
-### Literal anatomy 1
+### Commands while loading
 
 Shows CommandSeparator in the Command pattern. Use it when composing that part of Command.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
+<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No matching commands.</CommandEmpty>
+    <CommandGroup>
+      <CommandItem value="new-project">New project</CommandItem>
+      <CommandItem value="invite">Invite a teammate</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandLoading label="Loading recent projects" />
+  </CommandList>
+</Command>
 ```
 
 ## Tokens
@@ -55,10 +66,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Menu](/design/components/menu.md)
-- [Dialog](/design/components/dialog.md)
-- [ComboBox](/design/components/combo-box.md)
-- [Kbd](/design/components/kbd.md)
+- [Menu](https://kit.revido.co/components/menu.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [ComboBox](https://kit.revido.co/components/combo-box.md)
+- [Kbd](https://kit.revido.co/components/kbd.md)
 
 ## Agent readiness
 
@@ -92,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-separator/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `command-separator/commands-while-loading` — Show the commands you have, with a loading row for results still on their way.
 
 ## Unsupported props
 

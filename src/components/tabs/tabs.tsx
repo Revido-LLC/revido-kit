@@ -20,6 +20,7 @@ import {
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
+import { useKitMessages } from "../../providers/kit-messages";
 import { interactiveMotion } from "../../lib/surface-styles";
 import { Menu, MenuItem } from "../menu/menu";
 import { SegmentIndicator, useSegmentIndicator } from "./segment-indicator";
@@ -40,6 +41,9 @@ const OverflowContext = createContext<{
   triggerRef: RefObject<HTMLDivElement | null>;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
+  /** Mounted `TabPanel` ids. A tab without one (a filter, a link) must not point at a panel that isn't there. */
+  panels: ReadonlySet<Key>;
+  registerPanel: (id: Key) => () => void;
 } | null>(null);
 
 export interface TabsProps extends Omit<AriaTabsProps, "className" | "orientation"> {
@@ -67,6 +71,11 @@ export function Tabs({ size = "md", variant = "primary", className, selectedKey,
   const [uncontrolledKey, setUncontrolledKey] = useState(defaultSelectedKey);
   const [collapsed, setCollapsedKeys] = useState<Key[]>([]);
   const [isOpen, setOpen] = useState(false);
+  const [panels, setPanels] = useState<ReadonlySet<Key>>(() => new Set());
+  const registerPanel = useCallback((id: Key) => {
+    setPanels((current) => new Set(current).add(id));
+    return () => setPanels((current) => { const next = new Set(current); next.delete(id); return next; });
+  }, []);
   const triggerRef = useRef<HTMLDivElement>(null);
   const key = selectedKey !== undefined ? selectedKey : uncontrolledKey;
   const select = useCallback((next: Key) => {
@@ -78,7 +87,7 @@ export function Tabs({ size = "md", variant = "primary", className, selectedKey,
   const setCollapsed = useCallback((keys: Key[]) => {
     setCollapsedKeys((previous) => previous.length === keys.length && previous.every((value, index) => value === keys[index]) ? previous : keys);
   }, []);
-  const overflow = useMemo(() => ({ selectedKey: key, select, collapsed, setCollapsed, triggerRef, isOpen, setOpen }), [key, select, collapsed, setCollapsed, isOpen]);
+  const overflow = useMemo(() => ({ selectedKey: key, select, collapsed, setCollapsed, triggerRef, isOpen, setOpen, panels, registerPanel }), [key, select, collapsed, setCollapsed, isOpen, panels, registerPanel]);
   return (
     <SizeContext.Provider value={{ size, variant }}>
       <OverflowContext.Provider value={overflow}>
@@ -160,6 +169,7 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
  * an items render function) so trailing sections can move into the menu.
  */
 export function TabList<T extends object>({ className, children, items, overflow, ...props }: TabListProps<T>) {
+  const t = useKitMessages();
   const trackRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLSpanElement>(null);
   const widths = useRef(new Map<Key, number>());
@@ -186,8 +196,8 @@ export function TabList<T extends object>({ className, children, items, overflow
   ];
   const selectedOverflow = explicit.find((item) => item.id === selectedKey);
   const moreKey = selectedOverflow?.id ?? MORE_KEY;
-  const moreLabel = selectedOverflow?.label ?? overflow?.label ?? "More";
-  const accessibleName = overflow?.["aria-label"] ?? "More sections";
+  const moreLabel = selectedOverflow?.label ?? overflow?.label ?? t("More");
+  const accessibleName = overflow?.["aria-label"] ?? t("More sections");
   const showMore = menuItems.length > 0;
   const visibleTabs = tabs.filter((tab) => !collapsed.includes(tab));
   const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [size, variant]);
@@ -339,13 +349,20 @@ export interface TabProps extends Omit<AriaTabProps, "className"> {
 }
 
 /** One segment. `id` links it to the `TabPanel` with the same id. */
-export function Tab({ className, leading, children, ...props }: TabProps) {
+export function Tab({ className, leading, children, render, ...props }: TabProps) {
   const { size, variant } = useContext(SizeContext);
+  const hasPanel = useContext(OverflowContext)?.panels.has(props.id ?? "") ?? false;
+  const renderTab: TabProps["render"] = (domProps, state) => {
+    const linked = hasPanel ? domProps : { ...domProps, "aria-controls": undefined };
+    if (render) return render(linked as typeof domProps, state);
+    return props.href ? <a {...linked as ComponentPropsWithRef<"a">} /> : <div {...linked as ComponentPropsWithRef<"div">} />;
+  };
   return (
     <AriaTab
       data-slot="tab"
       className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size], className)}
       {...props}
+      render={renderTab}
     >
       {leading ? <OptionItemContent presentation="value" label={children as ReactNode} leading={leading} /> : children}
     </AriaTab>
@@ -358,10 +375,13 @@ export interface TabPanelProps extends Omit<AriaTabPanelProps, "className"> {
 
 /** Content for the `Tab` with the same `id`. Only the selected panel renders. */
 export function TabPanel({ className, children, ...props }: TabPanelProps) {
+  const registerPanel = useContext(OverflowContext)?.registerPanel;
+  const { id } = props;
+  useEffect(() => id === undefined ? undefined : registerPanel?.(id), [id, registerPanel]);
   return (
     <AriaTabPanel
       data-slot="tab-panel"
-      className={cn("flex min-w-0 flex-col rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
+      className={cn("flex min-w-0 flex-col rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
       {...props}
     >
       {typeof children === "function"

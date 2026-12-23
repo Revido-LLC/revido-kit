@@ -16,13 +16,13 @@
     {
       "path": "components/stat-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/stat-group\nimport { StatGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatGroup layout=\"rows\" items={[{ label: \"Steps\", value: 3 }, { label: \"Hours\", value: null }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/stat-group\nimport { StatGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatGroup layout=\"rows\" items={[{ label: \"Steps\", value: 3 }, { label: \"Hours\", value: null }]} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/stat-group",
+    "docs": "https://kit.revido.co/components/stat-group",
     "import": "import { StatGroup } from \"@revido/kit\";"
   }
 }

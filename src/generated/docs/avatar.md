@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Data display
 - Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido/kit";`
-- Live docs: /design/components/avatar
+- Live docs: https://kit.revido.co/components/avatar
 
 A person's or company's picture with an initials fallback on an opaque neutral
 tint. People are circles, companies rounded squares (`shape="company"`).
@@ -78,24 +78,31 @@ Usage fragment · Supply the application values shown below.
 </AvatarGroup>
 ```
 
-### Literal anatomy 1
+### Small project team
 
-Static component anatomy; bind events in the consuming app.
+List the avatars by hand when the team is small enough to show everyone.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<AvatarGroup><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>
+<AvatarGroup>
+  <Avatar name="Priya Nair" />
+  <Avatar name="Marco Silva" />
+  <Avatar name="Lena Fischer" />
+</AvatarGroup>
 ```
 
-### Literal anatomy 2
+### Initials without a photo
 
-Static component anatomy; bind events in the consuming app.
+Compose the image and fallback parts yourself when you need control over the initials.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>
+<Avatar>
+  <AvatarImage alt="Priya Nair" />
+  <AvatarFallback>PN</AvatarFallback>
+</Avatar>
 ```
 
 ## Tokens
@@ -108,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Badge](/design/components/badge.md)
+- [Badge](https://kit.revido.co/components/badge.md)
 
 ## Agent readiness
 
@@ -185,8 +192,8 @@ Usage fragment · Supply the application values shown below.
 
 - `avatar/sizes-and-shapes#md` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
 - `avatar/sizes-and-shapes#lg` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
-- `avatar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
-- `avatar/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+- `avatar/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
+- `avatar/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
 
 ## Unsupported props
 

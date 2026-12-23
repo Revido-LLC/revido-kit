@@ -18,13 +18,13 @@
     {
       "path": "components/attachment-list.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/attachment-list\nimport { AttachmentList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentList variant=\"card\" items={message.attachments} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-list\nimport { AttachmentList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentList variant=\"card\" items={message.attachments} />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "beta",
-    "docs": "/design/components/attachment-list",
+    "docs": "https://kit.revido.co/components/attachment-list",
     "import": "import { AttachmentList } from \"@revido/kit\";"
   }
 }

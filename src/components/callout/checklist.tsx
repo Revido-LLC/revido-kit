@@ -67,7 +67,7 @@ function ChecklistRows({ items, label }: { items: readonly ChecklistItem[]; labe
         <span className="flex h-[1lh] shrink-0 items-center"><Icon as={state.icon} tone={state.tone} label={t(state.label)} /></span>
         <div className="min-w-0 flex-1">
           <span className="text-foreground-secondary">{item.label}</span>
-          {item.description ? <p tabIndex={0} title={item.description} className="truncate rounded-control text-xs text-foreground-tertiary outline-none focus:whitespace-normal focus-visible:ring-3 focus-visible:ring-ring/35 pointer-fine:group-hover/checklist-row:whitespace-normal">{item.description}</p> : null}
+          {item.description ? <p tabIndex={0} title={item.description} className="truncate rounded-control text-xs text-foreground-tertiary outline-none focus:whitespace-normal focus-visible:ring-2 focus-visible:ring-ring pointer-fine:group-hover/checklist-row:whitespace-normal">{item.description}</p> : null}
         </div>
         {item.onAction || item.href ? <Button variant="link" size="xs" href={item.href} onPress={item.onAction} aria-label={t("{action} {label}", { action: actionLabel, label: item.label })}>{actionLabel}</Button> : null}
       </li>;

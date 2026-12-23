@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Layout
 - Import: `import { ViewToolbar } from "@revido/kit";`
-- Live docs: /design/components/view-toolbar
+- Live docs: https://kit.revido.co/components/view-toolbar
 
 The one row under a list page's title bar that controls what the list
 shows and how: search, Filter and the Display control (layout, grouping,
@@ -97,14 +97,16 @@ Usage fragment · Supply the application values shown below.
 </ViewToolbar>
 ```
 
-### Literal anatomy
+### Search only
 
-Static component anatomy; bind events in the consuming app.
+Start with a search field and add filters or display options once the list needs them.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>
+<ViewToolbar aria-label="Invoice list controls">
+  <SearchField aria-label="Search invoices" placeholder="Search invoices" />
+</ViewToolbar>
 ```
 
 ## Tokens
@@ -113,10 +115,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [DisplayOptions](/design/components/display-options.md)
-- [FilterBar](/design/components/filter-bar.md)
-- [SearchField](/design/components/search-field.md)
-- [Toolbar](/design/components/toolbar.md)
+- [DisplayOptions](https://kit.revido.co/components/display-options.md)
+- [FilterBar](https://kit.revido.co/components/filter-bar.md)
+- [SearchField](https://kit.revido.co/components/search-field.md)
+- [Toolbar](https://kit.revido.co/components/toolbar.md)
 
 ## Agent readiness
 
@@ -168,4 +170,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `view-toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `view-toolbar/search-only` — Start with a search field and add filters or display options once the list needs them.

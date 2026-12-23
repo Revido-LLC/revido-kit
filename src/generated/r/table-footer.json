@@ -15,13 +15,13 @@
     {
       "path": "components/table-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: /design/components/table-footer\nimport { TableFooter, Table, TableRow, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-footer\nimport { TableFooter, Table, TableRow, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
-    "docs": "/design/components/table-footer",
+    "docs": "https://kit.revido.co/components/table-footer",
     "import": "import { TableFooter } from \"@revido/kit\";"
   }
 }

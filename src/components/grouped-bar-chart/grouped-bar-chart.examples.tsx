@@ -150,17 +150,34 @@ export const { meta, examples } = defineExamples(
       code: `<GroupedBarChart data={[{ label: "Jul", values: { revenue: 0, profit: 0 } }]} series={series} />`,
     },
     {
-      name: "Literal anatomy",
-      description: "Static component anatomy; bind onCategoryPress in the consuming app.",
+      name: "Tasks opened and closed",
+      description: "Put two counts side by side to see whether the team keeps up with new work.",
       render: () => (
         <GroupedBarChart
-          aria-label="Revenue and profit by month"
-          data={months.slice(0, 2)}
-          series={series}
-          valueFormat={money}
+          aria-label="Tasks opened and closed by week"
+          data={[
+            { label: "Week 1", values: { opened: 18, closed: 12 } },
+            { label: "Week 2", values: { opened: 14, closed: 17 } },
+            { label: "Week 3", values: { opened: 9, closed: 15 } },
+          ]}
+          series={[
+            { id: "opened", label: "Opened", tone: 1 },
+            { id: "closed", label: "Closed", tone: 2 },
+          ]}
         />
       ),
-      code: `<GroupedBarChart aria-label="Revenue and profit by month" data={months} series={series} />`,
+      code: `<GroupedBarChart
+  aria-label="Tasks opened and closed by week"
+  data={[
+    { label: "Week 1", values: { opened: 18, closed: 12 } },
+    { label: "Week 2", values: { opened: 14, closed: 17 } },
+    { label: "Week 3", values: { opened: 9, closed: 15 } },
+  ]}
+  series={[
+    { id: "opened", label: "Opened", tone: 1 },
+    { id: "closed", label: "Closed", tone: 2 },
+  ]}
+/>`,
     },
   ],
 );

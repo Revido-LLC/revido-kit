@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Navigation
 - Import: `import { SidebarProvider } from "@revido/kit";`
-- Live docs: /design/components/sidebar-provider
+- Live docs: https://kit.revido.co/components/sidebar-provider
 
 Holds the sidebar's collapsed (icon rail) and peeking state. Wrap the app
 shell once; `Sidebar`, `SidebarToggle` and the content offset read it.
@@ -36,7 +36,7 @@ shell once; `Sidebar`, `SidebarToggle` and the content offset read it.
 | `onCollapsedChange` | `((collapsed: boolean) => void)` |  | Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction. |
 | `onMobileOpenChange` | `((open: boolean) => void)` |  | Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction. |
 
-See [Sidebar](/design/components/sidebar.md) for the complete composition.
+See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
@@ -63,9 +63,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](/design/components/tooltip.md)
-- [Breadcrumbs](/design/components/breadcrumbs.md)
-- [Tabs](/design/components/tabs.md)
+- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
+- [Tabs](https://kit.revido.co/components/tabs.md)
 
 ## Agent readiness
 

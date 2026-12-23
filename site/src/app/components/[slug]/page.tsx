@@ -13,6 +13,8 @@ import { ComponentHeader } from '../../../features/catalog/component-header';
 import { buildCompositionSkeleton, groupPropsBySource } from '../../../features/catalog/component-doc-helpers';
 import { ExampleBlocks, type PreviewControls } from '../../../features/catalog/example-blocks';
 import type { PreviewPolicy } from '../../../features/catalog/preview-policy';
+import { CodeBlock } from '../../../features/catalog/code-block';
+import { RegistryText } from '../../../features/catalog/registry-text';
 import { PropsTable } from '../../../features/catalog/props-table';
 import { StructuredData } from '../../../features/seo/json-ld';
 import { componentDescription, componentMetadata } from '../../../features/seo/metadata';
@@ -80,18 +82,18 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         : (component.hasPreview || revDraftSlugs.has(slug)) && <ComponentPreview slug={slug}/>}
       <ExampleBlocks slug={slug} parentSlug={current.parent?.slug} component={component.component} controls={component.controls as unknown as PreviewControls} previewPolicy={previewPolicy} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: 'recipe' in example ? String(example.recipe) : example.code, runnable: 'recipe' in example }))} />
       <Prose>
-        <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}>{item}</li>)}</ul>
-        {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}>{item}</li>)}</ul></>}
+        <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul>
+        {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul></>}
         {usedIn.length > 0 && <section aria-labelledby="used-in-examples" className="flex flex-col gap-2">
           <h2 id="used-in-examples">See it in a working example</h2>
           <ul>{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link>: {example.description}</li>)}</ul>
         </section>}
-        <h2>Import</h2><pre><code>{componentImport(component)}</code></pre>
-        {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}>{item}</li>)}</ul></>}
+        <h2>Import</h2><CodeBlock label="Import code">{componentImport(component)}</CodeBlock>
+        {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul></>}
         {anatomy.includes('\n') && <>
           <h2>Anatomy</h2>
           <p>Compose {component.component} from its exported parts.</p>
-          <pre><code>{anatomy}</code></pre>
+          <CodeBlock label="Anatomy code">{anatomy}</CodeBlock>
         </>}
         {propSections.length > 0 && <>
           <h2>Props</h2>

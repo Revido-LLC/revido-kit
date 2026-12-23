@@ -5,7 +5,7 @@
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido/kit";`
-- Live docs: /design/components/sheet
+- Live docs: https://kit.revido.co/components/sheet
 
 ## When to use
 
@@ -164,9 +164,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Dialog](/design/components/dialog.md)
-- [DialogTrigger](/design/components/dialog-trigger.md)
-- [ResizableGroup](/design/components/resizable-group.md)
+- [Dialog](https://kit.revido.co/components/dialog.md)
+- [DialogTrigger](https://kit.revido.co/components/dialog-trigger.md)
+- [ResizableGroup](https://kit.revido.co/components/resizable-group.md)
 
 ## Agent readiness
 

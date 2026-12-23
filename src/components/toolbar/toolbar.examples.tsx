@@ -357,6 +357,23 @@ ${controls.join("\n")}
 </Toolbar>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>), code: "<Toolbar aria-label=\"Actions\"><Button variant=\"outline\">Filter</Button><ToolbarSeparator /><Button variant=\"ghost\">Refresh</Button></Toolbar>" },
+    {
+      name: "Actions in two groups",
+      description: "Separate the buttons that change the view from the ones that do something with it.",
+      render: () => (
+        <Toolbar aria-label="Invoice actions">
+          <Button variant="outline">Filter</Button>
+          <Button variant="outline">Sort</Button>
+          <ToolbarSeparator />
+          <Button variant="ghost">Export</Button>
+        </Toolbar>
+      ),
+      code: `<Toolbar aria-label="Invoice actions">
+  <Button variant="outline">Filter</Button>
+  <Button variant="outline">Sort</Button>
+  <ToolbarSeparator />
+  <Button variant="ghost">Export</Button>
+</Toolbar>`,
+    },
   ]
 );

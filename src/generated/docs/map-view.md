@@ -56,7 +56,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <MapProvider apiKey={googleMapsKey} mapId={googleMapId}>
-  <div className="flex h-(--size-step-128)">
+  <div className="flex h-(--size-step-96)">
     <MapView label="Today's deliveries" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>
       <MapRoute path={encodedPolyline} />
       <MapMarker position={depot} label="Start: depot" icon={Home} tone="neutral" />

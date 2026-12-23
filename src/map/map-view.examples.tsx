@@ -41,7 +41,7 @@ function DeliveryDay() {
   const line = [DEPOT, ...DELIVERY_DAY.map(({ position }) => position), LAST_POINT];
   return (
     <MapProvider apiKey={undefined} mapId="your-map-id">
-      <div className="flex h-(--size-step-128) w-full">
+      <div className="flex h-(--size-step-96) w-full min-w-(--size-step-56)">
         <MapView label="Today's deliveries" defaultCenter={DEPOT} fitTo={line} showTraffic>
           <MapRoute path={line} />
           <MapMarker position={DEPOT} label="Start: depot" icon={Home} tone="neutral" />
@@ -59,7 +59,7 @@ function OneAddress() {
   const address = DELIVERY_DAY[8]!;
   return (
     <MapProvider apiKey={undefined} mapId="your-map-id">
-      <div className="flex h-(--size-step-80) w-full max-w-lg">
+      <div className="flex h-(--size-step-80) w-full max-w-lg min-w-(--size-step-56)">
         <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>
           <MapMarker position={address.position} label={address.name} />
         </MapView>
@@ -71,7 +71,7 @@ function OneAddress() {
 function WithoutKey() {
   return (
     <MapProvider apiKey={undefined} mapId="your-map-id">
-      <div className="flex h-(--size-step-80) w-full max-w-lg">
+      <div className="flex h-(--size-step-80) w-full max-w-lg min-w-(--size-step-56)">
         <MapView label="Service area" defaultCenter={DEPOT} />
       </div>
     </MapProvider>
@@ -111,7 +111,7 @@ export const { meta, examples } = defineExamples(
       description: "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
       render: () => <DeliveryDay />,
       code: `<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>
-  <div className="flex h-(--size-step-128)">
+  <div className="flex h-(--size-step-96)">
     <MapView label="Today's deliveries" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>
       <MapRoute path={encodedPolyline} />
       <MapMarker position={depot} label="Start: depot" icon={Home} tone="neutral" />

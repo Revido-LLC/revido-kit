@@ -838,6 +838,18 @@
       "description": "Work-item list (GridList) with 36px rows and trailing property slots."
     },
     {
+      "name": "map-area",
+      "type": "registry:ui",
+      "title": "MapArea",
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do."
+    },
+    {
+      "name": "map-area-editor",
+      "type": "registry:ui",
+      "title": "MapAreaEditor",
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard."
+    },
+    {
       "name": "map-marker",
       "type": "registry:ui",
       "title": "MapMarker",

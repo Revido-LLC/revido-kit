@@ -69,6 +69,7 @@ fill that grows across the button while you hold.
 - [FileDropZone](https://kit.revido.co/components/file-drop-zone.md) [beta]: Accessible file drop and chooser with shared type and size validation.
 - [Input](https://kit.revido.co/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
 - [Label](https://kit.revido.co/components/label.md): Field label: 12px medium text, wired automatically inside React Aria fields.
+- [MapAreaEditor](https://kit.revido.co/components/map-area-editor.md) [beta]: A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard. Import: `import { MapAreaEditor } from "@revido/kit/map";`
 - [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md) [beta]: A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapPinPicker } from "@revido/kit/map";`
 - [ModelPicker](https://kit.revido.co/components/model-picker.md) [beta]: A compact model choice with vendor groups, search and keyboard selection.
 - [MultiComboBox](https://kit.revido.co/components/multi-combo-box.md) [beta]: Searchable multiple selection with removable chips, async loading and record creation.
@@ -149,6 +150,7 @@ FieldError, wired for accessibility and validation by React Aria.
 property slots.
 - [ListRowGroup](https://kit.revido.co/components/list-row-group.md): Visual group heading above a block of `ListRow`s.
 - [ListView](https://kit.revido.co/components/list-view.md): Work-item list (GridList) with 36px rows and trailing property slots.
+- [MapArea](https://kit.revido.co/components/map-area.md) [beta]: A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do. Import: `import { MapArea } from "@revido/kit/map";`
 - [MapMarker](https://kit.revido.co/components/map-marker.md) [beta]: A pin on a MapView, optionally numbered. Import: `import { MapMarker } from "@revido/kit/map";`
 - [MapProvider](https://kit.revido.co/components/map-provider.md) [beta]: Gives every map below it one Google Maps key and map ID. Import: `import { MapProvider } from "@revido/kit/map";`
 - [MapRoute](https://kit.revido.co/components/map-route.md) [beta]: A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic. Import: `import { MapRoute } from "@revido/kit/map";`
@@ -38179,6 +38181,498 @@ Usage fragment · Supply the application values shown below.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+---
+
+# MapArea
+
+> A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { MapArea } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-area
+
+A filled shape with an outline and a name on a MapView, such as a delivery zone. Areas without `onPress` let every
+press through to the map. To let people draw or change an area, use MapAreaEditor.
+
+## When to use
+
+- Show areas on a map: delivery zones, service areas, sales regions.
+- Let someone choose one of several areas, with onPress and isSelected.
+
+## When not to use
+
+- Drawing or changing an area: use MapAreaEditor
+- One place: use MapMarker
+- A driven line: use MapRoute
+
+## Keyboard
+
+- Tab: moves to the names of areas that have onPress; arrow keys move between them, as Google Maps does
+- Enter / Space: press the focused area
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | Name of the area, drawn inside it and announced to screen readers. |
+| `points` (required) | `readonly LatLng[]` |  | The corners in order. The shape closes itself, so the first corner does not have to be repeated. |
+| `isSelected` | `boolean` | `false` | Draws a heavier outline and fill, and brings the name to the front. |
+| `onPress` | `(() => void)` |  | Makes the area a button: its shape can be pressed, and its name is the button for keyboards and screen readers. |
+| `showLabel` | `boolean` | `true` | Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus. |
+| `tone` | `MapAreaTone` | `1` | Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough. |
+
+## Examples
+
+### Delivery zones
+
+One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapView label="Delivery zones" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>
+  {zones.map((zone) => (
+    <MapArea key={zone.id} points={zone.points} label={zone.label} tone={zone.tone} />
+  ))}
+</MapView>
+```
+
+### Choose an area
+
+With onPress the shape and its name are one button. isSelected draws a heavier outline and is announced.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapView label="Choose a delivery zone" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>
+  {zones.map((zone) => (
+    <MapArea
+      key={zone.id}
+      points={zone.points}
+      label={zone.label}
+      tone={zone.tone}
+      isSelected={zone.id === selectedId}
+      onPress={() => setSelectedId(zone.id)}
+    />
+  ))}
+</MapView>
+```
+
+## Tokens
+
+- `--chart-cat-1` — Categorical chart colour 1 — only when more than 4 series must be told apart. (oklch(0.6 0.15 264) / dark oklch(0.7 0.14 264))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapAreaEditor](https://kit.revido.co/components/map-area-editor.md)
+- [MapView](https://kit.revido.co/components/map-view.md)
+- [MapMarker](https://kit.revido.co/components/map-marker.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Degrees north of the equator, from -90 to 90."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Degrees east of Greenwich, from -180 to 180."
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The corners in order. The shape closes itself, so the first corner does not have to be repeated."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of the area, drawn inside it and announced to screen readers."
+    },
+    "tone": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
+      "default": 1
+    },
+    "isSelected": {
+      "type": "boolean",
+      "description": "Draws a heavier outline and fill, and brings the name to the front.",
+      "default": false
+    },
+    "showLabel": {
+      "type": "boolean",
+      "description": "Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus.",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "points",
+    "label"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `map-area/delivery-zones` — One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map. (documented: Prop defaultCenter is not a literal or binding.)
+
+## Unsupported props
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+---
+
+# MapAreaEditor
+
+> A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { MapAreaEditor } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-area-editor
+
+Lets someone draw an area on a map and change it, with a finger, a mouse or the keyboard: tap to add corners, drag
+them, and tap the small handle in the middle of a side to add a corner there. It has its own MapView and undo. It
+fills a flex or grid parent; give that parent a height of 32rem or more, so the map keeps its size when the buttons
+wrap on a phone. Use it for delivery zones and service areas; to only show areas, use MapView with MapArea.
+
+## When to use
+
+- Drawing a delivery zone, a service area or a region
+- Changing the border of an area next to its neighbours
+
+## When not to use
+
+- Showing areas without changing them: use MapView with MapArea
+- Choosing one exact point: use MapPinPicker
+
+## Keyboard
+
+- Tab: moves through the map, the corners and the middle handles in the order of the outline
+- Arrow keys: move the focused corner by 10 pixels; with Shift by 50
+- Enter / Space on a corner: select it; on a middle handle: add a corner there
+- Delete / Backspace: remove the focused corner
+- Escape: clear the selection
+- “Start with a square” draws the first four corners without a pointer
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | What is being drawn, for screen readers, e.g. "Delivery zone North". |
+| `onChange` (required) | `(points: LatLng[]) => void` |  | Called once for every finished change, with corners rounded to 6 decimals (about 10 cm). An unfinished or crossing outline is passed on too: check it with `areaProblem` before you save. |
+| `value` (required) | `readonly LatLng[]` |  | The corners in order, or an empty array to start a new area. The shape closes itself. |
+| `gestures` | `"cooperative" \| "greedy"` |  | `cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only where the map fills the screen and there is no page to scroll. |
+| `isDisabled` | `boolean` | `false` | Shows the area without letting anyone change it. |
+| `others` | `readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]` | `[]` | Areas shown for reference, such as the neighbouring zones. They cannot be changed here. |
+| `start` | `LatLng` |  | Where the map starts while there are no corners. Without it, the map starts at `others`. |
+| `tone` | `MapAreaTone` | `1` | Colour of the area, from 1 to 8. |
+
+## Examples
+
+### New area
+
+An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [points, setPoints] = useState<readonly LatLng[]>([]);
+
+<MapProvider apiKey={mapsKey} mapId={mapId}>
+  <div className="flex h-(--size-step-128) min-w-0">
+    <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />
+  </div>
+</MapProvider>
+```
+
+### Next to other areas
+
+`others` shows the neighbouring zones for reference. Presses go through them to the map.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapAreaEditor
+  label="Delivery zone North"
+  value={points}
+  onChange={setPoints}
+  tone={1}
+  others={[{ id: "south", label: "South", points: south, tone: 2 }]}
+/>
+```
+
+### Check before saving
+
+`onChange` also passes on an outline that is not finished or crosses itself. `areaProblem` says what is wrong; the server should check it too.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} />
+<Button disabled={areaProblem(points) !== null} onPress={save}>Save zone</Button>
+```
+
+### Disabled
+
+Shows the area; nobody can change it.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} isDisabled />
+```
+
+## Tokens
+
+- `--chart-cat-1` — Categorical chart colour 1 — only when more than 4 series must be told apart. (oklch(0.6 0.15 264) / dark oklch(0.7 0.14 264))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapArea](https://kit.revido.co/components/map-area.md)
+- [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md)
+- [MapView](https://kit.revido.co/components/map-view.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "The corners in order, or an empty array to start a new area. The shape closes itself."
+    },
+    "label": {
+      "type": "string",
+      "description": "What is being drawn, for screen readers, e.g. \"Delivery zone North\"."
+    },
+    "tone": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Colour of the area, from 1 to 8.",
+      "default": 1
+    },
+    "others": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique among the others."
+          },
+          "label": {
+            "type": "string",
+            "description": "Name drawn inside the area."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/shared1"
+            },
+            "description": "The corners in order."
+          },
+          "tone": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "description": "Colour from 1 to 8."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "points"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
+      "default": []
+    },
+    "start": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "$ref": "#/definitions/shared2"
+        },
+        "lng": {
+          "$ref": "#/definitions/shared3"
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": false,
+      "description": "Where the map starts while there are no corners. Without it, the map starts at `others`."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Shows the area without letting anyone change it.",
+      "default": false
+    },
+    "gestures": {
+      "type": "string",
+      "enum": [
+        "cooperative",
+        "greedy"
+      ],
+      "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "value",
+    "label"
+  ],
+  "definitions": {
+    "shared2": {
+      "type": "number",
+      "description": "Degrees north of the equator, from -90 to 90."
+    },
+    "shared3": {
+      "type": "number",
+      "description": "Degrees east of Greenwich, from -180 to 180."
+    },
+    "shared1": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "$ref": "#/definitions/shared2"
+        },
+        "lng": {
+          "$ref": "#/definitions/shared3"
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Degrees north of the equator, from -90 to 90."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Degrees east of Greenwich, from -180 to 180."
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]
+```
+
+## Candidates
+
+- `map-area-editor/new-area` — An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone. (documented: Example requires local variables, functions or state.)
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ---
 

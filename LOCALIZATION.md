@@ -179,6 +179,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editor/types | `Basic blocks`; `Lists`; `Other` |
 | editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
 | map/google-loader | `failed` |
+| map/map-area-editor | `Add a corner between corners {from} and {to}`; `Arrow keys move this corner, Delete removes it.`; `Backspace`; `Clear`; `Corner {index} of {total}`; `Drag a corner to move it, or tap the map to add one.`; `Drag the corner or use the arrow keys to move it.`; `Enter`; `Enter adds a corner here.`; `Remove corner`; `Start with a square`; `Tab`; `Tap the map to add the first corner.`; `Tap the map to add the next corner.`; `The outline crosses itself`; `This area has {count} corners, the most it can have.`; `Undo` |
 | map/map-pin-picker | `Couldn't find your location. Tap the map instead.`; `Tap the map or use the arrow keys to move the point.`; `Tap the map to set the point.`; `Use my location`; `Use the center of the map` |
 | map/map-provider | `failed` |
 | map/map-split | `List or map` |

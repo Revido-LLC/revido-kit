@@ -414,7 +414,7 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 
 ## Maps
 
-`@revido/kit/map` shows Google Maps with Kit markers, routes, a picker for one exact point and a list-and-map layout.
+`@revido/kit/map` shows Google Maps with Kit markers, routes, areas, a picker for one exact point and a list-and-map layout.
 It is a separate entry: apps that do not import it ship none of it, and no Google or map
 package is needed. Google's own code loads with the first page that has a map on it, also when that
 map is still hidden behind a switch or a tab.
@@ -455,11 +455,15 @@ for what to allow.
 | `MapView` | The map itself, with zoom buttons, live traffic and `fitTo` to bring points into view |
 | `MapMarker` | A pin, with an optional number or icon; a button when it has `onPress` |
 | `MapRoute` | A line through points, or along an encoded polyline from a routing service |
+| `MapArea` | A named shape, such as a delivery zone; a button when it has `onPress` |
+| `MapAreaEditor` | Drawing and changing one area with a finger, a mouse or the keyboard |
 | `MapPinPicker` | Choosing one exact point by tap, arrow keys, device location or map center |
 | `MapSplit` | A list next to a map, or one at a time behind a switch on small screens |
 | `useMapStatus` | Knowing when a map cannot be shown, so you can offer something else |
 
 All of them are beta: their API may still change.
+
+Before you save an area, check it with `areaProblem(points)`: it returns `"too-few"`, `"crossing"` or `null`.
 
 ## Phone numbers
 

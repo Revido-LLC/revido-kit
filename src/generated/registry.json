@@ -18789,6 +18789,239 @@
       ]
     },
     {
+      "slug": "map-area",
+      "component": "MapArea",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.",
+      "docs": "A filled shape with an outline and a name on a MapView, such as a delivery zone. Areas without `onPress` let every\npress through to the map. To let people draw or change an area, use MapAreaEditor.",
+      "whenToUse": [
+        "Show areas on a map: delivery zones, service areas, sales regions.",
+        "Let someone choose one of several areas, with onPress and isSelected."
+      ],
+      "whenNotToUse": [
+        "Drawing or changing an area: use MapAreaEditor",
+        "One place: use MapMarker",
+        "A driven line: use MapRoute"
+      ],
+      "keyboard": [
+        "Tab: moves to the names of areas that have onPress; arrow keys move between them, as Google Maps does",
+        "Enter / Space: press the focused area"
+      ],
+      "tokens": [
+        "chart-cat-1",
+        "background-raised",
+        "popover",
+        "ring",
+        "size-step-12"
+      ],
+      "related": [
+        "MapAreaEditor",
+        "MapView",
+        "MapMarker"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-area.examples.tsx",
+      "examples": [
+        {
+          "name": "Delivery zones",
+          "description": "One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map.",
+          "code": "<MapView label=\"Delivery zones\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n  {zones.map((zone) => (\n    <MapArea key={zone.id} points={zone.points} label={zone.label} tone={zone.tone} />\n  ))}\n</MapView>"
+        },
+        {
+          "name": "Choose an area",
+          "description": "With onPress the shape and its name are one button. isSelected draws a heavier outline and is announced.",
+          "code": "<MapView label=\"Choose a delivery zone\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n  {zones.map((zone) => (\n    <MapArea\n      key={zone.id}\n      points={zone.points}\n      label={zone.label}\n      tone={zone.tone}\n      isSelected={zone.id === selectedId}\n      onPress={() => setSelectedId(zone.id)}\n    />\n  ))}\n</MapView>"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the area, drawn inside it and announced to screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "points",
+          "type": "readonly LatLng[]",
+          "required": true,
+          "description": "The corners in order. The shape closes itself, so the first corner does not have to be repeated.",
+          "source": "kit"
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws a heavier outline and fill, and brings the name to the front.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Makes the area a button: its shape can be pressed, and its name is the button for keyboards and screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapAreaTone",
+          "required": false,
+          "default": "1",
+          "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-area-editor",
+      "component": "MapAreaEditor",
+      "importPath": "@revido/kit/map",
+      "category": "forms",
+      "status": "beta",
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.",
+      "docs": "Lets someone draw an area on a map and change it, with a finger, a mouse or the keyboard: tap to add corners, drag\nthem, and tap the small handle in the middle of a side to add a corner there. It has its own MapView and undo. It\nfills a flex or grid parent; give that parent a height of 32rem or more, so the map keeps its size when the buttons\nwrap on a phone. Use it for delivery zones and service areas; to only show areas, use MapView with MapArea.",
+      "whenToUse": [
+        "Drawing a delivery zone, a service area or a region",
+        "Changing the border of an area next to its neighbours"
+      ],
+      "whenNotToUse": [
+        "Showing areas without changing them: use MapView with MapArea",
+        "Choosing one exact point: use MapPinPicker"
+      ],
+      "keyboard": [
+        "Tab: moves through the map, the corners and the middle handles in the order of the outline",
+        "Arrow keys: move the focused corner by 10 pixels; with Shift by 50",
+        "Enter / Space on a corner: select it; on a middle handle: add a corner there",
+        "Delete / Backspace: remove the focused corner",
+        "Escape: clear the selection",
+        "“Start with a square” draws the first four corners without a pointer"
+      ],
+      "tokens": [
+        "chart-cat-1",
+        "background-raised",
+        "background-control",
+        "destructive",
+        "ring",
+        "size-step-12"
+      ],
+      "related": [
+        "MapArea",
+        "MapPinPicker",
+        "MapView"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Delivery zone North"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/map/map-area-editor.examples.tsx",
+      "examples": [
+        {
+          "name": "New area",
+          "description": "An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-128) min-w-0\">\n    <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "Next to other areas",
+          "description": "`others` shows the neighbouring zones for reference. Presses go through them to the map.",
+          "code": "<MapAreaEditor\n  label=\"Delivery zone North\"\n  value={points}\n  onChange={setPoints}\n  tone={1}\n  others={[{ id: \"south\", label: \"South\", points: south, tone: 2 }]}\n/>"
+        },
+        {
+          "name": "Check before saving",
+          "description": "`onChange` also passes on an outline that is not finished or crosses itself. `areaProblem` says what is wrong; the server should check it too.",
+          "code": "<MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} />\n<Button disabled={areaProblem(points) !== null} onPress={save}>Save zone</Button>"
+        },
+        {
+          "name": "Disabled",
+          "description": "Shows the area; nobody can change it.",
+          "code": "<MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} isDisabled />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being drawn, for screen readers, e.g. \"Delivery zone North\".",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(points: LatLng[]) => void",
+          "required": true,
+          "description": "Called once for every finished change, with corners rounded to 6 decimals (about 10 cm). An unfinished or crossing\noutline is passed on too: check it with `areaProblem` before you save.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "readonly LatLng[]",
+          "required": true,
+          "description": "The corners in order, or an empty array to start a new area. The shape closes itself.",
+          "source": "kit"
+        },
+        {
+          "name": "gestures",
+          "type": "\"cooperative\" | \"greedy\"",
+          "required": false,
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the area without letting anyone change it.",
+          "source": "kit"
+        },
+        {
+          "name": "others",
+          "type": "readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]",
+          "required": false,
+          "default": "[]",
+          "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
+          "source": "kit"
+        },
+        {
+          "name": "start",
+          "type": "LatLng",
+          "required": false,
+          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapAreaTone",
+          "required": false,
+          "default": "1",
+          "description": "Colour of the area, from 1 to 8.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "map-marker",
       "component": "MapMarker",
       "importPath": "@revido/kit/map",

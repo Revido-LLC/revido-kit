@@ -911,6 +911,14 @@ Runtime export gaps: none.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## MapArea
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapAreaEditor
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## MapMarker
 
 - `icon` — Function/render prop requires application code; it is not a literal or binding.

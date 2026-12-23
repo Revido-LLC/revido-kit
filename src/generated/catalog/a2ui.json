@@ -15378,6 +15378,206 @@
       },
       "description": "Work-item list (GridList) with 36px rows and trailing property slots."
     },
+    "MapArea": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The corners in order. The shape closes itself, so the first corner does not have to be repeated."
+        },
+        "label": {
+          "type": "string",
+          "description": "Name of the area, drawn inside it and announced to screen readers."
+        },
+        "tone": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
+          "default": 1
+        },
+        "isSelected": {
+          "type": "boolean",
+          "description": "Draws a heavier outline and fill, and brings the name to the front.",
+          "default": false
+        },
+        "showLabel": {
+          "type": "boolean",
+          "description": "Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus.",
+          "default": true
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "points",
+        "label"
+      ],
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do."
+    },
+    "MapAreaEditor": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/shared1"
+          },
+          "description": "The corners in order, or an empty array to start a new area. The shape closes itself."
+        },
+        "label": {
+          "type": "string",
+          "description": "What is being drawn, for screen readers, e.g. \"Delivery zone North\"."
+        },
+        "tone": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "description": "Colour of the area, from 1 to 8.",
+          "default": 1
+        },
+        "others": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique among the others."
+              },
+              "label": {
+                "type": "string",
+                "description": "Name drawn inside the area."
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                },
+                "description": "The corners in order."
+              },
+              "tone": {
+                "type": "number",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "description": "Colour from 1 to 8."
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "points"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
+          "default": []
+        },
+        "start": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "$ref": "#/definitions/shared2"
+            },
+            "lng": {
+              "$ref": "#/definitions/shared3"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false,
+          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Shows the area without letting anyone change it.",
+          "default": false
+        },
+        "gestures": {
+          "type": "string",
+          "enum": [
+            "cooperative",
+            "greedy"
+          ],
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "label"
+      ],
+      "definitions": {
+        "shared2": {
+          "type": "number",
+          "description": "Degrees north of the equator, from -90 to 90."
+        },
+        "shared3": {
+          "type": "number",
+          "description": "Degrees east of Greenwich, from -180 to 180."
+        },
+        "shared1": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "$ref": "#/definitions/shared2"
+            },
+            "lng": {
+              "$ref": "#/definitions/shared3"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard."
+    },
     "MapMarker": {
       "type": "object",
       "properties": {

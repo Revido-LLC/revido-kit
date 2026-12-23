@@ -414,7 +414,7 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 
 ## Maps
 
-`@revido/kit/map` shows Google Maps with Kit markers, routes and a list-and-map layout.
+`@revido/kit/map` shows Google Maps with Kit markers, routes, a picker for one exact point and a list-and-map layout.
 It is a separate entry: apps that do not import it ship none of it, and no Google or map
 package is needed. Google's own code loads with the first page that has a map on it, also when that
 map is still hidden behind a switch or a tab.
@@ -424,7 +424,7 @@ map is still hidden behind a switch or a tab.
    - restrict it to the **Maps JavaScript API** only;
    - restrict it to your own website addresses, including the ones you test on;
    - set a daily limit on map loads, so a mistake or misuse cannot run up a large bill.
-3. Create a **map ID** (type JavaScript, vector). Markers need one. Its map style may follow light and dark mode.
+3. Create a **map ID** (type JavaScript). Markers need one. The Kit always draws image tiles, so raster and vector both work. Its map style may follow light and dark mode.
 4. Put one `MapProvider` around the part of the app that shows maps:
 
 ```tsx
@@ -439,6 +439,9 @@ import { MapMarker, MapProvider, MapView } from "@revido/kit/map";
 </MapProvider>
 ```
 
+Give the parent of a map a height of at least 16rem. In a lower one the bottom of the map is cut off, and Google's terms
+ask that its logo there stays visible.
+
 Read the key and the map ID from your app's settings, not from the source code. Without a key
 the map says that it is not set up yet and requests nothing, so the page still works. Google
 charges for each map it creates: the Kit creates one only when it becomes visible, and uses
@@ -446,8 +449,17 @@ closed maps again. If your app has a Content-Security-Policy, follow
 [Google's guide](https://developers.google.com/maps/documentation/javascript/content-security-policy)
 for what to allow.
 
-`MapSplit` puts a list next to a map, and shows one at a time on small screens. `useMapStatus`
-tells you when a map cannot be shown, so you can offer something else.
+| Part | Use for |
+|---|---|
+| `MapProvider` | The key and map ID for every map below it |
+| `MapView` | The map itself, with zoom buttons, live traffic and `fitTo` to bring points into view |
+| `MapMarker` | A pin, with an optional number or icon; a button when it has `onPress` |
+| `MapRoute` | A line through points, or along an encoded polyline from a routing service |
+| `MapPinPicker` | Choosing one exact point by tap, arrow keys, device location or map center |
+| `MapSplit` | A list next to a map, or one at a time behind a switch on small screens |
+| `useMapStatus` | Knowing when a map cannot be shown, so you can offer something else |
+
+All of them are beta: their API may still change.
 
 ## Phone numbers
 

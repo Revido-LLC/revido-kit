@@ -7,6 +7,7 @@ import { installFakeGoogleMaps } from "./__fixtures__/fake-google-maps";
 import { resetGoogleMapsLoader } from "./google-loader";
 import { MapPinPicker } from "./map-pin-picker";
 import { MapProvider, useMapStatus } from "./map-provider";
+import { MapSplit } from "./map-split";
 import { MapView } from "./map-view";
 
 const scripts = () => [...document.querySelectorAll<HTMLScriptElement>('script[src*="maps.googleapis.com"]')];
@@ -98,6 +99,34 @@ describe("MapProvider", () => {
     expect(status()).toBe("failed");
   });
 
+  it("also gives up when the script arrived but the map code behind it never does", async () => {
+    vi.useFakeTimers();
+    render(tree());
+    undo.push(installFakeGoogleMaps());
+    const maps = window.google.maps, importLibrary = maps.importLibrary;
+    maps.importLibrary = (() => new Promise(() => {})) as unknown as typeof importLibrary;
+    await act(async () => (window as Host).__revidoKitMapsReady!());
+    expect(status()).toBe("loading");
+    await act(() => vi.advanceTimersByTimeAsync(20_000));
+    expect(status()).toBe("failed");
+    maps.importLibrary = importLibrary;
+    await act(async () => { fireEvent.click(screen.getByRole("button")); });
+    expect(status()).toBe("ready");
+  });
+
+  it("warns about a second key only when the first one is really in use", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = render(tree("first-key"));
+    await fail();
+    rerender(tree("second-key"));
+    expect(new URL(scripts()[0]!.src).searchParams.get("key")).toBe("second-key");
+    expect(warn).not.toHaveBeenCalled();
+    await arrive();
+    rerender(tree("third-key"));
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(scripts()).toHaveLength(1);
+  });
+
   it("waits while offline and loads by itself when the connection returns", async () => {
     await setOnline(false);
     render(tree());
@@ -150,6 +179,40 @@ describe("MapProvider", () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it("takes over the server's page without a mismatch", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const app = (
+      <KitProvider locale="en-US" motion={false}>
+        <MapProvider apiKey="test-key" mapId="test">
+          <MapView label="Stops" defaultCenter={{ lat: 0, lng: 0 }} />
+          <MapPinPicker label="Entrance" value={null} defaultCenter={{ lat: 0, lng: 0 }} onChange={() => {}} />
+          <MapSplit list="List" map={<MapView label="Route" defaultCenter={{ lat: 0, lng: 0 }} />} listLabel="Stops" mapLabel="Map" />
+        </MapProvider>
+      </KitProvider>
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(app);
+    document.body.append(container);
+    // Also when the visitor turns out to have no connection, which the server cannot know.
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const { unmount } = render(app, { container, hydrate: true });
+    await act(async () => {});
+    expect(container.querySelectorAll('[data-status="offline"]')).toHaveLength(3);
+    expect(error).not.toHaveBeenCalled();
+    unmount();
+    container.remove();
+  });
+
+  it("keeps the focus at the map when Retry goes away", async () => {
+    render(<KitProvider locale="en-US" motion={false}><MapProvider apiKey="test-key" mapId="test"><MapView label="Stops" defaultCenter={{ lat: 0, lng: 0 }} /></MapProvider></KitProvider>);
+    await fail();
+    const retry = screen.getByRole("button", { name: "Retry" });
+    act(() => retry.focus());
+    fireEvent.click(retry);
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+    expect(screen.getByRole("region", { name: "Stops" })).toHaveFocus();
   });
 
   it("needs a provider", () => {

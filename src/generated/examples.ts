@@ -74,6 +74,7 @@ import * as launcherButtonExamples from "../components/launcher-button/launcher-
 import * as linkExamples from "../components/link/link.examples";
 import * as listRowButtonExamples from "../components/list-view/list-row-button.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
+import * as mapPinPickerExamples from "../map/map-pin-picker.examples";
 import * as mapSplitExamples from "../map/map-split.examples";
 import * as mapViewExamples from "../map/map-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
@@ -304,6 +305,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "list-view": listViewExamples,
   "list-row": subcomponentExamples(listViewExamples.meta, listViewExamples.examples, "ListRow"),
   "list-row-group": subcomponentExamples(listViewExamples.meta, listViewExamples.examples, "ListRowGroup"),
+  "map-pin-picker": mapPinPickerExamples,
   "map-split": mapSplitExamples,
   "map-view": mapViewExamples,
   "map-provider": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapProvider"),

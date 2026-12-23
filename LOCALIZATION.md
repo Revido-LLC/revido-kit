@@ -179,6 +179,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editor/types | `Basic blocks`; `Lists`; `Other` |
 | editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
 | map/google-loader | `failed` |
+| map/map-pin-picker | `Couldn't find your location. Tap the map instead.`; `Tap the map or use the arrow keys to move the point.`; `Tap the map to set the point.`; `Use my location`; `Use the center of the map` |
 | map/map-provider | `failed` |
 | map/map-split | `List or map` |
 | map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out`; `failed` |

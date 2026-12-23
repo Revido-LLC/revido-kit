@@ -142,6 +142,7 @@
 - **ListRowGroup — composable:** No declared agent action or target adapter.
 - **ListView — composable:** No declared agent action or target adapter.
 - **MapMarker — documented:** No valid candidate tree: Prop apiKey is not a literal or binding.; Element div is outside the Kit catalog.
+- **MapPinPicker — documented:** No valid candidate tree: Prop apiKey is not a literal or binding.; Prop defaultCenter is not a literal or binding.; Prop value is not a literal or binding.
 - **MapProvider — documented:** No valid candidate tree: Prop apiKey is not a literal or binding.; Element div is outside the Kit catalog.
 - **MapRoute — documented:** No valid candidate tree: Prop apiKey is not a literal or binding.; Element div is outside the Kit catalog.
 - **MapSplit — documented:** No valid candidate tree: Example requires local variables, functions or state.

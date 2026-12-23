@@ -140,6 +140,7 @@ export const previewMap = {
   "list-row-group": () => import('@revido/kit/examples/list-row-group'),
   "list-view": () => import('@revido/kit/examples/list-view'),
   "map-marker": () => import('@revido/kit/examples/map-marker'),
+  "map-pin-picker": () => import('@revido/kit/examples/map-pin-picker'),
   "map-provider": () => import('@revido/kit/examples/map-provider'),
   "map-route": () => import('@revido/kit/examples/map-route'),
   "map-split": () => import('@revido/kit/examples/map-split'),

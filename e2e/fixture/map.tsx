@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { FakeMap, installFakeGoogleMaps } from "../../src/map/__fixtures__/fake-google-maps";
-import { MapMarker, MapPinPicker, MapProvider, MapRoute, MapView, type LatLng } from "../../src/map";
+import { MapMarker, MapPinPicker, MapProvider, MapRoute, MapSplit, MapView, type LatLng } from "../../src/map";
 import { KitProvider } from "../../src/providers/kit-provider";
 import "./style.css";
 
@@ -12,12 +12,13 @@ const STOPS = [
 ];
 const DEPOT = { lat: 52.3651, lng: 4.8756 };
 
-/** `?state=` ready (default), loading (the spec answers for Google) or missing-key; `?theme=dark`; `?dir=rtl`; `?placed`; `?disabled`. */
+/** `?state=` ready (default), loading (the spec answers for Google) or missing-key; `?theme=dark`; `?dir=rtl`; `?placed`; `?disabled`; `?large` (200% text); `?page=split`. */
 const params = new URLSearchParams(location.search);
 const state = params.get("state") ?? "ready";
 if (state === "ready") installFakeGoogleMaps();
 if (params.get("theme") === "dark") document.documentElement.classList.add("dark");
 document.documentElement.dir = params.get("dir") ?? "ltr";
+if (params.has("large")) document.documentElement.style.fontSize = "200%";
 Object.assign(window, { fakeMaps: () => FakeMap.created });
 
 function Page() {
@@ -43,8 +44,26 @@ function Page() {
   );
 }
 
+/** One button hides the map and changes its places at once, as choosing another day in the list side does. */
+function SplitPage() {
+  const [view, setView] = useState<"list" | "map">("list");
+  const [stops, setStops] = useState(STOPS);
+  return (
+    <main className="flex min-h-dvh flex-col gap-4 bg-background p-4 text-foreground">
+      <button type="button" onClick={() => { setView("list"); setStops(STOPS.map((stop) => ({ ...stop, lat: stop.lat - 1 }))); }}>Other day</button>
+      <div className="flex h-(--size-step-160)">
+        <MapSplit
+          listLabel="Stops" mapLabel="Map" view={view} onViewChange={setView}
+          list={<><button type="button" onClick={() => setView("map")}>Show on map</button><ul>{stops.map(({ name }) => <li key={name}>{name}</li>)}</ul></>}
+          map={<MapView label="Route" fitTo={stops} defaultCenter={DEPOT}>{stops.map((stop) => <MapMarker key={stop.name} position={stop} label={stop.name} />)}</MapView>}
+        />
+      </div>
+    </main>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <KitProvider locale={params.get("dir") === "rtl" ? "ar" : "en-US"}>
-    <MapProvider apiKey={state === "missing-key" ? undefined : "test"} mapId="test"><Page /></MapProvider>
+    <MapProvider apiKey={state === "missing-key" ? undefined : "test"} mapId="test">{params.get("page") === "split" ? <SplitPage /> : <Page />}</MapProvider>
   </KitProvider>,
 );

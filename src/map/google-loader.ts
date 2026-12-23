@@ -48,18 +48,25 @@ function addScript(apiKey: string, language: string): Promise<void> {
   });
 }
 
+/** Fails when `work` takes too long. The libraries behind the script are requests of their own and can hang too. */
+function inTime(work: Promise<unknown>): Promise<unknown> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("Google Maps did not answer in time")), TIMEOUT); });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
 async function load(apiKey: string, language: string): Promise<void> {
   // An app may already load Google Maps itself, and a slow first try may have arrived after it was given up on.
   if (!window.google?.maps?.importLibrary) await addScript(apiKey, language);
-  await Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker")]);
+  await inTime(Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker")]));
 }
 
 /** Starts loading Google Maps, or tries again after a failure. Does nothing while it loads or once it has loaded. */
 export function loadGoogleMaps(apiKey: string, language: string): void {
-  if (loadedKey !== undefined && loadedKey !== apiKey) {
-    console.warn("[kit] Google Maps can load only one API key per page; the first one stays in use.");
+  if (state !== "idle" && state !== "failed") {
+    if (loadedKey !== apiKey) console.warn("[kit] Google Maps can load only one API key per page; the first one stays in use.");
+    return;
   }
-  if (state !== "idle" && state !== "failed") return;
   loadedKey = apiKey;
   setState("loading");
   const host = window as MapsWindow;

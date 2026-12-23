@@ -16453,6 +16453,79 @@
         "onPress"
       ]
     },
+    "MapPinPicker": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "What is being placed, for screen readers, e.g. \"Entrance of the building\"."
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "description": "Degrees north of the equator, from -90 to 90."
+                  },
+                  "lng": {
+                    "type": "number",
+                    "description": "Degrees east of Greenwich, from -180 to 180."
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lng"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The chosen point, or null while there is none."
+          },
+          "defaultCenter": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false,
+            "description": "Where the map starts while there is no point."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Shows the point without letting anyone move it.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value",
+          "defaultCenter"
+        ]
+      },
+      "slots": [],
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "events": [
+        "onChange",
+        "onLocate"
+      ]
+    },
     "MapProvider": {
       "props": {
         "type": "object",
@@ -16609,7 +16682,7 @@
               ],
               "additionalProperties": false
             },
-            "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
+            "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, or its size does before anyone moved it, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
           },
           "defaultCenter": {
             "type": "object",
@@ -16655,7 +16728,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,

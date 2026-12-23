@@ -36,7 +36,7 @@ describe("discoverExampleFiles", () => {
   const found = (includeOptional?: boolean) => discoverExampleFiles(includeOptional).map((file) => relative(resolve(__dirname, ".."), file).replace(/\\/g, "/"));
 
   it("finds every examples file of the optional map entry", () => {
-    expect(found(true)).toEqual(expect.arrayContaining(["src/editor/editor.examples.tsx", "src/map/map-view.examples.tsx", "src/map/map-split.examples.tsx"]));
+    expect(found(true)).toEqual(expect.arrayContaining(["src/editor/editor.examples.tsx", "src/map/map-view.examples.tsx", "src/map/map-pin-picker.examples.tsx", "src/map/map-split.examples.tsx"]));
   });
 
   it("leaves optional entries out of the core examples", () => {
@@ -185,13 +185,20 @@ describe("individual example entries", () => {
 describe("optional map entry", () => {
   it("documents every part with its own import path", () => {
     const registry = JSON.parse(files["registry.json"]!) as { components: { component: string; importPath?: string; status: string; props: { name: string; description?: string }[] }[] };
-    for (const name of ["MapView", "MapProvider", "MapMarker", "MapRoute", "MapSplit"]) {
+    for (const name of ["MapView", "MapProvider", "MapMarker", "MapRoute", "MapPinPicker", "MapSplit"]) {
       const entry = registry.components.find((component) => component.component === name);
       expect(entry, name).toMatchObject({ importPath: "@revido/kit/map", status: "beta" });
       expect(entry!.props.length, name).toBeGreaterThan(0);
     }
     expect(files["docs/map-view.md"]).toContain('from "@revido/kit/map"');
+    expect(files["docs/map-pin-picker.md"]).toContain('from "@revido/kit/map"');
     expect(files["docs/map-split.md"]).toContain('from "@revido/kit/map"');
+  });
+
+  it("keeps the default of every optional prop that has one", () => {
+    const registry = JSON.parse(files["registry.json"]!) as { components: { component: string; props: { name: string; default?: string }[] }[] };
+    const defaults = registry.components.find(({ component }) => component === "MapMarker")!.props.flatMap((prop) => prop.default === undefined ? [] : [[prop.name, prop.default]]);
+    expect(Object.fromEntries(defaults)).toEqual({ tone: '"primary"', isSelected: "false" });
   });
 });
 

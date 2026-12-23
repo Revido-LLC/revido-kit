@@ -69,6 +69,7 @@ fill that grows across the button while you hold.
 - [FileDropZone](https://kit.revido.co/components/file-drop-zone.md) [beta]: Accessible file drop and chooser with shared type and size validation.
 - [Input](https://kit.revido.co/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
 - [Label](https://kit.revido.co/components/label.md): Field label: 12px medium text, wired automatically inside React Aria fields.
+- [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md) [beta]: A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapPinPicker } from "@revido/kit/map";`
 - [ModelPicker](https://kit.revido.co/components/model-picker.md) [beta]: A compact model choice with vendor groups, search and keyboard selection.
 - [MultiComboBox](https://kit.revido.co/components/multi-combo-box.md) [beta]: Searchable multiple selection with removable chips, async loading and record creation.
 - [NumberField](https://kit.revido.co/components/number-field.md): Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.

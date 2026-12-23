@@ -38,13 +38,13 @@ export interface MapMarkerProps {
   onPress?: () => void;
 }
 
-/** What MapPinPicker needs beyond the public props. */
+/** What MapPinPicker needs beyond the public props. Without `isSelected`, a button is not announced as a toggle. */
 export interface MarkerPinProps extends MapMarkerProps {
   onKeyDown?: (event: KeyboardEvent) => void;
 }
 
 /** MapMarker with keyboard events, for the Kit's own map parts. */
-export function MarkerPin({ position, label, number, icon: Icon, tone = "primary", isSelected = false, onPress, onKeyDown }: MarkerPinProps) {
+export function MarkerPin({ position, label, number, icon: Icon, tone = "primary", isSelected, onPress, onKeyDown }: MarkerPinProps) {
   const map = useGoogleMap();
   const [host] = useState(() => document.createElement("div"));
   const [marker, setMarker] = useState<google.maps.marker.AdvancedMarkerElement | null>(null);
@@ -80,13 +80,14 @@ export function MarkerPin({ position, label, number, icon: Icon, tone = "primary
   useEffect(() => {
     if (!marker) return;
     marker.title = name;
-    if (isButton) marker.setAttribute("aria-pressed", String(isSelected));
+    if (isButton && isSelected !== undefined) marker.setAttribute("aria-pressed", String(isSelected));
   }, [marker, name, isButton, isSelected]);
 
   return createPortal(
     <div data-tone={tone} className="flex min-h-(--size-step-12) min-w-(--size-step-12) flex-col items-center justify-end gap-1 font-sans">
       {isSelected ? <span aria-hidden className="max-w-(--size-step-56) truncate rounded-control border border-border bg-popover px-2 py-1 text-xs font-medium text-foreground shadow-popover">{label}</span> : null}
-      <span aria-hidden data-slot="map-marker-pin" className="grid justify-items-center rounded-control [[data-slot=map-marker]:focus-visible_&]:ring-2 [[data-slot=map-marker]:focus-visible_&]:ring-ring">
+      {/* Forced colours would put a black number on a dark pin and drop the focus ring; the pin's own pair stays readable. */}
+      <span aria-hidden data-slot="map-marker-pin" className="grid forced-color-adjust-none justify-items-center rounded-control [[data-slot=map-marker]:focus-visible_&]:ring-2 [[data-slot=map-marker]:focus-visible_&]:ring-ring">
         <svg viewBox="0 0 36 44" className={cn("col-start-1 row-start-1 drop-shadow-sm", isSelected ? "h-(--size-step-14) w-(--size-step-12)" : "h-(--size-step-11) w-(--size-step-9)", TONES[tone].pin)}>
           <path d="M18 43C18 43 34 29.5 34 17.5A16 16 0 1 0 2 17.5C2 29.5 18 43 18 43Z" fill="currentColor" className="stroke-background-raised" strokeWidth={2} />
         </svg>
@@ -103,6 +104,6 @@ export function MarkerPin({ position, label, number, icon: Icon, tone = "primary
  * A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers
  * Enter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.
  */
-export function MapMarker(props: MapMarkerProps) {
-  return <MarkerPin {...props} />;
+export function MapMarker({ tone = "primary", isSelected = false, ...props }: MapMarkerProps) {
+  return <MarkerPin {...props} tone={tone} isSelected={isSelected} />;
 }

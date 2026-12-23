@@ -64,6 +64,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'file-drop-zone': 'collect-input',
   input: 'collect-input',
   label: 'collect-input',
+  'map-pin-picker': 'collect-input',
   'multi-combo-box': 'collect-input',
   'number-field': 'collect-input',
   'one-time-code-field': 'collect-input',

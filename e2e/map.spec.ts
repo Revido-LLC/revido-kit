@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * The map and the pin picker in a real browser, with a stand-in where Google's code would be (no request ever leaves
+ * The map, the pin picker and the list-and-map layout in a real browser, with a stand-in where Google's code would be (no request ever leaves
  * the page). It proves layout, targets, keyboard use and accessibility; roads and touch gestures need Google itself.
  */
 const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
@@ -116,14 +116,126 @@ test("the number is painted on top of the pin", async ({ page }) => {
   expect(top).toBe("2");
 });
 
-// A fault of the core: a chosen pin with its name is about 86 px high, and the room around fitted points is 64 px.
-// Turn this into a normal test once FIT_PADDING in map-view.tsx is larger.
-test("the name of a chosen marker stays inside the fitted map", async ({ page }) => {
+// A chosen pin with its name is about 86 px high, and grows with the reader's text size.
+for (const [size, scale] of [["normal", 1], ["200%", 2]] as const) test(`the name of a chosen marker stays inside the fitted map at ${size} text`, async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page);
+  await open(page, "ready", scale === 1 ? "" : "&large");
   const map = (await page.locator('[data-test="map"]').boundingBox())!;
   const name = (await page.getByRole("button", { name: "1. Bakery" }).getByText("Bakery", { exact: true }).boundingBox())!;
   expect(name.y).toBeGreaterThanOrEqual(map.y);
+});
+
+test("200% text on a small phone still zooms in as far as normal text does", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const zoom = () => page.evaluate(() => (window as unknown as { fakeMaps: () => FakeMap[] }).fakeMaps()[0]!.zoom);
+  await open(page);
+  const normal = await zoom();
+  await open(page, "ready", "&large");
+  expect(await zoom()).toBe(normal);
+});
+
+test("the retry button is a 48 px target", async ({ page }) => {
+  await open(page, "failed");
+  const sizes = await page.getByRole("button", { name: "Retry" }).evaluateAll((all) => all.map((button) => button.getBoundingClientRect().height));
+  expect(sizes).toHaveLength(2);
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(48);
+});
+
+test("200% text on a small phone: nothing scrolls sideways or leaves the picker", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const state of STATES) {
+    await open(page, state, "&placed&large");
+    expect(await sideways(page), state).toBe(0);
+    const actions = (await picker(page).locator('[data-slot="map-pin-picker-actions"]').boundingBox())!, frame = (await picker(page).boundingBox())!;
+    expect(actions.y + actions.height, state).toBeLessThanOrEqual(frame.y + frame.height + 0.5);
+    const wide = await picker(page).getByRole("button").evaluateAll((all) => all.filter((button) => button.scrollWidth > button.clientWidth + 1).map((button) => button.textContent));
+    expect(wide, state).toEqual([]);
+  }
+});
+
+test("forced colours keep the number readable on the pin and the focus visible", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await open(page);
+  const marker = page.getByRole("button", { name: "2. Flower" });
+  const look = await marker.locator('[data-slot="map-marker-pin"]').evaluate((element) => ({ pin: getComputedStyle(element.querySelector("svg")!).color, number: getComputedStyle(element.querySelector("svg + span")!).color }));
+  const colours = await page.evaluate(({ pin, number }) => [pin, number].map((colour) => {
+    const context = document.createElement("canvas").getContext("2d")!;
+    context.fillStyle = colour;
+    context.fillRect(0, 0, 1, 1);
+    const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((part) => (part / 255) ** 2.2);
+    return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue! + 0.05;
+  }), look);
+  expect(Math.max(...colours) / Math.min(...colours)).toBeGreaterThanOrEqual(4.5);
+  await page.keyboard.press("Tab");
+  await marker.focus();
+  expect(await marker.locator('[data-slot="map-marker-pin"]').evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none");
+});
+
+test.describe("list and map", () => {
+  const side = (page: Page, name: "list" | "map") => page.locator(`[data-slot="map-split-${name}"]`);
+  const splitMaps = (page: Page) => page.evaluate(() => (window as unknown as { fakeMaps: () => FakeMap[] }).fakeMaps().map(({ center, zoom }) => ({ center, zoom })));
+  const openSplit = (page: Page, query = "") => page.goto(`/map.html?state=ready&page=split${query}`);
+
+  for (const [width, height] of SIZES) test(`${width} by ${height}: fits, with 48 px choices`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openSplit(page);
+    await expect(side(page, "list")).toBeVisible();
+    expect(await sideways(page)).toBe(0);
+    if (width >= 1024) {
+      await expect(side(page, "map")).toBeVisible();
+      await expect(page.getByRole("radio")).toHaveCount(0);
+      return;
+    }
+    for (const choice of await page.getByRole("radio").all()) expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    expect(await splitMaps(page)).toEqual([]);
+    await page.getByRole("radio", { name: "Map" }).click();
+    await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
+    await expect(side(page, "list")).toBeHidden();
+    expect(await sideways(page)).toBe(0);
+  });
+
+  test("the map shows the places that changed while it was hidden", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openSplit(page);
+    await page.getByRole("radio", { name: "Map" }).click();
+    await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
+    const before = (await splitMaps(page))[0]!;
+    // One press hides the map and changes its places in the same moment.
+    await page.getByRole("button", { name: "Other day" }).click();
+    await expect(side(page, "map")).toBeHidden();
+    await page.getByRole("radio", { name: "Map" }).click();
+    await expect.poll(async () => (await splitMaps(page))[0]!.center.lat).toBeCloseTo(before.center.lat - 1, 1);
+    const after = await splitMaps(page);
+    expect(after).toHaveLength(1);
+    expect(after[0]!.zoom).toBe(before.zoom);
+  });
+
+  test("a row that opens the map hands the focus to the switch, and to nothing where both sides show", async ({ page }) => {
+    for (const [width, name] of [[390, "Map"], [1024, null]] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await openSplit(page);
+      const row = page.getByRole("button", { name: "Show on map" });
+      await row.focus();
+      await page.keyboard.press("Enter");
+      await expect(name ? page.getByRole("radio", { name }) : row).toBeFocused();
+    }
+  });
+
+  test("200% text at 320 px keeps both choices inside the page, also right-to-left", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    for (const query of ["&large", "&large&dir=rtl"]) {
+      await openSplit(page, query);
+      await expect(page.getByRole("radio")).toHaveCount(2);
+      expect(await sideways(page)).toBe(0);
+      for (const choice of await page.getByRole("radio").all()) {
+        const { x, width } = (await choice.boundingBox())!;
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(x + width).toBeLessThanOrEqual(320);
+        const cut = await choice.evaluate((element) => [...element.querySelectorAll("*")].filter((part) => !part.closest("svg") && part.scrollWidth > part.clientWidth + 1 && getComputedStyle(part).display !== "inline").map((part) => part.textContent));
+        expect(cut, query).toEqual([]);
+      }
+    }
+  });
 });
 
 test.describe("keyboard", () => {

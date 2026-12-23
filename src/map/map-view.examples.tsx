@@ -91,6 +91,7 @@ export const { meta, examples } = defineExamples(
     ],
     whenNotToUse: [
       "A list of the same places next to the map — use MapSplit.",
+      "Choosing a point on the map — use MapPinPicker.",
       "An address as text only — use AddressFields or a link to the maps app.",
       "Turn-by-turn navigation — open the maps app on the device.",
     ],
@@ -100,7 +101,7 @@ export const { meta, examples } = defineExamples(
       "Enter / Space — press the focused marker or button",
     ],
     tokens: ["background-sunken", "background-raised", "background-control", "primary", "foreground-tertiary", "radius-control", "size-step-12"],
-    related: ["MapSplit", "EmptyState", "AddressFields"],
+    related: ["MapSplit", "MapPinPicker", "EmptyState", "AddressFields"],
     subcomponents: ["MapProvider", "MapMarker", "MapRoute"],
     subcomponentPreviews: { MapProvider: "Without a key", MapMarker: "One address", MapRoute: "Delivery day" },
   },

@@ -7,8 +7,9 @@
 - Import: `import { MapView, MapProvider, MapMarker, MapRoute } from "@revido/kit/map";`
 - Live docs: https://kit.revido.co/components/map-view
 
-A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the Kit's light or dark mode and language,
-and shows its own loading, offline, failed and not-set-up states in the same space, so the page never moves.
+A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the
+Kit's light or dark mode and language, and shows its own loading, offline, failed and not-set-up states in the same
+space, so the page never moves.
 
 The map is created the first time it is actually visible, and closed maps are reused, because Google charges for
 every map created. Google's logo and terms stay visible, as its terms require.
@@ -21,6 +22,7 @@ every map created. Google's logo and terms stay visible, as its terms require.
 ## When not to use
 
 - A list of the same places next to the map — use MapSplit.
+- Choosing a point on the map — use MapPinPicker.
 - An address as text only — use AddressFields or a link to the maps app.
 - Turn-by-turn navigation — open the maps app on the device.
 
@@ -37,9 +39,9 @@ every map created. Google's logo and terms stay visible, as its terms require.
 | `defaultCenter` (required) | `LatLng` |  | Where the map starts when there is nothing to fit. |
 | `label` (required) | `string` |  | What the map shows, for screen readers, e.g. "Today's deliveries". |
 | `children` | `ReactNode` |  | MapMarker and MapRoute elements. They appear once the map does. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultZoom` | `number` | `12` | Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building). |
-| `fitTo` | `readonly LatLng[]` |  | Points to bring into view: one shows its street, several show them all. The map moves again only when the points change, so it never jumps while someone looks around. A "Fit to view" button brings them back. |
+| `fitTo` | `readonly LatLng[]` |  | Points to bring into view: one shows its street, several show them all. The map moves again only when the points change, or its size does before anyone moved it, so it never jumps while someone looks around. A "Fit to view" button brings them back. |
 | `gestures` | `"cooperative" \| "greedy"` | `"cooperative"` | `cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only where the map fills the screen and there is no page to scroll. |
 | `onPress` | `((at: LatLng) => void)` |  | Called with the place someone pressed on the map itself, not on a marker. |
 | `showTraffic` | `boolean` | `false` | Draw live traffic on the roads. |
@@ -115,6 +117,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [MapSplit](https://kit.revido.co/components/map-split.md)
+- [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md)
 - [EmptyState](https://kit.revido.co/components/empty-state.md)
 - [AddressFields](https://kit.revido.co/components/address-fields.md)
 
@@ -156,7 +159,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
+      "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, or its size does before anyone moved it, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
     },
     "defaultCenter": {
       "type": "object",
@@ -202,7 +205,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

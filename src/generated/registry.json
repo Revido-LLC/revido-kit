@@ -18795,7 +18795,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "A pin on a MapView, optionally numbered.",
-      "docs": "A pin on a MapView, optionally numbered. With `onPress` it is a real button with a target of at least 48 px, in the\ntab order, that answers Enter and Space.",
+      "docs": "A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers\nEnter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.",
       "whenToUse": [
         "Use MapMarker when composing MapView.",
         "Show where records are: the stops of a day, a customer's address, a service area.",
@@ -18804,6 +18804,7 @@
       "whenNotToUse": [
         "Use MapView for the complete pattern rather than MapMarker alone.",
         "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
         "An address as text only — use AddressFields or a link to the maps app.",
         "Turn-by-turn navigation — open the maps app on the device."
       ],
@@ -18823,6 +18824,7 @@
       ],
       "related": [
         "MapSplit",
+        "MapPinPicker",
         "EmptyState",
         "AddressFields"
       ],
@@ -18893,6 +18895,119 @@
       ]
     },
     {
+      "slug": "map-pin-picker",
+      "component": "MapPinPicker",
+      "importPath": "@revido/kit/map",
+      "category": "forms",
+      "status": "beta",
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "docs": "Lets someone choose one exact point on a map: with a tap, with the arrow keys, from the device's location or from the\ncenter of the map. It fills a flex or grid parent; give that parent a height of 30rem or more, so the map keeps its\nsize when the buttons wrap on a phone. Use it where a street address is not exact enough, such as an entrance or a\nloading dock. To show a place without changing it, use MapView with a MapMarker.",
+      "whenToUse": [
+        "Set an exact point that a street address cannot give, such as an entrance or a loading dock.",
+        "Correct a point that was found from an address."
+      ],
+      "whenNotToUse": [
+        "A postal address — use AddressFields.",
+        "Places that nobody changes — use MapView with MapMarker."
+      ],
+      "keyboard": [
+        "Arrow keys — move the focused point by 10 pixels",
+        "Shift + arrow keys — move it by 50 pixels",
+        "Enter / Space — center the map on the focused point"
+      ],
+      "tokens": [
+        "background-sunken",
+        "primary",
+        "background-raised",
+        "ring"
+      ],
+      "related": [
+        "MapView",
+        "AddressFields"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Entrance of the building"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/map/map-pin-picker.examples.tsx",
+      "examples": [
+        {
+          "name": "Empty",
+          "description": "No point yet: the map starts at defaultCenter. The parent gives the height; 30rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-120) min-w-0\">\n    <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "Placed",
+          "description": "Opens at the point, close enough to read street names.",
+          "code": "<MapPinPicker label=\"Entrance of the building\" value={{ lat: 52.3731, lng: 4.8926 }} onChange={setPoint} defaultCenter={city} />"
+        },
+        {
+          "name": "Disabled",
+          "description": "Shows the point; nobody can move it.",
+          "code": "<MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={city} isDisabled />"
+        },
+        {
+          "name": "With device location",
+          "description": "onLocate adds the button. Reject when the position is unavailable or not allowed, and the picker says so.",
+          "code": "<MapPinPicker\n  label=\"Entrance of the building\"\n  value={point}\n  onChange={setPoint}\n  defaultCenter={city}\n  onLocate={() => new Promise((resolve, reject) => {\n    navigator.geolocation.getCurrentPosition(\n      ({ coords }) => resolve({ lat: coords.latitude, lng: coords.longitude }),\n      reject,\n      { enableHighAccuracy: true, timeout: 10_000 },\n    );\n  })}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "defaultCenter",
+          "type": "LatLng",
+          "required": true,
+          "description": "Where the map starts while there is no point.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being placed, for screen readers, e.g. \"Entrance of the building\".",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: LatLng) => void",
+          "required": true,
+          "description": "Called with every new point, rounded to 6 decimals (about 10 cm).",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "LatLng | null",
+          "required": true,
+          "description": "The chosen point, or null while there is none.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the point without letting anyone move it.",
+          "source": "kit"
+        },
+        {
+          "name": "onLocate",
+          "type": "(() => Promise<LatLng>)",
+          "required": false,
+          "description": "Adds a \"Use my location\" button. Resolve with the device's position; reject when it is unavailable.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "map-provider",
       "component": "MapProvider",
       "importPath": "@revido/kit/map",
@@ -18908,6 +19023,7 @@
       "whenNotToUse": [
         "Use MapView for the complete pattern rather than MapProvider alone.",
         "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
         "An address as text only — use AddressFields or a link to the maps app.",
         "Turn-by-turn navigation — open the maps app on the device."
       ],
@@ -18927,6 +19043,7 @@
       ],
       "related": [
         "MapSplit",
+        "MapPinPicker",
         "EmptyState",
         "AddressFields"
       ],
@@ -18982,6 +19099,7 @@
       "whenNotToUse": [
         "Use MapView for the complete pattern rather than MapRoute alone.",
         "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
         "An address as text only — use AddressFields or a link to the maps app.",
         "Turn-by-turn navigation — open the maps app on the device."
       ],
@@ -19001,6 +19119,7 @@
       ],
       "related": [
         "MapSplit",
+        "MapPinPicker",
         "EmptyState",
         "AddressFields"
       ],
@@ -19135,13 +19254,14 @@
       "category": "data-display",
       "status": "beta",
       "description": "A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
-      "docs": "A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the Kit's light or dark mode and language,\nand shows its own loading, offline, failed and not-set-up states in the same space, so the page never moves.\n\nThe map is created the first time it is actually visible, and closed maps are reused, because Google charges for\nevery map created. Google's logo and terms stay visible, as its terms require.",
+      "docs": "A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the\nKit's light or dark mode and language, and shows its own loading, offline, failed and not-set-up states in the same\nspace, so the page never moves.\n\nThe map is created the first time it is actually visible, and closed maps are reused, because Google charges for\nevery map created. Google's logo and terms stay visible, as its terms require.",
       "whenToUse": [
         "Show where records are: the stops of a day, a customer's address, a service area.",
         "Draw a planned route, with a number on every stop."
       ],
       "whenNotToUse": [
         "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
         "An address as text only — use AddressFields or a link to the maps app.",
         "Turn-by-turn navigation — open the maps app on the device."
       ],
@@ -19161,6 +19281,7 @@
       ],
       "related": [
         "MapSplit",
+        "MapPinPicker",
         "EmptyState",
         "AddressFields"
       ],
@@ -19216,7 +19337,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -19231,7 +19352,7 @@
           "name": "fitTo",
           "type": "readonly LatLng[]",
           "required": false,
-          "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, so it never jumps while someone looks around. A \"Fit to view\" button brings them back.",
+          "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, or its size does before anyone moved it, so it never jumps while someone looks around. A \"Fit to view\" button brings them back.",
           "source": "kit"
         },
         {

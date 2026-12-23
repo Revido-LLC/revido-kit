@@ -844,6 +844,12 @@
       "description": "A pin on a MapView, optionally numbered."
     },
     {
+      "name": "map-pin-picker",
+      "type": "registry:ui",
+      "title": "MapPinPicker",
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do."
+    },
+    {
       "name": "map-provider",
       "type": "registry:ui",
       "title": "MapProvider",

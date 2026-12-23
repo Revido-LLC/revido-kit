@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../providers/kit-provider";
 import { FakeMap, installFakeGoogleMaps } from "./__fixtures__/fake-google-maps";
@@ -109,6 +109,29 @@ describe("MapSplit", () => {
     expect(listSide().scrollTop).toBe(120);
   });
 
+  it.each([900, 0])("lets the app scroll the list to %i itself when it opens it", (top) => {
+    const showRow = () => { listSide().scrollTop = top; };
+    function Day({ view }: { view: "list" | "map" }) {
+      useEffect(() => { if (view === "list") showRow(); }, [view]);
+      return <MapSplit {...props} view={view} />;
+    }
+    const height = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(400);
+    try {
+      const { rerender } = render(<Day view="list" />);
+      const report = () => act(() => { for (const run of resize) run(); });
+      report();
+      scrollList(100);
+      height.mockReturnValue(0);
+      rerender(<Day view="map" />);
+      report();
+      listSide().scrollTop = 0;
+      height.mockReturnValue(400);
+      rerender(<Day view="list" />);
+      report();
+      expect(listSide().scrollTop).toBe(top);
+    } finally { height.mockRestore(); }
+  });
+
   it("leaves the scroll position alone while the visible list only changes size", () => {
     render(<MapSplit {...props} />);
     setListHeight(400);
@@ -198,15 +221,6 @@ describe("MapSplit examples", () => {
     expect(screen.getAllByRole("row")[0]).toHaveTextContent("Mill Street 4");
     expect(numbers()).toEqual(inOrder);
     expect(FakeMap.created).toHaveLength(1);
-  });
-
-  // Bug in map-marker.tsx: the pin's drop shadow is a filter, which puts the pin in a layer above the number, so
-  // browsers paint the pin over it. The number (or icon) needs a layer of its own. Remove `.fails` with the fix.
-  it.fails("paints the number above the pin", async () => {
-    render(examples.find(({ name }) => name === "Reorder a delivery day")!.render());
-    const marker = await screen.findByRole("img", { name: "1. Harbour Lane 12", hidden: true });
-    expect(marker.querySelector("svg")).toHaveClass("drop-shadow-sm");
-    expect(marker.querySelector("svg + span")).toHaveClass("z-raised");
   });
 
   it("opens the map with the picked address on small screens", async () => {

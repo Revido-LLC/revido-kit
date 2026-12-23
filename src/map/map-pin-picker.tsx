@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "../components/button/button";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../providers/kit-messages";
-import { offsetByPixels, roundPoint, samePoint } from "./geometry";
+import { isInView, offsetByPixels, roundPoint, samePoint } from "./geometry";
 import { useGoogleMap } from "./map-context";
 import { MarkerPin } from "./map-marker";
 import { MapView } from "./map-view";
@@ -16,6 +16,8 @@ const STREET_ZOOM = 15;
 /** How far one arrow key press moves the point, in screen pixels. */
 const STEP = 10;
 const BIG_STEP = 50;
+/** Closer to the edge than this, part of the pin would be out of sight. */
+const EDGE = 48;
 // direction-exception: arrow keys follow the screen, as a map is never mirrored
 const ARROWS: Partial<Record<string, readonly [x: number, y: number]>> = {
   ArrowLeft: [-1, 0],
@@ -55,9 +57,9 @@ function showPoint(map: google.maps.Map, center: LatLng) {
 
 /**
  * Lets someone choose one exact point on a map: with a tap, with the arrow keys, from the device's location or from the
- * center of the map. It fills a flex or grid parent; give that parent a
- * height of 30rem or more, so the map keeps its size when the buttons wrap on a phone. Use it where a street address is not
- * exact enough, such as an entrance or a loading dock. To show a place without changing it, use MapView with a MapMarker.
+ * center of the map. It fills a flex or grid parent; give that parent a height of 30rem or more, so the map keeps its
+ * size when the buttons wrap on a phone. Use it where a street address is not exact enough, such as an entrance or a
+ * loading dock. To show a place without changing it, use MapView with a MapMarker.
  */
 export function MapPinPicker({ label, value, onChange, defaultCenter, onLocate, isDisabled = false }: MapPinPickerProps) {
   const t = useKitMessages();
@@ -120,7 +122,11 @@ export function MapPinPicker({ label, value, onChange, defaultCenter, onLocate, 
     const from = latest.current.value, zoom = map?.getZoom();
     if (!from || zoom === undefined) return;
     const step = event.shiftKey ? BIG_STEP : STEP;
-    choose(offsetByPixels(from, direction[0] * step, direction[1] * step, zoom));
+    const next = roundPoint(offsetByPixels(from, direction[0] * step, direction[1] * step, zoom));
+    choose(next);
+    // The pin has the focus, so it must stay in sight. The map moves only when it would not.
+    const center = map?.getCenter()?.toJSON(), box = map?.getDiv();
+    if (center && box && !isInView(next, { center, zoom }, { width: box.clientWidth, height: box.clientHeight }, EDGE)) map?.moveCamera({ center: next });
   };
 
   const locate = async () => {

@@ -916,6 +916,11 @@ Runtime export gaps: none.
 - `icon` — Function/render prop requires application code; it is not a literal or binding.
 - `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## MapPinPicker
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onLocate` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## MapSplit
 
 - `onViewChange` — Event handlers are not settable props; use component events/actions with an app binding.

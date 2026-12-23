@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cameraFor, decodePath, offsetByPixels, roundPoint, samePoint, toWorld } from "./geometry";
+import { cameraFor, decodePath, isInView, offsetByPixels, roundPoint, samePoint, toWorld } from "./geometry";
 import type { LatLng } from "./types";
 
 const AMSTERDAM = { lat: 52.3702, lng: 4.8952 };
@@ -64,6 +64,14 @@ describe("cameraFor", () => {
     const scale = 2 ** camera.zoom;
     expect((toWorld(AMSTERDAM).y - toWorld(camera.center).y) * scale).toBeCloseTo(32, 6);
   });
+});
+
+describe("isInView", () => {
+  const size = { width: 400, height: 300 };
+  it.each([[0, 0, true], [150, 0, true], [154, 0, false], [0, -100, true], [0, -104, false]])("knows whether %i, %i from the middle is 48 px clear of the edge", (dx, dy, expected) => {
+    expect(isInView(offsetByPixels(AMSTERDAM, dx, dy, 12), { center: AMSTERDAM, zoom: 12 }, size, 48)).toBe(expected);
+  });
+  it("looks across the 180th meridian", () => expect(isInView({ lat: 0, lng: -179.99 }, { center: { lat: 0, lng: 179.99 }, zoom: 8 }, size, 48)).toBe(true));
 });
 
 describe("offsetByPixels", () => {

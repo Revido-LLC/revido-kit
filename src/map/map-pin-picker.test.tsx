@@ -66,6 +66,8 @@ describe("MapPinPicker", () => {
     act(() => map.press({ lat: 52.123456789, lng: 4.987654321 }));
     expect(onChange.mock.calls).toEqual([[{ lat: 52.123457, lng: 4.987654 }]]);
     expect(marker()).toBeInTheDocument();
+    // Its press centers the map; it does not switch anything on or off.
+    expect(marker()).not.toHaveAttribute("aria-pressed");
     expect(hint()).toBe(MOVE);
     expect(map.moves).toEqual([]);
   });
@@ -85,6 +87,15 @@ describe("MapPinPicker", () => {
     fireEvent.keyDown(marker(), { key, shiftKey: true });
     expect(onChange.mock.calls).toEqual([[small], [roundPoint(offsetByPixels(small, x * 50, y * 50, 15))]]);
     expect(map.moves).toEqual([]);
+  });
+
+  it.each(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"])("brings the map along when %s moves the point out of sight", async (key) => {
+    const { map, onChange } = await open({ value: POINT });
+    // The stand-in is 400 by 300 px: the edge is at most 200 px, so 4 big steps, away.
+    for (let press = 0; press < 5; press++) fireEvent.keyDown(marker(), { key, shiftKey: true });
+    expect(map.moves).toHaveLength(1);
+    expect(map.zoom).toBe(15);
+    expect(onChange.mock.calls.map(([point]) => point)).toContainEqual(map.center);
   });
 
   it("leaves other keys, browser shortcuts and arrows outside the marker alone", async () => {

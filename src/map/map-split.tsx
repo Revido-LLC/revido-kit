@@ -1,7 +1,7 @@
 "use client";
 
 import { List, Map as MapIcon } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { SegmentedControl } from "../components/segmented-control/segmented-control";
 import { useControllableState } from "../hooks/use-controllable-state";
 import { cn } from "../lib/cn";
@@ -36,26 +36,30 @@ export function MapSplit({ list, map, listLabel, mapLabel, view: controlledView,
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLElement>(null);
 
-  // A hidden list has no box, and not every browser remembers how far it was scrolled. Watching the box, not `view`,
-  // also covers a list that comes back because the window became wider.
+  // A hidden list has no box, and not every browser remembers how far it was scrolled. Watching the box, not only
+  // `view`, also covers a list that comes back because the window became wider.
+  const scrollRef = useRef({ isShown: true, top: 0 });
+  const restoreScroll = useCallback(() => {
+    const side = listRef.current, scroll = scrollRef.current;
+    if (!side) return;
+    const wasShown = scroll.isShown;
+    scroll.isShown = side.clientHeight > 0;
+    if (scroll.isShown && !wasShown && side.scrollTop === 0) side.scrollTop = scroll.top;
+  }, []);
   useEffect(() => {
     const side = listRef.current;
     if (!side) return;
-    let isShown = side.clientHeight > 0;
-    let scrollTop = side.scrollTop;
-    const save = () => { if (isShown && side.clientHeight > 0) scrollTop = side.scrollTop; };
-    const observer = new ResizeObserver(() => {
-      const wasShown = isShown;
-      isShown = side.clientHeight > 0;
-      if (isShown && !wasShown) side.scrollTop = scrollTop;
-    });
+    const save = () => { if (scrollRef.current.isShown && side.clientHeight > 0) scrollRef.current.top = side.scrollTop; };
+    const observer = new ResizeObserver(restoreScroll);
     side.addEventListener("scroll", save, { passive: true });
     observer.observe(side);
     return () => {
       side.removeEventListener("scroll", save);
       observer.disconnect();
     };
-  }, []);
+  }, [restoreScroll]);
+  // Before the effects of the app, which may scroll to a row of the list it just opened.
+  useIsomorphicLayoutEffect(restoreScroll, [view, restoreScroll]);
 
   // A row can open the map (and a marker the list), which hides the very element that has focus. The switch is the
   // closest place that stays, and it says which side is shown now.
@@ -68,7 +72,8 @@ export function MapSplit({ list, map, listLabel, mapLabel, view: controlledView,
 
   return (
     <div ref={rootRef} data-slot="map-split" data-view={view} className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:flex-row">
-      <div data-slot="map-split-switch" className="flex justify-center lg:hidden">
+      <div data-slot="map-split-switch" className="@container/map-split-switch flex justify-center lg:hidden">
+        {/* With very large text on a phone there is no room for icons as well: the words matter more. */}
         <SegmentedControl
           aria-label={t("List or map")}
           value={view}
@@ -77,7 +82,7 @@ export function MapSplit({ list, map, listLabel, mapLabel, view: controlledView,
             { value: "list", label: listLabel, leading: { kind: "icon", icon: <List aria-hidden /> } },
             { value: "map", label: mapLabel, leading: { kind: "icon", icon: <MapIcon aria-hidden /> } },
           ]}
-          className="w-full max-w-(--size-step-96) [&_[data-slot=segmented-control-option]]:min-h-(--size-step-12) [&_[data-slot=segmented-control-option]]:min-w-0 [&_[data-slot=segmented-control-option]]:flex-1 [&_[data-slot=option-item-content]]:flex-initial"
+          className="w-full max-w-(--size-step-96) [&_[data-slot=segmented-control-option]]:min-h-(--size-step-12) [&_[data-slot=segmented-control-option]]:min-w-0 [&_[data-slot=segmented-control-option]]:flex-1 [&_[data-slot=option-item-content]]:flex-initial @max-3xs/map-split-switch:[&_[data-slot=option-leading]]:hidden @max-3xs/map-split-switch:[&_[data-slot=segmented-control-option]]:px-2"
         />
       </div>
       {/* The padding keeps the focus ring of a row inside the scrolling box. */}

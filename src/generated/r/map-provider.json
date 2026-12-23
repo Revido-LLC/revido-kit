@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "map-split",
+    "map-pin-picker",
     "empty-state",
     "address-fields"
   ],

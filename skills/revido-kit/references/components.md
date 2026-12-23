@@ -30,6 +30,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **FileDropZone**: Collect attachments or import files before application-owned upload. Not for: Upload progress and existing attachments need a separate file list.
 - **Input**: New forms: TextField (label, description, error wired by React Aria). Not for: Numbers with steppers or currency — use NumberField.
 - **Label**: Naming a form control — every input needs a visible label or an aria-label. Not for: Section titles or headings — use heading text styles.
+- **MapPinPicker** (`@revido/kit/map`): Set an exact point that a street address cannot give, such as an entrance or a loading dock. Not for: A postal address — use AddressFields.
 - **ModelPicker**: A conversation can switch between available AI models. Not for: Only one model is available; show its name as text.
 - **MultiComboBox**: Pick several tags, people or linked records from a searchable collection. Not for: One selection — use ComboBox.
 - **NumberField**: Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages. Not for: IDs, phone numbers, postcodes — use a text input.

@@ -36,6 +36,14 @@ export function offsetByPixels(point: LatLng, dx: number, dy: number, zoom: numb
   return fromWorld({ x: world.x + dx / scale, y: Math.max(0, Math.min(TILE, world.y + dy / scale)) });
 }
 
+/** Whether a point is on the visible part of a map and at least `margin` px away from its edges. */
+export function isInView(point: LatLng, camera: Camera, size: { width: number; height: number }, margin: number): boolean {
+  const at = toWorld(point), center = toWorld(camera.center), scale = 2 ** camera.zoom;
+  // The shorter way around the world: a map near the 180th meridian shows both sides of it.
+  const across = Math.abs(at.x - center.x), x = Math.min(across, TILE - across) * scale, y = Math.abs(at.y - center.y) * scale;
+  return x <= size.width / 2 - margin && y <= size.height / 2 - margin;
+}
+
 export interface Padding { top: number; bottom: number; side: number }
 
 /**

@@ -9,22 +9,31 @@ import { cn } from "../lib/cn";
 import { surfaceTier } from "../lib/surface-styles";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../providers/kit-messages";
-import { cameraFor, roundPoint, type Camera } from "./geometry";
+import { cameraFor, roundPoint, samePoint, type Camera } from "./geometry";
 import { GoogleMapContext } from "./map-context";
 import { releaseMap, takeMap } from "./map-pool";
 import { useMapConfig, useMapStatus } from "./map-provider";
-import { tokenColor, useColorScheme } from "./theme";
+import { tokenColor, useColorScheme, type ColorScheme } from "./theme";
 import type { LatLng } from "./types";
 
 /** Room around fitted points: a selected pin with its name stands above its point, the zoom buttons take the side. */
 const FIT_PADDING = { top: 96, bottom: 32, side: 64 };
+
+/**
+ * The same room for the reader's own text size, as pins, names and buttons grow with it. On a phone the sides would then
+ * take the whole map, so what is added there stops at a quarter of the width.
+ */
+function fitPadding(width: number) {
+  const scale = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+  return { top: FIT_PADDING.top * scale, bottom: FIT_PADDING.bottom * scale, side: Math.max(FIT_PADDING.side, Math.min(FIT_PADDING.side * scale, width / 4)) };
+}
 
 export interface MapViewProps {
   /** What the map shows, for screen readers, e.g. "Today's deliveries". */
   label: string;
   /**
    * Points to bring into view: one shows its street, several show them all. The map moves again only when the points
-   * change, so it never jumps while someone looks around. A "Fit to view" button brings them back.
+   * change, or its size does before anyone moved it, so it never jumps while someone looks around. A "Fit to view" button brings them back.
    */
   fitTo?: readonly LatLng[];
   /** Where the map starts when there is nothing to fit. */
@@ -42,12 +51,14 @@ export interface MapViewProps {
   onPress?: (at: LatLng) => void;
   /** MapMarker and MapRoute elements. They appear once the map does. */
   children?: ReactNode;
+  /** Extra classes for the frame, such as a corner radius. Size it through its parent. */
   className?: string;
 }
 
 /**
- * A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the Kit's light or dark mode and language,
- * and shows its own loading, offline, failed and not-set-up states in the same space, so the page never moves.
+ * A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the
+ * Kit's light or dark mode and language, and shows its own loading, offline, failed and not-set-up states in the same
+ * space, so the page never moves.
  *
  * The map is created the first time it is actually visible, and closed maps are reused, because Google charges for
  * every map created. Google's logo and terms stay visible, as its terms require.
@@ -66,15 +77,22 @@ export function MapView({
   const t = useKitMessages();
   const { mapId } = useMapConfig();
   const { status, retry } = useMapStatus();
+  const rootRef = useRef<HTMLElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const scheme = useColorScheme(hostRef);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [wasVisible, setWasVisible] = useState(false);
-  if (isVisible && !wasVisible) setWasVisible(true);
+  const isReady = status === "ready";
+  // Google charges for each map, so a new one, also for another colour scheme, waits until someone can see it.
+  const [drawnScheme, setDrawnScheme] = useState<ColorScheme | null>(null);
+  if (isReady && isVisible && scheme && drawnScheme !== scheme) setDrawnScheme(scheme);
 
   const cameraRef = useRef<Camera | null>(null);
   const fittedRef = useRef<string | null>(null);
+  /** The map on the page now. State still holds the map before it while effects of the same render run. */
+  const liveRef = useRef<google.maps.Map | null>(null);
+  /** What the last fit chose and for which size, to tell whether someone moved the map since. */
+  const lastFitRef = useRef<{ camera: Camera; width: number; height: number } | null>(null);
   const latest = useRef({ defaultCenter, defaultZoom, fitTo, gestures, onPress });
   useIsomorphicLayoutEffect(() => {
     latest.current = { defaultCenter, defaultZoom, fitTo, gestures, onPress };
@@ -91,12 +109,11 @@ export function MapView({
     return () => observer.disconnect();
   }, []);
 
-  const isReady = status === "ready";
   useEffect(() => {
     const host = hostRef.current;
-    if (!isReady || !wasVisible || !scheme || !host) return;
+    if (!isReady || !drawnScheme || !host) return;
     const start = cameraRef.current ?? { center: latest.current.defaultCenter, zoom: latest.current.defaultZoom };
-    const entry = takeMap(mapId, scheme, {
+    const entry = takeMap(mapId, drawnScheme, {
       ...start,
       backgroundColor: tokenColor(host, "--background-sunken"),
       clickableIcons: false,
@@ -107,14 +124,16 @@ export function MapView({
     host.append(entry.element);
     // A map that was off the page keeps its old drawing until it is told to move.
     entry.map.moveCamera(start);
+    liveRef.current = entry.map;
     setMap(entry.map);
     return () => {
+      liveRef.current = null;
       const center = entry.map.getCenter(), zoom = entry.map.getZoom();
       if (center && zoom !== undefined) cameraRef.current = { center: center.toJSON(), zoom };
       setMap(null);
       releaseMap(entry);
     };
-  }, [isReady, wasVisible, scheme, mapId]);
+  }, [isReady, drawnScheme, mapId]);
 
   useEffect(() => { map?.setOptions({ gestureHandling: gestures }); }, [map, gestures]);
 
@@ -139,15 +158,31 @@ export function MapView({
 
   const fit = useCallback(() => {
     const host = hostRef.current;
-    const camera = host && cameraFor(latest.current.fitTo ?? [], { width: host.clientWidth, height: host.clientHeight }, FIT_PADDING);
-    if (camera) map?.moveCamera(camera);
+    const width = host?.clientWidth ?? 0, height = host?.clientHeight ?? 0;
+    if (!map || map !== liveRef.current || !width || !height) return false;
+    const camera = cameraFor(latest.current.fitTo ?? [], { width, height }, fitPadding(width));
+    lastFitRef.current = camera && { camera, width, height };
+    if (camera) map.moveCamera(camera);
+    return true;
   }, [map]);
   const fitKey = fitTo?.length ? JSON.stringify(fitTo.map(roundPoint)) : null;
   useEffect(() => {
     if (!map || !isVisible || !fitKey || fittedRef.current === fitKey) return;
-    fittedRef.current = fitKey;
-    fit();
+    // Points can change in the moment that hides the map, before `isVisible` knows. They are fitted once it is back.
+    if (fit()) fittedRef.current = fitKey;
   }, [map, isVisible, fitKey, fit]);
+  // A panel that opens with an animation, or a phone that turns, changes the room after the points were fitted.
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!map || !host) return;
+    const observer = new ResizeObserver(() => {
+      const last = lastFitRef.current, center = map.getCenter();
+      if (!last || !center || (last.width === host.clientWidth && last.height === host.clientHeight)) return;
+      if (map.getZoom() === last.camera.zoom && samePoint(center.toJSON(), last.camera.center)) fit();
+    });
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [map, fit]);
 
   const zoomBy = (steps: number) => map?.setZoom((map.getZoom() ?? defaultZoom) + steps);
   const trouble = {
@@ -159,7 +194,7 @@ export function MapView({
   const problem = status === "loading" || status === "ready" ? null : trouble[status];
 
   return (
-    <section data-slot="map-view" data-status={status} aria-label={label} className={cn("grid min-h-0 min-w-0 flex-1 overflow-hidden", surfaceTier.inset, className)}>
+    <section ref={rootRef} tabIndex={-1} data-slot="map-view" data-status={status} aria-label={label} className={cn("grid min-h-0 min-w-0 flex-1 overflow-hidden outline-none", surfaceTier.inset, className)}>
       <div ref={hostRef} inert={problem ? true : undefined} className="col-start-1 row-start-1 h-full min-h-(--size-step-64) min-w-0" />
       {map && !problem ? (
         <>
@@ -173,7 +208,7 @@ export function MapView({
           <GoogleMapContext.Provider value={map}>{children}</GoogleMapContext.Provider>
         </>
       ) : (
-        <div role="status" className={cn("z-raised col-start-1 row-start-1 flex min-w-0 items-center justify-center overflow-auto", surfaceTier.inset)}>
+        <div role="status" className={cn("z-raised col-start-1 row-start-1 flex min-w-0 items-center-safe justify-center overflow-auto", surfaceTier.inset)}>
           {problem ? (
             <EmptyState
               density="compact"
@@ -182,7 +217,12 @@ export function MapView({
               description={problem.description}
               actionLabel={status === "failed" ? t("Retry") : undefined}
               actionVariant="secondary"
-              onAction={retry}
+              onAction={() => {
+                // The button goes away; without this a keyboard would start again at the top of the page.
+                rootRef.current?.focus({ preventScroll: true });
+                retry();
+              }}
+              className="[&_button]:min-h-(--size-step-12)"
             />
           ) : <Spinner label={t("Loading the map…")} />}
         </div>

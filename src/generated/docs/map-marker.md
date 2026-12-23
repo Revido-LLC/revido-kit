@@ -7,8 +7,8 @@
 - Import: `import { MapMarker } from "@revido/kit/map";`
 - Live docs: https://kit.revido.co/components/map-marker
 
-A pin on a MapView, optionally numbered. With `onPress` it is a real button with a target of at least 48 px, in the
-tab order, that answers Enter and Space.
+A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers
+Enter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.
 
 ## When to use
 
@@ -65,6 +65,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [MapSplit](https://kit.revido.co/components/map-split.md)
+- [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md)
 - [EmptyState](https://kit.revido.co/components/empty-state.md)
 - [AddressFields](https://kit.revido.co/components/address-fields.md)
 

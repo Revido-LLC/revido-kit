@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../providers/kit-provider";
 import { FakeMap, installFakeGoogleMaps, stubLayout } from "./__fixtures__/fake-google-maps";
@@ -51,6 +51,103 @@ describe("MapView", () => {
     undo.push(stubLayout());
     act(() => { for (const run of resized) run(); });
     expect(FakeMap.created).toHaveLength(1);
+  });
+
+  /** Plays the browser: `show` and `hide` change the size at once, and `report` tells the map about it, as a real observer does later. */
+  function box() {
+    const resized: (() => void)[] = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(run: () => void) { resized.push(run); } observe() {} unobserve() {} disconnect() {} });
+    return { hide: () => undo.push(stubLayout(0, 0)), show: () => undo.push(stubLayout()), report: () => act(() => { for (const run of resized) run(); }) };
+  }
+
+  it("shows new points that arrive in the moment the map is hidden, once it is back", async () => {
+    const { hide, show, report } = box();
+    const { rerender } = render(page(view({ fitTo: STOPS })));
+    await settle();
+    // The size is gone already, but the browser reports that only after React is done.
+    hide();
+    rerender(page(view({ fitTo: STOPS.map(({ lat, lng }) => ({ lat: lat - 1, lng })) })));
+    report();
+    show();
+    report();
+    expect(map().center.lat).toBeCloseTo(51.37, 1);
+    expect(map().zoom).toBe(12);
+  });
+
+  it("creates no map for a place that was hidden before Google's code arrived", async () => {
+    const { hide, show, report } = box();
+    let arrive!: () => void;
+    const arrived = new Promise<void>((resolve) => { arrive = resolve; });
+    const maps = window.google.maps;
+    const importLibrary = maps.importLibrary;
+    maps.importLibrary = (async (name: string) => { await arrived; return importLibrary(name); }) as typeof importLibrary;
+    render(page(view()));
+    await settle();
+    hide();
+    report();
+    await act(async () => arrive());
+    expect(FakeMap.created).toHaveLength(0);
+    show();
+    report();
+    expect(FakeMap.created).toHaveLength(1);
+  });
+
+  it("waits with the map for a new colour scheme until it is visible again", async () => {
+    const { hide, show, report } = box();
+    const { container } = render(page(view()));
+    await settle();
+    act(() => map().moveCamera({ center: STOPS[0], zoom: 9 }));
+    hide();
+    report();
+    await act(async () => { (container.firstElementChild as HTMLElement).style.colorScheme = "dark"; });
+    expect(FakeMap.created).toHaveLength(1);
+    show();
+    report();
+    expect(FakeMap.created).toHaveLength(2);
+    expect(FakeMap.created[1]!.options.colorScheme).toBe("DARK");
+    expect(FakeMap.created[1]!.center).toEqual(STOPS[0]);
+  });
+
+  it("shows new points on the map of a new colour scheme when both changed while it was hidden", async () => {
+    const { hide, show, report } = box();
+    const { container, rerender } = render(page(view({ fitTo: STOPS })));
+    await settle();
+    hide();
+    report();
+    rerender(page(view({ fitTo: STOPS.map(({ lat, lng }) => ({ lat: lat - 1, lng })) })));
+    await act(async () => { (container.firstElementChild as HTMLElement).style.colorScheme = "dark"; });
+    show();
+    report();
+    expect(FakeMap.created).toHaveLength(2);
+    expect(FakeMap.created[1]!.center.lat).toBeCloseTo(51.37, 1);
+  });
+
+  it("fits again while its frame grows, until someone moves the map", async () => {
+    const { report } = box();
+    undo.push(stubLayout(8, 300));
+    render(page(view({ fitTo: STOPS })));
+    await settle();
+    expect(map().zoom).toBeLessThan(12);
+    undo.push(stubLayout());
+    report();
+    expect(map().zoom).toBe(12);
+    const moves = map().moves.length;
+    report();
+    expect(map().moves).toHaveLength(moves);
+    act(() => map().moveCamera({ center: START, zoom: 5 }));
+    undo.push(stubLayout(800, 600));
+    report();
+    expect(map().zoom).toBe(5);
+  });
+
+  it("keeps one clean map in strict mode, where effects run twice", async () => {
+    const { unmount } = render(<StrictMode>{page(view({ fitTo: [{ lat: 51.92, lng: 4.48 }], onPress: () => {}, showTraffic: true, children: <><MapMarker position={STOPS[0]!} label="Stop" onPress={() => {}} /><MapRoute path={STOPS} /></> }))}</StrictMode>);
+    await settle();
+    expect(FakeMap.created).toHaveLength(1);
+    expect(alive(map())).toEqual([1, 2, 1, 1]);
+    expect(map().center.lng).toBeCloseTo(4.48, 5);
+    unmount();
+    expect(alive(map())).toEqual([0, 0, 0, 0]);
   });
 
   it("moves for new points only, not for the same points in a new array", async () => {

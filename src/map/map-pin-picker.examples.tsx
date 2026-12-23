@@ -23,15 +23,16 @@ function Demo({ start = null, ...props }: Partial<MapPinPickerProps> & { start?:
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Demo />,
     component: "MapPinPicker",
     category: "forms",
     status: "beta",
-    description: "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center.",
-    whenToUse: ["Setting an exact point that a street address cannot give, such as an entrance or a loading dock", "Correcting a point that was found from an address"],
-    whenNotToUse: ["Entering a postal address: use AddressFields", "Showing places without changing them: use MapView with MapMarker"],
-    keyboard: ["Arrow keys: move the focused point by 10 pixels", "Shift + arrow keys: move it by 50 pixels", "Enter / Space on the point: center the map on it"],
+    description: "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+    whenToUse: ["Set an exact point that a street address cannot give, such as an entrance or a loading dock.", "Correct a point that was found from an address."],
+    whenNotToUse: ["A postal address — use AddressFields.", "Places that nobody changes — use MapView with MapMarker."],
+    keyboard: ["Arrow keys — move the focused point by 10 pixels", "Shift + arrow keys — move it by 50 pixels", "Enter / Space — center the map on the focused point"],
     tokens: ["background-sunken", "primary", "background-raised", "ring"],
-    related: ["AddressFields"],
+    related: ["MapView", "AddressFields"],
     controls: {
       label: { type: "text", default: "Entrance of the building" },
       isDisabled: { type: "boolean", default: false },

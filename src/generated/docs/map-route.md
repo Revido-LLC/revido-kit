@@ -74,6 +74,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [MapSplit](https://kit.revido.co/components/map-split.md)
+- [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md)
 - [EmptyState](https://kit.revido.co/components/empty-state.md)
 - [AddressFields](https://kit.revido.co/components/address-fields.md)
 

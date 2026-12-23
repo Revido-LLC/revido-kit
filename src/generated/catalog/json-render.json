@@ -16388,6 +16388,290 @@
         "onSelectionChange"
       ]
     },
+    "MapMarker": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false,
+            "description": "Where the tip of the pin stands."
+          },
+          "label": {
+            "type": "string",
+            "description": "Name of the place. Announced to screen readers, and shown above the pin while it is selected."
+          },
+          "number": {
+            "type": "number",
+            "description": "Number inside the pin, such as the order of a stop. It is announced before the label."
+          },
+          "icon": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Icon inside the pin when there is no number."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "primary",
+              "success",
+              "warning",
+              "danger"
+            ],
+            "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
+            "default": "primary"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Shows the label, enlarges the pin and brings it to the front.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "position",
+          "label"
+        ]
+      },
+      "slots": [],
+      "description": "A pin on a MapView, optionally numbered.",
+      "events": [
+        "onPress"
+      ]
+    },
+    "MapProvider": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "apiKey": {
+            "type": "string",
+            "description": "Browser key for the Google Maps JavaScript API. Every visitor can read it, so restrict it to that one API and to\nyour own addresses. Without a key, maps show a designed \"not set up\" state and request nothing."
+          },
+          "mapId": {
+            "type": "string",
+            "description": "Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "apiKey",
+          "mapId",
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Gives every map below it one Google Maps key and map ID.",
+      "events": []
+    },
+    "MapRoute": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lat": {
+                      "type": "number",
+                      "description": "Degrees north of the equator, from -90 to 90."
+                    },
+                    "lng": {
+                      "type": "number",
+                      "description": "Degrees east of Greenwich, from -180 to 180."
+                    }
+                  },
+                  "required": [
+                    "lat",
+                    "lng"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ],
+            "description": "The line to draw: points in order, or the encoded polyline that Google's routing services return."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "neutral"
+            ],
+            "description": "`primary` for the route in use, `neutral` for one that is done or only offered.",
+            "default": "primary"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ]
+      },
+      "slots": [],
+      "description": "A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic.",
+      "events": []
+    },
+    "MapSplit": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "x-kit": "node",
+            "description": "The list side, usually a ListView of the same places the map shows. It scrolls on its own."
+          },
+          "map": {
+            "x-kit": "node",
+            "description": "The map side, usually one MapView."
+          },
+          "listLabel": {
+            "type": "string",
+            "description": "Name of the list, for the switch and for screen readers."
+          },
+          "mapLabel": {
+            "type": "string",
+            "description": "Name of the map, for the switch and for screen readers."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "list",
+              "map"
+            ],
+            "description": "Which side small screens show. Leave it out to let the component remember it."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "list",
+          "map",
+          "listLabel",
+          "mapLabel"
+        ]
+      },
+      "slots": [
+        "list",
+        "map"
+      ],
+      "description": "A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "events": [
+        "onViewChange"
+      ]
+    },
+    "MapView": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "What the map shows, for screen readers, e.g. \"Today's deliveries\"."
+          },
+          "fitTo": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "description": "Degrees north of the equator, from -90 to 90."
+                },
+                "lng": {
+                  "type": "number",
+                  "description": "Degrees east of Greenwich, from -180 to 180."
+                }
+              },
+              "required": [
+                "lat",
+                "lng"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
+          },
+          "defaultCenter": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false,
+            "description": "Where the map starts when there is nothing to fit."
+          },
+          "defaultZoom": {
+            "type": "number",
+            "description": "Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building).",
+            "default": 12
+          },
+          "gestures": {
+            "type": "string",
+            "enum": [
+              "cooperative",
+              "greedy"
+            ],
+            "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+            "default": "cooperative"
+          },
+          "showTraffic": {
+            "type": "boolean",
+            "description": "Draw live traffic on the roads.",
+            "default": false
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "MapMarker and MapRoute elements. They appear once the map does."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "defaultCenter"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "events": [
+        "onPress"
+      ]
+    },
     "Menu": {
       "props": {
         "type": "object",

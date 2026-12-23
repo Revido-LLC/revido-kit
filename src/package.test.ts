@@ -1,9 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
+import { googleTypesIn } from "../scripts/build-package";
 import {
   COLOR_UTILS,
   PALETTE,
@@ -106,6 +108,31 @@ describe("Kit package manifest", () => {
       expect(dev[dep], dep).toBe("3.30.5");
       expect(Object.keys(pkg.dependencies)).not.toContain(dep);
     }
+  });
+
+  it("ships maps as an optional subpath that needs no package and no Google types", () => {
+    expect(source["./map"]).toBe("./src/map/index.ts");
+    expect(published["./map"]).toEqual({ types: "./dist/map/index.d.ts", default: "./dist/map/index.js" });
+    const installed = Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies, ...pkg.peerDependenciesMeta });
+    expect(installed.filter((name) => /google|maps?\b|leaflet|mapbox|maplibre|vis\.gl/i.test(name))).toEqual([]);
+    expect(Object.keys(pkg.devDependencies)).toContain("@types/google.maps");
+  });
+
+  it("finds a published map type that would need Google's types, through every file it reaches", () => {
+    const dist = mkdtempSync(join(tmpdir(), "kit-map-types-"));
+    try {
+      mkdirSync(join(dist, "map"));
+      writeFileSync(join(dist, "map/index.d.ts"), 'export { MapView } from "./view.js";\n');
+      writeFileSync(join(dist, "map/view.d.ts"), '/** Shows google.maps.Map to people. */\nimport type { Inner } from "../inner.js";\nexport declare function MapView(props: Inner): void;\n');
+      writeFileSync(join(dist, "inner.d.ts"), "export type Inner = { zoom: number };\n");
+      // Not reachable from the entry, so consumers never load it.
+      writeFileSync(join(dist, "map/loader.d.ts"), '/// <reference types="google.maps" />\nexport declare const map: google.maps.Map;\n');
+      expect(googleTypesIn(dist, "map/index.d.ts")).toEqual([]);
+      writeFileSync(join(dist, "inner.d.ts"), "export type Inner = { map: google.maps.Map };\n");
+      expect(googleTypesIn(dist, "map/index.d.ts")).toEqual(["inner.d.ts"]);
+      writeFileSync(join(dist, "inner.d.ts"), '/// <reference types="google.maps" />\nexport type Inner = { zoom: number };\n');
+      expect(googleTypesIn(dist, "map/index.d.ts")).toEqual(["inner.d.ts"]);
+    } finally { rmSync(dist, { recursive: true, force: true }); }
   });
 
   it("keeps the lint dependencies optional for apps that do not use ESLint", () => {

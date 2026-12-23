@@ -16,6 +16,11 @@ src/components/<name>/
 
 Register the folder once in `src/components/index.ts` (`export * from "./<name>";`).
 
+`src/editor/` and `src/map/` are optional package entries (`/editor`, `/map`) with their own flat
+folder. The same rules and guard tests apply. Nothing outside `src/map/` may import it, it needs no
+map package, and no type it publishes may need Google's types. Its examples run without a key;
+`src/map/__fixtures__/fake-google-maps.ts` stands in for Google in tests, which never call Google.
+
 ## Implementation
 
 - **Base on React Aria Components** (`react-aria-components`) for anything

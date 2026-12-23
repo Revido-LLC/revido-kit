@@ -267,3 +267,39 @@ for (const width of [1440,820,390]) for (const theme of ["light","dark"]) {
   const geometry=await panel.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));expect(geometry.scroll).toBeLessThanOrEqual(geometry.width+1);
  });
 }
+
+for (const width of [320, 1280]) {
+  test(`maps without a key say so and ask Google for nothing at ${width}px`, async ({ page }, info) => {
+    const google: string[] = [];
+    page.on("request", (request) => { if (/google/.test(new URL(request.url()).hostname)) google.push(request.url()); });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(info.project.name === "next" ? "/map" : "/map/map.html");
+    const list = page.getByRole("region", { name: "Stops", exact: true });
+    const map = page.getByRole("region", { name: "Map", exact: true });
+    const choices = page.getByRole("radiogroup", { name: "List or map" });
+    const message = page.getByText("The map isn't set up yet");
+    await expect(list).toBeVisible();
+    if (width < 1024) {
+      await expect(map).toBeHidden();
+      for (const name of ["Stops", "Map"]) expect((await choices.getByRole("radio", { name }).boundingBox())!.height).toBeGreaterThanOrEqual(48);
+      await list.evaluate((side) => { side.scrollTop = 300; });
+      await expect.poll(() => list.evaluate((side) => side.scrollTop)).toBe(300);
+      await choices.getByRole("radio", { name: "Map" }).click();
+      await expect(list).toBeHidden();
+      await expect(message).toBeVisible();
+      await choices.getByRole("radio", { name: "Stops" }).click();
+      await expect(map).toBeHidden();
+      await expect.poll(() => list.evaluate((side) => side.scrollTop)).toBe(300);
+    } else {
+      await expect(choices).toBeHidden();
+      await expect(message).toBeVisible();
+      const [left, right] = [(await list.boundingBox())!, (await map.boundingBox())!];
+      expect(left.width / (left.width + right.width)).toBeCloseTo(0.4, 1);
+      expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+    }
+    const frame = await page.getByTestId("map-frame").evaluate((element) => ({ scroll: document.documentElement.scrollWidth, width: document.documentElement.clientWidth, height: element.clientHeight, content: element.scrollHeight }));
+    expect(frame.scroll).toBeLessThanOrEqual(frame.width);
+    expect(frame.content).toBeLessThanOrEqual(frame.height);
+    expect(google).toEqual([]);
+  });
+}

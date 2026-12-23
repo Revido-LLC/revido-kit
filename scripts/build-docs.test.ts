@@ -1,5 +1,6 @@
+import { relative, resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { componentImportPath, extractComponentTypes, loadExamples, renderAllDocs, searchIndexContent, toSlug, type SearchIndexEntry } from "./build-docs";
+import { componentImportPath, discoverExampleFiles, extractComponentTypes, loadExamples, renderAllDocs, searchIndexContent, toSlug, type SearchIndexEntry } from "./build-docs";
 import { defineExamples } from "../src/lib/examples";
 import { checkpointSchema } from "./manifest/checkpoint-schemas";
 import { PROP_EXPANSION_LIMIT } from "./manifest/props-schema";
@@ -14,11 +15,32 @@ describe("componentImportPath", () => {
   });
 
   it.each([
+    "src/map/map-view.examples.tsx",
+    "src\\map\\map-split.examples.tsx",
+  ])("uses the optional map entry for %s", (source) => {
+    expect(componentImportPath(source)).toBe("@revido/kit/map");
+  });
+
+  it.each([
     "src/components/button/button.examples.tsx",
     "src/components/editor/editor.examples.tsx",
+    "src/components/map/map.examples.tsx",
     "src/editorial/editorial.examples.tsx",
+    "src/mapping/mapping.examples.tsx",
   ])("keeps core imports for %s", (source) => {
     expect(componentImportPath(source)).toBe("@revido/kit");
+  });
+});
+
+describe("discoverExampleFiles", () => {
+  const found = (includeOptional?: boolean) => discoverExampleFiles(includeOptional).map((file) => relative(resolve(__dirname, ".."), file).replace(/\\/g, "/"));
+
+  it("finds every examples file of the optional map entry", () => {
+    expect(found(true)).toEqual(expect.arrayContaining(["src/editor/editor.examples.tsx", "src/map/map-view.examples.tsx", "src/map/map-split.examples.tsx"]));
+  });
+
+  it("leaves optional entries out of the core examples", () => {
+    expect(found().filter((file) => !file.startsWith("src/components/"))).toEqual([]);
   });
 });
 
@@ -28,12 +50,12 @@ describe("componentImportPath", () => {
 // hook gets the same 120 s headroom as the other full renders (coverage.test.ts, build-manifest).
 let files: Record<string, string>;
 let coreExamples: Awaited<ReturnType<typeof loadExamples>>;
-let coreAndEditor: Awaited<ReturnType<typeof loadExamples>>;
+let allExamples: Awaited<ReturnType<typeof loadExamples>>;
 beforeAll(async () => {
   files = await renderAllDocs();
   // Same modules the render just imported, so these are module-cache lookups.
   coreExamples = await loadExamples();
-  coreAndEditor = await loadExamples(true);
+  allExamples = await loadExamples(true);
 }, 120_000);
 
 describe("canvas preview coverage", () => {
@@ -85,7 +107,7 @@ describe("prop expansion limit", () => {
   // Builds its own TypeScript program over the Kit, like the option model test above.
   it("keeps every real prop well under the limit", () => {
     const peaks = new Map<string, number>();
-    const names = [...coreAndEditor.map((l) => l.meta.component), ...coreAndEditor.flatMap((l) => l.meta.subcomponents ?? [])];
+    const names = [...allExamples.map((l) => l.meta.component), ...allExamples.flatMap((l) => l.meta.subcomponents ?? [])];
     extractComponentTypes(names, (component, prop, steps) => {
       const key = `${component}.${prop}`;
       peaks.set(key, Math.max(peaks.get(key) ?? 0, steps));
@@ -150,12 +172,26 @@ describe("registry items", () => {
 });
 
 describe("individual example entries", () => {
-  it("emits independent exports for every catalog example including optional editor", () => {
+  it("emits independent exports for every catalog example including the optional entries", () => {
     expect(files["examples/badge.ts"]).toContain('export { meta, examples } from "../../components/badge/badge.examples"');
     expect(files["examples/editor.ts"]).toContain('export { meta, examples } from "../../editor/editor.examples"');
-    expect(files["examples/badge.ts"]).not.toContain("editor");
+    expect(files["examples/map-view.ts"]).toContain('export { meta, examples } from "../../map/map-view.examples"');
+    expect(files["examples/badge.ts"]).not.toMatch(/editor|\/map\//);
     const registry = JSON.parse(files["registry.json"]!) as {components:{slug:string}[]};
     for(const component of registry.components) expect(files[`examples/${component.slug}.ts`], component.slug).toBeDefined();
+  });
+});
+
+describe("optional map entry", () => {
+  it("documents every part with its own import path", () => {
+    const registry = JSON.parse(files["registry.json"]!) as { components: { component: string; importPath?: string; status: string; props: { name: string; description?: string }[] }[] };
+    for (const name of ["MapView", "MapProvider", "MapMarker", "MapRoute", "MapSplit"]) {
+      const entry = registry.components.find((component) => component.component === name);
+      expect(entry, name).toMatchObject({ importPath: "@revido/kit/map", status: "beta" });
+      expect(entry!.props.length, name).toBeGreaterThan(0);
+    }
+    expect(files["docs/map-view.md"]).toContain('from "@revido/kit/map"');
+    expect(files["docs/map-split.md"]).toContain('from "@revido/kit/map"');
   });
 });
 
@@ -209,7 +245,7 @@ describe("previewPolicy", () => {
   it("carries each declared policy into its registry entry", () => {
     const registry = JSON.parse(files["registry.json"]!) as { components: { slug: string; previewPolicy?: unknown }[] };
     const declared = new Map(
-      coreAndEditor
+      allExamples
         .filter(({ meta }) => meta.previewPolicy)
         .map(({ meta }) => [toSlug(meta.component), meta.previewPolicy]),
     );

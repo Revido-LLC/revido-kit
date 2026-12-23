@@ -148,6 +148,10 @@ FieldError, wired for accessibility and validation by React Aria.
 property slots.
 - [ListRowGroup](https://kit.revido.co/components/list-row-group.md): Visual group heading above a block of `ListRow`s.
 - [ListView](https://kit.revido.co/components/list-view.md): Work-item list (GridList) with 36px rows and trailing property slots.
+- [MapMarker](https://kit.revido.co/components/map-marker.md) [beta]: A pin on a MapView, optionally numbered. Import: `import { MapMarker } from "@revido/kit/map";`
+- [MapProvider](https://kit.revido.co/components/map-provider.md) [beta]: Gives every map below it one Google Maps key and map ID. Import: `import { MapProvider } from "@revido/kit/map";`
+- [MapRoute](https://kit.revido.co/components/map-route.md) [beta]: A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic. Import: `import { MapRoute } from "@revido/kit/map";`
+- [MapView](https://kit.revido.co/components/map-view.md) [beta]: A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapView, MapProvider, MapMarker, MapRoute } from "@revido/kit/map";`
 - [Message](https://kit.revido.co/components/message.md) [beta]: A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.
 - [MessageCopyButton](https://kit.revido.co/components/message-copy-button.md) [beta]: A quiet copy action for an assistant message's actions row.
 - [MessageEditButton](https://kit.revido.co/components/message-edit-button.md) [beta]: A quiet edit action for a user message's actions row.
@@ -341,6 +345,7 @@ side.
 - [KanbanEmptyState](https://kit.revido.co/components/kanban-empty-state.md): Empty lane hint or creation action; drop feedback takes precedence over the action.
 - [KitProvider](https://kit.revido.co/components/kit-provider.md): Root context for Kit messages, locale, navigation, icons and motion.
 - [KitThemeScope](https://kit.revido.co/components/kit-theme-scope.md) [beta]: Apply one Kit theme to a region and the overlays it opens.
+- [MapSplit](https://kit.revido.co/components/map-split.md) [beta]: A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapSplit } from "@revido/kit/map";`
 - [Page](https://kit.revido.co/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [PageBar](https://kit.revido.co/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
 page's h1 by default), the page's count, the page's actions (from `PageHeader`, on
@@ -38173,6 +38178,893 @@ Usage fragment · Supply the application values shown below.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+---
+
+# MapMarker
+
+> A pin on a MapView, optionally numbered.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { MapMarker } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-marker
+
+A pin on a MapView, optionally numbered. With `onPress` it is a real button with a target of at least 48 px, in the
+tab order, that answers Enter and Space.
+
+## When to use
+
+- Use MapMarker in MapView.
+
+## When not to use
+
+- Use MapView for the full pattern.
+
+## Keyboard
+
+- Tab — moves to the map, its zoom and fit buttons, and every marker with onPress
+- Arrow keys — move the map while it has focus; + and - zoom
+- Enter / Space — press the focused marker or button
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | Name of the place. Announced to screen readers, and shown above the pin while it is selected. |
+| `position` (required) | `LatLng` |  | Where the tip of the pin stands. |
+| `icon` | `LucideIcon` |  | Icon inside the pin when there is no number. |
+| `isSelected` | `boolean` | `false` | Shows the label, enlarges the pin and brings it to the front. |
+| `number` | `number` |  | Number inside the pin, such as the order of a stop. It is announced before the label. |
+| `onPress` | `(() => void)` |  | Makes the marker a button. Without it the marker is only a picture. |
+| `tone` | `MapMarkerTone` | `"primary"` | Colour of the pin. Say the meaning in `label` too: colour alone is not enough. |
+
+## Examples
+
+### One address
+
+One point in `fitTo` opens the map at street level. Without `onPress` the marker is a picture, not a button. It needs a key to draw the map.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<div className="flex h-(--size-step-80)">
+  <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>
+    <MapMarker position={address.position} label={address.name} />
+  </MapView>
+</div>
+```
+
+## Tokens
+
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapSplit](https://kit.revido.co/components/map-split.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
+- [AddressFields](https://kit.revido.co/components/address-fields.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "position": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "Degrees north of the equator, from -90 to 90."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Degrees east of Greenwich, from -180 to 180."
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": false,
+      "description": "Where the tip of the pin stands."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of the place. Announced to screen readers, and shown above the pin while it is selected."
+    },
+    "number": {
+      "type": "number",
+      "description": "Number inside the pin, such as the order of a stop. It is announced before the label."
+    },
+    "icon": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Icon inside the pin when there is no number."
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "primary",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
+      "default": "primary"
+    },
+    "isSelected": {
+      "type": "boolean",
+      "description": "Shows the label, enlarges the pin and brings it to the front.",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "position",
+    "label"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `map-marker/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+
+## Unsupported props
+
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+---
+
+# MapProvider
+
+> Gives every map below it one Google Maps key and map ID.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { MapProvider } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-provider
+
+Gives every map below it one Google Maps key and map ID. Google's code is loaded once, when the first map appears,
+in the language of the Kit locale; pages without a map download nothing.
+
+## When to use
+
+- Use MapProvider in MapView.
+
+## When not to use
+
+- Use MapView for the full pattern.
+
+## Keyboard
+
+- Tab — moves to the map, its zoom and fit buttons, and every marker with onPress
+- Arrow keys — move the map while it has focus; + and - zoom
+- Enter / Space — press the focused marker or button
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `apiKey` (required) | `string \| undefined` |  | Browser key for the Google Maps JavaScript API. Every visitor can read it, so restrict it to that one API and to your own addresses. Without a key, maps show a designed "not set up" state and request nothing. |
+| `children` (required) | `ReactNode` |  | The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map. |
+| `mapId` (required) | `string` |  | Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode. |
+
+## Examples
+
+### Without a key
+
+With `apiKey` undefined nothing is requested from Google, and the map's own space says it is not set up yet. The rest of the page keeps working, also in tests and on a new developer's computer.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapProvider apiKey={undefined} mapId={googleMapId}>
+  <div className="flex h-(--size-step-80)">
+    <MapView label="Service area" defaultCenter={{ lat: 52.0907, lng: 5.1214 }} />
+  </div>
+</MapProvider>
+```
+
+## Tokens
+
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapSplit](https://kit.revido.co/components/map-split.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
+- [AddressFields](https://kit.revido.co/components/address-fields.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "apiKey": {
+      "type": "string",
+      "description": "Browser key for the Google Maps JavaScript API. Every visitor can read it, so restrict it to that one API and to\nyour own addresses. Without a key, maps show a designed \"not set up\" state and request nothing."
+    },
+    "mapId": {
+      "type": "string",
+      "description": "Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "apiKey",
+    "mapId",
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `map-provider/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+
+---
+
+# MapRoute
+
+> A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { MapRoute } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-route
+
+A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic.
+It says nothing to screen readers; give the distance, time and stops as text next to the map.
+
+## When to use
+
+- Use MapRoute in MapView.
+
+## When not to use
+
+- Use MapView for the full pattern.
+
+## Keyboard
+
+- Tab — moves to the map, its zoom and fit buttons, and every marker with onPress
+- Arrow keys — move the map while it has focus; + and - zoom
+- Enter / Space — press the focused marker or button
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `path` (required) | `string \| readonly LatLng[]` |  | The line to draw: points in order, or the encoded polyline that Google's routing services return. |
+| `tone` | `"primary" \| "neutral"` | `"primary"` | `primary` for the route in use, `neutral` for one that is done or only offered. |
+
+## Examples
+
+### Delivery day
+
+Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>
+  <div className="flex h-(--size-step-128)">
+    <MapView label="Today's deliveries" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>
+      <MapRoute path={encodedPolyline} />
+      <MapMarker position={depot} label="Start: depot" icon={Home} tone="neutral" />
+      {stops.map((stop, index) => (
+        <MapMarker
+          key={stop.id}
+          position={stop.position}
+          label={stop.name}
+          number={index + 1}
+          isSelected={stop.id === selectedId}
+          onPress={() => setSelectedId(stop.id)}
+        />
+      ))}
+      <MapMarker position={garage} label="End: garage" icon={Flag} tone="neutral" />
+    </MapView>
+  </div>
+</MapProvider>
+```
+
+## Tokens
+
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapSplit](https://kit.revido.co/components/map-split.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
+- [AddressFields](https://kit.revido.co/components/address-fields.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "description": "The line to draw: points in order, or the encoded polyline that Google's routing services return."
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "neutral"
+      ],
+      "description": "`primary` for the route in use, `neutral` for one that is done or only offered.",
+      "default": "primary"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "path"
+  ]
+}
+```
+
+## Candidates
+
+- `map-route/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+
+---
+
+# MapSplit
+
+> A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.
+
+- Status: **beta**
+- Category: Layout
+- Import: `import { MapSplit } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-split
+
+A list and a map of the same places. From 1024 px they stand side by side; below that a switch shows one at a time,
+and the other keeps its state. It fills a flex or grid parent; give that parent a height, so the list scrolls inside
+it. A map is created only once its side is shown, so Google does not charge for a map nobody opened.
+
+Use it for the stops of a day or the addresses of a team. For a map alone, use MapView.
+
+## When to use
+
+- Plan or follow a day of stops: the order in a list, the places on a map.
+- Let people find a record by name or by where it is.
+
+## When not to use
+
+- A map alone — use MapView.
+- Two panes that are not a list and a map — use ResizablePanelGroup.
+
+## Keyboard
+
+- ← / → — move between the list and map choices of the switch on small screens
+- Enter / Space — show the focused choice
+- Tab — from the switch into the side that is shown; the hidden side is skipped
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `list` (required) | `ReactNode` |  | The list side, usually a ListView of the same places the map shows. It scrolls on its own. |
+| `listLabel` (required) | `string` |  | Name of the list, for the switch and for screen readers. |
+| `map` (required) | `ReactNode` |  | The map side, usually one MapView. |
+| `mapLabel` (required) | `string` |  | Name of the map, for the switch and for screen readers. |
+| `onViewChange` | `((view: "list" \| "map") => void)` |  | Called when someone switches sides. |
+| `view` | `"list" \| "map"` |  | Which side small screens show. Leave it out to let the component remember it. |
+
+## Examples
+
+### Reorder a delivery day
+
+Eighteen stops. `onReorder` on the ListView changes the order, and the markers and the route follow because both sides read the same array. The live map needs a key; the list works without one.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const numbered = stops.map((stop, index) => ({ ...stop, number: index + 1 }));
+
+<div className="flex h-(--size-step-160)">
+  <MapSplit
+    listLabel="Stops"
+    mapLabel="Map"
+    list={
+      <ListView
+        aria-label="Stops in driving order"
+        items={numbered}
+        selectionMode="none"
+        onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}
+      >
+        {(stop) => (
+          <ListRow
+            id={stop.id}
+            title={stop.name}
+            subtitle={stop.area}
+            leading={{ kind: "icon", icon: <span className="text-xs font-semibold tabular-nums">{stop.number}</span> }}
+          />
+        )}
+      </ListView>
+    }
+    map={
+      <MapView label="Route of the day" defaultCenter={depot} fitTo={stops.map((stop) => stop.position)}>
+        <MapRoute path={stops.map((stop) => stop.position)} />
+        {numbered.map((stop) => (
+          <MapMarker key={stop.id} position={stop.position} label={stop.name} number={stop.number} />
+        ))}
+      </MapView>
+    }
+  />
+</div>
+```
+
+### Open a row on the map
+
+Control `view` to show the map when someone presses a row on a phone. On a wide screen both sides are already there, so only the selected marker changes. The live map needs a key.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [view, setView] = useState<"list" | "map">("list");
+
+<MapSplit
+  listLabel="Addresses"
+  mapLabel="Map"
+  view={view}
+  onViewChange={setView}
+  list={
+    <ListView
+      aria-label="Addresses"
+      items={addresses}
+      selectionMode="none"
+      onAction={(key) => {
+        setSelectedId(String(key));
+        setView("map");
+      }}
+    >
+      {(address) => <ListRow id={address.id} title={address.name} />}
+    </ListView>
+  }
+  map={
+    <MapView label="Addresses on the map" defaultCenter={center} fitTo={addresses.map((address) => address.position)}>
+      {addresses.map((address) => (
+        <MapMarker
+          key={address.id}
+          position={address.position}
+          label={address.name}
+          isSelected={address.id === selectedId}
+          onPress={() => setSelectedId(address.id)}
+        />
+      ))}
+    </MapView>
+  }
+/>
+```
+
+## Tokens
+
+- `background-inset`
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapView](https://kit.revido.co/components/map-view.md)
+- [ListView](https://kit.revido.co/components/list-view.md)
+- [SegmentedControl](https://kit.revido.co/components/segmented-control.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+- Slots: `list`, `map`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "list": {
+      "x-kit": "node",
+      "description": "The list side, usually a ListView of the same places the map shows. It scrolls on its own."
+    },
+    "map": {
+      "x-kit": "node",
+      "description": "The map side, usually one MapView."
+    },
+    "listLabel": {
+      "type": "string",
+      "description": "Name of the list, for the switch and for screen readers."
+    },
+    "mapLabel": {
+      "type": "string",
+      "description": "Name of the map, for the switch and for screen readers."
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "list",
+        "map"
+      ],
+      "description": "Which side small screens show. Leave it out to let the component remember it."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "list",
+    "map",
+    "listLabel",
+    "mapLabel"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onViewChange",
+    "payload": {
+      "type": "string",
+      "enum": [
+        "list",
+        "map"
+      ]
+    }
+  }
+]
+```
+
+## Candidates
+
+- `map-split/reorder-a-delivery-day` — Eighteen stops. `onReorder` on the ListView changes the order, and the markers and the route follow because both sides read the same array. The live map needs a key; the list works without one. (documented: Example requires local variables, functions or state.)
+
+## Unsupported props
+
+- `onViewChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+---
+
+# MapView
+
+> A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { MapView, MapProvider, MapMarker, MapRoute } from "@revido/kit/map";`
+- Live docs: https://kit.revido.co/components/map-view
+
+A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the Kit's light or dark mode and language,
+and shows its own loading, offline, failed and not-set-up states in the same space, so the page never moves.
+
+The map is created the first time it is actually visible, and closed maps are reused, because Google charges for
+every map created. Google's logo and terms stay visible, as its terms require.
+
+## When to use
+
+- Show where records are: the stops of a day, a customer's address, a service area.
+- Draw a planned route, with a number on every stop.
+
+## When not to use
+
+- A list of the same places next to the map — use MapSplit.
+- An address as text only — use AddressFields or a link to the maps app.
+- Turn-by-turn navigation — open the maps app on the device.
+
+## Keyboard
+
+- Tab — moves to the map, its zoom and fit buttons, and every marker with onPress
+- Arrow keys — move the map while it has focus; + and - zoom
+- Enter / Space — press the focused marker or button
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `defaultCenter` (required) | `LatLng` |  | Where the map starts when there is nothing to fit. |
+| `label` (required) | `string` |  | What the map shows, for screen readers, e.g. "Today's deliveries". |
+| `children` | `ReactNode` |  | MapMarker and MapRoute elements. They appear once the map does. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `defaultZoom` | `number` | `12` | Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building). |
+| `fitTo` | `readonly LatLng[]` |  | Points to bring into view: one shows its street, several show them all. The map moves again only when the points change, so it never jumps while someone looks around. A "Fit to view" button brings them back. |
+| `gestures` | `"cooperative" \| "greedy"` | `"cooperative"` | `cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only where the map fills the screen and there is no page to scroll. |
+| `onPress` | `((at: LatLng) => void)` |  | Called with the place someone pressed on the map itself, not on a marker. |
+| `showTraffic` | `boolean` | `false` | Draw live traffic on the roads. |
+
+## Examples
+
+### Delivery day
+
+Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>
+  <div className="flex h-(--size-step-128)">
+    <MapView label="Today's deliveries" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>
+      <MapRoute path={encodedPolyline} />
+      <MapMarker position={depot} label="Start: depot" icon={Home} tone="neutral" />
+      {stops.map((stop, index) => (
+        <MapMarker
+          key={stop.id}
+          position={stop.position}
+          label={stop.name}
+          number={index + 1}
+          isSelected={stop.id === selectedId}
+          onPress={() => setSelectedId(stop.id)}
+        />
+      ))}
+      <MapMarker position={garage} label="End: garage" icon={Flag} tone="neutral" />
+    </MapView>
+  </div>
+</MapProvider>
+```
+
+### One address
+
+One point in `fitTo` opens the map at street level. Without `onPress` the marker is a picture, not a button. It needs a key to draw the map.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<div className="flex h-(--size-step-80)">
+  <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>
+    <MapMarker position={address.position} label={address.name} />
+  </MapView>
+</div>
+```
+
+### Without a key
+
+With `apiKey` undefined nothing is requested from Google, and the map's own space says it is not set up yet. The rest of the page keeps working, also in tests and on a new developer's computer.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<MapProvider apiKey={undefined} mapId={googleMapId}>
+  <div className="flex h-(--size-step-80)">
+    <MapView label="Service area" defaultCenter={{ lat: 52.0907, lng: 5.1214 }} />
+  </div>
+</MapProvider>
+```
+
+## Tokens
+
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-step-12` — Kit inner-part size scale step 12 (48px). Parent layouts own component dimensions. (3rem)
+
+## Related
+
+- [MapSplit](https://kit.revido.co/components/map-split.md)
+- [EmptyState](https://kit.revido.co/components/empty-state.md)
+- [AddressFields](https://kit.revido.co/components/address-fields.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit/map`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "What the map shows, for screen readers, e.g. \"Today's deliveries\"."
+    },
+    "fitTo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Degrees north of the equator, from -90 to 90."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Degrees east of Greenwich, from -180 to 180."
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
+    },
+    "defaultCenter": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "Degrees north of the equator, from -90 to 90."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Degrees east of Greenwich, from -180 to 180."
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": false,
+      "description": "Where the map starts when there is nothing to fit."
+    },
+    "defaultZoom": {
+      "type": "number",
+      "description": "Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building).",
+      "default": 12
+    },
+    "gestures": {
+      "type": "string",
+      "enum": [
+        "cooperative",
+        "greedy"
+      ],
+      "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+      "default": "cooperative"
+    },
+    "showTraffic": {
+      "type": "boolean",
+      "description": "Draw live traffic on the roads.",
+      "default": false
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "MapMarker and MapRoute elements. They appear once the map does."
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "defaultCenter"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "Degrees north of the equator, from -90 to 90."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Degrees east of Greenwich, from -180 to 180."
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `map-view/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+
+## Unsupported props
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ---
 

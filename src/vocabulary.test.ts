@@ -8,12 +8,12 @@ import registry from "./generated/registry.json" with { type: "json" };
  * Kit never keeps a deprecated alias next to the canonical name (Button
  * `default` = `primary`, `destructive` = `danger`, Badge shadcn variants…).
  */
-const COMPONENTS = join(__dirname, "components");
+const SOURCES = ["components", "map"];
 
 function componentSources(): Array<{ file: string; source: string }> {
-  return readdirSync(COMPONENTS, { recursive: true, encoding: "utf8" })
+  return SOURCES.flatMap((dir) => readdirSync(join(__dirname, dir), { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".tsx") && !/\.(test|examples|demo)\.tsx$/.test(file))
-    .map((file) => ({ file, source: readFileSync(join(COMPONENTS, file), "utf8") }));
+    .map((file) => ({ file: `${dir}/${file}`, source: readFileSync(join(__dirname, dir, file), "utf8") })));
 }
 
 /**

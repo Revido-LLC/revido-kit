@@ -128,6 +128,16 @@ describe("motion contract", () => {
       }
     }
   });
+  it("never fades a React Aria overlay through inline opacity, which React Aria restores to 0 on touch", () => {
+    for (const path of componentFiles("components")) {
+      const text = source(path);
+      for (const [, name] of text.matchAll(/const (\w+) = m\.create\((?:ModalOverlay|Modal|Popover|Tooltip)\)/g)) {
+        for (const [tag] of text.matchAll(new RegExp(`<${name}\\b[\\s\\S]*?\\n\\s*>`, "g"))) {
+          expect(tag, path).not.toMatch(/(?:initial|animate|exit)=\{\{[^}]*\bopacity:/);
+        }
+      }
+    }
+  });
   it("reveals hover affordances on keyboard focus and keeps one ring and disabled opacity", () => {
     for (const path of componentFiles("components")) {
       const text = source(path);

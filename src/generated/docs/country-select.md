@@ -35,6 +35,7 @@ code use PhoneField.
 | `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `countries` | `readonly string[]` |  | Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name. |
+| `countryNames` | `CountryNames` |  | Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name. |
 | `defaultValue` | `string` |  | The initially selected country code (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
@@ -198,6 +199,21 @@ Usage fragment · Supply the application values shown below.
       },
       "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
     },
+    "countryNames": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/definitions/shared1"
+        }
+      ],
+      "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
+    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -212,7 +228,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "$ref": "#/definitions/shared1"
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -237,7 +253,12 @@ Usage fragment · Supply the application values shown below.
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+    }
+  }
 }
 ```
 
@@ -294,5 +315,6 @@ Usage fragment · Supply the application values shown below.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

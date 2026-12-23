@@ -56,6 +56,7 @@ fill that grows across the button while you hold.
 - [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
 - [ComboBox](https://kit.revido.co/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [CountrySelect](https://kit.revido.co/components/country-select.md) [beta]: Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.
+- [CurrencyField](https://kit.revido.co/components/currency-field.md) [beta]: Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.
 - [DatePicker](https://kit.revido.co/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [DateRangePicker](https://kit.revido.co/components/date-range-picker.md): Start and end date segments in one field with a range-calendar popover.
 - [EditableTitle](https://kit.revido.co/components/editable-title.md): Inline record title — always-on input or click-to-edit for peek headers.

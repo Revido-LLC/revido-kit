@@ -8,6 +8,7 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { useCountryName, type CountryNames } from "../../lib/country-names";
 import { controlInputVariants, type ControlVariant } from "../../lib/control-styles";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -78,6 +79,12 @@ export interface PhoneFieldProps {
   countries?: readonly PhoneFieldCountry[];
   /** Countries pinned above the rest of the list, in this order. */
   preferredCountries?: readonly PhoneFieldCountry[];
+  /**
+   * Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: "Shqipëri" }`)
+   * or a function. Needed for a language the browser has no names for; countries left out keep the browser's name.
+   * Keep the object or function stable between renders.
+   */
+  countryNames?: CountryNames;
   /** Called when the country changes, by the picker or by a pasted international number. */
   onCountryChange?: (country: PhoneFieldCountry) => void;
   /**
@@ -101,13 +108,14 @@ export interface PhoneFieldProps {
   autoFocus?: boolean;
   /** Called when the number input loses focus. */
   onBlur?: () => void;
-  /** Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. */
+  /** Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in. */
   size?: Exclude<FieldSize, "compact">;
   /** Visual treatment for both controls; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 }
 
-const PICKER_WIDTH = { sm: "w-(--size-step-20)", md: "w-(--size-step-24)", lg: "w-(--size-step-28)" } as const;
+/** Flag, the longest dialling code (`+998`) in the size's own text, and the chevron. Measured in `e2e/field-parts.spec.ts`. */
+const PICKER_WIDTH = { sm: "w-(--size-step-24)", md: "w-(--size-step-28)", lg: "w-(--size-step-30)" } as const;
 
 const digitCount = (text: string) => text.replace(/\D/g, "").length;
 /** Caret index just after the `digits`-th digit (or after a leading `+` when no digit precedes it). */
@@ -160,6 +168,7 @@ export function PhoneField({
   defaultCountry = "NL",
   countries,
   preferredCountries,
+  countryNames,
   onCountryChange,
   validate,
   isRequired,
@@ -280,19 +289,13 @@ export function PhoneField({
     : typeof errorMessage === "function" ? errorMessage({ reason, value: state.value, country: state.country, ...(typeof customMessage === "string" ? { message: customMessage } : {}) })
     : errorMessage ?? fallback;
 
-  const countryNames = useMemo(() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  }, [locale]);
+  const countryName = useCountryName(countryNames);
   const items = useMemo(() => {
     const option = (code: PhoneCountryCode) => {
       const callingCode = getPhoneCallingCode(code);
-      const countryName = countryNames?.of(code) ?? code;
+      const name = countryName(code);
       // Shared codes (+1 US/CA, +44 GB/JE/GG) are told apart by the name under the code; search matches both.
-      return { id: code, label: `+${callingCode}`, description: countryName, leading: { kind: "flag" as const, country: code }, keywords: [countryName, callingCode, `+${callingCode}`] };
+      return { id: code, label: `+${callingCode}`, description: name, leading: { kind: "flag" as const, country: code }, keywords: [name, callingCode, `+${callingCode}`] };
     };
     const preferred = (preferredCountries ?? []).filter((code, index, list): code is PhoneCountryCode => isPhoneCountryCode(code) && allowed(code) && list.indexOf(code) === index);
     const pinned = new Set<string>(preferred);
@@ -305,7 +308,7 @@ export function PhoneField({
       { id: "all", options: rest },
     ];
     return sections;
-  }, [allowed, allowedList, countries, countryNames, locale, preferredCountries]);
+  }, [allowed, allowedList, countries, countryName, locale, preferredCountries]);
 
   return (
     <AriaTextField
@@ -342,7 +345,7 @@ export function PhoneField({
         }}
       >
         <ComboBox
-          aria-label={t("Country code: {country} (+{code})", { country: countryNames?.of(state.country) ?? state.country, code: getPhoneCallingCode(state.country) })}
+          aria-label={t("Country code: {country} (+{code})", { country: countryName(state.country), code: getPhoneCallingCode(state.country) })}
           items={items}
           selectedKey={state.country}
           onSelectionChange={handleCountry}

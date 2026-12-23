@@ -5,7 +5,7 @@ import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { NumberField } from "./number-field";
 
-const SIZES = ["md", "compact"] as const;
+const SIZES = ["md", "compact", "lg"] as const;
 const FORMATS = ["plain", "currency EUR", "percent", "hours"] as const;
 const FORMAT_OPTIONS: Record<
   (typeof FORMATS)[number],
@@ -50,7 +50,7 @@ export const { meta, examples } = defineExamples(
       "radius-control",
       "size-control",
     ],
-    related: ["Slider", "Input"],
+    related: ["CurrencyField", "Slider", "Input"],
     controls: {
       size: { type: "select", options: SIZES, default: "md" },
       format: { type: "select", options: FORMATS, default: "plain" },
@@ -136,18 +136,16 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Quantity with stepper",
-      description: "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
+      description: "− / + buttons for small quantities. `size=\"lg\"` puts a 44px button on each side for touch. `separators` states how numbers are written for a language the browser has no data for, so `3,80` stays 3.8.",
       render: () => (
-        <NumberField
-          className="w-(--size-step-40)"
-          label="Seats"
-          showStepper
-          defaultValue={3}
-          minValue={1}
-          maxValue={50}
-        />
+        <div className="flex w-(--size-step-48) flex-col gap-4">
+          <NumberField label="Seats" showStepper defaultValue={3} minValue={1} maxValue={50} />
+          <NumberField label="Weight" endAdornment="kg" size="lg" align="end" showStepper step={0.5} minValue={0} defaultValue={3.8} separators={{ decimal: ",", group: "." }} />
+        </div>
       ),
-      code: `<NumberField label="Seats" showStepper minValue={1} maxValue={50} />`,
+      code: `<NumberField label="Seats" showStepper minValue={1} maxValue={50} />
+<NumberField label="Weight" endAdornment="kg" size="lg" align="end" showStepper step={0.5}
+  separators={{ decimal: ",", group: "." }} />`,
     },
     {
       name: "Percentage and validation",

@@ -40,6 +40,7 @@ notes (TextField).
 | `autoFocus` | `boolean` |  | Moves focus to the number input on mount. |
 | `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly PhoneFieldCountry[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
+| `countryNames` | `CountryNames` |  | Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: "Shqipëri" }`) or a function. Needed for a language the browser has no names for; countries left out keep the browser's name. Keep the object or function stable between renders. |
 | `defaultCountry` | `PhoneFieldCountry` | `"NL"` | Country selected while the value doesn't name one (ISO 3166-1 alpha-2). |
 | `defaultValue` | `string` |  | The initial E.164 value (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
@@ -55,7 +56,7 @@ notes (TextField).
 | `onCountryChange` | `((country: PhoneFieldCountry) => void)` |  | Called when the country changes, by the picker or by a pasted international number. |
 | `placeholder` | `string` |  | Hint shown in the number input while it is empty, e.g. `"06 12345678"`. |
 | `preferredCountries` | `readonly PhoneFieldCountry[]` |  | Countries pinned above the rest of the list, in this order. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in. |
 | `validate` | `((value: string, details: PhoneFieldChangeDetails) => string \| true)` |  | Extra rule on top of the built-in check, run on the E.164 value of a real number. Return an error message to fail, or `true`/`null`/`undefined` to pass. |
 | `value` | `string` |  | The E.164 value (controlled), e.g. `"+31612345678"`; `""` when empty. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for both controls; choose the variant that matches its context and emphasis. |
@@ -152,7 +153,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "$ref": "#/definitions/shared1"
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -183,6 +184,21 @@ Usage fragment · Supply the application values shown below.
         "type": "string"
       },
       "description": "Countries pinned above the rest of the list, in this order."
+    },
+    "countryNames": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/definitions/shared1"
+        }
+      ],
+      "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
     },
     "validate": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -223,7 +239,7 @@ Usage fragment · Supply the application values shown below.
         "md",
         "lg"
       ],
-      "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+      "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in.",
       "default": "md"
     },
     "variant": {
@@ -242,6 +258,11 @@ Usage fragment · Supply the application values shown below.
   "patternProperties": {
     "^aria-(label)$": {
       "type": "string"
+    }
+  },
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
     }
   }
 }
@@ -312,6 +333,7 @@ Usage fragment · Supply the application values shown below.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
 - `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `validate` — Function/render prop requires application code; it is not a literal or binding.
 - `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -1,17 +1,32 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useMemo, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useMemo, useRef, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { filterDOMProps } from "react-aria/filterDOMProps";
+import { useNumberField } from "react-aria/useNumberField";
 import {
   Button as AriaButton,
+  ButtonContext,
+  FieldErrorContext,
+  FormContext,
   Group,
+  GroupContext,
   Input,
-  NumberField as AriaNumberField,
+  InputContext,
+  LabelContext,
+  NumberFieldContext,
+  NumberFieldStateContext,
+  Provider,
+  TextContext,
   type NumberFieldProps as AriaNumberFieldProps,
+  useContextProps,
   useLocale,
+  useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, type ControlShape, type ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants, controlLargeAffordance, type ControlShape, type ControlVariant } from "../../lib/control-styles";
+import type { NumberSeparators } from "../../lib/number-text";
+import { useKitTranslation } from "../../providers/kit-messages";
 import {
   FieldAdornment,
   FieldHelp,
@@ -22,9 +37,14 @@ import {
   type FieldChromeProps,
   type FieldSize,
 } from "../field/field";
+import { useNumberState } from "./use-number-state";
 
-
-export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style">, FieldChromeProps {
+export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style" | "render">, FieldChromeProps {
+  /**
+   * The characters numbers are written with, such as `{ decimal: ",", group: "." }`. Default: the locale's. Set them
+   * for a language the browser has no number data for (Chromium then quietly uses English), such as Albanian.
+   */
+  separators?: NumberSeparators;
   /**
    * Software keyboard on touch devices. Default: `decimal` when the format allows
    * fractions, else `numeric` — chosen from the format, never the device, so the
@@ -37,13 +57,16 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   className?: string;
   /** Classes for the bordered control. */
   controlClassName?: string;
-  /** `md` 32px (default) or `compact` 28px for tables and toolbars. */
+  /** `md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides. */
   size?: FieldSize;
   /** Visual treatment for the number field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
   shape?: ControlShape;
-  /** Show − / + buttons. Off by default; arrow keys and the wheel still step. */
+  /**
+   * Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's
+   * languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.
+   */
   showStepper?: boolean;
   /** Placeholder shown while empty. */
   placeholder?: string;
@@ -59,7 +82,11 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
  * A localized number input for money, quantities, hours and percentages.
  * Formats with `Intl.NumberFormat` options (`formatOptions`), parses what the
  * user types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /
- * `maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.
+ * `maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows
+ * and buttons follow the step: a typed 15 stays 15. Tabular numerals.
+ *
+ * `3,80` is read as 3.8 in every language, never as 380. Decimals a format does not
+ * allow are rounded when the field loses focus.
  *
  * Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
  * for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
@@ -85,36 +112,84 @@ export function NumberField({
   ...props
 }: NumberFieldProps) {
   const { locale } = useLocale();
-  const stepButtonClassName = cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active");
+  const translate = useKitTranslation();
+  [props, ref] = useContextProps(props, ref as never, NumberFieldContext as never) as [typeof props, typeof ref];
+  const { separators, isDisabled, isReadOnly, isRequired, name, form } = props;
+  const formBehavior = useSlottedContext(FormContext)?.validationBehavior;
+  const validationBehavior = props.validationBehavior ?? formBehavior ?? "native";
+  const inputRef = useRef<HTMLInputElement>(null);
+  const state = useNumberState({ ...props, locale, validationBehavior }, separators);
+  const nameForButtons = { label: props["aria-label"] ?? (typeof label === "string" ? label : "") };
+  const field = useNumberField({
+    ...withoutData(props),
+    label,
+    validationBehavior,
+    decrementAriaLabel: props.decrementAriaLabel ?? translate("Decrease {label}", nameForButtons)?.trim(),
+    incrementAriaLabel: props.incrementAriaLabel ?? translate("Increase {label}", nameForButtons)?.trim(),
+  }, state, inputRef);
+  const { isInvalid, validationErrors, validationDetails } = field;
   const keyboard = useMemo(
     () => inputMode ?? defaultInputMode(locale, props.formatOptions, props.minValue),
     [inputMode, locale, props.formatOptions, props.minValue],
   );
+  const domProps = filterDOMProps(props, { global: true });
+  delete domProps.id;
+  // `lg` is the touch size: a real 44px box on each side of the number, like a stepper on a phone.
+  const atSides = showStepper && size === "lg";
+  const stepButtonClassName = cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active", atSides && controlLargeAffordance);
+  const decrement = <AriaButton slot="decrement" className={stepButtonClassName}><Minus aria-hidden /></AriaButton>;
+  const increment = <AriaButton slot="increment" className={stepButtonClassName}><Plus aria-hidden /></AriaButton>;
   return (
-    <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
-      <Group className={cn(fieldControlVariants({ size, variant, shape }), showStepper && "pe-1", controlClassName)}>
-        {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
-        <Input
-          placeholder={placeholder}
-          inputMode={keyboard}
-          className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
-        />
-        {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
-        {showStepper ? (
-          <span className="flex shrink-0 items-center gap-0.5">
-            <AriaButton slot="decrement" className={stepButtonClassName}>
-              <Minus aria-hidden />
-            </AriaButton>
-            <AriaButton slot="increment" className={stepButtonClassName}>
-              <Plus aria-hidden />
-            </AriaButton>
-          </span>
-        ) : null}
-      </Group>
-      <FieldHelp description={description} errorMessage={errorMessage} />
-    </AriaNumberField>
+    <Provider
+      values={[
+        [NumberFieldStateContext, state],
+        [GroupContext, field.groupProps],
+        [InputContext, { ...field.inputProps, ref: inputRef }],
+        [LabelContext, field.labelProps],
+        [ButtonContext, { slots: { increment: field.incrementButtonProps, decrement: field.decrementButtonProps } }],
+        [TextContext, { slots: { description: field.descriptionProps, errorMessage: field.errorMessageProps } }],
+        [FieldErrorContext, { isInvalid, validationErrors, validationDetails }],
+      ]}
+    >
+      <div
+        {...domProps}
+        ref={ref}
+        slot={props.slot || undefined}
+        data-rac=""
+        data-slot="number-field"
+        data-disabled={isDisabled || undefined}
+        data-readonly={isReadOnly || undefined}
+        data-required={isRequired || undefined}
+        data-invalid={isInvalid || undefined}
+        className={cn(fieldStyles.root, className)}
+      >
+        {label ? <FieldLabel>{label}</FieldLabel> : null}
+        <Group className={cn(fieldControlVariants({ size, variant, shape }), showStepper && (atSides ? "px-0" : "pe-1"), controlClassName)}>
+          {atSides ? decrement : null}
+          {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
+          <Input
+            placeholder={placeholder}
+            inputMode={keyboard}
+            className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
+          />
+          {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
+          {atSides ? increment : showStepper ? (
+            <span className="flex shrink-0 items-center gap-0.5">
+              {decrement}
+              {increment}
+            </span>
+          ) : null}
+        </Group>
+        <FieldHelp description={description} errorMessage={errorMessage} />
+        {name ? <input type="hidden" name={name} form={form} value={Number.isNaN(state.numberValue) ? "" : state.numberValue} disabled={isDisabled || undefined} /> : null}
+      </div>
+    </Provider>
   );
+}
+
+/** Test ids and state hooks belong on the root only. */
+function withoutData<P extends object>(props: P): P {
+  return Object.fromEntries(Object.entries(props).filter(([key]) => !key.startsWith("data-"))) as P;
 }
 
 /** `decimal` when the number format allows fractions, else `numeric`. */

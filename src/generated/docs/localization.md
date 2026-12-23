@@ -63,7 +63,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
 | button/button | `(opens in a new tab)`; `Enter` |
 | button/hold-to-confirm-button | `Press and hold for {seconds} seconds to confirm.` |
-| calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `Last 30 days`; `Last 7 days`; `Last month`; `Later years`; `Next year`; `Pick an end date`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Year to date`; `{count} day`; `{count} days` |
+| calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `First available date`; `Last 30 days`; `Last 7 days`; `Last available date`; `Last month`; `Later years`; `Next`; `Next year`; `Pick an end date`; `Previous`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Today, {date}`; `Today, {date} selected`; `Year to date`; `{count} day`; `{count} days`; `{date} selected` |
 | callout/callout | `Dismiss message`; `Hide details`; `Show details` |
 | callout/checklist | `Add`; `Blocked`; `Done`; `Missing`; `Open`; `Optional`; `Requirements`; `Requirements ready`; `Show {count} more requirements`; `To do`; `{action} {label}`; `{count} done` |
 | card/collapsible-card | `Hide details`; `Show details` |
@@ -82,9 +82,11 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | conversation-empty/conversation-empty | `Suggestions` |
 | conversation/conversation-outline | `Your messages`; `Your questions` |
 | conversation/conversation | `Conversation`; `Jump to latest` |
+| currency-field/currency-field | `Enter a number without a minus sign.`; `Enter a valid amount.`; `Enter a whole number, without decimals.`; `Enter an amount.`; `Enter {max} or less.`; `Enter {min} or more.`; `Use at most {count} decimals.` |
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Enter`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Tab`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
 | data-table/data-table | `Loading`; `Loading {label}`; `No rows`; `Select {row}` |
-| date-picker/date-picker | `Add date`; `Add dates`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |
+| date-picker/date-picker | `Add date`; `Add dates`; `Calendar`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |
+| date-picker/date-segment | `AM/PM`; `Day`; `Empty`; `Hour`; `Minute`; `Month`; `Second`; `Year`; `dd`; `mm`; `yyyy` |
 | description-list/description-list | `None` |
 | dialog/dialog | `Cancel` |
 | disclosure/disclosure | `No {label} yet`; `items`; `{count} items` |
@@ -111,6 +113,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
 | model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
 | multi-combobox/multi-combobox | `Backspace`; `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
+| number-field/number-field | `Decrease {label}`; `Increase {label}` |
 | one-time-code-field/one-time-code-field | `Backspace`; `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
 | page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
@@ -178,6 +181,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editor/text-style-controls | `Default`; `Font`; `Font size`; `Highlight color`; `Text color` |
 | editor/types | `Basic blocks`; `Lists`; `Other` |
 | editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
+| lib/date-names | `Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec`; `January, February, March, April, May, June, July, August, September, October, November, December`; `Mon, Tue, Wed, Thu, Fri, Sat, Sun`; `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`; `{month} {year}`; `{month}/{day}/{year}`; `{weekday}, {month} {day}`; `{weekday}, {month} {day}, {year}` |
 <!-- /generated:messages -->
 
 ## Existing overrides retained

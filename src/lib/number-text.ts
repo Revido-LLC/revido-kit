@@ -1,0 +1,124 @@
+import { cachedNumberFormat } from "./intl-formatters";
+
+/** The characters a number is written with. Set what you know; the locale fills in the rest. */
+export interface NumberSeparators {
+  /** Between the whole part and the decimals, such as `,` in `3,80`. */
+  decimal?: string;
+  /** Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space. */
+  group?: string;
+}
+
+/** @internal */
+export type ResolvedSeparators = Required<NumberSeparators>;
+
+const NO_BREAK_SPACE = "\u00a0";
+/** Characters that only ever group digits: spaces of every width and apostrophes. */
+const GROUP_ONLY = /[\s'’]/u;
+const POINTS = ".,٫٬";
+
+/**
+ * The separators to read and write numbers with: the app's, else the locale's. Browsers without number data for a
+ * language quietly use English, so an app in such a language has to say what it needs.
+ * @internal
+ */
+export function resolveSeparators(locale: string, separators?: NumberSeparators, numberingSystem?: string): ResolvedSeparators {
+  const parts = cachedNumberFormat(locale, { useGrouping: true, minimumFractionDigits: 1, ...(numberingSystem ? { numberingSystem } : {}) }).formatToParts(1234567.8);
+  const own = {
+    decimal: parts.find((part) => part.type === "decimal")?.value ?? ".",
+    group: parts.find((part) => part.type === "group")?.value ?? ",",
+  };
+  const spaced = (value?: string) => value === " " ? NO_BREAK_SPACE : value;
+  let decimal = spaced(separators?.decimal) ?? own.decimal;
+  let group = spaced(separators?.group) ?? own.group;
+  // Only one was given and it is the locale's other one ("," for decimals in English): they swap places.
+  if (decimal === group) {
+    if (separators?.group === undefined) group = own.decimal === decimal ? own.group : own.decimal;
+    else decimal = own.group === group ? own.decimal : own.group;
+    if (decimal === group) group = decimal === "." ? "," : ".";
+  }
+  return { decimal, group };
+}
+
+/** Writes parts of a formatted number with the app's separators. @internal */
+export function formatWithSeparators(format: Intl.NumberFormat, value: number, separators: ResolvedSeparators): string {
+  return format.formatToParts(value)
+    .map((part) => part.type === "group" ? separators.group : part.type === "decimal" ? separators.decimal : part.value).join("");
+}
+
+/** The digits of a number as written: `12.500,00` in German is `{ integer: "12500", fraction: "00" }`. @internal */
+export interface NumberDigits {
+  integer: string;
+  /** Undefined when there is no decimal separator. */
+  fraction: string | undefined;
+}
+
+const isDigit = (char: string) => /\p{Nd}/u.test(char);
+
+/** True for every character that may separate digits, whatever the locale. @internal */
+export function isSeparator(char: string, separators: ResolvedSeparators): boolean {
+  return POINTS.includes(char) || GROUP_ONLY.test(char) || char === separators.decimal || char === separators.group;
+}
+
+/** Where the number sits in a text with a unit or a sign around it; null when there are no digits. @internal */
+export function findNumber(text: string, separators: ResolvedSeparators): { start: number; end: number } | null {
+  let start = 0;
+  while (start < text.length && !isDigit(text[start]!)) start += 1;
+  if (start === text.length) return null;
+  let end = start;
+  while (end < text.length && (isDigit(text[end]!) || isSeparator(text[end]!, separators))) end += 1;
+  while (end > start && GROUP_ONLY.test(text[end - 1]!)) end -= 1;
+  // ".5"
+  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!)) start -= 1;
+  return { start, end };
+}
+
+/** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. */
+function areGroups(groups: string[]): boolean {
+  const [first = "", ...rest] = groups;
+  const last = rest.pop();
+  return first.length > 0 && first.length <= 3 && last?.length === 3 && rest.every((group) => group.length === 2 || group.length === 3);
+}
+
+/**
+ * Reads digits with separators by the locale's rules, and never makes a number larger by dropping a decimal separator:
+ * `3,80` is 3.8 in English too, because no group of thousands has two digits. Returns null when the text cannot be read
+ * one way only.
+ *
+ * `inserted` holds the separators a person typed or pasted. Those left over from formatting only group: `1,234` with
+ * its last digit deleted is 123.
+ * @internal
+ */
+export function readDigits(text: string, separators: ResolvedSeparators, inserted: string = text): NumberDigits | null {
+  const typed = (char: string) => inserted.includes(char);
+  const isPoint = (char: string) => !isDigit(char) && !GROUP_ONLY.test(char);
+  const plain = (value: string) => Array.from(value).filter(isDigit).join("");
+  const found = Array.from(text).filter((char) => !isDigit(char));
+  const points = found.filter(isPoint);
+  const last = points.at(-1);
+
+  // Which point starts the decimals, if one does.
+  let decimal: string | undefined;
+  if (last !== undefined && points.filter((char) => char === last).length === 1) {
+    const [before = "", after = ""] = text.split(last);
+    const isGroup = after.length === 3 && before.length <= 3 && !/^0*$/.test(before);
+    // Next to other separators the last one starts the decimals; alone it does unless it can only be a group.
+    if (last === separators.decimal || found.length > 1 || (typed(last) && !isGroup)) decimal = last;
+  }
+  const [whole = "", fraction] = decimal === undefined ? [text] : text.split(decimal);
+  if (fraction !== undefined && Array.from(fraction).some((char) => !isDigit(char))) return null;
+  // A second kind of grouping character is not a number: "1.234 567,8,9".
+  const groupers = new Set(Array.from(whole).filter((char) => !isDigit(char)).map((char) => GROUP_ONLY.test(char) ? " " : char));
+  if (groupers.size > 1) return null;
+  const typedGroups = Array.from(whole).some((char) => !isDigit(char) && typed(char));
+  if (typedGroups && !areGroups(whole.split(/[^\p{Nd}]/u))) return null;
+  return { integer: plain(whole), fraction };
+}
+
+/** The characters `next` has that `previous` had not, by the part that changed. @internal */
+export function insertedText(previous: string, next: string): string {
+  let start = 0;
+  while (start < previous.length && previous[start] === next[start]) start += 1;
+  let end = 0;
+  while (end < previous.length - start && end < next.length - start && previous.at(-1 - end) === next.at(-1 - end)) end += 1;
+  return next.slice(start, next.length - end);
+}

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
@@ -207,5 +207,30 @@ describe("PhoneField", () => {
   it("sizes both controls on the shared scale", () => {
     render(<PhoneField label="Phone" size="lg" />);
     expect(numberInput().className).toContain("h-control-height-lg");
+  });
+});
+
+describe("PhoneField country names", () => {
+  const names = { AL: "Shqipëri", IT: "Itali" };
+  it("lists, searches and announces the app's country names", () => {
+    render(<PhoneField label="Phone" defaultCountry="AL" countries={["AL", "IT", "NL"]} countryNames={names} />);
+    const picker = countryInput();
+    expect(picker).toHaveAccessibleName("Country code: Shqipëri (+355)");
+    act(() => picker.focus());
+    type(picker, "ital");
+    const options = within(screen.getByRole("listbox")).getAllByRole("option");
+    expect(options).toHaveLength(1);
+    expect(options[0]).toHaveTextContent("Itali");
+  });
+
+  it("takes a function and keeps the browser's name for what it does not know", () => {
+    render(<PhoneField label="Phone" defaultCountry="NL" countryNames={(code) => code === "AL" ? "Shqipëri" : undefined} />);
+    expect(countryInput()).toHaveAccessibleName("Country code: Netherlands (+31)");
+  });
+
+  it("uses 16px text on touch at size lg", () => {
+    render(<PhoneField label="Phone" size="lg" />);
+    expect(numberInput()).toHaveClass("pointer-coarse:text-base");
+    expect(countryInput().closest("[role=group]")).toHaveClass("pointer-coarse:text-base");
   });
 });

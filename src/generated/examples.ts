@@ -41,6 +41,7 @@ import * as conversationEmptyExamples from "../components/conversation-empty/con
 import * as countChipExamples from "../components/count-chip/count-chip.examples";
 import * as countryFlagExamples from "../components/country-flag/country-flag.examples";
 import * as countrySelectExamples from "../components/country-select/country-select.examples";
+import * as currencyFieldExamples from "../components/currency-field/currency-field.examples";
 import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
@@ -237,6 +238,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "count-chip": countChipExamples,
   "country-flag": countryFlagExamples,
   "country-select": countrySelectExamples,
+  "currency-field": currencyFieldExamples,
   "data-grid": dataGridExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,

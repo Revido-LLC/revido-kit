@@ -1,0 +1,144 @@
+import { NumberParser } from "@internationalized/number";
+import { useMemo, useState } from "react";
+import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
+import { findNumber, formatWithSeparators, insertedText, isSeparator, readDigits, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
+
+/** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
+function tidy(value: number): number {
+  return Number(value.toPrecision(15));
+}
+
+/**
+ * React Aria's number field state with the Kit's own reading of numbers. React Aria drops the separators a locale does
+ * not expect, so `3,80` became 380 in English (and in every language the browser has no data for), and it moves a typed
+ * or stored value to the nearest step. Here text is read by `readDigits`, and only the arrows and buttons use the step.
+ * @internal
+ */
+export function useNumberState(options: NumberFieldStateOptions, separators?: NumberSeparators): NumberFieldState {
+  const { locale, value, defaultValue, onChange, minValue, maxValue, step, isDisabled, isReadOnly, commitBehavior } = options;
+  const optionsKey = JSON.stringify(options.formatOptions ?? {});
+  const { decimal, group } = separators ?? {};
+  const text = useMemo(() => createNumberText(locale, JSON.parse(optionsKey) as Intl.NumberFormatOptions, { decimal, group }), [locale, optionsKey, decimal, group]);
+
+  const min = minValue === undefined || Number.isNaN(minValue) ? -Infinity : minValue;
+  const max = maxValue === undefined || Number.isNaN(maxValue) ? Infinity : maxValue;
+  const clamp = (number: number) => commitBehavior === "validate" ? number : clampRange(number, min, max);
+
+  const [initial] = useState(() => clamp(value ?? defaultValue ?? NaN));
+  const [ownNumber, setOwnNumber] = useState(initial);
+  const number = value === undefined ? ownNumber : clamp(value ?? NaN);
+  const setNumber = (next: number) => {
+    if (Object.is(next, number)) return;
+    if (value === undefined) setOwnNumber(next);
+    onChange?.(next);
+  };
+
+  // What is shown, and which of its separators a person put there (the others came from formatting).
+  const [shown, setShown] = useState(() => ({ text: text.format(number), inserted: "" }));
+  const show = (next: number) => setShown({ text: text.format(next), inserted: "" });
+  const [previous, setPrevious] = useState({ number, text });
+  if (!Object.is(previous.number, number) || previous.text !== text) {
+    setPrevious({ number, text });
+    show(number);
+  }
+
+  // React Aria's state keeps doing the validation, on our number.
+  const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
+  const parsed = useMemo(() => text.parse(shown.text, shown.inserted), [text, shown]);
+
+  const stepSize = step !== undefined && step > 0 ? step : text.isPercent ? 0.01 : 1;
+  // Steps count from the minimum, else from 0: 1, 6, 11, … The next one in the direction, never the nearest one.
+  const origin = Number.isFinite(min) ? min : 0;
+  const stepFrom = (from: number, direction: 1 | -1) => {
+    const steps = tidy((from - origin) / stepSize);
+    const next = tidy(origin + (direction === 1 ? Math.floor(steps) + 1 : Math.ceil(steps) - 1) * stepSize);
+    // Past the last whole step within the range the value stays where it is.
+    return direction === 1 ? (next > max ? undefined : Math.max(next, min)) : next < min ? undefined : Math.min(next, lastStep());
+  };
+  const lastStep = () => Number.isFinite(max) ? tidy(origin + Math.floor(tidy((max - origin) / stepSize)) * stepSize) : Infinity;
+  const canStep = !isDisabled && !isReadOnly;
+  const next = Number.isNaN(parsed) ? undefined : stepFrom(parsed, 1);
+  const before = Number.isNaN(parsed) ? undefined : stepFrom(parsed, -1);
+
+  const moveTo = (target: number | undefined) => {
+    if (target === undefined) return;
+    if (Object.is(target, number)) show(target);
+    setNumber(target);
+    base.commitValidation();
+  };
+
+  return {
+    ...base,
+    inputValue: shown.text,
+    setInputValue: (nextText) => setShown((current) => ({
+      text: nextText,
+      inserted: Array.from(current.inserted + insertedText(current.text, nextText)).filter((char) => nextText.includes(char)).join(""),
+    })),
+    numberValue: parsed,
+    defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
+    setNumberValue: setNumber,
+    validate: (candidate) => text.isPartial(candidate, minValue, maxValue),
+    canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
+    canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
+    // From empty the first step lands on the range's own edge, or on 0.
+    increment: () => moveTo(Number.isNaN(parsed) ? clampRange(Number.isFinite(min) ? min : 0, min, max) : next),
+    decrement: () => moveTo(Number.isNaN(parsed) ? clampRange(Number.isFinite(max) ? lastStep() : 0, min, max) : before),
+    incrementToMax: () => moveTo(Number.isFinite(max) ? lastStep() : undefined),
+    decrementToMin: () => moveTo(Number.isFinite(min) ? min : undefined),
+    commit: (override?: string) => {
+      const source = override ?? shown.text;
+      if (source === "") {
+        setNumber(NaN);
+        if (value === undefined) show(NaN); else show(number);
+        return;
+      }
+      const read = override === undefined ? parsed : text.parse(override, override);
+      if (Number.isNaN(read)) {
+        show(number);
+        return;
+      }
+      const next = text.round(clamp(read));
+      setNumber(next);
+      // A controlled field shows the number it was given until the app accepts the new one.
+      show(value === undefined ? next : number);
+      if (!Object.is(next, number)) base.commitValidation();
+    },
+  };
+}
+
+function clampRange(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+/** Reads and writes numbers for one locale, format and set of separators. */
+function createNumberText(locale: string, formatOptions: Intl.NumberFormatOptions, custom: NumberSeparators) {
+  const format = new Intl.NumberFormat(locale, formatOptions);
+  const { style, maximumFractionDigits } = format.resolvedOptions();
+  const separators = resolveSeparators(locale, custom);
+  const isCustom = custom.decimal !== undefined || custom.group !== undefined;
+  // React Aria's parser knows signs, units, percent and other digits; it only gets separators it cannot misread.
+  // Decimals are read even when the format shows none: refusing the separator would turn 3.80 into 380.
+  const parser = new NumberParser(locale, maximumFractionDigits === 0 ? { ...formatOptions, maximumFractionDigits: 16, minimumFractionDigits: 0 } : formatOptions);
+  const parse = (text: string, inserted: string): number => {
+    const range = findNumber(text, separators);
+    if (!range) return parser.parse(text);
+    const digits = readDigits(text.slice(range.start, range.end), separators, inserted);
+    if (!digits) return NaN;
+    const system = parser.getNumberingSystem(digits.integer || digits.fraction || "0");
+    const { decimal } = resolveSeparators(locale, undefined, system);
+    return parser.parse(`${text.slice(0, range.start)}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${text.slice(range.end)}`);
+  };
+  const write = (value: number) => Number.isNaN(value) ? "" : isCustom ? formatWithSeparators(format, value, separators) : format.format(value);
+  return {
+    isPercent: style === "percent",
+    format: write,
+    parse,
+    round: (value: number) => parse(write(value), ""),
+    isPartial: (text: string, minValue?: number, maxValue?: number) => {
+      const range = findNumber(text, separators);
+      // Separators in the number are judged when it is read, so that none is dropped on the way.
+      const bare = range ? text.slice(0, range.start) + Array.from(text.slice(range.start, range.end)).filter((char) => !isSeparator(char, separators)).join("") + text.slice(range.end) : text;
+      return parser.isValidPartialNumber(bare, minValue, maxValue);
+    },
+  };
+}

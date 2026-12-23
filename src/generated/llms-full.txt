@@ -56,6 +56,7 @@ fill that grows across the button while you hold.
 - [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
 - [ComboBox](https://kit.revido.co/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [CountrySelect](https://kit.revido.co/components/country-select.md) [beta]: Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.
+- [CurrencyField](https://kit.revido.co/components/currency-field.md) [beta]: Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.
 - [DatePicker](https://kit.revido.co/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [DateRangePicker](https://kit.revido.co/components/date-range-picker.md): Start and end date segments in one field with a range-calendar popover.
 - [EditableTitle](https://kit.revido.co/components/editable-title.md): Inline record title — always-on input or click-to-edit for peek headers.
@@ -6657,6 +6658,9 @@ follow the locale (KitProvider `locale`). Today is cobalt with a dot, the
 selection a cobalt cap; a footer shows the choice and a Today shortcut.
 Arrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.
 
+For a language the browser has no names for (it then shows "M12" or English),
+translate the month and weekday lists in the Kit's messages.
+
 Use inline when the date is the main input (scheduling). In forms use
 DatePicker, which opens this in a popover. Values are
 `@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
@@ -6686,6 +6690,7 @@ DatePicker, which opens this in a popover. Values are
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
+| `size` | `CalendarSize` | `"md"` | `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. |
 | `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
@@ -6787,6 +6792,15 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+      "default": "md"
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -16504,6 +16518,7 @@ code use PhoneField.
 | `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `countries` | `readonly string[]` |  | Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name. |
+| `countryNames` | `CountryNames` |  | Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name. |
 | `defaultValue` | `string` |  | The initially selected country code (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
@@ -16667,6 +16682,21 @@ Usage fragment · Supply the application values shown below.
       },
       "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
     },
+    "countryNames": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/definitions/shared1"
+        }
+      ],
+      "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
+    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -16681,7 +16711,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "$ref": "#/definitions/shared1"
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -16706,7 +16736,12 @@ Usage fragment · Supply the application values shown below.
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+    }
+  }
 }
 ```
 
@@ -16763,8 +16798,425 @@ Usage fragment · Supply the application values shown below.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+---
+
+# CurrencyField
+
+> Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { CurrencyField } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/currency-field
+
+An amount of money, or of any unit, as whole numbers or with decimals. Groups digits while someone types without
+moving their caret, reports a `number | null` on every edit, and selects its content on focus so a new amount
+replaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.
+
+It never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an
+error and blocks its form, instead of becoming another number.
+
+Use for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to
+show an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).
+
+## When to use
+
+- Prices, totals, budgets and wages a person types or pastes.
+- Whole amounts with a plain unit (`endAdornment="Lekë"`), also in a language the browser has no number data for (`separators`).
+
+## When not to use
+
+- Quantities with − / + buttons, hours or percentages — use NumberField.
+- Showing an amount — use Amount.
+
+## Keyboard
+
+- Tab — focus and select the amount, so typing replaces it
+- Backspace / Delete — remove a digit; group separators are stepped over
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `align` | `"start" \| "end"` | `"start"` | Aligns the amount; `end` for columns of amounts. |
+| `aria-label` | `string` |  | Accessible name of the input when there is no visible label. |
+| `autoFocus` | `boolean` |  | Moves focus to the input on mount. |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `controlClassName` | `string` |  | Classes for the bordered control. |
+| `currency` | `string` |  | ISO 4217 code such as `"EUR"`. Shows its symbol on the side the locale writes it and sets the number of decimals. |
+| `decimals` | `number` |  | Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0. |
+| `defaultValue` | `number` |  | The initial amount (uncontrolled). |
+| `description` | `ReactNode` |  | One short sentence of help under the field. |
+| `endAdornment` | `ReactNode` |  | A unit after the amount, such as `Lekë`. Replaces the currency symbol. |
+| `errorMessage` | `string \| ((validation: CurrencyFieldValidation) => ReactNode)` |  | Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages. |
+| `form` | `string` |  | Id of the form the field belongs to when it is outside of it. |
+| `id` | `string` |  | Id of the text input. |
+| `inputMode` | `"numeric" \| "decimal" \| "text"` |  | Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key. |
+| `isDisabled` | `boolean` |  | Disables the input and leaves it out of its form. |
+| `isInvalid` | `boolean` |  | Forces the invalid state (server errors). The field shows its own errors when it is left or its form is submitted, never mid-typing. |
+| `isReadOnly` | `boolean` |  | Shows the amount without allowing edits. |
+| `isRequired` | `boolean` |  | An empty field is an error once it is left or its form is submitted. |
+| `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
+| `maxValue` | `number` |  | Highest amount; higher is an error, never corrected. |
+| `minValue` | `number` | `0` | Lowest amount; lower is an error, never corrected. Below 0 allows a minus sign. |
+| `name` | `string` |  | Form field name; the form receives the plain number (`12500.5`), or an empty string. |
+| `onBlur` | `((event: FocusEvent<HTMLInputElement, Element>) => void)` |  | Called when the input loses the focus. |
+| `onChange` | `((value: number, details: CurrencyFieldChangeDetails) => void)` |  | Called on every edit that changes the number, not only when the field is left. `null` when empty or refused. |
+| `onFocus` | `((event: FocusEvent<HTMLInputElement, Element>) => void)` |  | Called when the input gets the focus; its content is selected. |
+| `placeholder` | `string` |  | Hint shown while the field is empty, such as `"0"`. |
+| `separators` | `NumberSeparators` |  | The characters amounts are written with, such as `{ decimal: ",", group: " " }`. Default: the locale's. Set them for a language the browser has no number data for. |
+| `shape` | `ControlShape` | `"control"` | Corner radius of the frame: `control` (default) for forms, `pill` for toolbars. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch. |
+| `startAdornment` | `ReactNode` |  | A unit before the amount. Replaces the currency symbol. |
+| `value` | `number` |  | The amount (controlled); `null` when empty. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment; choose the variant that matches its context and emphasis. |
+
+## Examples
+
+### Reports while typing
+
+`onChange` gets a `number | null` on every edit, so totals next to the field stay right. The symbol, its side and the decimals follow the currency and the locale.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [price, setPrice] = useState<number | null>(12500);
+<CurrencyField label="Monthly price" currency="EUR" value={price} onChange={setPrice} />
+```
+
+### Plain unit and own separators
+
+Whole amounts with a unit in words. `separators` states how numbers are written when the browser has no data for the language; pasting `12.500,00` or `12 500` gives 12500.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<CurrencyField label="Price" endAdornment="Lekë" separators={{ decimal: ",", group: " " }}
+  size="lg" value={price} onChange={setPrice} />
+```
+
+### In a form
+
+With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller`; an error moves the focus to the input.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Controller name="deposit" control={control}
+  rules={{ validate: (value) => value !== null || "Enter a deposit." }}
+  render={({ field, fieldState }) => (
+    <CurrencyField {...field} label="Deposit" currency="EUR"
+      isInvalid={fieldState.invalid} errorMessage={fieldState.error?.message} />
+  )} />
+```
+
+### Locales and states
+
+The same amount in two locales, then invalid, disabled and read-only.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<CurrencyField aria-label="Amount" currency="EUR" isInvalid errorMessage="Higher than the budget." />
+```
+
+## Tokens
+
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-control` — Default control height. (2rem)
+
+## Related
+
+- [NumberField](https://kit.revido.co/components/number-field.md)
+- [Amount](https://kit.revido.co/components/amount.md)
+- [PhoneField](https://kit.revido.co/components/phone-field.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `label`, `description`, `startAdornment`, `endAdornment`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "controlClassName": {
+      "type": "string",
+      "description": "Classes for the bordered control."
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Without one, pass `aria-label`."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the field."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The amount (controlled); `null` when empty."
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The initial amount (uncontrolled)."
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code such as `\"EUR\"`. Shows its symbol on the side the locale writes it and sets the number of decimals."
+    },
+    "decimals": {
+      "type": "number",
+      "description": "Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0."
+    },
+    "separators": {
+      "type": "object",
+      "properties": {
+        "decimal": {
+          "type": "string",
+          "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+        },
+        "group": {
+          "type": "string",
+          "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+        }
+      },
+      "additionalProperties": false,
+      "description": "The characters amounts are written with, such as `{ decimal: \",\", group: \" \" }`. Default: the locale's. Set them for a language the browser has no number data for."
+    },
+    "startAdornment": {
+      "x-kit": "node",
+      "description": "A unit before the amount. Replaces the currency symbol."
+    },
+    "endAdornment": {
+      "x-kit": "node",
+      "description": "A unit after the amount, such as `Lekë`. Replaces the currency symbol."
+    },
+    "minValue": {
+      "type": "number",
+      "description": "Lowest amount; lower is an error, never corrected. Below 0 allows a minus sign.",
+      "default": 0
+    },
+    "maxValue": {
+      "type": "number",
+      "description": "Highest amount; higher is an error, never corrected."
+    },
+    "isRequired": {
+      "type": "boolean",
+      "description": "An empty field is an error once it is left or its form is submitted."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disables the input and leaves it out of its form."
+    },
+    "isReadOnly": {
+      "type": "boolean",
+      "description": "Shows the amount without allowing edits."
+    },
+    "isInvalid": {
+      "type": "boolean",
+      "description": "Forces the invalid state (server errors). The field shows its own errors when it is left or its form is submitted, never mid-typing."
+    },
+    "name": {
+      "type": "string",
+      "description": "Form field name; the form receives the plain number (`12500.5`), or an empty string."
+    },
+    "form": {
+      "type": "string",
+      "description": "Id of the form the field belongs to when it is outside of it."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the text input."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Hint shown while the field is empty, such as `\"0\"`."
+    },
+    "inputMode": {
+      "type": "string",
+      "enum": [
+        "numeric",
+        "decimal",
+        "text"
+      ],
+      "description": "Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key."
+    },
+    "autoFocus": {
+      "type": "boolean",
+      "description": "Moves focus to the input on mount."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch.",
+      "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "description": "Visual treatment; choose the variant that matches its context and emphasis.",
+      "default": "default"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "control",
+        "pill"
+      ],
+      "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+      "default": "control"
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "start",
+        "end"
+      ],
+      "description": "Aligns the amount; `end` for columns of amounts.",
+      "default": "start"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "refusal": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "minus",
+                    "decimals",
+                    "text"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Why the text is not a number the field accepts: it keeps what was typed and reports `null`."
+            }
+          },
+          "required": [
+            "refusal"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "value",
+        "details"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onFocus",
+    "payload": {
+      "x-kit-unsupported": "FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app."
+    }
+  },
+  {
+    "name": "onBlur",
+    "payload": {
+      "x-kit-unsupported": "FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
+## Candidates
+
+- `currency-field/plain-unit-and-own-separators` — Whole amounts with a unit in words. `separators` states how numbers are written when the browser has no data for the language; pasting `12.500,00` or `12 500` gives 12500.
+- `currency-field/locales-and-states` — The same amount in two locales, then invalid, disabled and read-only.
+
+## Unsupported props
+
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onFocus.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
+- `onFocus` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
+- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ---
 
@@ -18693,6 +19145,10 @@ optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
 `@internationalized/date` objects; `minValue`, `maxValue` and
 `isDateUnavailable` constrain both typing and the calendar.
 
+For a language the browser has no data for, translate the month and weekday lists,
+the pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the
+Kit's messages.
+
 Use for single dates in forms and filters (due date, invoice date). For a
 period use DateRangePicker; for an always-visible month use Calendar.
 For local timestamps use parseDateTime with granularity="minute" and the
@@ -18731,7 +19187,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
 | `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. |
-| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
+| `size` | `ControlSize` | `"md"` | `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. |
 | `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
@@ -18894,7 +19350,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "`md` 32px (default) or `compact` 28px.",
+      "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
       "default": "md"
     },
     "variant": {
@@ -19096,7 +19552,7 @@ Phones show one month with quick ranges above; larger forms show two months.
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. |
-| `size` | `ControlSize` | `"md"` | Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets. |
+| `size` | `ControlSize` | `"md"` | `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `RangeValue<T>` |  | The default value (uncontrolled). |
@@ -19190,7 +19646,7 @@ export default function RangeFormats() {
         "lg",
         "compact"
       ],
-      "description": "Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets.",
+      "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
       "default": "md"
     },
     "variant": {
@@ -42067,7 +42523,11 @@ Usage fragment · Supply the application values shown below.
 A localized number input for money, quantities, hours and percentages.
 Formats with `Intl.NumberFormat` options (`formatOptions`), parses what the
 user types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /
-`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.
+`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows
+and buttons follow the step: a typed 15 stays 15. Tabular numerals.
+
+`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not
+allow are rounded when the field loses focus.
 
 Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
 for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
@@ -42103,9 +42563,10 @@ Replaces the ERP's FormattedNumberInput.
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
+| `separators` | `NumberSeparators` |  | The characters numbers are written with, such as `{ decimal: ",", group: "." }`. Default: the locale's. Set them for a language the browser has no number data for (Chromium then quietly uses English), such as Albanian. |
 | `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
-| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
-| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
+| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the number field; choose the variant that matches its context and emphasis. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -42122,7 +42583,6 @@ Replaces the ERP's FormattedNumberInput.
 | `minValue` | `number` |  | The smallest value allowed for the input. |
 | `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `onChange` | `((value: number) => void)` |  | Handler that is called when the value changes. |
-| `render` | `DOMRenderFunction<"div", NumberFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `step` | `number` |  | The amount that the input value changes with each increment or decrement "tick". |
 | `validate` | `((value: number) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
@@ -42153,12 +42613,14 @@ Usage fragment · Supply the application values shown below.
 
 ### Quantity with stepper
 
-Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
+− / + buttons for small quantities. `size="lg"` puts a 44px button on each side for touch. `separators` states how numbers are written for a language the browser has no data for, so `3,80` stays 3.8.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <NumberField label="Seats" showStepper minValue={1} maxValue={50} />
+<NumberField label="Weight" endAdornment="kg" size="lg" align="end" showStepper step={0.5}
+  separators={{ decimal: ",", group: "." }} />
 ```
 
 ### Percentage and validation
@@ -42191,6 +42653,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
+- [CurrencyField](https://kit.revido.co/components/currency-field.md)
 - [Slider](https://kit.revido.co/components/slider.md)
 - [Input](https://kit.revido.co/components/input.md)
 
@@ -42227,6 +42690,21 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
     },
+    "separators": {
+      "type": "object",
+      "properties": {
+        "decimal": {
+          "type": "string",
+          "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+        },
+        "group": {
+          "type": "string",
+          "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+        }
+      },
+      "additionalProperties": false,
+      "description": "The characters numbers are written with, such as `{ decimal: \",\", group: \".\" }`. Default: the locale's. Set them\nfor a language the browser has no number data for (Chromium then quietly uses English), such as Albanian."
+    },
     "inputMode": {
       "type": "string",
       "enum": [
@@ -42257,7 +42735,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+      "description": "`md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides.",
       "default": "md"
     },
     "variant": {
@@ -42281,7 +42759,7 @@ Usage fragment · Supply the application values shown below.
     },
     "showStepper": {
       "type": "boolean",
-      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
       "default": false
     },
     "placeholder": {
@@ -46620,6 +47098,7 @@ notes (TextField).
 | `autoFocus` | `boolean` |  | Moves focus to the number input on mount. |
 | `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly PhoneFieldCountry[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
+| `countryNames` | `CountryNames` |  | Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: "Shqipëri" }`) or a function. Needed for a language the browser has no names for; countries left out keep the browser's name. Keep the object or function stable between renders. |
 | `defaultCountry` | `PhoneFieldCountry` | `"NL"` | Country selected while the value doesn't name one (ISO 3166-1 alpha-2). |
 | `defaultValue` | `string` |  | The initial E.164 value (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
@@ -46635,7 +47114,7 @@ notes (TextField).
 | `onCountryChange` | `((country: PhoneFieldCountry) => void)` |  | Called when the country changes, by the picker or by a pasted international number. |
 | `placeholder` | `string` |  | Hint shown in the number input while it is empty, e.g. `"06 12345678"`. |
 | `preferredCountries` | `readonly PhoneFieldCountry[]` |  | Countries pinned above the rest of the list, in this order. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in. |
 | `validate` | `((value: string, details: PhoneFieldChangeDetails) => string \| true)` |  | Extra rule on top of the built-in check, run on the E.164 value of a real number. Return an error message to fail, or `true`/`null`/`undefined` to pass. |
 | `value` | `string` |  | The E.164 value (controlled), e.g. `"+31612345678"`; `""` when empty. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for both controls; choose the variant that matches its context and emphasis. |
@@ -46732,7 +47211,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "$ref": "#/definitions/shared1"
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -46763,6 +47242,21 @@ Usage fragment · Supply the application values shown below.
         "type": "string"
       },
       "description": "Countries pinned above the rest of the list, in this order."
+    },
+    "countryNames": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/definitions/shared1"
+        }
+      ],
+      "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
     },
     "validate": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -46803,7 +47297,7 @@ Usage fragment · Supply the application values shown below.
         "md",
         "lg"
       ],
-      "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+      "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in.",
       "default": "md"
     },
     "variant": {
@@ -46822,6 +47316,11 @@ Usage fragment · Supply the application values shown below.
   "patternProperties": {
     "^aria-(label)$": {
       "type": "string"
+    }
+  },
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
     }
   }
 }
@@ -46892,6 +47391,7 @@ Usage fragment · Supply the application values shown below.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
 - `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `validate` — Function/render prop requires application code; it is not a literal or binding.
 - `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -52031,6 +52531,7 @@ In forms use DateRangePicker.
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `presets` | `boolean \| RangePreset[]` |  | Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets` (Today, Last 7/30 days, This/Last month, This quarter, Year to date); built-in labels use the Kit message catalog; custom list labels remain app owned. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
+| `size` | `CalendarSize` | `"md"` | `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. |
 | `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `commitBehavior` | `"clear" \| "reset" \| "select"` | `'select'` | Controls the behavior when a pointer is released outside the calendar or a blur occurs mid selection: - `clear`: clear the currently selected range of dates. - `reset`: reset the selection to the previously selected range of dates. - `select`: select the currently hovered range of dates. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
@@ -52085,6 +52586,15 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+      "default": "md"
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -70318,6 +70828,8 @@ A time-of-day field with editable hour, minute and optional second segments,
 a visible label and help/error rows. 32px, 6px radius.
 
 Use for a clock time in a form (opening hours, an appointment, a reminder).
+Segment names ("hour", "minute") follow the locale. For a language the browser
+does not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.
 For a date with a time use DatePicker with `granularity`; for a duration use
 NumberField with a unit.
 
@@ -70347,7 +70859,8 @@ NumberField with a unit.
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `granularity` | `"hour" \| "minute" \| "second"` |  | Which segments show: hour only, hour and minute (default), or hour, minute and second. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. |
+| `shouldForceLeadingZeros` | `boolean` |  | Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
@@ -70469,7 +70982,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+      "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high.",
       "default": "md"
     },
     "granularity": {
@@ -70480,6 +70993,10 @@ Usage fragment · Supply the application values shown below.
         "second"
       ],
       "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+    },
+    "shouldForceLeadingZeros": {
+      "type": "boolean",
+      "description": "Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides."
     },
     "id": {
       "type": "string"

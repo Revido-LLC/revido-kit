@@ -23,6 +23,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **ColorPicker**: Choosing a brand color in a theme builder. Not for: Named categories — use Select.
 - **ComboBox**: Picking one record from a long or searchable list (clients, people, projects). Not for: Short fixed lists — use Select.
 - **CountrySelect**: Any standalone country field: customs country of origin, shipping destinations, filters. Not for: A postal address: AddressFields has its own country picker with the same flags and changes the form to the country.
+- **CurrencyField**: Prices, totals, budgets and wages a person types or pastes. Not for: Quantities with − / + buttons, hours or percentages — use NumberField.
 - **DatePicker**: Dates in forms and filters (due date, invoice date). Not for: An always-visible month — use Calendar.
 - **EditableTitle**: Record names in peek / sheet headers. Not for: Ordinary form fields — use TextField.
 - **Editor** (`@revido/kit/editor`): Record descriptions, documents, and comment composers. Not for: Single-line names (TextField or EditableTitle).

@@ -64,7 +64,7 @@ describe("Kit logical direction", () => {
   });
 
   it("keeps component and example render code logical except marked physical coordinates", () => {
-    const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), resolve(root, "src/lib/example-matrix.tsx")];
+    const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/map")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), resolve(root, "src/lib/example-matrix.tsx")];
     expect(files.flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
   });
 

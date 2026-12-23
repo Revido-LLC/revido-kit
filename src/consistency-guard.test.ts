@@ -120,7 +120,7 @@ describe("surface tier contract", () => {
 describe("motion contract", () => {
   it("allows initially hidden motion only in interaction-mounted overlays with an explanation", () => {
     const allowed = new Set(["popover", "menu", "dialog", "sheet", "toast", "tooltip"]);
-    for (const path of componentFiles("components")) {
+    for (const path of [...componentFiles("components"), ...componentFiles("map")]) {
       const text = source(path);
       for (const match of text.matchAll(/initial=\{\{\s*opacity:\s*0\s*\}\}/g)) {
         const preceding = text.slice(Math.max(0, match.index - 100), match.index);
@@ -129,7 +129,7 @@ describe("motion contract", () => {
     }
   });
   it("reveals hover affordances on keyboard focus and keeps one ring and disabled opacity", () => {
-    for (const path of componentFiles("components")) {
+    for (const path of [...componentFiles("components"), ...componentFiles("map")]) {
       const text = source(path);
       for (const line of text.split("\n")) {
         if (line.includes("opacity-0") && /(?:group-hover|hover:opacity-100)/.test(line)) {

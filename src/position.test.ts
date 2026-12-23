@@ -48,7 +48,7 @@ describe("Kit positioning", () => {
   });
 
   it("requires a local reason for every component and example overlay", () => {
-    const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), resolve(root, "src/lib/example-matrix.tsx")];
+    const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/map")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), resolve(root, "src/lib/example-matrix.tsx")];
     expect(files.flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
   });
 });

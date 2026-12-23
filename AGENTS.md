@@ -59,6 +59,7 @@ is out of date. `docs/automation.md` describes what is refreshed automatically.
 | `@revido/kit/agent` | `AgentBridge`, `defineAgentActions`, `useAgentTarget`, validation |
 | `@revido/kit/compose` | `PageSpec` validation, `KitRenderer`, `composePage` |
 | `@revido/kit/editor` | Optional rich-text editor (peer dependencies) |
+| `@revido/kit/map` | Optional Google Maps entry (no extra package; needs a key) |
 | `@revido/kit/next` | Next.js client adapter (`NextKitProvider`) |
 | `@revido/kit/next/font` | Server-only `revidoFont` |
 | `@revido/kit/eslint` | `kitEslint()` config and restyle rules |

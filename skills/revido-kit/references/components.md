@@ -80,6 +80,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **InlineStatus**: Measurement coverage and quiet status inside a Meter caption. Not for: Standalone categories — use Badge.
 - **Kbd**: Shortcuts in tooltips, menus, the command palette and the ? help sheet. Not for: Code or values — use `<code>`.
 - **ListView**: Issue / task / lead lists with inline status and assignee. Not for: Dense multi-column data — use DataTable.
+- **MapView** (`@revido/kit/map`): Show where records are: the stops of a day, a customer's address, a service area. Not for: A list of the same places next to the map — use MapSplit.
 - **Message**: Show a user turn or assistant reply in a conversation transcript. Not for: Before the first words of a reply, use TypingIndicator.
 - **MessagePreview**: Review a prepared reply before an explicit action. Not for: Sent chat messages: use ChatBubble.
 - **Meter**: Known progress against a positive maximum. Not for: Unknown scope — show No scope yet.
@@ -161,6 +162,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **KanbanBoard**: Workflow boards with a status lane per column, inside Page bleed fill. Not for: Tables or grouped task lists.
 - **KitProvider**: Wrap the application once before rendering Kit controls. Not for: Individual controls should consume the existing provider instead of creating another root.
 - **KitThemeScope**: Show a themed preview or embed a differently themed app in an existing page. Not for: For an app-wide theme, set theme variables and mode on the document.
+- **MapSplit** (`@revido/kit/map`): Plan or follow a day of stops: the order in a list, the places on a map. Not for: A map alone — use MapView.
 - **Page**: Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>. Not for: A second h1 in the body — the bar's title is the page's only h1.
 - **PageHeader**: A page needs its title and actions in the shared PageBar. Not for: A second body heading that repeats the bar title.
 - **PropertyGrid**: RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects. Not for: Page layout — use Page.

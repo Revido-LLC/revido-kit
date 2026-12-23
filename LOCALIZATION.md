@@ -178,6 +178,11 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editor/text-style-controls | `Default`; `Font`; `Font size`; `Highlight color`; `Text color` |
 | editor/types | `Basic blocks`; `Lists`; `Other` |
 | editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
+| map/google-loader | `failed` |
+| map/map-provider | `failed` |
+| map/map-split | `List or map` |
+| map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out`; `failed` |
+| map/types | `failed` |
 <!-- /generated:messages -->
 
 ## Existing overrides retained

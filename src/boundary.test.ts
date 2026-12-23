@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import ts from "typescript";
 
@@ -41,6 +41,14 @@ describe("Kit boundary", () => {
     }
     expect(boundaryViolations("generated/manifest.ts", 'const example = "fetch( is forbidden";')).toEqual([]);
   });
+  it("keeps the map entry optional and free of map packages", () => {
+    for (const source of ['export { MapView } from "./map";', 'export * from "./map/index";']) expect(boundaryViolations("index.ts", source), source).not.toEqual([]);
+    for (const source of ['import { MapView } from "../../map/map-view";', 'const Map = lazy(() => import("../../map"));']) expect(boundaryViolations("components/card/card.tsx", source), source).not.toEqual([]);
+    for (const name of ["@googlemaps/js-api-loader", "@react-google-maps/api", "@vis.gl/react-google-maps"]) expect(boundaryViolations("map/map-view.tsx", `import { Loader } from "${name}";`), name).not.toEqual([]);
+    expect(boundaryViolations("map/map-split.tsx", 'import { MapView } from "./map-view";')).toEqual([]);
+    expect(boundaryViolations("generated/examples.ts", 'import * as mapView from "../map/map-view.examples";')).toEqual([]);
+    expect(boundaryViolations("components/card/card.tsx", 'import { bitmap } from "../bitmap/map";')).toEqual([]);
+  });
   it("has no AI SDK dependencies in the published package", () => {
     const pkg = JSON.parse(readFileSync(join(SRC, "../package.json"), "utf8"));
     expect(Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies }).filter((name) => AI_PACKAGE.test(name))).toEqual([]);
@@ -57,6 +65,9 @@ describe("Kit boundary", () => {
   });
 });
 
+const MAP_PACKAGE = /^(?:@googlemaps\/|@react-google-maps\/|@vis\.gl\/|google-map|@mapbox\/|mapbox-gl|maplibre-gl|leaflet|react-leaflet)/;
+/** The optional entry itself, seen from another folder of src/: `./map`, `../map/…`, never a file that is called map. */
+const mapEntry = (file: string, specifier: string) => /^\.{1,2}\//.test(specifier) && /^map(?:\/|$)/.test(join(dirname(file), specifier).replace(/\\/g, "/"));
 const AI_PACKAGE = /^(?:openai|ai|@anthropic-ai\/[^/]+|@ai-sdk\/[^/]+)(?:\/|$)/;
 
 function boundaryViolations(file: string, source: string): string[] {
@@ -69,6 +80,11 @@ function boundaryViolations(file: string, source: string): string[] {
   }
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const visit = (node: ts.Node) => {
+    const target = (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) ? node.moduleSpecifier : ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword ? node.arguments[0] : undefined;
+    if (target && ts.isStringLiteral(target)) {
+      if (MAP_PACKAGE.test(target.text)) violations.push(`${file} imports a map package (${target.text})`);
+      if (!/^(?:map|generated)\//.test(file) && mapEntry(file, target.text)) violations.push(`${file} imports the optional map entry`);
+    }
     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && AI_PACKAGE.test(node.moduleSpecifier.text)) violations.push(`${file} imports an AI SDK (${node.moduleSpecifier.text})`);
     if (file === "index.ts" && (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && /^\.\/compose(?:\/|$)/.test(node.moduleSpecifier.text)) violations.push(`${file} imports the optional compose entry`);
     if (ts.isCallExpression(node) || ts.isNewExpression(node)) {

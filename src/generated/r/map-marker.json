@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-marker",
+  "type": "registry:ui",
+  "title": "MapMarker",
+  "description": "A pin on a MapView, optionally numbered.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "map-split",
+    "empty-state",
+    "address-fields"
+  ],
+  "files": [
+    {
+      "path": "components/map-marker.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-marker\nimport { MapMarker, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <div className=\"flex h-(--size-step-80)\">\n      <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>\n        <MapMarker position={address.position} label={address.name} />\n      </MapView>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/map-marker",
+    "import": "import { MapMarker } from \"@revido/kit/map\";"
+  }
+}

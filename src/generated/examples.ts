@@ -74,6 +74,8 @@ import * as launcherButtonExamples from "../components/launcher-button/launcher-
 import * as linkExamples from "../components/link/link.examples";
 import * as listRowButtonExamples from "../components/list-view/list-row-button.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
+import * as mapSplitExamples from "../map/map-split.examples";
+import * as mapViewExamples from "../map/map-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
 import * as messageExamples from "../components/message/message.examples";
 import * as messagePreviewExamples from "../components/message-preview/message-preview.examples";
@@ -302,6 +304,11 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "list-view": listViewExamples,
   "list-row": subcomponentExamples(listViewExamples.meta, listViewExamples.examples, "ListRow"),
   "list-row-group": subcomponentExamples(listViewExamples.meta, listViewExamples.examples, "ListRowGroup"),
+  "map-split": mapSplitExamples,
+  "map-view": mapViewExamples,
+  "map-provider": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapProvider"),
+  "map-marker": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapMarker"),
+  "map-route": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapRoute"),
   "menu": menuExamples,
   "menu-trigger": subcomponentExamples(menuExamples.meta, menuExamples.examples, "MenuTrigger"),
   "menu-item": subcomponentExamples(menuExamples.meta, menuExamples.examples, "MenuItem"),

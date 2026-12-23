@@ -60,7 +60,7 @@ export function RadioCard({ ref, title, description, leading, trailing, classNam
                     ? cn("border-destructive", pressed ? "bg-background-active" : hovered ? "bg-background-hover" : undefined)
                     : cn(
                         "border-border",
-                        pressed ? "border-border-strong bg-background-active" : hovered ? "border-border-strong bg-background-hover" : undefined,
+                        pressed ? "border-input-active bg-background-active" : hovered ? "border-input-hover bg-background-hover" : undefined,
                       ),
                 ),
             state.isFocusVisible && (state.isInvalid && !state.isSelected ? "ring-2 ring-destructive" : "ring-2 ring-ring"),

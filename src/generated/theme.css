@@ -35,6 +35,8 @@
   --color-border-strong: var(--border-strong);
   --color-border-graphic: var(--border-graphic);
   --color-input: var(--input);
+  --color-input-hover: var(--input-hover);
+  --color-input-active: var(--input-active);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);

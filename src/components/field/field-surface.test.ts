@@ -8,7 +8,7 @@ describe("field surfaces", () => {
     for (const styles of [inputStyles, groupedStyles]) {
       expect(styles).toContain("border-input");
       expect(styles).toContain("bg-background-control");
-      expect(styles).toContain("hover:border-primary/45");
+      expect(styles).toContain("hover:border-input-hover");
       expect(styles).toContain("ring-3");
       expect(styles).toContain("ring-ring/28");
     }

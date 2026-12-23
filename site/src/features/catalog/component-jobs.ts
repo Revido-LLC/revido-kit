@@ -52,6 +52,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'checkbox-indicator': 'collect-input',
   'color-picker': 'collect-input',
   'combo-box': 'collect-input',
+  'currency-field': 'collect-input',
   'date-picker': 'collect-input',
   'date-range-picker': 'collect-input',
   'editable-title': 'collect-input',

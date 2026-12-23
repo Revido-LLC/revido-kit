@@ -10,7 +10,11 @@
 A localized number input for money, quantities, hours and percentages.
 Formats with `Intl.NumberFormat` options (`formatOptions`), parses what the
 user types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /
-`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.
+`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows
+and buttons follow the step: a typed 15 stays 15. Tabular numerals.
+
+`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not
+allow are rounded when the field loses focus.
 
 Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
 for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
@@ -46,9 +50,10 @@ Replaces the ERP's FormattedNumberInput.
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
+| `separators` | `NumberSeparators` |  | The characters numbers are written with, such as `{ decimal: ",", group: "." }`. Default: the locale's. Set them for a language the browser has no number data for (Chromium then quietly uses English), such as Albanian. |
 | `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
-| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
-| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
+| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the number field; choose the variant that matches its context and emphasis. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -65,7 +70,6 @@ Replaces the ERP's FormattedNumberInput.
 | `minValue` | `number` |  | The smallest value allowed for the input. |
 | `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `onChange` | `((value: number) => void)` |  | Handler that is called when the value changes. |
-| `render` | `DOMRenderFunction<"div", NumberFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `step` | `number` |  | The amount that the input value changes with each increment or decrement "tick". |
 | `validate` | `((value: number) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
@@ -96,12 +100,14 @@ Usage fragment · Supply the application values shown below.
 
 ### Quantity with stepper
 
-Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
+− / + buttons for small quantities. `size="lg"` puts a 44px button on each side for touch. `separators` states how numbers are written for a language the browser has no data for, so `3,80` stays 3.8.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <NumberField label="Seats" showStepper minValue={1} maxValue={50} />
+<NumberField label="Weight" endAdornment="kg" size="lg" align="end" showStepper step={0.5}
+  separators={{ decimal: ",", group: "." }} />
 ```
 
 ### Percentage and validation
@@ -127,13 +133,14 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
+- [CurrencyField](https://kit.revido.co/components/currency-field.md)
 - [Slider](https://kit.revido.co/components/slider.md)
 - [Input](https://kit.revido.co/components/input.md)
 
@@ -170,6 +177,21 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
     },
+    "separators": {
+      "type": "object",
+      "properties": {
+        "decimal": {
+          "type": "string",
+          "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+        },
+        "group": {
+          "type": "string",
+          "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+        }
+      },
+      "additionalProperties": false,
+      "description": "The characters numbers are written with, such as `{ decimal: \",\", group: \".\" }`. Default: the locale's. Set them\nfor a language the browser has no number data for (Chromium then quietly uses English), such as Albanian."
+    },
     "inputMode": {
       "type": "string",
       "enum": [
@@ -200,7 +222,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+      "description": "`md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides.",
       "default": "md"
     },
     "variant": {
@@ -224,7 +246,7 @@ Usage fragment · Supply the application values shown below.
     },
     "showStepper": {
       "type": "boolean",
-      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
       "default": false
     },
     "placeholder": {

@@ -3586,7 +3586,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
-      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nFor a language the browser has no names for (it then shows \"M12\" or English),\ntranslate the month and weekday lists in the Kit's messages.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
       "whenToUse": [
         "Inline date picking where the calendar is the main input (scheduling, availability).",
         "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."
@@ -3718,6 +3718,14 @@
           "required": false,
           "default": "true",
           "description": "The \"Today\" button and selection summary under the grid. Default true.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "CalendarSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
           "source": "kit"
         },
         {
@@ -9594,6 +9602,13 @@
           "source": "kit"
         },
         {
+          "name": "countryNames",
+          "type": "CountryNames",
+          "required": false,
+          "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name.",
+          "source": "kit"
+        },
+        {
           "name": "defaultValue",
           "type": "string",
           "required": false,
@@ -9776,6 +9791,333 @@
           "default": "'native'",
           "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "currency-field",
+      "component": "CurrencyField",
+      "category": "forms",
+      "status": "beta",
+      "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.",
+      "docs": "An amount of money, or of any unit, as whole numbers or with decimals. Groups digits while someone types without\nmoving their caret, reports a `number | null` on every edit, and selects its content on focus so a new amount\nreplaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.\n\nIt never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an\nerror and blocks its native form, instead of becoming another number. A form with `noValidate`, such as one of React\nHook Form, only sees the `null`: let it check `refusal`, the second argument of `onChange`.\n\nUse for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to\nshow an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).",
+      "whenToUse": [
+        "Prices, totals, budgets and wages a person types or pastes.",
+        "Whole amounts with a plain unit (`endAdornment=\"Lekë\"`), also in a language the browser has no number data for (`separators`)."
+      ],
+      "whenNotToUse": [
+        "Quantities with − / + buttons, hours or percentages — use NumberField.",
+        "Showing an amount — use Amount."
+      ],
+      "keyboard": [
+        "Tab — focus and select the amount, so typing replaces it",
+        "Backspace / Delete — remove a digit; group separators are stepped over"
+      ],
+      "tokens": [
+        "background-control",
+        "input",
+        "ring",
+        "destructive",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "NumberField",
+        "Amount",
+        "PhoneField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "currency": {
+          "type": "select",
+          "options": [
+            "EUR",
+            "USD",
+            "GBP",
+            "JPY"
+          ],
+          "default": "EUR"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "readOnly": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/currency-field/currency-field.examples.tsx",
+      "examples": [
+        {
+          "name": "Reports while typing",
+          "description": "`onChange` gets a `number | null` on every edit, so totals next to the field stay right. The symbol, its side and the decimals follow the currency and the locale.",
+          "code": "const [price, setPrice] = useState<number | null>(12500);\n<CurrencyField label=\"Monthly price\" currency=\"EUR\" value={price} onChange={setPrice} />"
+        },
+        {
+          "name": "Plain unit and own separators",
+          "description": "Whole amounts with a unit in words. `separators` states how numbers are written when the browser has no data for the language; pasting `12.500,00` or `12 500` gives 12500.",
+          "code": "<CurrencyField label=\"Price\" endAdornment=\"Lekë\" separators={{ decimal: \",\", group: \" \" }}\n  size=\"lg\" value={price} onChange={setPrice} />"
+        },
+        {
+          "name": "In a form",
+          "description": "With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller` and let its rule check `refusal`, because a refused text reports `null`. The field names the reason itself; an error moves the focus to the input.",
+          "code": "const refusal = useRef<CurrencyFieldRefusal | null>(null);\n\n<Controller name=\"deposit\" control={control}\n  rules={{ validate: (value) => value !== null && refusal.current === null }}\n  render={({ field, fieldState }) => (\n    <CurrencyField {...field} label=\"Deposit\" currency=\"EUR\" isRequired isInvalid={fieldState.invalid}\n      onChange={(value, details) => {\n        refusal.current = details.refusal;\n        field.onChange(value);\n      }} />\n  )} />"
+        },
+        {
+          "name": "Locales and states",
+          "description": "The same amount in two locales, then invalid, disabled and read-only.",
+          "code": "<CurrencyField aria-label=\"Amount\" currency=\"EUR\" isInvalid errorMessage=\"Higher than the budget.\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Aligns the amount; `end` for columns of amounts.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the input when there is no visible label.",
+          "source": "kit"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Moves focus to the input on mount.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "controlClassName",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the bordered control.",
+          "source": "kit"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "ISO 4217 code such as `\"EUR\"`. Shows its symbol on the side the locale writes it and sets the number of decimals.",
+          "source": "kit"
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "required": false,
+          "description": "Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "description": "The initial amount (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the field.",
+          "source": "kit"
+        },
+        {
+          "name": "endAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A unit after the amount, such as `Lekë`. Replaces the currency symbol.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string | ((validation: CurrencyFieldValidation) => ReactNode)",
+          "required": false,
+          "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages.",
+          "source": "kit"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "Id of the form the field belongs to when it is outside of it.",
+          "source": "kit"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Id of the text input.",
+          "source": "kit"
+        },
+        {
+          "name": "inputMode",
+          "type": "\"numeric\" | \"decimal\" | \"text\"",
+          "required": false,
+          "description": "Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the input and leaves it out of its form.",
+          "source": "kit"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Forces the invalid state (server errors). The field shows its own errors when it is left or its form is submitted, never mid-typing.",
+          "source": "kit"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the amount without allowing edits.",
+          "source": "kit"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "An empty field is an error once it is left or its form is submitted.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label. Without one, pass `aria-label`.",
+          "source": "kit"
+        },
+        {
+          "name": "maxValue",
+          "type": "number",
+          "required": false,
+          "description": "Highest amount; higher is an error, never corrected.",
+          "source": "kit"
+        },
+        {
+          "name": "minValue",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "Lowest amount; lower is an error, never corrected. Below 0 allows a minus sign.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name; the form receives the plain number (`12500.5`), or an empty string.",
+          "source": "kit"
+        },
+        {
+          "name": "onBlur",
+          "type": "((event: FocusEvent<HTMLInputElement, Element>) => void)",
+          "required": false,
+          "description": "Called when the input loses the focus.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: number, details: CurrencyFieldChangeDetails) => void)",
+          "required": false,
+          "description": "Called on every edit that changes the number, not only when the field is left. `null` when empty or refused.",
+          "source": "kit"
+        },
+        {
+          "name": "onFocus",
+          "type": "((event: FocusEvent<HTMLInputElement, Element>) => void)",
+          "required": false,
+          "description": "Called when the input gets the focus; its content is selected.",
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint shown while the field is empty, such as `\"0\"`.",
+          "source": "kit"
+        },
+        {
+          "name": "separators",
+          "type": "NumberSeparators",
+          "required": false,
+          "description": "The characters amounts are written with, such as `{ decimal: \",\", group: \" \" }`. Default: the locale's. Set them for a language the browser has no number data for.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch.",
+          "source": "kit"
+        },
+        {
+          "name": "startAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A unit before the amount. Replaces the currency symbol.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "The amount (controlled); `null` when empty.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Visual treatment; choose the variant that matches its context and emphasis.",
+          "source": "kit"
         }
       ]
     },
@@ -10566,7 +10908,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -10744,7 +11086,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` 32px (default) or `compact` 28px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "source": "kit"
         },
         {
@@ -10979,7 +11321,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "source": "kit"
         },
         {
@@ -22191,7 +22533,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
-      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
+      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows\nand buttons follow the step: a typed 15 stays 15. Tabular numerals.\n\n`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not\nallow are rounded when the field loses focus.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
         "ERP rates, capacity, estimates, billing and time entry."
@@ -22213,6 +22555,7 @@
         "size-control"
       ],
       "related": [
+        "CurrencyField",
         "Slider",
         "Input"
       ],
@@ -22222,7 +22565,8 @@
           "type": "select",
           "options": [
             "md",
-            "compact"
+            "compact",
+            "lg"
           ],
           "default": "md"
         },
@@ -22281,8 +22625,8 @@
         },
         {
           "name": "Quantity with stepper",
-          "description": "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-          "code": "<NumberField label=\"Seats\" showStepper minValue={1} maxValue={50} />"
+          "description": "− / + buttons for small quantities. `size=\"lg\"` puts a 44px button on each side for touch. `separators` states how numbers are written for a language the browser has no data for, so `3,80` stays 3.8.",
+          "code": "<NumberField label=\"Seats\" showStepper minValue={1} maxValue={50} />\n<NumberField label=\"Weight\" endAdornment=\"kg\" size=\"lg\" align=\"end\" showStepper step={0.5}\n  separators={{ decimal: \",\", group: \".\" }} />"
         },
         {
           "name": "Percentage and validation",
@@ -22361,6 +22705,13 @@
           "source": "kit"
         },
         {
+          "name": "separators",
+          "type": "NumberSeparators",
+          "required": false,
+          "description": "The characters numbers are written with, such as `{ decimal: \",\", group: \".\" }`. Default: the locale's. Set them\nfor a language the browser has no number data for (Chromium then quietly uses English), such as Albanian.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "ControlShape",
           "required": false,
@@ -22373,7 +22724,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
           "source": "kit"
         },
         {
@@ -22381,7 +22732,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides.",
           "source": "kit"
         },
         {
@@ -22495,13 +22846,6 @@
           "type": "((value: number) => void)",
           "required": false,
           "description": "Handler that is called when the value changes.",
-          "source": "react-aria"
-        },
-        {
-          "name": "render",
-          "type": "DOMRenderFunction<\"div\", NumberFieldRenderProps>",
-          "required": false,
-          "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
         },
         {
@@ -25053,6 +25397,13 @@
           "source": "kit"
         },
         {
+          "name": "countryNames",
+          "type": "CountryNames",
+          "required": false,
+          "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders.",
+          "source": "kit"
+        },
+        {
           "name": "defaultCountry",
           "type": "PhoneFieldCountry",
           "required": false,
@@ -25163,7 +25514,7 @@
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
           "default": "\"md\"",
-          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in.",
           "source": "kit"
         },
         {
@@ -28211,6 +28562,14 @@
           "required": false,
           "default": "true",
           "description": "The \"Today\" button and selection summary under the grid. Default true.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "CalendarSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
           "source": "kit"
         },
         {
@@ -37252,7 +37611,7 @@
       "category": "forms",
       "status": "beta",
       "description": "A labelled time-of-day field with editable hour, minute and second segments.",
-      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.",
+      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nSegment names (\"hour\", \"minute\") follow the locale. For a language the browser\ndoes not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.",
       "whenToUse": [
         "A clock time in a form: opening hours, an appointment, a reminder.",
         "Editing just the time part of a value the app owns."
@@ -37375,11 +37734,18 @@
           "source": "kit"
         },
         {
+          "name": "shouldForceLeadingZeros",
+          "type": "boolean",
+          "required": false,
+          "description": "Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high.",
           "source": "kit"
         },
         {

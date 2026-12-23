@@ -33,6 +33,12 @@ export class FakeMap {
       const box = element.getBoundingClientRect();
       this.press(this.pointAt(event.clientX - box.left, event.clientY - box.top));
     });
+    // Google pans with the arrow keys for any key press that reaches the map, markers included.
+    element.addEventListener("keydown", (event) => {
+      const x = event.key === "ArrowLeft" ? -80 : event.key === "ArrowRight" ? 80 : 0;
+      const y = event.key === "ArrowUp" ? -80 : event.key === "ArrowDown" ? 80 : 0;
+      if (x || y) this.moveCamera({ center: this.pointAt(element.clientWidth / 2 + x, element.clientHeight / 2 + y) });
+    });
     FakeMap.created.push(this);
   }
   private pointAt(x: number, y: number): LatLng {
@@ -140,4 +146,24 @@ export function installFakeGoogleMaps(): () => void {
   const maps = { Map: FakeMap, Polyline: FakePolyline, TrafficLayer: FakeTrafficLayer, marker: { AdvancedMarkerElement: FakeMarker } };
   host.google = { maps: { ...maps, importLibrary: async () => maps } };
   return () => { host.google = before; };
+}
+
+/**
+ * Gives every element a size and takes the canvas away, as jsdom has neither. Pass zeros for a closed tab. Returns a
+ * function that undoes it. Unit tests only.
+ */
+export function stubLayout(width = 400, height = 300): () => void {
+  const undo = ([
+    [HTMLElement.prototype, "clientWidth", { configurable: true, get: () => width }],
+    [HTMLElement.prototype, "clientHeight", { configurable: true, get: () => height }],
+    [HTMLCanvasElement.prototype, "getContext", { configurable: true, writable: true, value: () => null }],
+  ] as [object, string, PropertyDescriptor][]).map(([target, name, stub]) => {
+    const before = Object.getOwnPropertyDescriptor(target, name);
+    Object.defineProperty(target, name, stub);
+    return () => {
+      if (before) Object.defineProperty(target, name, before);
+      else Reflect.deleteProperty(target, name);
+    };
+  });
+  return () => { for (const restore of undo) restore(); };
 }

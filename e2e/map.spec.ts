@@ -119,7 +119,6 @@ test("the number is painted on top of the pin", async ({ page }) => {
 // A fault of the core: a chosen pin with its name is about 86 px high, and the room around fitted points is 64 px.
 // Turn this into a normal test once FIT_PADDING in map-view.tsx is larger.
 test("the name of a chosen marker stays inside the fitted map", async ({ page }) => {
-  test.fail();
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
   const map = (await page.locator('[data-test="map"]').boundingBox())!;

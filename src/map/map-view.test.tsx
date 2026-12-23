@@ -62,7 +62,7 @@ describe("MapView", () => {
     expect(map().moves).toHaveLength(moves);
     rerender(page(view({ fitTo: [{ lat: 51.92, lng: 4.48 }] })));
     expect(map().moves).toHaveLength(moves + 1);
-    expect(map().center.lat).toBeCloseTo(51.92, 5);
+    expect(map().center.lat).toBeCloseTo(51.92, 2);
     expect(map().zoom).toBe(15);
   });
 

@@ -22,20 +22,21 @@ describe("decodePath", () => {
 
 describe("cameraFor", () => {
   const box = { width: 390, height: 600 };
+  const pad = { top: 64, bottom: 64, side: 64 };
 
-  it("has no camera for no points", () => expect(cameraFor([], box, 64)).toBeNull());
+  it("has no camera for no points", () => expect(cameraFor([], box, pad)).toBeNull());
 
   it.each([["one point", [AMSTERDAM]], ["equal points", [AMSTERDAM, { ...AMSTERDAM }, { ...AMSTERDAM }]]])("shows %s at street level", (_, points) => {
-    const camera = cameraFor(points, box, 64)!;
+    const camera = cameraFor(points, box, pad)!;
     expect(camera.zoom).toBe(15);
     expect(samePoint(camera.center, AMSTERDAM)).toBe(true);
   });
 
-  it("stops at the given closest zoom", () => expect(cameraFor([AMSTERDAM], box, 64, 11)!.zoom).toBe(11));
+  it("stops at the given closest zoom", () => expect(cameraFor([AMSTERDAM], box, pad, 11)!.zoom).toBe(11));
 
   it("keeps every point clear of the edges, as close as whole zoom steps allow", () => {
     const points = [AMSTERDAM, ROTTERDAM, UTRECHT];
-    const camera = cameraFor(points, box, 64)!;
+    const camera = cameraFor(points, box, pad)!;
     const fits = (zoom: number) => points.every((point) => {
       const { x, y } = fromMiddle(point, { ...camera, zoom });
       return x <= box.width / 2 - 64 + 1e-6 && y <= box.height / 2 - 64 + 1e-6;
@@ -46,16 +47,22 @@ describe("cameraFor", () => {
   });
 
   it.each([{ width: 1, height: 1 }, { width: 40, height: 20 }, { width: 128, height: 600 }])("gives a usable camera for a $width by $height box", (tiny) => {
-    const camera = cameraFor([AMSTERDAM, ROTTERDAM], tiny, 64)!;
+    const camera = cameraFor([AMSTERDAM, ROTTERDAM], tiny, pad)!;
     expect(camera.zoom).toBeGreaterThanOrEqual(0);
     expect(camera.zoom).toBeLessThanOrEqual(15);
     expect(Number.isFinite(camera.center.lat) && Number.isFinite(camera.center.lng)).toBe(true);
   });
 
-  // Known limit of the core: it measures the long way round the world, so the map opens on the wrong side of it.
-  it.fails("centers points on both sides of the 180th meridian between them", () => {
-    const camera = cameraFor([{ lat: -17, lng: 179 }, { lat: -17, lng: -179 }], box, 64)!;
+  it("centers points on both sides of the 180th meridian between them", () => {
+    const camera = cameraFor([{ lat: -17, lng: 179 }, { lat: -17, lng: -179 }], box, pad)!;
     expect(Math.abs(camera.center.lng)).toBeCloseTo(180, 3);
+    expect(camera.zoom).toBeGreaterThan(4);
+  });
+
+  it("leaves more room above a point when a pin with its name stands there", () => {
+    const camera = cameraFor([AMSTERDAM], box, { top: 96, bottom: 32, side: 64 })!;
+    const scale = 2 ** camera.zoom;
+    expect((toWorld(AMSTERDAM).y - toWorld(camera.center).y) * scale).toBeCloseTo(32, 6);
   });
 });
 

@@ -69,7 +69,6 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'number-field': 'collect-input',
   'one-time-code-field': 'collect-input',
   'map-area-editor': 'collect-input',
-  'map-pin-picker': 'collect-input',
   'phone-field': 'collect-input',
   'country-select': 'collect-input',
   'property-editor': 'collect-input',

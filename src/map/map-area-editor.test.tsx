@@ -28,7 +28,10 @@ afterEach(() => {
   resetMapPool();
   resetGoogleMapsLoader();
   for (const restore of undo) restore();
+  document.documentElement.style.colorScheme = "light";
 });
+// The Kit's CSS sets this property with `.dark`; jsdom loads no CSS.
+const goDark = () => act(async () => { document.documentElement.style.colorScheme = "dark"; });
 
 type Props = Partial<MapAreaEditorProps> & { accept?: (next: LatLng[]) => LatLng[] | undefined };
 let setValue: (value: readonly LatLng[]) => void;
@@ -105,7 +108,8 @@ describe("drawing", () => {
     await act(async () => { fireEvent.click(button("Start with a square")); });
     expect(last()).toHaveLength(4);
     expect(areaProblem(last())).toBeNull();
-    expect(corner(1)).toHaveFocus();
+    // The new marker gets the focus an animation frame after it is made.
+    await vi.waitFor(() => expect(corner(1)).toHaveFocus());
     expect(middles()).toHaveLength(4);
     expect(isShown("Start with a square")).toBe(false);
     expect(map.moves).toEqual([]);
@@ -173,6 +177,95 @@ describe("dragging", () => {
   });
 });
 
+describe("a drag that is disturbed", () => {
+  const begin = (marker: HTMLElement, there: LatLng) => act(() => { marker.dispatchEvent(new Event("gmp-dragstart")); (marker as Marker).dragTo(there); });
+  const end = (marker: HTMLElement) => act(() => { marker.dispatchEvent(new Event("gmp-dragend")); });
+
+  it("keeps the middle handle that is being dragged, also without room for it", async () => {
+    const { map, onChange } = await open({ value: SQUARE });
+    const marker = middle(1, 2), there = { lat: 51.95, lng: 5.05 };
+    begin(marker, there);
+    act(() => map.setZoom(9));
+    expect(marker.isConnected).toBe(true);
+    end(marker);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(corners()).toHaveLength(5);
+  });
+
+  it("ends when the map is made again for another theme", async () => {
+    const { onChange } = await open({ value: SQUARE });
+    begin(corner(2), { lat: 52.01, lng: 5.2 });
+    await goDark();
+    expect(FakeMap.created).toHaveLength(2);
+    const map = FakeMap.created[1]!;
+    expect(drawn(map)).toEqual(SQUARE);
+    act(() => map.press({ lat: 51.99, lng: 5.05 }));
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives way to another change", async () => {
+    const { onChange } = await open({ value: SQUARE });
+    const marker = corner(2);
+    begin(marker, { lat: 52.01, lng: 5.2 });
+    fireEvent.keyDown(marker, { key: "Delete" });
+    expect(onChange.mock.calls).toEqual([[[SQUARE[0], SQUARE[2], SQUARE[3]]]]);
+    act(() => (marker as Marker).dragTo({ lat: 52.02, lng: 5.2 }));
+    end(marker);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect((marker as Marker).position).toEqual(SQUARE[2]);
+    begin(marker, { lat: 52.01, lng: 5.2 });
+    fireEvent.click(button("Undo"));
+    act(() => (marker as Marker).dragTo({ lat: 52.02, lng: 5.2 }));
+    end(marker);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(onChange).toHaveBeenLastCalledWith(SQUARE);
+  });
+});
+
+describe("focus", () => {
+  it("goes to the new corner of the closing side, also when its halves are short", async () => {
+    // Side 4-1 is about 73 px high at zoom 11: room for its own handle, but not for two on its halves.
+    const flat = [{ lat: 52, lng: 5 }, { lat: 52, lng: 5.3 }, { lat: 52.04, lng: 5.3 }, { lat: 52.04, lng: 5 }];
+    const { map } = await open({ value: flat });
+    act(() => map.setZoom(11.5));
+    act(() => middle(4, 1).focus());
+    fireEvent.keyDown(middle(4, 1), { key: "Enter" });
+    await vi.waitFor(() => expect(corner(5, 5)).toHaveFocus());
+    expect(corner(5, 5)).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: "Add a corner between corners 5 and 1" })).toBeNull();
+  });
+
+  it("comes back to the same corner when the map is made again for another theme", async () => {
+    await open({ value: SQUARE });
+    act(() => corner(3).focus());
+    await goDark();
+    expect(FakeMap.created).toHaveLength(2);
+    await vi.waitFor(() => expect(corner(3)).toHaveFocus());
+  });
+
+  it("comes back after the editor was off, but never out of another field", async () => {
+    const tree = (isDisabled: boolean, value = SQUARE) => (
+      <KitProvider locale="en-US" motion={false}><MapProvider apiKey="test" mapId="test">
+        <input aria-label="Name" />
+        <MapAreaEditor label="Zone" value={value} onChange={() => {}} isDisabled={isDisabled} />
+      </MapProvider></KitProvider>
+    );
+    const { rerender } = render(tree(false));
+    await act(async () => {});
+    act(() => corner(4).focus());
+    rerender(tree(true));
+    rerender(tree(false));
+    await vi.waitFor(() => expect(corner(4)).toHaveFocus());
+    rerender(tree(true));
+    act(() => screen.getByRole("textbox").focus());
+    rerender(tree(true, []));
+    rerender(tree(false, []));
+    rerender(tree(false, SQUARE.slice(0, 3)));
+    await act(async () => { await new Promise((done) => setTimeout(done, 50)); });
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+});
+
 describe("handles", () => {
   it("adds a corner in the middle of a side", async () => {
     const { last } = await open({ value: SQUARE });
@@ -208,6 +301,7 @@ describe("handles", () => {
   it("explains the keys", async () => {
     await open({ value: SQUARE });
     expect(corner(1)).toHaveAccessibleDescription("Arrow keys move this corner, Delete removes it.");
+    expect(middle(1, 2)).toHaveAccessibleDescription("Enter adds a corner here.");
   });
 });
 
@@ -459,6 +553,13 @@ describe("value and camera", () => {
     expect(onChange).not.toHaveBeenCalled();
     expect(hint()).toBe("");
     expect(drawn(map)).toEqual(SQUARE);
+  });
+
+  it("turns off zooming with a double press, and leaves it on for the next map", async () => {
+    const { map, unmount } = await open();
+    expect(map.options.disableDoubleClickZoom).toBe(true);
+    unmount();
+    expect(map.options.disableDoubleClickZoom).toBe(false);
   });
 
   it("passes the gestures on", async () => {

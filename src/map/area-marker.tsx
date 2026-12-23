@@ -30,7 +30,7 @@ export interface AreaMarkerProps {
   onFocusChange?: (isFocused: boolean) => void;
   /** Makes the marker draggable. */
   onDrag?: (phase: DragPhase, at: LatLng) => void;
-  /** Hands over the marker element once it exists, and null when it is gone. */
+  /** Hands over the marker element once it exists, and null when it is gone. A marker that goes does not report a blur. */
   onElement?: (element: HTMLElement | null) => void;
   children: ReactNode;
 }

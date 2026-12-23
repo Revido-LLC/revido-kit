@@ -644,6 +644,7 @@ export const kitMessageKeys = [
   "Corner {index} of {total}",
   "Add a corner between corners {from} and {to}",
   "Arrow keys move this corner, Delete removes it.",
+  "Enter adds a corner here.",
   "Remove corner",
   "Start with a square",
 ] as const;

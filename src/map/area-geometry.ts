@@ -60,10 +60,14 @@ function crosses(corners: readonly Flat[]): boolean {
   return false;
 }
 
+function isNear(a: LatLng, b: LatLng, room: number): boolean {
+  const lng = Math.abs(a.lng - b.lng);
+  return Math.abs(a.lat - b.lat) < room && Math.min(lng, 360 - lng) < room;
+}
+
+/** Equal once rounded, or so close that the difference is only noise. */
 function samePlace(a: LatLng, b: LatLng, slack = 0): boolean {
-  const from = roundPoint(a), to = roundPoint(b), room = slack + 5e-7;
-  const lng = Math.abs(from.lng - to.lng);
-  return Math.abs(from.lat - to.lat) < room && Math.min(lng, 360 - lng) < room;
+  return isNear(a, b, slack + TOUCH) || isNear(roundPoint(a), roundPoint(b), slack + TOUCH);
 }
 
 /** The same corners in the same order. `slack`, in degrees, allows for a parent that rounds more than the Kit does. */
@@ -105,8 +109,8 @@ export function withCorner(points: readonly LatLng[], index: number, corner: Lat
 }
 
 /**
- * Where a new corner belongs: at the end while there is no shape yet, and after that in the nearest side. A nearest
- * side that would make a sound outline cross itself is passed over for the next one.
+ * Where a new corner belongs: at the end while there is no shape yet, and after that in the nearest side. A side that
+ * would leave the outline crossing itself is passed over for the next one, unless every side would.
  */
 export function insertIndex(points: readonly LatLng[], corner: LatLng): number {
   if (isTooFew(points)) return points.length;
@@ -115,7 +119,7 @@ export function insertIndex(points: readonly LatLng[], corner: LatLng): number {
   const nearest = flat
     .map((from, index) => ({ index: index + 1, away: distance(at, from, flat[(index + 1) % flat.length]!) }))
     .sort((a, b) => a.away - b.away);
-  const sound = areaProblem(points) ? undefined : nearest.find(({ index }) => !areaProblem(withCorner(points, index, corner)));
+  const sound = nearest.find(({ index }) => !areaProblem(withCorner(points, index, corner)));
   return (sound ?? nearest[0]!).index;
 }
 

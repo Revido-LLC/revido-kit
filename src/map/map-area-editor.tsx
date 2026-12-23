@@ -111,7 +111,7 @@ interface HandleProps extends HandleId {
   tone: MapAreaTone;
   isSelected: boolean;
   isTabStop: boolean;
-  describedBy?: string;
+  describedBy: string;
   events: HandleEvents;
 }
 
@@ -152,6 +152,9 @@ const Handle = memo(function Handle({ kind, index, lat, lng, name, tone, isSelec
   );
 });
 
+/** Whether the focus is on nothing at all, as after the focused element was taken off the page. */
+const isFocusNowhere = () => !document.activeElement || document.activeElement === document.body;
+
 /** Shows every point. False while the map has no size, as in a closed tab. */
 function showPoints(map: google.maps.Map, points: readonly LatLng[]): boolean {
   const { clientWidth: width, clientHeight: height } = map.getDiv();
@@ -169,7 +172,7 @@ function showPoints(map: google.maps.Map, points: readonly LatLng[]): boolean {
  */
 export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], start, isDisabled = false, gestures }: MapAreaEditorProps) {
   const t = useKitMessages();
-  const describedBy = useId();
+  const cornerKeys = useId(), middleKeys = useId();
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const zoom = useZoom(map);
   // An array written inline is new on every render; only different corners should do anything.
@@ -189,12 +192,14 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
   const problem = useMemo(() => areaProblem(shown), [shown]);
 
   // While a middle handle is dragged the others stay: the sides they stand on do not change.
-  const base = drag?.kind === "middle" ? corners : shown;
+  const draggedMiddle = drag?.kind === "middle" ? drag.index : null;
+  const base = draggedMiddle === null ? shown : corners;
   const middles = useMemo(() => {
     if (zoom === undefined || corners.length >= maxAreaCorners || isTooFew(corners)) return [];
     const hasRoom = roomyMiddles(base, zoom);
-    return base.flatMap((from, index) => hasRoom[index] ? [{ index, at: sideMiddle(from, base[(index + 1) % base.length]!) }] : []);
-  }, [base, corners, zoom]);
+    // Taking the dragged one away would end the drag without a word from Google.
+    return base.flatMap((from, index) => hasRoom[index] || index === draggedMiddle ? [{ index, at: sideMiddle(from, base[(index + 1) % base.length]!) }] : []);
+  }, [base, corners, zoom, draggedMiddle]);
   /** Every handle on the map, in the order in which Tab visits them. */
   const order = useMemo<HandleId[]>(() => {
     if (!canEdit) return [];
@@ -217,6 +222,13 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
   const wantedRef = useRef<string | null>(null);
   const undoRef = useRef<HTMLButtonElement>(null);
   const removeRef = useRef<HTMLButtonElement>(null);
+
+  /** Every other change ends a drag; what Google still reports about it no longer counts. */
+  const dropDrag = useCallback(() => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDrag(null);
+  }, []);
 
   const focusHandle = useCallback((handle: HandleId | null) => {
     if (!handle) {
@@ -242,6 +254,12 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
   useIsomorphicLayoutEffect(() => {
     const focused = focusedRef.current;
     if (!canEdit || !focused || isThere(focused)) return;
+    // Someone may have gone on to another field while the handles were away.
+    if (!elements.current.get(idOf(focused))?.matches(":focus") && !isFocusNowhere()) {
+      focusedRef.current = null;
+      return;
+    }
+    if (wantedRef.current && order.some((handle) => idOf(handle) === wantedRef.current)) return;
     focusHandle(corners.length ? { kind: "corner", index: Math.min(focused.index, corners.length - 1) } : null);
   });
 
@@ -260,12 +278,11 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
       return;
     }
     sentRef.current = [];
-    dragRef.current = null;
-    setDrag(null);
+    dropDrag();
     setHistory([]);
     setChosen(null);
     goToRef.current = corners.length ? corners : null;
-  }, [corners]);
+  }, [corners, dropDrag]);
   const othersKey = JSON.stringify(others.flatMap(({ points }) => points.map(({ lat, lng }) => ({ lat, lng }))));
   useEffect(() => {
     if (!map) return;
@@ -281,11 +298,14 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
     observer.observe(map.getDiv());
     return () => observer.disconnect();
   }, [map, corners, othersKey]);
+  // Another map, as for another theme, has new markers: the one that was dragged is gone.
+  useEffect(() => dropDrag, [map, isDisabled, dropDrag]);
   useEffect(() => {
-    if (canEdit) return;
-    dragRef.current = null;
-    setDrag(null);
-  }, [canEdit]);
+    if (!map || isDisabled) return;
+    // Two quick presses add two corners. Maps are used again, so the next one gets its zoom back.
+    map.setOptions({ disableDoubleClickZoom: true });
+    return () => map.setOptions({ disableDoubleClickZoom: false });
+  }, [map, isDisabled]);
 
   const send = (points: readonly LatLng[], how: Omit<Sent, "points"> = {}) => {
     const next = cleanCorners(points.map(roundPoint));
@@ -296,7 +316,8 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
     onChange([...next]);
   };
   const addAt = (point: LatLng) => {
-    if (corners.length >= maxAreaCorners || dragRef.current) return;
+    if (corners.length >= maxAreaCorners) return;
+    dropDrag();
     setChosen(null);
     send(withCorner(corners, insertIndex(corners, roundPoint(point)), point));
   };
@@ -305,6 +326,7 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
     send(withCorner(corners, index + 1, at));
   };
   const remove = (index: number) => {
+    dropDrag();
     setChosen(null);
     const left = corners.length - 1;
     focusHandle(left > 0 ? { kind: "corner", index: Math.min(index, left - 1) } : null);
@@ -313,10 +335,12 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
   const undo = () => {
     const step = history.length - 1;
     if (step < 0) return;
+    dropDrag();
     setChosen(null);
     send(history[step]!, { undoTo: step });
   };
   const clear = () => {
+    dropDrag();
     setChosen(null);
     send([]);
   };
@@ -331,6 +355,7 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
   };
 
   const press = (handle: HandleId) => {
+    dropDrag();
     if (handle.kind === "corner") {
       setChosen(handle.index);
       return;
@@ -349,7 +374,8 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
     if (direction) {
       take();
       const from = corners[handle.index];
-      if (handle.kind === "middle" || !from || zoom === undefined || dragRef.current) return;
+      if (handle.kind === "middle" || !from || zoom === undefined) return;
+      dropDrag();
       const step = event.shiftKey ? BIG_STEP : STEP;
       const to = offsetByPixels(from, direction[0] * step, direction[1] * step, zoom);
       setChosen(handle.index);
@@ -380,7 +406,6 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
       dragRef.current = { ...handle, at };
       setChosen(handle.kind === "corner" ? handle.index : null);
     }
-    // A value from outside ends the drag; what Google still reports about it no longer counts.
     if (!dragRef.current || idOf(dragRef.current) !== idOf(handle)) return;
     if (phase !== "end") {
       dragRef.current = { ...handle, at };
@@ -409,8 +434,10 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
     element: (handle, element) => {
       if (element) elements.current.set(idOf(handle), element);
       else elements.current.delete(idOf(handle));
+      // Made again, for another theme or after the editor was off, while the old one had the focus.
+      if (element && focusedRef.current && idOf(focusedRef.current) === idOf(handle) && isFocusNowhere()) focusHandle(handle);
     },
-  }), []);
+  }), [focusHandle]);
 
   /** Escape from the bar; a handle deals with its own keys. */
   const escape = (event: ReactKeyboardEvent) => {
@@ -457,7 +484,7 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
             tone={tone}
             isSelected={index === selected}
             isTabStop={tabStop === `corner-${index}`}
-            describedBy={describedBy}
+            describedBy={cornerKeys}
             events={events}
           />
         )) : null}
@@ -472,11 +499,13 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
             tone={tone}
             isSelected={false}
             isTabStop={tabStop === `middle-${index}`}
+            describedBy={middleKeys}
             events={events}
           />
         )) : null}
       </MapView>
-      <span id={describedBy} hidden>{t("Arrow keys move this corner, Delete removes it.")}</span>
+      <span id={cornerKeys} hidden>{t("Arrow keys move this corner, Delete removes it.")}</span>
+      <span id={middleKeys} hidden>{t("Enter adds a corner here.")}</span>
       <div className="grid text-xs text-foreground-secondary">
         {/* Every line this place can hold keeps its room, so a change of text never resizes the map. */}
         {Object.values(lines).map((text) => <span key={text} aria-hidden className={`${place} invisible`}>{text}</span>)}

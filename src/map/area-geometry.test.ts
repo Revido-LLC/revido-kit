@@ -66,6 +66,13 @@ describe("areaProblem", () => {
     expect(areaProblem([{ lat: 0, lng: 180 }, { lat: 1, lng: -180 }, { lat: 1, lng: 179 }])).toBeNull();
   });
 
+  it("takes corners a hair apart for one, as when a closing point is not exact", () => {
+    const [first, ...rest] = shape(SQUARE) as [LatLng, ...LatLng[]];
+    const near = [{ lat: first.lat, lng: first.lng + 4e-7 }, ...rest, { lat: first.lat, lng: first.lng + 6e-7 }];
+    expect(areaProblem(near)).toBeNull();
+    expect(cleanCorners(near)).toHaveLength(4);
+  });
+
   it("does not change its input", () => {
     const points = Object.freeze(shape(BOW_TIE).map((point) => Object.freeze(point)));
     expect(areaProblem(points)).toBe("crossing");
@@ -128,6 +135,12 @@ describe("insertIndex", () => {
         }
       }
     });
+  });
+
+  it("makes a sound shape out of corners in one line when it can", () => {
+    const points = shape([[0, 0], [2, 0], [4, 0]]), tap = shape([[1, 1]])[0]!;
+    expect(areaProblem(points)).toBe("crossing");
+    expect(areaProblem(withCorner(points, insertIndex(points, tap), tap))).toBeNull();
   });
 
   it("skips the nearest side when a spike stands in between", () => {

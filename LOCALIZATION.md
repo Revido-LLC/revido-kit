@@ -110,7 +110,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | conversation-empty/conversation-empty | `Suggestions` |
 | conversation/conversation-outline | `Your messages`; `Your questions` |
 | conversation/conversation | `Conversation`; `Jump to latest` |
-| currency-field/currency-field | `Enter a number without a minus sign.`; `Enter a valid amount.`; `Enter a whole number, without decimals.`; `Enter an amount.`; `Enter {max} or less.`; `Enter {min} or more.`; `Use at most {count} decimals.` |
+| currency-field/currency-field | `Enter a number without a minus sign.`; `Enter a valid amount.`; `Enter a whole number, without decimals.`; `Enter an amount.`; `Enter {max} or less.`; `Enter {min} or more.`; `Use at most {count} decimal.`; `Use at most {count} decimals.` |
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Enter`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Tab`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
 | data-table/data-table | `Loading`; `Loading {label}`; `No rows`; `Select {row}` |
 | date-picker/date-picker | `Add date`; `Add dates`; `Calendar`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |

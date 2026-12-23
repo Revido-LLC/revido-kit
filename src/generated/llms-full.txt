@@ -16818,7 +16818,8 @@ moving their caret, reports a `number | null` on every edit, and selects its con
 replaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.
 
 It never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an
-error and blocks its form, instead of becoming another number.
+error and blocks its native form, instead of becoming another number. A form with `noValidate`, such as one of React
+Hook Form, only sees the `null`: let it check `refusal`, the second argument of `onChange`.
 
 Use for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to
 show an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).
@@ -16901,16 +16902,21 @@ Usage fragment · Supply the application values shown below.
 
 ### In a form
 
-With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller`; an error moves the focus to the input.
+With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller` and let its rule check `refusal`, because a refused text reports `null`. The field names the reason itself; an error moves the focus to the input.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
+const refusal = useRef<CurrencyFieldRefusal | null>(null);
+
 <Controller name="deposit" control={control}
-  rules={{ validate: (value) => value !== null || "Enter a deposit." }}
+  rules={{ validate: (value) => value !== null && refusal.current === null }}
   render={({ field, fieldState }) => (
-    <CurrencyField {...field} label="Deposit" currency="EUR"
-      isInvalid={fieldState.invalid} errorMessage={fieldState.error?.message} />
+    <CurrencyField {...field} label="Deposit" currency="EUR" isRequired isInvalid={fieldState.invalid}
+      onChange={(value, details) => {
+        refusal.current = details.refusal;
+        field.onChange(value);
+      }} />
   )} />
 ```
 

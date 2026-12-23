@@ -650,6 +650,7 @@ export const kitMessageKeys = [
   "Enter a valid amount.",
   "Enter a whole number, without decimals.",
   "Enter a number without a minus sign.",
+  "Use at most {count} decimal.",
   "Use at most {count} decimals.",
   "Enter {min} or more.",
   "Enter {max} or less.",

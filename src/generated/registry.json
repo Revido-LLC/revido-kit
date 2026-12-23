@@ -9800,7 +9800,7 @@
       "category": "forms",
       "status": "beta",
       "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.",
-      "docs": "An amount of money, or of any unit, as whole numbers or with decimals. Groups digits while someone types without\nmoving their caret, reports a `number | null` on every edit, and selects its content on focus so a new amount\nreplaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.\n\nIt never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an\nerror and blocks its form, instead of becoming another number.\n\nUse for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to\nshow an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).",
+      "docs": "An amount of money, or of any unit, as whole numbers or with decimals. Groups digits while someone types without\nmoving their caret, reports a `number | null` on every edit, and selects its content on focus so a new amount\nreplaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.\n\nIt never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an\nerror and blocks its native form, instead of becoming another number. A form with `noValidate`, such as one of React\nHook Form, only sees the `null`: let it check `refusal`, the second argument of `onChange`.\n\nUse for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to\nshow an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).",
       "whenToUse": [
         "Prices, totals, budgets and wages a person types or pastes.",
         "Whole amounts with a plain unit (`endAdornment=\"Lekë\"`), also in a language the browser has no number data for (`separators`)."
@@ -9880,8 +9880,8 @@
         },
         {
           "name": "In a form",
-          "description": "With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller`; an error moves the focus to the input.",
-          "code": "<Controller name=\"deposit\" control={control}\n  rules={{ validate: (value) => value !== null || \"Enter a deposit.\" }}\n  render={({ field, fieldState }) => (\n    <CurrencyField {...field} label=\"Deposit\" currency=\"EUR\"\n      isInvalid={fieldState.invalid} errorMessage={fieldState.error?.message} />\n  )} />"
+          "description": "With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller` and let its rule check `refusal`, because a refused text reports `null`. The field names the reason itself; an error moves the focus to the input.",
+          "code": "const refusal = useRef<CurrencyFieldRefusal | null>(null);\n\n<Controller name=\"deposit\" control={control}\n  rules={{ validate: (value) => value !== null && refusal.current === null }}\n  render={({ field, fieldState }) => (\n    <CurrencyField {...field} label=\"Deposit\" currency=\"EUR\" isRequired isInvalid={fieldState.invalid}\n      onChange={(value, details) => {\n        refusal.current = details.refusal;\n        field.onChange(value);\n      }} />\n  )} />"
         },
         {
           "name": "Locales and states",

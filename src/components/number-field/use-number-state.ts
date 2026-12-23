@@ -1,11 +1,18 @@
 import { NumberParser } from "@internationalized/number";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
-import { findNumber, formatWithSeparators, insertedText, isSeparator, readDigits, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, formatWithSeparators, insertedByEdit, isSeparator, readDigits, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
 function tidy(value: number): number {
   return Number(value.toPrecision(15));
+}
+
+export interface KitNumberState extends NumberFieldState {
+  /** Tells the state which browser event the next `setInputValue` comes from. */
+  noteEdit: (event: Event) => void;
+  /** Where the decimals start in the shown text, or -1. */
+  decimalAt: number;
 }
 
 /**
@@ -14,7 +21,7 @@ function tidy(value: number): number {
  * or stored value to the nearest step. Here text is read by `readDigits`, and only the arrows and buttons use the step.
  * @internal
  */
-export function useNumberState(options: NumberFieldStateOptions, separators?: NumberSeparators): NumberFieldState {
+export function useNumberState(options: NumberFieldStateOptions, separators?: NumberSeparators): KitNumberState {
   const { locale, value, defaultValue, onChange, minValue, maxValue, step, isDisabled, isReadOnly, commitBehavior } = options;
   const optionsKey = JSON.stringify(options.formatOptions ?? {});
   const { decimal, group } = separators ?? {};
@@ -41,6 +48,8 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     setPrevious({ number, text });
     show(number);
   }
+
+  const edit = useRef<Event | null>(null);
 
   // React Aria's state keeps doing the validation, on our number.
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
@@ -70,10 +79,16 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
   return {
     ...base,
     inputValue: shown.text,
-    setInputValue: (nextText) => setShown((current) => ({
-      text: nextText,
-      inserted: Array.from(current.inserted + insertedText(current.text, nextText)).filter((char) => nextText.includes(char)).join(""),
-    })),
+    noteEdit: (event) => { edit.current = event; },
+    decimalAt: text.decimalAt(shown.text, shown.inserted),
+    setInputValue: (nextText) => {
+      const event = edit.current;
+      edit.current = null;
+      setShown((current) => ({
+        text: nextText,
+        inserted: Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join(""),
+      }));
+    },
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
@@ -114,7 +129,7 @@ function clampRange(value: number, min: number, max: number): number {
 function createNumberText(locale: string, formatOptions: Intl.NumberFormatOptions, custom: NumberSeparators) {
   const format = new Intl.NumberFormat(locale, formatOptions);
   const { style, maximumFractionDigits } = format.resolvedOptions();
-  const separators = resolveSeparators(locale, custom);
+  const separators = resolveSeparators(locale, custom, formatOptions);
   const isCustom = custom.decimal !== undefined || custom.group !== undefined;
   // React Aria's parser knows signs, units, percent and other digits; it only gets separators it cannot misread.
   // Decimals are read even when the format shows none: refusing the separator would turn 3.80 into 380.
@@ -125,11 +140,16 @@ function createNumberText(locale: string, formatOptions: Intl.NumberFormatOption
     const digits = readDigits(text.slice(range.start, range.end), separators, inserted);
     if (!digits) return NaN;
     const system = parser.getNumberingSystem(digits.integer || digits.fraction || "0");
-    const { decimal } = resolveSeparators(locale, undefined, system);
+    const { decimal } = resolveSeparators(locale, undefined, { ...formatOptions, numberingSystem: system });
     return parser.parse(`${text.slice(0, range.start)}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${text.slice(range.end)}`);
   };
   const write = (value: number) => Number.isNaN(value) ? "" : isCustom ? formatWithSeparators(format, value, separators) : format.format(value);
   return {
+    decimalAt: (text: string, inserted: string) => {
+      const range = findNumber(text, separators);
+      const at = range ? decimalIndex(text.slice(range.start, range.end), separators, inserted) : -1;
+      return range && at !== -1 ? range.start + at : -1;
+    },
     isPercent: style === "percent",
     format: write,
     parse,

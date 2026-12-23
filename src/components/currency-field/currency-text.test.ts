@@ -49,6 +49,23 @@ describe("typing", () => {
     expect(press("3.<", EN)).toMatchObject({ text: "3|", value: 3 });
   });
 
+  it("steps over a decimal separator of the other notation too", () => {
+    const { state } = press("3,80", EN);
+    expect(editCurrencyText(state, { raw: "380", caret: 1, inserted: "", deleted: "backward" }, EN)).toMatchObject({ next: { text: "3,80", value: 3.8 }, caret: 1 });
+  });
+
+  it("groups by the locale's sizes", () => {
+    expect(press("1234567", { ...EN, groupSizes: [3, 2] })).toMatchObject({ text: "12,34,567|", value: 1234567 });
+  });
+
+  it("reads Arabic separators and amounts with direction marks", () => {
+    const KWD = { ...EN, decimals: 3, units: ["د.ك."] };
+    expect(paste("١٢٫٥٠٠", KWD)).toMatchObject({ value: 12.5, refusal: null });
+    expect(paste("١٬٢٣٤٫٥٠٠", KWD)).toMatchObject({ value: 1234.5, refusal: null });
+    expect(paste("\u200f1,234.50\u00a0\u200f€", EN)).toMatchObject({ value: 1234.5, refusal: null });
+    expect(paste("\u200e-5", EN)).toMatchObject({ value: null, refusal: "minus" });
+  });
+
   it("keeps the zeros of a number whose first digit is replaced", () => {
     expect(press("<2", EN, "1|,000")).toMatchObject({ text: "2|,000", value: 2000 });
   });

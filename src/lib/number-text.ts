@@ -18,11 +18,14 @@ const POINTS = ".,٫٬";
 
 /**
  * The separators to read and write numbers with: the app's, else the locale's. Browsers without number data for a
- * language quietly use English, so an app in such a language has to say what it needs.
+ * language quietly use English, so an app in such a language has to say what it needs. Pass the format that writes the
+ * number: Swiss French writes `12,50` but `12.50 CHF`.
  * @internal
  */
-export function resolveSeparators(locale: string, separators?: NumberSeparators, numberingSystem?: string): ResolvedSeparators {
-  const parts = cachedNumberFormat(locale, { useGrouping: true, minimumFractionDigits: 1, ...(numberingSystem ? { numberingSystem } : {}) }).formatToParts(1234567.8);
+export function resolveSeparators(locale: string, separators?: NumberSeparators, format: Intl.NumberFormatOptions = {}): ResolvedSeparators {
+  const { style, currency, currencyDisplay, currencySign, unit, unitDisplay, numberingSystem } = format;
+  const kind = Object.fromEntries(Object.entries({ style, currency, currencyDisplay, currencySign, unit, unitDisplay, numberingSystem }).filter(([, value]) => value !== undefined));
+  const parts = cachedNumberFormat(locale, { ...kind, useGrouping: true, minimumFractionDigits: 1, maximumFractionDigits: 1 }).formatToParts(1234567.8);
   const own = {
     decimal: parts.find((part) => part.type === "decimal")?.value ?? ".",
     group: parts.find((part) => part.type === "group")?.value ?? ",",
@@ -37,6 +40,12 @@ export function resolveSeparators(locale: string, separators?: NumberSeparators,
     if (decimal === group) group = decimal === "." ? "," : ".";
   }
   return { decimal, group };
+}
+
+/** How many digits the last group of a number has, and the groups before it: 3 and 3, or 3 and 2 in India. @internal */
+export function groupSizesOf(locale: string): readonly [last: number, others: number] {
+  const groups = cachedNumberFormat(locale, { useGrouping: true, maximumFractionDigits: 0 }).formatToParts(1234567890).filter((part) => part.type === "integer").map((part) => part.value.length);
+  return [groups.at(-1) ?? 3, groups.at(-2) ?? 3];
 }
 
 /** Writes parts of a formatted number with the app's separators. @internal */
@@ -79,6 +88,23 @@ function areGroups(groups: string[]): boolean {
   return first.length > 0 && first.length <= 3 && last?.length === 3 && rest.every((group) => group.length === 2 || group.length === 3);
 }
 
+/** Arabic has characters of its own for these; in any locale they can mean only one thing. */
+const own = (text: string, { decimal, group }: ResolvedSeparators) => text.replaceAll("٫", decimal).replaceAll("٬", group);
+
+/** Where the decimals start in digits with separators, or -1. See `readDigits` for the arguments. @internal */
+export function decimalIndex(source: string, separators: ResolvedSeparators, insertedSource: string = source): number {
+  const text = own(source, separators);
+  const inserted = own(insertedSource, separators);
+  const found = Array.from(text).filter((char) => !isDigit(char));
+  const points = found.filter((char) => !GROUP_ONLY.test(char));
+  const last = points.at(-1);
+  if (last === undefined || points.filter((char) => char === last).length !== 1) return -1;
+  const [before = "", after = ""] = text.split(last);
+  const isGroup = after.length === 3 && before.length <= 3 && !/^0*$/.test(before);
+  // Next to other separators the last one starts the decimals; alone it does unless it can only be a group.
+  return last === separators.decimal || found.length > 1 || (inserted.includes(last) && !isGroup) ? text.indexOf(last) : -1;
+}
+
 /**
  * Reads digits with separators by the locale's rules, and never makes a number larger by dropping a decimal separator:
  * `3,80` is 3.8 in English too, because no group of thousands has two digits. Returns null when the text cannot be read
@@ -88,23 +114,14 @@ function areGroups(groups: string[]): boolean {
  * its last digit deleted is 123.
  * @internal
  */
-export function readDigits(text: string, separators: ResolvedSeparators, inserted: string = text): NumberDigits | null {
+export function readDigits(source: string, separators: ResolvedSeparators, insertedSource: string = source): NumberDigits | null {
+  const text = own(source, separators);
+  const inserted = own(insertedSource, separators);
   const typed = (char: string) => inserted.includes(char);
-  const isPoint = (char: string) => !isDigit(char) && !GROUP_ONLY.test(char);
   const plain = (value: string) => Array.from(value).filter(isDigit).join("");
-  const found = Array.from(text).filter((char) => !isDigit(char));
-  const points = found.filter(isPoint);
-  const last = points.at(-1);
-
-  // Which point starts the decimals, if one does.
-  let decimal: string | undefined;
-  if (last !== undefined && points.filter((char) => char === last).length === 1) {
-    const [before = "", after = ""] = text.split(last);
-    const isGroup = after.length === 3 && before.length <= 3 && !/^0*$/.test(before);
-    // Next to other separators the last one starts the decimals; alone it does unless it can only be a group.
-    if (last === separators.decimal || found.length > 1 || (typed(last) && !isGroup)) decimal = last;
-  }
-  const [whole = "", fraction] = decimal === undefined ? [text] : text.split(decimal);
+  const at = decimalIndex(text, separators, inserted);
+  const whole = at === -1 ? text : text.slice(0, at);
+  const fraction = at === -1 ? undefined : text.slice(at + 1);
   if (fraction !== undefined && Array.from(fraction).some((char) => !isDigit(char))) return null;
   // A second kind of grouping character is not a number: "1.234 567,8,9".
   const groupers = new Set(Array.from(whole).filter((char) => !isDigit(char)).map((char) => GROUP_ONLY.test(char) ? " " : char));
@@ -121,4 +138,18 @@ export function insertedText(previous: string, next: string): string {
   let end = 0;
   while (end < previous.length - start && end < next.length - start && previous.at(-1 - end) === next.at(-1 - end)) end += 1;
   return next.slice(start, next.length - end);
+}
+
+/**
+ * What an edit put into the text. Without a named kind of edit (autofill, assistive tools) the whole text is new. A
+ * suggestion or dictation that replaces everything says so itself: `3,800` replaced by `3,80` looks like a deletion.
+ * @internal
+ */
+export function insertedByEdit(edit: Event | null, previous: string, next: string): string {
+  const { inputType, data } = (edit ?? {}) as Partial<InputEvent>;
+  if (!inputType) return next;
+  const changed = insertedText(previous, next);
+  // A composition reports the whole word it is on, with the field's own separators in it.
+  if (!inputType.startsWith("insert") || inputType === "insertCompositionText") return changed;
+  return data ?? (changed || next);
 }

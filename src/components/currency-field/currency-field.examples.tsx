@@ -83,17 +83,22 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "In a form",
-      description: "With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller`; an error moves the focus to the input.",
+      description: "With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller` and let its rule check `refusal`, because a refused text reports `null`. The field names the reason itself; an error moves the focus to the input.",
       render: () => (
         <form className="flex w-(--size-step-64) flex-col gap-3" onSubmit={(event) => event.preventDefault()}>
           <CurrencyField label="Deposit" name="deposit" currency="EUR" isRequired minValue={50} maxValue={5000} description="Between 50 and 5000." />
         </form>
       ),
-      code: `<Controller name="deposit" control={control}
-  rules={{ validate: (value) => value !== null || "Enter a deposit." }}
+      code: `const refusal = useRef<CurrencyFieldRefusal | null>(null);
+
+<Controller name="deposit" control={control}
+  rules={{ validate: (value) => value !== null && refusal.current === null }}
   render={({ field, fieldState }) => (
-    <CurrencyField {...field} label="Deposit" currency="EUR"
-      isInvalid={fieldState.invalid} errorMessage={fieldState.error?.message} />
+    <CurrencyField {...field} label="Deposit" currency="EUR" isRequired isInvalid={fieldState.invalid}
+      onChange={(value, details) => {
+        refusal.current = details.refusal;
+        field.onChange(value);
+      }} />
   )} />`,
     },
     {

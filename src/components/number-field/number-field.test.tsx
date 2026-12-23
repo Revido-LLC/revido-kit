@@ -50,6 +50,46 @@ describe("NumberField", () => {
     expect(screen.getByRole("textbox", { name: "Adjustment" })).toHaveAttribute("inputmode", "text");
   });
 
+  it("reads back what it writes, in every locale and format", () => {
+    const locales = ["en-IN", "de-DE", "de-AT", "de-CH", "fr-FR", "fr-CH", "es-ES", "sv-SE", "he-IL", "ar-EG", "fa-IR"];
+    const formats: Intl.NumberFormatOptions[] = [{}, { style: "currency", currency: "CHF" }, { style: "currency", currency: "EUR", currencyDisplay: "code" }, { style: "percent", maximumFractionDigits: 1 }, { style: "unit", unit: "kilogram" }];
+    for (const locale of locales) for (const formatOptions of formats) for (const value of [12.5, 1234567.5]) {
+      const number = formatOptions.style === "percent" ? value / 100 : value;
+      const onChange = vi.fn();
+      const { container, unmount } = render(<I18nProvider locale={locale}><NumberField aria-label="Sum" name="sum" defaultValue={number} formatOptions={formatOptions} onChange={onChange} /></I18nProvider>);
+      const where = `${locale} ${JSON.stringify(formatOptions)} ${screen.getByRole<HTMLInputElement>("textbox").value}`;
+      expect(Number(container.querySelector<HTMLInputElement>("[name=sum]")!.value), where).toBeCloseTo(number, 9);
+      fireEvent.focus(screen.getByRole("textbox"));
+      fireEvent.blur(screen.getByRole("textbox"));
+      expect(onChange, where).not.toHaveBeenCalled();
+      unmount();
+    }
+  });
+
+  it("does not take a comma that replaces the whole text for its own old one", () => {
+    const { container } = render(<NumberField aria-label="Sum" name="sum" defaultValue={3800} />);
+    fireEvent.input(screen.getByRole("textbox"), { target: { value: "3,80" }, inputType: "insertText", data: "3,80" });
+    expect(container.querySelector("[name=sum]")).toHaveValue("3.8");
+  });
+
+  it("steps over the decimal separator with Backspace and Delete instead of growing the number", () => {
+    render(<NumberField aria-label="Sum" defaultValue={3.85} />);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    act(() => input.focus());
+    input.setSelectionRange(2, 2);
+    expect(fireEvent(input, new InputEvent("beforeinput", { inputType: "deleteContentBackward", bubbles: true, cancelable: true }))).toBe(false);
+    expect(input.selectionStart).toBe(1);
+    expect(fireEvent(input, new InputEvent("beforeinput", { inputType: "deleteContentForward", bubbles: true, cancelable: true }))).toBe(false);
+    expect(input.selectionStart).toBe(2);
+    expect(input).toHaveValue("3.85");
+  });
+
+  it("keeps the field's name in translated stepper names when the label is not a string", () => {
+    render(<KitMessagesProvider messages={{ "Increase {label}": "Rrit {label}", "Decrease {label}": "Ul {label}" }}><NumberField showStepper label={<b>Sasia</b>} /></KitMessagesProvider>);
+    expect(screen.getByRole("button", { name: "Rrit Sasia" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ul Sasia" })).toBeInTheDocument();
+  });
+
   it("shows the description and error rows", () => {
     render(<NumberField label="Rate" description="Per hour" isInvalid errorMessage="Required" />);
     expect(screen.getByText("Per hour")).toBeInTheDocument();
@@ -140,7 +180,8 @@ describe("NumberField reading and stepping", () => {
   it("keeps the separators it wrote itself as grouping while a number is edited", () => {
     const onChange = show({ defaultValue: 1234 });
     expect(field()).toHaveValue("1,234");
-    enter("1,23");
+    fireEvent.input(field(), { target: { value: "1,23" }, inputType: "deleteContentBackward" });
+    fireEvent.blur(field());
     expect(onChange).toHaveBeenLastCalledWith(123);
   });
 

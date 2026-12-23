@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FocusEvent, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useMemo, useRef, useState, type ChangeEvent, type FocusEvent, type ReactNode, type Ref } from "react";
 import { useObjectRef } from "react-aria";
 import {
   FormContext,
+  FormValidationContext,
   Input as AriaInput,
   TextField as AriaTextField,
   useLocale,
@@ -12,7 +13,7 @@ import {
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { insertedText, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
+import { groupSizesOf, insertedByEdit, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
 import { useKitMessages } from "../../providers/kit-messages";
 import {
   FieldAdornment,
@@ -34,7 +35,7 @@ export interface CurrencyFieldChangeDetails {
 
 /** Why a CurrencyField is invalid; passed to `errorMessage` functions. */
 export interface CurrencyFieldValidation {
-  /** `"required"` (empty), a refused text (`"minus"`, `"decimals"`, `"text"`), out of range (`"min"`, `"max"`), or `"custom"` (`isInvalid`). */
+  /** `"required"` (empty), a refused text (`"minus"`, `"decimals"`, `"text"`), out of range (`"min"`, `"max"`), or `"custom"` (`isInvalid`, or an error of the form's `validationErrors`). */
   reason: "required" | CurrencyFieldRefusal | "min" | "max" | "custom";
   value: number | null;
 }
@@ -110,7 +111,7 @@ export interface CurrencyFieldProps {
 
 /** Symbol, side and decimals of a currency in a locale. An unknown code is shown as it is. */
 function currencyFormat(locale: string, currency: string | undefined) {
-  if (!currency) return { decimals: 0, symbol: undefined, isBefore: false, names: [] };
+  if (!currency) return { decimals: 0, symbol: undefined, isBefore: false, names: [], isKnown: false };
   try {
     const format = cachedNumberFormat(locale, { style: "currency", currency });
     const parts = format.formatToParts(1);
@@ -122,9 +123,10 @@ function currencyFormat(locale: string, currency: string | undefined) {
       symbol,
       isBefore: parts.findIndex((part) => part.type === "currency") < parts.findIndex((part) => part.type === "integer"),
       names: [currency, symbol, ...names],
+      isKnown: true,
     };
   } catch {
-    return { decimals: 2, symbol: currency, isBefore: false, names: [currency] };
+    return { decimals: 2, symbol: currency, isBefore: false, names: [currency], isKnown: false };
   }
 }
 
@@ -134,7 +136,8 @@ function currencyFormat(locale: string, currency: string | undefined) {
  * replaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.
  *
  * It never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an
- * error and blocks its form, instead of becoming another number.
+ * error and blocks its native form, instead of becoming another number. A form with `noValidate`, such as one of React
+ * Hook Form, only sees the `null`: let it check `refusal`, the second argument of `onChange`.
  *
  * Use for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to
  * show an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).
@@ -173,6 +176,7 @@ export function CurrencyField({
   variant = "default",
   shape = "control",
   align = "start",
+  ...rest
 }: CurrencyFieldProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
@@ -183,14 +187,16 @@ export function CurrencyField({
   const start = hasOwnUnit ? startAdornment : money.isBefore ? money.symbol : undefined;
   const end = hasOwnUnit ? endAdornment : money.isBefore ? undefined : money.symbol;
   const { decimal, group } = ownSeparators ?? {};
-  const units = [start, end, ...money.names].filter((unit) => typeof unit === "string").join("\n").toLowerCase();
+  const units = [start, end, ...money.names].filter((unit) => typeof unit === "string").join("\n").toLowerCase().replace(/\p{Cf}/gu, "");
   const options = useMemo<CurrencyTextOptions>(() => ({
-    separators: resolveSeparators(locale, { ...(decimal === undefined ? {} : { decimal }), ...(group === undefined ? {} : { group }) }, "latn"),
+    separators: resolveSeparators(locale, { ...(decimal === undefined ? {} : { decimal }), ...(group === undefined ? {} : { group }) }, { numberingSystem: "latn", ...(money.isKnown ? { style: "currency", currency } : {}) }),
+    groupSizes: groupSizesOf(locale),
     decimals,
     allowsNegative: minValue < 0,
     units: units.split("\n"),
-  }), [locale, decimal, group, decimals, minValue, units]);
+  }), [locale, currency, money, decimal, group, decimals, minValue, units]);
 
+  const [firstValue] = useState(value);
   const [state, setState] = useState<CurrencyText>(() => textFromValue(value ?? defaultValue, options));
   // Errors appear when the person leaves the field or submits the form, never mid-typing.
   const [validating, setValidating] = useState(false);
@@ -212,8 +218,14 @@ export function CurrencyField({
   const pasteStart = useRef<number | null>(null);
   const selectOnMouseUp = useRef(false);
 
+  // Errors of the form around the field (`validationErrors`) hold until the amount is edited.
+  const formErrors = useContext(FormValidationContext);
+  const [editedSince, setEditedSince] = useState<typeof formErrors | null>(null);
+  const formError = name && editedSince !== formErrors ? [formErrors?.[name] ?? []].flat().join(" ") : "";
+
   const commit = (next: CurrencyText) => {
     setState(next);
+    setEditedSince(formErrors);
     if (Object.is(next.value, state.value) && next.refusal === state.refusal) return;
     if (value !== undefined) setSynced(next.value);
     onChange?.(next.value, { refusal: next.refusal });
@@ -225,8 +237,7 @@ export function CurrencyField({
     const caret = input.selectionStart ?? raw.length;
     const inputType = (event.nativeEvent as InputEvent).inputType as string | undefined;
     const inserted = pasteStart.current !== null ? raw.slice(pasteStart.current, caret)
-      // Autofill and assistive tools replace the whole text at once and name no input type.
-      : inputType ? insertedText(state.text, raw) : raw;
+      : insertedByEdit(event.nativeEvent, state.text, raw);
     pasteStart.current = null;
     const { next, caret: nextCaret } = editCurrencyText(state, {
       raw,
@@ -250,16 +261,18 @@ export function CurrencyField({
     switch (why) {
       case "required": return t("Enter an amount.");
       case "minus": return t("Enter a number without a minus sign.");
-      case "decimals": return decimals === 0 ? t("Enter a whole number, without decimals.") : t("Use at most {count} decimals.", { count: decimals });
+      case "decimals": return decimals === 0 ? t("Enter a whole number, without decimals.") : decimals === 1 ? t("Use at most {count} decimal.", { count: 1 }) : t("Use at most {count} decimals.", { count: decimals });
       case "min": return t("Enter {min} or more.", { min: written(minValue) });
       case "max": return t("Enter {max} or less.", { max: written(maxValue ?? 0) });
       default: return t("Enter a valid amount.");
     }
   };
-  const shownReason = validating && reason ? reason : isInvalid ? reason ?? "custom" : null;
+  const isForced = isInvalid || formError !== "";
+  // Nobody can fix a read-only amount: it only shows errors the app gives.
+  const shownReason = validating && reason && !isReadOnly ? reason : isForced ? (isReadOnly ? null : reason) ?? "custom" : null;
   const message = shownReason === null ? null
     : typeof errorMessage === "function" ? errorMessage({ reason: shownReason, value: state.value })
-    : errorMessage ?? messageFor(shownReason);
+    : errorMessage ?? (formError || messageFor(shownReason));
 
   // A native form must not submit while the number is missing: the hidden value would just be empty.
   const blocking = validationBehavior === "native" && reason && !isDisabled && !isReadOnly ? messageFor(reason) : "";
@@ -271,7 +284,7 @@ export function CurrencyField({
       submit: () => setValidating(true),
       reset: () => {
         setValidating(false);
-        commit(textFromValue(defaultValue, options));
+        commit(textFromValue(value === undefined ? defaultValue : firstValue, options));
       },
     };
   });
@@ -290,6 +303,7 @@ export function CurrencyField({
 
   return (
     <AriaTextField
+      {...rest}
       data-slot="currency-field"
       value={state.text}
       id={id}

@@ -1,5 +1,5 @@
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { findNumber, isSeparator, readDigits, type ResolvedSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, isSeparator, readDigits, type ResolvedSeparators } from "../../lib/number-text";
 
 /** Why the text is not a number the field accepts. */
 export type CurrencyFieldRefusal = "minus" | "decimals" | "text";
@@ -9,6 +9,8 @@ export interface CurrencyTextOptions {
   /** Digits after the decimal separator; 0 for whole amounts. */
   decimals: number;
   allowsNegative: boolean;
+  /** Digits in the last group and in the groups before it. Default: 3 and 3. */
+  groupSizes?: readonly [last: number, others: number];
   /** Words that may stand next to a pasted number, in lower case: "€", "eur", "lekë". */
   units: readonly string[];
 }
@@ -28,6 +30,9 @@ export const EMPTY_TEXT: CurrencyText = { text: "", value: null, refusal: null, 
 const MAX_DIGITS = 15;
 const MINUS = /[-−–]/u;
 
+/** Invisible marks that amounts carry in right-to-left languages. */
+const HIDDEN = /\p{Cf}/gu;
+
 /** Any script's digits as 0–9. */
 const latin = (digits: string) => digits.replace(/\p{Nd}/gu, (char) => {
   if (char <= "9") return char;
@@ -37,18 +42,23 @@ const latin = (digits: string) => digits.replace(/\p{Nd}/gu, (char) => {
   return String(char.codePointAt(0)! - zero);
 });
 
-function write(negative: boolean, integer: string, fraction: string | undefined, { decimal, group }: ResolvedSeparators): string {
+function write(negative: boolean, integer: string, fraction: string | undefined, { separators: { decimal, group }, groupSizes: [last, others] = [3, 3] }: CurrencyTextOptions): string {
   // "000", left after deleting the 1 of 1,000, waits for its new first digit.
-  const grouped = integer.length > 1 && integer.startsWith("0") ? integer : integer.replace(/\B(?=(\d{3})+(?!\d))/g, () => group);
+  const grouped = integer.length > 1 && integer.startsWith("0") ? integer
+    : Array.from(integer).map((digit, index) => {
+      const left = integer.length - index;
+      return index > 0 && left >= last && (left - last) % others === 0 ? group + digit : digit;
+    }).join("");
   return `${negative ? "-" : ""}${grouped}${fraction === undefined ? "" : decimal + fraction}`;
 }
 
 /** The text at rest: grouped, with all its decimals. The value itself is never changed. */
-export function textFromValue(value: number | null | undefined, { separators, decimals }: CurrencyTextOptions): CurrencyText {
+export function textFromValue(value: number | null | undefined, options: CurrencyTextOptions): CurrencyText {
   if (value === null || value === undefined || !Number.isFinite(value)) return EMPTY_TEXT;
+  const { decimals } = options;
   const plain = cachedNumberFormat("en-US", { useGrouping: false, minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(Math.abs(value));
   const [integer = "0", fraction] = plain.split(".");
-  return { text: write(value < 0 && Number(plain) !== 0, integer, fraction, separators), value, refusal: null, pending: "" };
+  return { text: write(value < 0 && Number(plain) !== 0, integer, fraction, options), value, refusal: null, pending: "" };
 }
 
 /** Everything around the number has to be a sign, a space or a known unit. */
@@ -88,7 +98,7 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   const isSettled = isComplete || fraction === undefined || (core.includes(separators.decimal) && fraction.length <= decimals && decimals > 0);
   if (!isSettled) return { text: raw, value: value === 0 ? 0 : value, refusal: null, pending: typed };
   if (isComplete) fraction = decimals === 0 ? undefined : fraction?.slice(0, decimals);
-  return { text: write(negative, integer, fraction, separators), value: value === 0 ? 0 : value, refusal: null, pending: "" };
+  return { text: write(negative, integer, fraction, options), value: value === 0 ? 0 : value, refusal: null, pending: "" };
 }
 
 export interface CurrencyEdit {
@@ -118,20 +128,24 @@ function caretAfter(text: string, kept: number, group: string): number {
 /** Applies one edit; returns the new state and where the caret belongs. */
 export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, options: CurrencyTextOptions): { next: CurrencyText; caret: number } {
   const { separators } = options;
-  const { inserted, deleted } = edit;
-  let { raw, caret } = edit;
+  const { deleted } = edit;
+  const inserted = edit.inserted.replace(HIDDEN, "");
+  let raw = edit.raw.replace(HIDDEN, "");
+  let caret = edit.raw.slice(0, edit.caret).replace(HIDDEN, "").length;
 
   // One letter or symbol typed: there is nothing it could mean.
   if (inserted.length === 1 && !/\p{Nd}/u.test(inserted) && !isSeparator(inserted, separators) && !MINUS.test(inserted)) {
     return { next: previous, caret: Math.max(0, caret - 1) };
   }
 
-  if (deleted && previous.pending === "" && previous.refusal === null && raw.length === previous.text.length - 1) {
+  if (deleted && previous.refusal === null && raw.length === previous.text.length - 1) {
     const gone = previous.text[caret];
+    const range = findNumber(previous.text, separators);
+    const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
-    if (gone === separators.decimal && /\d/.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };
+    if (range && at !== -1 && caret === range.start + at && /\p{Nd}/u.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };
     // The field would put a group separator straight back: delete the digit next to it.
-    if (gone === separators.group) {
+    if (gone === separators.group && previous.pending === "") {
       if (deleted === "backward") {
         raw = raw.slice(0, caret - 1) + raw.slice(caret);
         caret -= 1;

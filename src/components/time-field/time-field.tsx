@@ -35,8 +35,8 @@ export interface TimeFieldProps<T extends TimeValue = TimeValue>
   shouldForceLeadingZeros?: boolean;
 }
 
-/** `lg` on touch: a 44px target per segment. It is taller than the frame, which keeps its own height. */
-const touchSegment = "pointer-coarse:inline-flex pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11) pointer-coarse:items-center pointer-coarse:justify-center type-literal:pointer-coarse:min-w-0";
+/** `lg` on touch: a 44px target per segment. It is taller than the frame, which keeps its own height; the focus fill stays inside it. */
+const touchSegment = "pointer-coarse:inline-flex pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11) pointer-coarse:items-center pointer-coarse:justify-center pointer-coarse:bg-clip-content pointer-coarse:py-1.5 type-literal:pointer-coarse:min-w-0";
 
 /**
  * A time-of-day field with editable hour, minute and optional second segments,

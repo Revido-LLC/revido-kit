@@ -2086,7 +2086,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Page heading. The layout renders the page's single h1.",
+          "description": "Page heading: the page's single h1, unless `headingLevel` says otherwise.",
           "source": "kit"
         },
         {
@@ -2122,6 +2122,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Product identity and utilities, such as a theme switch.",
+          "source": "kit"
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "1",
+          "description": "Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main.",
           "source": "kit"
         },
         {
@@ -25313,8 +25321,8 @@
         },
         {
           "name": "Editable text property",
-          "description": "Put any Kit input inside PropertyField to line it up with the other properties in a rail.",
-          "code": "import { PropertyField, Input } from \"@revido/kit\";\nexport default function BillingContact() {\n  return <PropertyField label=\"Billing contact\"><Input defaultValue=\"Priya Nair\" /></PropertyField>;\n}"
+          "description": "Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.",
+          "code": "import { PropertyField, Input } from \"@revido/kit\";\nexport default function BillingContact() {\n  return <PropertyField label=\"Billing contact\" htmlFor=\"billing-contact\"><Input id=\"billing-contact\" defaultValue=\"Priya Nair\" /></PropertyField>;\n}"
         }
       ],
       "props": [

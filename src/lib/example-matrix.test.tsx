@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../components/button/button";
 import { ExampleMatrix } from "./example-matrix";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("ExampleMatrix", () => {
   it("keeps both axes and every interactive cell in row-major order", () => {
@@ -31,6 +35,29 @@ describe("ExampleMatrix", () => {
     expect(screen.getByRole("rowheader")).toHaveClass("sticky", "start-0", "bg-background-raised", "border-bs", "text-foreground-secondary");
     expect(screen.getAllByRole("cell")[0]).toHaveClass("px-3", "py-2");
     expect(container.querySelector(".flex-wrap")).toBeNull();
+  });
+
+  it("is a Tab stop only while it scrolls and holds nothing focusable", () => {
+    let measure = () => {};
+    vi.stubGlobal("ResizeObserver", class { constructor(callback: () => void) { measure = callback; } observe() {} disconnect() {} });
+    const matrix = (cell: (tone: string) => ReactNode) => {
+      const { container } = render(<ExampleMatrix label="Tones" rows={["md"]} columns={["success", "info"]} renderCell={(_, tone) => cell(tone)} />);
+      return container.querySelector<HTMLElement>('[data-slot="example-matrix"]')!;
+    };
+    const resize = (element: HTMLElement, scrollWidth: number) => {
+      Object.defineProperty(element, "clientWidth", { configurable: true, value: 300 });
+      Object.defineProperty(element, "scrollWidth", { configurable: true, value: scrollWidth });
+      act(() => measure());
+    };
+    const text = matrix((tone) => tone);
+    resize(text, 300);
+    expect(text).not.toHaveAttribute("tabindex");
+    resize(text, 600);
+    expect(text).toHaveAttribute("tabindex", "0");
+    expect(screen.getByRole("group", { name: "Tones, scrollable" })).toBe(text);
+    const controls = matrix((tone) => <Button>{tone}</Button>);
+    resize(controls, 600);
+    expect(controls).not.toHaveAttribute("tabindex");
   });
 
   it("supports descriptive axis labels without changing cell values", () => {

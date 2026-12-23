@@ -139,7 +139,7 @@ function ExampleBlock({example, loading, onDemand, previewAbove}: {example: Pair
     <CodeBlock label={`${example.name} code`}>{example.code}</CodeBlock>
   </div>;
   return (
-    <section data-example-block data-example-loading={loading && !previewAbove ? '' : undefined} aria-label={example.name} className="example-block">
+    <section data-example-block data-example-loading={loading && !previewAbove ? '' : undefined} aria-label={previewAbove ? `${example.name} reference` : example.name} className="example-block">
       <div className="example-block-head">
         <h3>{example.name}</h3>
         {example.description && <p><RegistryText>{example.description}</RegistryText></p>}

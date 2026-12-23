@@ -76,11 +76,11 @@ export default function Example() {
 
     {
       name: "Editable text property",
-      description: "Put any Kit input inside PropertyField to line it up with the other properties in a rail.",
-      render: () => <PropertyField label="Billing contact"><Input defaultValue="Priya Nair" /></PropertyField>,
+      description: "Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.",
+      render: () => <PropertyField label="Billing contact" htmlFor="property-example-billing-contact"><Input id="property-example-billing-contact" defaultValue="Priya Nair" /></PropertyField>,
       code: `import { PropertyField, Input } from "@revido/kit";
 export default function BillingContact() {
-  return <PropertyField label="Billing contact"><Input defaultValue="Priya Nair" /></PropertyField>;
+  return <PropertyField label="Billing contact" htmlFor="billing-contact"><Input id="billing-contact" defaultValue="Priya Nair" /></PropertyField>;
 }`,
     },
   ],

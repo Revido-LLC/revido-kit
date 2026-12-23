@@ -1556,7 +1556,20 @@
         "properties": {
           "title": {
             "x-kit": "node",
-            "description": "Page heading. The layout renders the page's single h1."
+            "description": "Page heading: the page's single h1, unless `headingLevel` says otherwise."
+          },
+          "headingLevel": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main.",
+            "default": 1
           },
           "eyebrow": {
             "x-kit": "node",
@@ -42652,7 +42665,7 @@
     },
     {
       "id": "property-field/editable-text-property",
-      "description": "Put any Kit input inside PropertyField to line it up with the other properties in a rail.",
+      "description": "Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.",
       "spec": {
         "kitVersion": "0.32.0",
         "schemaVersion": 1,
@@ -42661,7 +42674,8 @@
           "element-0": {
             "type": "PropertyField",
             "props": {
-              "label": "Billing contact"
+              "label": "Billing contact",
+              "htmlFor": "property-example-billing-contact"
             },
             "children": [
               "element-1"
@@ -42670,6 +42684,7 @@
           "element-1": {
             "type": "Input",
             "props": {
+              "id": "property-example-billing-contact",
               "defaultValue": "Priya Nair"
             }
           }

@@ -4,7 +4,9 @@
 
 ### Minor Changes
 
-- 3bd5f78: - AuthLayout accepts `headingLevel`. Use 2–6 to show the layout inside another page: it then renders a `div` with that heading level, so the page keeps one main landmark and one h1.
+- 3bd5f78: Embedded pages and labelled examples.
+
+  - AuthLayout accepts `headingLevel`. Use 2–6 to show the layout inside another page: it then renders a `div` with that heading level, so the page keeps one main landmark and one h1.
   - The PropertyField example for a plain input shows how to name the input with `htmlFor` and `id`.
 - 71e7794: Fixes from a full review of the Kit, and an easier Kit for coding agents.
 
@@ -22,6 +24,7 @@
   - Charts: the BarChart axis uses round steps, and long axes and legends fit on phones. The hidden data table no longer makes a page scroll sideways.
   - Previous, next and disclosure icons point the right way in right-to-left layouts.
   - Placeholders and other small text use a readable color.
+  - The CLI runs in apps that do not have TypeScript.
 
   **Localization**
 
@@ -33,7 +36,12 @@
   - The packaged skill includes `references/components.md`: every component, when to use it and when not to. It is also at `@revido/kit/skill/*`.
   - Links in `llms.txt` and the component pages open on kit.revido.co. The `kitVersion` in the skill's examples always matches the package.
 
-  If your tests look for the `focus-visible:ring-3` class, a `dl` inside StatGroup tiles, or `role="progressbar"` on CommandLoading, update them. `label` on CommandLoading is now the text shown without children, not an accessible name.
+  **When you upgrade**
+
+  - If your tests look for the `focus-visible:ring-3` class, a `dl` inside StatGroup tiles, or `role="progressbar"` on CommandLoading, update them. `label` on CommandLoading is now the text shown without children, not an accessible name.
+  - Timeline's root is now a `group`, and each day's events are the `list`. Look for `getByRole("group", { name })` instead of `list`.
+  - CommandSeparator is decorative and has no `separator` role. StatGroup with `layout="rows"` is a plain `dl` without the `group` role.
+  - `--primary-hover` has its own value in both modes. If you change the brand color by overriding `--brand-600` or `--brand-400`, set `--primary-hover` too.
 
 ## 0.32.0
 

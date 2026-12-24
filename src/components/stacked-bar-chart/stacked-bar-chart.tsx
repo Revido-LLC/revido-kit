@@ -130,7 +130,7 @@ export function StackedBarChart({
                 item.id === lastVisible && (vertical ? "rounded-t-sm" :
                 // direction-exception: chart x axis uses physical coordinates
                 "rounded-r-sm"),
-                // Dim with opacity, not the paler `muted` tone: a light part of a
+                // Dim with opacity, not a paler tone: a light part of a
                 // stack would disappear against the page.
                 tone.solid,
                 dimmed && "opacity-60",

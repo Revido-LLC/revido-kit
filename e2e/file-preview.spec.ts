@@ -16,7 +16,8 @@ async function withPolicy(page: Page, policy: string) {
 
 test("without a loader the browser's viewer shows the PDF, and Back still leaves the page", async ({ page }) => {
   const remote: string[] = [];
-  page.on("request", (request) => { if (request.url().includes("example.com")) remote.push(request.url()); });
+  // `src` points at another host; only the fixture's own server may be asked for anything.
+  page.on("request", (request) => { const url = new URL(request.url()); if (/^https?:$/.test(url.protocol) && url.hostname !== "127.0.0.1") remote.push(url.href); });
   await page.goto("/file-preview.html");
   const steps = await page.evaluate(() => history.length);
   await show(page, "invoice");

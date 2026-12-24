@@ -172,6 +172,20 @@ describe("init", () => {
     expect(readFileSync(cssPath, "utf8")).toBe('@import "./styles/base.css";\n@import "@revido/kit/css";\n');
   });
 
+  it("names the stylesheet that loads Tailwind instead of loading it twice", async () => {
+    const dir = nextProject();
+    const cssPath = join(dir, "app", "globals.css");
+    writeFileSync(cssPath, "body { margin: 0; }\n");
+    mkdirSync(join(dir, "node_modules", "other"), { recursive: true });
+    writeFileSync(join(dir, "node_modules", "other", "index.css"), '@import "tailwindcss";\n');
+    mkdirSync(join(dir, "styles"));
+    writeFileSync(join(dir, "styles", "tailwind.css"), '@import "tailwindcss";\n');
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(readFileSync(cssPath, "utf8")).not.toContain('@import "tailwindcss"');
+    expect(captured.err.join("\n")).toContain("Tailwind is loaded by styles/tailwind.css, not by app/globals.css.");
+  });
+
   it("explains Tailwind 3 directives instead of loading Tailwind twice", async () => {
     const dir = nextProject();
     const cssPath = join(dir, "app", "globals.css");

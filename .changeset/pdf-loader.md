@@ -44,4 +44,4 @@ Without the loader PDFs still open, in the browser's own viewer:
 - A page with a Content-Security-Policy needs `frame-src 'self' blob:`; if the frame is blocked, the download button is shown.
 - `maxPages` and the Kit's zoom buttons apply only with the loader.
 
-New export: `setPdfLoader`, with the types `PdfLoader` and `PdfModules`.
+New export: `setPdfLoader`, with the types `PdfLoader`, `PdfModules`, `PdfDocument`, `PdfLoadingTask`, `PdfPage` and `PdfViewport`.

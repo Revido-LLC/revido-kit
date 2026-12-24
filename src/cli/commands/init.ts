@@ -6,7 +6,7 @@
  * second copy, and pre-existing duplicates are collapsed) and, before it,
  * `@import "tailwindcss";` when no stylesheet loads Tailwind yet.
  */
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import type { CliIO } from "../io";
 
@@ -74,6 +74,22 @@ function loadsTailwind(css: string, path: string, seen = new Set([path])): boole
     seen.add(file);
     return loadsTailwind(readFileSync(file, "utf8"), file, seen);
   });
+}
+
+/** Folders with other people's or built stylesheets. */
+const SKIPPED_FOLDERS = new Set(["node_modules", "dist", "build", "out", "coverage"]);
+
+/** The app's first stylesheet that imports Tailwind itself, or undefined. */
+function findTailwindStylesheet(cwd: string, folder = ""): string | undefined {
+  const entries = readdirSync(join(cwd, folder), { withFileTypes: true });
+  const file = entries.find((entry) => entry.isFile() && entry.name.endsWith(".css") && importTargets(readFileSync(join(cwd, folder, entry.name), "utf8")).some(isTailwind));
+  if (file) return `${folder}${file.name}`;
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name.startsWith(".") || SKIPPED_FOLDERS.has(entry.name)) continue;
+    const found = findTailwindStylesheet(cwd, `${folder}${entry.name}/`);
+    if (found) return found;
+  }
+  return undefined;
 }
 
 /** Tailwind 3 syntax. Tailwind 4 needs one import in its place, and adding it next to these would load Tailwind twice. */
@@ -231,7 +247,10 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   const css = exists ? readFileSync(cssPath, "utf8") : "";
   const ensured = ensureKitCssImport(css);
   const oldDirectives = hasTailwindDirectives(css);
-  const tailwind = oldDirectives || loadsTailwind(css, cssPath)
+  const isLoaded = oldDirectives || loadsTailwind(css, cssPath);
+  // Adding Tailwind here as well would load it twice.
+  const elsewhere = isLoaded ? undefined : findTailwindStylesheet(options.cwd);
+  const tailwind = isLoaded || elsewhere
     ? { content: ensured.content, changed: false }
     : ensureTailwindImport(ensured.content);
   const changed = ensured.changed || tailwind.changed;
@@ -248,6 +267,9 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   io.out(renderBox("Revido Kit init", summary));
   if (oldDirectives) {
     io.err(`${cssFile} uses @tailwind directives from Tailwind 3. Replace them with ${TAILWIND_CSS_IMPORT} above the Kit import; until then the app is nearly unstyled.`);
+  }
+  if (elsewhere) {
+    io.err(`Tailwind is loaded by ${elsewhere}, not by ${cssFile}. Move ${KIT_CSS_IMPORT} there, below the Tailwind import: Tailwind builds the Kit's styles only in the stylesheet that loads both.`);
   }
   if (!hasTailwindInstalled(options.cwd)) {
     io.err(`Tailwind CSS is not in package.json. The Kit is nearly unstyled without it: install ${TAILWIND_PACKAGES[framework]} (version 4) and add the plugin to your build. See https://tailwindcss.com/docs/installation`);

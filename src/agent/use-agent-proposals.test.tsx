@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../components/button/button";
+import type { AgentProposalEvent } from "./proposal";
 import type { AgentActionContext, AgentCommand, AgentResult } from "./types";
 import { useAgentProposals } from "./use-agent-proposals";
 
@@ -14,7 +15,7 @@ function buildContext(id: string): AgentActionContext {
   return { command, decision: "propose", signal: new AbortController().signal };
 }
 
-function Fixture({ onApply, onDecision }: { onApply: () => void; onDecision: ReturnType<typeof vi.fn> }) {
+function Fixture({ onApply, onDecision }: { onApply: () => void; onDecision: (event: AgentProposalEvent) => void }) {
   const [results, setResults] = useState<AgentResult[]>([]);
   const proposals = useAgentProposals({ instanceId: "hours", reviewer, onProposalDecision: onDecision });
   return <><Button onPress={() => { void proposals.handle(buildContext("first"), onApply, "set hours to 5", "5").then((result) => setResults((previous) => [...previous, result])); }}>First proposal</Button><Button onPress={() => { void proposals.handle(buildContext("second"), onApply, "set hours to 8", "8").then((result) => setResults((previous) => [...previous, result])); }}>Second proposal</Button><pre aria-label="Results">{JSON.stringify(results)}</pre>{proposals.propertyProposal}</>;

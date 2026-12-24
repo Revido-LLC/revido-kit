@@ -17,3 +17,55 @@ export const emailColors = {
 } as const;
 
 export type EmailColor = keyof typeof emailColors;
+
+/** Opaque colours for both modes: mail clients do not support translucent hex. Tints are flattened onto a card. */
+export const emailPalette = {
+  light: {
+    "background": "#fdfbfa",
+    "background-raised": "#ffffff",
+    "background-sunken": "#f0eeec",
+    "background-canvas": "#f4f3f1",
+    "foreground": "#100e0c",
+    "foreground-secondary": "#4a4743",
+    "foreground-tertiary": "#66635e",
+    "border": "#e9e9e9",
+    "border-strong": "#bfbfbf",
+    "primary": "#4460e6",
+    "primary-foreground": "#ffffff",
+    "primary-text": "#3349cf",
+    "primary-subtle": "#eceffc",
+    "destructive": "#be2323",
+    "destructive-subtle": "#faeeed",
+    "success": "#137738",
+    "success-subtle": "#e9f4ed",
+    "warning": "#8a5600",
+    "warning-subtle": "#f7f0e5",
+    "info": "#006eae",
+    "info-subtle": "#e5f3fb",
+  },
+  dark: {
+    "background": "#100e0c",
+    "background-raised": "#1d1b19",
+    "background-sunken": "#0b0a08",
+    "background-canvas": "#0b0a08",
+    "foreground": "#f0eeec",
+    "foreground-secondary": "#cfcdca",
+    "foreground-tertiary": "#a7a4a0",
+    "border": "#2f2d2b",
+    "border-strong": "#535250",
+    "primary": "#4460e6",
+    "primary-foreground": "#ffffff",
+    "primary-text": "#9fb8ff",
+    "primary-subtle": "#252942",
+    "destructive": "#ff9b90",
+    "destructive-subtle": "#3f2925",
+    "success": "#79d28d",
+    "success-subtle": "#223425",
+    "warning": "#ecac5f",
+    "warning-subtle": "#3b2d14",
+    "info": "#79c2ff",
+    "info-subtle": "#1f313e",
+  },
+} as const;
+
+export type EmailPaletteColor = keyof typeof emailPalette.light;

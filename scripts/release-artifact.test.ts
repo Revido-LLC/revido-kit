@@ -26,7 +26,7 @@ describe('verifyReleaseArtifact', () => {
     const input=fixture(entries); await expect(verifyReleaseArtifact(input)).resolves.toEqual({name:'@revido/kit',version:'0.4.0',sha256:input.expectedSha256});
   });
   it('accepts the restyle lint files and shipped AI skill', async () => {
-    const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x','package/skills/revido-kit/SKILL.md':'# Revido Kit','package/skills/revido-kit/references/agent-actions.md':'# Agent','package/skills/revido-kit/references/compose.md':'# Compose','package/skills/revido-kit/references/theming.md':'# Theming'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido/kit'});
+    const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x','package/skills/revido-kit/SKILL.md':'# Revido Kit','package/skills/revido-kit/references/agent-actions.md':'# Agent','package/skills/revido-kit/references/compose.md':'# Compose','package/skills/revido-kit/references/email.md':'# Email','package/skills/revido-kit/references/theming.md':'# Theming'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido/kit'});
   });
   it('rejects wrong digest, version, restricted access, missing notice and traversal', async () => {
     const input=fixture(entries); await expect(verifyReleaseArtifact({...input,expectedSha256:'0'.repeat(64)})).rejects.toThrow(/digest/i);

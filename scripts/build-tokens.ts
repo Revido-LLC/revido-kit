@@ -11,7 +11,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { clampColors, toHex } from "./gamut";
+import { clampColors, toFlatHex, toHex } from "./gamut";
 import { renderEmailTs, renderThemeCss, renderTokensCss, renderTokensJson } from "../src/tokens/render";
 import { revidoTheme } from "../src/tokens/theme";
 
@@ -23,7 +23,7 @@ export function renderAll(): Record<string, string> {
     "tokens.css": renderTokensCss([revidoTheme], clampColors),
     "theme.css": renderThemeCss(revidoTheme),
     "tokens.json": renderTokensJson(revidoTheme, clampColors),
-    "email.ts": renderEmailTs(toHex, revidoTheme),
+    "email.ts": renderEmailTs(toHex, toFlatHex, revidoTheme),
   };
 }
 

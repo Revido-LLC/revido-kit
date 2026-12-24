@@ -53,7 +53,7 @@
     "./css/base.css": "./src/styles/base.css",
     "./css/fonts.css": "./src/styles/fonts.css",
     "./tokens.json": "./src/generated/tokens.json",
-    "./email": "./src/generated/email.ts",
+    "./email": "./src/email/index.ts",
     "./examples": "./src/generated/examples.ts",
     "./registry.json": "./src/generated/registry.json",
     "./docs.json": "./src/generated/docs/index.json",
@@ -124,8 +124,8 @@
         "default": "./dist/next/theme-script.js"
       },
       "./email": {
-        "types": "./dist/generated/email.d.ts",
-        "default": "./dist/generated/email.js"
+        "types": "./dist/email/index.d.ts",
+        "default": "./dist/email/index.js"
       },
       "./css": "./dist/css/index.css",
       "./css/tokens.css": "./dist/css/tokens.css",

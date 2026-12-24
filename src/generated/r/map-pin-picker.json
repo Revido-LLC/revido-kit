@@ -15,7 +15,7 @@
     {
       "path": "components/map-pin-picker.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-pin-picker\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-120) min-w-0\">\n        <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-pin-picker\n// Supply your own: mapsKey, mapId, point, setPoint\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-120) min-w-0\">\n        <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
     }
   ],
   "meta": {

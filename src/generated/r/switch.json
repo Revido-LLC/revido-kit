@@ -14,7 +14,7 @@
     {
       "path": "components/switch.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/switch\nimport { Switch } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Switch>Off</Switch>\n    <Switch defaultSelected>On</Switch>\n    <Switch isDisabled>Disabled</Switch>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/switch\nimport { Switch } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Switch>Off</Switch>\n      <Switch defaultSelected>On</Switch>\n      <Switch isDisabled>Disabled</Switch>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

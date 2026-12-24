@@ -58,7 +58,7 @@ Usage fragment · Supply the application values shown below.
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "rodrig@revido.io" },
+        { term: "Connected by", details: "sam@example.com" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />

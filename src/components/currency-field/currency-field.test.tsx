@@ -130,6 +130,27 @@ describe("CurrencyField", () => {
 });
 
 describe("CurrencyField in forms", () => {
+  it("shows the amount that Enter submits", () => {
+    const { container } = render(<I18nProvider locale="fr-FR"><form onSubmit={(event) => event.preventDefault()}><CurrencyField aria-label="Prix" name="price" currency="EUR" /></form></I18nProvider>);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    for (const key of "53.650") fireEvent.input(input, { target: { value: input.value + key }, inputType: "insertText", data: key });
+    expect(input).toHaveValue("53.650");
+    fireEvent.submit(container.querySelector("form")!);
+    expect(container.querySelector("[name=price]")).toHaveValue("53650");
+    expect(input.value.replace(/\s/gu, " ")).toBe("53 650");
+  });
+
+  it.each([["12", "3", "123"], ["12.5", "5", "12.55"], ["1.234,5", "0", "1,234.50"], ["1.234.567", "", "1,234,567"], ["5.", "5", "5.5"], ["5,", "5", "5.5"], ["-0.", "5", "-0.5"], ["-0.0", "5", "-0.05"]])("goes on after Enter: %s, then %s", (typed, more, shown) => {
+    const { container } = render(<I18nProvider locale="en-US"><form onSubmit={(event) => event.preventDefault()}><CurrencyField aria-label="Price" name="price" currency="USD" minValue={-1e6} /></form></I18nProvider>);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    const type = (text: string) => { for (const key of text) fireEvent.input(input, { target: { value: input.value + key }, inputType: "insertText", data: key }); };
+    type(typed);
+    fireEvent.submit(container.querySelector("form")!);
+    type(more);
+    expect(input).toHaveValue(shown);
+    expect(container.querySelector("[name=price]")).toHaveValue(String(Number(shown.replaceAll(",", ""))));
+  });
+
   it("submits the plain number, blocks a refused one and resets", () => {
     const { container } = render(<form><CurrencyField aria-label="Amount" name="amount" defaultValue={1500} decimals={2} /></form>);
     const form = container.querySelector("form")!;

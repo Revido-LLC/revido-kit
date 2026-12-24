@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 const shots = process.env.KIT_ACTIONS_SCREENSHOTS ?? resolve(import.meta.dirname, "../test-results/chat-actions");

@@ -16,7 +16,7 @@
     {
       "path": "components/map-area-editor.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\nimport { MapAreaEditor, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    const [points, setPoints] = useState<readonly LatLng[]>([]);\n    \n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\n// Supply your own: mapsKey, mapId\nimport { MapAreaEditor, LatLng, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -243,7 +243,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-section/record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
+- `record-section/expanded-empty-main` — Main placement stacks a centered compact icon, title and secondary action.
+- `record-section/expanded-empty-rail` — Rail placement keeps one muted line and only the header add action.
 
 ## Unsupported props
 

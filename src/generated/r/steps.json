@@ -16,7 +16,7 @@
     {
       "path": "components/steps.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/steps\nimport { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/steps\n// Supply your own: steps\nimport { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps steps={steps} currentStep=\"carrier\" />\n  );\n}\n"
     }
   ],
   "meta": {

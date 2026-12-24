@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./test";
 
 /**
  * Touch targets can only be proven in a real render: a dropped Tailwind class changes nothing

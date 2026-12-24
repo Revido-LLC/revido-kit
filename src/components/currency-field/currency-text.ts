@@ -1,5 +1,5 @@
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { decimalIndex, findNumber, isSeparator, readDigits, type ResolvedSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
 
 /** Why the text is not a number the field accepts. */
 export type CurrencyFieldRefusal = "minus" | "decimals" | "text";
@@ -13,6 +13,8 @@ export interface CurrencyTextOptions {
   groupSizes?: readonly [last: number, others: number];
   /** Words that may stand next to a pasted number, in lower case: "€", "eur", "lekë". */
   units: readonly string[];
+  /** The currency code of the field. */
+  code?: string | undefined;
 }
 
 export interface CurrencyText {
@@ -30,17 +32,10 @@ export const EMPTY_TEXT: CurrencyText = { text: "", value: null, refusal: null, 
 const MAX_DIGITS = 15;
 const MINUS = /[-−–]/u;
 
+const SPACE = /\s/u;
+
 /** Invisible marks that amounts carry in right-to-left languages. */
 const HIDDEN = /\p{Cf}/gu;
-
-/** Any script's digits as 0–9. */
-const latin = (digits: string) => digits.replace(/\p{Nd}/gu, (char) => {
-  if (char <= "9") return char;
-  // Unicode keeps every set of ten digits in one block, in order.
-  let zero = char.codePointAt(0)!;
-  while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1)) && char.codePointAt(0)! - zero < 9) zero -= 1;
-  return String(char.codePointAt(0)! - zero);
-});
 
 function write(negative: boolean, integer: string, fraction: string | undefined, { separators: { decimal, group }, groupSizes: [last, others] = [3, 3] }: CurrencyTextOptions): string {
   // "000", left after deleting the 1 of 1,000, waits for its new first digit.
@@ -63,8 +58,9 @@ export function textFromValue(value: number | null | undefined, options: Currenc
 
 /** Everything around the number has to be a sign, a space or a known unit. */
 function isUnit(text: string, units: readonly string[]): boolean {
+  const plain = (value: string) => withoutPoint(plainSigns(value));
   const word = text.replace(MINUS, "").trim().toLowerCase();
-  return word === "" || units.includes(word);
+  return word === "" || units.some((unit) => unit === word || plain(unit) === plain(word));
 }
 
 /**
@@ -76,7 +72,7 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   const { separators, decimals, allowsNegative, units } = options;
   const refuse = (refusal: CurrencyFieldRefusal): CurrencyText => ({ text: raw, value: null, refusal, pending: typed });
   if (raw.trim() === "") return EMPTY_TEXT;
-  const range = findNumber(raw, separators);
+  const range = findNumber(raw, separators, options);
   const before = range ? raw.slice(0, range.start) : raw;
   const after = range ? raw.slice(range.end) : "";
   const negative = MINUS.test(before);
@@ -86,19 +82,25 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   const core = raw.slice(range.start, range.end);
   const digits = readDigits(core, separators, typed);
   if (!digits) return refuse("text");
-  const integer = latin(digits.integer);
-  let fraction = digits.fraction === undefined ? undefined : latin(digits.fraction);
+  const integer = latinDigits(digits.integer);
+  let fraction = digits.fraction === undefined ? undefined : latinDigits(digits.fraction);
   const excess = fraction?.slice(decimals) ?? "";
   if (/[1-9]/.test(excess)) return refuse("decimals");
   if (integer.replace(/^0+/, "").length + (fraction?.length ?? 0) > MAX_DIGITS) return refuse("text");
   const value = Number(`${negative ? "-" : ""}${integer || "0"}.${fraction || "0"}`);
 
   // While someone types, a separator that is not the field's decimal one may still turn out to group thousands,
-  // and "12.0" may still become 12.05: such a text waits, as typed, until the field is left.
-  const isSettled = isComplete || fraction === undefined || (core.includes(separators.decimal) && fraction.length <= decimals && decimals > 0);
+  // "12.0" may still become 12.05, and "1.234.567" in English may still get its ",50": such a text waits, as typed,
+  // until the field is left.
+  const isOwnGroup = (char: string) => char === separators.group || (SPACE.test(char) && SPACE.test(separators.group));
+  const isSettled = isComplete || (fraction === undefined
+    ? Array.from(typed).every((char) => isOwnGroup(char) || !core.includes(char))
+    : core.includes(separators.decimal) && fraction.length <= decimals && decimals > 0);
   if (!isSettled) return { text: raw, value: value === 0 ? 0 : value, refusal: null, pending: typed };
   if (isComplete) fraction = decimals === 0 ? undefined : fraction?.slice(0, decimals);
-  return { text: write(negative, integer, fraction, options), value: value === 0 ? 0 : value, refusal: null, pending: "" };
+  // A decimal separator someone typed can still turn out to group thousands: the point of 1.234,50 in English.
+  const pending = isComplete ? "" : Array.from(typed).filter((char) => char === separators.decimal).join("");
+  return { text: write(negative, integer, fraction, options), value: value === 0 ? 0 : value, refusal: null, pending };
 }
 
 export interface CurrencyEdit {
@@ -127,7 +129,7 @@ function caretAfter(text: string, kept: number, group: string): number {
 
 /** Applies one edit; returns the new state and where the caret belongs. */
 export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, options: CurrencyTextOptions): { next: CurrencyText; caret: number } {
-  const { separators } = options;
+  const { separators, decimals } = options;
   const { deleted } = edit;
   const inserted = edit.inserted.replace(HIDDEN, "");
   let raw = edit.raw.replace(HIDDEN, "");
@@ -138,14 +140,15 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
     return { next: previous, caret: Math.max(0, caret - 1) };
   }
 
+  const range = previous.refusal === null ? findNumber(previous.text, separators, options) : null;
+  const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
   if (deleted && previous.refusal === null && raw.length === previous.text.length - 1) {
     const gone = previous.text[caret];
-    const range = findNumber(previous.text, separators);
-    const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
     if (range && at !== -1 && caret === range.start + at && /\p{Nd}/u.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };
-    // The field would put a group separator straight back: delete the digit next to it.
-    if (gone === separators.group && previous.pending === "") {
+    // The field would put a group separator straight back: delete the digit next to it. Not in a text that waits as typed.
+    const isWritten = previous.pending === "" || (decimals > 0 && previous.pending === separators.decimal && range !== null && previous.text[range.start + at] === separators.decimal);
+    if (gone === separators.group && isWritten) {
       if (deleted === "backward") {
         raw = raw.slice(0, caret - 1) + raw.slice(caret);
         caret -= 1;
@@ -157,6 +160,9 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
 
   const typed = Array.from(new Set(previous.pending + inserted)).filter((char) => isSeparator(char, separators) && raw.includes(char)).join("");
   const isPaste = inserted.length > 1;
+  if (range && at !== -1 && joinsNumbers(raw.slice(0, Math.max(0, caret - inserted.length)) + raw.slice(caret), previous.text[range.start + at], inserted, separators)) {
+    return { next: { text: raw, value: null, refusal: "text", pending: typed }, caret };
+  }
   const next = read(raw, typed, isPaste, options);
   if (next.text === raw) return { next, caret };
   // After a paste units and spaces are gone: count digits only.
@@ -175,6 +181,19 @@ function caretAfterDigits(text: string, digits: number): number {
     index += 1;
   }
   return index;
+}
+
+/** A text that waits as typed, written the field's way with the decimals it has: someone may go on typing. */
+export function groupCurrencyText(current: CurrencyText, options: CurrencyTextOptions): CurrencyText {
+  const { separators, decimals } = options;
+  if (current.refusal || current.value === null || current.pending === "") return current;
+  // "-0." has no value to keep its minus in, and may become -0.5.
+  if (current.value === 0 && MINUS.test(current.text)) return current;
+  const at = decimalIndex(current.text, separators, current.pending);
+  const digits = at === -1 ? 0 : Math.min(decimals, countDigits(current.text.slice(at)));
+  const next = textFromValue(current.value, { ...options, decimals: digits });
+  // "5." keeps its point: the next digit is a decimal.
+  return at !== -1 && digits === 0 && decimals > 0 ? { ...next, text: next.text + separators.decimal } : next;
 }
 
 /** The text when the field is left: settled and with all its decimals, or untouched when it was refused. */

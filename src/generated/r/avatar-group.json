@@ -14,7 +14,7 @@
     {
       "path": "components/avatar-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-group\nimport { AvatarGroup, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AvatarGroup max={4} size=\"md\">\n      {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}\n    </AvatarGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-group\n// Supply your own: assignees\nimport { AvatarGroup, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AvatarGroup max={4} size=\"md\">\n      {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}\n    </AvatarGroup>\n  );\n}\n"
     }
   ],
   "meta": {

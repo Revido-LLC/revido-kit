@@ -27,15 +27,15 @@ One chronological conversation after the record body: quiet interleaved events, 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `composer` (required) | `ReactNode` |  | Composer node placed in record comment stream; provide it when users can add a comment. |
+| `composer` (required) | `ReactNode` |  | The comment composer, below the stream. |
 | `items` (required) | `StreamItem[]` |  | Chronological; callers omit internal comments for client viewers. |
-| `filter` | `StreamFilter` |  | Current comment filter in record comment stream; set it when showing a subset of activity. |
-| `onFilterChange` | `((filter: StreamFilter) => void)` |  | Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction. |
-| `pinned` | `{ first?: boolean; latest?: number; }` |  | Pinned comment content in record comment stream; provide it when important context must stay above the stream. |
+| `filter` | `StreamFilter` |  | The filter, when the app controls it. |
+| `onFilterChange` | `((filter: StreamFilter) => void)` |  | Called when someone picks another filter. |
+| `pinned` | `{ first?: boolean; latest?: number; }` |  | What stays visible while the rest is collapsed: the first item, and how many of the latest. |
 | `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day) or "dateTime" (date and time of day) for event lines, as in Timeline. |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
-| `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
+| `virtualizeAfter` | `number` | `100` | The list is virtualized above this many items. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -48,12 +48,12 @@ Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing tha
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -282,7 +282,7 @@ Usage fragment · Supply the application values shown below.
     },
     "composer": {
       "x-kit": "node",
-      "description": "Composer node placed in record comment stream; provide it when users can add a comment."
+      "description": "The comment composer, below the stream."
     },
     "filter": {
       "type": "string",
@@ -292,7 +292,7 @@ Usage fragment · Supply the application values shown below.
         "status",
         "fields"
       ],
-      "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
+      "description": "The filter, when the app controls it."
     },
     "pinned": {
       "type": "object",
@@ -305,11 +305,11 @@ Usage fragment · Supply the application values shown below.
         }
       },
       "additionalProperties": false,
-      "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+      "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
     },
     "virtualizeAfter": {
       "type": "number",
-      "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+      "description": "The list is virtualized above this many items.",
       "default": 100
     },
     "timeUnavailableLabel": {

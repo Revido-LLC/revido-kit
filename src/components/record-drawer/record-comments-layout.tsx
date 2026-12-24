@@ -29,15 +29,15 @@ export type StreamFilter = "all" | "comments" | "status" | "fields";
 export interface RecordCommentStreamProps {
   /** Chronological; callers omit internal comments for client viewers. */
   items: StreamItem[];
-  /** Composer node placed in record comment stream; provide it when users can add a comment. */
+  /** The comment composer, below the stream. */
   composer: ReactNode;
-  /** Current comment filter in record comment stream; set it when showing a subset of activity. */
+  /** The filter, when the app controls it. */
   filter?: StreamFilter;
-  /** Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction. */
+  /** Called when someone picks another filter. */
   onFilterChange?: (filter: StreamFilter) => void;
-  /** Pinned comment content in record comment stream; provide it when important context must stay above the stream. */
+  /** What stays visible while the rest is collapsed: the first item, and how many of the latest. */
   pinned?: { first?: boolean; latest?: number };
-  /** Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. */
+  /** The list is virtualized above this many items. @default 100 */
   virtualizeAfter?: number;
   /** Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
   timeUnavailableLabel?: string;

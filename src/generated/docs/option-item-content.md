@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionItemContent } from "@revido/kit";`
+- Import: `import { OptionItemContent } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/option-item-content
 
 Shared option row anatomy. Interactive parents own focus and selection;

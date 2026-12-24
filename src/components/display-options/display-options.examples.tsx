@@ -118,7 +118,7 @@ export const { meta, examples } = defineExamples(
         <ExampleMatrix label="DisplayOptions states" rows={["Default", "Customised"] as const} columns={["Display"] as const}
           renderCell={(state) => <Demo initial={state === "Default" ? DEFAULT : { groupBy: "assignee", properties: ["priority"] }} />} />
       ),
-      code: `<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
+      code: `<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
     },
     {
       name: "In the view toolbar",

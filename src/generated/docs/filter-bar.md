@@ -61,7 +61,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />

@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 import { writeTokens } from "./build-tokens";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -93,6 +94,36 @@ export function googleTypesIn(dist: string, entry: string): string[] {
   return found;
 }
 
+/** Files that only people and agents read: Markdown, text, the generated docs and their search index. */
+const DOCS = /\.(md|txt)$|(^|\/)generated\/(docs\/|search-index\.json$)/;
+
+/**
+ * Files under `dir` that mention pdf.js's package anywhere but in comments and docs. It is large and scanners report it
+ * as obfuscated code, so apps that preview PDFs install it themselves and hand it over with `setPdfLoader`.
+ */
+export function pdfPackageMentions(dir: string): string[] {
+  return walk(dir).map((path) => relative(dir, path).replaceAll("\\", "/")).filter((file) => {
+    if (DOCS.test(file) || /\.(woff2|test\.tsx?)$/.test(file)) return false;
+    const text = readFileSync(join(dir, file), "utf8");
+    if (!text.includes("pdfjs-dist")) return false;
+    if (!/\.[jt]sx?$/.test(file)) return true;
+    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
+    return ts.createPrinter({ removeComments: true }).printFile(source).includes("pdfjs-dist");
+  });
+}
+
+/** Fields of a package.json, other than `devDependencies`, that mention pdf.js's package. */
+export function pdfPackageFields(manifest: object): string[] {
+  return Object.entries(manifest).filter(([key, value]) => key !== "devDependencies" && JSON.stringify(value).includes("pdfjs-dist")).map(([key]) => key);
+}
+
+/** Package scanners report code in very long lines as obfuscated. Returns what is over the limit. */
+export function longLines(file: string, code: string): string[] {
+  const limit = file === "generated/manifest.js" ? 2_000 : 10_000;
+  const longest = Math.max(...code.split("\n").map((line) => line.length));
+  return longest > limit ? [`${file}: a line of ${longest} characters, more than ${limit}`] : [];
+}
+
 /** Every rule a consumer relies on; returns human-readable problems. */
 export function verify(): string[] {
   const problems: string[] = [];
@@ -104,6 +135,7 @@ export function verify(): string[] {
 
   for (const js of files.filter((f) => f.endsWith(".js"))) {
     const out = readFileSync(join(DIST, js), "utf8");
+    problems.push(...longLines(js, out));
     const srcPath = ["tsx", "ts"].map((ext) => join(SRC, js.replace(/\.js$/, `.${ext}`))).find((p) => existsSync(p));
     if (!srcPath) {
       problems.push(`${js} has no source file`);
@@ -126,6 +158,8 @@ export function verify(): string[] {
     if (DIRECTIVE.test(readFileSync(join(DIST, barrel), "utf8"))) problems.push(`${barrel} must not be "use client"`);
   }
   for (const file of googleTypesIn(DIST, "map/index.d.ts")) problems.push(`${file} needs Google's types, which consumers of /map do not have`);
+  for (const file of pdfPackageMentions(DIST)) problems.push(`${file} mentions pdfjs-dist; only comments and docs may`);
+  for (const field of pdfPackageFields(JSON.parse(readFileSync(join(KIT, "package.json"), "utf8")) as object)) problems.push(`package.json: ${field} mentions pdfjs-dist; only devDependencies may`);
   for (const codec of files.filter((f) => f.startsWith("editor/codec/") && f.endsWith(".js"))) {
     if (DIRECTIVE.test(readFileSync(join(DIST, codec), "utf8"))) problems.push(`${codec} must be server-safe`);
   }

@@ -63,29 +63,86 @@ export interface NumberDigits {
 
 const isDigit = (char: string) => /\p{Nd}/u.test(char);
 
+/** Any script's digits as 0–9. @internal */
+export const latinDigits = (digits: string) => digits.replace(/\p{Nd}/gu, (char) => {
+  if (char <= "9") return char;
+  // Unicode keeps every set of ten digits in one block, in order.
+  let zero = char.codePointAt(0)!;
+  while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1)) && char.codePointAt(0)! - zero < 9) zero -= 1;
+  return String(char.codePointAt(0)! - zero);
+});
+
 /** True for every character that may separate digits, whatever the locale. @internal */
 export function isSeparator(char: string, separators: ResolvedSeparators): boolean {
   return POINTS.includes(char) || GROUP_ONLY.test(char) || char === separators.decimal || char === separators.group;
 }
 
-/** Where the number sits in a text with a unit or a sign around it; null when there are no digits. @internal */
-export function findNumber(text: string, separators: ResolvedSeparators): { start: number; end: number } | null {
+/** Ends a word a point may shorten: a letter, a mark on it (Hindi), a bracket, or the bar of `S/.` in Peru. */
+const WORD_END = "[\\p{L}\\p{M})\\]/]";
+/** True when a point may follow, as in `kr.`; not after a sign such as `$`. @internal */
+export const endsWord = new RegExp(`${WORD_END}$`, "u");
+const CODE = /^[^\p{L}]*\p{Lu}{3}$/u;
+
+/** What is known about the unit next to a number. */
+export interface NumberUnit {
+  /** Digits the field shows after the decimal separator. Default: 2. */
+  decimals?: number | undefined;
+  /** The currency code, so that `usd.50` reads like `USD.50`. */
+  code?: string | undefined;
+}
+
+/**
+ * What a separator right before the first digit means. After a shortened word the point belongs to the word: `kr.500`.
+ * After a code or a sign it starts cents: `USD.50`, `$.50`. With more digits, as in `USD.500`, it can be either one.
+ */
+function leadingPoint(text: string, at: number, { decimal }: ResolvedSeparators, { decimals = 2, code }: NumberUnit): "decimal" | "word" | "unclear" {
+  const point = text[at]!;
+  // A few currencies are written with their sign as the decimal separator: `$500` can be 500 or 0.500.
+  if (!POINTS.includes(point) && (point !== decimal || /\p{Sc}/u.test(point))) return "unclear";
+  const before = text.slice(0, at).replace(/\p{Cf}/gu, "");
+  if (/^$|[\s\-−–+(]$/u.test(before)) return "decimal";
+  const isCode = CODE.test(before) || (code !== undefined && before.replace(/^[^\p{L}]*/u, "").toUpperCase() === code.toUpperCase());
+  const isWord = endsWord.test(before);
+  if (point === "." && isWord && !isCode) return "word";
+  const digits = /^\p{Nd}+/u.exec(text.slice(at + 1))![0].length;
+  return digits <= (isWord || before.endsWith(".") ? Math.min(decimals, 2) : decimals) ? "decimal" : "unclear";
+}
+
+/**
+ * Where the number sits in a text with a unit or a sign around it; null when there are no digits, or when a point
+ * between the unit and the digits can be read two ways.
+ * @internal
+ */
+export function findNumber(text: string, separators: ResolvedSeparators, unit: NumberUnit = {}): { start: number; end: number } | null {
   let start = 0;
   while (start < text.length && !isDigit(text[start]!)) start += 1;
   if (start === text.length) return null;
   let end = start;
   while (end < text.length && (isDigit(text[end]!) || isSeparator(text[end]!, separators))) end += 1;
+  // "0$50 $": the sign after the space is the currency, though the same sign separates the decimals.
+  end -= /\s+\p{Sc}$/u.exec(text.slice(start, end))?.[0].length ?? 0;
   while (end > start && GROUP_ONLY.test(text[end - 1]!)) end -= 1;
   // ".5"
-  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!)) start -= 1;
+  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!)) {
+    const meaning = leadingPoint(text, start - 1, separators, unit);
+    if (meaning === "unclear") return null;
+    if (meaning === "decimal") start -= 1;
+  }
   return { start, end };
 }
 
-/** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. */
-function areGroups(groups: string[]): boolean {
+/** A unit without the point of its abbreviation: `kr.` and `kr` are the same word. @internal */
+export const withoutPoint = (unit: string) => unit.replace(new RegExp(`(${WORD_END})\\.(\\s*)$`, "u"), "$1$2");
+
+/** Currency signs in one width: Japanese formats write `￥`, keyboards and other apps `¥`. @internal */
+export const plainSigns = (text: string) => text.replace(/\p{Sc}/gu, (sign) => sign.normalize("NFKC"));
+
+/** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. Points only group thousands: `7.00.500` is no number. */
+function areGroups(groups: string[], allowsPairs: boolean): boolean {
   const [first = "", ...rest] = groups;
   const last = rest.pop();
-  return first.length > 0 && first.length <= 3 && last?.length === 3 && rest.every((group) => group.length === 2 || group.length === 3);
+  // "0,125" has no thousands.
+  return first.length > 0 && first.length <= 3 && !/^0+$/.test(latinDigits(first)) && last?.length === 3 && rest.every((group) => (group.length === 2 && allowsPairs) || group.length === 3);
 }
 
 /** Arabic has characters of its own for these; in any locale they can mean only one thing. */
@@ -99,6 +156,8 @@ export function decimalIndex(source: string, separators: ResolvedSeparators, ins
   const points = found.filter((char) => !GROUP_ONLY.test(char));
   const last = points.at(-1);
   if (last === undefined || points.filter((char) => char === last).length !== 1) return -1;
+  // A group separator the field wrote itself never starts decimals, whatever was typed before it.
+  if (last === separators.group && last !== separators.decimal && !inserted.includes(last)) return -1;
   const [before = "", after = ""] = text.split(last);
   const isGroup = after.length === 3 && before.length <= 3 && !/^0*$/.test(before);
   // Next to other separators the last one starts the decimals; alone it does unless it can only be a group.
@@ -123,12 +182,19 @@ export function readDigits(source: string, separators: ResolvedSeparators, inser
   const whole = at === -1 ? text : text.slice(0, at);
   const fraction = at === -1 ? undefined : text.slice(at + 1);
   if (fraction !== undefined && Array.from(fraction).some((char) => !isDigit(char))) return null;
+  // The field's own decimal separator never groups: `5.50` with a comma typed after it is not 550.
+  if (whole.includes(separators.decimal) && !typed(separators.decimal)) return null;
   // A second kind of grouping character is not a number: "1.234 567,8,9".
   const groupers = new Set(Array.from(whole).filter((char) => !isDigit(char)).map((char) => GROUP_ONLY.test(char) ? " " : char));
   if (groupers.size > 1) return null;
   const typedGroups = Array.from(whole).some((char) => !isDigit(char) && typed(char));
-  if (typedGroups && !areGroups(whole.split(/[^\p{Nd}]/u))) return null;
+  if (typedGroups && !areGroups(whole.split(/[^\p{Nd}]/u), groupers.has(",") || groupers.has(" "))) return null;
   return { integer: plain(whole), fraction };
+}
+
+/** True when a paste brings a separator into a number that keeps its decimals: `7.00` and `.500` are two amounts, not 700,500. @internal */
+export function joinsNumbers(kept: string, decimal: string | undefined, pasted: string, separators: ResolvedSeparators): boolean {
+  return decimal !== undefined && pasted.length > 1 && kept.includes(decimal) && Array.from(pasted).some((char) => isSeparator(char, separators) && !GROUP_ONLY.test(char));
 }
 
 /** The characters `next` has that `previous` had not, by the part that changed. @internal */

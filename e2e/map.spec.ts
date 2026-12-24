@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 /**
  * The map, the pin picker and the list-and-map layout in a real browser, with a stand-in where Google's code would be (no request ever leaves

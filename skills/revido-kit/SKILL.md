@@ -40,6 +40,7 @@ Use the Kit primitive and semantic props directly instead of custom wrappers, SV
 | Linear multi-segment or target bar | `<Meter />`; table cell chip: `<ProgressPill />` | Custom CSS progress `<div>` |
 | Joined input prefix/suffix or copy button | `<TextField prefix="https://" suffix=".revido.co" copyable />` | Flex wrapper `<div>` + `<Input>` + manual copy handler |
 | Places on a map | `<MapView>` with `<MapMarker>` and `<MapRoute>` inside `<MapProvider>`; areas such as delivery zones: `<MapArea>`, drawn by people: `<MapAreaEditor>`; list next to it: `<MapSplit>`; choose one exact point: `<MapPinPicker>` (all from `@revido/kit/map`) | A Google Maps package, an embedded `<iframe>`, an API key in the source |
+| PDF, image or file preview | `<FilePreview>` or `<FilePreviewDialog>` with the bytes in `blob`; for PDFs, install pdf.js and call `setPdfLoader` once, see [references/pdf.md](references/pdf.md) | A hand-written `<iframe>`, a PDF viewer package, `workerSrc` |
 | Release / feature pill with safe link | `<AnnouncementBadge lead="New" title="..." icon="sparkles" href="/changelog" />` | Raw `<a>` + nested `<Badge>` |
 | Onboarding / carousel dot or line indicator | `<StepDots count={4} variant="dots" \| "lines" framed />` (`<AgentStepDots>` for `stepDots.goTo`) | Custom button dot rows |
 | Layered halo icon marker | `<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />` | `className="ring-4"` on `IconTile` |
@@ -116,4 +117,5 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 - [Choose a component](references/components.md) - every component, when to use it and when not to.
 - [Compose (`@revido/kit/compose`)](references/compose.md) - `PageSpec` JSON, validation, rendering and adapters.
 - [Agent actions (`@revido/kit/agent`)](references/agent-actions.md) - `defineAgentActions`, `useAgentTarget`, command validation and readiness.
+- [PDF previews](references/pdf.md) - the loader code for the full viewer, and what happens without it.
 - [Theming](references/theming.md) - `createTheme`, `KitThemeScope`, token CSS, fonts and dark mode.

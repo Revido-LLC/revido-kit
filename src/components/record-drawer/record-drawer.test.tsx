@@ -188,7 +188,7 @@ describe("RecordDrawer", () => {
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
     const title = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(header).toHaveClass("@container");
-    expect(title).toHaveClass("px-6", "@[44rem]:w-2/3");
+    expect(title).toHaveClass("px-6", "@[44rem]:w-2/3", "@[66rem]:w-[calc(100%-22rem)]");
     rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb}>Description</RecordDrawer>);
     const fullTitle = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(fullTitle).toHaveClass("px-6");
@@ -381,7 +381,8 @@ describe("RecordDrawer", () => {
   it("caps the rail at 22rem on wide drawers while keeping a third at record width", () => {
     render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="feature" title="t" rail={<p>Rail</p>}>Main</RecordDrawer>);
     const grid = screen.getByText("Main").closest('[data-slot="record-main"]')!.parentElement!;
-    expect(grid.className).toContain("@[44rem]:grid-cols-[minmax(0,1fr)_min(33.3333%,22rem)]");
+    // Fractions, not a rounded percentage: 33.3333% lands the rail 1/64px short of a third.
+    expect(grid).toHaveClass("@[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]", "@[66rem]:grid-cols-[minmax(0,1fr)_22rem]");
   });
 
   it("starts the main column with compact properties alongside the independently scrolling rail", () => {

@@ -320,6 +320,8 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
+- `disclosure/expanded-empty-main` — Default density stacks the compact icon, title and secondary action.
+- `disclosure/expanded-empty-rail` — Compact density keeps the rail's muted inline message.
 
 ## Unsupported props
 

@@ -22,9 +22,9 @@ describe("manifest artifact serialization", () => {
     const files = await docs();
     const published = files["manifest.json"]!;
     const source = files["manifest.ts"]!;
-    const encoded = source.match(/JSON\.parse\(("(?:\\.|[^"\\])*")\)/)?.[1];
-    expect(encoded).toBeDefined();
-    const typedManifest: KitManifest = JSON.parse(JSON.parse(encoded!));
+    const typedManifest: KitManifest = JSON.parse(source.slice(source.indexOf("= {") + 2, source.lastIndexOf(";")));
+    // Package scanners report one long line of data as obfuscated code.
+    expect(Math.max(...source.split("\n").map((line) => line.length))).toBeLessThan(2_000);
     expect(JSON.parse(published)).toEqual(typedManifest);
     expect(published).toBe(`${JSON.stringify(typedManifest)}\n`);
     expect(published.endsWith("\n\n")).toBe(false);
@@ -34,6 +34,13 @@ describe("manifest artifact serialization", () => {
 });
 
 describe("candidateFromExample", () => {
+  it("leaves setters and handlers out, and still refuses other names", () => {
+    const read = (code: string) => candidateFromExample("card", { name: "Drawer", code }, "Card", {}, new Set(["Card"]));
+    expect(read('<Card isOpen onOpenChange={setOpen} primary={{ label: "Save", onPress: save }} />')).toMatchObject({ element: { type: "Card", props: { isOpen: true, primary: { label: "Save" } } } });
+    expect(read('<Card isOpen onOpenChange={setOpen} />').unsupported).toBeUndefined();
+    expect(read('<Card primary={{ label: name }} />').unsupported).toMatch(/not a literal/);
+    expect(read('<Card onPress={save} />').unsupported).toMatch(/not settable/);
+  });
   it("splits roots with stable semantic ids and validates each sibling independently", () => {
     const example = { name: "Variants", code: '<Button variant="primary">Save</Button>\n<Button variant="danger">Delete</Button>\n<Button onPress={() => save()}>Dynamic</Button>' };
     const candidates = candidatesFromExample("button", example, "Button", {}, new Set(["Button"]));

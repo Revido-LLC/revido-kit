@@ -18,7 +18,7 @@
     {
       "path": "components/chat-bubble.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-bubble\nimport { ChatBubble, ChatMessageActions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-bubble\n// Supply your own: openPicker, reply, edit, copy\nimport { ChatBubble, ChatMessageActions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
     }
   ],
   "meta": {

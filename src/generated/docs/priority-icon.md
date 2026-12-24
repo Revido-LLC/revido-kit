@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type PriorityIcon } from "@revido/kit";`
+- Import: `import { PriorityIcon } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/priority-icon
 
 The Kit priority glyph family: increasing bars, an urgent alert, and no priority.
@@ -42,7 +42,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens

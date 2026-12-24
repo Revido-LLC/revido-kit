@@ -3,15 +3,20 @@
  *
  * Detects Next.js vs Vite and the package manager from lockfiles, prints the
  * file changes, then idempotently adds `@import "@revido/kit/css";` (never a
- * second copy, and pre-existing duplicates are collapsed).
+ * second copy, and pre-existing duplicates are collapsed) and, before it,
+ * `@import "tailwindcss";` when no stylesheet loads Tailwind yet. When another
+ * stylesheet loads Tailwind, the Kit import goes there: Tailwind builds the
+ * Kit's styles only in the stylesheet that loads both.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { type Dirent, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import type { CliIO } from "../io";
 
 export const KIT_CSS_IMPORT = '@import "@revido/kit/css";';
 
-const KIT_CSS_IMPORT_REGEX = /@import\s+(["'])@revido\/kit\/css\1\s*;?/g;
+export const TAILWIND_CSS_IMPORT = '@import "tailwindcss";';
+
+const KIT_CSS_IMPORT_REGEX = /@[iI][mM][pP][oO][rR][tT]\s+(["'])@revido\/kit\/css\1\s*;?/g;
 
 export type Framework = "next" | "vite" | "unknown";
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
@@ -45,8 +50,92 @@ export interface EnsureImportResult {
   removedDuplicates: number;
 }
 
+/** Blanks out comments but keeps every offset, so matches still point into the original text. */
+function withoutComments(css: string): string {
+  return css.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, (comment) => comment.replace(/[^\r\n]/g, " "));
+}
+
+const SETTING = /\s*@(?:config|plugin|source)\s[^;{}]*;/.source;
+const ADDRESS = /(?:url\((?:\s*"[^"]*"\s*|\s*'[^']*'\s*|[^)"']*)\)|"[^"]*"|'[^']*')/.source;
+/** Such as `layer(base)` or `supports(display: grid; color: red)`. */
+const CONDITION = /(?:\((?:"[^"]*"|'[^']*'|[^()"']|\((?:[^()]|\([^()]*\))*\))*\)|[^;{}()])*/.source;
+/** The imports at the top of a stylesheet, up to the last one, with the statements that may stand before or between them. */
+const LEADING_IMPORTS = new RegExp(`^(?:(?:${SETTING})*\\s*(?:@(?:charset|layer)\\s[^;{}]*;|@import\\s+${ADDRESS}${CONDITION}(?:;|$)))+`, "i");
+
+/** The line ending a stylesheet uses. */
+const newlineOf = (css: string) => css.includes("\r\n") ? "\r\n" : "\n";
+
 function kitCssImports(css: string): RegExpMatchArray[] {
-  return [...css.matchAll(new RegExp(KIT_CSS_IMPORT_REGEX))];
+  return [...withoutComments(css).matchAll(new RegExp(KIT_CSS_IMPORT_REGEX))];
+}
+
+/** What a stylesheet imports, in order. */
+function importTargets(css: string): string[] {
+  return [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/gi)].map((match) => match[1]!);
+}
+
+/** `tailwindcss`, or one of its own stylesheets (`tailwindcss/theme.css`); not a package such as `tailwindcss-animate`. */
+const isTailwind = (target: string) => /^tailwindcss(?:\/|$)/.test(target);
+
+/** A file's text; empty when it cannot be read. */
+function readStylesheet(path: string): string {
+  try {
+    return readFileSync(path, "utf8");
+  } catch {
+    return "";
+  }
+}
+
+/** The stylesheets that build together with this one: itself and the local ones it imports. */
+function importedStylesheets(css: string, path: string, seen = new Map([[path, css]])): Map<string, string> {
+  for (const target of importTargets(css)) {
+    const file = join(dirname(path), target);
+    if (seen.has(file) || !existsSync(file) || !statSync(file).isFile()) continue;
+    const content = readStylesheet(file);
+    seen.set(file, content);
+    importedStylesheets(content, file, seen);
+  }
+  return seen;
+}
+
+/** Tailwind is imported by this stylesheet, or by a local one it imports. */
+const loadsTailwind = (css: string, path: string) => [...importedStylesheets(css, path).values()].some((content) => importTargets(content).some(isTailwind));
+
+/** Folders with other people's, built or test stylesheets. */
+const SKIPPED_FOLDERS = new Set(["node_modules", "dist", "build", "out", "coverage", "public", "storybook-static", "e2e", "test", "tests", "__tests__", "fixtures"]);
+/** An app keeps its stylesheets near the top; deeper folders are data. */
+const MAX_DEPTH = 6;
+
+/** Imports that make Tailwind write utilities; `reference` only borrows its theme. */
+const buildsTailwind = (css: string) => [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?["'\s);]([^;]*)/gi)].some(([, options]) => !/\breference\b/i.test(options!.replace(/"[^"]*"|'[^']*'/g, "")));
+
+/** The app's stylesheets that build Tailwind themselves. */
+function findTailwindStylesheets(cwd: string, folder = "", depth = 0): string[] {
+  let entries: Dirent[];
+  try {
+    entries = readdirSync(join(cwd, folder), { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  // A folder with a package.json of its own is another app or package.
+  if (depth > 0 && entries.some((entry) => entry.name === "package.json")) return [];
+  return entries.sort((a, b) => a.name.localeCompare(b.name)).flatMap((entry) => {
+    const path = `${folder}${entry.name}`;
+    if (entry.isFile()) return /(?<!\.module)\.css$/.test(entry.name) && buildsTailwind(readStylesheet(join(cwd, path))) ? [path] : [];
+    if (!entry.isDirectory() || depth === MAX_DEPTH || entry.name.startsWith(".") || SKIPPED_FOLDERS.has(entry.name)) return [];
+    return findTailwindStylesheets(cwd, `${path}/`, depth + 1);
+  });
+}
+
+/** Tailwind 3 syntax. Tailwind 4 needs one import in its place, and adding it next to these would load Tailwind twice. */
+const hasTailwindDirectives = (css: string) => /@tailwind\s+(?:base|components|utilities)\b/.test(withoutComments(css));
+
+/** Adds `@import "tailwindcss";` on the line before the Kit import when the stylesheet does not import Tailwind. */
+export function ensureTailwindImport(css: string): Pick<EnsureImportResult, "content" | "changed"> {
+  const kit = kitCssImports(css)[0];
+  if (!kit || importTargets(css).some(isTailwind)) return { content: css, changed: false };
+  const at = kit.index ?? 0;
+  return { content: `${css.slice(0, at)}${TAILWIND_CSS_IMPORT}${newlineOf(css)}${css.slice(at)}`, changed: true };
 }
 
 /** Number of `@revido/kit/css` imports in a stylesheet. */
@@ -81,15 +170,13 @@ export function ensureKitCssImport(css: string): EnsureImportResult {
     return { content, changed: true, removedDuplicates: matches.length - 1 };
   }
 
-  const lines = css.split(/\r?\n/);
-  let insertAt = 0;
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index] ?? "";
-    if (/^\s*@import\b/.test(line)) insertAt = index + 1;
-    else if (line.trim() !== "") break;
-  }
-  lines.splice(insertAt, 0, KIT_CSS_IMPORT);
-  return { content: lines.join("\n"), changed: true, removedDuplicates: 0 };
+  const code = withoutComments(css);
+  // An import too unusual for the pattern still ends with its line.
+  const top = (LEADING_IMPORTS.exec(code) ?? /^(?:\s*@import[^\n]*(?:\n|$))+/i.exec(code))?.[0].length ?? 0;
+  const before = css.slice(0, top).trimEnd(), newline = newlineOf(css);
+  // The last statement of a file may go without its semicolon; one with an import after it may not.
+  const content = top === 0 ? `${KIT_CSS_IMPORT}${newline}${css}` : `${before}${/;\s*$/.test(withoutComments(before)) || css.slice(top).trim() ? "" : ";"}${newline}${KIT_CSS_IMPORT}${css.slice(before.length)}`;
+  return { content, changed: true, removedDuplicates: 0 };
 }
 
 interface PackageJson {
@@ -110,6 +197,20 @@ function readPackageJson(cwd: string): PackageJson | null {
 function hasDependency(pkg: PackageJson | null, name: string): boolean {
   return Boolean(pkg?.dependencies?.[name] ?? pkg?.devDependencies?.[name]);
 }
+
+/** Tailwind is listed by the app, or by a package.json above it (a workspace root). */
+function hasTailwindInstalled(cwd: string): boolean {
+  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+    if (hasDependency(readPackageJson(dir), "tailwindcss")) return true;
+    if (dir === dirname(dir)) return false;
+  }
+}
+
+const TAILWIND_PACKAGES: Record<Framework, string> = {
+  next: "tailwindcss and @tailwindcss/postcss",
+  vite: "tailwindcss and @tailwindcss/vite",
+  unknown: "tailwindcss and its plugin for your bundler",
+};
 
 export function detectFramework(cwd: string): Framework {
   const pkg = readPackageJson(cwd);
@@ -170,34 +271,66 @@ export function renderBox(title: string, lines: string[]): string {
   return [top, ...body, bottom].join("\n");
 }
 
+const readIfPresent = (path: string) => existsSync(path) ? readFileSync(path, "utf8") : "";
+
 export async function initProject(options: InitOptions, io: CliIO): Promise<InitResult> {
   const framework = detectFramework(options.cwd);
   const packageManager = detectPackageManager(options.cwd);
-  const cssFile = findGlobalCssFile(options.cwd, framework);
+  const globalFile = findGlobalCssFile(options.cwd, framework);
+  const globalPath = join(options.cwd, globalFile);
+  const globalCss = readIfPresent(globalPath);
+  const oldDirectives = hasTailwindDirectives(globalCss);
+  const isLoaded = oldDirectives || loadsTailwind(globalCss, globalPath);
+  const others = (isLoaded ? [] : findTailwindStylesheets(options.cwd)).map((file) => {
+    const path = join(options.cwd, file);
+    const sheets = importedStylesheets(readStylesheet(path), path);
+    // One that imports the global stylesheet builds it too, so the Kit import can stay there.
+    return { file, buildsGlobal: sheets.has(globalPath), hasKit: [...sheets.values()].some((content) => kitCssImports(content).length > 0) };
+  });
+  const elsewhere = others.find(({ hasKit }) => hasKit) ?? others.find(({ buildsGlobal }) => buildsGlobal) ?? others[0];
+  if (others.length > 1 && !elsewhere!.hasKit && !elsewhere!.buildsGlobal) {
+    throw new Error(`Several stylesheets load Tailwind: ${others.map(({ file }) => file).join(", ")}. Nothing was changed. Add ${KIT_CSS_IMPORT} below the Tailwind import in the one your app uses.`);
+  }
+  const cssFile = elsewhere && !elsewhere.buildsGlobal ? elsewhere.file : globalFile;
   const cssPath = join(options.cwd, cssFile);
   const exists = existsSync(cssPath);
-  const ensured = ensureKitCssImport(exists ? readFileSync(cssPath, "utf8") : "");
+  const css = cssFile === globalFile ? globalCss : readIfPresent(cssPath);
+  // The import may sit in another stylesheet that builds with this one.
+  const hasKitNearby = elsewhere?.hasKit && kitCssImports(css).length === 0;
+  const ensured = hasKitNearby ? { content: css, changed: false, removedDuplicates: 0 } : ensureKitCssImport(css);
+  const tailwind = isLoaded || elsewhere ? { content: ensured.content, changed: false } : ensureTailwindImport(ensured.content);
+  const changed = ensured.changed || tailwind.changed;
 
   const summary = [
     `Framework       ${FRAMEWORK_LABEL[framework]}`,
     `Package manager ${packageManager}`,
     `${exists ? "Update" : "Create"}          ${cssFile}`,
   ];
+  if (tailwind.changed) summary.push(`+ ${TAILWIND_CSS_IMPORT}`);
   if (ensured.changed) summary.push(`+ ${KIT_CSS_IMPORT}`);
   if (ensured.removedDuplicates) summary.push(`- ${ensured.removedDuplicates} duplicate import(s)`);
   if (!ensured.changed) summary.push("= @revido/kit/css already imported");
   io.out(renderBox("Revido Kit init", summary));
+  if (oldDirectives) {
+    io.err(`${cssFile} uses @tailwind directives from Tailwind 3. Replace them with ${TAILWIND_CSS_IMPORT} above the Kit import; until then the app is nearly unstyled.`);
+  }
+  if (cssFile !== globalFile && kitCssImports(globalCss).length) {
+    io.err(`Remove ${KIT_CSS_IMPORT} from ${globalFile}. Tailwind is loaded by ${cssFile}, and only there does it build the Kit's styles.`);
+  }
+  if (!hasTailwindInstalled(options.cwd)) {
+    io.err(`Tailwind CSS is not in package.json. The Kit is nearly unstyled without it: install ${TAILWIND_PACKAGES[framework]} (version 4) and add the plugin to your build. See https://tailwindcss.com/docs/installation`);
+  }
 
   const result: InitResult = {
     framework,
     packageManager,
     cssFile,
-    changed: ensured.changed,
+    changed,
     skipped: false,
     dryRun: options.dryRun,
   };
 
-  if (!ensured.changed) {
+  if (!changed) {
     io.out("Nothing to do.");
     return result;
   }
@@ -211,7 +344,7 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   }
 
   mkdirSync(dirname(cssPath), { recursive: true });
-  writeFileSync(cssPath, ensured.content);
+  writeFileSync(cssPath, tailwind.content);
   io.out(`Updated ${cssFile}.`);
   if (framework === "unknown") {
     io.out("Could not detect Next.js or Vite; wrote a generic global stylesheet.");

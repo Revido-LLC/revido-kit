@@ -25,7 +25,7 @@ import {
   fieldStyles,
   type FieldSize,
 } from "../field/field";
-import { editCurrencyText, settleCurrencyText, textFromValue, type CurrencyFieldRefusal, type CurrencyText, type CurrencyTextOptions } from "./currency-text";
+import { editCurrencyText, groupCurrencyText, settleCurrencyText, textFromValue, type CurrencyFieldRefusal, type CurrencyText, type CurrencyTextOptions } from "./currency-text";
 
 /** What `onChange` reports next to the number. */
 export interface CurrencyFieldChangeDetails {
@@ -194,6 +194,7 @@ export function CurrencyField({
     decimals,
     allowsNegative: minValue < 0,
     units: units.split("\n"),
+    code: currency,
   }), [locale, currency, money, decimal, group, decimals, minValue, units]);
 
   const [firstValue] = useState(value);
@@ -281,7 +282,11 @@ export function CurrencyField({
   const latest = useRef({ reset: () => {}, submit: () => {} });
   useEffect(() => {
     latest.current = {
-      submit: () => setValidating(true),
+      // Enter submits without leaving the field: show the amount that is sent.
+      submit: () => {
+        setValidating(true);
+        setState(groupCurrencyText(state, options));
+      },
       reset: () => {
         setValidating(false);
         commit(textFromValue(value === undefined ? defaultValue : firstValue, options));

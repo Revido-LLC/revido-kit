@@ -16,7 +16,7 @@
     {
       "path": "components/currency-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/currency-field\nimport { CurrencyField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [price, setPrice] = useState<number | null>(12500);\n    <CurrencyField label=\"Monthly price\" currency=\"EUR\" value={price} onChange={setPrice} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/currency-field\nimport { CurrencyField } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [price, setPrice] = useState<number | null>(12500);\n\n  return (\n    <CurrencyField label=\"Monthly price\" currency=\"EUR\" value={price} onChange={setPrice} />\n  );\n}\n"
     }
   ],
   "meta": {

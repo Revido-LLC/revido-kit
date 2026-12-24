@@ -16,7 +16,7 @@
     {
       "path": "components/menu-item.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu-item\nimport { MenuItem, BulkActionBar, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div style={useBulkActionBarInset()}>…rows…</div>\n    <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu-item\n// Supply your own: selected, clear\nimport { MenuItem, useBulkActionBarInset, BulkActionBar, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <div style={useBulkActionBarInset()}>…rows…</div>\n      <BulkActionBar count={selected.length} onClear={clear} actions={<Button size=\"sm\">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

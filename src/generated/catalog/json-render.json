@@ -5013,7 +5013,7 @@
           },
           "highlight": {
             "type": "string",
-            "description": "Category label to emphasize. Defaults to none."
+            "description": "Category to emphasize with a band behind it. Defaults to none."
           },
           "interactiveLegend": {
             "type": "boolean",
@@ -12912,7 +12912,7 @@
           },
           "blob": {
             "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-            "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+            "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
           },
           "text": {
             "type": "string",
@@ -12924,7 +12924,7 @@
           },
           "maxPages": {
             "type": "number",
-            "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+            "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
             "default": 40
           },
           "className": {
@@ -12945,7 +12945,7 @@
       "slots": [
         "fallback"
       ],
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
       "events": []
     },
     "FilePreviewDialog": {
@@ -14321,7 +14321,7 @@
           },
           "highlight": {
             "type": "string",
-            "description": "Category label to emphasize. Defaults to none."
+            "description": "Category to emphasize with a band behind it. Defaults to none."
           },
           "children": {
             "x-kit": "node"
@@ -23413,7 +23413,7 @@
           },
           "composer": {
             "x-kit": "node",
-            "description": "Composer node placed in record comment stream; provide it when users can add a comment."
+            "description": "The comment composer, below the stream."
           },
           "filter": {
             "type": "string",
@@ -23423,7 +23423,7 @@
               "status",
               "fields"
             ],
-            "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
+            "description": "The filter, when the app controls it."
           },
           "pinned": {
             "type": "object",
@@ -23436,11 +23436,11 @@
               }
             },
             "additionalProperties": false,
-            "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+            "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
           },
           "virtualizeAfter": {
             "type": "number",
-            "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+            "description": "The list is virtualized above this many items.",
             "default": 100
           },
           "timeUnavailableLabel": {
@@ -39448,6 +39448,53 @@
       }
     },
     {
+      "id": "disclosure/expanded-empty-main",
+      "description": "Default density stacks the compact icon, title and secondary action.",
+      "spec": {
+        "kitVersion": "0.35.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Disclosure",
+            "props": {
+              "title": "Bugs",
+              "count": 0,
+              "defaultExpanded": true,
+              "addAction": {
+                "label": "Add bug"
+              },
+              "children": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "disclosure/expanded-empty-rail",
+      "description": "Compact density keeps the rail's muted inline message.",
+      "spec": {
+        "kitVersion": "0.35.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Disclosure",
+            "props": {
+              "title": "Links",
+              "count": 0,
+              "defaultExpanded": true,
+              "density": "compact",
+              "addAction": {
+                "label": "Add link"
+              },
+              "children": null
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "display-options/show-or-hide-properties",
       "description": "Offer only the options your view supports; here people choose which properties each row shows.",
       "spec": {
@@ -41942,6 +41989,28 @@
       }
     },
     {
+      "id": "notice/separate-inline-action",
+      "description": "Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.",
+      "spec": {
+        "kitVersion": "0.35.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Notice",
+            "props": {
+              "actionLayout": "separate",
+              "showIcon": false,
+              "action": {
+                "label": "Undo"
+              },
+              "children": "Sending in 5 seconds"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "notice/review-action",
       "description": "Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.",
       "spec": {
@@ -41954,8 +42023,7 @@
             "props": {
               "tone": "warning",
               "action": {
-                "label": "Review",
-                "href": "#review"
+                "label": "Review"
               },
               "children": "Review discrepancy"
             }
@@ -44427,62 +44495,47 @@
       }
     },
     {
-      "id": "record-section/record-drawer/record-inside-another-panel",
-      "description": "Set embedded when the surface around it already owns focus and closing.",
+      "id": "record-section/expanded-empty-main",
+      "description": "Main placement stacks a centered compact icon, title and secondary action.",
       "spec": {
         "kitVersion": "0.35.0",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
           "element-0": {
-            "type": "RecordDrawer",
-            "props": {
-              "embedded": true,
-              "isOpen": true,
-              "recordType": "feature",
-              "title": "Client portal launch"
-            },
-            "children": [
-              "element-1",
-              "element-2",
-              "element-3",
-              "element-4",
-              "element-5"
-            ]
-          },
-          "element-1": {
-            "type": "RecordPropertyBarEnd",
-            "props": {
-              "children": "5 of 8 tasks done"
-            }
-          },
-          "element-2": {
             "type": "RecordSection",
             "props": {
-              "title": "Scope",
-              "children": "Invoices, files and updates in one place."
+              "title": "Tasks",
+              "count": 0,
+              "defaultExpanded": true,
+              "addAction": {
+                "label": "Add task"
+              },
+              "children": null
             }
-          },
-          "element-3": {
-            "type": "RecordDecisionBar",
+          }
+        }
+      }
+    },
+    {
+      "id": "record-section/expanded-empty-rail",
+      "description": "Rail placement keeps one muted line and only the header add action.",
+      "spec": {
+        "kitVersion": "0.35.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordSection",
             "props": {
-              "tone": "info",
-              "message": "Harbor Studio approved the design."
-            }
-          },
-          "element-4": {
-            "type": "RecordCommentStream",
-            "props": {
-              "items": [],
-              "composer": "Comments open when the build starts."
-            }
-          },
-          "element-5": {
-            "type": "RecordFooter",
-            "props": {
-              "primary": {
-                "label": "Start build"
-              }
+              "placement": "rail",
+              "title": "Tasks",
+              "count": 0,
+              "defaultExpanded": true,
+              "addAction": {
+                "label": "Add task"
+              },
+              "children": null
             }
           }
         }

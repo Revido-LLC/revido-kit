@@ -1,12 +1,13 @@
 "use client";
 
-import { Minus, Plus, ScanLine } from "lucide-react";
+import { ExternalLink, Minus, Plus, ScanLine } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Skeleton } from "../skeleton/skeleton";
 import { Tooltip } from "../tooltip/tooltip";
+import { loadPdfjs, usePdfLoader, type PdfDocument, type PdfLoadingTask } from "./pdf-loader";
 
 export type FilePreviewKind = "image" | "pdf" | "video" | "audio" | "text" | "none";
 
@@ -46,34 +47,43 @@ export interface FilePreviewProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   name: string;
   /** Media type; the extension is used when absent. */
   type?: string;
-  /** The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent. */
+  /** The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent. */
   blob?: Blob;
   /** Text content for text files, when the app already read it. */
   text?: string;
   /** Shown for unsupported types and for files that fail to render (e.g. a download action). */
   fallback?: ReactNode;
-  /** PDF pages rendered at most; the rest are summarized. Default 40. */
+  /** Most PDF pages the full viewer renders; the rest are summarized. Default 40. */
   maxPages?: number;
 }
 
 /**
- * In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser
- * viewer chrome, works on iOS), images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
+ * In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
  * put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).
+ *
+ * PDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every
+ * browser and on phones) the app installs pdf.js and calls `setPdfLoader` once.
  */
 export function FilePreview({ src, name, type, blob, text, fallback, maxPages = 40, className, ref, ...props }: FilePreviewProps) {
   const kind = filePreviewKind(type, name);
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [src]);
+  const pdfLoader = usePdfLoader();
+  // A new loader gets another try at a PDF that could not be shown.
+  useEffect(() => setFailed(false), [src, blob, pdfLoader]);
   // Stable, so a parent re-render never restarts a loaded PDF or text read (their effects depend on it).
   const fail = useCallback(() => setFailed(true), []);
-  const body = failed || kind === "none" ? <div data-slot="file-preview-fallback" className="flex min-h-(--size-step-48) flex-1 items-center justify-center p-6">{fallback}</div>
+  // Read only once the loader is known to be absent, which is never on the server.
+  const nativeBlob = kind === "pdf" && pdfLoader === null && navigator.pdfViewerEnabled ? blob : undefined;
+  const isUnavailable = failed || kind === "none" || (kind === "pdf" && pdfLoader === null && !nativeBlob);
+  const body = isUnavailable ? <div data-slot="file-preview-fallback" className="flex min-h-(--size-step-48) flex-1 items-center justify-center p-6">{fallback}</div>
+    : kind === "pdf" && pdfLoader === undefined ? <PdfPending />
+    : nativeBlob ? <NativePdf blob={nativeBlob} name={name} onError={fail} />
     : kind === "pdf" ? <PdfPages blob={blob} name={name} maxPages={maxPages} onError={fail} />
     : kind === "image" ? <ZoomImage src={src} name={name} onError={fail} />
     : kind === "video" ? <div className="flex flex-1 items-center justify-center p-4"><video src={src} controls aria-label={name} className="max-h-full max-w-full rounded-card" onError={fail} /></div>
     : kind === "audio" ? <div className="flex flex-1 items-center justify-center p-6"><audio src={src} controls aria-label={name} className="w-full max-w-md" onError={fail} /></div>
     : <TextBody blob={blob} name={name} text={text} onError={fail} />;
-  return <div {...props} ref={ref} data-slot="file-preview" data-kind={failed ? "none" : kind} className={cn("relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card border border-border bg-background-sunken", className)}>{body}</div>;
+  return <div {...props} ref={ref} data-slot="file-preview" data-kind={isUnavailable ? "none" : kind} className={cn("relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card border border-border bg-background-sunken", className)}>{body}</div>;
 }
 
 function ZoomImage({ src, name, onError }: { src: string; name: string; onError: () => void }) {
@@ -101,21 +111,41 @@ function TextBody({ blob, name, text, onError }: { blob?: Blob; name: string; te
   return <pre tabIndex={0} aria-label={name} className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-2 focus-visible:ring-ring">{content}</pre>;
 }
 
-type PdfDocument = { numPages: number; getPage(n: number): Promise<PdfPage> };
-type PdfPage = { getViewport(o: { scale: number }): { width: number; height: number }; render(o: { canvasContext: CanvasRenderingContext2D; viewport: unknown; canvas?: HTMLCanvasElement }): { promise: Promise<void>; cancel(): void } };
+/** Before hydration nobody knows which viewer will be used, so the server renders neither. */
+function PdfPending() {
+  const t = useKitMessages();
+  return <div role="status" aria-label={t("Loading preview…")} className="flex min-h-0 flex-1 flex-col p-4"><Skeleton className="h-(--size-step-160) min-h-0 w-full flex-auto rounded-control" /></div>;
+}
 
-let pdfjs: Promise<{ getDocument(o: { data: ArrayBuffer; maxImageSize?: number; isEvalSupported?: boolean }): { promise: Promise<PdfDocument>; destroy(): Promise<void> } }> | null = null;
-/** pdf.js runs its worker on the main thread here, so it bundles in any consumer (Vite, Next) with no worker URL. */
-function loadPdfjs() {
-  pdfjs ??= (async () => {
-    const [lib, worker] = await Promise.all([import("pdfjs-dist"), import("pdfjs-dist/build/pdf.worker.min.mjs")]);
-    (globalThis as { pdfjsWorker?: unknown }).pdfjsWorker = worker;
-    return lib as unknown as Awaited<NonNullable<typeof pdfjs>>;
-  })().catch((error: unknown) => {
-    pdfjs = null; // a failed chunk load must not break every later preview until reload
-    throw error;
-  });
-  return pdfjs;
+/**
+ * The browser's own PDF viewer, for apps that set no loader. The bytes are typed as a PDF again, so a file that is
+ * really HTML can never run on the app's origin, and only this object URL reaches the frame, never the app's `src`.
+ * The frame has no `sandbox`: browsers refuse to show a PDF in a sandboxed frame.
+ */
+function NativePdf({ blob, name, onError }: { blob: Blob; name: string; onError: () => void }) {
+  const t = useKitMessages();
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    const next = URL.createObjectURL(new Blob([blob], { type: "application/pdf" }));
+    // A blocked frame fires no error event; without this a page whose policy lacks `frame-src blob:` shows a grey box.
+    const blocked = (event: SecurityPolicyViolationEvent) => {
+      if (event.disposition === "enforce" && event.effectiveDirective === "frame-src" && event.blockedURI.startsWith("blob")) onError();
+    };
+    document.addEventListener("securitypolicyviolation", blocked);
+    setUrl(next);
+    return () => { document.removeEventListener("securitypolicyviolation", blocked); URL.revokeObjectURL(next); };
+  }, [blob, onError]);
+  if (!url) return <PdfPending />;
+  return <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <div data-slot="file-preview-toolbar" className="flex h-(--size-step-10) shrink-0 items-center justify-between gap-2 border-b border-border bg-background-raised px-3">
+      <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground-secondary">{name}</span>
+      {/* iOS shows only the first page of a framed PDF; a tab shows them all. */}
+      <Button variant="ghost" size="xs" href={url} reloadDocument target="_blank"><ExternalLink />{t("Open in new tab")}</Button>
+    </div>
+    {/* Keyed: changing the src of an existing frame would add a step to the app's Back button. The height is where a
+        dialog that sizes to its content starts from; a frame has none of its own. It shrinks and grows from there. */}
+    <iframe key={url} title={name} src={url} referrerPolicy="no-referrer" className="h-(--size-step-160) min-h-0 w-full flex-auto" />
+  </div>;
 }
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
@@ -131,7 +161,7 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
   const [width, setWidth] = useState(0);
   useEffect(() => {
     // The loading task owns the document's lifetime; destroying it releases pdf.js resources on close or file change.
-    let live = true; let task: { promise: Promise<PdfDocument>; destroy(): Promise<void> } | null = null;
+    let live = true; let task: PdfLoadingTask | null = null;
     const release = () => { void task?.destroy().catch(() => undefined); };
     setDoc(null);
     void (async () => {

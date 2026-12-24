@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./test";
 
 /**
  * Class-string tests can't see a utility Tailwind dropped or padding applied twice; the

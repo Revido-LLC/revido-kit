@@ -18,7 +18,7 @@
     {
       "path": "components/record-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-card\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-card\n// Supply your own: recordSummary\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
     }
   ],
   "meta": {

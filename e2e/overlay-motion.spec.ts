@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./test";
 
 /**
  * React Aria hides an entering overlay with an inline `opacity: 0` until it is ready, then puts the old inline value
@@ -55,3 +55,39 @@ test.describe("closing", () => {
     await expect(overlay).toHaveCount(0);
   });
 });
+
+/** Layers that fade and zoom through React Aria's entering and exiting states, and how to open each one. */
+const LAYERS: Record<string, { selector: string; open: (page: Page) => Promise<void> }> = {
+  popover: { selector: "[data-slot=popover]", open: (page) => page.getByRole("button", { name: "Open popover" }).click() },
+  menu: { selector: "[role=menu]", open: (page) => page.getByRole("button", { name: "Open menu" }).click() },
+  select: { selector: "[role=listbox]", open: (page) => page.getByRole("button", { name: /Status/ }).click() },
+  "date picker": { selector: "[role=dialog]", open: (page) => page.getByRole("group", { name: "Due" }).getByRole("button").first().click() },
+  tooltip: { selector: "[role=tooltip]", open: async (page) => {
+    // React Aria opens a hover tooltip on movement over the trigger, so move in from outside, as a person does.
+    const box = (await page.getByRole("button", { name: "Show tooltip" }).boundingBox())!;
+    await page.mouse.move(box.x + box.width + 40, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+  } },
+};
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test.describe(`opening and closing, motion ${reducedMotion}`, () => {
+    test.use({ contextOptions: { reducedMotion }, viewport: { width: 1280, height: 900 } });
+    for (const [name, { selector, open }] of Object.entries(LAYERS)) {
+      test(`${name} ${reducedMotion === "reduce" ? "does not animate" : "animates"}`, async ({ page }) => {
+        await page.addInitScript(() => {
+          const names: string[] = [];
+          Object.assign(window, { animated: names });
+          document.addEventListener("animationstart", (event) => { if (["enter", "exit"].includes(event.animationName)) names.push(event.animationName); }, true);
+        });
+        await page.goto("/overlay-motion.html");
+        await open(page);
+        await expect(page.locator(selector).first()).toBeVisible();
+        await page.waitForTimeout(300);
+        await page.keyboard.press("Escape");
+        await expect(page.locator(selector)).toHaveCount(0);
+        const animated = await page.evaluate(() => [...new Set((window as unknown as { animated: string[] }).animated)].sort());
+        expect(animated).toEqual(reducedMotion === "reduce" ? [] : ["enter", "exit"]);
+      });
+    }
+  });
+}

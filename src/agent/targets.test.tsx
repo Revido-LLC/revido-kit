@@ -17,6 +17,7 @@ import { Editor } from "../editor/editor";
 import { editorActions } from "../editor/editor.actions";
 import { AgentBridge, useAgentBridge } from "./bridge";
 import { AgentDisclosure, AgentPropertyNumber, AgentPropertySelect, AgentRecordCommentStream, AgentRecordDrawer, AgentStepDots, AgentTabs } from "./targets";
+import type { AgentProposalEvent } from "./proposal";
 import type { AgentCommand, AgentResult } from "./types";
 
 afterEach(cleanup);
@@ -68,7 +69,7 @@ function command(action: string, args: unknown, target: AgentCommand["target"], 
 }
 async function run(cmd: AgentCommand) { let result!: AgentResult; await act(async () => { result = await runner(cmd); }); return result; }
 
-function Fixture({ onDecision = vi.fn(), apply = false }: { onDecision?: ReturnType<typeof vi.fn>; apply?: boolean }) {
+function Fixture({ onDecision = vi.fn(), apply = false }: { onDecision?: (event: AgentProposalEvent) => void; apply?: boolean }) {
   const [status, setStatus] = useState<string | null>("todo");
   const [hours, setHours] = useState<number | null>(2);
   const [version, setVersion] = useState(1);

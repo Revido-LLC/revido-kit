@@ -139,7 +139,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [DataGrid](https://kit.revido.co/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](https://kit.revido.co/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [DescriptionList](https://kit.revido.co/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
-- [FilePreview](https://kit.revido.co/components/file-preview.md): In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.
+- [FilePreview](https://kit.revido.co/components/file-preview.md): In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.
 - [GroupedBarChart](https://kit.revido.co/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](https://kit.revido.co/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
 - [IconTile](https://kit.revido.co/components/icon-tile.md): A tinted Lucide marker for empty states, settings, notifications and entities.
@@ -6674,6 +6674,9 @@ DatePicker, which opens this in a popover. Values are
 `@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
 `getLocalTimeZone` and friends (`parseDate("2026-10-10")`, `today(tz)`).
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Inline date picking where the calendar is the main input (scheduling, availability).
@@ -12675,7 +12678,7 @@ category tooltips.
 | `data` (required) | `readonly ComboChartCategory[]` |  | Categories in axis order. Each holds one numeric value per series `id`. |
 | `series` (required) | `readonly ComboChartSeries[]` |  | Series definitions rendered as bars, lines, or both on a shared Y-axis. |
 | `deltaFormat` | `((current: number, previous: number, seriesId: string) => string)` |  | Optional delta formatter shown beside each series value in the category tooltip. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `interactiveLegend` | `boolean` | `true` | Allows clicking legend items to toggle series visibility (keeps at least one visible). |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category column is activated. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, tooltip values, and accessible table cells. |
@@ -12862,7 +12865,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "interactiveLegend": {
       "type": "boolean",
@@ -19168,6 +19171,9 @@ period use DateRangePicker; for an always-visible month use Calendar.
 For local timestamps use parseDateTime with granularity="minute" and the
 numeric display format; timestamp/timezone conversion stays in the app.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Dates in forms and filters (due date, invoice date).
@@ -19536,6 +19542,9 @@ Start and end date segments in one field with a range-calendar popover.
 Use for periods (reporting ranges, leave, sprint dates).
 Phones show one month with quick ranges above; larger forms show two months.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Use DateRangePicker in DatePicker.
@@ -19876,7 +19885,7 @@ Usage fragment · Supply the application values shown below.
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "rodrig@revido.io" },
+        { term: "Connected by", details: "sam@example.com" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />
@@ -21547,6 +21556,8 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
+- `disclosure/expanded-empty-main` — Default density stacks the compact icon, title and secondary action.
+- `disclosure/expanded-empty-rail` — Compact density keeps the rail's muted inline message.
 
 ## Unsupported props
 
@@ -21663,7 +21674,7 @@ The dot and cobalt tint say the view no longer matches its defaults.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
 ### In the view toolbar
@@ -30470,16 +30481,18 @@ Usage fragment · Supply the application values shown below.
 
 # FilePreview
 
-> In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.
+> In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { FilePreview } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/file-preview
 
-In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser
-viewer chrome, works on iOS), images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
+In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
 put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).
+
+PDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every
+browser and on phones) the app installs pdf.js and calls `setPdfLoader` once.
 
 ## When to use
 
@@ -30493,6 +30506,72 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 ## Keyboard
 
 - Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.
+- Without a PDF loader the browser's own viewer handles keys inside its frame.
+
+## PDFs
+
+The Kit does not install pdf.js, which is large and which only apps that preview PDFs need. PDFs work without it, in
+the browser's own viewer. For the full viewer (clean fit-to-width pages, zoom, a page limit, the same on every browser
+and on phones), set it up once.
+
+### Set up the full viewer
+
+Install pdf.js in the app:
+
+```bash
+npm install pdfjs-dist
+```
+
+Add this file, with the import of the worker exactly as written:
+
+```ts
+// pdf-loader.ts
+"use client";
+
+import { setPdfLoader } from "@revido/kit";
+
+setPdfLoader(async () => {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    // @ts-expect-error pdf.js ships this file without types
+    import("pdfjs-dist/build/pdf.worker.min.mjs"),
+  ]);
+  return { pdfjs, worker };
+});
+```
+
+Import it once from a client module that runs before a preview opens: the component that shows previews, or the
+client component that holds your providers. In Next.js that module needs `"use client"`; importing the file from a
+server component only does nothing for the browser.
+
+```tsx
+"use client";
+
+import "./pdf-loader";
+```
+
+pdf.js is downloaded when the first PDF is shown, not before. The loader can be set before or after a preview opens, and
+more than once: an open preview switches to the full viewer, and one that already renders pages is left alone.
+
+### Without pdf.js
+
+Without a loader, a PDF opens in the browser's own viewer, in a frame named after the file, with a link that opens it
+in a new tab. Differences from the full viewer:
+
+- `maxPages` and the Kit's zoom buttons do not apply; the browser's own controls do.
+- **Phones.** Where the browser has no PDF viewer (`navigator.pdfViewerEnabled` is not `true`, as on most Android
+  phones) the `fallback` is shown, which in `FilePreviewDialog` is the download button. Safari on iPhone and iPad is
+  known to show only the first page of a framed PDF; the new-tab link shows them all. Set the loader if your users open
+  PDFs on phones.
+- **Content-Security-Policy.** The frame loads a `blob:` URL, so a page with a policy needs
+  `frame-src 'self' blob:` (or `blob:` in `child-src` or `default-src` when there is no `frame-src`). If the policy
+  blocks the frame, the `fallback` is shown instead. Chromium shows the PDF even with `object-src 'none'`; Safari may
+  apply the page's `object-src` to it, so test Safari if you use one. The full viewer uses no frame and needs neither.
+- **Keyboard.** Keys pressed inside the browser's viewer belong to it, so Escape closes a dialog only when the focus is
+  outside the frame.
+
+The Kit always passes the file's bytes (`blob`) to the browser as `application/pdf`, so a file that is really a web page
+cannot run in your app. `src` is never opened for a PDF: without `blob`, the `fallback` is shown.
 
 ## Props
 
@@ -30500,9 +30579,9 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 |---|---|---|---|
 | `name` (required) | `string` |  | File name, used for the accessible name and type fallback. |
 | `src` (required) | `string` |  | Same-origin or object URL of the file (the app keeps authorization and fetching). |
-| `blob` | `Blob` |  | The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent. |
+| `blob` | `Blob` |  | The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent. |
 | `fallback` | `ReactNode` |  | Shown for unsupported types and for files that fail to render (e.g. a download action). |
-| `maxPages` | `number` | `40` | PDF pages rendered at most; the rest are summarized. Default 40. |
+| `maxPages` | `number` | `40` | Most PDF pages the full viewer renders; the rest are summarized. Default 40. |
 | `text` | `string` |  | Text content for text files, when the app already read it. |
 | `type` | `string` |  | Media type; the extension is used when absent. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -30531,7 +30610,7 @@ Usage fragment · Supply the application values shown below.
 
 ### PDF in a dialog body
 
-Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
+Shows a PDF from its bytes in a dialog. Use it with setPdfLoader so every browser, phones included, gets the same viewer.
 
 Usage fragment · Supply the application values shown below.
 
@@ -30595,7 +30674,7 @@ Usage fragment · Supply the application values shown below.
     },
     "blob": {
       "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-      "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+      "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
     },
     "text": {
       "type": "string",
@@ -30607,7 +30686,7 @@ Usage fragment · Supply the application values shown below.
     },
     "maxPages": {
       "type": "number",
-      "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+      "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
       "default": 40
     },
     "className": {
@@ -30653,6 +30732,7 @@ loading/error states, unsupported-type fallback, and a download footer action.
 
 Use when clicking a file row or attachment should open an in-app preview without
 leaving the page. Not for inline previews inside a pane (use `FilePreview` directly).
+PDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FilePreview`.
 
 ## When to use
 
@@ -30980,7 +31060,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -31564,7 +31644,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -32099,7 +32179,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -32592,7 +32672,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 |---|---|---|---|
 | `data` (required) | `readonly GroupedBarChartCategory[]` |  | Categories in axis order. Each holds one value per series `id`. |
 | `series` (required) | `readonly GroupedBarChartSeries[]` |  | Two or more series drawn side-by-side within each category. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category group is activated (bar or category label). |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
@@ -32768,7 +32848,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "children": {
       "x-kit": "node"
@@ -44146,6 +44226,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `notice/tones` — Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
+- `notice/separate-inline-action` — Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/review-action` — Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/strong-page-level` — Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.
 
@@ -44812,7 +44893,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens
@@ -45092,7 +45173,7 @@ Usage fragment · Supply the application values shown below.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionItemContent } from "@revido/kit";`
+- Import: `import { OptionItemContent } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/option-item-content
 
 Shared option row anatomy. Interactive parents own focus and selection;
@@ -45466,7 +45547,7 @@ Usage fragment · Supply the application values shown below.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionLeadingContent } from "@revido/kit";`
+- Import: `import { OptionLeadingContent } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/option-leading-content
 
 The same decorative 16px leading box in lists, selected values and chips.
@@ -45505,7 +45586,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens
@@ -46678,7 +46759,7 @@ A combined navigation and header scene for checking keyboard order on the page a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
 ### Rev page focus order
@@ -46688,7 +46769,7 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ### Inline accessory at 320px
@@ -49412,7 +49493,7 @@ Usage fragment · Supply the application values shown below.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type PriorityIcon } from "@revido/kit";`
+- Import: `import { PriorityIcon } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/priority-icon
 
 The Kit priority glyph family: increasing bars, an urgent alert, and no priority.
@@ -49450,7 +49531,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens
@@ -54153,6 +54234,9 @@ Optional quick-range presets and several months side by side; the footer
 shows the length in days. Same keyboard and locale behaviour as Calendar.
 In forms use DateRangePicker.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Use RangeCalendar in Calendar.
@@ -55118,15 +55202,15 @@ One chronological conversation after the record body: quiet interleaved events, 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `composer` (required) | `ReactNode` |  | Composer node placed in record comment stream; provide it when users can add a comment. |
+| `composer` (required) | `ReactNode` |  | The comment composer, below the stream. |
 | `items` (required) | `StreamItem[]` |  | Chronological; callers omit internal comments for client viewers. |
-| `filter` | `StreamFilter` |  | Current comment filter in record comment stream; set it when showing a subset of activity. |
-| `onFilterChange` | `((filter: StreamFilter) => void)` |  | Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction. |
-| `pinned` | `{ first?: boolean; latest?: number; }` |  | Pinned comment content in record comment stream; provide it when important context must stay above the stream. |
+| `filter` | `StreamFilter` |  | The filter, when the app controls it. |
+| `onFilterChange` | `((filter: StreamFilter) => void)` |  | Called when someone picks another filter. |
+| `pinned` | `{ first?: boolean; latest?: number; }` |  | What stays visible while the rest is collapsed: the first item, and how many of the latest. |
 | `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day) or "dateTime" (date and time of day) for event lines, as in Timeline. |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
-| `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
+| `virtualizeAfter` | `number` | `100` | The list is virtualized above this many items. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -55139,12 +55223,12 @@ Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing tha
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -55373,7 +55457,7 @@ Usage fragment · Supply the application values shown below.
     },
     "composer": {
       "x-kit": "node",
-      "description": "Composer node placed in record comment stream; provide it when users can add a comment."
+      "description": "The comment composer, below the stream."
     },
     "filter": {
       "type": "string",
@@ -55383,7 +55467,7 @@ Usage fragment · Supply the application values shown below.
         "status",
         "fields"
       ],
-      "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
+      "description": "The filter, when the app controls it."
     },
     "pinned": {
       "type": "object",
@@ -55396,11 +55480,11 @@ Usage fragment · Supply the application values shown below.
         }
       },
       "additionalProperties": false,
-      "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+      "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
     },
     "virtualizeAfter": {
       "type": "number",
-      "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+      "description": "The list is virtualized above this many items.",
       "default": 100
     },
     "timeUnavailableLabel": {
@@ -55537,7 +55621,7 @@ Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>
 ```
 
 ## Tokens
@@ -55874,7 +55958,7 @@ Callout feedback and explicit readiness share the drawer banner gutter.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>
 ```
 
 ### Comment visibility
@@ -55895,12 +55979,12 @@ Set embedded when the surface around it already owns focus and closing.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -58328,12 +58412,12 @@ Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing th
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -59893,7 +59977,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-section/record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
+- `record-section/expanded-empty-main` — Main placement stacks a centered compact icon, title and secondary action.
+- `record-section/expanded-empty-rail` — Rail placement keeps one muted line and only the header add action.
 
 ## Unsupported props
 
@@ -65902,7 +65987,7 @@ Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
 ## Tokens
@@ -66919,8 +67004,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
 </Toolbar>
 ```
 
@@ -72479,6 +72564,9 @@ does not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's mes
 For a date with a time use DatePicker with `granularity`; for a duration use
 NumberField with a unit.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - A clock time in a form: opening hours, an appointment, a reminder.
@@ -73572,10 +73660,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 ```
 
@@ -73759,7 +73847,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />

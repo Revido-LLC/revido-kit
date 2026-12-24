@@ -3586,7 +3586,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
-      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nFor a language the browser has no names for (it then shows \"M12\" or English),\ntranslate the month and weekday lists in the Kit's messages.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nFor a language the browser has no names for (it then shows \"M12\" or English),\ntranslate the month and weekday lists in the Kit's messages.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Inline date picking where the calendar is the main input (scheduling, availability).",
         "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."
@@ -7409,7 +7409,7 @@
           "name": "highlight",
           "type": "string",
           "required": false,
-          "description": "Category label to emphasize. Defaults to none.",
+          "description": "Category to emphasize with a band behind it. Defaults to none.",
           "source": "kit"
         },
         {
@@ -10908,7 +10908,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -11211,7 +11211,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Start and end date segments in one field with a range-calendar popover.",
-      "docs": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months.",
+      "docs": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Use DateRangePicker when composing DatePicker.",
         "Dates in forms and filters (due date, invoice date).",
@@ -11470,7 +11470,7 @@
         {
           "name": "In a settings card",
           "description": "Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"rodrig@revido.io\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"sam@example.com\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
         },
         {
           "name": "Columns in a narrow container",
@@ -12530,7 +12530,7 @@
         {
           "name": "Default vs customised",
           "description": "The dot and cobalt tint say the view no longer matches its defaults.",
-          "code": "<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
+          "code": "<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
         },
         {
           "name": "In the view toolbar",
@@ -14568,8 +14568,8 @@
       "component": "FilePreview",
       "category": "data-display",
       "status": "stable",
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
-      "docs": "In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser\nviewer chrome, works on iOS), images fitted with click-to-zoom, native video/audio, and text. Fills its parent;\nput it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).",
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
+      "docs": "In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;\nput it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).\n\nPDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every\nbrowser and on phones) the app installs pdf.js and calls `setPdfLoader` once.",
       "whenToUse": [
         "Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."
       ],
@@ -14578,7 +14578,8 @@
         "Editing documents."
       ],
       "keyboard": [
-        "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons."
+        "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.",
+        "Without a PDF loader the browser's own viewer handles keys inside its frame."
       ],
       "tokens": [
         "background-raised",
@@ -14610,7 +14611,7 @@
         },
         {
           "name": "PDF in a dialog body",
-          "description": "Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.",
+          "description": "Shows a PDF from its bytes in a dialog. Use it with setPdfLoader so every browser, phones included, gets the same viewer.",
           "code": "<DialogBody>\n  <div className=\"flex h-[80vh] flex-col\">\n    <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n  </div>\n</DialogBody>"
         },
         {
@@ -14638,7 +14639,7 @@
           "name": "blob",
           "type": "Blob",
           "required": false,
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent.",
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent.",
           "source": "kit"
         },
         {
@@ -14653,7 +14654,7 @@
           "type": "number",
           "required": false,
           "default": "40",
-          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
           "source": "kit"
         },
         {
@@ -14685,7 +14686,7 @@
       "category": "overlays",
       "status": "beta",
       "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.",
-      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).",
+      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).\nPDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FilePreview`.",
       "whenToUse": [
         "Opening a project file, attachment, or signed PDF in a focused modal without leaving the list."
       ],
@@ -14951,7 +14952,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "The full pattern on live data. Applied filters show as chips under the bar; a changed sort or display turns its button cobalt; Reset view appears once anything differs from the defaults.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         },
         {
           "name": "Nothing applied",
@@ -15071,7 +15072,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows FilterButton in the FilterBar pattern. Use it when composing that part of FilterBar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [
@@ -15175,7 +15176,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows FilterChips in the FilterBar pattern. Use it when composing that part of FilterBar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [
@@ -15317,7 +15318,7 @@
           "name": "highlight",
           "type": "string",
           "required": false,
-          "description": "Category label to emphasize. Defaults to none.",
+          "description": "Category to emphasize with a band behind it. Defaults to none.",
           "source": "kit"
         },
         {
@@ -23204,7 +23205,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -23287,7 +23288,6 @@
       "status": "stable",
       "description": "Shared option row anatomy.",
       "docs": "Shared option row anatomy. Interactive parents own focus and selection;\nthis renderer owns all leading, label, shortcut and selection metrics.\nCustom lists can use textSlots for React Aria or ordinary spans otherwise.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use OptionItemContent when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -23468,7 +23468,6 @@
       "status": "stable",
       "description": "The same decorative 16px leading box in lists, selected values and chips.",
       "docs": "The same decorative 16px leading box in lists, selected values and chips.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use OptionLeadingContent when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -23510,7 +23509,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -24054,12 +24053,12 @@
         {
           "name": "Page header with sidebar",
           "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         },
         {
           "name": "Rev page focus order",
           "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
         },
         {
           "name": "Inline accessory at 320px",
@@ -25879,7 +25878,6 @@
       "status": "stable",
       "description": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
       "docs": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use PriorityIcon when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -25921,7 +25919,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Shows PriorityIcon in the Option pattern. Use it when composing that part of Option.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -28489,7 +28487,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).",
-      "docs": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.",
+      "docs": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Use RangeCalendar when composing Calendar.",
         "Inline date picking where the calendar is the main input (scheduling, availability).",
@@ -28888,7 +28886,7 @@
         {
           "name": "Record inside another panel",
           "description": "Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         }
       ],
       "props": [
@@ -28896,7 +28894,7 @@
           "name": "composer",
           "type": "ReactNode",
           "required": true,
-          "description": "Composer node placed in record comment stream; provide it when users can add a comment.",
+          "description": "The comment composer, below the stream.",
           "source": "kit"
         },
         {
@@ -28910,21 +28908,21 @@
           "name": "filter",
           "type": "StreamFilter",
           "required": false,
-          "description": "Current comment filter in record comment stream; set it when showing a subset of activity.",
+          "description": "The filter, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onFilterChange",
           "type": "((filter: StreamFilter) => void)",
           "required": false,
-          "description": "Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction.",
+          "description": "Called when someone picks another filter.",
           "source": "kit"
         },
         {
           "name": "pinned",
           "type": "{ first?: boolean; latest?: number; }",
           "required": false,
-          "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream.",
+          "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest.",
           "source": "kit"
         },
         {
@@ -28957,7 +28955,7 @@
           "type": "number",
           "required": false,
           "default": "100",
-          "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+          "description": "The list is virtualized above this many items.",
           "source": "kit"
         }
       ],
@@ -29017,7 +29015,7 @@
         {
           "name": "Decision with checklist",
           "description": "Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={{ label: \"Submit for QA\", onPress: submitForQa }} />}>{description}</RecordDrawer>"
         }
       ],
       "props": [
@@ -29176,7 +29174,7 @@
         {
           "name": "Decision with checklist",
           "description": "Callout feedback and explicit readiness share the drawer banner gutter.",
-          "code": "<RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={{ label: \"Submit for QA\", onPress: submitForQa }} />}>{description}</RecordDrawer>"
         },
         {
           "name": "Comment visibility",
@@ -29186,7 +29184,7 @@
         {
           "name": "Record inside another panel",
           "description": "Set embedded when the surface around it already owns focus and closing.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         },
         {
           "name": "Rename in place",
@@ -29822,7 +29820,7 @@
         {
           "name": "Record inside another panel",
           "description": "Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         }
       ],
       "props": [
@@ -33653,7 +33651,7 @@
         {
           "name": "Page header with sidebar",
           "description": "Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         }
       ],
       "props": [
@@ -34329,7 +34327,7 @@
         {
           "name": "In the view toolbar",
           "description": "Change the order and watch the list and the button follow.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n</Toolbar>"
         },
         {
           "name": "Sort clients",
@@ -37611,7 +37609,7 @@
       "category": "forms",
       "status": "beta",
       "description": "A labelled time-of-day field with editable hour, minute and second segments.",
-      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nSegment names (\"hour\", \"minute\") follow the locale. For a language the browser\ndoes not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.",
+      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nSegment names (\"hour\", \"minute\") follow the locale. For a language the browser\ndoes not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "A clock time in a form: opening hours, an appointment, a reminder.",
         "Editing just the time part of a value the app owns."
@@ -38284,7 +38282,7 @@
         {
           "name": "View controls",
           "description": "Filter, sort and display controls with active chips and Reset view.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n  <ToolbarSeparator />\n  <DisplayOptions … />\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>"
         },
         {
           "name": "Filter bar",
@@ -38382,7 +38380,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [

@@ -118,4 +118,20 @@ describe("GroupedBarChart", () => {
     expect(label?.className).toMatch(/w-full/);
     expect(label?.className).toMatch(/text-center/);
   });
+
+  it.each(["vertical", "horizontal"] as const)("draws %s bars in the legend's colour, with and without a highlight", (orientation) => {
+    const fill = (element: Element) => element.className.match(/bg-chart-\S+/)?.[0];
+    for (const highlight of [undefined, "Sep"]) {
+      const { container, unmount } = render(
+        <GroupedBarChart data={months} series={series} orientation={orientation} highlight={highlight} />,
+      );
+      for (const { id, label, tone } of series) {
+        const swatch = screen.getByText(label, { selector: "span" }).querySelector("span")!;
+        expect(fill(swatch)).toBe(`bg-chart-${tone}`);
+        const bars = Array.from(container.querySelectorAll(`[data-slot="grouped-bar-chart-bar"][data-series="${id}"]`), fill);
+        expect(bars, `${id}, highlight ${highlight}`).toEqual(months.map(() => fill(swatch)));
+      }
+      unmount();
+    }
+  });
 });

@@ -95,7 +95,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
         <Tooltip content={t("Close")} shortcut="Esc"><Button variant="ghost" size="icon-sm" aria-label={t("Close")} onPress={onClose}><X /></Button></Tooltip>
       </div>
     </div>
-    {hasIdentity ? <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3")}>
+    {hasIdentity ? <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3 @[66rem]:w-[calc(100%-22rem)]")}>
       {typeof title === "string" ? <h2 className="text-2xl leading-tight font-semibold break-words text-foreground">{title}</h2> : title}
     </div> : null}
   </div>;

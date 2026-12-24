@@ -23,7 +23,7 @@ import { cn } from "../../lib/cn";
 import { useDateText, type DateTextPart } from "../../lib/date-names";
 import { controlAffordanceVariants, controlTouchAffordance, controlVariants, type ControlShape } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
-import { kitLayerStyle, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, popoverMotion, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
@@ -116,7 +116,8 @@ function CalendarButton({ shape, size }: { shape?: ControlShape; size?: FieldSiz
 // Clear / Done footer never paints outside the card in short or crowded viewports.
 const popoverClassName = cn(
   "z-popover max-w-(--popover-viewport-max) overflow-y-auto overflow-x-auto overscroll-contain rounded-card border border-border-subtle bg-popover p-3 text-popover-foreground shadow-popover outline-none scrollbar-subtle",
-  "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
+  popoverMotion,
+  "duration-(--duration-base)",
 );
 
 /** Smallest popover width, in px, that fits two months beside the quick ranges (two 16rem months plus presets). */
@@ -226,6 +227,9 @@ export interface DatePickerProps<T extends DateValue>
  * period use DateRangePicker; for an always-visible month use Calendar.
  * For local timestamps use parseDateTime with granularity="minute" and the
  * numeric display format; timestamp/timezone conversion stays in the app.
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function DatePicker<T extends DateValue>({
   ref,
@@ -313,6 +317,9 @@ export interface DateRangePickerProps<T extends DateValue>
  * Start and end date segments in one field with a range-calendar popover.
  * Use for periods (reporting ranges, leave, sprint dates).
  * Phones show one month with quick ranges above; larger forms show two months.
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function DateRangePicker<T extends DateValue>({
   ref,

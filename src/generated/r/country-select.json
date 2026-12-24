@@ -17,7 +17,7 @@
     {
       "path": "components/country-select.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/country-select\nimport { CountrySelect } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [country, setCountry] = useState<string | null>(\"NL\");\n    <CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/country-select\nimport { CountrySelect } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [country, setCountry] = useState<string | null>(\"NL\");\n\n  return (\n    <CountrySelect label=\"Country of origin\" value={country} onChange={setCountry} />\n  );\n}\n"
     }
   ],
   "meta": {

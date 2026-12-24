@@ -15,7 +15,7 @@
     {
       "path": "components/link.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/link\nimport { Link } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Link href=\"/team/ana\">Ana</Link>\n    <Link variant=\"subtle\" href=\"/projects/42\">Website redesign</Link>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/link\nimport { Link } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Link href=\"/team/ana\">Ana</Link>\n      <Link variant=\"subtle\" href=\"/projects/42\">Website redesign</Link>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

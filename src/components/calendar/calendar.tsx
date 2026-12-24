@@ -698,6 +698,9 @@ export interface CalendarProps<T extends DateValue>
  * DatePicker, which opens this in a popover. Values are
  * `@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
  * `getLocalTimeZone` and friends (`parseDate("2026-10-10")`, `today(tz)`).
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function Calendar<T extends DateValue>({
   ref,
@@ -738,6 +741,9 @@ export interface RangeCalendarProps<T extends DateValue>
  * Optional quick-range presets and several months side by side; the footer
  * shows the length in days. Same keyboard and locale behaviour as Calendar.
  * In forms use DateRangePicker.
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function RangeCalendar<T extends DateValue>({
   ref,

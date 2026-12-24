@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "./test";
 
 /** Sizes, carets and the browser's own language data: none of it exists in jsdom. */
 const box = async (locator: Locator) => (await locator.boundingBox())!;

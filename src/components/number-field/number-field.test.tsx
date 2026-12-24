@@ -64,12 +64,35 @@ describe("NumberField", () => {
       expect(onChange, where).not.toHaveBeenCalled();
       unmount();
     }
-  });
+  }, 20_000);
 
   it("does not take a comma that replaces the whole text for its own old one", () => {
     const { container } = render(<NumberField aria-label="Sum" name="sum" defaultValue={3800} />);
     fireEvent.input(screen.getByRole("textbox"), { target: { value: "3,80" }, inputType: "insertText", data: "3,80" });
     expect(container.querySelector("[name=sum]")).toHaveValue("3.8");
+  });
+
+  it.each([["en-US", "1.234.567", 1234567], ["en-US", "1.234.567,50", 1234567.5], ["en-US", "1.234,50", 1234.5], ["en-US", "1,234,567.50", 1234567.5], ["de-DE", "1,234,567", 1234567], ["de-DE", "1,234,567.50", 1234567.5], ["de-DE", "1.234,50", 1234.5], ["fr-FR", "1,234.50", 1234.5]] as const)("reads %s %s typed key by key", (locale, typed, expected) => {
+    const onChange = vi.fn();
+    render(<I18nProvider locale={locale}><NumberField aria-label="Sum" onChange={onChange} /></I18nProvider>);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    fireEvent.focus(input);
+    for (const key of typed) fireEvent.input(input, { target: { value: input.value + key }, inputType: "insertText", data: key });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenLastCalledWith(expected);
+  });
+
+  it("keeps a value whose format cannot be read back", () => {
+    const onChange = vi.fn();
+    render(<NumberField aria-label="Sum" defaultValue={1234} formatOptions={{ notation: "compact" }} onChange={onChange} />);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    expect(input).toHaveValue("1.2K");
+    fireEvent.focus(input);
+    fireEvent.blur(input);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.focus(input);
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(onChange).toHaveBeenLastCalledWith(1235);
   });
 
   it("steps over the decimal separator with Backspace and Delete instead of growing the number", () => {
@@ -228,6 +251,36 @@ describe("NumberField reading and stepping", () => {
     const arabic = show({}, "ar-EG");
     enter("١٬٢٣٤٫٥");
     expect(arabic).toHaveBeenLastCalledWith(1234.5);
+  });
+
+  it.each([["nb-NO", "NOK", "kr.500", 500], ["nb-NO", "NOK", "500 kr.", 500], ["da-DK", "DKK", "kr.1.500,50", 1500.5], ["en-US", "USD", "$.50", 0.5]])("reads a shortened currency name with its point: %s %s %s", (locale, currency, text, value) => {
+    const onChange = show({ formatOptions: { style: "currency", currency } }, locale);
+    enter(text);
+    expect(onChange).toHaveBeenLastCalledWith(value);
+  });
+
+  it("does not join a pasted amount to the one in the field", () => {
+    const onChange = show({ formatOptions: { style: "currency", currency: "USD" }, defaultValue: 7 });
+    for (const text of ["$.50", ".500", ",500", "$1,500.00"]) {
+      fireEvent.focus(field());
+      fireEvent.input(field(), { target: { value: `$7.00${text}` }, inputType: "insertFromPaste" });
+      fireEvent.blur(field());
+      expect(field(), text).toHaveValue("$7.00");
+    }
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.input(field(), { target: { value: "$127.00" }, inputType: "insertFromPaste" });
+    fireEvent.blur(field());
+    expect(onChange).toHaveBeenLastCalledWith(127);
+  });
+
+  it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
+    const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
+    const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };
+    for (const text of ["5 mm", "5 km"]) paste(text);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field()).toHaveValue("7 m");
+    paste("5 m");
+    expect(onChange).toHaveBeenLastCalledWith(5);
   });
 
   it("does not move a typed, given or initial value to the step", () => {

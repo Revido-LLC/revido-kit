@@ -18,7 +18,7 @@
     {
       "path": "components/record-list.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-list\nimport { RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordList refs={refs} results={results} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-list\n// Supply your own: refs, results\nimport { RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordList refs={refs} results={results} />\n  );\n}\n"
     }
   ],
   "meta": {

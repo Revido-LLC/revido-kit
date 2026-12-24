@@ -2,7 +2,7 @@
   "name": "kit-smoke-vite",
   "private": true,
   "type": "module",
-  "scripts": { "build": "tsc --noEmit && vite build && vite build --mode map && vite build --mode no-map", "preview": "vite preview" },
+  "scripts": { "build": "tsc --noEmit && vite build && vite build --mode map && vite build --mode no-map && vite build --mode pdf", "preview": "vite preview" },
   "dependencies": {
     "@revido/kit": "file:KIT_TARBALL",
     "lucide-react": "1.54.0",
@@ -17,6 +17,6 @@
     "@vitejs/plugin-react": "4.7.0",
     "tailwindcss": "4.2.2",
     "typescript": "5.9.3",
-    "vite": "6.4.1"
+    "vite": "6.4.6"
   }
 }

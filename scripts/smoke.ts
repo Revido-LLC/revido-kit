@@ -12,13 +12,15 @@
  * 4. Lint a deliberately bad Next.js fixture and assert the Kit instructions.
  * 5. Node checks: one React Aria copy, plain Node can import the ESM entries,
  *    Vite emitted the font files, only the app that imports /map ships its loader.
- * 6. Playwright (smoke/kit.spec.ts) against both running apps.
+ *    The Next.js app installs pdf.js and sets the loader; the Vite app has no pdf.js at all.
+ * 6. Playwright (smoke/*.spec.ts) against both running apps.
  */
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pdfPackageFields, pdfPackageMentions } from "./build-package";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SMOKE = join(KIT, "smoke");
@@ -38,7 +40,7 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(agent-actions|components|compose|email|theming)\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions|restyle|no-kit-restyle)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(agent-actions|components|compose|email|pdf|theming)\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions|restyle|no-kit-restyle)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
   for (const must of ["package/LICENSE", "package/THIRD_PARTY_NOTICES.md", "package/fonts/LICENSE.txt", "package/skills/revido-kit/SKILL.md", "package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/map/index.js", "package/dist/map/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/eslint/restyle.js", "package/eslint/restyle.d.ts", "package/eslint/no-kit-restyle.js", "package/eslint/no-kit-restyle.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
@@ -56,6 +58,10 @@ function checkTarball(tgz: string) {
   }
   if (JSON.stringify({ ...manifest.dependencies, ...manifest.peerDependencies }).includes("workspace:")) {
     problems.push("workspace: ranges leaked into the published manifest");
+  }
+  for (const field of pdfPackageFields(manifest)) problems.push(`packed manifest mentions pdfjs-dist in ${field}`);
+  for (const dir of ["dist", "eslint"]) {
+    for (const file of pdfPackageMentions(join(extract, "package", dir))) problems.push(`${dir}/${file} mentions pdfjs-dist outside comments and docs`);
   }
   if (problems.length) fail(problems);
 
@@ -88,6 +94,8 @@ function stageFixture(name: "next" | "vite", tgz: string) {
   cpSync(join(SMOKE, name), dir, { recursive: true });
   cpSync(join(SMOKE, "shared/demo.tsx"), join(dir, name === "next" ? "app/demo.tsx" : "src/demo.tsx"));
   cpSync(join(SMOKE, "shared/map-demo.tsx"), join(dir, name === "next" ? "app/map-demo.tsx" : "src/map-demo.tsx"));
+  const source = join(dir, name === "next" ? "app" : "src");
+  for (const file of ["pdf-demo.tsx", "pdf-file.ts", ...(name === "next" ? ["pdf-loader.ts"] : [])]) cpSync(join(SMOKE, "shared", file), join(source, file));
   const pkgPath = join(dir, "package.json");
   writeFileSync(pkgPath, readFileSync(pkgPath, "utf8").replace("KIT_TARBALL", tgz));
   // The hub entry includes editor examples, so install its optional peers only
@@ -236,6 +244,8 @@ function nodeChecks(nextDir: string, viteDir: string) {
     if (!readFileSync(require.resolve("@revido/kit/docs/button.md"), "utf8").includes("Button")) throw new Error("Missing Markdown");
   `;
   execFileSync("node", ["--input-type=module", "-e", hubScript], { cwd: viteDir, stdio: "inherit" });
+  if (existsSync(join(viteDir, "node_modules/pdfjs-dist"))) problems.push("installing the Kit also installed pdfjs-dist");
+  if (!existsSync(join(nextDir, "node_modules/pdfjs-dist"))) problems.push("the app that previews PDFs with pdf.js did not install it");
   const assets = readdirSync(join(viteDir, "dist/assets"));
   if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");
   const callsGoogle = (page: string) => {

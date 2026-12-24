@@ -145,6 +145,31 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm smoke
+  # Components in a real browser: layout, focus, motion and colour, which jsdom cannot show.
+  pr-kit-e2e:
+    needs: changes
+    if: github.event_name != 'push' && needs.changes.outputs.kit == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --ipc=host
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright test -c e2e/playwright.config.ts --forbid-only --shard=${{ matrix.shard }}/2
   site:
     needs: changes
     if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.site == 'true') }}
@@ -171,7 +196,7 @@ jobs:
       - run: pnpm --filter @revido-kit/site test:e2e
   kit-checks:
     if: always()
-    needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, site]
+    needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, pr-kit-e2e, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -186,6 +211,7 @@ jobs:
           STATIC_RESULT: ${{ needs.pr-kit-static.result }}
           TEST_RESULT: ${{ needs.pr-kit-test.result }}
           SMOKE_RESULT: ${{ needs.pr-kit-smoke.result }}
+          E2E_RESULT: ${{ needs.pr-kit-e2e.result }}
           SITE_RESULT: ${{ needs.site.result }}
         run: |
           passed() {
@@ -193,13 +219,13 @@ jobs:
           }
           if [ "$EVENT" = push ]; then
             [ "$SITE_RESULT" = success ] && [ "$TRUSTED_RESULT" = success ] || exit 1
-            [ "$STATIC_RESULT" = skipped ] && [ "$TEST_RESULT" = skipped ] && [ "$SMOKE_RESULT" = skipped ] || exit 1
+            [ "$STATIC_RESULT" = skipped ] && [ "$TEST_RESULT" = skipped ] && [ "$SMOKE_RESULT" = skipped ] && [ "$E2E_RESULT" = skipped ] || exit 1
             case "$CONTRACT_RESULT" in success|skipped) exit 0 ;; esac
             exit 1
           fi
           [ "$CHANGES_RESULT" = success ] || exit 1
           [ "$TRUSTED_RESULT" = skipped ] && [ "$CONTRACT_RESULT" = skipped ] || exit 1
-          passed "$STATIC_RESULT" "$NEED_KIT" && passed "$TEST_RESULT" "$NEED_KIT" && passed "$SMOKE_RESULT" "$NEED_KIT" && passed "$SITE_RESULT" "$NEED_SITE" || exit 1
+          passed "$STATIC_RESULT" "$NEED_KIT" && passed "$TEST_RESULT" "$NEED_KIT" && passed "$SMOKE_RESULT" "$NEED_KIT" && passed "$E2E_RESULT" "$NEED_KIT" && passed "$SITE_RESULT" "$NEED_SITE" || exit 1
 
       # CI economy: GitHub treats a SKIPPED required check as satisfied, so an
       # unrequested merge must FAIL here, never skip.

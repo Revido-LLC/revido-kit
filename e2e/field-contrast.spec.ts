@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./test";
 
 /** Painted pixels of real fields: a border class that resolves to nothing would pass every other test. */
 for (const theme of ["light", "dark"] as const) {

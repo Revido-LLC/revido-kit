@@ -17,7 +17,7 @@
     {
       "path": "components/hold-to-confirm-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/hold-to-confirm-button\nimport { HoldToConfirmButton, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [confirmed, setConfirmed] = useState(0);\n    <HoldToConfirmButton variant=\"danger\" onConfirm={() => setConfirmed((count) => count + 1)}>\n      <Trash2 /> Hold to delete\n    </HoldToConfirmButton>\n    <span role=\"status\">{confirmed} confirmed</span>\n    <Button variant=\"ghost\" size=\"sm\" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/hold-to-confirm-button\nimport { HoldToConfirmButton, Button } from \"@revido/kit\";\nimport { Trash2 } from \"lucide-react\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [confirmed, setConfirmed] = useState(0);\n\n  return (\n    <>\n      <HoldToConfirmButton variant=\"danger\" onConfirm={() => setConfirmed((count) => count + 1)}>\n        <Trash2 /> Hold to delete\n      </HoldToConfirmButton>\n      <span role=\"status\">{confirmed} confirmed</span>\n      <Button variant=\"ghost\" size=\"sm\" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>Reset</Button>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

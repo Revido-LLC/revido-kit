@@ -14,7 +14,7 @@
     {
       "path": "components/toaster.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toaster\nimport { Toaster } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    toast(\"Link copied\");\n    toast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\n    toast.error(\"Couldn't save\");\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toaster\nimport { Toaster, toast } from \"@revido/kit\";\n\nexport function example() {\n  toast(\"Link copied\");\n  toast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\n  toast.error(\"Couldn't save\");\n}\n"
     }
   ],
   "meta": {

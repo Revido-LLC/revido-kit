@@ -4624,7 +4624,7 @@
         },
         "highlight": {
           "type": "string",
-          "description": "Category label to emphasize. Defaults to none."
+          "description": "Category to emphasize with a band behind it. Defaults to none."
         },
         "interactiveLegend": {
           "type": "boolean",
@@ -12146,7 +12146,7 @@
         },
         "blob": {
           "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
         },
         "text": {
           "type": "string",
@@ -12158,7 +12158,7 @@
         },
         "maxPages": {
           "type": "number",
-          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
           "default": 40
         },
         "className": {
@@ -12175,7 +12175,7 @@
         "src",
         "name"
       ],
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text."
     },
     "FilePreviewDialog": {
       "type": "object",
@@ -13522,7 +13522,7 @@
         },
         "highlight": {
           "type": "string",
-          "description": "Category label to emphasize. Defaults to none."
+          "description": "Category to emphasize with a band behind it. Defaults to none."
         },
         "children": {
           "x-kit": "node"
@@ -21870,7 +21870,7 @@
         },
         "composer": {
           "x-kit": "node",
-          "description": "Composer node placed in record comment stream; provide it when users can add a comment."
+          "description": "The comment composer, below the stream."
         },
         "filter": {
           "type": "string",
@@ -21880,7 +21880,7 @@
             "status",
             "fields"
           ],
-          "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
+          "description": "The filter, when the app controls it."
         },
         "pinned": {
           "type": "object",
@@ -21893,11 +21893,11 @@
             }
           },
           "additionalProperties": false,
-          "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+          "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
         },
         "virtualizeAfter": {
           "type": "number",
-          "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+          "description": "The list is virtualized above this many items.",
           "default": 100
         },
         "timeUnavailableLabel": {

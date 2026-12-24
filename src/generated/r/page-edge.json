@@ -17,7 +17,7 @@
     {
       "path": "components/page-edge.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-edge\nimport { PageEdge, PageContent, Page, PageHeader, ViewToolbar, SearchField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageContent>\n      <Page bleed fill>\n        <PageHeader title=\"Delivery\" primaryAction={{ label: \"New task\" }} />\n        <ViewToolbar aria-label=\"Delivery filters\"><SearchField aria-label=\"Search tasks\" /></ViewToolbar>\n        <PageEdge><Board /></PageEdge>\n        <p>Any other row keeps the gutter</p>\n      </Page>\n    </PageContent>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-edge\n// Supply your own: Board\nimport { PageEdge, PageContent, Page, PageHeader, ViewToolbar, SearchField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageContent>\n      <Page bleed fill>\n        <PageHeader title=\"Delivery\" primaryAction={{ label: \"New task\" }} />\n        <ViewToolbar aria-label=\"Delivery filters\"><SearchField aria-label=\"Search tasks\" /></ViewToolbar>\n        <PageEdge><Board /></PageEdge>\n        <p>Any other row keeps the gutter</p>\n      </Page>\n    </PageContent>\n  );\n}\n"
     }
   ],
   "meta": {

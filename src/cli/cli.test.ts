@@ -121,6 +121,15 @@ describe("init", () => {
   });
 
   it.each([
+    ["a comment", '/* App */\n@import "tailwindcss";\nbody {}\n', '/* App */\n@import "tailwindcss";\n@import "@revido/kit/css";\nbody {}\n'],
+    ["a layer order", '@layer a, b;\n@import "tailwindcss" layer(a);\n', '@layer a, b;\n@import "tailwindcss" layer(a);\n@import "@revido/kit/css";\n'],
+    ["a font address with semicolons", '@import url("https://f.test/?w=4;5");\n@import "tailwindcss";\n', '@import url("https://f.test/?w=4;5");\n@import "tailwindcss";\n@import "@revido/kit/css";\n'],
+    ["Windows line endings", '@import "tailwindcss";\r\nbody {}\r\n', '@import "tailwindcss";\r\n@import "@revido/kit/css";\r\nbody {}\r\n'],
+  ])("adds the Kit after the imports below %s", (_name, before, after) => {
+    expect(ensureKitCssImport(before).content).toBe(after);
+  });
+
+  it.each([
     ["an empty stylesheet", "", '@import "tailwindcss";\n@import "@revido/kit/css";\n'],
     ["a stylesheet with rules only", "body { margin: 0; }\n", '@import "tailwindcss";\n@import "@revido/kit/css";\nbody { margin: 0; }\n'],
     ["a stylesheet that already imports the Kit", '@import "@revido/kit/css";\n', '@import "tailwindcss";\n@import "@revido/kit/css";\n'],
@@ -209,6 +218,25 @@ describe("init", () => {
       await init(dir);
       expect(read("app/globals.css")).toBe('@import "@revido/kit/css";\nbody { margin: 0; }\n');
       expect(read("styles/tailwind.css")).not.toContain("@revido/kit");
+    });
+
+    it("does not add a second Kit import next to one that builds with it", async () => {
+      const { dir, read } = setUp({ "app/main.css": `${both}@import "./globals.css";\n` });
+      expect((await init(dir)).out.join("\n")).toContain("Nothing to do.");
+      expect(read("app/globals.css")).not.toContain("@revido/kit");
+    });
+
+    it("lets the person choose between several", async () => {
+      const { dir } = setUp({ "styles/app.css": '@import "tailwindcss";\n', "styles/email.css": '@import "tailwindcss";\n' });
+      const before = snapshotTree(dir);
+      expect((await init(dir)).err.join("\n")).toContain("Several stylesheets load Tailwind: styles/app.css, styles/email.css.");
+      expect(snapshotTree(dir)).toEqual(before);
+    });
+
+    it("ignores one that only borrows Tailwind's theme", async () => {
+      const { dir, read } = setUp({ "app/card.css": '@import "tailwindcss/theme.css" theme(reference);\n', "app/note.css": '@import "tailwindcss" reference;\n', "app/a.module.css": '@import "tailwindcss";\n' });
+      await init(dir);
+      expect(read("app/globals.css")).toBe(`${both}body { margin: 0; }\n`);
     });
 
     it("ignores packages, built files and other apps", async () => {

@@ -15,7 +15,7 @@
     {
       "path": "components/conversation-empty.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-empty\n// Supply your own: handleSuggestion\nimport { ConversationEmpty } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-empty\n// Supply your own: handleSuggestion\nimport { ConversationEmpty } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />\n  );\n}\n"
     }
   ],
   "meta": {

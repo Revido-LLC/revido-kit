@@ -6674,6 +6674,9 @@ DatePicker, which opens this in a popover. Values are
 `@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
 `getLocalTimeZone` and friends (`parseDate("2026-10-10")`, `today(tz)`).
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Inline date picking where the calendar is the main input (scheduling, availability).
@@ -19168,6 +19171,9 @@ period use DateRangePicker; for an always-visible month use Calendar.
 For local timestamps use parseDateTime with granularity="minute" and the
 numeric display format; timestamp/timezone conversion stays in the app.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Dates in forms and filters (due date, invoice date).
@@ -19535,6 +19541,9 @@ Usage fragment · Supply the application values shown below.
 Start and end date segments in one field with a range-calendar popover.
 Use for periods (reporting ranges, leave, sprint dates).
 Phones show one month with quick ranges above; larger forms show two months.
+
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
 
 ## When to use
 
@@ -54153,6 +54162,9 @@ Optional quick-range presets and several months side by side; the footer
 shows the length in days. Same keyboard and locale behaviour as Calendar.
 In forms use DateRangePicker.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Use RangeCalendar in Calendar.
@@ -72478,6 +72490,9 @@ Segment names ("hour", "minute") follow the locale. For a language the browser
 does not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.
 For a date with a time use DatePicker with `granularity`; for a duration use
 NumberField with a unit.
+
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
 
 ## When to use
 

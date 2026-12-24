@@ -18,7 +18,7 @@
     {
       "path": "components/record-decision-bar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-decision-bar\n// Supply your own: requirements, submitForQa\nimport { RecordDecisionBar, RecordDrawer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />\n    </>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-decision-bar\n// Supply your own: requirements, submitForQa\nimport { RecordDecisionBar, RecordDrawer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} /* … */ />\n  );\n}\n"
     }
   ],
   "meta": {

@@ -21,6 +21,9 @@ DatePicker, which opens this in a popover. Values are
 `@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
 `getLocalTimeZone` and friends (`parseDate("2026-10-10")`, `today(tz)`).
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Inline date picking where the calendar is the main input (scheduling, availability).

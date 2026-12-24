@@ -14,7 +14,7 @@
     {
       "path": "components/resizable-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-group\n// Supply your own: savedLayout, saveCookie\nimport { ResizableGroup, ResizablePanel, ResizableHandle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-group\n// Supply your own: savedLayout, saveCookie\nimport { ResizableGroup, ResizablePanel, ResizableHandle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
     }
   ],
   "meta": {

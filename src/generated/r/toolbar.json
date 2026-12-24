@@ -17,7 +17,7 @@
     {
       "path": "components/toolbar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton … />\n        <SortMenu … />\n        <ToolbarSeparator />\n        <DisplayOptions … />\n      </Toolbar>\n    </>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton /* … */ />\n      <SortMenu /* … */ />\n      <ToolbarSeparator />\n      <DisplayOptions /* … */ />\n    </Toolbar>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -15,7 +15,7 @@
     {
       "path": "components/draft-status.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/draft-status\n// Supply your own: sync\nimport { DraftStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/draft-status\n// Supply your own: sync\nimport { DraftStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
     }
   ],
   "meta": {

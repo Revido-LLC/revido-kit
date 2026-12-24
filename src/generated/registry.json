@@ -3586,7 +3586,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
-      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nFor a language the browser has no names for (it then shows \"M12\" or English),\ntranslate the month and weekday lists in the Kit's messages.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nFor a language the browser has no names for (it then shows \"M12\" or English),\ntranslate the month and weekday lists in the Kit's messages.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Inline date picking where the calendar is the main input (scheduling, availability).",
         "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."
@@ -10908,7 +10908,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -11211,7 +11211,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Start and end date segments in one field with a range-calendar popover.",
-      "docs": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months.",
+      "docs": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Use DateRangePicker when composing DatePicker.",
         "Dates in forms and filters (due date, invoice date).",
@@ -28489,7 +28489,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).",
-      "docs": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.",
+      "docs": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Use RangeCalendar when composing Calendar.",
         "Inline date picking where the calendar is the main input (scheduling, availability).",
@@ -37611,7 +37611,7 @@
       "category": "forms",
       "status": "beta",
       "description": "A labelled time-of-day field with editable hour, minute and second segments.",
-      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nSegment names (\"hour\", \"minute\") follow the locale. For a language the browser\ndoes not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.",
+      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nSegment names (\"hour\", \"minute\") follow the locale. For a language the browser\ndoes not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "A clock time in a form: opening hours, an appointment, a reminder.",
         "Editing just the time part of a value the app owns."

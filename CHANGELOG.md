@@ -1,5 +1,21 @@
 # @revido/kit
 
+## 0.34.0
+
+### Minor Changes
+
+- 3c01ef3: New CurrencyField for amounts in a currency or a plain unit: it groups digits while typing, keeps the caret in place, reports a `number | null` on every edit and reads pasted amounts by the locale's rules. A minus or decimals it does not accept stay visible and block the form instead of becoming another number.
+- 8f2a3a1: Dark theme: borders of inputs, outline buttons, checkboxes and radios now have at least 3:1 contrast on every surface, and placeholders and other tertiary text at least 4.5:1. New tokens `input-hover` and `input-active` colour the border of a hovered and a pressed control. In the light theme only the hover border of radios, radio cards and progress pills changes, from grey to a brand tint.
+
+  An app that overrides `--primary` by hand should also set `--input-hover` and `--input-active`. Saved theme snapshots without them get a matching tint inside `KitThemeScope`.
+
+- 3c01ef3: Calendar, RangeCalendar, DatePicker, DateRangePicker and TimeField: month and weekday names, the date pattern, segment names, "Previous" and "Next" can be translated through the Kit's messages, for languages the browser does not know. Calendars have a `size`; at `lg`, days, arrows, the calendar button and time segments are at least 44px on touch screens. TimeField documents `shouldForceLeadingZeros` for two-digit hours.
+- b152184: Add maps in an optional entry, `@revido/kit/map`. `MapProvider` takes your Google Maps key and map ID, `MapView` shows the map with `MapMarker`, `MapRoute` and live traffic, `MapPinPicker` lets someone choose one exact point, also with areas shown for reference, and `MapSplit` puts a list next to a map, or one at a time behind a switch on small screens. No extra package is needed, and apps that do not import the entry ship none of it. Without a key, maps show a "not set up" state, and `useMapStatus` tells you when a map cannot be shown. The components are beta.
+- 923f5b9: Add areas to `@revido/kit/map`. `MapArea` draws a named, coloured shape on a `MapView`, such as a delivery zone, and can be a button. `MapAreaEditor` lets people draw and change an area with a finger, a mouse or the keyboard, with undo. `areaProblem` says whether an outline has too few corners or crosses itself, and `maxAreaCorners` is the limit of 100 corners. The components are beta and need no extra package.
+- 3c01ef3: NumberField: `3,80` is no longer read as 380. New `separators` prop for languages the browser has no number data for. A typed or given value is no longer moved to the nearest `step`; only the arrows and buttons use the step. At `size="lg"` the − / + buttons are 44px, one on each side, and their names can be translated through the Kit's messages. Decimals typed in a whole-number field are now rounded when the field is left; before, the separator was dropped. NumberField no longer takes `render`, which it passed on to React Aria before.
+- 3c01ef3: PhoneField and CountrySelect: new `countryNames` prop for languages the browser has no country names for. PhoneField shows the whole dialling code in every size. Text in `lg` fields is 16px on touch screens, so iPhones do not zoom in.
+- 484fb0d: Sheet: the overlay no longer stays invisible on touch screens with reduced motion, or when an input takes the focus as the sheet opens.
+
 ## 0.33.0
 
 ### Minor Changes
@@ -8,6 +24,7 @@
 
   - AuthLayout accepts `headingLevel`. Use 2–6 to show the layout inside another page: it then renders a `div` with that heading level, so the page keeps one main landmark and one h1.
   - The PropertyField example for a plain input shows how to name the input with `htmlFor` and `id`.
+
 - 71e7794: Fixes from a full review of the Kit, and an easier Kit for coding agents.
 
   **Fixed**

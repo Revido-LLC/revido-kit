@@ -63,6 +63,15 @@ export interface NumberDigits {
 
 const isDigit = (char: string) => /\p{Nd}/u.test(char);
 
+/** Any script's digits as 0–9. @internal */
+export const latinDigits = (digits: string) => digits.replace(/\p{Nd}/gu, (char) => {
+  if (char <= "9") return char;
+  // Unicode keeps every set of ten digits in one block, in order.
+  let zero = char.codePointAt(0)!;
+  while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1)) && char.codePointAt(0)! - zero < 9) zero -= 1;
+  return String(char.codePointAt(0)! - zero);
+});
+
 /** True for every character that may separate digits, whatever the locale. @internal */
 export function isSeparator(char: string, separators: ResolvedSeparators): boolean {
   return POINTS.includes(char) || GROUP_ONLY.test(char) || char === separators.decimal || char === separators.group;
@@ -146,6 +155,8 @@ export function decimalIndex(source: string, separators: ResolvedSeparators, ins
   const points = found.filter((char) => !GROUP_ONLY.test(char));
   const last = points.at(-1);
   if (last === undefined || points.filter((char) => char === last).length !== 1) return -1;
+  // A group separator the field wrote itself never starts decimals, whatever was typed before it.
+  if (last === separators.group && last !== separators.decimal && !inserted.includes(last)) return -1;
   const [before = "", after = ""] = text.split(last);
   const isGroup = after.length === 3 && before.length <= 3 && !/^0*$/.test(before);
   // Next to other separators the last one starts the decimals; alone it does unless it can only be a group.
@@ -170,6 +181,8 @@ export function readDigits(source: string, separators: ResolvedSeparators, inser
   const whole = at === -1 ? text : text.slice(0, at);
   const fraction = at === -1 ? undefined : text.slice(at + 1);
   if (fraction !== undefined && Array.from(fraction).some((char) => !isDigit(char))) return null;
+  // The field's own decimal separator never groups: `5.50` with a comma typed after it is not 550.
+  if (whole.includes(separators.decimal) && !typed(separators.decimal)) return null;
   // A second kind of grouping character is not a number: "1.234 567,8,9".
   const groupers = new Set(Array.from(whole).filter((char) => !isDigit(char)).map((char) => GROUP_ONLY.test(char) ? " " : char));
   if (groupers.size > 1) return null;

@@ -1,5 +1,5 @@
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { decimalIndex, findNumber, isSeparator, joinsNumbers, plainSigns, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
 
 /** Why the text is not a number the field accepts. */
 export type CurrencyFieldRefusal = "minus" | "decimals" | "text";
@@ -34,15 +34,6 @@ const MINUS = /[-−–]/u;
 
 /** Invisible marks that amounts carry in right-to-left languages. */
 const HIDDEN = /\p{Cf}/gu;
-
-/** Any script's digits as 0–9. */
-const latin = (digits: string) => digits.replace(/\p{Nd}/gu, (char) => {
-  if (char <= "9") return char;
-  // Unicode keeps every set of ten digits in one block, in order.
-  let zero = char.codePointAt(0)!;
-  while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1)) && char.codePointAt(0)! - zero < 9) zero -= 1;
-  return String(char.codePointAt(0)! - zero);
-});
 
 function write(negative: boolean, integer: string, fraction: string | undefined, { separators: { decimal, group }, groupSizes: [last, others] = [3, 3] }: CurrencyTextOptions): string {
   // "000", left after deleting the 1 of 1,000, waits for its new first digit.
@@ -89,8 +80,8 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   const core = raw.slice(range.start, range.end);
   const digits = readDigits(core, separators, typed);
   if (!digits) return refuse("text");
-  const integer = latin(digits.integer);
-  let fraction = digits.fraction === undefined ? undefined : latin(digits.fraction);
+  const integer = latinDigits(digits.integer);
+  let fraction = digits.fraction === undefined ? undefined : latinDigits(digits.fraction);
   const excess = fraction?.slice(decimals) ?? "";
   if (/[1-9]/.test(excess)) return refuse("decimals");
   if (integer.replace(/^0+/, "").length + (fraction?.length ?? 0) > MAX_DIGITS) return refuse("text");

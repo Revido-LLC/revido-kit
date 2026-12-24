@@ -1,7 +1,7 @@
 import { NumberParser } from "@internationalized/number";
 import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
-import { decimalIndex, endsWord, findNumber, formatWithSeparators, insertedByEdit, insertedText, isSeparator, joinsNumbers, plainSigns, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
+import { decimalIndex, endsWord, findNumber, formatWithSeparators, insertedByEdit, insertedText, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
 function tidy(value: number): number {
@@ -129,11 +129,11 @@ function clampRange(value: number, min: number, max: number): number {
 }
 
 /** Together these numbers use every plural form a language has. */
-const PLURALS = [0, 1, 2, 3, 4, 7, 11, 20, 21, 100, 0.1, 1.1];
+const PLURALS = [0, 1, 2, 3, 4, 7, 11, 20, 21, 100, 0.1, 1.1, 1.21, 1.23];
 
-/** The words a format puts next to a number, longest first, each also with and without the point of an abbreviation. */
+/** The words a format puts next to a number, longest first, each also without its invisible marks and with and without the point of an abbreviation. */
 function unitsOf(format: Intl.NumberFormat): string[] {
-  const units = PLURALS.flatMap((number) => format.formatToParts(number)).filter(({ type }) => type === "currency" || type === "unit").map(({ value }) => plainSigns(value.replace(/\p{Cf}/gu, "")));
+  const units = PLURALS.flatMap((number) => format.formatToParts(number)).filter(({ type }) => type === "currency" || type === "unit").flatMap(({ value }) => [plainSigns(value), plainSigns(value.replace(/\p{Cf}/gu, ""))]);
   return [...new Set(units.flatMap((unit) => [unit, withoutPoint(unit), endsWord.test(unit) ? `${unit}.` : unit]))].filter((unit) => unit !== "").sort((a, b) => b.length - a.length);
 }
 
@@ -175,7 +175,16 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
     const before = withoutUnit(text.slice(0, range.start));
     const after = withoutUnit(text.slice(range.end));
     if (isStray(before) || isStray(after)) return NaN;
-    return parser.parse(`${before}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${after}`);
+    // A negative amount in accounting style has both brackets; with one of them it would read as positive.
+    if (before.includes("(") !== after.includes(")")) return NaN;
+    const read = parser.parse(`${before}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${after}`);
+    // The parser decides on the sign, the unit and percent, never on the digits: in Sindhi it reads 0.5 as 5.
+    const size = Number(`${latinDigits(digits.integer) || "0"}.${latinDigits(digits.fraction ?? "") || "0"}`);
+    if (Number.isNaN(read)) return NaN;
+    const sign = read < 0 || Object.is(read, -0) ? -1 : 1;
+    if (style !== "percent") return sign * size;
+    // The parser rounds a percentage to the digits the format shows; a larger difference is a misread.
+    return Math.abs(Math.abs(read) * 100 - size) <= 0.5 * 10 ** -maximumFractionDigits! + size * 1e-9 ? read : sign * tidy(size / 100);
   };
   const write = (value: number) => Number.isNaN(value) ? "" : isCustom ? formatWithSeparators(format, value, separators) : format.format(value);
   return {
@@ -194,12 +203,15 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
     isPercent: style === "percent",
     format: write,
     parse,
-    round: (value: number) => parse(write(value), ""),
+    round: (value: number) => {
+      const rounded = parse(write(value), "");
+      return Number.isNaN(rounded) ? value : rounded;
+    },
     isPartial: (text: string, minValue?: number, maxValue?: number) => {
       const range = find(text);
       if (range && /\p{Nd}/u.test(withoutUnit(text.slice(range.end)))) return false;
       // Separators in the number are judged when it is read, so that none is dropped on the way.
-      const bare = range ? withoutUnit(text.slice(0, range.start)) + Array.from(text.slice(range.start, range.end)).filter((char) => !isSeparator(char, separators)).join("") + withoutUnit(text.slice(range.end)) : text;
+      const bare = range ? withoutUnit(text.slice(0, range.start)) + Array.from(text.slice(range.start, range.end)).filter((char) => !isSeparator(char, separators)).join("") + withoutUnit(text.slice(range.end)) : text.replace(separators.decimal, "");
       return parser.isValidPartialNumber(bare, minValue, maxValue);
     },
   };

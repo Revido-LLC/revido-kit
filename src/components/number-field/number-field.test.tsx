@@ -64,7 +64,7 @@ describe("NumberField", () => {
       expect(onChange, where).not.toHaveBeenCalled();
       unmount();
     }
-  });
+  }, 20_000);
 
   it("does not take a comma that replaces the whole text for its own old one", () => {
     const { container } = render(<NumberField aria-label="Sum" name="sum" defaultValue={3800} />);

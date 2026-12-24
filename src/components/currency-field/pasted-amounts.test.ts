@@ -41,6 +41,16 @@ describe("pasted amounts", () => {
     expect(readers(locale, currency).read(text)).toEqual([500, 500]);
   });
 
+  it("refuses an accounting amount with one bracket", () => {
+    const text = createNumberText("en-US", { style: "currency", currency: "USD", currencySign: "accounting" }, {});
+    expect([text.parse("($1,234.00)", ""), text.parse("($1,234.00", ""), text.parse("$1,234.00)", "")]).toEqual([-1234, NaN, NaN]);
+  });
+
+  it("lets a decimal separator of the app be typed first", () => {
+    const text = createNumberText("en-US", {}, { decimal: "·" });
+    expect(["·", "-·", "··"].map((typed) => text.isPartial(typed))).toEqual([true, true, false]);
+  });
+
   it("tells the decimal $ of Cape Verde from the currency", () => {
     expect(readers("pt-CV", "USD").read("500$00 $")[1]).toBe(500);
     expect(readers("pt-CV", "USD").read("500$00 US$")).toEqual([500, 500]);
@@ -50,11 +60,11 @@ describe("pasted amounts", () => {
     expect(readers(locale, currency).read(text)).toEqual([null, null]);
   });
 
-  it.each([...LOCALES, "fa-IR", "he-IL", "ja-JP", "fr-CH"])("reads back what the number field writes: %s", (locale) => {
+  it.each([...LOCALES, "fa-IR", "he-IL", "ja-JP", "fr-CH", "sd-PK"])("reads back what the number field writes: %s", (locale) => {
     const wrong: string[] = [];
     for (const currency of ["USD", "EUR", "JPY", "KWD", "NOK", "PEN", "CVE", "INR", "IRR"]) for (const currencyDisplay of DISPLAYS) for (const currencySign of ["standard", "accounting"] as const) {
       const text = createNumberText(locale, { style: "currency", currency, currencyDisplay, currencySign }, {});
-      for (const value of [-1234, -3, 0, 7, 1234567]) if (text.parse(text.format(value), "") !== value) wrong.push(`${currency} ${currencyDisplay} ${currencySign} ${text.format(value)}: ${text.parse(text.format(value), "")}`);
+      for (const value of [-1234, -3, 0, 7, 0.5, 1234567].filter((value) => Number.isInteger(value) || currency !== "JPY" && currency !== "IRR")) if (text.parse(text.format(value), "") !== value) wrong.push(`${currency} ${currencyDisplay} ${currencySign} ${text.format(value)}: ${text.parse(text.format(value), "")}`);
     }
     expect(wrong).toEqual([]);
   });

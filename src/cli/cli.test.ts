@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { pathToFileURL } from "node:url";
 import { registryCandidates } from "./commands/add-recipe";
 import { isEntry, runCli } from "./index";
-import { countKitCssImports, ensureKitCssImport } from "./commands/init";
+import { countKitCssImports, ensureKitCssImport, ensureTailwindImport } from "./commands/init";
 import { rewriteSpecifier } from "./commands/upgrade";
 import type { CliIO } from "./io";
 
@@ -118,6 +118,96 @@ describe("init", () => {
       '@import "tailwindcss";',
       '@import "@revido/kit/css";',
     ]);
+  });
+
+  it.each([
+    ["an empty stylesheet", "", '@import "tailwindcss";\n@import "@revido/kit/css";\n'],
+    ["a stylesheet with rules only", "body { margin: 0; }\n", '@import "tailwindcss";\n@import "@revido/kit/css";\nbody { margin: 0; }\n'],
+    ["a stylesheet that already imports the Kit", '@import "@revido/kit/css";\n', '@import "tailwindcss";\n@import "@revido/kit/css";\n'],
+    ["other imports", '@import "./reset.css";\nbody { margin: 0; }\n', '@import "./reset.css";\n@import "tailwindcss";\n@import "@revido/kit/css";\nbody { margin: 0; }\n'],
+    [
+      "a commented-out import",
+      '/* @import "tailwindcss"; @import "@revido/kit/css"; */\n',
+      '@import "tailwindcss";\n@import "@revido/kit/css";\n/* @import "tailwindcss"; @import "@revido/kit/css"; */\n',
+    ],
+  ])("adds Tailwind before the Kit when it is missing from %s", async (_name, before, after) => {
+    const dir = nextProject();
+    const cssPath = join(dir, "app", "globals.css");
+    writeFileSync(cssPath, before);
+
+    const first = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], first.overrides)).toBe(0);
+    expect(readFileSync(cssPath, "utf8")).toBe(after);
+    expect(first.out.join("\n")).toContain('+ @import "tailwindcss";');
+
+    const second = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], second.overrides)).toBe(0);
+    expect(readFileSync(cssPath, "utf8")).toBe(after);
+    expect(second.out.join("\n")).toContain("Nothing to do.");
+  });
+
+  it.each([
+    "@import 'tailwindcss';",
+    '@import "tailwindcss" prefix(tw);',
+    '@import url("tailwindcss") source(none);',
+    '@import "tailwindcss/index.css";',
+    '@layer theme, base;\n@import "tailwindcss/theme.css" layer(theme);\n@import "tailwindcss/utilities.css" layer(utilities);',
+  ])("recognises %s as Tailwind", (tailwind) => {
+    const css = `${tailwind}\n@import "@revido/kit/css";\n`;
+    expect(ensureTailwindImport(css)).toEqual({ content: css, changed: false });
+  });
+
+  it("does not mistake a plugin or theme package for Tailwind", () => {
+    expect(ensureTailwindImport('@import "tailwindcss-animate";\n@import "@revido/kit/css";\n').changed).toBe(true);
+  });
+
+  it("does not add Tailwind again when a stylesheet it imports already has it", async () => {
+    const dir = nextProject();
+    const cssPath = join(dir, "app", "globals.css");
+    mkdirSync(join(dir, "app", "styles"));
+    writeFileSync(cssPath, '@import "./styles/base.css";\n');
+    writeFileSync(join(dir, "app", "styles", "base.css"), '@import "../globals.css";\n@import "./tailwind.css";\n');
+    writeFileSync(join(dir, "app", "styles", "tailwind.css"), '@import "tailwindcss";\n');
+    expect(await runCli(["init", "--yes", "--cwd", dir], capture().overrides)).toBe(0);
+    expect(readFileSync(cssPath, "utf8")).toBe('@import "./styles/base.css";\n@import "@revido/kit/css";\n');
+  });
+
+  it("explains Tailwind 3 directives instead of loading Tailwind twice", async () => {
+    const dir = nextProject();
+    const cssPath = join(dir, "app", "globals.css");
+    writeFileSync(cssPath, "@tailwind base;\n@tailwind utilities;\n");
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(readFileSync(cssPath, "utf8")).not.toContain('@import "tailwindcss"');
+    expect(captured.err.join("\n")).toMatch(/@tailwind.*replace.*@import "tailwindcss";/i);
+  });
+
+  it.each([
+    ["next", "@tailwindcss/postcss"],
+    ["vite", "@tailwindcss/vite"],
+  ])("warns when Tailwind is not installed in a %s app", async (framework, plugin) => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { [framework]: "1.0.0" } }));
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(captured.err.join("\n")).toContain("Tailwind CSS is not in package.json");
+    expect(captured.err.join("\n")).toContain(plugin);
+    // Still said when there is nothing left to write.
+    const again = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], again.overrides)).toBe(0);
+    expect(again.out.join("\n")).toContain("Nothing to do.");
+    expect(again.err.join("\n")).toContain("Tailwind CSS is not in package.json");
+  });
+
+  it("does not warn when the app or its workspace root has Tailwind", async () => {
+    const root = tempDir();
+    const app = join(root, "apps", "web");
+    mkdirSync(app, { recursive: true });
+    writeFileSync(join(root, "package.json"), JSON.stringify({ devDependencies: { tailwindcss: "^4.1.0" } }));
+    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { next: "16.0.0" } }));
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", app], captured.overrides)).toBe(0);
+    expect(captured.err).toEqual([]);
   });
 
   it("asks before writing unless --yes is passed", async () => {

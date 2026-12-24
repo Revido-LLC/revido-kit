@@ -21,8 +21,11 @@ For a working Next.js project, use the [public starter template](https://github.
 It includes a projects table, an edit drawer, and a repo-local guide for coding agents.
 The [quickstart](https://kit.revido.co/docs) covers CSS, fonts, and providers for existing apps.
 
-Peers are React 19, `lucide-react`, `motion` and Tailwind CSS v4. Next.js is optional
-and needed only for `/next`; TipTap is optional and needed only for `/editor`.
+Peers are React 19, `lucide-react`, `motion` 14 or 15 and Tailwind CSS v4. Next.js is optional
+and needed only for `/next`. TipTap is optional: `/editor` needs it, and so do `/examples`
+and the `/examples/*` paths that show the editor or a component built on it (Editor,
+Conversation, Message, ModelPicker, PageHeader, PropertyEditor, the RecordDrawer family
+and their parts).
 `/map` shows Google Maps and needs no extra package, only a key; see [Maps](#maps).
 The Kit pins React Aria; do not install a second copy.
 
@@ -105,6 +108,26 @@ Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
 Card, `cn`…) from the root; interactive ones are client components already.
 
+### Next.js Cache Components
+
+New Next.js apps have `cacheComponents: true`. `next build` then stops with "unstable value
+`Date.now()`" or "`new Date()`" on a page that shows a Calendar, RangeCalendar, DatePicker,
+DateRangePicker or TimeField: React Aria reads the current date while it renders, also when
+you pass a value. Wrap the component in `<Suspense>`, with a fallback of the same size so
+nothing moves when it appears:
+
+```tsx
+import { Suspense } from "react";
+import { DatePicker, Skeleton } from "@revido/kit";
+
+<Suspense fallback={<Skeleton className="h-14" />}>
+  <DatePicker label="Due date" />
+</Suspense>
+```
+
+`h-14` fits a labelled field, `h-82 w-64` a one-month Calendar. `Message`, `MessageGroup` and
+`Timeline` compare their dates with the current time: wrap them the same way, or pass `now`.
+
 ## Page frame
 
 Build every screen from the `Page` family so titles, actions, toolbars and spacing sit in the same place:
@@ -132,7 +155,7 @@ with real names when the route has ids). Without a `PageProvider`, `PageHeader` 
 
 ## Lint
 
-Install the optional ESLint peers in your app:
+Install the optional ESLint peers in your app. The preset works on ESLint 9 and 10:
 
 ```bash
 pnpm add -D eslint eslint-plugin-better-tailwindcss

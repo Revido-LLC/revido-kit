@@ -27,7 +27,7 @@ function Page() {
       <h1 className="text-sm font-semibold">Delivery zones</h1>
       <h2 className="text-xs font-medium">Draw</h2>
       <div data-test="editor" className="flex h-(--size-step-128)">
-        <MapAreaEditor label="Zone South" value={points} onChange={change} start={CENTER} tone={2} others={[{ id: "north", label: "North", points: NORTH, tone: 4 }]} isDisabled={params.has("disabled")} />
+        <MapAreaEditor label="Zone South" value={points} onChange={change} defaultCenter={CENTER} tone={2} others={[{ id: "north", label: "North", points: NORTH, tone: 4 }]} isDisabled={params.has("disabled")} />
       </div>
       <h2 className="text-xs font-medium">Choose</h2>
       <div data-test="view" className="flex h-(--size-step-96)">

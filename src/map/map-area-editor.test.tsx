@@ -68,7 +68,7 @@ const isShown = (name: string) => !button(name).classList.contains("invisible");
 
 describe("drawing", () => {
   it("adds corners at the end, closes the shape after 3 and then adds to the nearest side", async () => {
-    const { map, onChange, last } = await open({ start: START });
+    const { map, onChange, last } = await open({ defaultCenter: START });
     expect(hint()).toBe(FIRST);
     act(() => map.press({ lat: 52.123456789, lng: 5 }));
     expect(last()).toEqual([{ lat: 52.123457, lng: 5 }]);
@@ -103,7 +103,7 @@ describe("drawing", () => {
   });
 
   it("starts with a square without a pointer", async () => {
-    const { map, last } = await open({ start: START });
+    const { map, last } = await open({ defaultCenter: START });
     expect(isShown("Start with a square")).toBe(true);
     await act(async () => { fireEvent.click(button("Start with a square")); });
     expect(last()).toHaveLength(4);
@@ -532,8 +532,8 @@ describe("value and camera", () => {
     expect(button("Undo")).not.toHaveAttribute("aria-disabled");
   });
 
-  it("starts at start, or else at the other areas, which cannot be changed", async () => {
-    const { map, unmount } = await open({ start: START, others: [{ id: "far", label: "Far", points: FAR, tone: 2 }] });
+  it("starts at defaultCenter, or else at the other areas, which cannot be changed", async () => {
+    const { map, unmount } = await open({ defaultCenter: START, others: [{ id: "far", label: "Far", points: FAR, tone: 2 }] });
     expect(map.center).toEqual(START);
     unmount();
     render(<Harness others={[{ id: "far", label: "Far", points: FAR }]} />);

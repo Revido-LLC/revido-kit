@@ -98,6 +98,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   /** Dark-mode brand fill stays ≥ 3:1 on the dark page even for deep brand hues. */
   const darkPrimaryLightness = Math.max(brandLightness, 0.52);
   const darkPrimary = oklch(darkPrimaryLightness, brandColor.c, brandColor.h);
+  /** The light-mode brand, see-through. */
+  const brandAlpha = (alpha: number) => oklch(brandLightness, brandColor.c, brandColor.h, alpha);
   /** Hover moves the fill away from its text colour, so the label gains contrast for any brand. */
   const primaryHover = (l: number) => oklch(onBrandIsDark ? Math.min(l + 0.06, 0.97) : Math.max(l - 0.06, 0.2), brandColor.c, brandColor.h);
   /** Light-mode focus ring: the brand, darkened when it is too pale to reach 3:1 on every surface. */
@@ -151,21 +153,23 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("foreground", "color.foreground.default", n(950), n(100), "Primary text and icons."),
     color("foreground-secondary", "color.foreground.secondary", n(700), n(300),
       "Secondary text: labels, metadata that still matters. AA on every surface."),
-    color("foreground-tertiary", "color.foreground.tertiary", n(600), n(450),
+    color("foreground-tertiary", "color.foreground.tertiary", n(600), n(400),
       "Tertiary text: timestamps, IDs, helper text. AA on every surface."),
     color("foreground-quaternary", "color.foreground.quaternary", n(500), n(600),
       "Disabled text and decorative icons only. Fails AA on purpose: never use it for text someone must read."),
     color("foreground-on-accent", "color.foreground.on-accent", onBrand, onBrand, "Text on primary / destructive fills."),
-    color("muted-foreground", "color.muted.foreground", n(600), n(450),
+    color("muted-foreground", "color.muted.foreground", n(600), n(400),
       "shadcn alias of foreground-tertiary — the most-used secondary text colour."),
 
     // ── Lines ──────────────────────────────────────────────────────────────
     color("border", "color.border.default", ink(9), white(8), "Default hairline: dividers, card and input borders."),
     color("border-subtle", "color.border.subtle", ink(6), white(5.5), "Quiet separators inside a surface."),
-    color("border-strong", "color.border.strong", ink(26), white(24), "Emphasised borders: hovered inputs, split views."),
+    color("border-strong", "color.border.strong", ink(26), white(24), "Emphasised separators: hovered cards, split views."),
     color("border-graphic", "color.border.graphic", n(500), n(600),
       "Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border."),
-    color("input", "color.input.default", ink(15), white(12), "Form control border."),
+    color("input", "color.input.default", ink(15), white(42), "Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11)."),
+    color("input-hover", "color.input.hover", brandAlpha(0.45), a(400, 0.8), "Border of a hovered form control. Dark: 3:1 or better on every surface."),
+    color("input-active", "color.input.active", brandAlpha(0.75), a(400), "Border of a pressed form control. Dark: 3:1 or better on every surface."),
     color("ring", "color.ring.default", lightRing, a(400),
       "Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast."),
 

@@ -3,6 +3,7 @@ export {
   RangeCalendar,
   defaultRangePresets,
   type CalendarProps,
+  type CalendarSize,
   type RangeCalendarProps,
   type RangePreset,
 } from "./calendar";

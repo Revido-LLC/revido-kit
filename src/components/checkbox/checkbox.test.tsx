@@ -121,7 +121,7 @@ describe("checkboxBoxClassName", () => {
 
   it("adds pressed feedback only while enabled", () => {
     const pressed = checkboxBoxClassName({ ...base, isPressed: true });
-    expect(pressed).toContain("border-primary");
+    expect(pressed).toContain("border-input-active");
     expect(pressed).toContain("bg-background-active");
     expect(checkboxBoxClassName({ ...base, isPressed: true, isDisabled: true })).not.toContain("bg-background-active");
     expect(checkboxBoxClassName({ ...base, isSelected: true, isPressed: true })).toContain("brightness-90");
@@ -131,7 +131,7 @@ describe("checkboxBoxClassName", () => {
     for (const state of [{ isHovered: true }, { isPressed: true }, { isHovered: true, isPressed: true }]) {
       const classes = checkboxBoxClassName({ ...base, isInvalid: true, ...state });
       expect(classes).toContain("border-destructive");
-      expect(classes).not.toContain("border-primary/70");
+      expect(classes).not.toContain("border-input-active");
       expect(classes).not.toContain("border-foreground-tertiary");
     }
     expect(checkboxBoxClassName({ ...base, isInvalid: true, isHovered: true })).toContain("bg-background-hover");

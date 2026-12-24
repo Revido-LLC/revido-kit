@@ -4,7 +4,7 @@ import { buildManifest, candidateFromExample, candidatesFromExample, renderCatal
 import { extendManifest, getComponent } from "../../src/manifest/index";
 import type { KitManifest } from "../../src/manifest/types";
 
-/** Byte budget for the published manifest.json. Raised from 1,000,000 to 1,050,000 for PhoneField + OneTimeCodeField (approved by Caio), and to 1,060,000 for SidebarAccount + SidebarAction (approved by Lucas), and to 1,070,000 for CountryFlag + CountrySelect, to 1,100,000 on staging, to 1,120,000 for CollapsibleCard + ComboChart + SetupChecklist, to 1,130,000 for FilePreviewDialog, to 1,170,000 for Accordion + ButtonGroup + ImageViewer + TimeField, and to 1,200,000 for the /map entry (eight parts). */
+/** Byte budget for the published manifest.json. Raised from 1,000,000 to 1,050,000 for PhoneField + OneTimeCodeField (approved by Caio), and to 1,060,000 for SidebarAccount + SidebarAction (approved by Lucas), and to 1,070,000 for CountryFlag + CountrySelect, to 1,100,000 on staging, to 1,120,000 for CollapsibleCard + ComboChart + SetupChecklist, to 1,130,000 for FilePreviewDialog, to 1,170,000 for Accordion + ButtonGroup + ImageViewer + TimeField, and to 1,200,000 for the /map entry (eight parts) and CurrencyField. */
 const MANIFEST_BYTE_BUDGET = 1_200_000;
 
 let rendered: ReturnType<typeof renderAllDocs> | undefined;

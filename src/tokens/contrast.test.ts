@@ -102,3 +102,29 @@ describe("themeVariables", () => {
     }
   });
 });
+
+describe.each(themes.map((theme) => [String(theme.colors.brand), theme] as const))("%s theme controls", (label, theme) => {
+  const FRAMES = ["background", "background-canvas", "background-raised", "background-dialog", "popover", "background-sunken", "muted", "secondary"] as const;
+  it.each(["light", "dark"] as const)("keeps placeholders readable on every surface and on a hovered quiet field in %s", (mode) => {
+    const { solid } = resolver(theme, mode);
+    for (const surface of FRAMES) {
+      expect(contrastRatio(solid("foreground-tertiary"), solid(surface)), `${label} ${surface}`).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const surface of ["background", "background-canvas", "background-raised", "background-dialog", "popover"]) {
+      for (const fill of ["background-control", "background-input-subtle", "background-hover"]) {
+        expect(contrastRatio(solid("foreground-tertiary"), solid(fill, surface)), `${label} ${fill} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("draws control borders at 3:1 or more in dark, at rest, hovered and pressed", () => {
+    const { solid } = resolver(theme, "dark");
+    for (const surface of FRAMES) {
+      for (const border of ["input", "input-hover", "input-active"]) {
+        // The line is painted over the control's own fill and has to stand out from what is around it, and from the fill.
+        expect(contrastRatio(solid(border, "background-control"), solid(surface)), `${label} ${border} around ${surface}`).toBeGreaterThanOrEqual(3);
+        expect(contrastRatio(solid(border, surface), solid(surface)), `${label} ${border} on ${surface}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+});

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "currency-field",
+  "type": "registry:ui",
+  "title": "CurrencyField",
+  "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "number-field",
+    "amount",
+    "phone-field"
+  ],
+  "files": [
+    {
+      "path": "components/currency-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/currency-field\nimport { CurrencyField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const [price, setPrice] = useState<number | null>(12500);\n    <CurrencyField label=\"Monthly price\" currency=\"EUR\" value={price} onChange={setPrice} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/currency-field",
+    "import": "import { CurrencyField } from \"@revido/kit\";"
+  }
+}

@@ -25,6 +25,9 @@ export const controlIconSize = {
   compact: "[&_svg:not([class*='size-'])]:size-(--size-step-3-5)",
 } as const;
 
+/** iPhones zoom in on a focused field whose text is smaller than 16px; `lg` is the touch size. */
+const touchText = "pointer-coarse:text-base";
+
 const common = [
   "min-w-0 border text-foreground",
   "transition-[border-color,box-shadow,background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
@@ -32,14 +35,14 @@ const common = [
   // Hover: primary-tinted border + subtle lift shadow. Native :hover is included explicitly because
   // tailwindcss-react-aria-components gates hover: on [data-hovered] for [data-rac] elements.
   // Gated with :not(:focus) so hovering a focused input never overrides the focus state.
-  "hover:border-primary/45 hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-primary/45",
+  "hover:border-input-hover hover:shadow-control-hover",
+  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-hover",
   "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
   // Press / active: stronger primary border + tactile inset primary-tinted shadow.
-  "active:border-primary/75 active:shadow-control-active pressed:border-primary/75 pressed:shadow-control-active",
-  "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-primary/75",
+  "active:border-input-active active:shadow-control-active pressed:border-input-active pressed:shadow-control-active",
+  "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-active",
   "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-active",
-  "[&:has(:active)]:border-primary/75 [&:has(:active)]:shadow-control-active",
+  "[&:has(:active)]:border-input-active [&:has(:active)]:shadow-control-active",
   // Focus / focus-visible: vivid ring border + halo shadow (always wins on click or keyboard focus).
   "focus:border-ring focus:shadow-control-focus focus:ring-3 focus:ring-ring/28",
   "focus-visible:border-ring focus-visible:shadow-control-focus focus-visible:ring-3 focus-visible:ring-ring/28",
@@ -79,7 +82,7 @@ export const controlVariants = cva(common, {
     size: {
       sm: `${controlHeight.sm} px-2 text-xs ${controlIconSize.sm}`,
       md: `${controlHeight.md} px-2.5 text-body ${controlIconSize.md}`,
-      lg: `${controlHeight.lg} px-3 text-sm ${controlIconSize.lg}`,
+      lg: `${controlHeight.lg} px-3 text-sm ${touchText} ${controlIconSize.lg}`,
       compact: `${controlHeight.sm} px-2 text-xs ${controlIconSize.sm}`,
     },
     variant: surfaces,
@@ -97,7 +100,7 @@ export const controlInputVariants = cva([
     size: {
       sm: `${controlHeight.sm} px-2 text-xs`,
       md: `${controlHeight.md} px-2.5 text-body`,
-      lg: `${controlHeight.lg} px-3 text-sm`,
+      lg: `${controlHeight.lg} px-3 text-sm ${touchText}`,
       compact: `${controlHeight.sm} px-2 text-xs`,
     },
     variant: surfaces,
@@ -116,7 +119,7 @@ export const controlMultilineVariants = cva([
     size: {
       sm: "px-2 text-xs",
       md: "px-2.5 text-body",
-      lg: "px-3 text-sm",
+      lg: `px-3 text-sm ${touchText}`,
       compact: "px-2 text-xs",
     },
     variant: surfaces,
@@ -133,3 +136,11 @@ export const controlAffordanceVariants = cva(
     compact: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
   }, shape: controlShapes }, defaultVariants: { size: "md", shape: "control" } },
 );
+
+/**
+ * A button inside a field frame with a real 44px box (`size="lg"`). The box is taller than the 40px frame and centred
+ * on it, so the field keeps its height; the visible fill is clipped to the padding edge inside the frame.
+ */
+export const controlLargeAffordance = "size-(--size-step-11) bg-clip-content p-1.5 [&_svg]:size-(--size-step-5)";
+/** The same 44px box, on touch screens only. */
+export const controlTouchAffordance = "pointer-coarse:size-(--size-step-11) pointer-coarse:bg-clip-content pointer-coarse:p-1.5 pointer-coarse:[&_svg]:size-(--size-step-5)";

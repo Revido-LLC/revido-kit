@@ -17,7 +17,7 @@ function Demo({ initial = [], hasSave = false, ...props }: Partial<MapAreaEditor
   return (
     <MapProvider apiKey={undefined} mapId="your-map-id">
       <div className="flex h-(--size-step-128) w-full min-w-0 flex-col gap-3">
-        <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} start={ZONES_CENTER} {...props} />
+        <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} defaultCenter={ZONES_CENTER} {...props} />
         {hasSave ? <div className="flex justify-end"><Button disabled={areaProblem(points) !== null}>Save zone</Button></div> : null}
       </div>
     </MapProvider>
@@ -52,13 +52,13 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "New area",
-      description: "An empty value starts a new area at `start`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
+      description: "An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
       render: () => <Demo />,
       code: `const [points, setPoints] = useState<readonly LatLng[]>([]);
 
 <MapProvider apiKey={mapsKey} mapId={mapId}>
   <div className="flex h-(--size-step-128) min-w-0">
-    <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} start={{ lat: 52.094, lng: 5.12 }} />
+    <MapAreaEditor label="Delivery zone North" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />
   </div>
 </MapProvider>`,
     },

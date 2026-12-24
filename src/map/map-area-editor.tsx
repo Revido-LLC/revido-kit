@@ -61,7 +61,7 @@ export interface MapAreaEditorProps {
     tone?: MapAreaTone;
   }[];
   /** Where the map starts while there are no corners. Without it, the map starts at `others`. */
-  start?: LatLng;
+  defaultCenter?: LatLng;
   /** Shows the area without letting anyone change it. */
   isDisabled?: boolean;
   /**
@@ -170,7 +170,7 @@ function showPoints(map: google.maps.Map, points: readonly LatLng[]): boolean {
  * fills a flex or grid parent; give that parent a height of 32rem or more, so the map keeps its size when the buttons
  * wrap on a phone. Use it for delivery zones and service areas; to only show areas, use MapView with MapArea.
  */
-export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], start, isDisabled = false, gestures }: MapAreaEditorProps) {
+export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], defaultCenter, isDisabled = false, gestures }: MapAreaEditorProps) {
   const t = useKitMessages();
   const cornerKeys = useId(), middleKeys = useId();
   const [map, setMap] = useState<google.maps.Map | null>(null);
@@ -214,7 +214,7 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
   const sentRef = useRef<Sent[]>([]);
   /** Points the map must still go to. They wait here while there is no map. */
   const goToRef = useRef<readonly LatLng[] | null>(null);
-  const isPlacedRef = useRef(Boolean(start));
+  const isPlacedRef = useRef(Boolean(defaultCenter));
   const dragRef = useRef<Drag | null>(null);
   const elements = useRef(new Map<string, HTMLElement>());
   const focusedRef = useRef<HandleId | null>(null);
@@ -448,7 +448,7 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], s
     setChosen(null);
   };
 
-  const [center] = useState(() => start ?? cameraFor(corners.length ? corners : others.flatMap(({ points }) => points), { width: 1, height: 1 }, FIT_PADDING)?.center);
+  const [center] = useState(() => defaultCenter ?? cameraFor(corners.length ? corners : others.flatMap(({ points }) => points), { width: 1, height: 1 }, FIT_PADDING)?.center);
   const lines = {
     first: t("Tap the map to add the first corner."),
     next: t("Tap the map to add the next corner."),

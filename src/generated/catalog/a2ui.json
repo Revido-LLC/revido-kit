@@ -2271,6 +2271,15 @@
     "Calendar": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "default": "md"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -5951,6 +5960,21 @@
           },
           "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
         },
+        "countryNames": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/definitions/shared1"
+            }
+          ],
+          "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
+        },
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -5965,7 +5989,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "$ref": "#/definitions/shared1"
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -5991,7 +6015,197 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      },
       "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
+    },
+    "CurrencyField": {
+      "type": "object",
+      "properties": {
+        "className": {
+          "type": "string",
+          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "controlClassName": {
+          "type": "string",
+          "description": "Classes for the bordered control."
+        },
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Without one, pass `aria-label`."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the field."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`."
+        },
+        "defaultValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The initial amount (uncontrolled)."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code such as `\"EUR\"`. Shows its symbol on the side the locale writes it and sets the number of decimals."
+        },
+        "decimals": {
+          "type": "number",
+          "description": "Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0."
+        },
+        "separators": {
+          "type": "object",
+          "properties": {
+            "decimal": {
+              "type": "string",
+              "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+            },
+            "group": {
+              "type": "string",
+              "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+            }
+          },
+          "additionalProperties": false,
+          "description": "The characters amounts are written with, such as `{ decimal: \",\", group: \" \" }`. Default: the locale's. Set them for a language the browser has no number data for."
+        },
+        "startAdornment": {
+          "x-kit": "node",
+          "description": "A unit before the amount. Replaces the currency symbol."
+        },
+        "endAdornment": {
+          "x-kit": "node",
+          "description": "A unit after the amount, such as `Lekë`. Replaces the currency symbol."
+        },
+        "minValue": {
+          "type": "number",
+          "description": "Lowest amount; lower is an error, never corrected. Below 0 allows a minus sign.",
+          "default": 0
+        },
+        "maxValue": {
+          "type": "number",
+          "description": "Highest amount; higher is an error, never corrected."
+        },
+        "isRequired": {
+          "type": "boolean",
+          "description": "An empty field is an error once it is left or its form is submitted."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables the input and leaves it out of its form."
+        },
+        "isReadOnly": {
+          "type": "boolean",
+          "description": "Shows the amount without allowing edits."
+        },
+        "isInvalid": {
+          "type": "boolean",
+          "description": "Forces the invalid state (server errors). The field shows its own errors when it is left or its form is submitted, never mid-typing."
+        },
+        "name": {
+          "type": "string",
+          "description": "Form field name; the form receives the plain number (`12500.5`), or an empty string."
+        },
+        "form": {
+          "type": "string",
+          "description": "Id of the form the field belongs to when it is outside of it."
+        },
+        "id": {
+          "type": "string",
+          "description": "Id of the text input."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown while the field is empty, such as `\"0\"`."
+        },
+        "inputMode": {
+          "type": "string",
+          "enum": [
+            "numeric",
+            "decimal",
+            "text"
+          ],
+          "description": "Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key."
+        },
+        "autoFocus": {
+          "type": "boolean",
+          "description": "Moves focus to the input on mount."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch.",
+          "default": "md"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "subtle",
+            "ghost"
+          ],
+          "description": "Visual treatment; choose the variant that matches its context and emphasis.",
+          "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+          "default": "control"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "description": "Aligns the amount; `end` for columns of amounts.",
+          "default": "start"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number."
     },
     "CursorPagination": {
       "type": "object",
@@ -6981,7 +7195,7 @@
             "lg",
             "compact"
           ],
-          "description": "`md` 32px (default) or `compact` 28px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "default": "md"
         },
         "variant": {
@@ -7107,7 +7321,7 @@
             "lg",
             "compact"
           ],
-          "description": "Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "default": "md"
         },
         "variant": {
@@ -15514,7 +15728,7 @@
           "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
           "default": []
         },
-        "start": {
+        "defaultCenter": {
           "type": "object",
           "properties": {
             "lat": {
@@ -17530,6 +17744,21 @@
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
+        "separators": {
+          "type": "object",
+          "properties": {
+            "decimal": {
+              "type": "string",
+              "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+            },
+            "group": {
+              "type": "string",
+              "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+            }
+          },
+          "additionalProperties": false,
+          "description": "The characters numbers are written with, such as `{ decimal: \",\", group: \".\" }`. Default: the locale's. Set them\nfor a language the browser has no number data for (Chromium then quietly uses English), such as Albanian."
+        },
         "inputMode": {
           "type": "string",
           "enum": [
@@ -17560,7 +17789,7 @@
             "lg",
             "compact"
           ],
-          "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides.",
           "default": "md"
         },
         "variant": {
@@ -17584,7 +17813,7 @@
         },
         "showStepper": {
           "type": "boolean",
-          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
           "default": false
         },
         "placeholder": {
@@ -19259,7 +19488,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "$ref": "#/definitions/shared1"
             }
           ],
           "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -19290,6 +19519,21 @@
             "type": "string"
           },
           "description": "Countries pinned above the rest of the list, in this order."
+        },
+        "countryNames": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/definitions/shared1"
+            }
+          ],
+          "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
         },
         "validate": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -19330,7 +19574,7 @@
             "md",
             "lg"
           ],
-          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in.",
           "default": "md"
         },
         "variant": {
@@ -19349,6 +19593,11 @@
       "patternProperties": {
         "^aria-(label)$": {
           "type": "string"
+        }
+      },
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       },
       "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164."
@@ -21033,6 +21282,15 @@
     "RangeCalendar": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "default": "md"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -28227,7 +28485,7 @@
             "lg",
             "compact"
           ],
-          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high.",
           "default": "md"
         },
         "granularity": {
@@ -28238,6 +28496,10 @@
             "second"
           ],
           "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+        },
+        "shouldForceLeadingZeros": {
+          "type": "boolean",
+          "description": "Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides."
         },
         "id": {
           "type": "string"

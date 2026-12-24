@@ -74,6 +74,7 @@ export const previewMap = {
   "count-chip": () => import('@revido/kit/examples/count-chip'),
   "country-flag": () => import('@revido/kit/examples/country-flag'),
   "country-select": () => import('@revido/kit/examples/country-select'),
+  "currency-field": () => import('@revido/kit/examples/currency-field'),
   "cursor-pagination": () => import('@revido/kit/examples/cursor-pagination'),
   "data-grid": () => import('@revido/kit/examples/data-grid'),
   "data-table": () => import('@revido/kit/examples/data-table'),

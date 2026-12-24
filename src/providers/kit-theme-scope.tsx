@@ -15,6 +15,15 @@ export interface KitThemeScopeProps {
   className?: string;
 }
 
+/** Snapshots saved before these variables existed follow their own primary colour, not the page around them. */
+function withControlBorders({ mode, variables }: KitThemeSnapshot): KitThemeSnapshot["variables"] {
+  const primary = variables["--primary"];
+  if (!primary) return variables;
+  const [hover, active] = mode === "dark" ? [80, 100] : [45, 75];
+  const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
+  return { "--input-hover": tint(hover), "--input-active": tint(active), ...variables };
+}
+
 /**
  * Scope a theme to a subtree and its overlays. The overlay host escapes
  * clipping containers and stays inside an existing modal boundary.
@@ -26,7 +35,7 @@ export function KitThemeScope({ theme, children, className }: KitThemeScopeProps
   const modal = useModalPortalContainer();
   const getContainer = useCallback(() => host, [host]);
   useEffect(() => setMounted(true), []);
-  const style = { ...theme.variables, colorScheme: theme.mode } as CSSProperties;
+  const style = { ...withControlBorders(theme), colorScheme: theme.mode } as CSSProperties;
   const dark = theme.mode === "dark" ? "dark" : undefined;
 
   return (

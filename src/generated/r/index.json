@@ -448,6 +448,12 @@
       "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
     },
     {
+      "name": "currency-field",
+      "type": "registry:ui",
+      "title": "CurrencyField",
+      "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number."
+    },
+    {
       "name": "cursor-pagination",
       "type": "registry:ui",
       "title": "CursorPagination",

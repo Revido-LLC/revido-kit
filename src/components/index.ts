@@ -48,6 +48,7 @@ export * from "./label";
 export * from "./link";
 export * from "./list-view";
 export * from "./menu";
+export * from "./currency-field";
 export * from "./number-field";
 export * from "./one-time-code-field";
 export * from "./page";

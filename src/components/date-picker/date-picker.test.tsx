@@ -3,6 +3,7 @@ import { parseDate } from "@internationalized/date";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KitMessagesProvider } from "../../providers/kit-messages";
 import { DatePicker, DateRangePicker } from "./date-picker";
 import { meta } from "./date-picker.examples";
 import { parseDateTime, type CalendarDateTime } from "./index";
@@ -436,5 +437,39 @@ describe("DatePicker shape", () => {
     expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
     rerender(<DateRangePicker aria-label="Period" shape="pill" />);
     expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
+  });
+});
+
+describe("DatePicker in a language the browser does not know", () => {
+  const messages = {
+    "{month}/{day}/{year}": "{day}.{month}.{year}",
+    "January, February, March, April, May, June, July, August, September, October, November, December": "janar, shkurt, mars, prill, maj, qershor, korrik, gusht, shtator, tetor, nëntor, dhjetor",
+    "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec": "jan, shk, mar, pri, maj, qer, kor, gus, sht, tet, nën, dhj",
+    dd: "dd", mm: "mm", yyyy: "vvvv", Day: "Dita", Month: "Muaji", Year: "Viti", Calendar: "Kalendari",
+  } as const;
+  const show = (picker: React.ReactNode) => render(<I18nProvider locale="en-US"><KitMessagesProvider messages={messages}>{picker}</KitMessagesProvider></I18nProvider>);
+  const names = () => screen.getAllByRole("spinbutton").map((segment) => segment.getAttribute("aria-label")!.split(",")[0]);
+
+  it("orders, names and fills the segments with the app's words", () => {
+    show(<DatePicker label="Data" />);
+    expect(document.querySelector("[data-slot=date-segments]")).toHaveTextContent("dd.mm.vvvv");
+    expect(names()).toEqual(["Dita", "Muaji", "Viti"]);
+    expect(screen.getByRole("button")).toHaveAccessibleName(/^Kalendari/);
+  });
+
+  it("keeps the time after the date", () => {
+    show(<DatePicker label="Data" granularity="minute" hourCycle={24} hideTimeZone defaultValue={parseDateTime("2026-10-04T09:30")} />);
+    expect(document.querySelector("[data-slot=date-segments]")!.textContent!.replace(/[^\d.:,\s]/g, "")).toMatch(/^4\.10\.2026,? ?0?9:30$/);
+    expect(screen.getAllByRole("spinbutton")[1]).toHaveAttribute("aria-valuetext", expect.stringContaining("tetor"));
+  });
+
+  it("writes the month of a formatted date with the app's name", () => {
+    show(<DatePicker aria-label="Data" variant="ghost" defaultValue={parseDate("2026-10-04")} />);
+    expect(document.querySelector("[data-slot=date-display]")).toHaveTextContent("4 tet, 2026");
+  });
+
+  it("passes size lg to the calendar button", () => {
+    render(<DatePicker label="Date" size="lg" />);
+    expect(screen.getByRole("button")).toHaveClass("pointer-coarse:size-(--size-step-11)");
   });
 });

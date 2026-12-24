@@ -96,3 +96,8 @@ describe("CountrySelect", () => {
     }
   });
 });
+
+it("shows the app's country names", () => {
+  render(<CountrySelect label="Country" value="AL" countryNames={{ AL: "Shqipëri" }} />);
+  expect(screen.getByRole("combobox")).toHaveValue("Shqipëri");
+});

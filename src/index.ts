@@ -17,6 +17,8 @@ export { createStyleContext } from "./lib/create-style-context";
 export { stableHash } from "./lib/stable-hash";
 export { formatPriorityLabel } from "./lib/format-priority-label";
 export { Slot } from "./lib/slot";
+export type { CountryNames } from "./lib/country-names";
+export type { NumberSeparators } from "./lib/number-text";
 export { useDraftSync } from "./hooks/use-draft-sync";
 export { useControllableState, type UseControllableStateOptions } from "./hooks/use-controllable-state";
 export { useDisclosure, type UseDisclosureOptions, type UseDisclosureReturn } from "./hooks/use-disclosure";

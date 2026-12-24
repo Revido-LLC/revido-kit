@@ -219,11 +219,13 @@ export function Sheet({
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
           shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
           data-slot="sheet-overlay"
-          className="pointer-events-auto fixed inset-0 z-modal bg-overlay"
+          // The fade runs on a custom property, never on inline `opacity`: React Aria saves and restores that one while
+          // the overlay enters, and on touch it can put Motion's first value (0) back after the fade has finished.
+          className="pointer-events-auto fixed inset-0 z-modal bg-overlay opacity-(--sheet-overlay-opacity)"
           // motion-exception: mounts after interaction
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          initial={{ "--sheet-overlay-opacity": 0 }}
+          animate={{ "--sheet-overlay-opacity": 1 }}
+          exit={{ "--sheet-overlay-opacity": 0 }}
           transition={fade}
         >
           <MotionModal

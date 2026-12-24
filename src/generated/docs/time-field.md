@@ -11,6 +11,8 @@ A time-of-day field with editable hour, minute and optional second segments,
 a visible label and help/error rows. 32px, 6px radius.
 
 Use for a clock time in a form (opening hours, an appointment, a reminder).
+Segment names ("hour", "minute") follow the locale. For a language the browser
+does not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.
 For a date with a time use DatePicker with `granularity`; for a duration use
 NumberField with a unit.
 
@@ -40,7 +42,8 @@ NumberField with a unit.
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `granularity` | `"hour" \| "minute" \| "second"` |  | Which segments show: hour only, hour and minute (default), or hour, minute and second. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. |
+| `shouldForceLeadingZeros` | `boolean` |  | Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
@@ -103,7 +106,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--control-height-md` — Shared medium control height. (var(--size-control))
@@ -162,7 +165,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+      "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high.",
       "default": "md"
     },
     "granularity": {
@@ -173,6 +176,10 @@ Usage fragment · Supply the application values shown below.
         "second"
       ],
       "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+    },
+    "shouldForceLeadingZeros": {
+      "type": "boolean",
+      "description": "Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides."
     },
     "id": {
       "type": "string"

@@ -63,8 +63,18 @@ describe("ComboChart", () => {
     expect(positiveBar?.className).toContain("rounded-t-sm");
     expect(negativeBar).toBeInTheDocument();
     expect(negativeBar?.className).toContain("rounded-b-sm");
-    // mark="both" uses softer muted bar fill
-    expect(negativeBar?.className).toContain("bg-chart-2/45");
+  });
+
+  it.each([undefined, "Oct"])("draws every bar in the solid colour of its legend swatch (highlight: %s)", (highlight) => {
+    const { container } = render(<ComboChart data={months} series={series} highlight={highlight} />);
+    const fill = (element: Element | null | undefined) => element?.className.match(/\bbg-chart-\S+/)?.[0];
+
+    for (const { id, label } of series.filter((item) => item.mark !== "line")) {
+      const swatch = fill(screen.getByRole("button", { name: label }).querySelector("span"));
+      const bars = Array.from(container.querySelectorAll(`[data-slot="combo-chart-bar"][data-series="${id}"]`));
+      expect(swatch).toMatch(/^bg-chart-\d$/);
+      expect(bars.map(fill)).toEqual(months.map(() => swatch));
+    }
   });
 
   it("renders SVG polylines and point dots for line and both series, supporting dashed", () => {
@@ -72,6 +82,9 @@ describe("ComboChart", () => {
 
     const polylines = container.querySelectorAll('polyline[data-slot="combo-chart-line"]');
     expect(polylines).toHaveLength(2);
+
+    // Bars are solid, so each line has an outline in the card colour that separates it from them.
+    for (const line of polylines) expect(line.previousElementSibling).toHaveClass("stroke-card");
 
     const profitLine = container.querySelector('polyline[data-series="profit"]');
     const targetLine = container.querySelector('polyline[data-series="target"]');

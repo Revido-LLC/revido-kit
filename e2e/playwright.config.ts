@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 const port = Number(process.env.HEEDBOX_E2E_PORT ?? 4327);
 export default defineConfig({
-  testDir: ".", testMatch: ["card-padding.spec.ts", "chat-actions.spec.ts", "composer-placement.spec.ts", "decision-sheet.spec.ts", "description-list.spec.ts", "document-link.spec.ts", "drawer-breadcrumb.spec.ts", "drawer-overlay-scroll.spec.ts", "field-format.spec.ts", "geometry.spec.ts", "layers.spec.ts", "notice-strong.spec.ts", "outline-contrast.spec.ts", "overlay-placement.spec.ts", "peek-focus.spec.ts", "select-dismiss.spec.ts", "tooltip-link.spec.ts", "touch-target.spec.ts"], workers: 2,
+  testDir: ".", testMatch: ["card-padding.spec.ts", "chart-colors.spec.ts", "chat-actions.spec.ts", "composer-placement.spec.ts", "decision-sheet.spec.ts", "description-list.spec.ts", "document-link.spec.ts", "drawer-breadcrumb.spec.ts", "drawer-overlay-scroll.spec.ts", "field-format.spec.ts", "geometry.spec.ts", "layers.spec.ts", "notice-strong.spec.ts", "outline-contrast.spec.ts", "overlay-placement.spec.ts", "peek-focus.spec.ts", "select-dismiss.spec.ts", "tooltip-link.spec.ts", "touch-target.spec.ts"], workers: 2,
   use: { baseURL: `http://127.0.0.1:${port}`, reducedMotion: "reduce" },
   reporter: "list",
   webServer: { command: "node server.mjs", cwd: import.meta.dirname, url: `http://127.0.0.1:${port}`, reuseExistingServer: false },

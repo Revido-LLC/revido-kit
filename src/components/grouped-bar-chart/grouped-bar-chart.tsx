@@ -129,7 +129,7 @@ export function GroupedBarChart({
                 :
                 // direction-exception: chart x axis uses physical coordinates
                 "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
-              categoryHighlighted ? tone.solid : tone.muted,
+              tone.solid,
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
           />
@@ -140,6 +140,8 @@ export function GroupedBarChart({
 
   function categoryGroup(category: GroupedBarChartCategory, index: number) {
     const categoryHighlighted = highlight === category.label;
+    // A band marks the category: the bars keep the legend's colour.
+    const band = categoryHighlighted && "rounded-sm bg-background-hover";
     return (
       <div
         key={`${category.label}-${index}`}
@@ -149,7 +151,7 @@ export function GroupedBarChart({
       >
         {vertical ? (
           <>
-            <div className="flex h-(--size-step-40) w-full items-end justify-center gap-0.5">
+            <div className={cn("flex h-(--size-step-40) w-full items-end justify-center gap-0.5", band)}>
               {series.map((item, seriesIndex) =>
                 seriesBar(category, item, seriesIndex, categoryHighlighted),
               )}
@@ -178,7 +180,7 @@ export function GroupedBarChart({
             >
               <span className="truncate">{category.label}</span>
             </div>
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <div className={cn("flex min-w-0 flex-1 flex-col gap-0.5", band)}>
               {series.map((item, seriesIndex) => seriesBar(category, item, seriesIndex, categoryHighlighted))}
             </div>
           </div>

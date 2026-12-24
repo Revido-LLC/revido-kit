@@ -198,7 +198,13 @@ export function ComboChart({
             aria-label={columnLabel}
             data-slot="combo-chart-target"
             onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
-            className="relative flex h-(--size-step-40) w-full items-stretch justify-center gap-0.5 rounded-sm outline-none hover:bg-background-hover/50 focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(
+              "relative flex h-(--size-step-40) w-full items-stretch justify-center gap-0.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              // A band marks the category: the bars keep the legend's colour.
+              categoryHighlighted
+                ? "bg-background-hover hover:bg-background-active"
+                : "hover:bg-background-hover/50",
+            )}
           >
             {barSeries.map((item) => {
               const toneIndex = seriesIndexById.get(item.id) ?? 0;
@@ -207,7 +213,6 @@ export function ComboChart({
               const negative = value < 0;
               const topPercent = negative ? axis.zeroRatio * 100 : yFraction(value) * 100;
               const heightPercent = (Math.abs(value) / span) * 100;
-              const useMuted = item.mark === "both" || !categoryHighlighted;
 
               return (
                 <span
@@ -224,7 +229,7 @@ export function ComboChart({
                       // position-exception: chart marks overlay the numeric plot
                       "pointer-events-none absolute inset-x-0",
                       negative ? "rounded-b-sm" : "rounded-t-sm",
-                      useMuted ? tone.muted : tone.solid,
+                      tone.solid,
                     )}
                     style={{
                       top: `${topPercent}%`,
@@ -381,6 +386,17 @@ export function ComboChart({
 
                     return (
                       <g key={item.id} className={tone.text}>
+                        {/* Keeps the line readable where it crosses a bar. */}
+                        <polyline
+                          data-slot="combo-chart-line-outline"
+                          fill="none"
+                          className="stroke-card"
+                          strokeWidth={5}
+                          strokeLinejoin="round"
+                          strokeLinecap="round"
+                          vectorEffect="non-scaling-stroke"
+                          points={pointsAttr}
+                        />
                         <polyline
                           data-slot="combo-chart-line"
                           data-series={item.id}

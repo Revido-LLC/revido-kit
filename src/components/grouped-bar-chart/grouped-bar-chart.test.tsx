@@ -37,6 +37,25 @@ describe("GroupedBarChart", () => {
     expect(screen.getByRole("rowheader", { name: "Sep" })).toBeInTheDocument();
   });
 
+  it.each([
+    ["vertical", undefined],
+    ["vertical", "Sep"],
+    ["horizontal", undefined],
+    ["horizontal", "Sep"],
+  ] as const)("draws every bar in the solid colour of its legend swatch (%s, highlight: %s)", (orientation, highlight) => {
+    const { container } = render(
+      <GroupedBarChart data={months} series={series} orientation={orientation} highlight={highlight} />,
+    );
+    const fill = (element: Element | null | undefined) => element?.className.match(/\bbg-chart-\S+/)?.[0];
+
+    for (const { id, label } of series) {
+      const swatch = fill(screen.getByText(label, { selector: "span" }).querySelector("span"));
+      const bars = Array.from(container.querySelectorAll(`[data-slot="grouped-bar-chart-bar"][data-series="${id}"]`));
+      expect(swatch).toMatch(/^bg-chart-\d$/);
+      expect(bars.map(fill)).toEqual(months.map(() => swatch));
+    }
+  });
+
   it("exposes each series bar to assistive tech", () => {
     render(
       <GroupedBarChart

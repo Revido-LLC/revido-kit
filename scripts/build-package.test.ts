@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
-import { rewriteSpecifiers } from "./build-package";
+import { longLines, rewriteSpecifiers } from "./build-package";
 
 describe("rewriteSpecifiers", () => {
   it("distinguishes a direct index import from a directory entry", () => {
@@ -17,5 +17,14 @@ describe("rewriteSpecifiers", () => {
       expect(rewriteSpecifiers(join(root, 'nested/consumer.d.ts'), 'type State = import("..").DraftSyncState;')).toBe('type State = import("../index.js").DraftSyncState;');
       expect(() => rewriteSpecifiers(join(root, "consumer.js"), 'import "./missing";')).toThrow("cannot resolve");
     } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+});
+
+describe("longLines", () => {
+  it("allows the manifest less than other files", () => {
+    const code = `short\n${"x".repeat(5_000)}\n`;
+    expect(longLines("generated/manifest.js", code)).toEqual(["generated/manifest.js: a line of 5000 characters, more than 2000"]);
+    expect(longLines("tokens/definitions.js", code)).toEqual([]);
+    expect(longLines("tokens/definitions.js", "x".repeat(10_001))).toHaveLength(1);
   });
 });

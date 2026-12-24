@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exampleComponent, importSources, isValidTsx } from "./example-component";
+import { commonSources, exampleComponent, importSources, isValidTsx } from "./example-component";
 import { readableJson } from "./readable-json";
 
 const sources = new Map([["Button", "@revido/kit"], ["toast", "@revido/kit"], ["Editor", "@revido/kit/editor"], ["useState", "react"], ["Trash2", "lucide-react"]]);
@@ -43,10 +43,34 @@ describe("exampleComponent", () => {
   });
 });
 
+describe("names a recipe needs", () => {
+  const supply = (code: string) => /Supply your own: (.*)/.exec(build(code))?.[1];
+  it("asks for a value called like an object of the browser", () => {
+    expect(supply("<Button value={document} />")).toBe("document");
+    expect(supply("<Button onPress={() => document.body.focus()} title={typeof window} />")).toBeUndefined();
+  });
+  it("knows a name only where it is declared", () => {
+    expect(supply("<Button texts={group.map(message => message.text)}>{message.text}</Button>")).toBe("group, message");
+    expect(supply("const [open, setOpen] = useState(false);\nfunction save(value: string) { setOpen(!open); return value; }\n\n<Button onPress={save} />")).toBeUndefined();
+  });
+  it("imports a type as a value when the code renders it", () => {
+    const own = { name: "Button", path: "@revido/kit", isTypeOnly: true };
+    expect(build("<Button />", own)).toContain("import { Button } from");
+    expect(build("const button: Button = make();", own)).toContain("import { type Button } from");
+  });
+});
+
 describe("importSources", () => {
   it("keeps package imports and gives relative ones their public entry", () => {
     const found = importSources('import { useState } from "react";\nimport { Button, Secret } from "../button";\nimport { X as Close } from "lucide-react";', (name) => name === "Button" ? "@revido/kit" : undefined);
     expect([...found]).toEqual([["useState", "react"], ["Button", "@revido/kit"]]);
+  });
+});
+
+describe("commonSources", () => {
+  it("leaves out a name that comes from two packages", () => {
+    const found = commonSources([new Map([["useState", "react"], ["Link", "lucide-react"]]), new Map([["useState", "react"], ["Link", "next/link"]])]);
+    expect([...found]).toEqual([["useState", "react"]]);
   });
 });
 

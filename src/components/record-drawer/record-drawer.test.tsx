@@ -188,7 +188,7 @@ describe("RecordDrawer", () => {
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
     const title = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(header).toHaveClass("@container");
-    expect(title).toHaveClass("px-6", "@[44rem]:w-2/3");
+    expect(title).toHaveClass("px-6", "@[44rem]:w-2/3", "@[66rem]:w-[calc(100%-22rem)]");
     rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb}>Description</RecordDrawer>);
     const fullTitle = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(fullTitle).toHaveClass("px-6");

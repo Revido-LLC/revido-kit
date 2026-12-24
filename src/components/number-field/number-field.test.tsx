@@ -236,6 +236,30 @@ describe("NumberField reading and stepping", () => {
     expect(onChange).toHaveBeenLastCalledWith(value);
   });
 
+  it("does not join a pasted amount to the one in the field", () => {
+    const onChange = show({ formatOptions: { style: "currency", currency: "USD" }, defaultValue: 7 });
+    for (const text of ["$.50", ".500", ",500", "$1,500.00"]) {
+      fireEvent.focus(field());
+      fireEvent.input(field(), { target: { value: `$7.00${text}` }, inputType: "insertFromPaste" });
+      fireEvent.blur(field());
+      expect(field(), text).toHaveValue("$7.00");
+    }
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.input(field(), { target: { value: "$127.00" }, inputType: "insertFromPaste" });
+    fireEvent.blur(field());
+    expect(onChange).toHaveBeenLastCalledWith(127);
+  });
+
+  it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
+    const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
+    const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };
+    for (const text of ["5 mm", "5 km"]) paste(text);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field()).toHaveValue("7 m");
+    paste("5 m");
+    expect(onChange).toHaveBeenLastCalledWith(5);
+  });
+
   it("does not move a typed, given or initial value to the step", () => {
     const onChange = show({ minValue: 1, step: 5, defaultValue: 13 });
     expect(field()).toHaveValue("13");

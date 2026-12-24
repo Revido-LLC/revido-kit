@@ -77,6 +77,18 @@ describe("typing", () => {
     }
   });
 
+  it("refuses a second amount pasted into one that keeps its decimals", () => {
+    const pasteInto = (value: number, at: number, inserted: string, end = at) => {
+      const { text } = textFromValue(value, EN);
+      return editCurrencyText(textFromValue(value, EN), { raw: text.slice(0, at) + inserted + text.slice(end), caret: at + inserted.length, inserted }, EN).next;
+    };
+    for (const text of [".500", ",500", "1,500.00"]) expect(pasteInto(7, 4, text), text).toMatchObject({ value: null, refusal: "text" });
+    expect(pasteInto(12, 0, "1,")).toMatchObject({ value: null, refusal: "text" });
+    // Digits only, and a paste over the old decimals, are plain edits.
+    expect(pasteInto(7, 0, "50")).toMatchObject({ value: 507, refusal: null });
+    expect(pasteInto(7, 1, ".50", 4)).toMatchObject({ value: 7.5, refusal: null });
+  });
+
   it("keeps the zeros of a number whose first digit is replaced", () => {
     expect(press("<2", EN, "1|,000")).toMatchObject({ text: "2|,000", value: 2000 });
   });

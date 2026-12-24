@@ -10,7 +10,9 @@ test("375px bottom sheet keeps its footer visible and vetoes a swipe close", asy
   const footer = page.locator('[data-slot="sheet-footer"]');
   await expect(dialog).toBeVisible();
   await expect(grabber).toBeVisible();
-  await expect.poll(async () => (await panel.boundingBox())!.y).toBeLessThan(100);
+  // At rest: the sheet has finished sliding in and its end sits on the bottom of the screen.
+  await expect.poll(async () => { const box = (await panel.boundingBox())!; return Math.abs(box.y + box.height - 812); }).toBeLessThan(0.5);
+  expect((await panel.boundingBox())!.y).toBeLessThan(100);
   expect((await panel.boundingBox())!.height).toBeLessThanOrEqual(812 * 0.95 + 1);
   expect(Number.parseFloat(await panel.evaluate((element) => getComputedStyle(element).maxHeight))).toBeCloseTo(812 * 0.95, 0);
 

@@ -23288,7 +23288,6 @@
       "status": "stable",
       "description": "Shared option row anatomy.",
       "docs": "Shared option row anatomy. Interactive parents own focus and selection;\nthis renderer owns all leading, label, shortcut and selection metrics.\nCustom lists can use textSlots for React Aria or ordinary spans otherwise.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use OptionItemContent when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -23469,7 +23468,6 @@
       "status": "stable",
       "description": "The same decorative 16px leading box in lists, selected values and chips.",
       "docs": "The same decorative 16px leading box in lists, selected values and chips.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use OptionLeadingContent when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -25880,7 +25878,6 @@
       "status": "stable",
       "description": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
       "docs": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use PriorityIcon when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",

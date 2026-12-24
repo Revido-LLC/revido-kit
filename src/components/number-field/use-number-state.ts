@@ -1,7 +1,7 @@
 import { NumberParser } from "@internationalized/number";
 import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
-import { decimalIndex, findNumber, formatWithSeparators, insertedByEdit, isSeparator, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
+import { decimalIndex, endsWord, findNumber, formatWithSeparators, insertedByEdit, insertedText, isSeparator, joinsNumbers, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
 function tidy(value: number): number {
@@ -94,7 +94,8 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
-    validate: (candidate) => text.isPartial(candidate, minValue, maxValue),
+    // Autofill and dictation replace the whole text; every other edit adds to what is there.
+    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted)) && text.isPartial(candidate, minValue, maxValue),
     canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
     canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
     // From empty the first step lands on the range's own edge, or on 0.
@@ -127,44 +128,69 @@ function clampRange(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-/** Reads and writes numbers for one locale, format and set of separators. */
-function createNumberText(locale: string, formatOptions: Intl.NumberFormatOptions, custom: NumberSeparators) {
+/** Together these numbers use every plural form a language has. */
+const PLURALS = [0, 1, 2, 3, 4, 7, 11, 20, 21, 100, 0.1, 1.1];
+
+/** The words a format puts next to a number, longest first, each also with and without the point of an abbreviation. */
+function unitsOf(format: Intl.NumberFormat): string[] {
+  const units = PLURALS.flatMap((number) => format.formatToParts(number)).filter(({ type }) => type === "currency" || type === "unit").map(({ value }) => value.replace(/\p{Cf}/gu, ""));
+  return [...new Set(units.flatMap((unit) => [unit, withoutPoint(unit), endsWord.test(unit) ? `${unit}.` : unit]))].filter((unit) => unit !== "").sort((a, b) => b.length - a.length);
+}
+
+/** Reads and writes numbers for one locale, format and set of separators. @internal */
+export function createNumberText(locale: string, formatOptions: Intl.NumberFormatOptions, custom: NumberSeparators) {
   const format = new Intl.NumberFormat(locale, formatOptions);
-  const { style, maximumFractionDigits } = format.resolvedOptions();
+  const { style, currency, maximumFractionDigits } = format.resolvedOptions();
   const separators = resolveSeparators(locale, custom, formatOptions);
   const isCustom = custom.decimal !== undefined || custom.group !== undefined;
   // React Aria's parser knows signs, units, percent and other digits; it only gets separators it cannot misread.
   // Decimals are read even when the format shows none: refusing the separator would turn 3.80 into 380.
   const parser = new NumberParser(locale, maximumFractionDigits === 0 ? { ...formatOptions, maximumFractionDigits: 16, minimumFractionDigits: 0 } : formatOptions);
+  const units = unitsOf(format);
+  const find = (text: string) => findNumber(text, separators, { decimals: maximumFractionDigits, code: currency });
+  /** The text on one side of the number without its unit. The parser knows a unit only as the locale writes it: "kr" in Norwegian, "kr." in Danish. */
+  const withoutUnit = (side: string) => {
+    const text = side.replace(/\p{Cf}/gu, "");
+    const unit = units.find((word) => text.includes(word));
+    return unit === undefined ? text : text.replace(unit, "");
+  };
+  /** Left next to the number, digits would join it, a point would become its decimal separator, and "m" would hide in "mm". */
+  const isStray = (rest: string) => /\p{Nd}/u.test(rest) || Array.from(rest).some((char) => !/\s/u.test(char) && isSeparator(char, separators)) || (units.length > 0 && /\p{L}/u.test(rest));
   const parse = (text: string, inserted: string): number => {
-    const range = findNumber(text, separators);
-    if (!range) return parser.parse(text);
+    const range = find(text);
+    if (!range) return /\p{Nd}/u.test(text) ? NaN : parser.parse(text);
     const digits = readDigits(text.slice(range.start, range.end), separators, inserted);
     if (!digits) return NaN;
     const system = parser.getNumberingSystem(digits.integer || digits.fraction || "0");
     const { decimal } = resolveSeparators(locale, undefined, { ...formatOptions, numberingSystem: system });
-    const read = (before: string, after: string) => parser.parse(`${before}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${after}`);
-    const before = text.slice(0, range.start);
-    const after = text.slice(range.end);
-    const number = read(before, after);
-    // The parser knows a unit only as the locale writes it: "kr" in Norwegian, "kr." in Danish.
-    return Number.isNaN(number) ? read(withoutPoint(before), withoutPoint(after)) : number;
+    const before = withoutUnit(text.slice(0, range.start));
+    const after = withoutUnit(text.slice(range.end));
+    if (isStray(before) || isStray(after)) return NaN;
+    return parser.parse(`${before}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${after}`);
   };
   const write = (value: number) => Number.isNaN(value) ? "" : isCustom ? formatWithSeparators(format, value, separators) : format.format(value);
   return {
     decimalAt: (text: string, inserted: string) => {
-      const range = findNumber(text, separators);
+      const range = find(text);
       const at = range ? decimalIndex(text.slice(range.start, range.end), separators, inserted) : -1;
       return range && at !== -1 ? range.start + at : -1;
+    },
+    /** True when an edit puts a second number into one that keeps its decimals. */
+    joins: (previous: string, next: string, inserted: string) => {
+      const range = find(previous);
+      const at = range ? decimalIndex(previous.slice(range.start, range.end), separators, inserted) : -1;
+      const pasted = insertedText(previous, next);
+      return range !== null && at !== -1 && joinsNumbers(next.replace(pasted, ""), previous[range.start + at], pasted, separators);
     },
     isPercent: style === "percent",
     format: write,
     parse,
     round: (value: number) => parse(write(value), ""),
     isPartial: (text: string, minValue?: number, maxValue?: number) => {
-      const range = findNumber(text, separators);
+      const range = find(text);
+      if (range && /\p{Nd}/u.test(withoutUnit(text.slice(range.end)))) return false;
       // Separators in the number are judged when it is read, so that none is dropped on the way.
-      const bare = range ? text.slice(0, range.start) + Array.from(text.slice(range.start, range.end)).filter((char) => !isSeparator(char, separators)).join("") + text.slice(range.end) : text;
+      const bare = range ? withoutUnit(text.slice(0, range.start)) + Array.from(text.slice(range.start, range.end)).filter((char) => !isSeparator(char, separators)).join("") + withoutUnit(text.slice(range.end)) : text;
       return parser.isValidPartialNumber(bare, minValue, maxValue);
     },
   };

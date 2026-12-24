@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionLeadingContent } from "@revido/kit";`
+- Import: `import { OptionLeadingContent } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/option-leading-content
 
 The same decorative 16px leading box in lists, selected values and chips.

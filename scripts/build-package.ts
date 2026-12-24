@@ -117,6 +117,13 @@ export function pdfPackageFields(manifest: object): string[] {
   return Object.entries(manifest).filter(([key, value]) => key !== "devDependencies" && JSON.stringify(value).includes("pdfjs-dist")).map(([key]) => key);
 }
 
+/** Package scanners report code in very long lines as obfuscated. Returns what is over the limit. */
+export function longLines(file: string, code: string): string[] {
+  const limit = file === "generated/manifest.js" ? 2_000 : 10_000;
+  const longest = Math.max(...code.split("\n").map((line) => line.length));
+  return longest > limit ? [`${file}: a line of ${longest} characters, more than ${limit}`] : [];
+}
+
 /** Every rule a consumer relies on; returns human-readable problems. */
 export function verify(): string[] {
   const problems: string[] = [];
@@ -128,6 +135,7 @@ export function verify(): string[] {
 
   for (const js of files.filter((f) => f.endsWith(".js"))) {
     const out = readFileSync(join(DIST, js), "utf8");
+    problems.push(...longLines(js, out));
     const srcPath = ["tsx", "ts"].map((ext) => join(SRC, js.replace(/\.js$/, `.${ext}`))).find((p) => existsSync(p));
     if (!srcPath) {
       problems.push(`${js} has no source file`);

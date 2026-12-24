@@ -40,12 +40,12 @@ Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing th
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 

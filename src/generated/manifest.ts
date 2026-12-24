@@ -5298,7 +5298,7 @@ export const manifest: KitManifest = {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Optional delta formatter shown beside each series value in the category tooltip."
           },
-          "highlight": {"type":"string","description":"Category label to emphasize. Defaults to none."},
+          "highlight": {"type":"string","description":"Category to emphasize with a band behind it. Defaults to none."},
           "interactiveLegend": {"type":"boolean","description":"Allows clicking legend items to toggle series visibility (keeps at least one visible).","default":true},
           "children": {"x-kit":"node"},
           "className": {
@@ -6373,12 +6373,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Prop isOpen is not a literal or binding.",
-        "Prop rail is not a literal or binding.",
-        "Prop banner is not a literal or binding.",
-        "Parent example does not contain CommentVisibilityBadge."
-      ],
+      "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain CommentVisibilityBadge."],
       "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
     },
     {
@@ -9073,13 +9068,22 @@ export const manifest: KitManifest = {
             "type": "Disclosure",
             "props": {"title":"Questions for the client","count":2,"children":"Which logo goes on the invoice, and who approves the final copy?"}
           }
+        },
+        {
+          "id": "disclosure/expanded-empty-main",
+          "description": "Default density stacks the compact icon, title and secondary action.",
+          "element": {"type":"Disclosure","props":{"title":"Bugs","count":0,"defaultExpanded":true,"addAction":{"label":"Add bug"},"children":null}}
+        },
+        {
+          "id": "disclosure/expanded-empty-rail",
+          "description": "Compact density keeps the rail's muted inline message.",
+          "element": {"type":"Disclosure","props":{"title":"Links","count":0,"defaultExpanded":true,"density":"compact","addAction":{"label":"Add link"},"children":null}}
         }
       ],
       "readiness": "agent-actionable",
       "readinessReasons": [
         "Prop count is not a literal or binding.",
         "Prop emptyIcon is not a literal or binding.",
-        "Prop addAction is not a literal or binding.",
         "Element div is outside the Kit catalog.",
         "Child expression requires application code."
       ],
@@ -12080,7 +12084,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop addAction is not a literal or binding.","Prop icon is not a literal or binding."],
+      "readinessReasons": ["Parent example does not contain EmptyState.","Prop icon is not a literal or binding."],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -12298,15 +12302,11 @@ export const manifest: KitManifest = {
           "type": {"type":"string","description":"Media type; the extension is used when absent."},
           "blob": {
             "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-            "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent."
+            "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
           },
           "text": {"type":"string","description":"Text content for text files, when the app already read it."},
           "fallback": {"x-kit":"node","description":"Shown for unsupported types and for files that fail to render (e.g. a download action)."},
-          "maxPages": {
-            "type": "number",
-            "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
-            "default": 40
-          },
+          "maxPages": {"type":"number","description":"Most PDF pages the full viewer renders; the rest are summarized. Default 40.","default":40},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -13203,7 +13203,7 @@ export const manifest: KitManifest = {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
           },
-          "highlight": {"type":"string","description":"Category label to emphasize. Defaults to none."},
+          "highlight": {"type":"string","description":"Category to emphasize with a band behind it. Defaults to none."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -17835,9 +17835,14 @@ export const manifest: KitManifest = {
           "element": {"type":"Notice","props":{"tone":"warning","children":"Review discrepancy"}}
         },
         {
+          "id": "notice/separate-inline-action",
+          "description": "Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.",
+          "element": {"type":"Notice","props":{"actionLayout":"separate","showIcon":false,"action":{"label":"Undo"},"children":"Sending in 5 seconds"}}
+        },
+        {
           "id": "notice/review-action",
           "description": "Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.",
-          "element": {"type":"Notice","props":{"tone":"warning","action":{"label":"Review","href":"#review"},"children":"Review discrepancy"}}
+          "element": {"type":"Notice","props":{"tone":"warning","action":{"label":"Review"},"children":"Review discrepancy"}}
         },
         {
           "id": "notice/strong-page-level",
@@ -17854,7 +17859,6 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop action is not a literal or binding."],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -18935,7 +18939,6 @@ export const manifest: KitManifest = {
         "Prop title is not a literal or binding.",
         "Prop crumbs is not a literal or binding.",
         "Prop overflowMenuLeading is not a literal or binding.",
-        "Element SidebarColumn is outside the Kit catalog.",
         "Element div is outside the Kit catalog."
       ],
       "unsupported": [
@@ -21944,23 +21947,15 @@ export const manifest: KitManifest = {
             },
             "description": "Chronological; callers omit internal comments for client viewers."
           },
-          "composer": {"x-kit":"node","description":"Composer node placed in record comment stream; provide it when users can add a comment."},
-          "filter": {
-            "type": "string",
-            "enum": ["all","comments","status","fields"],
-            "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
-          },
+          "composer": {"x-kit":"node","description":"The comment composer, below the stream."},
+          "filter": {"type":"string","enum":["all","comments","status","fields"],"description":"The filter, when the app controls it."},
           "pinned": {
             "type": "object",
             "properties": {"first":{"type":"boolean"},"latest":{"type":"number"}},
             "additionalProperties": false,
-            "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+            "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
           },
-          "virtualizeAfter": {
-            "type": "number",
-            "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
-            "default": 100
-          },
+          "virtualizeAfter": {"type":"number","description":"The list is virtualized above this many items.","default":100},
           "timeUnavailableLabel": {
             "type": "string",
             "description": "Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs.",
@@ -22007,12 +22002,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "agent-actionable",
-      "readinessReasons": [
-        "Prop isOpen is not a literal or binding.",
-        "Prop rail is not a literal or binding.",
-        "Prop banner is not a literal or binding.",
-        "Parent example does not contain RecordCommentStream."
-      ],
+      "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordCommentStream."],
       "unsupported": [
         {"prop":"items[].replies","reason":"Recursive type requires a bounded app schema."},
         {"prop":"items[].render","reason":"Function/render prop requires application code; it is not a literal or binding."},
@@ -22118,12 +22108,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Prop isOpen is not a literal or binding.",
-        "Prop rail is not a literal or binding.",
-        "Prop banner is not a literal or binding.",
-        "Parent example does not contain RecordDecisionBar."
-      ],
+      "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordDecisionBar."],
       "unsupported": [
         {"prop":"primary.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"secondary.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
@@ -22276,12 +22261,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "agent-actionable",
-      "readinessReasons": [
-        "Prop isOpen is not a literal or binding.",
-        "Prop rail is not a literal or binding.",
-        "Prop banner is not a literal or binding.",
-        "Parent example does not contain RecordDrawer."
-      ],
+      "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordDrawer."],
       "unsupported": [
         {"prop":"onExitComplete","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
@@ -22372,12 +22352,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Prop isOpen is not a literal or binding.",
-        "Prop rail is not a literal or binding.",
-        "Prop banner is not a literal or binding.",
-        "Parent example does not contain RecordFooter."
-      ],
+      "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordFooter."],
       "unsupported": [
         {"prop":"primary.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"cancel.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
@@ -23094,12 +23069,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Prop isOpen is not a literal or binding.",
-        "Prop rail is not a literal or binding.",
-        "Prop banner is not a literal or binding.",
-        "Parent example does not contain RecordPropertyBarEnd."
-      ],
+      "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordPropertyBarEnd."],
       "unsupported": []
     },
     {
@@ -23591,18 +23561,16 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "record-section/record-drawer/record-inside-another-panel",
-          "description": "Set embedded when the surface around it already owns focus and closing.",
+          "id": "record-section/expanded-empty-main",
+          "description": "Main placement stacks a centered compact icon, title and secondary action.",
+          "element": {"type":"RecordSection","props":{"title":"Tasks","count":0,"defaultExpanded":true,"addAction":{"label":"Add task"},"children":null}}
+        },
+        {
+          "id": "record-section/expanded-empty-rail",
+          "description": "Rail placement keeps one muted line and only the header add action.",
           "element": {
-            "type": "RecordDrawer",
-            "props": {"embedded":true,"isOpen":true,"recordType":"feature","title":"Client portal launch"},
-            "children": [
-              {"type":"RecordPropertyBarEnd","props":{"children":"5 of 8 tasks done"}},
-              {"type":"RecordSection","props":{"title":"Scope","children":"Invoices, files and updates in one place."}},
-              {"type":"RecordDecisionBar","props":{"tone":"info","message":"Harbor Studio approved the design."}},
-              {"type":"RecordCommentStream","props":{"items":[],"composer":"Comments open when the build starts."}},
-              {"type":"RecordFooter","props":{"primary":{"label":"Start build"}}}
-            ]
+            "type": "RecordSection",
+            "props": {"placement":"rail","title":"Tasks","count":0,"defaultExpanded":true,"addAction":{"label":"Add task"},"children":null}
           }
         }
       ],
@@ -27374,7 +27342,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop options is not a literal or binding.","Mixed text and element children need explicit slots."],
+      "readinessReasons": ["Prop options is not a literal or binding.","Prop fields is not a literal or binding."],
       "unsupported": [
         {"prop":"options[].directionLabels","reason":"Tuple requires positional schemas (only fixed ReactNode tuples are composable)."},
         {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
@@ -30418,7 +30386,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": [
-        "Mixed text and element children need explicit slots.",
+        "Prop fields is not a literal or binding.",
         "Element Filter is outside the Kit catalog.",
         "Prop aria-pressed is not a literal or binding.",
         "Prop value is not a literal or binding."
@@ -30471,7 +30439,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": [
-        "Mixed text and element children need explicit slots.",
+        "Prop fields is not a literal or binding.",
         "Element Filter is outside the Kit catalog.",
         "Prop aria-pressed is not a literal or binding.",
         "Prop value is not a literal or binding."

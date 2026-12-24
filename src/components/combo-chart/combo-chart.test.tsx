@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ComboChart, type ComboChartSeries } from "./combo-chart";
 
@@ -63,8 +63,6 @@ describe("ComboChart", () => {
     expect(positiveBar?.className).toContain("rounded-t-sm");
     expect(negativeBar).toBeInTheDocument();
     expect(negativeBar?.className).toContain("rounded-b-sm");
-    // mark="both" uses softer muted bar fill
-    expect(negativeBar?.className).toContain("bg-chart-2/45");
   });
 
   it("renders SVG polylines and point dots for line and both series, supporting dashed", () => {
@@ -72,6 +70,8 @@ describe("ComboChart", () => {
 
     const polylines = container.querySelectorAll('polyline[data-slot="combo-chart-line"]');
     expect(polylines).toHaveLength(2);
+    // Each line has a page-coloured edge below it, so it shows on a bar of a similar colour.
+    expect(container.querySelectorAll('[data-slot="combo-chart-line-edge"].stroke-background')).toHaveLength(2);
 
     const profitLine = container.querySelector('polyline[data-series="profit"]');
     const targetLine = container.querySelector('polyline[data-series="target"]');
@@ -153,5 +153,22 @@ describe("ComboChart", () => {
     );
 
     expect(screen.getByText("No data to display")).toBeInTheDocument();
+  });
+
+  it.each([undefined, "Oct"])("draws a series in one colour: legend, bars and tooltip (highlight %s)", async (highlight) => {
+    const { container } = render(<ComboChart data={months} series={series} highlight={highlight} />);
+    const fill = (element: Element) => element.className.match(/bg-chart-\S+/)?.[0];
+    const swatches = Array.from(container.querySelectorAll('[data-slot="combo-chart-legend"] [class*="bg-chart-"]'), fill);
+    expect(swatches).toEqual(["bg-chart-1", "bg-chart-2"]);
+
+    for (const [index, id] of ["revenue", "profit"].entries()) {
+      const bars = Array.from(container.querySelectorAll(`[data-slot="combo-chart-bar"][data-series="${id}"]`), fill);
+      expect(bars, id).toEqual(months.map(() => swatches[index]));
+    }
+
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => screen.getByRole("button", { name: /^Sep:/ }).focus());
+    const markers = Array.from((await screen.findByRole("tooltip")).querySelectorAll('[class*="bg-chart-"]'), fill);
+    expect(markers).toEqual([...swatches, "bg-chart-3"]);
   });
 });

@@ -12678,7 +12678,7 @@ category tooltips.
 | `data` (required) | `readonly ComboChartCategory[]` |  | Categories in axis order. Each holds one numeric value per series `id`. |
 | `series` (required) | `readonly ComboChartSeries[]` |  | Series definitions rendered as bars, lines, or both on a shared Y-axis. |
 | `deltaFormat` | `((current: number, previous: number, seriesId: string) => string)` |  | Optional delta formatter shown beside each series value in the category tooltip. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `interactiveLegend` | `boolean` | `true` | Allows clicking legend items to toggle series visibility (keeps at least one visible). |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category column is activated. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, tooltip values, and accessible table cells. |
@@ -12865,7 +12865,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "interactiveLegend": {
       "type": "boolean",
@@ -21556,6 +21556,8 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
+- `disclosure/expanded-empty-main` — Default density stacks the compact icon, title and secondary action.
+- `disclosure/expanded-empty-rail` — Compact density keeps the rail's muted inline message.
 
 ## Unsupported props
 
@@ -21672,7 +21674,7 @@ The dot and cobalt tint say the view no longer matches its defaults.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
 ### In the view toolbar
@@ -30577,9 +30579,9 @@ cannot run in your app. `src` is never opened for a PDF: without `blob`, the `fa
 |---|---|---|---|
 | `name` (required) | `string` |  | File name, used for the accessible name and type fallback. |
 | `src` (required) | `string` |  | Same-origin or object URL of the file (the app keeps authorization and fetching). |
-| `blob` | `Blob` |  | The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent. |
+| `blob` | `Blob` |  | The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent. |
 | `fallback` | `ReactNode` |  | Shown for unsupported types and for files that fail to render (e.g. a download action). |
-| `maxPages` | `number` | `40` | PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40. |
+| `maxPages` | `number` | `40` | Most PDF pages the full viewer renders; the rest are summarized. Default 40. |
 | `text` | `string` |  | Text content for text files, when the app already read it. |
 | `type` | `string` |  | Media type; the extension is used when absent. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -30672,7 +30674,7 @@ Usage fragment · Supply the application values shown below.
     },
     "blob": {
       "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-      "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent."
+      "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
     },
     "text": {
       "type": "string",
@@ -30684,7 +30686,7 @@ Usage fragment · Supply the application values shown below.
     },
     "maxPages": {
       "type": "number",
-      "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
+      "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
       "default": 40
     },
     "className": {
@@ -31058,7 +31060,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -31642,7 +31644,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -32177,7 +32179,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -32670,7 +32672,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 |---|---|---|---|
 | `data` (required) | `readonly GroupedBarChartCategory[]` |  | Categories in axis order. Each holds one value per series `id`. |
 | `series` (required) | `readonly GroupedBarChartSeries[]` |  | Two or more series drawn side-by-side within each category. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category group is activated (bar or category label). |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
@@ -32846,7 +32848,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "children": {
       "x-kit": "node"
@@ -44224,6 +44226,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `notice/tones` — Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
+- `notice/separate-inline-action` — Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/review-action` — Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/strong-page-level` — Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.
 
@@ -44890,7 +44893,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens
@@ -45583,7 +45586,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens
@@ -46756,7 +46759,7 @@ A combined navigation and header scene for checking keyboard order on the page a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
 ### Rev page focus order
@@ -46766,7 +46769,7 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ### Inline accessory at 320px
@@ -49528,7 +49531,7 @@ Usage fragment · Supply the application values shown below.
 <OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
 <OptionLeadingContent leading={{ kind: "avatar", name: "Priya Nair" }} />
 <PriorityIcon level="high" />
-<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+<PropertySelect label="Status" value="todo" onChange={setStatus} options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
 ```
 
 ## Tokens
@@ -55199,15 +55202,15 @@ One chronological conversation after the record body: quiet interleaved events, 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `composer` (required) | `ReactNode` |  | Composer node placed in record comment stream; provide it when users can add a comment. |
+| `composer` (required) | `ReactNode` |  | The comment composer, below the stream. |
 | `items` (required) | `StreamItem[]` |  | Chronological; callers omit internal comments for client viewers. |
-| `filter` | `StreamFilter` |  | Current comment filter in record comment stream; set it when showing a subset of activity. |
-| `onFilterChange` | `((filter: StreamFilter) => void)` |  | Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction. |
-| `pinned` | `{ first?: boolean; latest?: number; }` |  | Pinned comment content in record comment stream; provide it when important context must stay above the stream. |
+| `filter` | `StreamFilter` |  | The filter, when the app controls it. |
+| `onFilterChange` | `((filter: StreamFilter) => void)` |  | Called when someone picks another filter. |
+| `pinned` | `{ first?: boolean; latest?: number; }` |  | What stays visible while the rest is collapsed: the first item, and how many of the latest. |
 | `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day) or "dateTime" (date and time of day) for event lines, as in Timeline. |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for event times, as in Timeline. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
-| `virtualizeAfter` | `number` | `100` | Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering. |
+| `virtualizeAfter` | `number` | `100` | The list is virtualized above this many items. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -55220,12 +55223,12 @@ Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing tha
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -55454,7 +55457,7 @@ Usage fragment · Supply the application values shown below.
     },
     "composer": {
       "x-kit": "node",
-      "description": "Composer node placed in record comment stream; provide it when users can add a comment."
+      "description": "The comment composer, below the stream."
     },
     "filter": {
       "type": "string",
@@ -55464,7 +55467,7 @@ Usage fragment · Supply the application values shown below.
         "status",
         "fields"
       ],
-      "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
+      "description": "The filter, when the app controls it."
     },
     "pinned": {
       "type": "object",
@@ -55477,11 +55480,11 @@ Usage fragment · Supply the application values shown below.
         }
       },
       "additionalProperties": false,
-      "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+      "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
     },
     "virtualizeAfter": {
       "type": "number",
-      "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+      "description": "The list is virtualized above this many items.",
       "default": 100
     },
     "timeUnavailableLabel": {
@@ -55618,7 +55621,7 @@ Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>
 ```
 
 ## Tokens
@@ -55955,7 +55958,7 @@ Callout feedback and explicit readiness share the drawer banner gutter.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>
 ```
 
 ### Comment visibility
@@ -55976,12 +55979,12 @@ Set embedded when the surface around it already owns focus and closing.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -58409,12 +58412,12 @@ Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing th
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 
@@ -59974,7 +59977,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-section/record-drawer/record-inside-another-panel` — Set embedded when the surface around it already owns focus and closing.
+- `record-section/expanded-empty-main` — Main placement stacks a centered compact icon, title and secondary action.
+- `record-section/expanded-empty-rail` — Rail placement keeps one muted line and only the header add action.
 
 ## Unsupported props
 
@@ -65983,7 +65987,7 @@ Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
 ## Tokens
@@ -67000,8 +67004,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
 </Toolbar>
 ```
 
@@ -73656,10 +73660,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 ```
 
@@ -73843,7 +73847,7 @@ Usage fragment · Supply the application values shown below.
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
   <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
 {modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
 <FilterChips fields={fields} value={filters} onChange={setFilters} />

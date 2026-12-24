@@ -27,7 +27,7 @@ import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -61,7 +61,8 @@ const isSection = (entry: SelectOption | SelectOptionSection | OptionSection): e
 /** Popover surface for listbox overlays (Select, ComboBox). */
 export const listBoxPopoverClassName = cn(
   `z-popover min-w-(--trigger-width) overflow-hidden rounded-control border border-border-subtle ${surfaceTier.popover} text-popover-foreground shadow-popover outline-none`,
-  "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
+  popoverMotion,
+  "duration-(--duration-base)",
 );
 
 export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outline-none";

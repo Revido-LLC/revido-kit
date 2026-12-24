@@ -32,6 +32,10 @@ function Tracker({ timeout = 10_000, ...props }: NextTopProgressBarProps) {
   const pathname = usePathname();
   const search = useSearchParams()?.toString();
   const [active, setActive] = useState(false);
+  // The Suspense boundary below hydrates after the rest of the page. An overlay that is open on page load has by
+  // then made the page inert, and an element from the server HTML would no longer match. So the server sends none.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
 
   // A committed URL change ends the navigation.
   useEffect(() => {
@@ -54,6 +58,7 @@ function Tracker({ timeout = 10_000, ...props }: NextTopProgressBarProps) {
     return () => clearTimeout(timer);
   }, [active, timeout]);
 
+  if (!hydrated) return null;
   return <div className="pointer-events-none fixed inset-x-0 top-0 z-toast"><TopProgressBar active={active} {...props} /></div>;
 }
 

@@ -23,8 +23,9 @@ Nothing in the Kit or the site reads `docs/`, and the Kit's tests and typecheck 
 generated docs, so it is not. An empty or unknown change runs everything.
 
 The Kit checks are separate parallel jobs: `pr-kit-static` (policy test, typecheck, playground
-build), `pr-kit-test` (the unit tests, sharded 4 ways with `vitest --shard`) and `pr-kit-smoke`
-(the packed Next and Vite consumers in a browser). The browser jobs (`pr-kit-smoke`, `site`) run in
+build), `pr-kit-test` (the unit tests, sharded 4 ways with `vitest --shard`), `pr-kit-smoke`
+(the packed Next and Vite consumers in a browser) and `pr-kit-e2e` (the component browser tests in `e2e/`,
+sharded 2 ways). The browser jobs (`pr-kit-smoke`, `pr-kit-e2e`, `site`) run in
 the `mcr.microsoft.com/playwright` image whose tag matches the pinned Playwright version, so they no
 longer download browsers with apt on every run (that step varied between 22 seconds and 9 minutes).
 A policy test fails if the image tag, the Playwright version or the shard matrix drift apart.

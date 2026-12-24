@@ -35,7 +35,7 @@ category tooltips.
 | `data` (required) | `readonly ComboChartCategory[]` |  | Categories in axis order. Each holds one numeric value per series `id`. |
 | `series` (required) | `readonly ComboChartSeries[]` |  | Series definitions rendered as bars, lines, or both on a shared Y-axis. |
 | `deltaFormat` | `((current: number, previous: number, seriesId: string) => string)` |  | Optional delta formatter shown beside each series value in the category tooltip. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `interactiveLegend` | `boolean` | `true` | Allows clicking legend items to toggle series visibility (keeps at least one visible). |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category column is activated. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, tooltip values, and accessible table cells. |
@@ -222,7 +222,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "interactiveLegend": {
       "type": "boolean",

@@ -8,6 +8,13 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(nav.search),
 }));
 
+import type { ReactNode } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { Dialog } from "../components/dialog/dialog";
+import { Peek } from "../components/peek/peek";
+import { Sheet } from "../components/sheet/sheet";
+import { KitProvider } from "../providers/kit-provider";
 import { NextTopProgressBar } from "./progress";
 
 beforeEach(() => {
@@ -98,5 +105,49 @@ describe("NextTopProgressBar", () => {
     act(() => vi.advanceTimersByTime(10_000));
     settle();
     expect(bar()).toBeNull();
+  });
+});
+
+describe("NextTopProgressBar behind an overlay that is open on page load", () => {
+  // The bar sits in a Suspense boundary, which React hydrates after the rest of the page. An overlay makes
+  // the page behind it inert before that, so the server HTML must hold no bar element to put `inert` on.
+  it.each<[string, ReactNode]>([
+    ["full-width Peek", <Peek key="peek" isOpen aria-label="Record">Details</Peek>],
+    ["Sheet", <Sheet key="sheet" isOpen aria-label="Record">Details</Sheet>],
+    ["Dialog", <Dialog key="dialog" isOpen aria-label="Record">Details</Dialog>],
+  ])("hydrates without a warning behind a %s, and the page is inert as soon as it opens", async (_name, overlay) => {
+    vi.useRealTimers();
+    // jsdom has no layout: report every box as wide as the viewport, which makes the Peek full width.
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(window.innerWidth);
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const recoverable = vi.fn();
+    const page = (
+      <KitProvider locale="en">
+        <NextTopProgressBar />
+        <main><button type="button">Page</button></main>
+        {overlay}
+      </KitProvider>
+    );
+    document.body.innerHTML = renderToString(page);
+    // Record whether the page was inert (React Aria falls back to aria-hidden, jsdom has no `inert`) in the same task in which the overlay appeared.
+    const reachable: boolean[] = [];
+    const observer = new MutationObserver(() => {
+      if (document.querySelector('[role="dialog"]')) reachable.push(!document.querySelector("main button")!.closest('[inert], [aria-hidden="true"]'));
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+    const root = hydrateRoot(document.body, page, { onRecoverableError: recoverable });
+    try {
+      await vi.waitFor(() => expect(document.querySelector(".z-toast")).not.toBeNull());
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(errors.mock.calls.map(([message]) => String(message).split("\n")[0])).toEqual([]);
+      expect(recoverable).not.toHaveBeenCalled();
+      expect(reachable.length).toBeGreaterThan(0);
+      expect(reachable).not.toContain(true);
+    } finally {
+      observer.disconnect();
+      root.unmount();
+      document.body.innerHTML = "";
+      vi.restoreAllMocks();
+    }
   });
 });

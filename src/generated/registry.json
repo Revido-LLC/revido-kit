@@ -7409,7 +7409,7 @@
           "name": "highlight",
           "type": "string",
           "required": false,
-          "description": "Category label to emphasize. Defaults to none.",
+          "description": "Category to emphasize with a band behind it. Defaults to none.",
           "source": "kit"
         },
         {
@@ -12530,7 +12530,7 @@
         {
           "name": "Default vs customised",
           "description": "The dot and cobalt tint say the view no longer matches its defaults.",
-          "code": "<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
+          "code": "<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
         },
         {
           "name": "In the view toolbar",
@@ -14639,7 +14639,7 @@
           "name": "blob",
           "type": "Blob",
           "required": false,
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent.",
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent.",
           "source": "kit"
         },
         {
@@ -14654,7 +14654,7 @@
           "type": "number",
           "required": false,
           "default": "40",
-          "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
+          "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
           "source": "kit"
         },
         {
@@ -14952,7 +14952,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "The full pattern on live data. Applied filters show as chips under the bar; a changed sort or display turns its button cobalt; Reset view appears once anything differs from the defaults.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         },
         {
           "name": "Nothing applied",
@@ -15072,7 +15072,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows FilterButton in the FilterBar pattern. Use it when composing that part of FilterBar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [
@@ -15176,7 +15176,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows FilterChips in the FilterBar pattern. Use it when composing that part of FilterBar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [
@@ -15318,7 +15318,7 @@
           "name": "highlight",
           "type": "string",
           "required": false,
-          "description": "Category label to emphasize. Defaults to none.",
+          "description": "Category to emphasize with a band behind it. Defaults to none.",
           "source": "kit"
         },
         {
@@ -23205,7 +23205,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -23509,7 +23509,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -24053,12 +24053,12 @@
         {
           "name": "Page header with sidebar",
           "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         },
         {
           "name": "Rev page focus order",
           "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
         },
         {
           "name": "Inline accessory at 320px",
@@ -25919,7 +25919,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Shows PriorityIcon in the Option pattern. Use it when composing that part of Option.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -28886,7 +28886,7 @@
         {
           "name": "Record inside another panel",
           "description": "Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         }
       ],
       "props": [
@@ -28894,7 +28894,7 @@
           "name": "composer",
           "type": "ReactNode",
           "required": true,
-          "description": "Composer node placed in record comment stream; provide it when users can add a comment.",
+          "description": "The comment composer, below the stream.",
           "source": "kit"
         },
         {
@@ -28908,21 +28908,21 @@
           "name": "filter",
           "type": "StreamFilter",
           "required": false,
-          "description": "Current comment filter in record comment stream; set it when showing a subset of activity.",
+          "description": "The filter, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onFilterChange",
           "type": "((filter: StreamFilter) => void)",
           "required": false,
-          "description": "Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction.",
+          "description": "Called when someone picks another filter.",
           "source": "kit"
         },
         {
           "name": "pinned",
           "type": "{ first?: boolean; latest?: number; }",
           "required": false,
-          "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream.",
+          "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest.",
           "source": "kit"
         },
         {
@@ -28955,7 +28955,7 @@
           "type": "number",
           "required": false,
           "default": "100",
-          "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+          "description": "The list is virtualized above this many items.",
           "source": "kit"
         }
       ],
@@ -29015,7 +29015,7 @@
         {
           "name": "Decision with checklist",
           "description": "Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={{ label: \"Submit for QA\", onPress: submitForQa }} />}>{description}</RecordDrawer>"
         }
       ],
       "props": [
@@ -29174,7 +29174,7 @@
         {
           "name": "Decision with checklist",
           "description": "Callout feedback and explicit readiness share the drawer banner gutter.",
-          "code": "<RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={{ label: \"Submit for QA\", onPress: submitForQa }} />}>{description}</RecordDrawer>"
         },
         {
           "name": "Comment visibility",
@@ -29184,7 +29184,7 @@
         {
           "name": "Record inside another panel",
           "description": "Set embedded when the surface around it already owns focus and closing.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         },
         {
           "name": "Rename in place",
@@ -29820,7 +29820,7 @@
         {
           "name": "Record inside another panel",
           "description": "Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         }
       ],
       "props": [
@@ -33651,7 +33651,7 @@
         {
           "name": "Page header with sidebar",
           "description": "Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         }
       ],
       "props": [
@@ -34327,7 +34327,7 @@
         {
           "name": "In the view toolbar",
           "description": "Change the order and watch the list and the button follow.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n</Toolbar>"
         },
         {
           "name": "Sort clients",
@@ -38282,7 +38282,7 @@
         {
           "name": "View controls",
           "description": "Filter, sort and display controls with active chips and Reset view.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n  <ToolbarSeparator />\n  <DisplayOptions … />\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>"
         },
         {
           "name": "Filter bar",
@@ -38380,7 +38380,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [

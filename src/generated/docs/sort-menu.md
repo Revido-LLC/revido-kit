@@ -62,8 +62,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
 </Toolbar>
 ```
 

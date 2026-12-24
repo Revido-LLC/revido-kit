@@ -105,7 +105,7 @@ The dot and cobalt tint say the view no longer matches its defaults.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
 ### In the view toolbar

@@ -98,9 +98,9 @@ cannot run in your app. `src` is never opened for a PDF: without `blob`, the `fa
 |---|---|---|---|
 | `name` (required) | `string` |  | File name, used for the accessible name and type fallback. |
 | `src` (required) | `string` |  | Same-origin or object URL of the file (the app keeps authorization and fetching). |
-| `blob` | `Blob` |  | The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent. |
+| `blob` | `Blob` |  | The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent. |
 | `fallback` | `ReactNode` |  | Shown for unsupported types and for files that fail to render (e.g. a download action). |
-| `maxPages` | `number` | `40` | PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40. |
+| `maxPages` | `number` | `40` | Most PDF pages the full viewer renders; the rest are summarized. Default 40. |
 | `text` | `string` |  | Text content for text files, when the app already read it. |
 | `type` | `string` |  | Media type; the extension is used when absent. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -193,7 +193,7 @@ Usage fragment · Supply the application values shown below.
     },
     "blob": {
       "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-      "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent."
+      "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
     },
     "text": {
       "type": "string",
@@ -205,7 +205,7 @@ Usage fragment · Supply the application values shown below.
     },
     "maxPages": {
       "type": "number",
-      "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
+      "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
       "default": 40
     },
     "className": {

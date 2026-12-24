@@ -300,10 +300,10 @@ ${controls.join("\n")}
         />
       ),
       code: `<Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
   <ToolbarSeparator />
-  <DisplayOptions … />
+  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>`,
     },
     {

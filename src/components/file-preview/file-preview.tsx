@@ -47,13 +47,13 @@ export interface FilePreviewProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   name: string;
   /** Media type; the extension is used when absent. */
   type?: string;
-  /** The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent. */
+  /** The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent. */
   blob?: Blob;
   /** Text content for text files, when the app already read it. */
   text?: string;
   /** Shown for unsupported types and for files that fail to render (e.g. a download action). */
   fallback?: ReactNode;
-  /** PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40. */
+  /** Most PDF pages the full viewer renders; the rest are summarized. Default 40. */
   maxPages?: number;
 }
 

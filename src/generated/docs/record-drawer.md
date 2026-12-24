@@ -136,7 +136,7 @@ Callout feedback and explicit readiness share the drawer banner gutter.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>
 ```
 
 ### Comment visibility
@@ -157,12 +157,12 @@ Set embedded when the surface around it already owns focus and closing.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>
 ```
 

@@ -245,7 +245,7 @@ export const { meta, examples } = defineExamples({
   { name: "Create a feature", description: "The title receives focus. The footer places its reason beside the actions at wider widths and above them on narrow screens.", render: () => <RecordDrawerShowcase mode="create" />, code: '<RecordDrawer isOpen={open} onOpenChange={setOpen} mode="create" recordType="feature" title={<EditableTitle mode="input" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: "Create feature", onPress: create, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>' },
   { name: "Compact peek", description: "Rail groups stack beneath the main column; with a breadcrumb, the title keeps two lines instead of truncating early.", render: () => <RecordDrawerShowcase size="sm" />, code: '<RecordDrawer size="sm" isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} rail={rail}>{description}</RecordDrawer>' },
   { name: "Shared with a client", description: "Shared discussion and project context, with internal comments and team actions omitted.", render: () => <RecordDrawerShowcase readOnly />, code: '<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle disabled value={title} onChange={setTitle} />} comments={sharedComments} propertyBar={readOnlyProperties} rail={rail}>{description}</RecordDrawer>' },
-  { name: "Decision with checklist", description: "Callout feedback and explicit readiness share the drawer banner gutter.", render: () => <RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={[{ id: "loom", label: "Video walkthrough", state: "done" }, { id: "preview", label: "Preview link", state: "missing", actionLabel: "Add", onAction: () => {} }]} primary={{ label: "Submit for QA", isDisabled: true, disabledReason: "Add the preview link first.", onPress: () => {} }} />, code: '<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />' },
+  { name: "Decision with checklist", description: "Callout feedback and explicit readiness share the drawer banner gutter.", render: () => <RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={[{ id: "loom", label: "Video walkthrough", state: "done" }, { id: "preview", label: "Preview link", state: "missing", actionLabel: "Add", onAction: () => {} }]} primary={{ label: "Submit for QA", isDisabled: true, disabledReason: "Add the preview link first.", onPress: () => {} }} />, code: '<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>' },
 
     { name: "Comment visibility", description: "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.", render: () => <FixtureVisibility />, code: '<CommentVisibilityBadge isInternal />\n<CommentVisibilityBadge isInternal inherited />' },
     {
@@ -260,12 +260,12 @@ export const { meta, examples } = defineExamples({
           <RecordFooter primary={{ label: "Start build", onPress: () => {} }} />
         </RecordDrawer>
       ),
-      code: `<RecordDrawer embedded isOpen recordType="feature" title="Client portal launch">
+      code: `<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType="feature" title="Client portal launch">
   <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>
   <RecordSection title="Scope">Invoices, files and updates in one place.</RecordSection>
   <RecordDecisionBar tone="info" message="Harbor Studio approved the design." />
   <RecordCommentStream items={[]} composer="Comments open when the build starts." />
-  <RecordFooter primary={{ label: "Start build" }} />
+  <RecordFooter primary={{ label: "Start build", onPress: startBuild }} />
 </RecordDrawer>`,
     },
     {

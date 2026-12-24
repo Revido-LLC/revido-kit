@@ -59,8 +59,8 @@ export const { meta, examples } = defineExamples(
       description: "Change the order and watch the list and the button follow.",
       render: () => <ViewControlsDemo initialSort={{ field: "priority", direction: "desc" }} />,
       code: `<Toolbar aria-label="View controls">
-  <FilterButton … />
-  <SortMenu … />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
 </Toolbar>`,
     },
 

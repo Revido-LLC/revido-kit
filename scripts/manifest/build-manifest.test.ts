@@ -34,6 +34,13 @@ describe("manifest artifact serialization", () => {
 });
 
 describe("candidateFromExample", () => {
+  it("leaves setters and handlers out, and still refuses other names", () => {
+    const read = (code: string) => candidateFromExample("card", { name: "Drawer", code }, "Card", {}, new Set(["Card"]));
+    expect(read('<Card isOpen onOpenChange={setOpen} primary={{ label: "Save", onPress: save }} />')).toMatchObject({ element: { type: "Card", props: { isOpen: true, primary: { label: "Save" } } } });
+    expect(read('<Card isOpen onOpenChange={setOpen} />').unsupported).toBeUndefined();
+    expect(read('<Card primary={{ label: name }} />').unsupported).toMatch(/not a literal/);
+    expect(read('<Card onPress={save} />').unsupported).toMatch(/not settable/);
+  });
   it("splits roots with stable semantic ids and validates each sibling independently", () => {
     const example = { name: "Variants", code: '<Button variant="primary">Save</Button>\n<Button variant="danger">Delete</Button>\n<Button onPress={() => save()}>Dynamic</Button>' };
     const candidates = candidatesFromExample("button", example, "Button", {}, new Set(["Button"]));

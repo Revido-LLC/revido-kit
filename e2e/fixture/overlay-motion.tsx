@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AlertDialog, Button, Dialog, DialogTitle, DialogTrigger, Disclosure, KitProvider, Menu, MenuItem, MenuTrigger, Peek, PeekTitle, Popover, PopoverTrigger, Sheet, SheetTitle, TextField } from "../../src";
+import { AlertDialog, Button, DatePicker, Dialog, DialogTitle, DialogTrigger, Disclosure, KitProvider, Menu, MenuItem, MenuTrigger, Peek, PeekTitle, Popover, PopoverTrigger, Select, Sheet, SheetTitle, TextField, Tooltip } from "../../src";
 import "./style.css";
 
 /** One trigger for every overlay that can animate in, so a test can check that each one ends visible. */
@@ -40,6 +40,9 @@ function OverlayMotionFixture() {
         <Button>Open menu</Button>
         <Menu aria-label="Menu"><MenuItem id="one">One</MenuItem></Menu>
       </MenuTrigger>
+      <Select label="Status" items={[{ id: "todo", label: "Todo" }]} />
+      <DatePicker label="Due" />
+      <Tooltip content="Tip"><Button>Show tooltip</Button></Tooltip>
       <Disclosure title="More">Details</Disclosure>
     </main>
   );

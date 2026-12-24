@@ -1,5 +1,76 @@
 # @revido/kit
 
+## 0.36.0
+
+### Minor Changes
+
+- 56246c3: The Kit installs and builds in a new Next.js app.
+
+  - ESLint 10 and Motion 15 are accepted, next to ESLint 9 and Motion 14. `npm install @revido/kit` no longer fails with ERESOLVE in a new app.
+  - `revido init` adds `@import "tailwindcss"` before the Kit import when no stylesheet loads Tailwind, and adds the Kit import to the stylesheet that does load it. When several do, it names them, changes nothing and exits with an error. It warns when Tailwind is not in `package.json`, and when the stylesheet still has Tailwind 3 directives.
+  - Calendar, RangeCalendar, DatePicker, DateRangePicker and TimeField: the docs show the `<Suspense>` wrapper that Next.js needs with `cacheComponents`. The components did not change.
+  - The README lists what needs TipTap: `/editor`, `/examples` and some of the `/examples/*` paths.
+
+- 289de94: The Kit no longer installs pdf.js. **If your app previews PDFs with `FilePreview` or `FilePreviewDialog`, install `pdfjs-dist` and add the loader below** to keep the viewer you have today. Other apps have nothing to do, and their install gets smaller.
+
+  Install pdf.js in the app:
+
+  ```bash
+  npm install pdfjs-dist
+  ```
+
+  Add this file, with the import of the worker exactly as written:
+
+  ```ts
+  // pdf-loader.ts
+  "use client";
+
+  import { setPdfLoader } from "@revido/kit";
+
+  setPdfLoader(async () => {
+    const [pdfjs, worker] = await Promise.all([
+      import("pdfjs-dist"),
+      // @ts-expect-error pdf.js ships this file without types
+      import("pdfjs-dist/build/pdf.worker.min.mjs"),
+    ]);
+    return { pdfjs, worker };
+  });
+  ```
+
+  Import it once from a client module that runs before a preview opens: the component that shows previews, or the
+  client component that holds your providers. In Next.js that module needs `"use client"`; importing the file from a
+  server component only does nothing for the browser.
+
+  ```tsx
+  "use client";
+
+  import "./pdf-loader";
+  ```
+
+  Without the loader PDFs still open, in the browser's own viewer:
+
+  - Browsers without a PDF viewer, such as most Android phones, show the download button. Safari on iPhone and iPad may show only the first page.
+  - A page with a Content-Security-Policy needs `frame-src 'self' blob:`; if the frame is blocked, the download button is shown.
+  - `maxPages` and the Kit's zoom buttons apply only with the loader.
+
+  New export: `setPdfLoader`, with the types `PdfLoader`, `PdfModules`, `PdfDocument`, `PdfLoadingTask`, `PdfPage` and `PdfViewport`.
+
+- 5041ce1: Safer amounts and emails, recipes that compile, and a package that is easier to inspect.
+
+  - CurrencyField and NumberField: the point of a shortened currency name is no longer read as a decimal separator. Pasting `kr.500` or `Rs.500` gave 0.5; it now gives 500. `500 kr.` is read too, and so are `NOK. 500` and `S/.500`. A paste that can mean two amounts, such as `USD.500` (500 or 0.5), is refused instead of guessed; `$.50` stays 0.5. An amount pasted into one that keeps its decimals is refused too: `7.00` and `.500` gave 700,500. A NumberField in metres no longer reads `5 mm` as 5. Both read `¥1,234` where the locale writes `￥`. A separator typed after the decimals no longer makes the amount larger: `5.50` and a comma gave 550, and is now refused. Decimals in Sindhi are no longer read ten times too large, and an accounting amount with one bracket is refused instead of read as positive. CurrencyField reads `1.234.567,50` typed key by key in English, and `1,234,567.50` in German. Enter writes such an amount the field's way before the form is sent. A NumberField with compact notation keeps 1234, shown as `1.2K`, when it is left; it became 1.2.
+  - `@revido/kit/email`: an object from parsed JSON can no longer pass for markup that is already escaped. `EmailHtml` is now marked with a symbol instead of `kind`, so it does not survive `JSON.stringify`: render an email before you queue it. Values from parsed JSON that are not text no longer make an email throw. `emailParagraphs` no longer adds "…" to text with emoji that fits.
+  - `revido add-recipe`: every recipe is now valid code. Before, 66 of the 301 did not compile, such as `button`, `select` and `currency-field`. Recipes import the hooks, icons and Kit functions they use, and name the values you have to supply on the first lines. The docs of `OptionItemContent`, `OptionLeadingContent` and `PriorityIcon` no longer import them as types.
+  - The component manifest in `@revido/kit/manifest` is published as readable lines instead of one line of 1.3 MB, which package scanners can report as obfuscated code. The data is the same.
+  - `tw-animate-css` is updated to 1.5.0; installing the Kit no longer warns that it is not maintained.
+
+### Patch Changes
+
+- 57998b7: ComboChart and GroupedBarChart: bars have the same colour as their series in the legend and the tooltip. Before, they were drawn at 45% of it. `highlight` now puts a band behind the category instead of making the other bars paler. Lines in ComboChart have a thin outline in the page colour, so they stay readable where they cross a bar.
+- a3ff956: NextTopProgressBar: no more hydration warning when a full-width Peek, or a Sheet, is open while the page loads. The bar is added after hydration; the page behind the drawer is still `inert` from the first frame.
+- 76c4dac: `RecordDrawer`'s rail is exactly a third of the drawer again until its 22rem cap; a rounded percentage left it a fraction of a pixel short, and the title above it ends where the rail begins on wide drawers too. In the editor's `@` menu, a filter chosen by a type word (such as `deal acme`) now scrolls clear of the More control instead of being hidden under it. That row also measures right-to-left languages correctly.
+- Popover, Menu, Tooltip, Select, ComboBox and the date pickers no longer fade and zoom for people who turned motion off. The rule for it was missing, or lost to the opening animation. Copied examples for Toolbar, SortMenu, DisplayOptions, RecordDrawer and options now show every required prop.
+- 0541d71: SetupChecklist: on phones the button of a step goes under its text, which now gets the full width. Wider screens are unchanged.
+
 ## 0.35.0
 
 ### Minor Changes

@@ -166,7 +166,7 @@ export interface EmailImage {
 
 /** A picture across the full width, with an outline so a white screenshot has an edge. */
 export function emailImage({ src, alt, href, caption }: EmailImage): EmailHtml {
-  const source = /^cid:[\w.@-]+$/.test(src) ? src : safeEmailUrl(src);
+  const source = typeof src === "string" && /^cid:[\w.@-]+$/.test(src) ? src : safeEmailUrl(src);
   if (!source) return EMPTY;
   const image = emailHtml`<img src="${source}" alt="${alt}" width="536" class="rk-image" style="display: block; box-sizing: border-box; width: 100%; max-width: 100%; height: auto; border: 1px solid ${c["border-strong"]}; border-radius: 6px; color: ${c["foreground-tertiary"]}; font-size: 13px;">`;
   const url = safeEmailUrl(href);

@@ -1,7 +1,7 @@
 /** The one Revido email layout: every email passes its content here and gets the same frame. */
 import { emailPalette, type EmailPaletteColor } from "../generated/email";
 import { emailBadge, emailMarkupToText, emailStack, type EmailBadge } from "./blocks";
-import { emailHtml, hasEmailContent, safeEmailUrl, type EmailContent } from "./html";
+import { emailHtml, hasEmailContent, safeEmailUrl, textOf, type EmailContent } from "./html";
 
 export interface EmailProps {
   /** Used for the document title; pass the subject line. */
@@ -106,7 +106,7 @@ ${pixel && emailHtml`<img src="${pixel}" width="1" height="1" alt="" style="disp
 /** The same email as plain text, for the text alternative of the message. */
 export function renderEmailText({ context, reference, title, byline, badge, body, footer }: EmailProps): string {
   return [
-    [[context, reference].filter(Boolean).join(" · "), title, [emailMarkupToText(byline), badge?.label].filter(Boolean).join(" · ")].filter(Boolean).join("\n"),
+    [[context, reference].filter(Boolean).map(textOf).join(" · "), textOf(title), [emailMarkupToText(byline), badge?.label].filter(Boolean).map(textOf).join(" · ")].filter(Boolean).join("\n"),
     ...body.map(emailMarkupToText),
     emailMarkupToText(footer),
   ].filter(Boolean).join("\n\n");

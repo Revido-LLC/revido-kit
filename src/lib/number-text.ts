@@ -68,11 +68,41 @@ export function isSeparator(char: string, separators: ResolvedSeparators): boole
   return POINTS.includes(char) || GROUP_ONLY.test(char) || char === separators.decimal || char === separators.group;
 }
 
-/** The point in `kr.500` and `Rs.500` ends a short word; it does not start decimals. A currency code has none: `USD.50`. */
-const endsAbbreviation = (text: string, at: number) => text[at] === "." && /\p{L}$/u.test(text.slice(0, at)) && !/(?:^|\P{L})\p{Lu}{3}$/u.test(text.slice(0, at));
+/** Ends a word a point may shorten: a letter, a mark on it (Hindi), a bracket, or the bar of `S/.` in Peru. */
+const WORD_END = "[\\p{L}\\p{M})\\]/]";
+const endsWord = new RegExp(`${WORD_END}$`, "u");
+const CODE = /^[^\p{L}]*\p{Lu}{3}$/u;
 
-/** Where the number sits in a text with a unit or a sign around it; null when there are no digits. @internal */
-export function findNumber(text: string, separators: ResolvedSeparators): { start: number; end: number } | null {
+/** What is known about the unit next to a number. */
+export interface NumberUnit {
+  /** Digits the field shows after the decimal separator. Default: 2. */
+  decimals?: number | undefined;
+  /** The currency code, so that `usd.50` reads like `USD.50`. */
+  code?: string | undefined;
+}
+
+/**
+ * What a separator right before the first digit means. After a shortened word the point belongs to the word: `kr.500`.
+ * After a code or a sign it starts cents: `USD.50`, `$.50`. With more digits, as in `USD.500`, it can be either one.
+ */
+function leadingPoint(text: string, at: number, { decimals = 2, code }: NumberUnit): "decimal" | "word" | "unclear" {
+  // A few currencies are written with their sign as the decimal separator: `$500` can be 500 or 0.500.
+  if (!POINTS.includes(text[at]!)) return "unclear";
+  const before = text.slice(0, at).replace(/\p{Cf}/gu, "");
+  if (/^$|[\s\-−–+(]$/u.test(before)) return "decimal";
+  const isCode = CODE.test(before) || (code !== undefined && before.replace(/^[^\p{L}]*/u, "").toUpperCase() === code.toUpperCase());
+  const isWord = endsWord.test(before);
+  if (text[at] === "." && isWord && !isCode) return "word";
+  const digits = /^\p{Nd}+/u.exec(text.slice(at + 1))![0].length;
+  return digits <= (isWord || before.endsWith(".") ? Math.min(decimals, 2) : decimals) ? "decimal" : "unclear";
+}
+
+/**
+ * Where the number sits in a text with a unit or a sign around it; null when there are no digits, or when a point
+ * between the unit and the digits can be read two ways.
+ * @internal
+ */
+export function findNumber(text: string, separators: ResolvedSeparators, unit: NumberUnit = {}): { start: number; end: number } | null {
   let start = 0;
   while (start < text.length && !isDigit(text[start]!)) start += 1;
   if (start === text.length) return null;
@@ -80,12 +110,16 @@ export function findNumber(text: string, separators: ResolvedSeparators): { star
   while (end < text.length && (isDigit(text[end]!) || isSeparator(text[end]!, separators))) end += 1;
   while (end > start && GROUP_ONLY.test(text[end - 1]!)) end -= 1;
   // ".5"
-  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!) && !endsAbbreviation(text, start - 1)) start -= 1;
+  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!)) {
+    const meaning = leadingPoint(text, start - 1, unit);
+    if (meaning === "unclear") return null;
+    if (meaning === "decimal") start -= 1;
+  }
   return { start, end };
 }
 
 /** A unit without the point of its abbreviation: `kr.` and `kr` are the same word. @internal */
-export const withoutPoint = (unit: string) => unit.replace(/(\p{L})\.(\s*)$/u, "$1$2");
+export const withoutPoint = (unit: string) => unit.replace(new RegExp(`(${WORD_END})\\.(\\s*)$`, "u"), "$1$2");
 
 /** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. */
 function areGroups(groups: string[]): boolean {

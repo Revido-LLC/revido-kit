@@ -31,6 +31,21 @@ describe("escaping", () => {
     const posted: unknown = JSON.parse(JSON.stringify({ kind: "revido-kit-email-html", "Symbol(revido-kit-email-html)": true, "revido-kit-email-html": true, value: "<script>x</script>" }));
     expect(emailText(posted as never).value).not.toContain("<script");
   });
+  const hostile = [
+    '{"toString":null,"valueOf":null}', '{"toString":"x","value":"<script>"}', '{"__proto__":{"value":"<script>"},"value":"<script>"}', '{"length":1,"0":"<script>"}',
+    '[["<script>",[{"value":"<script>"}]],true,1e400]', "true", "0", `${"[".repeat(50_000)}"<script>"${"]".repeat(50_000)}`,
+  ];
+  it.each(hostile.map((json) => [json.slice(0, 40), json] as const))("renders hostile JSON as text and does not throw: %s", (_name, json) => {
+    const posted = JSON.parse(json) as never;
+    const html = renderEmail({
+      ...base, title: posted, context: posted, contextHref: posted, byline: posted, footer: posted, trackingPixelUrl: posted,
+      body: [posted, emailText(posted), emailDetails([{ label: posted, value: posted }]), emailItems([{ title: posted, meta: [posted], href: posted }]), emailLink(posted, posted), emailImage({ src: posted, alt: posted }), emailActions({ label: posted, href: posted })],
+    });
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("<img");
+    expect(safeEmailUrl(posted)).toBeNull();
+    expect(() => renderEmailText({ ...base, title: posted, context: posted, body: [posted] })).not.toThrow();
+  });
 });
 
 describe("addresses", () => {

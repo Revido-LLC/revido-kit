@@ -194,6 +194,7 @@ export function CurrencyField({
     decimals,
     allowsNegative: minValue < 0,
     units: units.split("\n"),
+    code: currency,
   }), [locale, currency, money, decimal, group, decimals, minValue, units]);
 
   const [firstValue] = useState(value);

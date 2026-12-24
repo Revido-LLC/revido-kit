@@ -13,6 +13,8 @@ export interface CurrencyTextOptions {
   groupSizes?: readonly [last: number, others: number];
   /** Words that may stand next to a pasted number, in lower case: "€", "eur", "lekë". */
   units: readonly string[];
+  /** The currency code of the field. */
+  code?: string | undefined;
 }
 
 export interface CurrencyText {
@@ -76,7 +78,7 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   const { separators, decimals, allowsNegative, units } = options;
   const refuse = (refusal: CurrencyFieldRefusal): CurrencyText => ({ text: raw, value: null, refusal, pending: typed });
   if (raw.trim() === "") return EMPTY_TEXT;
-  const range = findNumber(raw, separators);
+  const range = findNumber(raw, separators, options);
   const before = range ? raw.slice(0, range.start) : raw;
   const after = range ? raw.slice(range.end) : "";
   const negative = MINUS.test(before);
@@ -140,7 +142,7 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
 
   if (deleted && previous.refusal === null && raw.length === previous.text.length - 1) {
     const gone = previous.text[caret];
-    const range = findNumber(previous.text, separators);
+    const range = findNumber(previous.text, separators, options);
     const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
     if (range && at !== -1 && caret === range.start + at && /\p{Nd}/u.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };

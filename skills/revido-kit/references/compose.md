@@ -24,7 +24,7 @@ A versioned, JSON-safe page graph: a flat element map, no executable code.
 
 ```json
 {
-  "kitVersion": "0.34.0",
+  "kitVersion": "0.35.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {

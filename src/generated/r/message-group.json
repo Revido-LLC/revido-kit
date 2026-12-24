@@ -19,7 +19,7 @@
     {
       "path": "components/message-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-group\n// Supply your own: group\nimport { MessageGroup, Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-group\n// Supply your own: group, message\nimport { MessageGroup, Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>\n  );\n}\n"
     }
   ],
   "meta": {

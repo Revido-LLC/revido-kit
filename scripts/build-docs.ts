@@ -34,7 +34,7 @@ import type { ManifestComponent } from "../src/manifest/types";
 import { READINESS_GAPS } from "../src/manifest/readiness-gaps";
 import { kitMessageKeys } from "../src/lib/messages";
 import { messageUsage } from "./message-usage";
-import { exampleComponent, importSources } from "./example-component";
+import { commonSources, exampleComponent, importSources } from "./example-component";
 import { readableJson } from "./readable-json";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -783,7 +783,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         status: meta.status,
         description: meta.description,
         docs: info?.docs,
-        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
+        // Not the parent's: `Option` is a type, its part `PriorityIcon` is a component.
+        isTypeOnly: info?.isTypeOnly ? true : undefined,
         whenToUse: meta.whenToUse ?? [],
         whenNotToUse: meta.whenNotToUse ?? [],
         keyboard: meta.keyboard ?? [],
@@ -818,7 +819,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         slug: toSlug(name),
         description,
         docs: info?.docs,
-        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
+        // Not the parent's: `Option` is a type, its part `PriorityIcon` is a component.
+        isTypeOnly: info?.isTypeOnly ? true : undefined,
         whenToUse: [`Use ${name} when composing ${parent.component}.`, ...parent.whenToUse],
         whenNotToUse: [`Use ${parent.component} for the complete pattern rather than ${name} alone.`, ...parent.whenNotToUse],
         subcomponents: [],
@@ -885,11 +887,13 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
 
   /** shadcn-compatible private registry items (`@revido/kit/r.json`). */
   const exampleSources = new Map(roots.map(({ source }) => [source, importSources(readFileSync(resolve(root, source), "utf8"), (name) => publicPaths.get(name))] as const));
+  // What other example files import, for code that names a hook or an icon its own file does not use.
+  const sharedSources = commonSources([...exampleSources.values()]);
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
       const example = c.examples[0]?.code ?? `<${c.component} />`;
       // The example file knows its packages (React, icons, dates); every other Kit name has one public entry.
-      const sources = new Map([...publicPaths, ...(exampleSources.get(c.source) ?? [])]);
+      const sources = new Map([...sharedSources, ...publicPaths, ...(exampleSources.get(c.source) ?? [])]);
       const item = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
         name: c.slug,

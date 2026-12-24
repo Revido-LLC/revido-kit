@@ -26,26 +26,52 @@ export function importSources(source: string, kit: (name: string) => string | un
   return found;
 }
 
-/** Identifiers the code reads but does not declare: components, hooks, values and types. */
-function freeNames(source: ts.SourceFile): Set<string> {
-  const used = new Set<string>();
-  const declared = new Set<string>();
+/** The names several files import, without those they get from different packages: `Link` is a router's or an icon. */
+export function commonSources(all: readonly ImportSources[]): Map<string, string> {
+  const paths = new Map<string, Set<string>>();
+  for (const sources of all) for (const [name, path] of sources) paths.set(name, (paths.get(name) ?? new Set()).add(path));
+  return new Map([...paths].flatMap(([name, [path, ...others]]) => path !== undefined && others.length === 0 ? [[name, path] as const] : []));
+}
+
+/** Objects of the browser. An example can use the same word for a value of its own. */
+const BROWSER = new Set(["window", "document", "location", "navigator"]);
+
+/** The part of the code a declaration is known in: a parameter in its function, a constant in its block. */
+function scopeOf(declaration: ts.Node): ts.Node {
+  const isOwnName = ts.isFunctionDeclaration(declaration);
+  let node = declaration.parent;
+  while (!ts.isSourceFile(node) && !ts.isBlock(node) && !ts.isForStatement(node) && !ts.isForOfStatement(node) && (isOwnName || !ts.isFunctionLike(node))) node = node.parent;
+  return node;
+}
+
+/** Names the code reads but does not declare: components, hooks, values and types. True when one is read as a value. */
+function freeNames(source: ts.SourceFile): Map<string, boolean> {
+  const used: ts.Identifier[] = [];
+  const declared = new Map<string, Set<ts.Node>>();
   const visit = (node: ts.Node) => {
     if (ts.isIdentifier(node)) {
       const parent = node.parent as ts.Node & { name?: ts.Node; propertyName?: ts.Node; tagName?: ts.Node };
       const isMember = (ts.isPropertyAccessExpression(parent) || ts.isPropertyAssignment(parent) || ts.isPropertySignature(parent) || ts.isMethodDeclaration(parent) || ts.isJsxAttribute(parent)) && parent.name === node;
       const isDeclaration = (ts.isVariableDeclaration(parent) || ts.isParameter(parent) || ts.isBindingElement(parent) || ts.isFunctionDeclaration(parent) || ts.isTypeAliasDeclaration(parent) || ts.isInterfaceDeclaration(parent) || ts.isImportSpecifier(parent)) && parent.name === node;
       const isHtmlTag = parent.tagName === node && /^[a-z]/.test(node.text);
-      if (isDeclaration) declared.add(node.text);
-      else if (!isMember && !isHtmlTag && parent.propertyName !== node) used.add(node.text);
+      if (isDeclaration) declared.set(node.text, (declared.get(node.text) ?? new Set()).add(scopeOf(parent)));
+      // `document.body` is the browser's, `value={document}` is the app's.
+      else if (!isMember && !isHtmlTag && parent.propertyName !== node && !(BROWSER.has(node.text) && (ts.isPropertyAccessExpression(parent) || ts.isTypeOfExpression(parent)))) used.push(node);
     }
     ts.forEachChild(node, visit);
   };
   visit(source);
-  return new Set([...used].filter((name) => !declared.has(name)));
+  const free = new Map<string, boolean>();
+  for (const name of used) {
+    const scopes = declared.get(name.text);
+    if (scopes && ts.findAncestor(name, (node) => scopes.has(node))) continue;
+    free.set(name.text, free.get(name.text) || !ts.isTypeReferenceNode(name.parent));
+  }
+  return free;
 }
 
-const BROWSER = new Set(["window", "document", "location", "navigator", "undefined", "const", "HTMLElement"]);
+/** Known without an import, also where the build runs in Node. */
+const LANGUAGE = new Set(["undefined", "const", "HTMLElement"]);
 const indent = (code: string, spaces: number) => code.split("\n").map((line) => line && " ".repeat(spaces) + line).join("\n");
 
 /** A line comment between two elements would be shown as text. */
@@ -78,15 +104,15 @@ export function exampleComponent(code: string, { header, own, sources }: { heade
   const existing: ImportSources = importSources(code, () => undefined);
   const bare = omittedProps(code).replace(/^\s*["']use client["'];?[^\S\n]*\n?/, "").replace(/^import .*;\n?/gm, "").trim();
   const free = freeNames(parse(bare));
-  const byPath = new Map<string, Set<string>>([[own.path, new Set([own.isTypeOnly ? `type ${own.name}` : own.name])]]);
+  const byPath = new Map<string, Set<string>>([[own.path, new Set([own.isTypeOnly && !free.get(own.name) ? `type ${own.name}` : own.name])]]);
   const missing: string[] = [];
-  for (const name of free) {
+  for (const name of free.keys()) {
     if (name === own.name) continue;
     const path = existing.get(name) ?? sources.get(name);
     if (path) byPath.set(path, (byPath.get(path) ?? new Set()).add(name));
-    else if (!(name in globalThis) && !BROWSER.has(name)) missing.push(name);
+    else if (BROWSER.has(name) || (!(name in globalThis) && !LANGUAGE.has(name))) missing.push(name);
   }
   const imports = [...byPath].sort(([a], [b]) => Number(b === own.path) - Number(a === own.path) || a.localeCompare(b)).map(([path, names]) => `import { ${[...names].join(", ")} } from "${path}";`).join("\n");
   const supply = missing.length ? `// Supply your own: ${missing.join(", ")}\n` : "";
-  return `${isClient || [...free].some((name) => /^use[A-Z]/.test(name)) || /\son[A-Z]\w*=/.test(bare) ? '"use client";\n\n' : ""}${header}${supply}${imports}\n\n${wrap(bare)}\n`;
+  return `${isClient || [...free.keys()].some((name) => /^use[A-Z]/.test(name)) || /\son[A-Z]\w*=/.test(bare) ? '"use client";\n\n' : ""}${header}${supply}${imports}\n\n${wrap(bare)}\n`;
 }

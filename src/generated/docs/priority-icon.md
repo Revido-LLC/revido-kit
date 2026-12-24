@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type PriorityIcon } from "@revido/kit";`
+- Import: `import { PriorityIcon } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/priority-icon
 
 The Kit priority glyph family: increasing bars, an urgent alert, and no priority.

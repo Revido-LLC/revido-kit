@@ -45101,7 +45101,7 @@ Usage fragment · Supply the application values shown below.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionItemContent } from "@revido/kit";`
+- Import: `import { OptionItemContent } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/option-item-content
 
 Shared option row anatomy. Interactive parents own focus and selection;
@@ -45475,7 +45475,7 @@ Usage fragment · Supply the application values shown below.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type OptionLeadingContent } from "@revido/kit";`
+- Import: `import { OptionLeadingContent } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/option-leading-content
 
 The same decorative 16px leading box in lists, selected values and chips.
@@ -49421,7 +49421,7 @@ Usage fragment · Supply the application values shown below.
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { type PriorityIcon } from "@revido/kit";`
+- Import: `import { PriorityIcon } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/priority-icon
 
 The Kit priority glyph family: increasing bars, an urgent alert, and no priority.

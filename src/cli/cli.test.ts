@@ -129,6 +129,7 @@ describe("init", () => {
     ["a last import without semicolon", '@import "tailwindcss"', '@import "tailwindcss";\n@import "@revido/kit/css";'],
     ["one with a line after it", '@import "tailwindcss"\n', '@import "tailwindcss";\n@import "@revido/kit/css";\n'],
     ["three levels of brackets", '@import "tailwindcss" supports((display: grid) and (not (display: inline-grid)));\n', '@import "tailwindcss" supports((display: grid) and (not (display: inline-grid)));\n@import "@revido/kit/css";\n'],
+    ["four levels of brackets", '@import "tailwindcss" supports((a: b) and (not ((c: d) or (e: f))));\nbody {}\n', '@import "tailwindcss" supports((a: b) and (not ((c: d) or (e: f))));\n@import "@revido/kit/css";\nbody {}\n'],
     ["a source with a bracket", '@import "tailwindcss" source("../a)b");\n', '@import "tailwindcss" source("../a)b");\n@import "@revido/kit/css";\n'],
     ["the import, not the settings after it,", "@import 'tailwindcss';\n@plugin 'tailwindcss-animate';\n@config '../tw.ts';\n", "@import 'tailwindcss';\n@import \"@revido/kit/css\";\n@plugin 'tailwindcss-animate';\n@config '../tw.ts';\n"],
     ["Tailwind settings", '@config "./tw.js";\n@IMPORT "tailwindcss";\n', '@config "./tw.js";\n@IMPORT "tailwindcss";\n@import "@revido/kit/css";\n'],

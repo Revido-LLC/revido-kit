@@ -187,6 +187,8 @@ function caretAfterDigits(text: string, digits: number): number {
 export function groupCurrencyText(current: CurrencyText, options: CurrencyTextOptions): CurrencyText {
   const { separators, decimals } = options;
   if (current.refusal || current.value === null || current.pending === "") return current;
+  // "-0." has no value to keep its minus in, and may become -0.5.
+  if (current.value === 0 && MINUS.test(current.text)) return current;
   const at = decimalIndex(current.text, separators, current.pending);
   const digits = at === -1 ? 0 : Math.min(decimals, countDigits(current.text.slice(at)));
   const next = textFromValue(current.value, { ...options, decimals: digits });

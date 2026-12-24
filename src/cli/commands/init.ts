@@ -16,7 +16,7 @@ export const KIT_CSS_IMPORT = '@import "@revido/kit/css";';
 
 export const TAILWIND_CSS_IMPORT = '@import "tailwindcss";';
 
-const KIT_CSS_IMPORT_REGEX = /@import\s+(["'])@revido\/kit\/css\1\s*;?/gi;
+const KIT_CSS_IMPORT_REGEX = /@[iI][mM][pP][oO][rR][tT]\s+(["'])@revido\/kit\/css\1\s*;?/g;
 
 export type Framework = "next" | "vite" | "unknown";
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
@@ -170,10 +170,12 @@ export function ensureKitCssImport(css: string): EnsureImportResult {
     return { content, changed: true, removedDuplicates: matches.length - 1 };
   }
 
-  const top = LEADING_IMPORTS.exec(withoutComments(css))?.[0].length ?? 0;
+  const code = withoutComments(css);
+  // An import too unusual for the pattern still ends with its line.
+  const top = (LEADING_IMPORTS.exec(code) ?? /^(?:\s*@import[^\n]*(?:\n|$))+/i.exec(code))?.[0].length ?? 0;
   const before = css.slice(0, top).trimEnd(), newline = newlineOf(css);
   // The last statement of a file may go without its semicolon; one with an import after it may not.
-  const content = top === 0 ? `${KIT_CSS_IMPORT}${newline}${css}` : `${before}${/;\s*$/.test(withoutComments(before)) ? "" : ";"}${newline}${KIT_CSS_IMPORT}${css.slice(before.length)}`;
+  const content = top === 0 ? `${KIT_CSS_IMPORT}${newline}${css}` : `${before}${/;\s*$/.test(withoutComments(before)) || css.slice(top).trim() ? "" : ";"}${newline}${KIT_CSS_IMPORT}${css.slice(before.length)}`;
   return { content, changed: true, removedDuplicates: 0 };
 }
 

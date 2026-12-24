@@ -192,4 +192,12 @@ describe("SetupChecklist", () => {
     expect(window.localStorage.getItem("kit:card:billing-setup")).toBe("true");
     expect(screen.getByRole("button", { name: "Close checklist" })).toBeInTheDocument();
   });
+
+  it("puts the action under the text on phones and beside it from sm", () => {
+    const { container } = render(<SetupChecklist title="Billing setup" steps={SAMPLE_STEPS} />);
+    const [done, next] = Array.from(container.querySelectorAll('[data-slot="setup-checklist-step"]'));
+    expect(next).toHaveClass("flex-col", "sm:flex-row");
+    // A finished step only has its small badge, which fits beside the text at every width.
+    expect(done).not.toHaveClass("flex-col");
+  });
 });

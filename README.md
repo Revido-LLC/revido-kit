@@ -125,8 +125,10 @@ import { DatePicker, Skeleton } from "@revido/kit";
 </Suspense>
 ```
 
-`h-14` fits a labelled field, `h-82 w-64` a one-month Calendar. `Message`, `MessageGroup` and
-`Timeline` compare their dates with the current time: wrap them the same way, or pass `now`.
+`h-14` fits a labelled field, `h-82 w-64` a one-month Calendar. `Message`, `MessageGroup`,
+`Timeline` and `groupChatMessages` compare their dates with the current time: wrap them the same
+way, or pass `now`. `WorkSteps` and the activity in `RecordCommentStream` read the time too and take
+no `now`, so wrap those.
 
 ## Page frame
 

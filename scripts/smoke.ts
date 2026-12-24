@@ -21,6 +21,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pdfPackageFields, pdfPackageMentions } from "./build-package";
+import { allowedArtifactPath } from "./release-artifact";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SMOKE = join(KIT, "smoke");
@@ -40,8 +41,7 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(agent-actions|components|compose|email|pdf|theming)\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions|restyle|no-kit-restyle)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
-  const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
+  const problems = entries.filter((e) => !allowedArtifactPath.test(e)).map((e) => `unexpected file in tarball: ${e}`);
   for (const must of ["package/LICENSE", "package/THIRD_PARTY_NOTICES.md", "package/fonts/LICENSE.txt", "package/skills/revido-kit/SKILL.md", "package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/map/index.js", "package/dist/map/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/eslint/restyle.js", "package/eslint/restyle.d.ts", "package/eslint/no-kit-restyle.js", "package/eslint/no-kit-restyle.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }

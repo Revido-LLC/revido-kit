@@ -70,6 +70,7 @@
 - 76c4dac: `RecordDrawer`'s rail is exactly a third of the drawer again until its 22rem cap; a rounded percentage left it a fraction of a pixel short, and the title above it ends where the rail begins on wide drawers too. In the editor's `@` menu, a filter chosen by a type word (such as `deal acme`) now scrolls clear of the More control instead of being hidden under it. That row also measures right-to-left languages correctly.
 - Popover, Menu, Tooltip, Select, ComboBox and the date pickers no longer fade and zoom for people who turned motion off. The rule for it was missing, or lost to the opening animation. Copied examples for Toolbar, SortMenu, DisplayOptions, RecordDrawer and options now show every required prop.
 - 0541d71: SetupChecklist: on phones the button of a step goes under its text, which now gets the full width. Wider screens are unchanged.
+- Tabs: a press on a tab right after a server-rendered page loads is no longer lost. The tabs keep their elements when React takes over the page, and a press that began just before that moment selects the tab or opens its link once. A tab that had focus before that moment is where the arrow keys start.
 
 ## 0.35.0
 

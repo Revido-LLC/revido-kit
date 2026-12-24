@@ -14,6 +14,9 @@ Optional quick-range presets and several months side by side; the footer
 shows the length in days. Same keyboard and locale behaviour as Calendar.
 In forms use DateRangePicker.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Use RangeCalendar in Calendar.

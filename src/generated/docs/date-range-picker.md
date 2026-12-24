@@ -11,6 +11,9 @@ Start and end date segments in one field with a range-calendar popover.
 Use for periods (reporting ranges, leave, sprint dates).
 Phones show one month with quick ranges above; larger forms show two months.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Use DateRangePicker in DatePicker.

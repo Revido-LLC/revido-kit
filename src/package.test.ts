@@ -139,8 +139,18 @@ describe("Kit package manifest", () => {
     for (const peer of ["eslint", "eslint-plugin-better-tailwindcss"] as const) {
       expect(pkg.peerDependencies[peer]).toMatch(/^\^/);
       expect(pkg.peerDependenciesMeta[peer]).toEqual({ optional: true });
-      expect(pkg.devDependencies[peer]).toBe(pkg.peerDependencies[peer]);
+      expect(pkg.peerDependencies[peer].split(" || ")).toContain(pkg.devDependencies[peer]);
     }
+  });
+
+  it("installs next to the ESLint and Motion versions a new app gets, and the ones before", () => {
+    expect(pkg.peerDependencies.eslint.split(" || ")).toEqual(["^9", "^10"]);
+    expect(pkg.peerDependencies.motion.split(" || ")).toEqual(["^14.0.0", "^15.0.0"]);
+    // The unit tests run on the older version of each; the smoke test installs both.
+    const fixture = (name: string) => JSON.parse(readFileSync(new URL(`../smoke/${name}/package.json`, import.meta.url), "utf8"));
+    expect(pkg.devDependencies.eslint).toBe("^9");
+    expect(fixture("next").devDependencies.eslint).toMatch(/^10\./);
+    expect([fixture("next"), fixture("vite")].map((app) => app.dependencies.motion.split(".")[0]).sort()).toEqual(["14", "15"]);
   });
 
   it("has no workspace-only version ranges in what consumers install", () => {

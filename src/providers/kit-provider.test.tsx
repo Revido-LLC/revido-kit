@@ -54,6 +54,7 @@ describe("KitProvider", () => {
     render(<KitProvider motion={false}><Fade /></KitProvider>);
     // Give a lazy feature load the same chance it gets in the test above.
     await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(screen.getByTestId("fade").style.opacity).toBe("0");
+    // Motion 15 starts a hidden element at 0.001 instead of 0, so that browsers count it as painted.
+    expect(["0", "0.001"]).toContain(screen.getByTestId("fade").style.opacity);
   });
 });

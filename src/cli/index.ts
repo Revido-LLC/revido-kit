@@ -84,7 +84,7 @@ export function helpText(): string {
 Usage: revido <command> [options]
 
 Commands:
-  init                  Add the Kit stylesheet import to an app
+  init                  Add the Tailwind and Kit stylesheet imports to an app
   upgrade               Rewrite legacy Kit import paths
   add-recipe <slug>     Copy a registry recipe into the project
   find <words>          Search the installed components

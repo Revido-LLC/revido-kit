@@ -237,10 +237,10 @@
     "playground": "pnpm --filter @revido-kit/playground dev"
   },
   "peerDependencies": {
-    "eslint": "^9",
+    "eslint": "^9 || ^10",
     "eslint-plugin-better-tailwindcss": "^4.9.0",
     "lucide-react": "^1.54.0",
-    "motion": "^14.0.0",
+    "motion": "^14.0.0 || ^15.0.0",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",

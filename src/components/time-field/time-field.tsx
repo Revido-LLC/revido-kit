@@ -47,6 +47,9 @@ const touchSegment = "pointer-coarse:inline-flex pointer-coarse:h-(--size-step-1
  * does not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.
  * For a date with a time use DatePicker with `granularity`; for a duration use
  * NumberField with a unit.
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function TimeField<T extends TimeValue = TimeValue>({
   ref,

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -172,18 +172,63 @@ describe("init", () => {
     expect(readFileSync(cssPath, "utf8")).toBe('@import "./styles/base.css";\n@import "@revido/kit/css";\n');
   });
 
-  it("names the stylesheet that loads Tailwind instead of loading it twice", async () => {
-    const dir = nextProject();
-    const cssPath = join(dir, "app", "globals.css");
-    writeFileSync(cssPath, "body { margin: 0; }\n");
-    mkdirSync(join(dir, "node_modules", "other"), { recursive: true });
-    writeFileSync(join(dir, "node_modules", "other", "index.css"), '@import "tailwindcss";\n');
-    mkdirSync(join(dir, "styles"));
-    writeFileSync(join(dir, "styles", "tailwind.css"), '@import "tailwindcss";\n');
-    const captured = capture();
-    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
-    expect(readFileSync(cssPath, "utf8")).not.toContain('@import "tailwindcss"');
-    expect(captured.err.join("\n")).toContain("Tailwind is loaded by styles/tailwind.css, not by app/globals.css.");
+  describe("when another stylesheet loads Tailwind", () => {
+    const setUp = (files: Record<string, string>) => {
+      const dir = nextProject();
+      for (const [file, css] of Object.entries({ "app/globals.css": "body { margin: 0; }\n", ...files })) {
+        mkdirSync(join(dir, file, ".."), { recursive: true });
+        writeFileSync(join(dir, file), css);
+      }
+      return { dir, read: (file: string) => readFileSync(join(dir, file), "utf8") };
+    };
+    const init = async (dir: string) => {
+      const captured = capture();
+      expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+      return captured;
+    };
+    const both = '@import "tailwindcss";\n@import "@revido/kit/css";\n';
+
+    it("puts the Kit import there, once", async () => {
+      const { dir, read } = setUp({ "styles/tailwind.css": '@import "tailwindcss";\n' });
+      await init(dir);
+      expect(read("styles/tailwind.css")).toBe(both);
+      expect(read("app/globals.css")).toBe("body { margin: 0; }\n");
+      const before = snapshotTree(dir);
+      expect((await init(dir)).out.join("\n")).toContain("Nothing to do.");
+      expect(snapshotTree(dir)).toEqual(before);
+    });
+
+    it("asks to remove a Kit import that Tailwind never sees", async () => {
+      const { dir, read } = setUp({ "app/globals.css": '@import "@revido/kit/css";\n', "styles/tailwind.css": '@import "tailwindcss";\n' });
+      expect((await init(dir)).err.join("\n")).toContain('Remove @import "@revido/kit/css"; from app/globals.css.');
+      expect(read("styles/tailwind.css")).toBe(both);
+    });
+
+    it("keeps the Kit import in a stylesheet that it imports", async () => {
+      const { dir, read } = setUp({ "styles/tailwind.css": '@import "tailwindcss";\n@import "../app/globals.css";\n' });
+      await init(dir);
+      expect(read("app/globals.css")).toBe('@import "@revido/kit/css";\nbody { margin: 0; }\n');
+      expect(read("styles/tailwind.css")).not.toContain("@revido/kit");
+    });
+
+    it("ignores packages, built files and other apps", async () => {
+      const tailwind = '@import "tailwindcss";\n';
+      const { dir, read } = setUp({ "node_modules/other/index.css": tailwind, "public/legacy.css": tailwind, "storybook-static/x.css": tailwind, "examples/demo/style.css": tailwind, "examples/demo/package.json": "{}" });
+      await init(dir);
+      expect(read("app/globals.css")).toBe(`${both}body { margin: 0; }\n`);
+    });
+
+    it.skipIf(process.getuid?.() === 0)("passes over what it may not read", async () => {
+      const { dir, read } = setUp({ "secret/a.css": "", "app/locked.css": "" });
+      chmodSync(join(dir, "app/locked.css"), 0);
+      chmodSync(join(dir, "secret"), 0);
+      try {
+        await init(dir);
+      } finally {
+        chmodSync(join(dir, "secret"), 0o700);
+      }
+      expect(read("app/globals.css")).toBe(`${both}body { margin: 0; }\n`);
+    });
   });
 
   it("explains Tailwind 3 directives instead of loading Tailwind twice", async () => {

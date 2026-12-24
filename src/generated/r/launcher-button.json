@@ -16,7 +16,7 @@
     {
       "path": "components/launcher-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/launcher-button\n// Supply your own: RevMarkCircle, openRev\nimport { LauncherButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask Rev anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/launcher-button\n// Supply your own: RevMarkCircle, openRev\nimport { LauncherButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask Rev anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
     }
   ],
   "meta": {

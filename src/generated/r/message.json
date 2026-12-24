@@ -19,7 +19,7 @@
     {
       "path": "components/message.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message\n// Supply your own: message, setPreviewItem\nimport { Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message\n// Supply your own: message, setPreviewItem\nimport { Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
     }
   ],
   "meta": {

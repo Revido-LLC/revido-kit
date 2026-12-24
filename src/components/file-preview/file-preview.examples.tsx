@@ -9,8 +9,8 @@ const text = "data:text/plain;charset=utf-8," + encodeURIComponent("Order 1042\n
 
 export const { meta, examples } = defineExamples({
   component: "FilePreview", category: "data-display", status: "stable",
-  keyboard: ["Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons."],
-  description: "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+  keyboard: ["Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.", "Without a PDF loader the browser's own viewer handles keys inside its frame."],
+  description: "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
   whenToUse: ["Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."],
   whenNotToUse: ["Attachment lists and thumbnails — use an attachment chip that opens this previewer.", "Editing documents."],
   tokens: ["background-raised", "background-sunken", "border", "border-border-subtle", "shadow-card"], related: ["Dialog", "EmptyState", "FilePreviewDialog"],
@@ -21,7 +21,7 @@ export const { meta, examples } = defineExamples({
   { name: "Text",
   description: "Shows text with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.", render: () => <div className="flex h-(--size-step-40)"><FilePreview src={text} name="order.txt" type="text/plain" /></div>, code: `<FilePreview src={objectUrl} name="order.txt" type="text/plain" blob={textBlob} />` },
   { name: "PDF in a dialog body",
-  description: "Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.", render: () => <p className="text-body text-foreground-secondary">Pass a PDF object URL; pages render with pdf.js at the container width.</p>, code: `<DialogBody>
+  description: "Shows a PDF from its bytes in a dialog. Use it with setPdfLoader so every browser, phones included, gets the same viewer.", render: () => <p className="text-body text-foreground-secondary">Pass the PDF as a blob. It opens in the browser's own viewer, or as pages at the container width once the app calls setPdfLoader.</p>, code: `<DialogBody>
   <div className="flex h-[80vh] flex-col">
     <FilePreview src={pdfUrl} blob={pdfBlob} name="invoice.pdf" type="application/pdf" fallback={<Button href={pdfUrl} download>Download</Button>} />
   </div>

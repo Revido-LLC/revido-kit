@@ -12287,7 +12287,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
       "whenToUse": ["Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."],
       "whenNotToUse": ["Attachment lists and thumbnails — use an attachment chip that opens this previewer.","Editing documents."],
       "props": {
@@ -12298,11 +12298,15 @@ export const manifest: KitManifest = {
           "type": {"type":"string","description":"Media type; the extension is used when absent."},
           "blob": {
             "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-            "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+            "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent."
           },
           "text": {"type":"string","description":"Text content for text files, when the app already read it."},
           "fallback": {"x-kit":"node","description":"Shown for unsupported types and for files that fail to render (e.g. a download action)."},
-          "maxPages": {"type":"number","description":"PDF pages rendered at most; the rest are summarized. Default 40.","default":40},
+          "maxPages": {
+            "type": "number",
+            "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
+            "default": 40
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."

@@ -8,6 +8,7 @@ import {useRouter} from 'next/navigation';
 import {composeErrorMessage} from './errors';
 import {brandPromptSuffix, loadBrandGuide, saveBrandGuide, themeFromGuide, type BrandGuide} from '../brand/brand-model';
 import {findTypeface} from '../brand/typefaces';
+import '../catalog/pdf-loader';
 import {quickProjectEdits, studioStarters, type StudioSeed} from './starters';
 type Mode='embedded'|'workspace'|'share';
 /** `unavailable`: the builder loaded, but AI page generation is switched off, so only its starters work. */

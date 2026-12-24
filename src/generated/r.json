@@ -621,7 +621,7 @@
         "name": "file-preview",
         "type": "registry:ui",
         "title": "FilePreview",
-        "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
+        "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text."
       },
       {
         "name": "file-preview-dialog",
@@ -1945,7 +1945,7 @@
         {
           "path": "components/address-fields.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/address-fields\n// Supply your own: setAddress\nimport { AddressFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/address-fields\n// Supply your own: setAddress\nimport { AddressFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -1974,7 +1974,7 @@
         {
           "path": "components/alert-dialog.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: deleteProject\nimport { AlertDialog, DialogTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: deleteProject\nimport { AlertDialog, DialogTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2091,7 +2091,7 @@
         {
           "path": "components/attachment-chip.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-chip\n// Supply your own: file, removeFile\nimport { AttachmentChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-chip\n// Supply your own: file, removeFile\nimport { AttachmentChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2151,7 +2151,7 @@
         {
           "path": "components/attachment-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-preview\n// Supply your own: file, fileText, setOpen\nimport { AttachmentPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-preview\n// Supply your own: file, fileText, setOpen\nimport { AttachmentPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2509,7 +2509,7 @@
         {
           "path": "components/calendar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/calendar\n// Supply your own: date, setDate\nimport { Calendar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Calendar aria-label=\"Due date\" value={date} onChange={setDate} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/calendar\n// Supply your own: date, setDate\nimport { Calendar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Calendar aria-label=\"Due date\" value={date} onChange={setDate} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2757,7 +2757,7 @@
         {
           "path": "components/chat-bubble.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-bubble\n// Supply your own: openPicker, reply, edit, copy\nimport { ChatBubble, ChatMessageActions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-bubble\n// Supply your own: openPicker, reply, edit, copy\nimport { ChatBubble, ChatMessageActions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2787,7 +2787,7 @@
         {
           "path": "components/chat-composer-shell.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-composer-shell\n// Supply your own: cancelReply, editor\nimport { ChatComposerShell, ChatReplyPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-composer-shell\n// Supply your own: cancelReply, editor\nimport { ChatComposerShell, ChatReplyPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2817,7 +2817,7 @@
         {
           "path": "components/chat-day-separator.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-day-separator\n// Supply your own: messages, hasOlder, loadOlder\nimport { ChatDaySeparator, ChatThread, ChatMessageGroup, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>\n      <ChatDaySeparator>Today</ChatDaySeparator>\n      <ChatMessageGroup sender=\"Jan\" direction=\"in\">\n        <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" text=\"Ready to review.\" />\n      </ChatMessageGroup>\n    </ChatThread>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-day-separator\n// Supply your own: messages, hasOlder, loadOlder\nimport { ChatDaySeparator, ChatThread, ChatMessageGroup, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>\n      <ChatDaySeparator>Today</ChatDaySeparator>\n      <ChatMessageGroup sender=\"Jan\" direction=\"in\">\n        <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" text=\"Ready to review.\" />\n      </ChatMessageGroup>\n    </ChatThread>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2846,7 +2846,7 @@
         {
           "path": "components/chat-message-actions.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-message-actions\n// Supply your own: openPicker, reply, edit, copy\nimport { ChatMessageActions, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-message-actions\n// Supply your own: openPicker, reply, edit, copy\nimport { ChatMessageActions, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2876,7 +2876,7 @@
         {
           "path": "components/chat-message-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-message-group\n// Supply your own: messages, hasOlder, loadOlder\nimport { ChatMessageGroup, ChatThread, ChatDaySeparator, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>\n      <ChatDaySeparator>Today</ChatDaySeparator>\n      <ChatMessageGroup sender=\"Jan\" direction=\"in\">\n        <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" text=\"Ready to review.\" />\n      </ChatMessageGroup>\n    </ChatThread>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-message-group\n// Supply your own: messages, hasOlder, loadOlder\nimport { ChatMessageGroup, ChatThread, ChatDaySeparator, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>\n      <ChatDaySeparator>Today</ChatDaySeparator>\n      <ChatMessageGroup sender=\"Jan\" direction=\"in\">\n        <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" text=\"Ready to review.\" />\n      </ChatMessageGroup>\n    </ChatThread>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2904,7 +2904,7 @@
         {
           "path": "components/chat-reaction-picker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-reaction-picker\n// Supply your own: reaction, setReaction\nimport { ChatReactionPicker, PopoverTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-reaction-picker\n// Supply your own: reaction, setReaction\nimport { ChatReactionPicker, PopoverTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2931,7 +2931,7 @@
         {
           "path": "components/chat-reply-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-reply-preview\n// Supply your own: cancelReply, editor\nimport { ChatReplyPreview, ChatComposerShell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-reply-preview\n// Supply your own: cancelReply, editor\nimport { ChatReplyPreview, ChatComposerShell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3187,7 +3187,7 @@
         {
           "path": "components/citation-marker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/citation-marker\n// Supply your own: openSource\nimport { CitationMarker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/citation-marker\n// Supply your own: openSource\nimport { CitationMarker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3243,7 +3243,7 @@
         {
           "path": "components/color-picker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/color-picker\n// Supply your own: color, setColor\nimport { ColorPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/color-picker\n// Supply your own: color, setColor\nimport { ColorPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3270,7 +3270,7 @@
         {
           "path": "components/combo-box.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/combo-box\n// Supply your own: clients, clientId, setClientId\nimport { ComboBox } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboBox label=\"Client\" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/combo-box\n// Supply your own: clients, clientId, setClientId\nimport { ComboBox } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComboBox label=\"Client\" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3328,7 +3328,7 @@
         {
           "path": "components/command.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command\n// Supply your own: router\nimport { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command\n// Supply your own: router\nimport { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3386,7 +3386,7 @@
         {
           "path": "components/command-empty.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-empty\n// Supply your own: router\nimport { CommandEmpty, Command, CommandInput, CommandList, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-empty\n// Supply your own: router\nimport { CommandEmpty, Command, CommandInput, CommandList, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3415,7 +3415,7 @@
         {
           "path": "components/command-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-group\n// Supply your own: router\nimport { CommandGroup, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-group\n// Supply your own: router\nimport { CommandGroup, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3444,7 +3444,7 @@
         {
           "path": "components/command-input.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-input\n// Supply your own: router\nimport { CommandInput, Command, CommandList, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-input\n// Supply your own: router\nimport { CommandInput, Command, CommandList, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3473,7 +3473,7 @@
         {
           "path": "components/command-item.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-item\n// Supply your own: router\nimport { CommandItem, Command, CommandInput, CommandList, CommandEmpty, CommandGroup } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-item\n// Supply your own: router\nimport { CommandItem, Command, CommandInput, CommandList, CommandEmpty, CommandGroup } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3502,7 +3502,7 @@
         {
           "path": "components/command-list.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-list\n// Supply your own: router\nimport { CommandList, Command, CommandInput, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-list\n// Supply your own: router\nimport { CommandList, Command, CommandInput, CommandEmpty, CommandGroup, CommandItem } from \"@revido/kit\";\nimport { FolderKanban } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3531,7 +3531,7 @@
         {
           "path": "components/command-loading.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-loading\n// Supply your own: query, setQuery, isLoading, results, open\nimport { CommandLoading, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Search\" shouldFilter={false}>\n      <CommandInput value={query} onValueChange={setQuery} placeholder=\"Search projects…\" />\n      <CommandList>\n        {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}\n        {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}\n        {results.map((p) => (\n          <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>\n        ))}\n      </CommandList>\n    </Command>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-loading\n// Supply your own: query, setQuery, isLoading, results, open\nimport { CommandLoading, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Search\" shouldFilter={false}>\n      <CommandInput value={query} onValueChange={setQuery} placeholder=\"Search projects…\" />\n      <CommandList>\n        {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}\n        {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}\n        {results.map((p) => (\n          <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>\n        ))}\n      </CommandList>\n    </Command>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3587,7 +3587,7 @@
         {
           "path": "components/command-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-trigger\n// Supply your own: open, openWithText\nimport { CommandTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CommandTrigger label=\"Search and commands\" shortcut=\"⌘ K\" onPress={open} onSearchText={openWithText} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/command-trigger\n// Supply your own: open, openWithText\nimport { CommandTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CommandTrigger label=\"Search and commands\" shortcut=\"⌘ K\" onPress={open} onSearchText={openWithText} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3731,7 +3731,7 @@
         {
           "path": "components/conversation-empty.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-empty\n// Supply your own: handleSuggestion\nimport { ConversationEmpty } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-empty\n// Supply your own: handleSuggestion\nimport { ConversationEmpty } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3965,7 +3965,7 @@
         {
           "path": "components/cursor-pagination.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/cursor-pagination\n// Supply your own: history, result, loadPrevious, loadNext, pending, rows\nimport { CursorPagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel=\"Previous gaps\" nextLabel=\"Next gaps\" />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/cursor-pagination\n// Supply your own: history, result, loadPrevious, loadNext, pending, rows\nimport { CursorPagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel=\"Previous gaps\" nextLabel=\"Next gaps\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3994,7 +3994,7 @@
         {
           "path": "components/data-grid.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-grid\n// Supply your own: rows, columns, saveCell, openDrawer\nimport { DataGrid } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-grid\n// Supply your own: rows, columns, saveCell, openDrawer\nimport { DataGrid } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4165,7 +4165,7 @@
         {
           "path": "components/dialog-body.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-body\n// Supply your own: previewOpen, setPreviewOpen, image\nimport { DialogBody, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n      <DialogBody>{image}</DialogBody>\n    </Dialog>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-body\n// Supply your own: previewOpen, setPreviewOpen, image\nimport { DialogBody, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n      <DialogBody>{image}</DialogBody>\n    </Dialog>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4339,7 +4339,7 @@
         {
           "path": "components/dialog-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-trigger\n// Supply your own: deleteProject\nimport { DialogTrigger, Button, AlertDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-trigger\n// Supply your own: deleteProject\nimport { DialogTrigger, Button, AlertDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4395,7 +4395,7 @@
         {
           "path": "components/display-options.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/display-options\n// Supply your own: display, defaults, setDisplay\nimport { DisplayOptions, KitProvider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider locale=\"nl-NL\" messages={{\n      \"Display options\": \"Weergaveopties\",\n      \"{label}, customised\": \"{label}, aangepast\",\n      \"Grouping\": \"Groepering\",\n      \"No grouping\": \"Geen groepering\",\n      \"Reset to default\": \"Standaard herstellen\",\n    }}>\n      <DisplayOptions label=\"Weergave\" value={display} defaultValue={defaults} onChange={setDisplay} />\n    </KitProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/display-options\n// Supply your own: display, defaults, setDisplay\nimport { DisplayOptions, KitProvider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider locale=\"nl-NL\" messages={{\n      \"Display options\": \"Weergaveopties\",\n      \"{label}, customised\": \"{label}, aangepast\",\n      \"Grouping\": \"Groepering\",\n      \"No grouping\": \"Geen groepering\",\n      \"Reset to default\": \"Standaard herstellen\",\n    }}>\n      <DisplayOptions label=\"Weergave\" value={display} defaultValue={defaults} onChange={setDisplay} />\n    </KitProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4422,7 +4422,7 @@
         {
           "path": "components/draft-status.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/draft-status\n// Supply your own: sync\nimport { DraftStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/draft-status\n// Supply your own: sync\nimport { DraftStatus } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4546,7 +4546,7 @@
         {
           "path": "components/editor-provider.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/editor-provider\n// Supply your own: usersSource, docsSource, issuesSource, projectsSource, draft, send\nimport { EditorProvider, Editor, EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  const projectSources = [\n    usersSource,\n    { ...docsSource, trigger: \"[[\" },\n    { ...issuesSource, trigger: \"#\" },\n    projectsSource,\n  ];\n\n  return (\n    <EditorProvider sources={projectSources}>\n      <Editor aria-label=\"Project document\" value={document} />\n      <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n    </EditorProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/editor-provider\n// Supply your own: usersSource, docsSource, issuesSource, projectsSource, draft, send\nimport { EditorProvider, Editor, EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  const projectSources = [\n    usersSource,\n    { ...docsSource, trigger: \"[[\" },\n    { ...issuesSource, trigger: \"#\" },\n    projectsSource,\n  ];\n\n  return (\n    <EditorProvider sources={projectSources}>\n      <Editor aria-label=\"Project document\" value={document} />\n      <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n    </EditorProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4719,7 +4719,7 @@
         {
           "path": "components/file-drop-zone.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-drop-zone\n// Supply your own: importFiles\nimport { FileDropZone } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-drop-zone\n// Supply your own: importFiles\nimport { FileDropZone } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4734,7 +4734,7 @@
       "name": "file-preview",
       "type": "registry:ui",
       "title": "FilePreview",
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -4777,7 +4777,7 @@
         {
           "path": "components/file-preview-dialog.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-preview-dialog\n// Supply your own: open, setOpen, url, download\nimport { FilePreviewDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/file-preview-dialog\n// Supply your own: open, setOpen, url, download\nimport { FilePreviewDialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreviewDialog isOpen={open} onOpenChange={setOpen} title=\"Brand mark\" name=\"brand-mark.svg\" type=\"image/svg+xml\" src={url} onDownload={download} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4806,7 +4806,7 @@
         {
           "path": "components/filter-bar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-bar\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { FilterBar, Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-bar\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { FilterBar, Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions /* … */ value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4835,7 +4835,7 @@
         {
           "path": "components/filter-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-button\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { FilterButton, Toolbar, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-button\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { FilterButton, Toolbar, SortMenu, ToolbarSeparator, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions /* … */ value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4864,7 +4864,7 @@
         {
           "path": "components/filter-chips.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-chips\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { FilterChips, Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/filter-chips\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { FilterChips, Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions /* … */ value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5116,7 +5116,7 @@
         {
           "path": "components/inline-add-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/inline-add-row\n// Supply your own: createTask, openTaskForm\nimport { InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineAddRow label=\"Add task\" onCreate={createTask} onOpenFullForm={openTaskForm} compact />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/inline-add-row\n// Supply your own: createTask, openTaskForm\nimport { InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineAddRow label=\"Add task\" onCreate={createTask} onOpenFullForm={openTaskForm} compact />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5491,7 +5491,7 @@
         {
           "path": "components/kanban-empty-state.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-empty-state\n// Supply your own: setNodeRef, isOver, addItem\nimport { KanbanEmptyState, KanbanColumn } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanColumn name=\"Doing\" count={0} statusIcon=\"in-progress\" setNodeRef={setNodeRef} isOver={isOver}>\n      <KanbanEmptyState isOver={isOver} message=\"No items\" onAction={addItem} actionLabel=\"Add item\" />\n    </KanbanColumn>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-empty-state\n// Supply your own: setNodeRef, isOver, addItem\nimport { KanbanEmptyState, KanbanColumn } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanColumn name=\"Doing\" count={0} statusIcon=\"in-progress\" setNodeRef={setNodeRef} isOver={isOver}>\n      <KanbanEmptyState isOver={isOver} message=\"No items\" onAction={addItem} actionLabel=\"Add item\" />\n    </KanbanColumn>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5655,7 +5655,7 @@
         {
           "path": "components/launcher-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/launcher-button\n// Supply your own: RevMarkCircle, openRev\nimport { LauncherButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask Rev anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/launcher-button\n// Supply your own: RevMarkCircle, openRev\nimport { LauncherButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask Rev anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5739,7 +5739,7 @@
         {
           "path": "components/list-row-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/list-row-button\n// Supply your own: excerpt, time, open\nimport { ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/list-row-button\n// Supply your own: excerpt, time, open\nimport { ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5911,7 +5911,7 @@
         {
           "path": "components/map-pin-picker.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-pin-picker\n// Supply your own: mapsKey, mapId, point, setPoint\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-120) min-w-0\">\n        <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-pin-picker\n// Supply your own: mapsKey, mapId, point, setPoint\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-120) min-w-0\">\n        <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5969,7 +5969,7 @@
         {
           "path": "components/map-route.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-route\n// Supply your own: googleMapsKey, googleMapId, depot, stops, garage, encodedPolyline, selectedId, setSelectedId\nimport { MapRoute, MapProvider, MapView, MapMarker } from \"@revido/kit/map\";\nimport { Home, Flag } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={googleMapsKey} mapId={googleMapId}>\n      <div className=\"flex h-(--size-step-128)\">\n        <MapView label=\"Today's deliveries\" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>\n          <MapRoute path={encodedPolyline} />\n          <MapMarker position={depot} label=\"Start: depot\" icon={Home} tone=\"neutral\" />\n          {stops.map((stop, index) => (\n            <MapMarker\n              key={stop.id}\n              position={stop.position}\n              label={stop.name}\n              number={index + 1}\n              isSelected={stop.id === selectedId}\n              onPress={() => setSelectedId(stop.id)}\n            />\n          ))}\n          <MapMarker position={garage} label=\"End: garage\" icon={Flag} tone=\"neutral\" />\n        </MapView>\n      </div>\n    </MapProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-route\n// Supply your own: googleMapsKey, googleMapId, depot, stops, garage, encodedPolyline, selectedId, setSelectedId\nimport { MapRoute, MapProvider, MapView, MapMarker } from \"@revido/kit/map\";\nimport { Home, Flag } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={googleMapsKey} mapId={googleMapId}>\n      <div className=\"flex h-(--size-step-128)\">\n        <MapView label=\"Today's deliveries\" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>\n          <MapRoute path={encodedPolyline} />\n          <MapMarker position={depot} label=\"Start: depot\" icon={Home} tone=\"neutral\" />\n          {stops.map((stop, index) => (\n            <MapMarker\n              key={stop.id}\n              position={stop.position}\n              label={stop.name}\n              number={index + 1}\n              isSelected={stop.id === selectedId}\n              onPress={() => setSelectedId(stop.id)}\n            />\n          ))}\n          <MapMarker position={garage} label=\"End: garage\" icon={Flag} tone=\"neutral\" />\n        </MapView>\n      </div>\n    </MapProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5997,7 +5997,7 @@
         {
           "path": "components/map-split.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-split\n// Supply your own: stops, setStops, depot\nimport { MapSplit, MapView, MapRoute, MapMarker } from \"@revido/kit/map\";\nimport { ListView, reorderListItems, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  const numbered = stops.map((stop, index) => ({ ...stop, number: index + 1 }));\n\n  return (\n    <div className=\"flex h-(--size-step-160)\">\n      <MapSplit\n        listLabel=\"Stops\"\n        mapLabel=\"Map\"\n        list={\n          <ListView\n            aria-label=\"Stops in driving order\"\n            items={numbered}\n            selectionMode=\"none\"\n            onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}\n          >\n            {(stop) => (\n              <ListRow\n                id={stop.id}\n                title={stop.name}\n                subtitle={stop.area}\n                leading={{ kind: \"icon\", icon: <span className=\"text-xs font-semibold tabular-nums\">{stop.number}</span> }}\n              />\n            )}\n          </ListView>\n        }\n        map={\n          <MapView label=\"Route of the day\" defaultCenter={depot} fitTo={stops.map((stop) => stop.position)}>\n            <MapRoute path={stops.map((stop) => stop.position)} />\n            {numbered.map((stop) => (\n              <MapMarker key={stop.id} position={stop.position} label={stop.name} number={stop.number} />\n            ))}\n          </MapView>\n        }\n      />\n    </div>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-split\n// Supply your own: stops, setStops, depot\nimport { MapSplit, MapView, MapRoute, MapMarker } from \"@revido/kit/map\";\nimport { ListView, reorderListItems, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  const numbered = stops.map((stop, index) => ({ ...stop, number: index + 1 }));\n\n  return (\n    <div className=\"flex h-(--size-step-160)\">\n      <MapSplit\n        listLabel=\"Stops\"\n        mapLabel=\"Map\"\n        list={\n          <ListView\n            aria-label=\"Stops in driving order\"\n            items={numbered}\n            selectionMode=\"none\"\n            onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}\n          >\n            {(stop) => (\n              <ListRow\n                id={stop.id}\n                title={stop.name}\n                subtitle={stop.area}\n                leading={{ kind: \"icon\", icon: <span className=\"text-xs font-semibold tabular-nums\">{stop.number}</span> }}\n              />\n            )}\n          </ListView>\n        }\n        map={\n          <MapView label=\"Route of the day\" defaultCenter={depot} fitTo={stops.map((stop) => stop.position)}>\n            <MapRoute path={stops.map((stop) => stop.position)} />\n            {numbered.map((stop) => (\n              <MapMarker key={stop.id} position={stop.position} label={stop.name} number={stop.number} />\n            ))}\n          </MapView>\n        }\n      />\n    </div>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6026,7 +6026,7 @@
         {
           "path": "components/map-view.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-view\n// Supply your own: googleMapsKey, googleMapId, depot, stops, garage, encodedPolyline, selectedId, setSelectedId\nimport { MapView, MapProvider, MapRoute, MapMarker } from \"@revido/kit/map\";\nimport { Home, Flag } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={googleMapsKey} mapId={googleMapId}>\n      <div className=\"flex h-(--size-step-128)\">\n        <MapView label=\"Today's deliveries\" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>\n          <MapRoute path={encodedPolyline} />\n          <MapMarker position={depot} label=\"Start: depot\" icon={Home} tone=\"neutral\" />\n          {stops.map((stop, index) => (\n            <MapMarker\n              key={stop.id}\n              position={stop.position}\n              label={stop.name}\n              number={index + 1}\n              isSelected={stop.id === selectedId}\n              onPress={() => setSelectedId(stop.id)}\n            />\n          ))}\n          <MapMarker position={garage} label=\"End: garage\" icon={Flag} tone=\"neutral\" />\n        </MapView>\n      </div>\n    </MapProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-view\n// Supply your own: googleMapsKey, googleMapId, depot, stops, garage, encodedPolyline, selectedId, setSelectedId\nimport { MapView, MapProvider, MapRoute, MapMarker } from \"@revido/kit/map\";\nimport { Home, Flag } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={googleMapsKey} mapId={googleMapId}>\n      <div className=\"flex h-(--size-step-128)\">\n        <MapView label=\"Today's deliveries\" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>\n          <MapRoute path={encodedPolyline} />\n          <MapMarker position={depot} label=\"Start: depot\" icon={Home} tone=\"neutral\" />\n          {stops.map((stop, index) => (\n            <MapMarker\n              key={stop.id}\n              position={stop.position}\n              label={stop.name}\n              number={index + 1}\n              isSelected={stop.id === selectedId}\n              onPress={() => setSelectedId(stop.id)}\n            />\n          ))}\n          <MapMarker position={garage} label=\"End: garage\" icon={Flag} tone=\"neutral\" />\n        </MapView>\n      </div>\n    </MapProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6054,7 +6054,7 @@
         {
           "path": "components/menu.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu\n// Supply your own: run\nimport { Menu, MenuTrigger, Button, MenuItem, SubmenuTrigger, MenuSeparator } from \"@revido/kit\";\nimport { Ellipsis, Pencil, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu\n// Supply your own: run\nimport { Menu, MenuTrigger, Button, MenuItem, SubmenuTrigger, MenuSeparator } from \"@revido/kit\";\nimport { Ellipsis, Pencil, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6110,7 +6110,7 @@
         {
           "path": "components/menu-section.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu-section\n// Supply your own: groupBy, setGroupBy\nimport { MenuSection, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Menu aria-label=\"Display options\">\n      <MenuSection title=\"Group by\" selectionMode=\"single\" selectedKeys={groupBy} onSelectionChange={setGroupBy}>\n        <MenuItem id=\"status\">Status</MenuItem>\n      </MenuSection>\n    </Menu>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu-section\n// Supply your own: groupBy, setGroupBy\nimport { MenuSection, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Menu aria-label=\"Display options\">\n      <MenuSection title=\"Group by\" selectionMode=\"single\" selectedKeys={groupBy} onSelectionChange={setGroupBy}>\n        <MenuItem id=\"status\">Status</MenuItem>\n      </MenuSection>\n    </Menu>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6197,7 +6197,7 @@
         {
           "path": "components/message.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message\n// Supply your own: message, setPreviewItem\nimport { Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message\n// Supply your own: message, setPreviewItem\nimport { Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6259,7 +6259,7 @@
         {
           "path": "components/message-edit-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-edit-button\n// Supply your own: startEditing, editing, draft, setDraft, resend, cancel, message\nimport { MessageEditButton, Message, Button } from \"@revido/kit\";\nimport { EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label=\"Edit message\" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: \"Save and resend\" }} footer={{ left: <Button variant=\"ghost\" size=\"sm\" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-edit-button\n// Supply your own: startEditing, editing, draft, setDraft, resend, cancel, message\nimport { MessageEditButton, Message, Button } from \"@revido/kit\";\nimport { EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label=\"Edit message\" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: \"Save and resend\" }} footer={{ left: <Button variant=\"ghost\" size=\"sm\" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6348,7 +6348,7 @@
         {
           "path": "components/message-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-preview\n// Supply your own: open, send\nimport { MessagePreview, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-preview\n// Supply your own: open, send\nimport { MessagePreview, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6487,7 +6487,7 @@
         {
           "path": "components/number-field.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/number-field\n// Supply your own: amount, setAmount\nimport { NumberField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/number-field\n// Supply your own: amount, setAmount\nimport { NumberField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6546,7 +6546,7 @@
         {
           "path": "components/option.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/option\n// Supply your own: status, setStatus\nimport { type Option, statusOption, Select, ComboBox, Menu, MenuItem, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  const statuses = [statusOption(\"todo\", \"Not started\", \"todo\"), statusOption(\"active\", \"In progress\", \"in-progress\"), statusOption(\"done\", \"Done\", \"done\")];\n\n  return (\n    <>\n      <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n      <ComboBox label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n      <Menu selectionMode=\"single\" selectedKeys={[status]} onAction={setStatus}>\n        {statuses.map((option) => <MenuItem key={option.id} id={option.id} leading={option.leading}>{option.label}</MenuItem>)}\n      </Menu>\n      <PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/option\n// Supply your own: status, setStatus\nimport { type Option, statusOption, Select, ComboBox, Menu, MenuItem, PropertySelect } from \"@revido/kit\";\n\nexport function Example() {\n  const statuses = [statusOption(\"todo\", \"Not started\", \"todo\"), statusOption(\"active\", \"In progress\", \"in-progress\"), statusOption(\"done\", \"Done\", \"done\")];\n\n  return (\n    <>\n      <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n      <ComboBox label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n      <Menu selectionMode=\"single\" selectedKeys={[status]} onAction={setStatus}>\n        {statuses.map((option) => <MenuItem key={option.id} id={option.id} leading={option.leading}>{option.label}</MenuItem>)}\n      </Menu>\n      <PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6669,7 +6669,7 @@
         {
           "path": "components/page.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { Page, PageProvider, PageBar, SidebarTrigger, PageContent, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { Page, PageProvider, PageBar, SidebarTrigger, PageContent, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6698,7 +6698,7 @@
         {
           "path": "components/page-bar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-bar\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageBar, PageProvider, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-bar\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageBar, PageProvider, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6727,7 +6727,7 @@
         {
           "path": "components/page-content.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-content\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageContent, PageProvider, PageBar, SidebarTrigger, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-content\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageContent, PageProvider, PageBar, SidebarTrigger, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6873,7 +6873,7 @@
         {
           "path": "components/page-provider.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-provider\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageProvider, PageBar, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-provider\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageProvider, PageBar, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6902,7 +6902,7 @@
         {
           "path": "components/page-summary.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-summary\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageSummary, PageProvider, PageBar, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-summary\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageSummary, PageProvider, PageBar, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6959,7 +6959,7 @@
         {
           "path": "components/pagination.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/pagination\n// Supply your own: page, setPage, pageSize, setPageSize\nimport { Pagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel=\"tasks\" />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/pagination\n// Supply your own: page, setPage, pageSize, setPageSize\nimport { Pagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel=\"tasks\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6988,7 +6988,7 @@
         {
           "path": "components/peek.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek\n// Supply your own: open, setOpen, title, setTitle\nimport { Peek, PeekHeader, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek\n// Supply your own: open, setOpen, title, setTitle\nimport { Peek, PeekHeader, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7017,7 +7017,7 @@
         {
           "path": "components/peek-body.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-body\n// Supply your own: open, setOpen, title, setTitle\nimport { PeekBody, Peek, PeekHeader, EditableTitle, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-body\n// Supply your own: open, setOpen, title, setTitle\nimport { PeekBody, Peek, PeekHeader, EditableTitle, PeekClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7046,7 +7046,7 @@
         {
           "path": "components/peek-close.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-close\n// Supply your own: open, setOpen, title, setTitle\nimport { PeekClose, Peek, PeekHeader, EditableTitle, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-close\n// Supply your own: open, setOpen, title, setTitle\nimport { PeekClose, Peek, PeekHeader, EditableTitle, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7133,7 +7133,7 @@
         {
           "path": "components/peek-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-header\n// Supply your own: open, setOpen, title, setTitle\nimport { PeekHeader, Peek, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/peek-header\n// Supply your own: open, setOpen, title, setTitle\nimport { PeekHeader, Peek, EditableTitle, PeekClose, PeekBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7190,7 +7190,7 @@
         {
           "path": "components/phone-field.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/phone-field\n// Supply your own: phone, setPhone\nimport { PhoneField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/phone-field\n// Supply your own: phone, setPhone\nimport { PhoneField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7246,7 +7246,7 @@
         {
           "path": "components/popover-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/popover-trigger\n// Supply your own: reaction, setReaction\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/popover-trigger\n// Supply your own: reaction, setReaction\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7391,7 +7391,7 @@
         {
           "path": "components/property-editor.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-editor\n// Supply your own: steps, onChange\nimport { PropertyEditor, PropertyField } from \"@revido/kit\";\nimport { Editor } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Steps\"><PropertyEditor><Editor aria-label=\"Steps to replicate\" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-editor\n// Supply your own: steps, onChange\nimport { PropertyEditor, PropertyField } from \"@revido/kit\";\nimport { Editor } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Steps\"><PropertyEditor><Editor aria-label=\"Steps to replicate\" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7474,7 +7474,7 @@
         {
           "path": "components/property-link.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-link\n// Supply your own: url, setUrl\nimport { PropertyLink, PropertyField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Preview link\"><PropertyLink label=\"Preview link\" value={url} onChange={setUrl} /></PropertyField>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-link\n// Supply your own: url, setUrl\nimport { PropertyLink, PropertyField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Preview link\"><PropertyLink label=\"Preview link\" value={url} onChange={setUrl} /></PropertyField>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7642,7 +7642,7 @@
         {
           "path": "components/radio.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio\n// Supply your own: billing, setBilling\nimport { Radio, RadioGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup label=\"Billing\" value={billing} onChange={setBilling}>\n      <Radio value=\"hourly\">Hourly</Radio>\n      <Radio value=\"fixed\">Fixed price</Radio>\n    </RadioGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio\n// Supply your own: billing, setBilling\nimport { Radio, RadioGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup label=\"Billing\" value={billing} onChange={setBilling}>\n      <Radio value=\"hourly\">Hourly</Radio>\n      <Radio value=\"fixed\">Fixed price</Radio>\n    </RadioGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7669,7 +7669,7 @@
         {
           "path": "components/radio-card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-card\n// Supply your own: value, setValue, Logo\nimport { RadioCard, RadioCardGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-card\n// Supply your own: value, setValue, Logo\nimport { RadioCard, RadioCardGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7696,7 +7696,7 @@
         {
           "path": "components/radio-card-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-card-group\n// Supply your own: value, setValue, Logo\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-card-group\n// Supply your own: value, setValue, Logo\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7723,7 +7723,7 @@
         {
           "path": "components/radio-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-group\n// Supply your own: billing, setBilling\nimport { RadioGroup, Radio } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup label=\"Billing\" value={billing} onChange={setBilling}>\n      <Radio value=\"hourly\">Hourly</Radio>\n      <Radio value=\"fixed\">Fixed price</Radio>\n    </RadioGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-group\n// Supply your own: billing, setBilling\nimport { RadioGroup, Radio } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup label=\"Billing\" value={billing} onChange={setBilling}>\n      <Radio value=\"hourly\">Hourly</Radio>\n      <Radio value=\"fixed\">Fixed price</Radio>\n    </RadioGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7750,7 +7750,7 @@
         {
           "path": "components/radio-group-item.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-group-item\n// Supply your own: dest, setDest\nimport { RadioGroupItem, RadioGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup value={dest} onValueChange={setDest}>\n      <RadioGroupItem value=\"create\" id=\"dest-create\" />\n      <label htmlFor=\"dest-create\">Create new project</label>\n    </RadioGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-group-item\n// Supply your own: dest, setDest\nimport { RadioGroupItem, RadioGroup } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup value={dest} onValueChange={setDest}>\n      <RadioGroupItem value=\"create\" id=\"dest-create\" />\n      <label htmlFor=\"dest-create\">Create new project</label>\n    </RadioGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7777,7 +7777,7 @@
         {
           "path": "components/range-calendar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/range-calendar\n// Supply your own: range, setRange\nimport { RangeCalendar, startOfWeek } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <RangeCalendar aria-label=\"Reporting period\" visibleMonths={2} presets value={range} onChange={setRange} />\n      {/* Your own (translated) presets: */}\n      <RangeCalendar presets={[{ label: \"Deze week\", range: (t) => ({ start: startOfWeek(t, \"nl-NL\"), end: t }) }]} />\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/range-calendar\n// Supply your own: range, setRange\nimport { RangeCalendar, startOfWeek } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <RangeCalendar aria-label=\"Reporting period\" visibleMonths={2} presets value={range} onChange={setRange} />\n      {/* Your own (translated) presets: */}\n      <RangeCalendar presets={[{ label: \"Deze week\", range: (t) => ({ start: startOfWeek(t, \"nl-NL\"), end: t }) }]} />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7894,7 +7894,7 @@
         {
           "path": "components/record-decision-bar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-decision-bar\n// Supply your own: requirements, submitForQa\nimport { RecordDecisionBar, RecordDrawer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-decision-bar\n// Supply your own: requirements, submitForQa\nimport { RecordDecisionBar, RecordDrawer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} /* … */ />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7924,7 +7924,7 @@
         {
           "path": "components/record-drawer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-drawer\n// Supply your own: open, setOpen, title, setTitle, properties, comments, rail, tasks\nimport { RecordDrawer, EditableTitle, RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-drawer\n// Supply your own: open, setOpen, title, setTitle, properties, comments, rail, tasks\nimport { RecordDrawer, EditableTitle, RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7954,7 +7954,7 @@
         {
           "path": "components/record-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-footer\n// Supply your own: open, setOpen, title, setTitle, create, close, description\nimport { RecordFooter, RecordDrawer, EditableTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} mode=\"create\" recordType=\"feature\" title={<EditableTitle mode=\"input\" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: \"Create feature\", onPress: create, isDisabled: !title.trim(), disabledReason: \"Give the feature a title.\" }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-footer\n// Supply your own: open, setOpen, title, setTitle, create, close, description\nimport { RecordFooter, RecordDrawer, EditableTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} mode=\"create\" recordType=\"feature\" title={<EditableTitle mode=\"input\" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: \"Create feature\", onPress: create, isDisabled: !title.trim(), disabledReason: \"Give the feature a title.\" }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8014,7 +8014,7 @@
         {
           "path": "components/record-peek.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-peek\n// Supply your own: recordSummary, loadDetail, closePeek\nimport { RecordPeek } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-peek\n// Supply your own: recordSummary, loadDetail, closePeek\nimport { RecordPeek } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8132,7 +8132,7 @@
         {
           "path": "components/record-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-row\n// Supply your own: summary, openRecord\nimport { RecordRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-row\n// Supply your own: summary, openRecord\nimport { RecordRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8186,7 +8186,7 @@
         {
           "path": "components/resizable-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-group\n// Supply your own: savedLayout, saveCookie\nimport { ResizableGroup, ResizablePanel, ResizableHandle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-group\n// Supply your own: savedLayout, saveCookie\nimport { ResizableGroup, ResizablePanel, ResizableHandle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8212,7 +8212,7 @@
         {
           "path": "components/resizable-handle.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-handle\n// Supply your own: savedLayout, saveCookie\nimport { ResizableHandle, ResizableGroup, ResizablePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-handle\n// Supply your own: savedLayout, saveCookie\nimport { ResizableHandle, ResizableGroup, ResizablePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8238,7 +8238,7 @@
         {
           "path": "components/resizable-panel.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-panel\n// Supply your own: savedLayout, saveCookie\nimport { ResizablePanel, ResizableGroup, ResizableHandle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/resizable-panel\n// Supply your own: savedLayout, saveCookie\nimport { ResizablePanel, ResizableGroup, ResizableHandle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8265,7 +8265,7 @@
         {
           "path": "components/responsive-panel.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/responsive-panel\n// Supply your own: open, close\nimport { ResponsivePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/responsive-panel\n// Supply your own: open, close\nimport { ResponsivePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8399,7 +8399,7 @@
         {
           "path": "components/search-field.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/search-field\n// Supply your own: query, setQuery\nimport { SearchField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SearchField aria-label=\"Search tasks\" placeholder=\"Search tasks\" value={query} onChange={setQuery} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/search-field\n// Supply your own: query, setQuery\nimport { SearchField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SearchField aria-label=\"Search tasks\" placeholder=\"Search tasks\" value={query} onChange={setQuery} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8427,7 +8427,7 @@
         {
           "path": "components/segmented-control.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/segmented-control\n// Supply your own: view, setView\nimport { SegmentedControl } from \"@revido/kit\";\nimport { LayoutGrid, List } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { value: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/segmented-control\n// Supply your own: view, setView\nimport { SegmentedControl } from \"@revido/kit\";\nimport { LayoutGrid, List } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { value: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8456,7 +8456,7 @@
         {
           "path": "components/select.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/select\n// Supply your own: status, setStatus\nimport { Select, statusOption } from \"@revido/kit\";\n\nexport function Example() {\n  const statuses = [{ id: \"open\", title: \"Open\", items: [\n    statusOption(\"todo\", \"Not started\", \"todo\"),\n    statusOption(\"doing\", \"In progress\", \"in-progress\"),\n  ] }, { id: \"closed\", title: \"Closed\", items: [statusOption(\"done\", \"Done\", \"done\")] }];\n\n  return (\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/select\n// Supply your own: status, setStatus\nimport { Select, statusOption } from \"@revido/kit\";\n\nexport function Example() {\n  const statuses = [{ id: \"open\", title: \"Open\", items: [\n    statusOption(\"todo\", \"Not started\", \"todo\"),\n    statusOption(\"doing\", \"In progress\", \"in-progress\"),\n  ] }, { id: \"closed\", title: \"Closed\", items: [statusOption(\"done\", \"Done\", \"done\")] }];\n\n  return (\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8597,7 +8597,7 @@
         {
           "path": "components/sheet.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet\n// Supply your own: hasUnsavedEdits\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet\n// Supply your own: hasUnsavedEdits\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8625,7 +8625,7 @@
         {
           "path": "components/sheet-body.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-body\n// Supply your own: hasUnsavedEdits\nimport { SheetBody, Sheet, SheetHeader, SheetTitle, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-body\n// Supply your own: hasUnsavedEdits\nimport { SheetBody, Sheet, SheetHeader, SheetTitle, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8709,7 +8709,7 @@
         {
           "path": "components/sheet-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8737,7 +8737,7 @@
         {
           "path": "components/sheet-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-header\n// Supply your own: hasUnsavedEdits\nimport { SheetHeader, Sheet, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-header\n// Supply your own: hasUnsavedEdits\nimport { SheetHeader, Sheet, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8765,7 +8765,7 @@
         {
           "path": "components/sheet-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-title\n// Supply your own: hasUnsavedEdits\nimport { SheetTitle, Sheet, SheetHeader, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-title\n// Supply your own: hasUnsavedEdits\nimport { SheetTitle, Sheet, SheetHeader, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9101,7 +9101,7 @@
         {
           "path": "components/sidebar-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbsFromRoute, AppControls, children, deals, Download, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { SidebarTrigger, PageProvider, PageBar, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbsFromRoute, AppControls, children, deals, Download, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { SidebarTrigger, PageProvider, PageBar, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9154,7 +9154,7 @@
         {
           "path": "components/slider.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/slider\n// Supply your own: value, setValue\nimport { Slider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Slider label=\"Confidence\" showValue value={value} onChange={setValue} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/slider\n// Supply your own: value, setValue\nimport { Slider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Slider label=\"Confidence\" showValue value={value} onChange={setValue} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9209,7 +9209,7 @@
         {
           "path": "components/sort-menu.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sort-menu\n// Supply your own: options, sort, DEFAULT_SORT, setSort\nimport { SortMenu } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sort-menu\n// Supply your own: options, sort, DEFAULT_SORT, setSort\nimport { SortMenu } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9264,7 +9264,7 @@
         {
           "path": "components/split-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/split-button\n// Supply your own: save, saveAndClose, exportCSV, exportPDF\nimport { SplitButton, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n        <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n      </SplitButton>\n      <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n        <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n      </SplitButton>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/split-button\n// Supply your own: save, saveAndClose, exportCSV, exportPDF\nimport { SplitButton, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n        <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n      </SplitButton>\n      <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n        <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n      </SplitButton>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9517,7 +9517,7 @@
         {
           "path": "components/submenu-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/submenu-trigger\n// Supply your own: run\nimport { SubmenuTrigger, MenuTrigger, Button, Menu, MenuItem, MenuSeparator } from \"@revido/kit\";\nimport { Ellipsis, Pencil, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/submenu-trigger\n// Supply your own: run\nimport { SubmenuTrigger, MenuTrigger, Button, Menu, MenuItem, MenuSeparator } from \"@revido/kit\";\nimport { Ellipsis, Pencil, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9872,7 +9872,7 @@
         {
           "path": "components/tag-field.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tag-field\n// Supply your own: keywords, setKeywords\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tag-field\n// Supply your own: keywords, setKeywords\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9955,7 +9955,7 @@
         {
           "path": "components/tier-stepper.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tier-stepper\n// Supply your own: sizeTiers, size, setSize\nimport { TierStepper } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n      minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n      description=\"was Medium · Changed\" />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tier-stepper\n// Supply your own: sizeTiers, size, setSize\nimport { TierStepper } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n      minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n      description=\"was Medium · Changed\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9982,7 +9982,7 @@
         {
           "path": "components/time-field.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\n// Supply your own: time, setTime\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\n// Supply your own: time, setTime\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10097,7 +10097,7 @@
         {
           "path": "components/toolbar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton … />\n        <SortMenu … />\n        <ToolbarSeparator />\n        <DisplayOptions … />\n      </Toolbar>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton /* … */ />\n      <SortMenu /* … */ />\n      <ToolbarSeparator />\n      <DisplayOptions /* … */ />\n    </Toolbar>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10126,7 +10126,7 @@
         {
           "path": "components/toolbar-separator.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar-separator\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { ToolbarSeparator, Toolbar, FilterButton, SortMenu, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar-separator\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, display, DEFAULT_DISPLAY, setDisplay, modified, resetView, RotateCcw\nimport { ToolbarSeparator, Toolbar, FilterButton, SortMenu, DisplayOptions, Button, FilterChips } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Toolbar aria-label=\"View controls\">\n        <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n        <ToolbarSeparator />\n        <DisplayOptions /* … */ value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n      </Toolbar>\n      {modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n      <FilterChips fields={fields} value={filters} onChange={setFilters} />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10238,7 +10238,7 @@
         {
           "path": "components/view-toolbar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/view-toolbar\n// Supply your own: fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery\nimport { ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ViewToolbar\n      aria-label=\"Deal filters\"\n      filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n      display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n    >\n      <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm\" />\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    </ViewToolbar>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/view-toolbar\n// Supply your own: fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery\nimport { ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ViewToolbar\n      aria-label=\"Deal filters\"\n      filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n      display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n    >\n      <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm\" />\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    </ViewToolbar>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10298,7 +10298,7 @@
         {
           "path": "components/work-item-list.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-item-list\n// Supply your own: task, openTask, renameTask, statusProps, quickIconControls, createTask\nimport { WorkItemList, WorkItemRow, PropertySelect, ProgressPill, InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-item-list\n// Supply your own: task, openTask, renameTask, statusProps, quickIconControls, createTask\nimport { WorkItemList, WorkItemRow, PropertySelect, ProgressPill, InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10329,7 +10329,7 @@
         {
           "path": "components/work-item-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-item-row\n// Supply your own: task, openTask, renameTask, statusProps, quickIconControls, createTask\nimport { WorkItemRow, WorkItemList, PropertySelect, ProgressPill, InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-item-row\n// Supply your own: task, openTask, renameTask, statusProps, quickIconControls, createTask\nimport { WorkItemRow, WorkItemList, PropertySelect, ProgressPill, InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
         }
       ],
       "meta": {

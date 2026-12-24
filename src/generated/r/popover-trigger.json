@@ -16,7 +16,7 @@
     {
       "path": "components/popover-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/popover-trigger\n// Supply your own: reaction, setReaction\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/popover-trigger\n// Supply your own: reaction, setReaction\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
     }
   ],
   "meta": {

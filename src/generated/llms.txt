@@ -139,7 +139,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [DataGrid](https://kit.revido.co/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](https://kit.revido.co/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [DescriptionList](https://kit.revido.co/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
-- [FilePreview](https://kit.revido.co/components/file-preview.md): In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.
+- [FilePreview](https://kit.revido.co/components/file-preview.md): In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.
 - [GroupedBarChart](https://kit.revido.co/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](https://kit.revido.co/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
 - [IconTile](https://kit.revido.co/components/icon-tile.md): A tinted Lucide marker for empty states, settings, notifications and entities.

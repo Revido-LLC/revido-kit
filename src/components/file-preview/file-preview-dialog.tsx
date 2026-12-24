@@ -94,6 +94,7 @@ export interface FilePreviewDialogProps {
  *
  * Use when clicking a file row or attachment should open an in-app preview without
  * leaving the page. Not for inline previews inside a pane (use `FilePreview` directly).
+ * PDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FilePreview`.
  */
 export function FilePreviewDialog({
   isOpen,

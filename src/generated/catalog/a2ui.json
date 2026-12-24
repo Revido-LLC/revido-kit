@@ -12146,7 +12146,7 @@
         },
         "blob": {
           "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent."
         },
         "text": {
           "type": "string",
@@ -12158,7 +12158,7 @@
         },
         "maxPages": {
           "type": "number",
-          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
           "default": 40
         },
         "className": {
@@ -12175,7 +12175,7 @@
         "src",
         "name"
       ],
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text."
     },
     "FilePreviewDialog": {
       "type": "object",

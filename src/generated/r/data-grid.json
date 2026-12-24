@@ -17,7 +17,7 @@
     {
       "path": "components/data-grid.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-grid\n// Supply your own: rows, columns, saveCell, openDrawer\nimport { DataGrid } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/data-grid\n// Supply your own: rows, columns, saveCell, openDrawer\nimport { DataGrid } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
     }
   ],
   "meta": {

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
-import { googleTypesIn } from "../scripts/build-package";
+import { googleTypesIn, pdfPackageFields, pdfPackageMentions } from "../scripts/build-package";
 import {
   COLOR_UTILS,
   PALETTE,
@@ -133,6 +133,45 @@ describe("Kit package manifest", () => {
       writeFileSync(join(dist, "inner.d.ts"), '/// <reference types="google.maps" />\nexport type Inner = { zoom: number };\n');
       expect(googleTypesIn(dist, "map/index.d.ts")).toEqual(["inner.d.ts"]);
     } finally { rmSync(dist, { recursive: true, force: true }); }
+  });
+
+  it("leaves pdf.js to the apps that preview PDFs: only devDependencies, comments and docs mention it", () => {
+    expect(pkg.devDependencies).toHaveProperty("pdfjs-dist");
+    expect(pdfPackageFields(pkg)).toEqual([]);
+    // dist holds what src compiles to; build:package runs the same check on dist itself, and smoke on the tarball.
+    for (const dir of ["src", "eslint"]) expect(pdfPackageMentions(resolve(KIT, dir)), dir).toEqual([]);
+  });
+
+  it("finds pdf.js wherever a package manager or a scanner would", () => {
+    expect(pdfPackageFields({
+      dependencies: { "pdfjs-dist": "6" }, optionalDependencies: { "pdfjs-dist": "6" }, peerDependencies: { "pdfjs-dist": "6" },
+      peerDependenciesMeta: { "pdfjs-dist": { optional: true } }, devDependencies: { "pdfjs-dist": "6" }, name: "x",
+    })).toEqual(["dependencies", "optionalDependencies", "peerDependencies", "peerDependenciesMeta"]);
+    const dist = mkdtempSync(join(tmpdir(), "kit-pdf-"));
+    try {
+      mkdirSync(join(dist, "generated/docs"), { recursive: true });
+      const files = {
+        "comment.js": '// needs pdfjs-dist\nexport const url = "https://x.test"; /* pdfjs-dist */\n',
+        "comment.d.ts": "/** The `pdfjs-dist` module. */\nexport type A = 1;\n",
+        "dynamic.js": 'export const load = () => import("pdfjs-dist");\n',
+        "types.d.ts": 'export type Lib = typeof import("pdfjs-dist");\n',
+        "url.js": 'export const at = "https://cdn.test/pdfjs-dist"; // cdn\n',
+        "generated/manifest.json": '{"needs":"pdfjs-dist"}',
+        "generated/docs/file-preview.md": "npm install pdfjs-dist",
+        "generated/docs/index.json": '{"md":"pdfjs-dist"}',
+        "generated/search-index.json": '["pdfjs-dist"]',
+        "generated/llms-full.txt": "pdfjs-dist",
+      };
+      for (const [file, text] of Object.entries(files)) writeFileSync(join(dist, file), text);
+      expect(pdfPackageMentions(dist).sort()).toEqual(["dynamic.js", "generated/manifest.json", "types.d.ts", "url.js"]);
+    } finally { rmSync(dist, { recursive: true, force: true }); }
+  });
+
+  it("documents one loader: the code the smoke app builds with", () => {
+    const loader = readFileSync(resolve(KIT, "smoke/shared/pdf-loader.ts"), "utf8").trim();
+    for (const file of ["README.md", "skills/revido-kit/references/pdf.md", "src/components/file-preview/file-preview.guide.md", "playground/src/pdf-loader.ts", "site/src/features/catalog/pdf-loader.ts"]) {
+      expect(readFileSync(resolve(KIT, file), "utf8"), file).toContain(loader);
+    }
   });
 
   it("keeps the lint dependencies optional for apps that do not use ESLint", () => {

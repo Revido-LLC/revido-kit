@@ -516,6 +516,15 @@ function readRecipe(file: string, recipeFile?: string): string | undefined {
   return recipe;
 }
 
+/**
+ * Optional `<slug>.guide.md` next to the examples, for set-up that does not fit a prop or an example. It reaches the
+ * Markdown docs only, never the package's code, so it may name packages that the Kit itself must not mention.
+ */
+function readGuide(c: RegistryComponent): string | undefined {
+  const path = resolve(root, dirname(c.source), `${c.slug}.guide.md`);
+  return existsSync(path) ? readFileSync(path, "utf8").trim() : undefined;
+}
+
 function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
   c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
   const lines: string[] = [];
@@ -533,6 +542,8 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
   list("When to use", c.whenToUse);
   list("When not to use", c.whenNotToUse);
   list("Keyboard", c.keyboard);
+  const guide = readGuide(c);
+  if (guide) lines.push(guide, "");
   if (c.props.length) {
     lines.push("## Props", "", "| Prop | Type | Default | Description |", "|---|---|---|---|");
     for (const p of c.props) {

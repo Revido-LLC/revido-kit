@@ -18,7 +18,7 @@
     {
       "path": "components/chat-day-separator.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-day-separator\n// Supply your own: messages, hasOlder, loadOlder\nimport { ChatDaySeparator, ChatThread, ChatMessageGroup, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>\n      <ChatDaySeparator>Today</ChatDaySeparator>\n      <ChatMessageGroup sender=\"Jan\" direction=\"in\">\n        <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" text=\"Ready to review.\" />\n      </ChatMessageGroup>\n    </ChatThread>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-day-separator\n// Supply your own: messages, hasOlder, loadOlder\nimport { ChatDaySeparator, ChatThread, ChatMessageGroup, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>\n      <ChatDaySeparator>Today</ChatDaySeparator>\n      <ChatMessageGroup sender=\"Jan\" direction=\"in\">\n        <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" text=\"Ready to review.\" />\n      </ChatMessageGroup>\n    </ChatThread>\n  );\n}\n"
     }
   ],
   "meta": {

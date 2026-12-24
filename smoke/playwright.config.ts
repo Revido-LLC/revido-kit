@@ -5,7 +5,7 @@ const dir = process.env.SMOKE_DIR ?? "";
 
 export default defineConfig({
   testDir: ".",
-  testMatch: "kit.spec.ts",
+  testMatch: ["kit.spec.ts", "pdf.spec.ts"],
   reporter: process.env.CI ? [["list"], ["html", { open: "never", outputFolder: `${dir}/report` }]] : "list",
   use: { viewport: { width: 1280, height: 800 } },
   projects: [

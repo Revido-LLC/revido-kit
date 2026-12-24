@@ -20,7 +20,7 @@
     {
       "path": "components/editor-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/editor-provider\nimport { EditorProvider, Editor, EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    const projectSources = [\n      usersSource,\n      { ...docsSource, trigger: \"[[\" },\n      { ...issuesSource, trigger: \"#\" },\n      projectsSource,\n    ];\n    <EditorProvider sources={projectSources}>\n      <Editor aria-label=\"Project document\" value={document} />\n      <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n    </EditorProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/editor-provider\n// Supply your own: usersSource, docsSource, issuesSource, projectsSource, draft, send\nimport { EditorProvider, Editor, EditorComposer } from \"@revido/kit/editor\";\n\nexport function Example() {\n  const projectSources = [\n    usersSource,\n    { ...docsSource, trigger: \"[[\" },\n    { ...issuesSource, trigger: \"#\" },\n    projectsSource,\n  ];\n\n  return (\n    <EditorProvider sources={projectSources}>\n      <Editor aria-label=\"Project document\" value={document} />\n      <EditorComposer aria-label=\"Comment\" value={draft} onSubmit={send} />\n    </EditorProvider>\n  );\n}\n"
     }
   ],
   "meta": {

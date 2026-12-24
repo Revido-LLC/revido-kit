@@ -17,7 +17,7 @@
     {
       "path": "components/map-marker.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-marker\nimport { MapMarker, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <div className=\"flex h-(--size-step-80)\">\n      <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>\n        <MapMarker position={address.position} label={address.name} />\n      </MapView>\n    </div>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-marker\n// Supply your own: address\nimport { MapMarker, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <div className=\"flex h-(--size-step-80)\">\n      <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>\n        <MapMarker position={address.position} label={address.name} />\n      </MapView>\n    </div>\n  );\n}\n"
     }
   ],
   "meta": {

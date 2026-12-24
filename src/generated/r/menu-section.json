@@ -16,7 +16,7 @@
     {
       "path": "components/menu-section.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu-section\nimport { MenuSection, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Menu aria-label=\"Display options\">\n      <MenuSection title=\"Group by\" selectionMode=\"single\" selectedKeys={groupBy} onSelectionChange={setGroupBy}>\n        <MenuItem id=\"status\">Status</MenuItem>\n      </MenuSection>\n    </Menu>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/menu-section\n// Supply your own: groupBy, setGroupBy\nimport { MenuSection, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Menu aria-label=\"Display options\">\n      <MenuSection title=\"Group by\" selectionMode=\"single\" selectedKeys={groupBy} onSelectionChange={setGroupBy}>\n        <MenuItem id=\"status\">Status</MenuItem>\n      </MenuSection>\n    </Menu>\n  );\n}\n"
     }
   ],
   "meta": {

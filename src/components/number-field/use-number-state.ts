@@ -1,7 +1,7 @@
 import { NumberParser } from "@internationalized/number";
 import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
-import { decimalIndex, findNumber, formatWithSeparators, insertedByEdit, isSeparator, readDigits, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, formatWithSeparators, insertedByEdit, isSeparator, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
 function tidy(value: number): number {
@@ -143,7 +143,12 @@ function createNumberText(locale: string, formatOptions: Intl.NumberFormatOption
     if (!digits) return NaN;
     const system = parser.getNumberingSystem(digits.integer || digits.fraction || "0");
     const { decimal } = resolveSeparators(locale, undefined, { ...formatOptions, numberingSystem: system });
-    return parser.parse(`${text.slice(0, range.start)}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${text.slice(range.end)}`);
+    const read = (before: string, after: string) => parser.parse(`${before}${digits.integer || "0"}${digits.fraction ? decimal + digits.fraction : ""}${after}`);
+    const before = text.slice(0, range.start);
+    const after = text.slice(range.end);
+    const number = read(before, after);
+    // The parser knows a unit only as the locale writes it: "kr" in Norwegian, "kr." in Danish.
+    return Number.isNaN(number) ? read(withoutPoint(before), withoutPoint(after)) : number;
   };
   const write = (value: number) => Number.isNaN(value) ? "" : isCustom ? formatWithSeparators(format, value, separators) : format.format(value);
   return {

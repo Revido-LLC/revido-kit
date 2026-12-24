@@ -28,6 +28,8 @@ describe("escaping", () => {
   });
   it("does not accept an object that only looks like markup from JSON", () => {
     expect(emailText({ value: "<b>x</b>" } as never).value).not.toContain("<b>");
+    const posted: unknown = JSON.parse(JSON.stringify({ kind: "revido-kit-email-html", "Symbol(revido-kit-email-html)": true, "revido-kit-email-html": true, value: "<script>x</script>" }));
+    expect(emailText(posted as never).value).not.toContain("<script");
   });
 });
 
@@ -59,6 +61,7 @@ describe("blocks", () => {
     expect(value).toContain("word…");
     expect(value).not.toContain("wo…");
     expect(emailParagraphs("short", { maxLength: 42 }).value).not.toContain("…");
+    expect(emailParagraphs("👍".repeat(30), { maxLength: 42 }).value).not.toContain("…");
   });
   it("leaves out empty rows, sections and lists", () => {
     expect(emailDetails([{ label: "Page", value: null }]).value).toBe("");

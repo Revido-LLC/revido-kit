@@ -17,7 +17,7 @@
     {
       "path": "components/work-steps.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-steps\nimport { WorkSteps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkSteps state=\"running\" steps={steps} startedAt={Date.now() - 4000} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-steps\n// Supply your own: steps\nimport { WorkSteps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkSteps state=\"running\" steps={steps} startedAt={Date.now() - 4000} />\n  );\n}\n"
     }
   ],
   "meta": {

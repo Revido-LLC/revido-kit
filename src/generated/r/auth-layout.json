@@ -17,7 +17,7 @@
     {
       "path": "components/auth-layout.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/auth-layout\nimport { AuthLayout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AuthLayout title=\"Welcome back\" eyebrow=\"Sign in\" description=\"Continue to your workspace.\" header={<Brand />} footer={<PrivacyLinks />}>\n      <SignInCard />\n    </AuthLayout>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/auth-layout\n// Supply your own: Brand, PrivacyLinks, SignInCard\nimport { AuthLayout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AuthLayout title=\"Welcome back\" eyebrow=\"Sign in\" description=\"Continue to your workspace.\" header={<Brand />} footer={<PrivacyLinks />}>\n      <SignInCard />\n    </AuthLayout>\n  );\n}\n"
     }
   ],
   "meta": {

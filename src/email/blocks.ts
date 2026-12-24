@@ -46,7 +46,7 @@ export function emailText(content: EmailContent, { tone = "default", align = "st
 export function emailParagraphs(text: string, options: { maxLength?: number } = {}): EmailHtml {
   const { maxLength } = options;
   const trimmed = text.trim();
-  const shown = maxLength !== undefined && trimmed.length > maxLength ? `${cutAtWord(trimmed, maxLength)}…` : trimmed;
+  const shown = maxLength !== undefined && Array.from(trimmed).length > maxLength ? `${cutAtWord(trimmed, maxLength)}…` : trimmed;
   return emailStack(shown.split(/\r?\n[^\S\n]*\r?\n\s*/).map((paragraph) => emailText(paragraph.trim())), 14);
 }
 

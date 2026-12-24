@@ -16,7 +16,7 @@
     {
       "path": "components/split-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/split-button\nimport { SplitButton, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n      <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n    </SplitButton>\n    <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n      <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n    </SplitButton>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/split-button\n// Supply your own: save, saveAndClose, exportCSV, exportPDF\nimport { SplitButton, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n        <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n      </SplitButton>\n      <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n        <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n      </SplitButton>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

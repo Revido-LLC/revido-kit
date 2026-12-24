@@ -15,7 +15,7 @@
     {
       "path": "components/radio-card-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-card-group\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/radio-card-group\n// Supply your own: value, setValue, Logo\nimport { RadioCardGroup, RadioCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n      <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n    </RadioCardGroup>\n  );\n}\n"
     }
   ],
   "meta": {

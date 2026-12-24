@@ -18,7 +18,7 @@
     {
       "path": "components/comment-visibility-badge.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/comment-visibility-badge\nimport { CommentVisibilityBadge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CommentVisibilityBadge isInternal />\n    <CommentVisibilityBadge isInternal inherited />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/comment-visibility-badge\nimport { CommentVisibilityBadge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <CommentVisibilityBadge isInternal />\n      <CommentVisibilityBadge isInternal inherited />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

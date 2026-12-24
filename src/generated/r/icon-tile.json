@@ -16,7 +16,7 @@
     {
       "path": "components/icon-tile.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/icon-tile\nimport { IconTile } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <IconTile as={Inbox} tone=\"primary\" />\n    <IconTile as={Check} tone=\"success\" shape=\"circle\" variant=\"solid\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/icon-tile\n// Supply your own: Check\nimport { IconTile } from \"@revido/kit\";\nimport { Inbox } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      <IconTile as={Inbox} tone=\"primary\" />\n      <IconTile as={Check} tone=\"success\" shape=\"circle\" variant=\"solid\" />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

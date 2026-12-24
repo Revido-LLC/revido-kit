@@ -16,7 +16,7 @@
     {
       "path": "components/count-chip.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/count-chip\nimport { CountChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CountChip count={12} />\n    <CountChip count={unread} tone=\"attention\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/count-chip\n// Supply your own: unread\nimport { CountChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <CountChip count={12} />\n      <CountChip count={unread} tone=\"attention\" />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

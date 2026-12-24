@@ -17,7 +17,7 @@
     {
       "path": "components/map-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-provider\nimport { MapProvider, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={undefined} mapId={googleMapId}>\n      <div className=\"flex h-(--size-step-80)\">\n        <MapView label=\"Service area\" defaultCenter={{ lat: 52.0907, lng: 5.1214 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-provider\n// Supply your own: googleMapId\nimport { MapProvider, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey={undefined} mapId={googleMapId}>\n      <div className=\"flex h-(--size-step-80)\">\n        <MapView label=\"Service area\" defaultCenter={{ lat: 52.0907, lng: 5.1214 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
     }
   ],
   "meta": {

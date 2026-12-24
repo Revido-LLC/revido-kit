@@ -1,6 +1,7 @@
 import { relative, resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { componentImportPath, discoverExampleFiles, extractComponentTypes, loadExamples, renderAllDocs, searchIndexContent, toSlug, type SearchIndexEntry } from "./build-docs";
+import { isValidTsx } from "./example-component";
 import { defineExamples } from "../src/lib/examples";
 import { checkpointSchema } from "./manifest/checkpoint-schemas";
 import { PROP_EXPANSION_LIMIT } from "./manifest/props-schema";
@@ -164,11 +165,21 @@ describe("registry items", () => {
     for (const key of Object.keys(files).filter((name) => /^r\/(?!index\.json)/.test(name))) {
       const content = (JSON.parse(files[key]!) as { files: { content: string }[] }).files[0]!.content;
       const imported = new Set([...content.matchAll(/^import \{ ([^}]+) \} from/gm)].flatMap(([, names]) => names!.split(", ").map((name) => name.replace(/^type /, ""))));
-      const body = content.slice(content.indexOf("export function Example"));
+      const body = content.replace(/^import .*$/gm, "");
       for (const [, tag] of body.matchAll(/<([A-Z]\w*)/g)) if (kitNames.has(tag!) && !imported.has(tag!)) missing.push(`${key}: ${tag}`);
     }
     expect([...new Set(missing)]).toEqual([]);
   });
+
+  it("copies files that compile: valid syntax, hooks imported and only the app's own names left to supply", () => {
+    const broken = Object.keys(files).filter((name) => /^r\/(?!index\.json)/.test(name)).filter((name) => !isValidTsx((JSON.parse(files[name]!) as { files: { content: string }[] }).files[0]!.content));
+    expect(broken).toEqual([]);
+    expect(exampleOf("currency-field")).toContain('import { useState } from "react";');
+    expect(exampleOf("currency-field")).toMatch(/^"use client";\n/);
+    expect(exampleOf("badge")).toContain("    <>\n      <Badge");
+    expect(exampleOf("page")).toContain("{/* app shell, once */}");
+    expect(exampleOf("page")).toMatch(/^\/\/ Supply your own: .*\bdeals\b/m);
+  }, 60_000);
 });
 
 describe("individual example entries", () => {

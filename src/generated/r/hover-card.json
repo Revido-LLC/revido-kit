@@ -16,7 +16,7 @@
     {
       "path": "components/hover-card.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/hover-card\nimport { HoverCard, RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <HoverCard trigger={<a href={href}>@Performance Optimization</a>} mention loaded={loaded}><RecordPreview summary={summary} /></HoverCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/hover-card\n// Supply your own: href, loaded, summary\nimport { HoverCard, RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <HoverCard trigger={<a href={href}>@Performance Optimization</a>} mention loaded={loaded}><RecordPreview summary={summary} /></HoverCard>\n  );\n}\n"
     }
   ],
   "meta": {

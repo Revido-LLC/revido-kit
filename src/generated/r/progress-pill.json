@@ -15,7 +15,7 @@
     {
       "path": "components/progress-pill.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/progress-pill\nimport { ProgressPill } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProgressPill value={42} detail=\"5 of 12 features done\" />\n    <ProgressPill value={100} tone=\"success\" detail=\"All 12 features done\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/progress-pill\nimport { ProgressPill } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <ProgressPill value={42} detail=\"5 of 12 features done\" />\n      <ProgressPill value={100} tone=\"success\" detail=\"All 12 features done\" />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

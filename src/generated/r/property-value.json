@@ -16,7 +16,7 @@
     {
       "path": "components/property-value.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-value\nimport { PropertyValue, Icon } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    export default function Example() {\n      return <>\n        <PropertyValue>12.5 SP</PropertyValue>\n        <PropertyValue icon={<Icon as={Clock} tone=\"tertiary\" />}>2h 30m</PropertyValue>\n      </>;\n    }\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-value\nimport { PropertyValue, Icon } from \"@revido/kit\";\nimport { Clock } from \"lucide-react\";\n\nexport default function Example() {\n  return <>\n    <PropertyValue>12.5 SP</PropertyValue>\n    <PropertyValue icon={<Icon as={Clock} tone=\"tertiary\" />}>2h 30m</PropertyValue>\n  </>;\n}\n"
     }
   ],
   "meta": {

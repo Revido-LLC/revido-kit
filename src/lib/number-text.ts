@@ -68,6 +68,9 @@ export function isSeparator(char: string, separators: ResolvedSeparators): boole
   return POINTS.includes(char) || GROUP_ONLY.test(char) || char === separators.decimal || char === separators.group;
 }
 
+/** The point in `kr.500` and `Rs.500` ends a short word; it does not start decimals. A currency code has none: `USD.50`. */
+const endsAbbreviation = (text: string, at: number) => text[at] === "." && /\p{L}$/u.test(text.slice(0, at)) && !/(?:^|\P{L})\p{Lu}{3}$/u.test(text.slice(0, at));
+
 /** Where the number sits in a text with a unit or a sign around it; null when there are no digits. @internal */
 export function findNumber(text: string, separators: ResolvedSeparators): { start: number; end: number } | null {
   let start = 0;
@@ -77,9 +80,12 @@ export function findNumber(text: string, separators: ResolvedSeparators): { star
   while (end < text.length && (isDigit(text[end]!) || isSeparator(text[end]!, separators))) end += 1;
   while (end > start && GROUP_ONLY.test(text[end - 1]!)) end -= 1;
   // ".5"
-  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!)) start -= 1;
+  if (start > 0 && isSeparator(text[start - 1]!, separators) && !GROUP_ONLY.test(text[start - 1]!) && !endsAbbreviation(text, start - 1)) start -= 1;
   return { start, end };
 }
+
+/** A unit without the point of its abbreviation: `kr.` and `kr` are the same word. @internal */
+export const withoutPoint = (unit: string) => unit.replace(/(\p{L})\.(\s*)$/u, "$1$2");
 
 /** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. */
 function areGroups(groups: string[]): boolean {

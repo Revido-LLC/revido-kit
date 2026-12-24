@@ -16,7 +16,7 @@
     {
       "path": "components/phone-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/phone-field\nimport { PhoneField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/phone-field\n// Supply your own: phone, setPhone\nimport { PhoneField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
     }
   ],
   "meta": {

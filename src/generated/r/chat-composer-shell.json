@@ -18,7 +18,7 @@
     {
       "path": "components/chat-composer-shell.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-composer-shell\nimport { ChatComposerShell, ChatReplyPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-composer-shell\n// Supply your own: cancelReply, editor\nimport { ChatComposerShell, ChatReplyPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
     }
   ],
   "meta": {

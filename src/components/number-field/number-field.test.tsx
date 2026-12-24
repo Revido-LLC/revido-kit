@@ -230,6 +230,12 @@ describe("NumberField reading and stepping", () => {
     expect(arabic).toHaveBeenLastCalledWith(1234.5);
   });
 
+  it.each([["nb-NO", "NOK", "kr.500", 500], ["nb-NO", "NOK", "500 kr.", 500], ["da-DK", "DKK", "kr.1.500,50", 1500.5], ["en-US", "USD", "$.50", 0.5]])("reads a shortened currency name with its point: %s %s %s", (locale, currency, text, value) => {
+    const onChange = show({ formatOptions: { style: "currency", currency } }, locale);
+    enter(text);
+    expect(onChange).toHaveBeenLastCalledWith(value);
+  });
+
   it("does not move a typed, given or initial value to the step", () => {
     const onChange = show({ minValue: 1, step: 5, defaultValue: 13 });
     expect(field()).toHaveValue("13");

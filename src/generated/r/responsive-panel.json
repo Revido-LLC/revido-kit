@@ -15,7 +15,7 @@
     {
       "path": "components/responsive-panel.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/responsive-panel\nimport { ResponsivePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/responsive-panel\n// Supply your own: open, close\nimport { ResponsivePanel } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
     }
   ],
   "meta": {

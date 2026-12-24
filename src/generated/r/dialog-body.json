@@ -17,7 +17,7 @@
     {
       "path": "components/dialog-body.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-body\nimport { DialogBody, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n      <DialogBody>{image}</DialogBody>\n    </Dialog>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-body\n// Supply your own: previewOpen, setPreviewOpen, image\nimport { DialogBody, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n      <DialogBody>{image}</DialogBody>\n    </Dialog>\n  );\n}\n"
     }
   ],
   "meta": {

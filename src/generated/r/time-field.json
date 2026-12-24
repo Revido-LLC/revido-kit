@@ -15,7 +15,7 @@
     {
       "path": "components/time-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\n// Supply your own: time, setTime\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
     }
   ],
   "meta": {

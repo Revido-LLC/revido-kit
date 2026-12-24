@@ -15,7 +15,7 @@
     {
       "path": "components/tier-stepper.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tier-stepper\nimport { TierStepper } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n      minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n      description=\"was Medium · Changed\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tier-stepper\n// Supply your own: sizeTiers, size, setSize\nimport { TierStepper } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n      minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n      description=\"was Medium · Changed\" />\n  );\n}\n"
     }
   ],
   "meta": {

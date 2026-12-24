@@ -3,11 +3,12 @@
  * `EmailHtml`, so a template cannot forget to escape a name, a title or a message someone typed.
  */
 
-const MARK = "revido-kit-email-html";
+/** A symbol, because data from outside (parsed JSON) can never carry one. Shared, so two copies of this module agree. */
+const EMAIL_HTML: unique symbol = Symbol.for("revido-kit-email-html");
 
 /** Markup that is already safe to send. Made only by `emailHtml` and the email blocks. */
 export interface EmailHtml {
-  readonly kind: typeof MARK;
+  readonly [EMAIL_HTML]: true;
   readonly value: string;
 }
 
@@ -23,7 +24,7 @@ export function escapeEmailText(text: string): string {
 }
 
 export function isEmailHtml(content: unknown): content is EmailHtml {
-  return typeof content === "object" && content !== null && (content as EmailHtml).kind === MARK;
+  return typeof content === "object" && content !== null && (content as EmailHtml)[EMAIL_HTML] === true;
 }
 
 function isList(content: EmailContent): content is readonly EmailContent[] {
@@ -40,7 +41,7 @@ export function toEmailMarkup(content: EmailContent): string {
 
 /** Tagged template for email markup: ``emailHtml`Hi <strong>${name}</strong>` `` escapes `name`. */
 export function emailHtml(strings: TemplateStringsArray, ...values: EmailContent[]): EmailHtml {
-  return { kind: MARK, value: strings.reduce((out, part, index) => out + toEmailMarkup(values[index - 1]) + part) };
+  return { [EMAIL_HTML]: true, value: strings.reduce((out, part, index) => out + toEmailMarkup(values[index - 1]) + part) };
 }
 
 /** Whether content would show anything. */

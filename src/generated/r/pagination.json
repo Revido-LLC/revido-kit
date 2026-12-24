@@ -16,7 +16,7 @@
     {
       "path": "components/pagination.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/pagination\nimport { Pagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel=\"tasks\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/pagination\n// Supply your own: page, setPage, pageSize, setPageSize\nimport { Pagination } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel=\"tasks\" />\n  );\n}\n"
     }
   ],
   "meta": {

@@ -16,7 +16,7 @@
     {
       "path": "components/tooltip.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tooltip\nimport { Tooltip, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Tooltip content=\"Search\" shortcut={[\"⌘\", \"K\"]}>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\"><Search /></Button>\n    </Tooltip>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tooltip\nimport { Tooltip, Button } from \"@revido/kit\";\nimport { Search } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Tooltip content=\"Search\" shortcut={[\"⌘\", \"K\"]}>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\"><Search /></Button>\n    </Tooltip>\n  );\n}\n"
     }
   ],
   "meta": {

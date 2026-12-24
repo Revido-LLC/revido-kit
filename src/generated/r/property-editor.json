@@ -16,7 +16,7 @@
     {
       "path": "components/property-editor.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-editor\nimport { PropertyEditor, PropertyField } from \"@revido/kit\";\nimport { Editor } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Steps\"><PropertyEditor><Editor aria-label=\"Steps to replicate\" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-editor\n// Supply your own: steps, onChange\nimport { PropertyEditor, PropertyField } from \"@revido/kit\";\nimport { Editor } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Steps\"><PropertyEditor><Editor aria-label=\"Steps to replicate\" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>\n  );\n}\n"
     }
   ],
   "meta": {

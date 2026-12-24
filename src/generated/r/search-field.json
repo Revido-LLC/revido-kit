@@ -15,7 +15,7 @@
     {
       "path": "components/search-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/search-field\nimport { SearchField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SearchField aria-label=\"Search tasks\" placeholder=\"Search tasks\" value={query} onChange={setQuery} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/search-field\n// Supply your own: query, setQuery\nimport { SearchField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SearchField aria-label=\"Search tasks\" placeholder=\"Search tasks\" value={query} onChange={setQuery} />\n  );\n}\n"
     }
   ],
   "meta": {

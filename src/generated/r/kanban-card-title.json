@@ -17,7 +17,7 @@
     {
       "path": "components/kanban-card-title.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-title\nimport { KanbanCardTitle, KanbanCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>\n      <KanbanCardTitle>Client portal</KanbanCardTitle>\n    </KanbanCard>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kanban-card-title\n// Supply your own: selected, isDragging, setNodeRef\nimport { KanbanCardTitle, KanbanCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>\n      <KanbanCardTitle>Client portal</KanbanCardTitle>\n    </KanbanCard>\n  );\n}\n"
     }
   ],
   "meta": {

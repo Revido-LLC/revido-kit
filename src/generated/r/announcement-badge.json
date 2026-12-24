@@ -17,7 +17,7 @@
     {
       "path": "components/announcement-badge.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/announcement-badge\nimport { AnnouncementBadge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AnnouncementBadge lead=\"New\" title=\"Circular gauges are live\" icon=\"sparkles\" href=\"/changelog\" />\n    <AnnouncementBadge variant=\"soft\" tone=\"success\" lead=\"v0.25\" title=\"Release notes published\" href=\"/releases\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/announcement-badge\nimport { AnnouncementBadge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <AnnouncementBadge lead=\"New\" title=\"Circular gauges are live\" icon=\"sparkles\" href=\"/changelog\" />\n      <AnnouncementBadge variant=\"soft\" tone=\"success\" lead=\"v0.25\" title=\"Release notes published\" href=\"/releases\" />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

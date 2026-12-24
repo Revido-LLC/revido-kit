@@ -59,7 +59,7 @@ describe("resolveSeparators", () => {
 });
 
 describe("findNumber", () => {
-  it.each([["€ 1.234,50", "1.234,50"], ["12 500 Lekë", "12 500"], ["-3,80", "3,80"], [".5", ".5"], ["kr. 5", "5"], ["12 %", "12"]])("%s", (text, expected) => {
+  it.each([["€ 1.234,50", "1.234,50"], ["12 500 Lekë", "12 500"], ["-3,80", "3,80"], [".5", ".5"], ["kr. 5", "5"], ["kr.500", "500"], ["Rs.1,500", "1,500"], ["USD.50", ".50"], ["$.50", ".50"], ["12 %", "12"]])("%s", (text, expected) => {
     const range = findNumber(text, en)!;
     expect(text.slice(range.start, range.end)).toBe(expected);
   });

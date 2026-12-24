@@ -34,6 +34,8 @@ import type { ManifestComponent } from "../src/manifest/types";
 import { READINESS_GAPS } from "../src/manifest/readiness-gaps";
 import { kitMessageKeys } from "../src/lib/messages";
 import { messageUsage } from "./message-usage";
+import { exampleComponent, importSources } from "./example-component";
+import { readableJson } from "./readable-json";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = resolve(root, "src");
@@ -298,9 +300,10 @@ export interface ComponentTypeInfo {
 
 /**
  * Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). Optional
- * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test).
+ * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test), and
+ * publicPaths receives the entry an app imports each public name from.
  */
-export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void): Map<string, ComponentTypeInfo> {
+export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void, publicPaths?: Map<string, string>): Map<string, ComponentTypeInfo> {
   const entries = entryFiles();
   const program = createProgram(entries);
   const checker = program.getTypeChecker();
@@ -310,7 +313,11 @@ export function extractComponentTypes(names: string[], onExpansion?: (component:
     const file = program.getSourceFile(entry);
     const moduleSymbol = file && checker.getSymbolAtLocation(file);
     if (!moduleSymbol) continue;
-    for (const s of checker.getExportsOfModule(moduleSymbol)) if (!exportsByName.has(s.name)) exportsByName.set(s.name, s);
+    for (const s of checker.getExportsOfModule(moduleSymbol)) {
+      if (!exportsByName.has(s.name)) exportsByName.set(s.name, s);
+      const source = relative(root, entry).replace(/\\/g, "/");
+      if (/^src\/(?:(?:editor|map)\/)?index\.ts$/.test(source) && !publicPaths?.has(s.name)) publicPaths?.set(s.name, componentImportPath(source));
+    }
   }
   for (const name of names) {
     let symbol = exportsByName.get(name);
@@ -479,23 +486,6 @@ const CATEGORY_LABELS: Record<ExamplesMeta["category"], string> = {
 
 function cell(text: string | undefined): string {
   return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
-}
-
-/**
- * Import lines for a registry example: the item's own component first, then every other Kit component the
- * example renders (JSX tags and `={Name}` references), grouped by entry point in order of first use.
- */
-export function exampleImports(c: Pick<RegistryComponent, "component" | "isTypeOnly" | "importPath">, code: string, kitImportPaths: ReadonlyMap<string, string>): string {
-  const own = c.importPath ?? "@revido/kit";
-  const byPath = new Map<string, string[]>([[own, [c.isTypeOnly ? `type ${c.component}` : c.component]]]);
-  for (const [, name] of code.matchAll(/(?:<|=\{)([A-Z]\w*)\b/g)) {
-    const path = kitImportPaths.get(name!);
-    if (!path || name === c.component) continue;
-    const names = byPath.get(path) ?? [];
-    if (!names.includes(name!)) names.push(name!);
-    byPath.set(path, names);
-  }
-  return [...byPath].map(([path, names]) => `import { ${names.join(", ")} } from "${path}";\n`).join("");
 }
 
 /** One inline code span; text with backticks (template literals) gets a double-backtick fence. */
@@ -776,7 +766,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   // Editor and map examples belong to the hub; core export coverage stays
   // independent of these optional entries and of the TipTap peers.
   const loaded = await loadExamples(true);
-  const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])]);
+  const publicPaths = new Map<string, string>();
+  const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])], undefined, publicPaths);
   const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));
 
   const roots: RegistryComponent[] = loaded.map(({ file, meta, examples }) => {
@@ -893,10 +884,12 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   ];
 
   /** shadcn-compatible private registry items (`@revido/kit/r.json`). */
-  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido/kit"] as const)));
+  const exampleSources = new Map(roots.map(({ source }) => [source, importSources(readFileSync(resolve(root, source), "utf8"), (name) => publicPaths.get(name))] as const));
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
-      const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
+      const example = c.examples[0]?.code ?? `<${c.component} />`;
+      // The example file knows its packages (React, icons, dates); every other Kit name has one public entry.
+      const sources = new Map([...publicPaths, ...(exampleSources.get(c.source) ?? [])]);
       const item = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
         name: c.slug,
@@ -911,10 +904,11 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: c.examples.find(item => item.recipe)?.recipe ?? `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
-              .split("\n")
-              .map((line) => `    ${line}`)
-              .join("\n")}\n  );\n}\n`,
+            content: c.examples.find(item => item.recipe)?.recipe ?? exampleComponent(example, {
+              header: `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n`,
+              own: { name: c.component, path: c.importPath ?? "@revido/kit", isTypeOnly: c.isTypeOnly },
+              sources,
+            }),
           },
         ],
         meta: {
@@ -959,7 +953,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     "agent-readiness.md": readinessReport,
     // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
     "manifest.json": `${JSON.stringify(manifest)}\n`,
-    "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\nexport const manifest: KitManifest = JSON.parse(${JSON.stringify(JSON.stringify(manifest))}) as KitManifest;\n`,
+    "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\n// Readable on purpose: package scanners report one long line of JSON as obfuscated code.\nexport const manifest: KitManifest = ${readableJson(manifest)};\n`,
     "catalog/json-render.json": `${JSON.stringify(catalogs.jsonRender, null, 2)}\n`,
     "catalog/a2ui.json": `${JSON.stringify(catalogs.a2ui, null, 2)}\n`,
     "registry.json": `${JSON.stringify(registry, null, 2)}\n`,

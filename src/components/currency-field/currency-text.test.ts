@@ -66,6 +66,17 @@ describe("typing", () => {
     expect(paste("\u200e-5", EN)).toMatchObject({ value: null, refusal: "minus" });
   });
 
+  it("does not take the point of a shortened currency name for a decimal separator", () => {
+    const NOK = { ...DE, units: ["kr", "nok"] };
+    for (const text of ["kr.500", "kr. 500", "500 kr."]) expect(paste(text, NOK), text).toMatchObject({ value: 500, refusal: null });
+    expect(paste("kr.1.500,50", NOK)).toMatchObject({ value: 1500.5, refusal: null });
+    expect(paste("kr.500", { ...NOK, units: ["kr."] })).toMatchObject({ value: 500, refusal: null });
+    const LKR = { ...EN, allowsNegative: true, units: ["rs", "lkr"] };
+    for (const [text, value] of [["Rs.500", 500], ["Rs.1500", 1500], ["Rs.1,500.00", 1500], ["-Rs.50", -50], ["Rs..50", 0.5], ["Rs .50", 0.5], ["LKR.50", 0.5], [".50", 0.5]] as const) {
+      expect(paste(text, LKR), text).toMatchObject({ value, refusal: null });
+    }
+  });
+
   it("keeps the zeros of a number whose first digit is replaced", () => {
     expect(press("<2", EN, "1|,000")).toMatchObject({ text: "2|,000", value: 2000 });
   });

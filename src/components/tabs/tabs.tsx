@@ -177,10 +177,11 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
  * React Aria ignores a click whose press it did not see begin, and stops the link from opening too. That is a press
  * begun on the server-rendered tab and ended after hydration. It gets the click of assistive technology instead,
  * which React Aria takes as a whole press, so selection, the app's router and modifier keys work as always.
+ * The click of a button or link inside a tab is not the tab's.
  */
 function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
-  const tab = (event.target as Element).closest(SEGMENT_SELECTOR);
-  if (!tab || !event.isTrusted || event.detail === 0 || tab.hasAttribute("data-pressed")) return;
+  const tab = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
+  if (!tab?.matches(SEGMENT_SELECTOR) || !event.isTrusted || event.detail === 0) return;
   event.preventDefault();
   event.stopPropagation();
   const { altKey, ctrlKey, metaKey, shiftKey } = event;
@@ -199,6 +200,8 @@ export function TabList<T extends object>({ className, children, items, overflow
   const measureRef = useRef<HTMLSpanElement>(null);
   const widths = useRef(new Map<Key, number>());
   const availableWidth = useRef(0);
+  // Never reset: only a press begun before hydration goes unseen, and any later press proves that one is over.
+  const sawPressBegin = useRef(false);
   const menuId = useId();
   const { size, variant } = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
@@ -226,6 +229,17 @@ export function TabList<T extends object>({ className, children, items, overflow
   const showMore = menuItems.length > 0;
   const visibleTabs = tabs.filter((tab) => !collapsed.includes(tab));
   const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [size, variant]);
+
+  // React Aria did not see a tab get focus before hydration, so the arrow keys would start from the selected tab.
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (!state || !trackRef.current?.contains(focused)) return;
+    const key = [...state.collection.getKeys()].find((item) => String(item) === (focused as HTMLElement).dataset.key);
+    if (key === undefined) return;
+    state.selectionManager.setFocused(true);
+    state.selectionManager.setFocusedKey(key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
+  }, []);
 
   useEffect(() => {
     const list = trackRef.current;
@@ -287,7 +301,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     // The wrapper is the pill's offset parent. The pill is a sibling before the
     // track: React Aria's TabList only renders collection items as children.
     // `data-pill` tells the tabs (via `group-data-pill`) the pill now paints the raised surface.
-    <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} onClickCapture={completeEarlyPress} className="group/segments relative isolate w-fit min-w-0 max-w-full">
+    <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} onPointerDownCapture={() => { sawPressBegin.current = true; }} onClickCapture={(event) => { if (!sawPressBegin.current) completeEarlyPress(event); }} className="group/segments relative isolate w-fit min-w-0 max-w-full">
       <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-(--size-step-0-5)! rounded-none bg-foreground shadow-none" : undefined} />
       <CollectionRendererContext.Provider value={tabRenderer}>
         <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(variant === "secondary" ? "inline-flex w-fit max-w-full items-center gap-0.5 border-b border-border-subtle" : segmentStyles.track, className)} {...props}>

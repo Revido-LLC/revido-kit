@@ -56,6 +56,70 @@ test.describe("link tabs on a server-rendered page", () => {
     await expect(tab(page, "overview")).toBeFocused();
   });
 
+  test("the arrow keys start from a tab focused before hydration", async ({ page }) => {
+    await page.goto("/tabs-hydration.html");
+    await tab(page, "issues").focus();
+    await hydrate(page);
+    await expect(tab(page, "issues")).toBeFocused();
+    expect(await visits(page)).toEqual([]);
+    await page.keyboard.press("ArrowRight");
+    await expect(tab(page, "files")).toBeFocused();
+    expect(await visits(page)).toEqual(["/files"]);
+  });
+
+  for (const [name, id] of [["native", "issues"], ["kit", "files"]] as const) {
+    test(`a ${name} button inside a plain tab gets its press, the tab does not`, async ({ page }) => {
+      await page.goto("/tabs-hydration.html?buttons");
+      await hydrate(page);
+      const button = page.getByRole("button", { name });
+      await button.click();
+      await button.tap();
+      expect(await page.evaluate(() => window.buttonPresses)).toEqual([id, id]);
+      expect(await visits(page)).toEqual([]);
+      await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
+    });
+  }
+
+  test("a press on a button inside a tab begun before hydration is not the tab's", async ({ page }) => {
+    await page.goto("/tabs-hydration.html?buttons");
+    await page.getByRole("button", { name: "native" }).hover();
+    await page.mouse.down();
+    await hydrate(page);
+    await page.mouse.up();
+    expect(await page.evaluate(() => window.buttonPresses)).toEqual(["issues"]);
+    expect(await visits(page)).toEqual([]);
+  });
+
+  test("a press begun before hydration and released elsewhere does not count, and the next one navigates once", async ({ page }) => {
+    await page.goto("/tabs-hydration.html");
+    await tab(page, "issues").hover();
+    await page.mouse.down();
+    await hydrate(page);
+    await page.mouse.move(5, 400);
+    await page.mouse.up();
+    expect(await visits(page)).toEqual([]);
+    await tab(page, "issues").click();
+    expect(await visits(page)).toEqual(["/issues"]);
+  });
+
+  test("a click that arrives after React Aria sent its own does not navigate again", async ({ page }) => {
+    await page.goto("/tabs-hydration.html");
+    await hydrate(page);
+    // iOS Safari can send the click over 80 ms after the pointerup; by then React Aria has clicked the tab itself.
+    // Here a pointerup of the test's own comes first, and the real mouse button goes up after that.
+    await tab(page, "issues").hover();
+    await page.mouse.down();
+    await tab(page, "issues").evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      const init = { bubbles: true, cancelable: true, pointerId: 1, pointerType: "mouse", button: 0, clientX: x + width / 2, clientY: y + height / 2 };
+      element.dispatchEvent(new PointerEvent("pointerup", init));
+    });
+    await expect.poll(() => visits(page)).toEqual(["/issues"]);
+    await page.mouse.up();
+    await page.waitForTimeout(200);
+    expect(await visits(page)).toEqual(["/issues"]);
+  });
+
   test("a whole press, a tap, the arrow keys, Enter and the More menu each navigate once", async ({ page }) => {
     await page.goto("/tabs-hydration.html");
     await hydrate(page);

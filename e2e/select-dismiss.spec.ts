@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 /** jsdom has no real press, blur and click order, so opening and dismissing a Select is proven in a browser. */
 const trigger = (page: Page) => page.locator('button[aria-haspopup="listbox"]');

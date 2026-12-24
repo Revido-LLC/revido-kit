@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 for (const drawer of ["record", "sheet"]) for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
   test(`${drawer} drawer open on page load hydrates cleanly and shuts off the page, ${theme} ${width}px`, async ({ page }, info) => {

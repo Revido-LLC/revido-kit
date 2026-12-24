@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 // A Select inside a Popover inside a record drawer (Peek): both overlays are portaled into the Peek panel. While the
 // panel was `overflow: hidden` it stayed a scroll container, so an overlay box reaching past its bottom edge (React Aria

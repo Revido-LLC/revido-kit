@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./test";
 
 const sizes = [[1440, 900], [1440, 600], [800, 867], [375, 812], [375, 500], [812, 375]] as const;
 const rows: { name: string; width: number; height: number; visual: number; surface: string; side: "top" | "bottom" }[] = [
@@ -150,7 +150,7 @@ for (const direction of ["ltr", "rtl"] as const) test(`the narrow @ filter row f
   await expect(more).toHaveCount(0);
   await textbox.press("Escape");
   await expect(page.locator('[data-slot="editor-suggestion-menu"]')).toHaveCount(0);
-  await textbox.fill("");
+  await textbox.press("Backspace");
   await expect(textbox).toBeEmpty();
   await page.keyboard.insertText("@deal acme");
   const deals = filters.getByRole("button", { name: "Deals" });

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 // The default headless shell has no PDF viewer; the full Chromium build has the one people use.
 test.use({ channel: "chromium" });

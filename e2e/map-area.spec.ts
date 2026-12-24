@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./test";
 
 /**
  * Areas in a real browser, with a stand-in where Google's code would be (no request ever leaves the page). It proves

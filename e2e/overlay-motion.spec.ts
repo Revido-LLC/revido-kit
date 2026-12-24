@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./test";
 
 /**
  * React Aria hides an entering overlay with an inline `opacity: 0` until it is ready, then puts the old inline value

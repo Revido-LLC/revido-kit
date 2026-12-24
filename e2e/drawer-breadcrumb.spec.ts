@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./test";
 
 /** A drawer's breadcrumb is one line at any width, whatever the app passes: plain text is cut with an ellipsis, never wrapped under the navigation. */
 test("a plain-text breadcrumb stays on one line in a narrow drawer", async ({ page }) => {

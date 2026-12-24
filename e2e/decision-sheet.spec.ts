@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 test("375px bottom sheet keeps its footer visible and vetoes a swipe close", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });

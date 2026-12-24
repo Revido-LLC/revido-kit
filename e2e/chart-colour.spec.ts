@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 for (const theme of ["light", "dark"]) for (const width of [390, 1280]) for (const component of ["combo-chart", "grouped-bar-chart"]) {
   test(`${component} paints every bar in its legend's colour, ${theme} ${width}px`, async ({ page }, info) => {

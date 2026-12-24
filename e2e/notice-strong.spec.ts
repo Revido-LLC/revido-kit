@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./test";
 
 /** A strong Notice is one page-level row when wide, and drops its button below the sentence when narrow; it never clips. */
 async function measure(page: Page, width: number) {

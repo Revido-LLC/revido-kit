@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
   test(`setup checklist gives a step's text the room it needs, ${theme} ${width}px`, async ({ page }, info) => {

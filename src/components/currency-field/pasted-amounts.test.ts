@@ -37,11 +37,25 @@ describe("pasted amounts", () => {
     expect(wrong).toEqual([]);
   }, 20_000);
 
-  it.each([["nb-NO", "NOK", "kr.500"], ["nb-NO", "NOK", "500 kr."], ["en-US", "NOK", "NOK. 500"], ["es-PE", "PEN", "S/.500"], ["da-DK", "DKK", "kr 500"]])("accepts %s %s %s", (locale, currency, text) => {
+  it.each([["nb-NO", "NOK", "kr.500"], ["nb-NO", "NOK", "500 kr."], ["en-US", "NOK", "NOK. 500"], ["es-PE", "PEN", "S/.500"], ["da-DK", "DKK", "kr 500"], ["ja-JP", "JPY", "¥500"], ["ja-JP", "JPY", "￥500"], ["zh-CN", "CNY", "￥500"]])("accepts %s %s %s", (locale, currency, text) => {
     expect(readers(locale, currency).read(text)).toEqual([500, 500]);
+  });
+
+  it("tells the decimal $ of Cape Verde from the currency", () => {
+    expect(readers("pt-CV", "USD").read("500$00 $")[1]).toBe(500);
+    expect(readers("pt-CV", "USD").read("500$00 US$")).toEqual([500, 500]);
   });
 
   it.each([["en-US", "USD", "USD.500"], ["en-US", "USD", "$.500"], ["en-US", "USD", "US$500 CAD"], ["nb-NO", "NOK", "krkr 500 kr kr"]])("refuses %s %s %s", (locale, currency, text) => {
     expect(readers(locale, currency).read(text)).toEqual([null, null]);
+  });
+
+  it.each([...LOCALES, "fa-IR", "he-IL", "ja-JP", "fr-CH"])("reads back what the number field writes: %s", (locale) => {
+    const wrong: string[] = [];
+    for (const currency of ["USD", "EUR", "JPY", "KWD", "NOK", "PEN", "CVE", "INR", "IRR"]) for (const currencyDisplay of DISPLAYS) for (const currencySign of ["standard", "accounting"] as const) {
+      const text = createNumberText(locale, { style: "currency", currency, currencyDisplay, currencySign }, {});
+      for (const value of [-1234, -3, 0, 7, 1234567]) if (text.parse(text.format(value), "") !== value) wrong.push(`${currency} ${currencyDisplay} ${currencySign} ${text.format(value)}: ${text.parse(text.format(value), "")}`);
+    }
+    expect(wrong).toEqual([]);
   });
 });

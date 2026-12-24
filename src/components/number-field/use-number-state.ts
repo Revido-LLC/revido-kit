@@ -1,7 +1,7 @@
 import { NumberParser } from "@internationalized/number";
 import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
-import { decimalIndex, endsWord, findNumber, formatWithSeparators, insertedByEdit, insertedText, isSeparator, joinsNumbers, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
+import { decimalIndex, endsWord, findNumber, formatWithSeparators, insertedByEdit, insertedText, isSeparator, joinsNumbers, plainSigns, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
 function tidy(value: number): number {
@@ -133,7 +133,7 @@ const PLURALS = [0, 1, 2, 3, 4, 7, 11, 20, 21, 100, 0.1, 1.1];
 
 /** The words a format puts next to a number, longest first, each also with and without the point of an abbreviation. */
 function unitsOf(format: Intl.NumberFormat): string[] {
-  const units = PLURALS.flatMap((number) => format.formatToParts(number)).filter(({ type }) => type === "currency" || type === "unit").map(({ value }) => value.replace(/\p{Cf}/gu, ""));
+  const units = PLURALS.flatMap((number) => format.formatToParts(number)).filter(({ type }) => type === "currency" || type === "unit").map(({ value }) => plainSigns(value.replace(/\p{Cf}/gu, "")));
   return [...new Set(units.flatMap((unit) => [unit, withoutPoint(unit), endsWord.test(unit) ? `${unit}.` : unit]))].filter((unit) => unit !== "").sort((a, b) => b.length - a.length);
 }
 
@@ -145,14 +145,23 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
   const isCustom = custom.decimal !== undefined || custom.group !== undefined;
   // React Aria's parser knows signs, units, percent and other digits; it only gets separators it cannot misread.
   // Decimals are read even when the format shows none: refusing the separator would turn 3.80 into 380.
-  const parser = new NumberParser(locale, maximumFractionDigits === 0 ? { ...formatOptions, maximumFractionDigits: 16, minimumFractionDigits: 0 } : formatOptions);
   const units = unitsOf(format);
+  // Cape Verde writes `0$50 $`: a parser that knows `$` as the currency would drop both, and make 50 of it.
+  const parserOptions: Intl.NumberFormatOptions = units.includes(resolveSeparators(locale, undefined, formatOptions).decimal) ? { ...formatOptions, currencyDisplay: "code" } : formatOptions;
+  const parser = new NumberParser(locale, maximumFractionDigits === 0 ? { ...parserOptions, maximumFractionDigits: 16, minimumFractionDigits: 0 } : parserOptions);
   const find = (text: string) => findNumber(text, separators, { decimals: maximumFractionDigits, code: currency });
-  /** The text on one side of the number without its unit. The parser knows a unit only as the locale writes it: "kr" in Norwegian, "kr." in Danish. */
+  /**
+   * The text on one side of the number without its unit and the space next to that. The parser knows a unit only as the
+   * locale writes it: "kr" in Norwegian, "kr." in Danish. Invisible marks stay where they can: in Persian the parser
+   * knows the bracket of a negative amount only with the mark before it.
+   */
   const withoutUnit = (side: string) => {
-    const text = side.replace(/\p{Cf}/gu, "");
-    const unit = units.find((word) => text.includes(word));
-    return unit === undefined ? text : text.replace(unit, "");
+    const shown = plainSigns(side);
+    for (const text of [shown, shown.replace(/\p{Cf}/gu, "")]) {
+      const unit = units.find((word) => text.includes(word));
+      if (unit !== undefined) return text.replace(unit, "").trim();
+    }
+    return shown;
   };
   /** Left next to the number, digits would join it, a point would become its decimal separator, and "m" would hide in "mm". */
   const isStray = (rest: string) => /\p{Nd}/u.test(rest) || Array.from(rest).some((char) => !/\s/u.test(char) && isSeparator(char, separators)) || (units.length > 0 && /\p{L}/u.test(rest));

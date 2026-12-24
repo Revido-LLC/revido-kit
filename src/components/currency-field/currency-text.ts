@@ -1,5 +1,5 @@
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { decimalIndex, findNumber, isSeparator, joinsNumbers, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, isSeparator, joinsNumbers, plainSigns, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
 
 /** Why the text is not a number the field accepts. */
 export type CurrencyFieldRefusal = "minus" | "decimals" | "text";
@@ -65,8 +65,9 @@ export function textFromValue(value: number | null | undefined, options: Currenc
 
 /** Everything around the number has to be a sign, a space or a known unit. */
 function isUnit(text: string, units: readonly string[]): boolean {
+  const plain = (value: string) => withoutPoint(plainSigns(value));
   const word = text.replace(MINUS, "").trim().toLowerCase();
-  return word === "" || units.some((unit) => unit === word || withoutPoint(unit) === withoutPoint(word));
+  return word === "" || units.some((unit) => unit === word || plain(unit) === plain(word));
 }
 
 /**

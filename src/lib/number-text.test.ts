@@ -82,5 +82,11 @@ describe("findNumber", () => {
     // Some currencies use their sign as the decimal separator.
     expect(findNumber("$500", { decimal: "$", group: "\u00a0" })).toBeNull();
   });
+  it("reads the app's own decimal separator before the first digit", () => {
+    const own = { decimal: "·", group: "," };
+    expect(findNumber("·5", own)).toEqual({ start: 0, end: 2 });
+    expect(findNumber("-·500", own)).toEqual({ start: 1, end: 5 });
+    expect(findNumber("USD·500", own)).toBeNull();
+  });
   it("finds nothing without digits", () => { expect(findNumber("abc", en)).toBeNull(); });
 });

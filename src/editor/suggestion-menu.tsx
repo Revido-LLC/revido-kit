@@ -29,6 +29,9 @@ export function suggestionLayout(caret: Pick<DOMRect, "left" | "top" | "bottom">
   return { top: y, left, width, height, side };
 }
 
+/** Width in px of the More control (`--size-step-14`), which covers the end of an overflowing filter row. */
+const MORE_FILTERS_WIDTH = 56;
+
 export function SuggestionMenu({ state, label, optionPrefix, children, className, footer, placement = "auto", anchorRef }: {
   state: SuggestionMenuState;
   label: string;
@@ -51,7 +54,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     if (!row) return;
     const hasMore = row.scrollWidth - row.clientWidth - row.scrollLeft > 1;
     const bounds = row.getBoundingClientRect();
-    const right = bounds.right - (hasMore ? 56 : 0);
+    const right = bounds.right - (hasMore ? MORE_FILTERS_WIDTH : 0);
     const partial = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")]
       .filter((button) => {
         const box = button.getBoundingClientRect();
@@ -127,8 +130,12 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     const row = filterScroll.current;
     const selected = row?.querySelector('[aria-pressed="true"]') as HTMLElement | null;
     if (!row || !selected) return;
+    // Stop short of the More control: a selected filter under it would be hidden. Offsets round, so
+    // measure the end exactly and round up, or a sliver stays covered.
+    const selectedEnd = Math.ceil(selected.getBoundingClientRect().right - row.getBoundingClientRect().left + row.scrollLeft);
+    const clearWidth = row.clientWidth - MORE_FILTERS_WIDTH;
     if (selected.offsetLeft < row.scrollLeft) row.scrollLeft = selected.offsetLeft;
-    else if (selected.offsetLeft + selected.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = selected.offsetLeft + selected.offsetWidth - row.clientWidth;
+    else if (selectedEnd > row.scrollLeft + clearWidth) row.scrollLeft = selectedEnd - clearWidth;
     measureFilterOverflow();
   }, [state.filterId, layout?.width]);
   const typeWords = filters.flatMap((filter) => filter.typeWords ?? []).join(", ");
@@ -137,7 +144,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
       {[{ id: "all", label: t("All") }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn("shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover", partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
     </div>{fade ? <button type="button" aria-label={t("More filters")} onPointerDown={(event) => event.preventDefault()}
       onClick={() => { const row = filterScroll.current; if (!row) return;
-        const next = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")].find((button) => button.offsetLeft + button.offsetWidth > row.scrollLeft + row.clientWidth - 56);
+        const next = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")].find((button) => button.offsetLeft + button.offsetWidth > row.scrollLeft + row.clientWidth - MORE_FILTERS_WIDTH);
         row.scrollTo({ left: next ? next.offsetLeft - 6 : row.scrollLeft + row.clientWidth / 2, behavior: "smooth" }); }}
       className="absolute inset-y-0 end-0 inline-flex w-(--size-step-14) items-center justify-center gap-0.5 bg-linear-to-l from-popover from-75% to-popover/90 rtl:bg-linear-to-r text-xs font-medium text-foreground-secondary hover:text-foreground focus-visible:outline focus-visible:outline-ring">{t("More")} <ChevronRight className="size-(--size-step-3) rtl:rotate-180" aria-hidden="true" /></button> : null}
   </div> : null;

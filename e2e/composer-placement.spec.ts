@@ -131,9 +131,17 @@ test("the narrow @ filter row fades until scrolled and reveals a type-word selec
   await textbox.click(); await page.keyboard.insertText("@");
   const filters = page.getByRole("group", { name: "Filter by type" });
   const strip = filters.locator(".overflow-x-auto");
-  await expect(filters.locator('span[aria-hidden="true"]')).toBeVisible();
+  // The row's end fades under a More control; no filter word may show cut off beneath it.
+  const more = filters.getByRole("button", { name: "More filters" });
+  await expect(more).toBeVisible();
+  const row = await filters.evaluate((group) => ({
+    more: group.querySelector('[aria-label="More filters"]')!.getBoundingClientRect().left,
+    words: [...group.querySelectorAll(".overflow-x-auto > button")].filter((button) => getComputedStyle(button).visibility === "visible").map((button) => button.getBoundingClientRect().right),
+  }));
+  expect(row.words.length).toBeGreaterThan(1);
+  expect(Math.max(...row.words)).toBeLessThanOrEqual(row.more);
   await strip.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
-  await expect(filters.locator('span[aria-hidden="true"]')).toHaveCount(0);
+  await expect(more).toHaveCount(0);
   await textbox.press("Escape");
   await expect(page.locator('[data-slot="editor-suggestion-menu"]')).toHaveCount(0);
   await textbox.fill("");
@@ -141,10 +149,12 @@ test("the narrow @ filter row fades until scrolled and reveals a type-word selec
   await page.keyboard.insertText("@deal acme");
   const deals = filters.getByRole("button", { name: "Deals" });
   await expect(deals).toHaveAttribute("aria-pressed", "true");
+  await expect(deals).toBeVisible();
   const visible = await deals.evaluate((button) => {
     const selected = button.getBoundingClientRect();
     const strip = button.parentElement!.getBoundingClientRect();
-    return selected.left >= strip.left && selected.right <= strip.right;
+    const more = button.closest('[role="group"]')!.querySelector('[aria-label="More filters"]')?.getBoundingClientRect();
+    return selected.left >= strip.left && selected.right <= Math.min(strip.right, more?.left ?? Infinity);
   });
   expect(visible).toBe(true);
 });

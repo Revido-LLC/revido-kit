@@ -1,5 +1,5 @@
 {
-  "kitVersion": "0.33.0",
+  "kitVersion": "0.33.1",
   "schemaVersion": 1,
   "components": {
     "Accordion": {
@@ -33575,7 +33575,7 @@
       "id": "address-fields/follows-the-country",
       "description": "The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33594,7 +33594,7 @@
       "id": "alert-dialog/destructive",
       "description": "Danger confirm, Cancel focused, never closes on backdrop click.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33629,7 +33629,7 @@
       "id": "alert-dialog/hold-to-confirm",
       "description": "confirmMode=\"hold\": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33665,7 +33665,7 @@
       "id": "alert-dialog/leave-without-saving",
       "description": "Name both buttons after what they do, so nobody has to work out what Cancel would cancel.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33701,7 +33701,7 @@
       "id": "amount/signs-and-tones",
       "description": "Shows signs and tones with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33720,7 +33720,7 @@
       "id": "amount/money-percent-and-units",
       "description": "Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33742,7 +33742,7 @@
       "id": "amount/missing-value",
       "description": "Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33759,7 +33759,7 @@
       "id": "announcement-badge/variants-and-links#circular-gauges-are-live",
       "description": "Surface and soft compound pills in static and linked modes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33779,7 +33779,7 @@
       "id": "announcement-badge/variants-and-links#soft",
       "description": "Surface and soft compound pills in static and linked modes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33800,7 +33800,7 @@
       "id": "announcement-badge/one-icon-inside-the-lead-pill",
       "description": "The leading icon joins the lead chip instead of floating beside it, in both variants.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33819,7 +33819,7 @@
       "id": "announcement-badge/semantic-tones",
       "description": "Lead chip adapts across neutral, primary, success, warning, danger, and info tones.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33838,7 +33838,7 @@
       "id": "attachment-card/pdf-link",
       "description": "A type tile, middle-truncated name, and size form one accessible download link.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33861,7 +33861,7 @@
       "id": "attachment-card/markdown-file",
       "description": "The card keeps the extension visible and reads the file kind before its size.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33884,7 +33884,7 @@
       "id": "attachment-card/unlinked-file",
       "description": "A sent file without a URL remains focusable text.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33906,7 +33906,7 @@
       "id": "avatar/sizes-and-shapes#md",
       "description": "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33924,7 +33924,7 @@
       "id": "avatar/sizes-and-shapes#lg",
       "description": "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33943,7 +33943,7 @@
       "id": "avatar/small-project-team",
       "description": "List the avatars by hand when the team is small enough to show everyone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -33981,7 +33981,7 @@
       "id": "avatar/initials-without-a-photo",
       "description": "Compose the image and fallback parts yourself when you need control over the initials.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34012,7 +34012,7 @@
       "id": "avatar-fallback/initials-without-a-photo",
       "description": "Compose the image and fallback parts yourself when you need control over the initials.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34043,7 +34043,7 @@
       "id": "avatar-group/small-project-team",
       "description": "List the avatars by hand when the team is small enough to show everyone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34081,7 +34081,7 @@
       "id": "avatar-image/initials-without-a-photo",
       "description": "Compose the image and fallback parts yourself when you need control over the initials.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34112,7 +34112,7 @@
       "id": "badge/tones-variants#success",
       "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34130,7 +34130,7 @@
       "id": "badge/tones-variants#outline",
       "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34149,7 +34149,7 @@
       "id": "badge/tones-variants#dot",
       "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34168,7 +34168,7 @@
       "id": "badge/sizes#sm",
       "description": "md (24px) by default; sm (20px) in dense tables.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34186,7 +34186,7 @@
       "id": "badge/sizes#soft",
       "description": "md (24px) by default; sm (20px) in dense tables.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34203,7 +34203,7 @@
       "id": "badge/in-a-row",
       "description": "A proposal row: title, client and a state badge.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34222,7 +34222,7 @@
       "id": "bar-chart/open-invoices-by-client",
       "description": "Pass label and value pairs to compare one number across a handful of clients.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34253,7 +34253,7 @@
       "id": "breadcrumbs/short-trail",
       "description": "Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested pages (client → project → task).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34282,7 +34282,7 @@
       "id": "button/variants#xs",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34300,7 +34300,7 @@
       "id": "button/variants#sm",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34318,7 +34318,7 @@
       "id": "button/variants#primary",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34335,7 +34335,7 @@
       "id": "button/variants#lg",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34353,7 +34353,7 @@
       "id": "button/variants#secondary",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34371,7 +34371,7 @@
       "id": "button/variants#outline",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34389,7 +34389,7 @@
       "id": "button/variants#ghost",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34407,7 +34407,7 @@
       "id": "button/variants#quiet",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34425,7 +34425,7 @@
       "id": "button/variants#danger",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34443,7 +34443,7 @@
       "id": "button/variants#link",
       "description": "Compare all seven variants across the four text-button sizes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34461,7 +34461,7 @@
       "id": "button/sizes#sm",
       "description": "Use MD by default and SM for toolbars and dense tables.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34479,7 +34479,7 @@
       "id": "button/sizes#primary",
       "description": "Use MD by default and SM for toolbars and dense tables.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34496,7 +34496,7 @@
       "id": "button/sizes#lg",
       "description": "Use MD by default and SM for toolbars and dense tables.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34514,7 +34514,7 @@
       "id": "button/states#primary",
       "description": "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34532,7 +34532,7 @@
       "id": "button/states#primary-2",
       "description": "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34550,7 +34550,7 @@
       "id": "button/states#primary-3",
       "description": "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34568,7 +34568,7 @@
       "id": "button/full-page-navigation#primary",
       "description": "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34587,7 +34587,7 @@
       "id": "button/disabled-with-a-reason",
       "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34606,7 +34606,7 @@
       "id": "button-group/row",
       "description": "The default: a horizontal group with a small gap between its actions.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34640,7 +34640,7 @@
       "id": "button-group/attached",
       "description": "Interior corners square off and neighbouring borders collapse into one seam. Give the group a name; each button keeps its own label.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34684,7 +34684,7 @@
       "id": "button-group/vertical",
       "description": "A column, attached here so the buttons read as one stacked control.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34729,7 +34729,7 @@
       "id": "button-group/gaps#tight-actions",
       "description": "sm (4px, default) keeps tight actions together; md (8px) gives them more air. Attached mode ignores the gap.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34748,7 +34748,7 @@
       "id": "button-group/gaps#loose-actions",
       "description": "sm (4px, default) keeps tight actions together; md (8px) gives them more air. Attached mode ignores the gap.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34767,7 +34767,7 @@
       "id": "button-group/sizes",
       "description": "The group can scope a size for the buttons inside it; read it with useButtonGroupStyle in your own wrapper.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34805,7 +34805,7 @@
       "id": "calendar/project-start-date",
       "description": "Keep the calendar open on the page when choosing a date is the main task.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34822,7 +34822,7 @@
       "id": "callout/tones",
       "description": "Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34841,7 +34841,7 @@
       "id": "callout/without-title-compact",
       "description": "Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34860,7 +34860,7 @@
       "id": "callout/title-only-even-padding",
       "description": "A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34878,7 +34878,7 @@
       "id": "card/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34905,7 +34905,7 @@
       "id": "card/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -34990,7 +34990,7 @@
       "id": "card/content-only",
       "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35015,7 +35015,7 @@
       "id": "card/project-summary",
       "description": "Put one action in the header when the whole card stands for a single record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35069,7 +35069,7 @@
       "id": "card/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35126,7 +35126,7 @@
       "id": "card-action/project-summary",
       "description": "Put one action in the header when the whole card stands for a single record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35180,7 +35180,7 @@
       "id": "card-content/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35265,7 +35265,7 @@
       "id": "card-content/content-only",
       "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35290,7 +35290,7 @@
       "id": "card-content/project-summary",
       "description": "Put one action in the header when the whole card stands for a single record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35344,7 +35344,7 @@
       "id": "card-content/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35401,7 +35401,7 @@
       "id": "card-description/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35444,7 +35444,7 @@
       "id": "card-description/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35529,7 +35529,7 @@
       "id": "card-description/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35586,7 +35586,7 @@
       "id": "card-footer/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35671,7 +35671,7 @@
       "id": "card-header/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35698,7 +35698,7 @@
       "id": "card-header/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35783,7 +35783,7 @@
       "id": "card-header/project-summary",
       "description": "Put one action in the header when the whole card stands for a single record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35837,7 +35837,7 @@
       "id": "card-header/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35894,7 +35894,7 @@
       "id": "card-title/interactive",
       "description": "Hover strengthens the border; put the link or button inside.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -35937,7 +35937,7 @@
       "id": "card-title/settings-section",
       "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36022,7 +36022,7 @@
       "id": "card-title/project-summary",
       "description": "Put one action in the header when the whole card stands for a single record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36076,7 +36076,7 @@
       "id": "card-title/stored-brand-preview",
       "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36133,7 +36133,7 @@
       "id": "chat-bubble/bubble-states",
       "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36167,7 +36167,7 @@
       "id": "chat-bubble/mixed-thread-nederlands",
       "description": "Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36201,7 +36201,7 @@
       "id": "chat-reply-preview/reply-and-media",
       "description": "Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36220,7 +36220,7 @@
       "id": "chat-thread/bubble-states",
       "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36254,7 +36254,7 @@
       "id": "checkbox/states#unchecked",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36271,7 +36271,7 @@
       "id": "checkbox/states#checked",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36289,7 +36289,7 @@
       "id": "checkbox/states#indeterminate",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36307,7 +36307,7 @@
       "id": "checkbox/states#disabled",
       "description": "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36325,7 +36325,7 @@
       "id": "checkbox/with-description",
       "description": "Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36343,7 +36343,7 @@
       "id": "checkbox/email-preferences",
       "description": "Set defaultValue on the group to start with some of the boxes checked.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36389,7 +36389,7 @@
       "id": "checkbox-group/email-preferences",
       "description": "Set defaultValue on the group to start with some of the boxes checked.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36435,7 +36435,7 @@
       "id": "checkbox-indicator/check-mark-without-a-control",
       "description": "Draw only the tick in a row that already handles selection, so there is one control to focus.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36453,7 +36453,7 @@
       "id": "checklist/checklist-before-launch",
       "description": "Show what is done and what is missing, and give each open item an href to the place where it gets fixed.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36487,7 +36487,7 @@
       "id": "checklist-progress/launch-readiness-count",
       "description": "Show how many requirements are met when the full list does not fit; getChecklistSummary(items) returns both numbers.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36505,7 +36505,7 @@
       "id": "collapsible-card/billing-notes",
       "description": "Let people fold away reference text they only need now and then.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36524,7 +36524,7 @@
       "id": "color-picker/client-brand-color",
       "description": "Save the value from onChange; the swatch and the hex field both follow it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36542,7 +36542,7 @@
       "id": "combo-box/project-owner",
       "description": "Pass id and label pairs when people know the name they are looking for and would rather type it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36574,7 +36574,7 @@
       "id": "combo-chart/logged-hours-against-plan",
       "description": "Draw what happened as bars and the plan as a dashed line on the same scale.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36629,7 +36629,7 @@
       "id": "command/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36700,7 +36700,7 @@
       "id": "command-dialog/client-search-dialog",
       "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36762,7 +36762,7 @@
       "id": "command-empty/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36833,7 +36833,7 @@
       "id": "command-group/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36904,7 +36904,7 @@
       "id": "command-input/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -36975,7 +36975,7 @@
       "id": "command-input/client-search-dialog",
       "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37037,7 +37037,7 @@
       "id": "command-item/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37108,7 +37108,7 @@
       "id": "command-item/client-search-dialog",
       "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37170,7 +37170,7 @@
       "id": "command-list/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37241,7 +37241,7 @@
       "id": "command-list/client-search-dialog",
       "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37303,7 +37303,7 @@
       "id": "command-loading/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37374,7 +37374,7 @@
       "id": "command-separator/commands-while-loading",
       "description": "Show the commands you have, with a loading row for results still on their way.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37445,7 +37445,7 @@
       "id": "comment-visibility-badge/comment-visibility#comment-visibility-badge",
       "description": "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37462,7 +37462,7 @@
       "id": "comment-visibility-badge/comment-visibility#comment-visibility-badge-2",
       "description": "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37480,7 +37480,7 @@
       "id": "context-menu/menu-at-a-set-position",
       "description": "Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37518,7 +37518,7 @@
       "id": "context-meter/room-to-work",
       "description": "Primary arc with a visible track; P6 hides the text below the warning threshold.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37539,7 +37539,7 @@
       "id": "context-meter/approaching-limit",
       "description": "Warning begins at 80 percent.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37559,7 +37559,7 @@
       "id": "context-meter/nearly-full",
       "description": "Danger begins at 95 percent.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37579,7 +37579,7 @@
       "id": "context-meter/estimating",
       "description": "Unknown usage while the app calculates it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37598,7 +37598,7 @@
       "id": "conversation/with-an-outline",
       "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37652,7 +37652,7 @@
       "id": "conversation/side-panel",
       "description": "Full-width messages and compact spacing inside a narrow panel.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37690,7 +37690,7 @@
       "id": "conversation-empty/without-suggestions",
       "description": "Use a short greeting when prompts would repeat nearby actions.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37708,7 +37708,7 @@
       "id": "count-chip/tones#count-chip",
       "description": "Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37725,7 +37725,7 @@
       "id": "country-flag/sizes",
       "description": "16, 20 and 24 px wide; the height follows the 3:2 ratio.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37743,7 +37743,7 @@
       "id": "country-select/restricted-list-with-preferred-countries",
       "description": "Only the shipping countries are listed, in the given order; `preferredCountries` pins a group above the rest.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37774,7 +37774,7 @@
       "id": "data-table/team-members-and-roles",
       "description": "Point each column at a field with accessorKey when the cells only show plain text.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37819,7 +37819,7 @@
       "id": "date-picker/compact-and-invalid#compact",
       "description": "Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37837,7 +37837,7 @@
       "id": "date-range-picker/report-period",
       "description": "Say what the range affects in the description, so people know what will change.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37855,7 +37855,7 @@
       "id": "date-range-picker/ghost-rail-values#ghost-2",
       "description": "Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37874,7 +37874,7 @@
       "id": "dialog/sizes",
       "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37907,7 +37907,7 @@
       "id": "dialog/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -37981,7 +37981,7 @@
       "id": "dialog-body/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38055,7 +38055,7 @@
       "id": "dialog-close/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38129,7 +38129,7 @@
       "id": "dialog-description/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38203,7 +38203,7 @@
       "id": "dialog-footer/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38277,7 +38277,7 @@
       "id": "dialog-header/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38351,7 +38351,7 @@
       "id": "dialog-title/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38425,7 +38425,7 @@
       "id": "dialog-trigger/sizes",
       "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38458,7 +38458,7 @@
       "id": "dialog-trigger/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38532,7 +38532,7 @@
       "id": "disclosure/questions-for-the-client",
       "description": "Add a count so people know how much is inside before they open the section.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38551,7 +38551,7 @@
       "id": "display-options/show-or-hide-properties",
       "description": "Offer only the options your view supports; here people choose which properties each row shows.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38587,7 +38587,7 @@
       "id": "draft-status/dutch",
       "description": "Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38622,7 +38622,7 @@
       "id": "editable-title/record-drawer/rename-in-place",
       "description": "Let people click the title to rename the record without opening a form.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38639,7 +38639,7 @@
       "id": "editor/delivery-brief",
       "description": "Edit a Markdown document with task items and a formatting menu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38657,7 +38657,7 @@
       "id": "editor/portable-description",
       "description": "A literal Markdown seed composes without application callbacks or reference sources.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38675,7 +38675,7 @@
       "id": "editor-composer/portable-composer",
       "description": "Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38693,7 +38693,7 @@
       "id": "editor-read-only/portable-read-only-document",
       "description": "Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38726,7 +38726,7 @@
       "id": "empty-state/no-projects-yet",
       "description": "Name an icon from the Kit set, then say what belongs here and how to start.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38745,7 +38745,7 @@
       "id": "field-description/hint-for-a-custom-control",
       "description": "Tell people where their answer will show up, in one short sentence under the control.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38762,7 +38762,7 @@
       "id": "field-error/message-for-a-missing-value",
       "description": "Place FieldError inside a field; it stays hidden until that field is invalid.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38779,7 +38779,7 @@
       "id": "field-label/label-for-a-custom-control",
       "description": "Use FieldLabel for a control you build yourself; Kit inputs already take a label prop.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38796,7 +38796,7 @@
       "id": "file-drop-zone/disabled",
       "description": "Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38814,7 +38814,7 @@
       "id": "filter-bar/filter-tasks-by-status",
       "description": "Use FilterBar when the button and its applied filters belong on one line.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38853,7 +38853,7 @@
       "id": "filter-button/filter-button-for-a-toolbar",
       "description": "Place FilterButton in a crowded toolbar and show the applied filters somewhere else.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38886,7 +38886,7 @@
       "id": "filter-chips/applied-filters-as-chips",
       "description": "Render FilterChips under a toolbar so people can change or remove each applied filter.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38925,7 +38925,7 @@
       "id": "grouped-bar-chart/orientations",
       "description": "Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -38963,7 +38963,7 @@
       "id": "grouped-bar-chart/tasks-opened-and-closed",
       "description": "Put two counts side by side to see whether the team keeps up with new work.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39015,7 +39015,7 @@
       "id": "hold-to-confirm-button/hold-to-delete",
       "description": "Use HoldToConfirmButton when a single stray click could remove someone's work.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39033,7 +39033,7 @@
       "id": "icon/sizes-tones#xl",
       "description": "12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39053,7 +39053,7 @@
       "id": "icon/named-glyphs#inbox",
       "description": "Registered Lucide kebab names compose from JSON without importing components.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39071,7 +39071,7 @@
       "id": "icon/named-glyphs",
       "description": "Registered Lucide kebab names compose from JSON without importing components.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39089,7 +39089,7 @@
       "id": "icon-tile/named-glyphs#primary",
       "description": "Registered Lucide kebab names compose from JSON without importing components.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39108,7 +39108,7 @@
       "id": "icon-tile/ring",
       "description": "Layered border and soft outer halo for hero headers and empty states.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39128,7 +39128,7 @@
       "id": "inline-add-row/full-form-only",
       "description": "Shows full form only with InlineAddRow. Use it to create several child records using only their names.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39145,7 +39145,7 @@
       "id": "inline-rich-text/link-and-bold",
       "description": "Short record links stay together and bold adds emphasis without collapsing the words around them.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39162,7 +39162,7 @@
       "id": "inline-rich-text/unsupported-markup-stays-text",
       "description": "Unsupported Markdown and HTML-like text remain ordinary text.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39179,7 +39179,7 @@
       "id": "inline-status/tones",
       "description": "Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39197,7 +39197,7 @@
       "id": "input/states#input",
       "description": "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39214,7 +39214,7 @@
       "id": "input/states#input-2",
       "description": "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39231,7 +39231,7 @@
       "id": "kanban-board/board-with-an-empty-column",
       "description": "Keep a column on the board when it has no cards, and say so in plain words.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39290,7 +39290,7 @@
       "id": "kanban-card/card-built-from-parts",
       "description": "Compose the card parts when your record does not fit WorkItemKanbanCard.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39342,7 +39342,7 @@
       "id": "kanban-card-footer/card-built-from-parts",
       "description": "Compose the card parts when your record does not fit WorkItemKanbanCard.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39394,7 +39394,7 @@
       "id": "kanban-card-header/card-built-from-parts",
       "description": "Compose the card parts when your record does not fit WorkItemKanbanCard.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39446,7 +39446,7 @@
       "id": "kanban-card-menu-button/card-actions-button",
       "description": "Name the card in the label, because a board repeats this button on every card.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39463,7 +39463,7 @@
       "id": "kanban-card-tag/card-built-from-parts",
       "description": "Compose the card parts when your record does not fit WorkItemKanbanCard.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39515,7 +39515,7 @@
       "id": "kanban-card-tags/card-built-from-parts",
       "description": "Compose the card parts when your record does not fit WorkItemKanbanCard.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39567,7 +39567,7 @@
       "id": "kanban-card-title/card-built-from-parts",
       "description": "Compose the card parts when your record does not fit WorkItemKanbanCard.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39619,7 +39619,7 @@
       "id": "kanban-column/board-with-an-empty-column",
       "description": "Keep a column on the board when it has no cards, and say so in plain words.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39678,7 +39678,7 @@
       "id": "kanban-empty-state/board-with-an-empty-column",
       "description": "Keep a column on the board when it has no cards, and say so in plain words.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39737,7 +39737,7 @@
       "id": "kbd/single-keys#j",
       "description": "Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39754,7 +39754,7 @@
       "id": "kbd/single-keys#k",
       "description": "Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39771,7 +39771,7 @@
       "id": "kbd-group/shortcuts",
       "description": "`mod` is ⌘ on mac and Ctrl elsewhere.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39788,7 +39788,7 @@
       "id": "kbd-group/in-a-menu-item#kbd-group",
       "description": "Shows in a menu item with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39805,7 +39805,7 @@
       "id": "kit-provider/application-root",
       "description": "Wraps a Kit action in the shared context; use this at the application root before rendering Kit components.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39829,7 +39829,7 @@
       "id": "label/tone-and-size#default-label",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39846,7 +39846,7 @@
       "id": "label/tone-and-size#muted",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39864,7 +39864,7 @@
       "id": "label/tone-and-size#md",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39882,7 +39882,7 @@
       "id": "label/plain-label",
       "description": "Start with the default label, and add a tone or size only when the layout asks for one.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39899,7 +39899,7 @@
       "id": "launcher-button/title-only",
       "description": "Without a hint line or mark the launcher keeps its height and insets the text from the start.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39918,7 +39918,7 @@
       "id": "link/variants#default",
       "description": "Shows variants with Link. Use it for navigation inside text, tables and metadata.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39936,7 +39936,7 @@
       "id": "link/variants#subtle",
       "description": "Shows variants with Link. Use it for navigation inside text, tables and metadata.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39955,7 +39955,7 @@
       "id": "link/external",
       "description": "Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39973,7 +39973,7 @@
       "id": "link/label-size#label",
       "description": "`size=\"label\"` matches <Label>, so a link can sit inline next to a field label.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -39992,7 +39992,7 @@
       "id": "list-row/icon-beside-first-line",
       "description": "A two-line row keeps its leading icon beside the title.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40024,7 +40024,7 @@
       "id": "list-row/unpaid-invoices",
       "description": "Write the rows by hand when a list is short and fixed; pass items when it can change.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40063,7 +40063,7 @@
       "id": "list-row-group/grouped#in-progress",
       "description": "Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40081,7 +40081,7 @@
       "id": "list-view/icon-beside-first-line",
       "description": "A two-line row keeps its leading icon beside the title.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40113,7 +40113,7 @@
       "id": "list-view/unpaid-invoices",
       "description": "Write the rows by hand when a list is short and fixed; pass items when it can change.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40152,7 +40152,7 @@
       "id": "menu/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40248,7 +40248,7 @@
       "id": "menu-item/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40344,7 +40344,7 @@
       "id": "menu-item/menu-at-a-set-position",
       "description": "Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40382,7 +40382,7 @@
       "id": "menu-section/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40478,7 +40478,7 @@
       "id": "menu-separator/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40574,7 +40574,7 @@
       "id": "menu-trigger/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40670,7 +40670,7 @@
       "id": "message/conversation/with-an-outline",
       "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40724,7 +40724,7 @@
       "id": "meter/threshold-with-a-percentage-scale",
       "description": "Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40749,7 +40749,7 @@
       "id": "meter/single-and-stacked#upload",
       "description": "Shows single and stacked with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40768,7 +40768,7 @@
       "id": "meter/single-and-stacked#features",
       "description": "Shows single and stacked with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40808,7 +40808,7 @@
       "id": "meter/with-legend#delivery",
       "description": "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40837,7 +40837,7 @@
       "id": "meter/target-and-markers",
       "description": "Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40885,7 +40885,7 @@
       "id": "meter/over-target",
       "description": "Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40918,7 +40918,7 @@
       "id": "meter/sizes#sm",
       "description": "Shows sizes with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40937,7 +40937,7 @@
       "id": "meter/sizes#md",
       "description": "Shows sizes with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40956,7 +40956,7 @@
       "id": "meter/empty",
       "description": "Shows empty with Meter. Use it for known progress against a positive maximum.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40976,7 +40976,7 @@
       "id": "meter/overflow-guard",
       "description": "Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -40995,7 +40995,7 @@
       "id": "multi-combo-box/tones-and-selections",
       "description": "Shows tones and selections with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41027,7 +41027,7 @@
       "id": "notice/tones",
       "description": "Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41045,7 +41045,7 @@
       "id": "notice/review-action",
       "description": "Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41067,7 +41067,7 @@
       "id": "notice/strong-page-level",
       "description": "Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41090,7 +41090,7 @@
       "id": "number-field/compact",
       "description": "Shows compact with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41108,7 +41108,7 @@
       "id": "one-time-code-field/sizes",
       "description": "Square boxes per size.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41127,7 +41127,7 @@
       "id": "one-time-code-field/states",
       "description": "Disabled and invalid.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41146,7 +41146,7 @@
       "id": "option-item-content/option-marks-outside-a-picker#projects",
       "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41168,7 +41168,7 @@
       "id": "option-item-content/option-marks-outside-a-picker#in-progress",
       "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41189,7 +41189,7 @@
       "id": "option-leading-content/option-marks-outside-a-picker#option-leading-content",
       "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41209,7 +41209,7 @@
       "id": "overlay-host/inside-a-foreign-modal",
       "description": "Hosts a Kit control's portals within a foreign modal; use it when that modal confines focus and pointer events to its content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41233,7 +41233,7 @@
       "id": "page/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41307,7 +41307,7 @@
       "id": "page-bar/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41381,7 +41381,7 @@
       "id": "page-content/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41455,7 +41455,7 @@
       "id": "page-count/item-count-badge",
       "description": "Place PageCount after a heading you build yourself; screen readers hear the number with its title.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41473,7 +41473,7 @@
       "id": "page-header/page/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41547,7 +41547,7 @@
       "id": "page-inset/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41621,7 +41621,7 @@
       "id": "page-provider/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41695,7 +41695,7 @@
       "id": "page-summary/page-with-key-figures",
       "description": "Put the numbers people check first between the header and the content.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41769,7 +41769,7 @@
       "id": "page-title/title-for-the-page-bar",
       "description": "Render PageTitle on a record page to name it in the bar when the body already shows its own heading.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41787,7 +41787,7 @@
       "id": "pagination/compact",
       "description": "Shows compact with Pagination. Use it for finite result sets in tables and lists.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41807,7 +41807,7 @@
       "id": "peek/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41881,7 +41881,7 @@
       "id": "peek-body/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -41955,7 +41955,7 @@
       "id": "peek-close/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42029,7 +42029,7 @@
       "id": "peek-description/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42103,7 +42103,7 @@
       "id": "peek-footer/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42177,7 +42177,7 @@
       "id": "peek-header/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42251,7 +42251,7 @@
       "id": "peek-title/client-summary",
       "description": "Open a short summary while the page behind it stays in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42325,7 +42325,7 @@
       "id": "phone-field/dutch-default-foreign-numbers-welcome",
       "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42350,7 +42350,7 @@
       "id": "phone-field/restricted-countries-and-sizes",
       "description": "`countries` limits and orders the list (a pasted number from another country is invalid); sizes follow the shared control scale.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42373,7 +42373,7 @@
       "id": "popover/placements",
       "description": "Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42392,7 +42392,7 @@
       "id": "popover/payment-terms",
       "description": "Tuck a short explanation behind a button when only some people need it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42424,7 +42424,7 @@
       "id": "popover-trigger/payment-terms",
       "description": "Tuck a short explanation behind a button when only some people need it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42456,7 +42456,7 @@
       "id": "priority-icon/option-marks-outside-a-picker#priority-icon",
       "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42473,7 +42473,7 @@
       "id": "progress-pill/tones#progress-pill",
       "description": "Compares the semantic tones of ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42491,7 +42491,7 @@
       "id": "progress-pill/tones#success",
       "description": "Compares the semantic tones of ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42510,7 +42510,7 @@
       "id": "progress-pill/zero-and-complete#progress-pill",
       "description": "Shows zero and complete with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42527,7 +42527,7 @@
       "id": "progress-pill/zero-and-complete#progress-pill-2",
       "description": "Shows zero and complete with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42544,7 +42544,7 @@
       "id": "progress-pill/descriptive-value-tooltip#progress-pill",
       "description": "Shows descriptive value tooltip with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42562,7 +42562,7 @@
       "id": "progress-pill/descriptive-value-tooltip#progress-pill-2",
       "description": "Shows descriptive value tooltip with ProgressPill. Use it for known completion at the end of a record's property bar.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42581,7 +42581,7 @@
       "id": "progress-ring/shapes-and-sizes#lg",
       "description": "Full circle and half-circle arc dials across compact, medium, and large scales.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42601,7 +42601,7 @@
       "id": "progress-ring/shapes-and-sizes#lg-2",
       "description": "Full circle and half-circle arc dials across compact, medium, and large scales.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42622,7 +42622,7 @@
       "id": "progress-ring/tones-and-quota-labels",
       "description": "Semantic tones paired with explicit valueText and captions so state never relies on colour alone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42645,7 +42645,7 @@
       "id": "project-card/project-metrics",
       "description": "Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42667,7 +42667,7 @@
       "id": "property-field/editable-text-property",
       "description": "Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42695,7 +42695,7 @@
       "id": "property-grid/estimate-beside-its-owner",
       "description": "Mix editable and read-only properties in one grid; the labels and values still line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42745,7 +42745,7 @@
       "id": "property-link/empty-and-disabled",
       "description": "Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42764,7 +42764,7 @@
       "id": "property-number/hours-logged",
       "description": "Spell out the unit in the suffix when a bare number could mean hours, days or points.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42783,7 +42783,7 @@
       "id": "property-select/option/option-marks-outside-a-picker#status",
       "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42811,7 +42811,7 @@
       "id": "property-toggle/share-with-the-client",
       "description": "Use a toggle for a yes or no property that takes effect as soon as it is pressed.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42829,7 +42829,7 @@
       "id": "property-value/no-value-yet",
       "description": "Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42846,7 +42846,7 @@
       "id": "property-value/plain-text-value",
       "description": "Show a fact that people can read here but have to change somewhere else.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42863,7 +42863,7 @@
       "id": "radio/basic",
       "description": "Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42908,7 +42908,7 @@
       "id": "radio/with-descriptions",
       "description": "Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42927,7 +42927,7 @@
       "id": "radio/horizontal",
       "description": "Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -42972,7 +42972,7 @@
       "id": "radio-group/basic",
       "description": "Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43017,7 +43017,7 @@
       "id": "radio-group/with-descriptions",
       "description": "Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43055,7 +43055,7 @@
       "id": "radio-group/horizontal",
       "description": "Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43074,7 +43074,7 @@
       "id": "radio-group/project-visibility",
       "description": "Preselect the safest choice so people can move on without having to decide.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43110,7 +43110,7 @@
       "id": "radio-group-item/project-visibility",
       "description": "Preselect the safest choice so people can move on without having to decide.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43146,7 +43146,7 @@
       "id": "range-calendar/time-off-dates",
       "description": "Leave the range calendar open when people compare several start and end dates.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43163,7 +43163,7 @@
       "id": "record-chip/every-record-type",
       "description": "Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43182,7 +43182,7 @@
       "id": "record-chip/compact-anatomy",
       "description": "One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43202,7 +43202,7 @@
       "id": "record-chip/light-and-dark",
       "description": "Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43220,7 +43220,7 @@
       "id": "record-comment-stream/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43282,7 +43282,7 @@
       "id": "record-decision-bar/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43344,7 +43344,7 @@
       "id": "record-drawer/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43406,7 +43406,7 @@
       "id": "record-footer/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43468,7 +43468,7 @@
       "id": "record-property-bar-end/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43530,7 +43530,7 @@
       "id": "record-section/record-drawer/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43592,7 +43592,7 @@
       "id": "resizable-group/projects-beside-details",
       "description": "Let people choose how much room the list and the open record each get.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43681,7 +43681,7 @@
       "id": "resizable-handle/projects-beside-details",
       "description": "Let people choose how much room the list and the open record each get.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43770,7 +43770,7 @@
       "id": "resizable-panel/projects-beside-details",
       "description": "Let people choose how much room the list and the open record each get.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43859,7 +43859,7 @@
       "id": "search-field/toolbar-filter",
       "description": "Shows toolbar filter with SearchField. Use it for filtering a list or table in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43879,7 +43879,7 @@
       "id": "search-field/sizes",
       "description": "Shows sizes with SearchField. Use it for filtering a list or table in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43897,7 +43897,7 @@
       "id": "search-field/with-label",
       "description": "Shows with label with SearchField. Use it for filtering a list or table in place.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43915,7 +43915,7 @@
       "id": "segmented-control/list-or-board",
       "description": "Offer two or three views of the same data, and keep the chosen one in state or the URL.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -43943,7 +43943,7 @@
       "id": "select/invoice-status-by-stage",
       "description": "Group the options with SelectSection when a short list falls into clear stages.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44005,7 +44005,7 @@
       "id": "select-item/invoice-status-by-stage",
       "description": "Group the options with SelectSection when a short list falls into clear stages.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44067,7 +44067,7 @@
       "id": "select-section/invoice-status-by-stage",
       "description": "Group the options with SelectSection when a short list falls into clear stages.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44129,7 +44129,7 @@
       "id": "separator/horizontal",
       "description": "Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44144,7 +44144,7 @@
       "id": "separator/vertical-in-a-toolbar",
       "description": "Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44161,7 +44161,7 @@
       "id": "setup-checklist/onboarding-checklist-with-pending-chips",
       "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44224,7 +44224,7 @@
       "id": "setup-checklist/collapsed-by-default",
       "description": "Starts collapsed while keeping ChecklistProgress visible in the card header.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44255,7 +44255,7 @@
       "id": "sheet/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44342,7 +44342,7 @@
       "id": "sheet/sides",
       "description": "Right is the default; bottom suits mobile-first flows.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44376,7 +44376,7 @@
       "id": "sheet/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44456,7 +44456,7 @@
       "id": "sheet-body/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44543,7 +44543,7 @@
       "id": "sheet-body/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44623,7 +44623,7 @@
       "id": "sheet-close/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44710,7 +44710,7 @@
       "id": "sheet-close/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44790,7 +44790,7 @@
       "id": "sheet-description/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44877,7 +44877,7 @@
       "id": "sheet-description/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -44957,7 +44957,7 @@
       "id": "sheet-footer/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45044,7 +45044,7 @@
       "id": "sheet-footer/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45124,7 +45124,7 @@
       "id": "sheet-header/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45211,7 +45211,7 @@
       "id": "sheet-header/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45291,7 +45291,7 @@
       "id": "sheet-title/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45378,7 +45378,7 @@
       "id": "sheet-title/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45458,7 +45458,7 @@
       "id": "sidebar/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45541,7 +45541,7 @@
       "id": "sidebar-content/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45624,7 +45624,7 @@
       "id": "sidebar-footer/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45707,7 +45707,7 @@
       "id": "sidebar-group/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45790,7 +45790,7 @@
       "id": "sidebar-header/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45873,7 +45873,7 @@
       "id": "sidebar-item/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -45956,7 +45956,7 @@
       "id": "sidebar-provider/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46039,7 +46039,7 @@
       "id": "sidebar-section/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46122,7 +46122,7 @@
       "id": "sidebar-toggle/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46205,7 +46205,7 @@
       "id": "sidebar-trigger/rev-current-pinned-disabled-and-empty",
       "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46288,7 +46288,7 @@
       "id": "skeleton/card",
       "description": "Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46305,7 +46305,7 @@
       "id": "skeleton/table-rows",
       "description": "A shared header and four cells per row. DataTable loading retains the real column geometry.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46324,7 +46324,7 @@
       "id": "skeleton/stat",
       "description": "Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46341,7 +46341,7 @@
       "id": "slider/single-value",
       "description": "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46361,7 +46361,7 @@
       "id": "slider/disabled",
       "description": "Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46380,7 +46380,7 @@
       "id": "slot/single-interactive-child",
       "description": "Merges wrapper props into one Button; use it for asChild composition while preserving the button's keyboard behavior.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46404,7 +46404,7 @@
       "id": "sort-menu/sort-clients",
       "description": "List only the fields people sort by, and pass the starting order as defaultValue so they can return to it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46438,7 +46438,7 @@
       "id": "spinner/sizes#sm",
       "description": "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46455,7 +46455,7 @@
       "id": "spinner/sizes#spinner",
       "description": "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46470,7 +46470,7 @@
       "id": "spinner/sizes#lg",
       "description": "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46487,7 +46487,7 @@
       "id": "split-button/feedback-and-disabled-states#save-2",
       "description": "Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46506,7 +46506,7 @@
       "id": "split-button/feedback-and-disabled-states#save-3",
       "description": "Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46525,7 +46525,7 @@
       "id": "split-button/main-action-as-a-link",
       "description": "Pass href when the main action opens a page, and keep the other ways to start in the menu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46561,7 +46561,7 @@
       "id": "stacked-bar-chart/orientations",
       "description": "Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46599,7 +46599,7 @@
       "id": "stacked-bar-chart/billable-and-internal-hours",
       "description": "Stack the parts when the weekly total matters as much as how it splits.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46651,7 +46651,7 @@
       "id": "stat-card/metrics-row#pipeline",
       "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46670,7 +46670,7 @@
       "id": "stat-card/metrics-row#won-mtd",
       "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46690,7 +46690,7 @@
       "id": "stat-group/property-rail-rows",
       "description": "Muted labels and values share the drawer's property track; null values use the empty tone.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46717,7 +46717,7 @@
       "id": "stat-group/tracking-strip",
       "description": "Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46748,7 +46748,7 @@
       "id": "stat-group/tracking-rail-states",
       "description": "A local fixture for pointer and keyboard checks; edits only affect this example.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46779,7 +46779,7 @@
       "id": "stat-group/narrow-rail",
       "description": "Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46809,7 +46809,7 @@
       "id": "stat-group/drawer-summary",
       "description": "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46843,7 +46843,7 @@
       "id": "status-icon/icon-only",
       "description": "In tight spots (a kanban card corner), give the icon a `label` so it is announced.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46861,7 +46861,7 @@
       "id": "status-label/workflow-positions#in-progress",
       "description": "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46881,7 +46881,7 @@
       "id": "status-label/workflow-positions#pr-open",
       "description": "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46901,7 +46901,7 @@
       "id": "status-label/workflow-positions#final-review",
       "description": "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46921,7 +46921,7 @@
       "id": "status-label/categories#in-progress",
       "description": "One glyph per category; colours come from tokens unless the workflow defines its own.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46939,7 +46939,7 @@
       "id": "status-label/categories#done",
       "description": "One glyph per category; colours come from tokens unless the workflow defines its own.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46957,7 +46957,7 @@
       "id": "step-dots/variants-and-framed#dots",
       "description": "Dots and lines across compact and default sizes, with an optional translucent framed pill.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46975,7 +46975,7 @@
       "id": "step-dots/variants-and-framed#lines",
       "description": "Dots and lines across compact and default sizes, with an optional translucent framed pill.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -46994,7 +46994,7 @@
       "id": "step-dots/variants-and-framed#dots-2",
       "description": "Dots and lines across compact and default sizes, with an optional translucent framed pill.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47013,7 +47013,7 @@
       "id": "step-dots/named-labels",
       "description": "Per-step accessible labels describe slides or onboarding stages unambiguously.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47036,7 +47036,7 @@
       "id": "submenu-trigger/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47132,7 +47132,7 @@
       "id": "switch/states#off",
       "description": "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47149,7 +47149,7 @@
       "id": "switch/states#on",
       "description": "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47167,7 +47167,7 @@
       "id": "switch/states#disabled",
       "description": "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47185,7 +47185,7 @@
       "id": "switch/settings-row#record-external-calls",
       "description": "Label on the left, switch on the right; the switch carries an aria-label.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47203,7 +47203,7 @@
       "id": "tab/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47315,7 +47315,7 @@
       "id": "tab/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47375,7 +47375,7 @@
       "id": "table/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47434,7 +47434,7 @@
       "id": "table/numeric-columns",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47525,7 +47525,7 @@
       "id": "table-body/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47584,7 +47584,7 @@
       "id": "table-body/numeric-columns",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47675,7 +47675,7 @@
       "id": "table-cell/numeric-columns#12-50",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47693,7 +47693,7 @@
       "id": "table-cell/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47752,7 +47752,7 @@
       "id": "table-cell/numeric-columns",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47843,7 +47843,7 @@
       "id": "table-head/numeric-columns#total",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47861,7 +47861,7 @@
       "id": "table-head/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -47920,7 +47920,7 @@
       "id": "table-head/numeric-columns",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48011,7 +48011,7 @@
       "id": "table-header/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48070,7 +48070,7 @@
       "id": "table-header/numeric-columns",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48161,7 +48161,7 @@
       "id": "table-row/simple-table",
       "description": "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48220,7 +48220,7 @@
       "id": "table-row/numeric-columns",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48311,7 +48311,7 @@
       "id": "tab-list/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48423,7 +48423,7 @@
       "id": "tab-list/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48483,7 +48483,7 @@
       "id": "tab-panel/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48595,7 +48595,7 @@
       "id": "tab-panel/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48655,7 +48655,7 @@
       "id": "tabs/secondary-navigation",
       "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48767,7 +48767,7 @@
       "id": "tabs/with-panels",
       "description": "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48827,7 +48827,7 @@
       "id": "textarea/states#textarea",
       "description": "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48844,7 +48844,7 @@
       "id": "textarea/states#textarea-2",
       "description": "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48861,7 +48861,7 @@
       "id": "text-field/text-field#project-name",
       "description": "Label, description and validation in one component — the default for new forms.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48879,7 +48879,7 @@
       "id": "text-field/text-field#email",
       "description": "Label, description and validation in one component — the default for new forms.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48899,7 +48899,7 @@
       "id": "text-field/units-inside-the-field",
       "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48919,7 +48919,7 @@
       "id": "text-field/joined-addons-and-copy#workspace-url",
       "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48939,7 +48939,7 @@
       "id": "text-field/joined-addons-and-copy#webhook-url",
       "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48960,7 +48960,7 @@
       "id": "timeline/invoice-history",
       "description": "Pass plain event objects with a date; each row shows who did what and how long ago.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -48998,7 +48998,7 @@
       "id": "timeline-item/latest-update-only",
       "description": "Set as to div when you show one event outside a list, such as the last change on a card.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49021,7 +49021,7 @@
       "id": "toaster/toaster-at-the-app-root",
       "description": "Mount one Toaster for the whole app, then call toast from any event handler.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49038,7 +49038,7 @@
       "id": "toolbar/actions-in-two-groups",
       "description": "Separate the buttons that change the view from the ones that do something with it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49086,7 +49086,7 @@
       "id": "toolbar-separator/actions-in-two-groups",
       "description": "Separate the buttons that change the view from the ones that do something with it.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49134,7 +49134,7 @@
       "id": "tooltip/what-a-button-will-do",
       "description": "Add the detail a short label leaves out, and never hide something people must read.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49160,7 +49160,7 @@
       "id": "top-progress-bar/page-still-loading",
       "description": "Name what is loading in the label, because screen readers announce it and the bar has no text.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49178,7 +49178,7 @@
       "id": "typing-indicator/waiting-for-a-reply",
       "description": "The default mark lines up with assistant messages in the transcript.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49193,7 +49193,7 @@
       "id": "typing-indicator/without-the-mark",
       "description": "Omit the leading mark when the surrounding layout already identifies the assistant.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49210,7 +49210,7 @@
       "id": "typing-indicator/custom-label",
       "description": "Translate the status text for the UI locale.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49227,7 +49227,7 @@
       "id": "typing-indicator/rev-working-and-reduced-motion",
       "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49245,7 +49245,7 @@
       "id": "typing-indicator/inline-reply-in-a-comment",
       "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49264,7 +49264,7 @@
       "id": "view-toolbar/search-only",
       "description": "Start with a search field and add filters or display options once the list needs them.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49291,7 +49291,7 @@
       "id": "work-item-kanban-card/board-with-an-empty-column",
       "description": "Keep a column on the board when it has no cards, and say so in plain words.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {
@@ -49350,7 +49350,7 @@
       "id": "work-steps/thinking",
       "description": "Before the first step, the status line shows a short waiting label.",
       "spec": {
-        "kitVersion": "0.33.0",
+        "kitVersion": "0.33.1",
         "schemaVersion": 1,
         "root": "element-0",
         "elements": {

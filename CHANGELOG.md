@@ -1,5 +1,13 @@
 # @revido/kit
 
+## 0.33.1
+
+### Patch Changes
+
+- 8d1f5af: ComboChart and GroupedBarChart: bars have the same colour as their series in the legend and the tooltip. Before, they were drawn at 45% of it. `highlight` now puts a band behind the category instead of making the other bars paler. Lines in ComboChart have a thin outline in the card colour, so they stay readable where they cross a bar.
+- 9125a74: NextTopProgressBar: no more hydration warning when a full-width Peek, or a Sheet, is open while the page loads. The bar is added after hydration; the page behind the drawer is still `inert` from the first frame.
+- 3093856: SetupChecklist: on phones the button of a step goes under its text, which now gets the full width. Wider screens are unchanged.
+
 ## 0.33.0
 
 ### Minor Changes

@@ -22,6 +22,9 @@ period use DateRangePicker; for an always-visible month use Calendar.
 For local timestamps use parseDateTime with granularity="minute" and the
 numeric display format; timestamp/timezone conversion stays in the app.
 
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
+
 ## When to use
 
 - Dates in forms and filters (due date, invoice date).

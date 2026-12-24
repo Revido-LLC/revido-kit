@@ -32,6 +32,8 @@ export const EMPTY_TEXT: CurrencyText = { text: "", value: null, refusal: null, 
 const MAX_DIGITS = 15;
 const MINUS = /[-−–]/u;
 
+const SPACE = /\s/u;
+
 /** Invisible marks that amounts carry in right-to-left languages. */
 const HIDDEN = /\p{Cf}/gu;
 
@@ -88,11 +90,17 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   const value = Number(`${negative ? "-" : ""}${integer || "0"}.${fraction || "0"}`);
 
   // While someone types, a separator that is not the field's decimal one may still turn out to group thousands,
-  // and "12.0" may still become 12.05: such a text waits, as typed, until the field is left.
-  const isSettled = isComplete || fraction === undefined || (core.includes(separators.decimal) && fraction.length <= decimals && decimals > 0);
+  // "12.0" may still become 12.05, and "1.234.567" in English may still get its ",50": such a text waits, as typed,
+  // until the field is left.
+  const isOwnGroup = (char: string) => char === separators.group || (SPACE.test(char) && SPACE.test(separators.group));
+  const isSettled = isComplete || (fraction === undefined
+    ? Array.from(typed).every((char) => isOwnGroup(char) || !core.includes(char))
+    : core.includes(separators.decimal) && fraction.length <= decimals && decimals > 0);
   if (!isSettled) return { text: raw, value: value === 0 ? 0 : value, refusal: null, pending: typed };
   if (isComplete) fraction = decimals === 0 ? undefined : fraction?.slice(0, decimals);
-  return { text: write(negative, integer, fraction, options), value: value === 0 ? 0 : value, refusal: null, pending: "" };
+  // A decimal separator someone typed can still turn out to group thousands: the point of 1.234,50 in English.
+  const pending = isComplete ? "" : Array.from(typed).filter((char) => char === separators.decimal).join("");
+  return { text: write(negative, integer, fraction, options), value: value === 0 ? 0 : value, refusal: null, pending };
 }
 
 export interface CurrencyEdit {
@@ -139,7 +147,7 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
     if (range && at !== -1 && caret === range.start + at && /\p{Nd}/u.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };
     // The field would put a group separator straight back: delete the digit next to it.
-    if (gone === separators.group && previous.pending === "") {
+    if (gone === separators.group && !previous.pending.includes(gone)) {
       if (deleted === "backward") {
         raw = raw.slice(0, caret - 1) + raw.slice(caret);
         caret -= 1;

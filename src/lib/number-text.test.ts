@@ -56,7 +56,7 @@ describe("readDigits", () => {
 
 describe("the field's own separators", () => {
   // Only the last typed character is new; the others came from formatting.
-  it.each([["5.5,", en, ","], ["12.50,", en, ","], ["5.5,0", en, ","], ["1.234,", en, ","], ["0,5.", de, "."], ["1.234,50.", de, "."], ["5$50$", { decimal: "$", group: "\u00a0" }, ""], ["5 1,235", en, ""]] as const)("never make %s a larger number", (text, separators, typed) => {
+  it.each([["5.5,", en, ","], ["12.50,", en, ","], ["5.5,0", en, ","], ["1.234,", en, ","], ["0,5.", de, "."], ["1.234,50.", de, "."], ["5$50$", { decimal: "$", group: "\u00a0" }, ""], ["5 1,235", en, ""], ["0.125,", en, ".,"], ["0,125.", en, ".,"]] as const)("never make %s a larger number", (text, separators, typed) => {
     expect(read(text, separators, typed)).toBeNull();
   });
 });

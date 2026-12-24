@@ -141,7 +141,8 @@ export const plainSigns = (text: string) => text.replace(/\p{Sc}/gu, (sign) => s
 function areGroups(groups: string[], allowsPairs: boolean): boolean {
   const [first = "", ...rest] = groups;
   const last = rest.pop();
-  return first.length > 0 && first.length <= 3 && last?.length === 3 && rest.every((group) => (group.length === 2 && allowsPairs) || group.length === 3);
+  // "0,125" has no thousands.
+  return first.length > 0 && first.length <= 3 && !/^0+$/.test(latinDigits(first)) && last?.length === 3 && rest.every((group) => (group.length === 2 && allowsPairs) || group.length === 3);
 }
 
 /** Arabic has characters of its own for these; in any locale they can mean only one thing. */

@@ -53,7 +53,11 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
 
   // React Aria's state keeps doing the validation, on our number.
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
-  const parsed = useMemo(() => text.parse(shown.text, shown.inserted), [text, shown]);
+  const parsed = useMemo(() => {
+    const read = text.parse(shown.text, shown.inserted);
+    // Some formats cannot be read back, such as 1.2K for 1234: until someone edits the text it stands for the value.
+    return Number.isNaN(read) && shown.inserted === "" && shown.text === text.format(number) ? number : read;
+  }, [text, shown, number]);
 
   const stepSize = step !== undefined && step > 0 ? step : text.isPercent ? 0.01 : 1;
   // Steps count from the minimum, else from 0: 1, 6, 11, … The next one in the direction, never the nearest one.
@@ -88,7 +92,8 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
         const inserted = Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join("");
         // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
         const isGrouped = text.decimalAt(nextText, inserted) === -1 && !Number.isNaN(text.parse(nextText, inserted));
-        return { text: nextText, inserted: isGrouped ? "" : inserted };
+        // A decimal separator that groups here (1.234.567 in English) stays the person's: the field never writes it so.
+        return { text: nextText, inserted: isGrouped ? Array.from(inserted).filter(text.isDecimal).join("") : inserted };
       });
     },
     numberValue: parsed,
@@ -140,7 +145,7 @@ function unitsOf(format: Intl.NumberFormat): string[] {
 /** Reads and writes numbers for one locale, format and set of separators. @internal */
 export function createNumberText(locale: string, formatOptions: Intl.NumberFormatOptions, custom: NumberSeparators) {
   const format = new Intl.NumberFormat(locale, formatOptions);
-  const { style, currency, maximumFractionDigits } = format.resolvedOptions();
+  const { style, currency, notation, maximumFractionDigits } = format.resolvedOptions();
   const separators = resolveSeparators(locale, custom, formatOptions);
   const isCustom = custom.decimal !== undefined || custom.group !== undefined;
   // React Aria's parser knows signs, units, percent and other digits; it only gets separators it cannot misread.
@@ -163,8 +168,8 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
     }
     return shown;
   };
-  /** Left next to the number, digits would join it, a point would become its decimal separator, and "m" would hide in "mm". */
-  const isStray = (rest: string) => /\p{Nd}/u.test(rest) || Array.from(rest).some((char) => !/\s/u.test(char) && isSeparator(char, separators)) || (units.length > 0 && /\p{L}/u.test(rest));
+  /** Left next to the number, digits would join it, a point would become its decimal separator, and "m" would hide in "mm" and "K" in "1.2K". */
+  const isStray = (rest: string) => /\p{Nd}/u.test(rest) || Array.from(rest).some((char) => !/\s/u.test(char) && isSeparator(char, separators)) || ((units.length > 0 || notation === "compact") && /\p{L}/u.test(rest));
   const parse = (text: string, inserted: string): number => {
     const range = find(text);
     if (!range) return /\p{Nd}/u.test(text) ? NaN : parser.parse(text);
@@ -201,6 +206,7 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
       return range !== null && at !== -1 && joinsNumbers(next.replace(pasted, ""), previous[range.start + at], pasted, separators);
     },
     isPercent: style === "percent",
+    isDecimal: (char: string) => char === separators.decimal || char === "٫",
     format: write,
     parse,
     round: (value: number) => {

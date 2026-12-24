@@ -41,6 +41,15 @@ describe("pasted amounts", () => {
     expect(readers(locale, currency).read(text)).toEqual([500, 500]);
   });
 
+  it.each([["en-US", "USD"], ["de-DE", "EUR"], ["fr-FR", "EUR"], ["en-IN", "INR"], ["de-CH", "CHF"]])("reads both ways of writing, typed key by key: %s", (locale, currency) => {
+    const options = { separators: resolveSeparators(locale, {}, { numberingSystem: "latn", style: "currency", currency }), groupSizes: groupSizesOf(locale), decimals: 2, allowsNegative: true, units: [], code: currency };
+    const type = (text: string) => Array.from(text).reduce((state, key) => {
+      const raw = state.text + key;
+      return editCurrencyText(state, { raw, caret: raw.length, inserted: key }, options).next;
+    }, EMPTY_TEXT).value;
+    for (const text of ["1.234,50", "1,234.50", "1.234.567,50", "1,234,567.50"]) expect(type(text), text).toBe(Number(text.replace(/[.,](?=.*[.,])/g, "").replace(",", ".")));
+  });
+
   it("refuses an accounting amount with one bracket", () => {
     const text = createNumberText("en-US", { style: "currency", currency: "USD", currencySign: "accounting" }, {});
     expect([text.parse("($1,234.00)", ""), text.parse("($1,234.00", ""), text.parse("$1,234.00)", "")]).toEqual([-1234, NaN, NaN]);

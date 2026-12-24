@@ -72,6 +72,29 @@ describe("NumberField", () => {
     expect(container.querySelector("[name=sum]")).toHaveValue("3.8");
   });
 
+  it.each([["en-US", "1.234.567", 1234567], ["en-US", "1.234.567,50", 1234567.5], ["en-US", "1.234,50", 1234.5], ["en-US", "1,234,567.50", 1234567.5], ["de-DE", "1,234,567", 1234567], ["de-DE", "1,234,567.50", 1234567.5], ["de-DE", "1.234,50", 1234.5], ["fr-FR", "1,234.50", 1234.5]] as const)("reads %s %s typed key by key", (locale, typed, expected) => {
+    const onChange = vi.fn();
+    render(<I18nProvider locale={locale}><NumberField aria-label="Sum" onChange={onChange} /></I18nProvider>);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    fireEvent.focus(input);
+    for (const key of typed) fireEvent.input(input, { target: { value: input.value + key }, inputType: "insertText", data: key });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenLastCalledWith(expected);
+  });
+
+  it("keeps a value whose format cannot be read back", () => {
+    const onChange = vi.fn();
+    render(<NumberField aria-label="Sum" defaultValue={1234} formatOptions={{ notation: "compact" }} onChange={onChange} />);
+    const input = screen.getByRole<HTMLInputElement>("textbox");
+    expect(input).toHaveValue("1.2K");
+    fireEvent.focus(input);
+    fireEvent.blur(input);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.focus(input);
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(onChange).toHaveBeenLastCalledWith(1235);
+  });
+
   it("steps over the decimal separator with Backspace and Delete instead of growing the number", () => {
     render(<NumberField aria-label="Sum" defaultValue={3.85} />);
     const input = screen.getByRole<HTMLInputElement>("textbox");

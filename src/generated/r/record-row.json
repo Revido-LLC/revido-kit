@@ -18,7 +18,7 @@
     {
       "path": "components/record-row.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-row\n// Supply your own: summary, openRecord\nimport { RecordRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-row\n// Supply your own: summary, openRecord\nimport { RecordRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />\n  );\n}\n"
     }
   ],
   "meta": {

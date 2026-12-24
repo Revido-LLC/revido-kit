@@ -14568,8 +14568,8 @@
       "component": "FilePreview",
       "category": "data-display",
       "status": "stable",
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
-      "docs": "In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser\nviewer chrome, works on iOS), images fitted with click-to-zoom, native video/audio, and text. Fills its parent;\nput it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).",
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
+      "docs": "In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;\nput it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).\n\nPDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every\nbrowser and on phones) the app installs pdf.js and calls `setPdfLoader` once.",
       "whenToUse": [
         "Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."
       ],
@@ -14578,7 +14578,8 @@
         "Editing documents."
       ],
       "keyboard": [
-        "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons."
+        "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.",
+        "Without a PDF loader the browser's own viewer handles keys inside its frame."
       ],
       "tokens": [
         "background-raised",
@@ -14610,7 +14611,7 @@
         },
         {
           "name": "PDF in a dialog body",
-          "description": "Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.",
+          "description": "Shows a PDF from its bytes in a dialog. Use it with setPdfLoader so every browser, phones included, gets the same viewer.",
           "code": "<DialogBody>\n  <div className=\"flex h-[80vh] flex-col\">\n    <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n  </div>\n</DialogBody>"
         },
         {
@@ -14638,7 +14639,7 @@
           "name": "blob",
           "type": "Blob",
           "required": false,
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent.",
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, which are never opened from `src`; text files read it when `text` is absent.",
           "source": "kit"
         },
         {
@@ -14653,7 +14654,7 @@
           "type": "number",
           "required": false,
           "default": "40",
-          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "description": "PDF pages rendered at most by the full viewer; the rest are summarized. The browser's own viewer shows all. Default 40.",
           "source": "kit"
         },
         {
@@ -14685,7 +14686,7 @@
       "category": "overlays",
       "status": "beta",
       "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.",
-      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).",
+      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).\nPDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FilePreview`.",
       "whenToUse": [
         "Opening a project file, attachment, or signed PDF in a focused modal without leaving the list."
       ],

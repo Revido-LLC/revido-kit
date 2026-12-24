@@ -10,6 +10,15 @@ vi.mock("pdfjs-dist/build/pdf.worker.min.mjs", () => {
 });
 vi.mock("pdfjs-dist", () => ({ getDocument: pdf.getDocument }));
 
+const loadPdf = async () => {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    // @ts-expect-error pdf.js ships this file without types
+    import("pdfjs-dist/build/pdf.worker.min.mjs"),
+  ]);
+  return { pdfjs, worker };
+};
+
 const A4 = { width: 595, height: 842 };
 function documentWith(pages: number) {
   return {
@@ -21,7 +30,8 @@ function documentWith(pages: number) {
   };
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+  (await import("./pdf-loader")).setPdfLoader(loadPdf);
   pdf.getDocument.mockReset();
   pdf.getDocument.mockImplementation(() => ({ promise: Promise.resolve(documentWith(pdf.pages)), destroy: async () => {} }));
   vi.stubGlobal("ResizeObserver", class { constructor(private cb: ResizeObserverCallback) {} observe() { this.cb([{ contentRect: { width: 832 } } as ResizeObserverEntry], this as unknown as ResizeObserver); } disconnect() {} });
@@ -42,6 +52,13 @@ describe("FilePreview PDF", () => {
     rerender(<FilePreview src="blob:a" name="a.pdf" type="application/pdf" blob={file} className="b" />);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
     expect(pdf.getDocument).toHaveBeenCalledTimes(1);
+  });
+
+  it("never lets pdf.js evaluate strings as code and bounds decoded images", async () => {
+    const { FilePreview } = await import("./file-preview");
+    render(<FilePreview src="blob:a" name="a.pdf" type="application/pdf" blob={blob()} />);
+    await screen.findByText("1 page");
+    expect(pdf.getDocument).toHaveBeenCalledWith(expect.objectContaining({ isEvalSupported: false, maxImageSize: 16_000_000 }));
   });
 
   // Regression: each page was bounded alone, so 40 large pages at 200% could allocate gigabytes of canvas memory.

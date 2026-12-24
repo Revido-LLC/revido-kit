@@ -11,6 +11,7 @@
     "@revido/kit": "workspace:*",
     "lucide-react": "1.54.0",
     "motion": "14.0.0",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

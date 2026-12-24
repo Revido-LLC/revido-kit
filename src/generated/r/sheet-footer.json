@@ -16,7 +16,7 @@
     {
       "path": "components/sheet-footer.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
     }
   ],
   "meta": {

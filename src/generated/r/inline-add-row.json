@@ -17,7 +17,7 @@
     {
       "path": "components/inline-add-row.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/inline-add-row\n// Supply your own: createTask, openTaskForm\nimport { InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineAddRow label=\"Add task\" onCreate={createTask} onOpenFullForm={openTaskForm} compact />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/inline-add-row\n// Supply your own: createTask, openTaskForm\nimport { InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <InlineAddRow label=\"Add task\" onCreate={createTask} onOpenFullForm={openTaskForm} compact />\n  );\n}\n"
     }
   ],
   "meta": {

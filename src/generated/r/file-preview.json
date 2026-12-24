@@ -3,7 +3,7 @@
   "name": "file-preview",
   "type": "registry:ui",
   "title": "FilePreview",
-  "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+  "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
   "dependencies": [
     "@revido/kit"
   ],

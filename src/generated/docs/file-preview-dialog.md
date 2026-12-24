@@ -12,6 +12,7 @@ loading/error states, unsupported-type fallback, and a download footer action.
 
 Use when clicking a file row or attachment should open an in-app preview without
 leaving the page. Not for inline previews inside a pane (use `FilePreview` directly).
+PDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FilePreview`.
 
 ## When to use
 

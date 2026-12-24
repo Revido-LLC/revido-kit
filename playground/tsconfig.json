@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "../src/components/file-preview/pdfjs-worker.d.ts"]
+  "include": ["src"]
 }

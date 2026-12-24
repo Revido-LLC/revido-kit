@@ -350,8 +350,7 @@
     "tailwindcss-react-aria-components": "2.2.0",
     "tw-animate-css": "1.5.0",
     "libphonenumber-js": "^1.13.15",
-    "marked": "^17.0.1",
-    "pdfjs-dist": "^6.2.108"
+    "marked": "^17.0.1"
   },
   "devDependencies": {
     "axe-core": "4.11.4",
@@ -371,6 +370,7 @@
     "lucide-react": "^1.54.0",
     "motion": "^14.0.0",
     "next": "^16.4.2",
+    "pdfjs-dist": "^6.2.108",
     "publint": "^0.3.25",
     "react": "19.3.0",
     "react-dom": "19.3.0",

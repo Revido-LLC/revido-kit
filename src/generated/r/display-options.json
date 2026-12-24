@@ -16,7 +16,7 @@
     {
       "path": "components/display-options.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/display-options\n// Supply your own: display, defaults, setDisplay\nimport { DisplayOptions, KitProvider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider locale=\"nl-NL\" messages={{\n      \"Display options\": \"Weergaveopties\",\n      \"{label}, customised\": \"{label}, aangepast\",\n      \"Grouping\": \"Groepering\",\n      \"No grouping\": \"Geen groepering\",\n      \"Reset to default\": \"Standaard herstellen\",\n    }}>\n      <DisplayOptions label=\"Weergave\" value={display} defaultValue={defaults} onChange={setDisplay} />\n    </KitProvider>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/display-options\n// Supply your own: display, defaults, setDisplay\nimport { DisplayOptions, KitProvider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider locale=\"nl-NL\" messages={{\n      \"Display options\": \"Weergaveopties\",\n      \"{label}, customised\": \"{label}, aangepast\",\n      \"Grouping\": \"Groepering\",\n      \"No grouping\": \"Geen groepering\",\n      \"Reset to default\": \"Standaard herstellen\",\n    }}>\n      <DisplayOptions label=\"Weergave\" value={display} defaultValue={defaults} onChange={setDisplay} />\n    </KitProvider>\n  );\n}\n"
     }
   ],
   "meta": {

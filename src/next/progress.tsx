@@ -2,6 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { useIsSSR } from "react-aria";
 import { TopProgressBar, type TopProgressBarProps } from "../components/top-progress-bar/top-progress-bar";
 
 export interface NextTopProgressBarProps extends Omit<TopProgressBarProps, "active"> {
@@ -32,6 +33,7 @@ function Tracker({ timeout = 10_000, ...props }: NextTopProgressBarProps) {
   const pathname = usePathname();
   const search = useSearchParams()?.toString();
   const [active, setActive] = useState(false);
+  const isSSR = useIsSSR();
 
   // A committed URL change ends the navigation.
   useEffect(() => {
@@ -53,6 +55,12 @@ function Tracker({ timeout = 10_000, ...props }: NextTopProgressBarProps) {
     const timer = setTimeout(() => setActive(false), timeout);
     return () => clearTimeout(timer);
   }, [active, timeout]);
+
+  // This boundary hydrates after the page around it. An overlay that is open on
+  // load has by then marked everything behind it `inert`, and React reports that
+  // attribute as a mismatch. An idle bar shows nothing, so the server sends no
+  // element and there is nothing to mark before hydration.
+  if (isSSR) return null;
 
   return <div className="pointer-events-none fixed inset-x-0 top-0 z-toast"><TopProgressBar active={active} {...props} /></div>;
 }

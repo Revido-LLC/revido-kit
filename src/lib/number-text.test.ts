@@ -40,6 +40,12 @@ describe("readDigits", () => {
     expect([read(text, en), read(text, de), read(text, fr)]).toEqual([english, german, french]);
   });
 
+  it("does not group pairs of digits with a point", () => {
+    expect(read("7.00.500", en)).toBeNull();
+    expect(read("7.00.500", de)).toBeNull();
+    expect(read("7.000.500", de)).toBe(7000500);
+  });
+
   it("treats separators the formatter wrote as grouping only", () => {
     expect(read("1,23", en, "")).toBe(123);
     expect(read("1,2345", en, "")).toBe(12345);

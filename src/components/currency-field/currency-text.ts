@@ -1,5 +1,5 @@
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { decimalIndex, findNumber, isSeparator, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, isSeparator, joinsNumbers, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
 
 /** Why the text is not a number the field accepts. */
 export type CurrencyFieldRefusal = "minus" | "decimals" | "text";
@@ -140,10 +140,10 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
     return { next: previous, caret: Math.max(0, caret - 1) };
   }
 
+  const range = previous.refusal === null ? findNumber(previous.text, separators, options) : null;
+  const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
   if (deleted && previous.refusal === null && raw.length === previous.text.length - 1) {
     const gone = previous.text[caret];
-    const range = findNumber(previous.text, separators, options);
-    const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
     if (range && at !== -1 && caret === range.start + at && /\p{Nd}/u.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };
     // The field would put a group separator straight back: delete the digit next to it.
@@ -159,6 +159,9 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
 
   const typed = Array.from(new Set(previous.pending + inserted)).filter((char) => isSeparator(char, separators) && raw.includes(char)).join("");
   const isPaste = inserted.length > 1;
+  if (range && at !== -1 && joinsNumbers(raw.slice(0, Math.max(0, caret - inserted.length)) + raw.slice(caret), previous.text[range.start + at], inserted, separators)) {
+    return { next: { text: raw, value: null, refusal: "text", pending: typed }, caret };
+  }
   const next = read(raw, typed, isPaste, options);
   if (next.text === raw) return { next, caret };
   // After a paste units and spaces are gone: count digits only.

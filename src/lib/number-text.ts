@@ -70,7 +70,8 @@ export function isSeparator(char: string, separators: ResolvedSeparators): boole
 
 /** Ends a word a point may shorten: a letter, a mark on it (Hindi), a bracket, or the bar of `S/.` in Peru. */
 const WORD_END = "[\\p{L}\\p{M})\\]/]";
-const endsWord = new RegExp(`${WORD_END}$`, "u");
+/** True when a point may follow, as in `kr.`; not after a sign such as `$`. @internal */
+export const endsWord = new RegExp(`${WORD_END}$`, "u");
 const CODE = /^[^\p{L}]*\p{Lu}{3}$/u;
 
 /** What is known about the unit next to a number. */
@@ -121,11 +122,11 @@ export function findNumber(text: string, separators: ResolvedSeparators, unit: N
 /** A unit without the point of its abbreviation: `kr.` and `kr` are the same word. @internal */
 export const withoutPoint = (unit: string) => unit.replace(new RegExp(`(${WORD_END})\\.(\\s*)$`, "u"), "$1$2");
 
-/** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. */
-function areGroups(groups: string[]): boolean {
+/** Thousands, and the two-digit groups of Indian English: `1,234,567`, `12,34,567`. Points only group thousands: `7.00.500` is no number. */
+function areGroups(groups: string[], allowsPairs: boolean): boolean {
   const [first = "", ...rest] = groups;
   const last = rest.pop();
-  return first.length > 0 && first.length <= 3 && last?.length === 3 && rest.every((group) => group.length === 2 || group.length === 3);
+  return first.length > 0 && first.length <= 3 && last?.length === 3 && rest.every((group) => (group.length === 2 && allowsPairs) || group.length === 3);
 }
 
 /** Arabic has characters of its own for these; in any locale they can mean only one thing. */
@@ -167,8 +168,13 @@ export function readDigits(source: string, separators: ResolvedSeparators, inser
   const groupers = new Set(Array.from(whole).filter((char) => !isDigit(char)).map((char) => GROUP_ONLY.test(char) ? " " : char));
   if (groupers.size > 1) return null;
   const typedGroups = Array.from(whole).some((char) => !isDigit(char) && typed(char));
-  if (typedGroups && !areGroups(whole.split(/[^\p{Nd}]/u))) return null;
+  if (typedGroups && !areGroups(whole.split(/[^\p{Nd}]/u), groupers.has(",") || groupers.has(" "))) return null;
   return { integer: plain(whole), fraction };
+}
+
+/** True when a paste brings a separator into a number that keeps its decimals: `7.00` and `.500` are two amounts, not 700,500. @internal */
+export function joinsNumbers(kept: string, decimal: string | undefined, pasted: string, separators: ResolvedSeparators): boolean {
+  return decimal !== undefined && pasted.length > 1 && kept.includes(decimal) && Array.from(pasted).some((char) => isSeparator(char, separators) && !GROUP_ONLY.test(char));
 }
 
 /** The characters `next` has that `previous` had not, by the part that changed. @internal */

@@ -117,13 +117,18 @@ export function SetupChecklist({
           const pendingItems = !step.done && step.pending?.length ? step.pending : [];
           const visiblePending = pendingItems.slice(0, visibleLimit);
           const more = pendingItems.length - visiblePending.length;
+          const hasAction = !step.done && Boolean(step.actionLabel);
 
           return (
             <li
               key={step.id}
               data-slot="setup-checklist-step"
               data-done={step.done ? "true" : "false"}
-              className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
+              className={cn(
+                "flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0",
+                // On a phone the button goes under the text, which then gets the full width.
+                hasAction && "max-sm:flex-col max-sm:flex-nowrap max-sm:items-stretch",
+              )}
             >
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex items-center gap-2 text-sm font-medium">
@@ -162,12 +167,12 @@ export function SetupChecklist({
                   </div>
                 ) : null}
               </div>
-              <div className="flex flex-auto flex-wrap items-center justify-end gap-2 sm:flex-none">
+              <div className="flex flex-none flex-wrap items-center justify-end gap-2 max-sm:justify-start">
                 {step.done ? (
                   <Badge variant="soft" tone="success" size="sm">
                     {resolvedDoneLabel}
                   </Badge>
-                ) : step.actionLabel ? (
+                ) : hasAction ? (
                   <Button
                     href={step.href}
                     onPress={step.onAction}

@@ -100,6 +100,16 @@ describe("SetupChecklist", () => {
     expect(secondAction.className).toContain("bg-secondary");
   });
 
+  it("stacks the action under the text below `sm` and keeps the Done badge beside it", () => {
+    const { container } = render(<SetupChecklist title="Billing setup" steps={SAMPLE_STEPS} />);
+    const [done, next] = Array.from(
+      container.querySelectorAll<HTMLElement>('[data-slot="setup-checklist-step"]'),
+    );
+
+    expect(next).toHaveClass("max-sm:flex-col");
+    expect(done).not.toHaveClass("max-sm:flex-col");
+  });
+
   it("caps pending chips at maxPending and renders overflow badge", () => {
     render(<SetupChecklist title="Billing setup" steps={SAMPLE_STEPS} />);
 

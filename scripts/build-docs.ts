@@ -140,8 +140,8 @@ interface LoadedExamples {
 
 // ─── Discovery ──────────────────────────────────────────────────────────
 
-/** `src/components/<dir>/<file>.examples.tsx`, absolute, sorted. */
-export function discoverExampleFiles(includeEditor = false): string[] {
+/** `src/components/<dir>/<file>.examples.tsx`, plus the optional editor and map entries when asked for. Absolute, sorted. */
+export function discoverExampleFiles(includeOptional = false): string[] {
   if (!existsSync(COMPONENTS)) return [];
   const components = readdirSync(COMPONENTS, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -151,14 +151,17 @@ export function discoverExampleFiles(includeEditor = false): string[] {
         .map((f) => join(COMPONENTS, d.name, f)),
     )
     .sort();
+  if (!includeOptional) return components;
   const editor = resolve(SRC, "editor/editor.examples.tsx");
-  return includeEditor && existsSync(editor) ? [...components, editor].sort() : components;
+  const map = resolve(SRC, "map");
+  const maps = existsSync(map) ? readdirSync(map).filter((f) => f.endsWith(".examples.tsx")).map((f) => join(map, f)) : [];
+  return [...components, ...(existsSync(editor) ? [editor] : []), ...maps].sort();
 }
 
 /** Imports every examples file (tsx / vitest compile them on the fly). */
-export async function loadExamples(includeEditor = false): Promise<LoadedExamples[]> {
+export async function loadExamples(includeOptional = false): Promise<LoadedExamples[]> {
   const loaded: LoadedExamples[] = [];
-  for (const file of discoverExampleFiles(includeEditor)) {
+  for (const file of discoverExampleFiles(includeOptional)) {
     const mod = (await import(pathToFileURL(file).href)) as { meta?: ExamplesMeta; examples?: Example[] };
     const rel = relative(root, file);
     if (!mod.meta || !Array.isArray(mod.examples)) {
@@ -192,9 +195,9 @@ export function toSlug(component: string): string {
 
 /** Resolve package entries by source directory, including nested editor blocks. */
 export function componentImportPath(source: string): string {
-  return source.replace(/\\/g, "/").startsWith("src/editor/")
-    ? "@revido/kit/editor"
-    : "@revido/kit";
+  const path = source.replace(/\\/g, "/");
+  if (path.startsWith("src/editor/")) return "@revido/kit/editor";
+  return path.startsWith("src/map/") ? "@revido/kit/map" : "@revido/kit";
 }
 
 // ─── Props via the TypeScript compiler API ──────────────────────────────
@@ -212,8 +215,8 @@ function entryFiles(): string[] {
         .map((d) => join(COMPONENTS, d.name, "index.ts"))
         .sort()
     : [];
-  const editor = resolve(SRC, "editor/index.ts");
-  return [resolve(SRC, "index.ts"), ...folders, ...(existsSync(editor) ? [editor] : [])];
+  const optional = ["editor/index.ts", "map/index.ts"].map((entry) => resolve(SRC, entry)).filter((entry) => existsSync(entry));
+  return [resolve(SRC, "index.ts"), ...folders, ...optional];
 }
 
 function createProgram(rootNames: string[]): ts.Program {
@@ -770,8 +773,8 @@ function renderPicker(components: RegistryComponent[]): string {
 
 /** Renders every generated docs file: path (relative to src/generated) → content. */
 export async function renderAllDocs(): Promise<Record<string, string>> {
-  // Editor examples belong to the hub; core export coverage stays independent
-  // of the optional TipTap entry and its peers.
+  // Editor and map examples belong to the hub; core export coverage stays
+  // independent of these optional entries and of the TipTap peers.
   const loaded = await loadExamples(true);
   const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])]);
   const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));

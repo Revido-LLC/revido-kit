@@ -911,6 +911,32 @@ Runtime export gaps: none.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## MapArea
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapAreaEditor
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapMarker
+
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapPinPicker
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onLocate` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapSplit
+
+- `onViewChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapView
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## Menu
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

@@ -11,7 +11,7 @@
  *    no transpilePackages) and Vite with npm (hoisted layout) — and build them.
  * 4. Lint a deliberately bad Next.js fixture and assert the Kit instructions.
  * 5. Node checks: one React Aria copy, plain Node can import the ESM entries,
- *    Vite emitted the font files.
+ *    Vite emitted the font files, only the app that imports /map ships its loader.
  * 6. Playwright (smoke/kit.spec.ts) against both running apps.
  */
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
@@ -40,7 +40,7 @@ function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
   const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(agent-actions|components|compose|theming)\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions|restyle|no-kit-restyle)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/LICENSE", "package/THIRD_PARTY_NOTICES.md", "package/fonts/LICENSE.txt", "package/skills/revido-kit/SKILL.md", "package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/eslint/restyle.js", "package/eslint/restyle.d.ts", "package/eslint/no-kit-restyle.js", "package/eslint/no-kit-restyle.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
+  for (const must of ["package/LICENSE", "package/THIRD_PARTY_NOTICES.md", "package/fonts/LICENSE.txt", "package/skills/revido-kit/SKILL.md", "package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/map/index.js", "package/dist/map/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/eslint/restyle.js", "package/eslint/restyle.d.ts", "package/eslint/no-kit-restyle.js", "package/eslint/no-kit-restyle.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -60,7 +60,7 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./phone", "./address", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./next/theme-script", "./email", "./eslint", "./eslint/restrictions", "./eslint/restyle"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./phone", "./address", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./map", "./tokens", "./next", "./next/font", "./next/theme-script", "./email", "./eslint", "./eslint/restrictions", "./eslint/restyle"]);
 }
 
 function checkLint(nextDir: string) {
@@ -87,6 +87,7 @@ function stageFixture(name: "next" | "vite", tgz: string) {
   const dir = join(TMP, name);
   cpSync(join(SMOKE, name), dir, { recursive: true });
   cpSync(join(SMOKE, "shared/demo.tsx"), join(dir, name === "next" ? "app/demo.tsx" : "src/demo.tsx"));
+  cpSync(join(SMOKE, "shared/map-demo.tsx"), join(dir, name === "next" ? "app/map-demo.tsx" : "src/map-demo.tsx"));
   const pkgPath = join(dir, "package.json");
   writeFileSync(pkgPath, readFileSync(pkgPath, "utf8").replace("KIT_TARBALL", tgz));
   // The hub entry includes editor examples, so install its optional peers only
@@ -198,6 +199,8 @@ function nodeChecks(nextDir: string, viteDir: string) {
     if (!phone.isValidPhoneNumber("06 12345678", "NL") || phone.parsePhoneNumber("0031 20 123 4567")?.e164 !== "+31201234567") throw new Error("Phone entry cannot validate on the server");
     await import("@revido/kit/agent/validate-command");
     if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido/kit/editor") throw new Error("Manifest entry is incomplete");
+    const map = await import("@revido/kit/map");
+    if (typeof map.MapView !== "function" || getComponent("MapView").import !== "@revido/kit/map") throw new Error("Map entry is incomplete");
     if (extendManifest(manifest, []).components.length !== manifest.components.length) throw new Error("Manifest extension failed");
     const { readFileSync } = await import("node:fs");
     const json = JSON.parse(readFileSync(require.resolve("@revido/kit/manifest.json"), "utf8"));
@@ -235,6 +238,13 @@ function nodeChecks(nextDir: string, viteDir: string) {
   execFileSync("node", ["--input-type=module", "-e", hubScript], { cwd: viteDir, stdio: "inherit" });
   const assets = readdirSync(join(viteDir, "dist/assets"));
   if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");
+  const callsGoogle = (page: string) => {
+    const bundle = join(viteDir, "dist", page, "assets");
+    return readdirSync(bundle).some((file) => file.endsWith(".js") && readFileSync(join(bundle, file), "utf8").includes("/maps/api/js"));
+  };
+  if (callsGoogle("no-map")) problems.push("an app that does not import @revido/kit/map still ships the Google Maps loader");
+  // Without this the check above would also pass if the address moved or the bundle were somewhere else.
+  if (!callsGoogle("map")) problems.push("the app that imports @revido/kit/map does not ship the Google Maps loader");
   if (problems.length) fail(problems);
 }
 

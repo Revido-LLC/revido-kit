@@ -8,7 +8,7 @@ const state=(patch:Partial<IndexState>):IndexState=>({...DEFAULT_STATE,...patch}
 const slugs=(items:readonly {slug:string}[])=>items.map(item=>item.slug);
 
 describe('toIndexComponents',()=>{
- it('keeps all registry entries and marks 154 of them as real components',()=>{
+ it('keeps all registry entries and marks 162 of them as real components',()=>{
   expect(all).toHaveLength(registry.components.length);
   expect(all.filter(item=>!item.isPart)).toHaveLength(registry.components.filter(item=>item.hasPreview).length);
  });
@@ -71,7 +71,7 @@ describe('filterComponents',()=>{
  it('groups real components by job in display order and leaves parts out by default',()=>{
   const result=filterComponents(all,DEFAULT_STATE);
   if(result.mode!=='grouped')throw new Error('expected grouped');
-  expect(result.total).toBe(154);
+  expect(result.total).toBe(162);
   expect(result.groups.map(group=>group.job.id)).toEqual(JOBS.map(job=>job.id));
   for(const group of result.groups)for(const item of group.items){expect(item.isPart).toBe(false);expect(item.job).toBe(group.job.id)}
  });
@@ -122,8 +122,8 @@ describe('filterComponents',()=>{
 describe('jobCounts',()=>{
  it('sums to the total for the default state',()=>{
   const counts=jobCounts(all,DEFAULT_STATE);
-  expect(counts.all).toBe(154);
-  expect(JOBS.reduce((sum,job)=>sum+counts[job.id],0)).toBe(154);
+  expect(counts.all).toBe(162);
+  expect(JOBS.reduce((sum,job)=>sum+counts[job.id],0)).toBe(162);
  });
  it('ignores the chosen job but respects the query',()=>{
   const base=jobCounts(all,DEFAULT_STATE);

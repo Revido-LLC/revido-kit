@@ -7,14 +7,14 @@ import { resolve } from "node:path";
 import ts from "typescript";
 
 export interface MessageUsage {
-  /** Path without `src/components/` or extension, e.g. `calendar/calendar` or `editor/composer`. */
+  /** Path without `src/components/` or extension, e.g. `calendar/calendar`, `editor/composer` or `map/map-view`. */
   file: string;
   keys: string[];
 }
 
 /** Source that ships to consumers: no tests, examples, recipes, demos or generated output. */
 export function componentSources(root: string): string[] {
-  return ["src/components", "src/editor", "src/agent", "src/compose"].flatMap((dir) =>
+  return ["src/components", "src/editor", "src/map", "src/agent", "src/compose"].flatMap((dir) =>
     readdirSync(resolve(root, dir), { recursive: true, encoding: "utf8" })
       .filter((file) => /\.tsx?$/.test(file) && !/\.(test|examples|recipe|demo|fixtures|actions)\.tsx?$/.test(file) && !/__/.test(file))
       .map((file) => `${dir}/${file}`))

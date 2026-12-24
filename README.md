@@ -23,6 +23,7 @@ The [quickstart](https://kit.revido.co/docs) covers CSS, fonts, and providers fo
 
 Peers are React 19, `lucide-react`, `motion` and Tailwind CSS v4. Next.js is optional
 and needed only for `/next`; TipTap is optional and needed only for `/editor`.
+`/map` shows Google Maps and needs no extra package, only a key; see [Maps](#maps).
 The Kit pins React Aria; do not install a second copy.
 
 ## Develop and release
@@ -410,6 +411,59 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 `ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
 
 `ResponsivePanel` keeps inline content in the document on larger screens and owns focus containment, restoration and the named dialog on phones. The application decides whether dismissal is allowed and retains its controlled draft. Use the existing `ChatComposerShell` for editor/action layout inside it; use `Sheet` for content that is always modal.
+
+## Maps
+
+`@revido/kit/map` shows Google Maps with Kit markers, routes, areas, a picker for one exact point and a list-and-map layout.
+It is a separate entry: apps that do not import it ship none of it, and no Google or map
+package is needed. Google's own code loads with the first page that has a map on it, also when that
+map is still hidden behind a switch or a tab.
+
+1. In the Google Cloud console, turn on the **Maps JavaScript API** and create an API key for the browser.
+2. Every visitor can read this key, so limit what it can do:
+   - restrict it to the **Maps JavaScript API** only;
+   - restrict it to your own website addresses, including the ones you test on;
+   - set a daily limit on map loads, so a mistake or misuse cannot run up a large bill.
+3. Create a **map ID** (type JavaScript). Markers need one. The Kit always draws image tiles, so raster and vector both work. Its map style may follow light and dark mode.
+4. Put one `MapProvider` around the part of the app that shows maps:
+
+```tsx
+import { MapMarker, MapProvider, MapView } from "@revido/kit/map";
+
+<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>
+  <div className="flex h-(--size-step-96)">
+    <MapView label="Delivery address" defaultCenter={address} fitTo={[address]}>
+      <MapMarker position={address} label="Market Street 60" />
+    </MapView>
+  </div>
+</MapProvider>
+```
+
+Give the parent of a map a height of at least 16rem. In a lower one the bottom of the map is cut off, and Google's terms
+ask that its logo there stays visible.
+
+Read the key and the map ID from your app's settings, not from the source code. Without a key
+the map says that it is not set up yet and requests nothing, so the page still works. Google
+charges for each map it creates: the Kit creates one only when it becomes visible, and uses
+closed maps again. If your app has a Content-Security-Policy, follow
+[Google's guide](https://developers.google.com/maps/documentation/javascript/content-security-policy)
+for what to allow.
+
+| Part | Use for |
+|---|---|
+| `MapProvider` | The key and map ID for every map below it |
+| `MapView` | The map itself, with zoom buttons, live traffic and `fitTo` to bring points into view |
+| `MapMarker` | A pin, with an optional number or icon; a button when it has `onPress` |
+| `MapRoute` | A line through points, or along an encoded polyline from a routing service |
+| `MapArea` | A named shape, such as a delivery zone; a button when it has `onPress` |
+| `MapAreaEditor` | Drawing and changing one area with a finger, a mouse or the keyboard |
+| `MapPinPicker` | Choosing one exact point by tap, arrow keys, device location or map center |
+| `MapSplit` | A list next to a map, or one at a time behind a switch on small screens |
+| `useMapStatus` | Knowing when a map cannot be shown, so you can offer something else |
+
+All of them are beta: their API may still change.
+
+Before you save an area, check it with `areaProblem(points)`: it returns `"too-few"`, `"crossing"` or `null`.
 
 ## Phone numbers
 

@@ -69,6 +69,8 @@ fill that grows across the button while you hold.
 - [FileDropZone](https://kit.revido.co/components/file-drop-zone.md) [beta]: Accessible file drop and chooser with shared type and size validation.
 - [Input](https://kit.revido.co/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
 - [Label](https://kit.revido.co/components/label.md): Field label: 12px medium text, wired automatically inside React Aria fields.
+- [MapAreaEditor](https://kit.revido.co/components/map-area-editor.md) [beta]: A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard. Import: `import { MapAreaEditor } from "@revido/kit/map";`
+- [MapPinPicker](https://kit.revido.co/components/map-pin-picker.md) [beta]: A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapPinPicker } from "@revido/kit/map";`
 - [ModelPicker](https://kit.revido.co/components/model-picker.md) [beta]: A compact model choice with vendor groups, search and keyboard selection.
 - [MultiComboBox](https://kit.revido.co/components/multi-combo-box.md) [beta]: Searchable multiple selection with removable chips, async loading and record creation.
 - [NumberField](https://kit.revido.co/components/number-field.md): Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
@@ -148,6 +150,11 @@ FieldError, wired for accessibility and validation by React Aria.
 property slots.
 - [ListRowGroup](https://kit.revido.co/components/list-row-group.md): Visual group heading above a block of `ListRow`s.
 - [ListView](https://kit.revido.co/components/list-view.md): Work-item list (GridList) with 36px rows and trailing property slots.
+- [MapArea](https://kit.revido.co/components/map-area.md) [beta]: A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do. Import: `import { MapArea } from "@revido/kit/map";`
+- [MapMarker](https://kit.revido.co/components/map-marker.md) [beta]: A pin on a MapView, optionally numbered. Import: `import { MapMarker } from "@revido/kit/map";`
+- [MapProvider](https://kit.revido.co/components/map-provider.md) [beta]: Gives every map below it one Google Maps key and map ID. Import: `import { MapProvider } from "@revido/kit/map";`
+- [MapRoute](https://kit.revido.co/components/map-route.md) [beta]: A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic. Import: `import { MapRoute } from "@revido/kit/map";`
+- [MapView](https://kit.revido.co/components/map-view.md) [beta]: A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapView, MapProvider, MapMarker, MapRoute } from "@revido/kit/map";`
 - [Message](https://kit.revido.co/components/message.md) [beta]: A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.
 - [MessageCopyButton](https://kit.revido.co/components/message-copy-button.md) [beta]: A quiet copy action for an assistant message's actions row.
 - [MessageEditButton](https://kit.revido.co/components/message-edit-button.md) [beta]: A quiet edit action for a user message's actions row.
@@ -341,6 +348,7 @@ side.
 - [KanbanEmptyState](https://kit.revido.co/components/kanban-empty-state.md): Empty lane hint or creation action; drop feedback takes precedence over the action.
 - [KitProvider](https://kit.revido.co/components/kit-provider.md): Root context for Kit messages, locale, navigation, icons and motion.
 - [KitThemeScope](https://kit.revido.co/components/kit-theme-scope.md) [beta]: Apply one Kit theme to a region and the overlays it opens.
+- [MapSplit](https://kit.revido.co/components/map-split.md) [beta]: A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapSplit } from "@revido/kit/map";`
 - [Page](https://kit.revido.co/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [PageBar](https://kit.revido.co/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
 page's h1 by default), the page's count, the page's actions (from `PageHeader`, on

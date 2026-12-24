@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-split",
+  "type": "registry:ui",
+  "title": "MapSplit",
+  "description": "A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "map-view",
+    "list-view",
+    "segmented-control"
+  ],
+  "files": [
+    {
+      "path": "components/map-split.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-split\nimport { MapSplit, MapView, MapRoute, MapMarker } from \"@revido/kit/map\";\nimport { ListView, ListRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const numbered = stops.map((stop, index) => ({ ...stop, number: index + 1 }));\n    \n    <div className=\"flex h-(--size-step-160)\">\n      <MapSplit\n        listLabel=\"Stops\"\n        mapLabel=\"Map\"\n        list={\n          <ListView\n            aria-label=\"Stops in driving order\"\n            items={numbered}\n            selectionMode=\"none\"\n            onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}\n          >\n            {(stop) => (\n              <ListRow\n                id={stop.id}\n                title={stop.name}\n                subtitle={stop.area}\n                leading={{ kind: \"icon\", icon: <span className=\"text-xs font-semibold tabular-nums\">{stop.number}</span> }}\n              />\n            )}\n          </ListView>\n        }\n        map={\n          <MapView label=\"Route of the day\" defaultCenter={depot} fitTo={stops.map((stop) => stop.position)}>\n            <MapRoute path={stops.map((stop) => stop.position)} />\n            {numbered.map((stop) => (\n              <MapMarker key={stop.id} position={stop.position} label={stop.name} number={stop.number} />\n            ))}\n          </MapView>\n        }\n      />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/map-split",
+    "import": "import { MapSplit } from \"@revido/kit/map\";"
+  }
+}

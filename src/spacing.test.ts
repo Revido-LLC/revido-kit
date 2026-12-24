@@ -67,10 +67,11 @@ describe("Kit spacing", () => {
     expect(violations("src/components/page/page.tsx", marked)).toHaveLength(2);
   });
 
-  it("keeps component, editor and example code free of margins and space utilities", () => {
+  it("keeps component, editor, map and example code free of margins and space utilities", () => {
     const files = [
       ...filesUnder(resolve(root, "src/components")),
       ...filesUnder(resolve(root, "src/editor")),
+      ...filesUnder(resolve(root, "src/map")),
       ...filesUnder(resolve(root, "scripts")).filter((path) => path.endsWith(".examples.tsx")),
       resolve(root, "src/lib/rich-text-styles.ts"),
     ];

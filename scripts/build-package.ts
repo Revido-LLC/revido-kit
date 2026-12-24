@@ -75,6 +75,24 @@ function build() {
   cpSync(join(SRC, "generated/docs"), join(DIST, "generated/docs"), { recursive: true });
 }
 
+/**
+ * The published type files an entry reaches that need `@types/google.maps`. Consumers do not install it, so one of
+ * them would turn the entry's props into errors, or into `any` with `skipLibCheck`.
+ */
+export function googleTypesIn(dist: string, entry: string): string[] {
+  const seen = new Set<string>();
+  const found: string[] = [];
+  const visit = (file: string) => {
+    if (seen.has(file) || !existsSync(file)) return;
+    seen.add(file);
+    const types = readFileSync(file, "utf8");
+    if (/<reference types="google\.maps"/.test(types) || /\bgoogle\.maps\b/.test(types.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ""))) found.push(relative(dist, file));
+    for (const [, , spec] of types.matchAll(SPECIFIER)) visit(resolve(dirname(file), spec!.replace(/\.js$/, ".d.ts")));
+  };
+  visit(join(dist, entry));
+  return found;
+}
+
 /** Every rule a consumer relies on; returns human-readable problems. */
 export function verify(): string[] {
   const problems: string[] = [];
@@ -101,12 +119,13 @@ export function verify(): string[] {
     }
   }
 
-  for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "generated/llms-full.txt", "generated/search-index.json", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
+  for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "generated/llms-full.txt", "generated/search-index.json", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "map/index.js", "map/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
     if (!files.includes(entry)) problems.push(`optional entry is missing ${entry}`);
   }
-  for (const barrel of ["index.js", "components/index.js", "components/amount/index.js", "components/amount/format-amount.js", "next/font.js", "editor/index.js", "agent/index.js", "compose/index.js"]) {
+  for (const barrel of ["index.js", "components/index.js", "components/amount/index.js", "components/amount/format-amount.js", "next/font.js", "editor/index.js", "map/index.js", "agent/index.js", "compose/index.js"]) {
     if (DIRECTIVE.test(readFileSync(join(DIST, barrel), "utf8"))) problems.push(`${barrel} must not be "use client"`);
   }
+  for (const file of googleTypesIn(DIST, "map/index.d.ts")) problems.push(`${file} needs Google's types, which consumers of /map do not have`);
   for (const codec of files.filter((f) => f.startsWith("editor/codec/") && f.endsWith(".js"))) {
     if (DIRECTIVE.test(readFileSync(join(DIST, codec), "utf8"))) problems.push(`${codec} must be server-safe`);
   }

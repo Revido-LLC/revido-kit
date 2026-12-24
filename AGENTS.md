@@ -15,6 +15,7 @@ before touching the docs site.
 | `src/tokens/` | Theme input, scales and contrast checks; `definitions.ts` is the token source |
 | `src/agent/` | Agent actions, command validation, target adapters (`@revido/kit/agent`) |
 | `src/compose/` | `PageSpec` types, validator, renderer, adapters (`@revido/kit/compose`) |
+| `src/email/` | Transactional email layout and blocks, no React (`@revido/kit/email`) |
 | `src/manifest/` | Prop policy, readiness rules and manifest schema code |
 | `src/generated/` | Build output: docs, manifest, tokens, examples, `llms.txt` |
 | `scripts/` | Build, docs, package and smoke entry points |
@@ -58,6 +59,7 @@ is out of date. `docs/automation.md` describes what is refreshed automatically.
 | `@revido/kit/manifest` | `manifest`, `getComponent`, manifest types |
 | `@revido/kit/agent` | `AgentBridge`, `defineAgentActions`, `useAgentTarget`, validation |
 | `@revido/kit/compose` | `PageSpec` validation, `KitRenderer`, `composePage` |
+| `@revido/kit/email` | `renderEmail` and the email blocks for servers |
 | `@revido/kit/editor` | Optional rich-text editor (peer dependencies) |
 | `@revido/kit/map` | Optional Google Maps entry (no extra package; needs a key) |
 | `@revido/kit/next` | Next.js client adapter (`NextKitProvider`) |

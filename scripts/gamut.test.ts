@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toHex } from "./gamut";
+import { toFlatHex, toHex } from "./gamut";
 
 describe("toHex", () => {
   it("retains alpha in email borders while leaving opaque colors as six-digit hex", () => {
@@ -9,5 +9,12 @@ describe("toHex", () => {
   });
   it("rejects an unsupported color instead of silently serializing it", () => {
     expect(() => toHex("invalid")).toThrow("Cannot convert");
+  });
+});
+
+describe("toFlatHex", () => {
+  it("mixes a translucent colour with its backdrop into an opaque hex", () => {
+    expect(toFlatHex("oklch(0 0 0 / 50%)", "oklch(1 0 0)")).toMatch(/^#(7f|80)(7f|80)(7f|80)$/);
+    expect(toFlatHex("oklch(1 0 0)", "oklch(0 0 0)")).toBe("#ffffff");
   });
 });

@@ -1,4 +1,4 @@
-import { clampChroma, formatHex, formatHex8, oklch as toOklch, parse } from "culori";
+import { clampChroma, converter, formatHex, formatHex8, oklch as toOklch, parse } from "culori";
 
 /**
  * Build-time colour helpers (culori stays a devDependency).
@@ -25,4 +25,15 @@ export function toHex(css: string): string {
   if (!parsed) throw new Error(`Cannot convert ${css} to hex`);
   const color = toOklch(parsed);
   return (color.alpha !== undefined && color.alpha < 1 ? formatHex8(color) : formatHex(color))!;
+}
+
+const toRgb = converter("rgb");
+
+/** Opaque hex of a colour drawn on a backdrop, for mail clients that do not support alpha. */
+export function toFlatHex(css: string, backdrop: string): string {
+  const top = toRgb(parse(toHex(css)))!;
+  const base = toRgb(parse(toHex(backdrop)))!;
+  const alpha = top.alpha ?? 1;
+  const mix = (a: number, b: number) => a * alpha + b * (1 - alpha);
+  return formatHex({ mode: "rgb", r: mix(top.r, base.r), g: mix(top.g, base.g), b: mix(top.b, base.b) });
 }

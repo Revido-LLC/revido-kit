@@ -129,7 +129,7 @@ function caretAfter(text: string, kept: number, group: string): number {
 
 /** Applies one edit; returns the new state and where the caret belongs. */
 export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, options: CurrencyTextOptions): { next: CurrencyText; caret: number } {
-  const { separators } = options;
+  const { separators, decimals } = options;
   const { deleted } = edit;
   const inserted = edit.inserted.replace(HIDDEN, "");
   let raw = edit.raw.replace(HIDDEN, "");
@@ -146,8 +146,9 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
     const gone = previous.text[caret];
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
     if (range && at !== -1 && caret === range.start + at && /\p{Nd}/u.test(previous.text.slice(caret + 1))) return { next: previous, caret: deleted === "backward" ? caret : caret + 1 };
-    // The field would put a group separator straight back: delete the digit next to it.
-    if (gone === separators.group && !previous.pending.includes(gone)) {
+    // The field would put a group separator straight back: delete the digit next to it. Not in a text that waits as typed.
+    const isWritten = previous.pending === "" || (decimals > 0 && previous.pending === separators.decimal && range !== null && previous.text[range.start + at] === separators.decimal);
+    if (gone === separators.group && isWritten) {
       if (deleted === "backward") {
         raw = raw.slice(0, caret - 1) + raw.slice(caret);
         caret -= 1;

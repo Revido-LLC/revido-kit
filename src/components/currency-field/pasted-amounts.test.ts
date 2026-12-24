@@ -50,6 +50,12 @@ describe("pasted amounts", () => {
     for (const text of ["1.234,50", "1,234.50", "1.234.567,50", "1,234,567.50"]) expect(type(text), text).toBe(Number(text.replace(/[.,](?=.*[.,])/g, "").replace(",", ".")));
   });
 
+  it("deletes only the group separator while the text waits as typed", () => {
+    const options = { separators: { decimal: ".", group: "," }, decimals: 0, allowsNegative: false, units: [] };
+    const waiting = { text: "5,651.", value: 5651, refusal: null, pending: "." };
+    expect(editCurrencyText(waiting, { raw: "5651.", caret: 1, inserted: "", deleted: "forward" }, options).next.value).toBe(5651);
+  });
+
   it("refuses an accounting amount with one bracket", () => {
     const text = createNumberText("en-US", { style: "currency", currency: "USD", currencySign: "accounting" }, {});
     expect([text.parse("($1,234.00)", ""), text.parse("($1,234.00", ""), text.parse("$1,234.00)", "")]).toEqual([-1234, NaN, NaN]);

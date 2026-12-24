@@ -55,6 +55,9 @@ function withoutComments(css: string): string {
   return css.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, (comment) => comment.replace(/[^\r\n]/g, " "));
 }
 
+/** The imports at the top of a stylesheet, with the statements that may stand before or between them. */
+const LEADING_IMPORTS = /^(?:\s*(?:@(?:charset|config|plugin|source)\s[^;{}]*;|@layer\s[^;{}]*;|@import\s+(?:url\(\s*(?:"[^"]*"|'[^']*'|[^)"']*)\s*\)|"[^"]*"|'[^']*')(?:\((?:[^()]|\([^()]*\))*\)|[^;{}()])*(?:;|$)))+/i;
+
 /** The line ending a stylesheet uses. */
 const newlineOf = (css: string) => css.includes("\r\n") ? "\r\n" : "\n";
 
@@ -64,7 +67,7 @@ function kitCssImports(css: string): RegExpMatchArray[] {
 
 /** What a stylesheet imports, in order. */
 function importTargets(css: string): string[] {
-  return [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/g)].map((match) => match[1]!);
+  return [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/gi)].map((match) => match[1]!);
 }
 
 /** `tailwindcss`, or one of its own stylesheets (`tailwindcss/theme.css`); not a package such as `tailwindcss-animate`. */
@@ -100,7 +103,7 @@ const SKIPPED_FOLDERS = new Set(["node_modules", "dist", "build", "out", "covera
 const MAX_DEPTH = 6;
 
 /** Imports that make Tailwind write utilities; `reference` only borrows its theme. */
-const buildsTailwind = (css: string) => [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?["'\s);]([^;]*)/g)].some(([, options]) => !/\breference\b/.test(options!));
+const buildsTailwind = (css: string) => [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?["'\s);]([^;]*)/gi)].some(([, options]) => !/\breference\b/.test(options!.replace(/"[^"]*"|'[^']*'/g, "")));
 
 /** The app's stylesheets that build Tailwind themselves. */
 function findTailwindStylesheets(cwd: string, folder = "", depth = 0): string[] {
@@ -163,10 +166,10 @@ export function ensureKitCssImport(css: string): EnsureImportResult {
     return { content, changed: true, removedDuplicates: matches.length - 1 };
   }
 
-  // After the last import at the top. Comments, `@charset` and `@layer a, b;` may stand between them.
-  const top = /^(?:\s*(?:@charset\s[^;]*;|@layer\s[^;{]*;|@import\s+(?:url\([^)]*\)|"[^"]*"|'[^']*')[^;{}]*;?))+/.exec(withoutComments(css))?.[0].length ?? 0;
-  const newline = newlineOf(css);
-  const content = top === 0 ? `${KIT_CSS_IMPORT}${newline}${css}` : `${css.slice(0, top)}${newline}${KIT_CSS_IMPORT}${css.slice(top)}`;
+  const top = LEADING_IMPORTS.exec(withoutComments(css))?.[0].length ?? 0;
+  const before = css.slice(0, top).trimEnd(), newline = newlineOf(css);
+  // The last statement of a file may go without its semicolon; one with an import after it may not.
+  const content = top === 0 ? `${KIT_CSS_IMPORT}${newline}${css}` : `${before}${/;\s*$/.test(withoutComments(before)) ? "" : ";"}${newline}${KIT_CSS_IMPORT}${css.slice(before.length)}`;
   return { content, changed: true, removedDuplicates: 0 };
 }
 
@@ -280,8 +283,7 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   });
   const elsewhere = others.find(({ hasKit }) => hasKit) ?? others.find(({ buildsGlobal }) => buildsGlobal) ?? others[0];
   if (others.length > 1 && !elsewhere!.hasKit && !elsewhere!.buildsGlobal) {
-    io.err(`Several stylesheets load Tailwind: ${others.map(({ file }) => file).join(", ")}. Add ${KIT_CSS_IMPORT} below the Tailwind import in the one your app uses.`);
-    return { framework, packageManager, cssFile: globalFile, changed: false, skipped: false, dryRun: options.dryRun };
+    throw new Error(`Several stylesheets load Tailwind: ${others.map(({ file }) => file).join(", ")}. Nothing was changed. Add ${KIT_CSS_IMPORT} below the Tailwind import in the one your app uses.`);
   }
   const cssFile = elsewhere && !elsewhere.buildsGlobal ? elsewhere.file : globalFile;
   const cssPath = join(options.cwd, cssFile);

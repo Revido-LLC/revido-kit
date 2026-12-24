@@ -282,7 +282,11 @@ export function CurrencyField({
   const latest = useRef({ reset: () => {}, submit: () => {} });
   useEffect(() => {
     latest.current = {
-      submit: () => setValidating(true),
+      // Enter submits without leaving the field: show the amount that is sent, as on blur.
+      submit: () => {
+        setValidating(true);
+        setState(settleCurrencyText(state, options));
+      },
       reset: () => {
         setValidating(false);
         commit(textFromValue(value === undefined ? defaultValue : firstValue, options));

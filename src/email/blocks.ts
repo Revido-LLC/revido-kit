@@ -184,18 +184,37 @@ export function emailBadge({ label, tone = "neutral" }: EmailBadge): EmailHtml {
   return emailHtml`<span class="rk-fill-${tone} rk-tone-${tone}" style="display: inline-block; padding: 2px 10px; border-radius: 9999px; background-color: ${fill}; color: ${text}; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap;">${label}</span>`;
 }
 
-/** Plain-text version of email markup, for the text alternative of a message. */
+const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
+const readEntities = (text: string) => text.replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (entity) => ENTITIES[entity]!);
+
+/**
+ * Plain-text version of email markup, for the text alternative of a message. It reads the markup once,
+ * tag by tag; text a person typed is escaped by then, so every `<` starts a tag that this module wrote.
+ */
 export function emailMarkupToText(content: EmailContent): string {
-  return toEmailMarkup(content)
-    .replace(/<img[^>]*>/g, "")
-    .replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_match, href: string, label: string) => {
-      const text = label.replace(/<[^>]+>/g, "").trim();
-      return !text ? "" : text === href ? href : `${text}: ${href}`;
-    })
-    .replace(/<br>/g, "\n")
-    .replace(/<\/td><td[^>]*>/g, " ")
-    .replace(/<\/(?:p|h1|h2|tr|div)>/g, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
-    .replace(/[^\S\n]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  const markup = toEmailMarkup(content);
+  let out = "";
+  let link: { href: string; start: number } | null = null;
+  let at = 0;
+  while (at < markup.length) {
+    const open = markup.indexOf("<", at);
+    out += readEntities(markup.slice(at, open < 0 ? undefined : open));
+    if (open < 0) break;
+    const close = markup.indexOf(">", open);
+    if (close < 0) break;
+    const tag = markup.slice(open + 1, close);
+    at = close + 1;
+    if (tag.startsWith("a href=\"")) {
+      link = { href: readEntities(tag.slice(8, tag.indexOf("\"", 8))), start: out.length };
+    } else if (tag === "/a" && link) {
+      const label = out.slice(link.start).trim();
+      out = out.slice(0, link.start) + (!label || label === link.href ? label : `${label}: ${link.href}`);
+      link = null;
+    } else if (tag === "br" || ["/p", "/h1", "/h2", "/tr", "/div"].includes(tag)) {
+      out += "\n";
+    } else if (tag === "/td") {
+      out += " ";
+    }
+  }
+  return out.split("\n").map((line) => line.trimEnd()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }

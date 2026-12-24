@@ -101,6 +101,10 @@ describe("renderEmail", () => {
 });
 
 describe("renderEmailText", () => {
+  it("keeps typed text that looks like markup or an entity", () => {
+    const typed = "if a < b && c > d, use <script> or &lt;";
+    expect(renderEmailText({ ...base, body: [emailText(typed), emailImage({ src: "https://a.test/x.png", alt: "Shot", href: "https://a.test" })] })).toBe(`Title\n\n${typed}`);
+  });
   it("reads in order, with addresses written out and no markup", () => {
     const text = renderEmailText({
       ...base, context: "Boekuwzending", reference: "BOE-F33", title: "DPD & GLS", byline: "Request from Margreet", badge: { label: "High priority" }, footer: "Why you get this",

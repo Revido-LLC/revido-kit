@@ -45,7 +45,7 @@ export interface GroupedBarChartProps extends HTMLAttributes<HTMLDivElement> {
   orientation?: "vertical" | "horizontal";
   /** Formats axis ticks, direct labels, tooltips and the accessible table. */
   valueFormat?: (value: number) => string;
-  /** Category label to emphasize. Defaults to none. */
+  /** Category to emphasize with a quiet band and a stronger label. Bars keep their series colour. Defaults to none. */
   highlight?: string;
   /** Fired when a category group is activated (bar or category label). */
   onCategoryPress?: (label: string) => void;
@@ -129,7 +129,8 @@ export function GroupedBarChart({
                 :
                 // direction-exception: chart x axis uses physical coordinates
                 "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
-              categoryHighlighted ? tone.solid : tone.muted,
+              // Always the legend's fill: a paler bar reads as another series.
+              tone.solid,
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
           />
@@ -145,7 +146,11 @@ export function GroupedBarChart({
         key={`${category.label}-${index}`}
         data-slot="grouped-bar-chart-category"
         data-highlighted={categoryHighlighted || undefined}
-        className={vertical ? "flex min-w-(--size-step-14) flex-1 flex-col items-center gap-2" : undefined}
+        className={cn(
+          "rounded-sm",
+          vertical && "flex min-w-(--size-step-14) flex-1 flex-col items-center gap-2",
+          categoryHighlighted && "bg-background-hover",
+        )}
       >
         {vertical ? (
           <>

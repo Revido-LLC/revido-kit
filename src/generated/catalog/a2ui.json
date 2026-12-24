@@ -4624,7 +4624,7 @@
         },
         "highlight": {
           "type": "string",
-          "description": "Category label to emphasize. Defaults to none."
+          "description": "Category to emphasize with a quiet band and a stronger label. Bars keep their series colour. Defaults to none."
         },
         "interactiveLegend": {
           "type": "boolean",
@@ -13522,7 +13522,7 @@
         },
         "highlight": {
           "type": "string",
-          "description": "Category label to emphasize. Defaults to none."
+          "description": "Category to emphasize with a quiet band and a stronger label. Bars keep their series colour. Defaults to none."
         },
         "children": {
           "x-kit": "node"

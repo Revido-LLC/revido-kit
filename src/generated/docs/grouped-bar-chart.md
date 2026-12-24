@@ -35,7 +35,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 |---|---|---|---|
 | `data` (required) | `readonly GroupedBarChartCategory[]` |  | Categories in axis order. Each holds one value per series `id`. |
 | `series` (required) | `readonly GroupedBarChartSeries[]` |  | Two or more series drawn side-by-side within each category. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a quiet band and a stronger label. Bars keep their series colour. Defaults to none. |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category group is activated (bar or category label). |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
@@ -211,7 +211,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a quiet band and a stronger label. Bars keep their series colour. Defaults to none."
     },
     "children": {
       "x-kit": "node"

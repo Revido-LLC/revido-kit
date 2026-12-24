@@ -48,7 +48,7 @@ export interface ComboChartProps extends HTMLAttributes<HTMLDivElement> {
   valueFormat?: (value: number) => string;
   /** Optional delta formatter shown beside each series value in the category tooltip. */
   deltaFormat?: (current: number, previous: number | undefined, seriesId: string) => string | null;
-  /** Category label to emphasize. Defaults to none. */
+  /** Category to emphasize with a quiet band and a stronger label. Bars keep their series colour. Defaults to none. */
   highlight?: string;
   /** Allows clicking legend items to toggle series visibility (keeps at least one visible). @default true */
   interactiveLegend?: boolean;
@@ -58,6 +58,8 @@ export interface ComboChartProps extends HTMLAttributes<HTMLDivElement> {
 
 const SVG_HEIGHT = 160;
 const SVG_COL_WIDTH = 100;
+
+const pointsAttribute = (points: readonly { x: number; y: number }[]) => points.map(({ x, y }) => `${x},${y}`).join(" ");
 
 /**
  * Multi-series combination chart supporting positive/negative bars and overlaid lines
@@ -113,6 +115,13 @@ export function ComboChart({
 
   function yFraction(value: number): number {
     return (axis.axisMax - value) / span;
+  }
+
+  function linePoints(item: ComboChartSeries) {
+    return data.map((category, index) => ({
+      x: (index + 0.5) * SVG_COL_WIDTH,
+      y: yFraction(reportedValue(category.values[item.id])) * SVG_HEIGHT,
+    }));
   }
 
   const seriesIndexById = new Map(series.map((item, index) => [item.id, index]));
@@ -191,7 +200,10 @@ export function ComboChart({
         key={`${category.label}-${categoryIndex}`}
         data-slot="combo-chart-category"
         data-highlighted={categoryHighlighted || undefined}
-        className="flex min-w-(--size-step-14) flex-1 flex-col items-center gap-2"
+        className={cn(
+          "flex min-w-(--size-step-14) flex-1 flex-col items-center gap-2 rounded-sm",
+          categoryHighlighted && "bg-background-hover",
+        )}
       >
         <Tooltip content={tooltipContent} placement="top" size="wide">
           <AriaButton
@@ -207,7 +219,6 @@ export function ComboChart({
               const negative = value < 0;
               const topPercent = negative ? axis.zeroRatio * 100 : yFraction(value) * 100;
               const heightPercent = (Math.abs(value) / span) * 100;
-              const useMuted = item.mark === "both" || !categoryHighlighted;
 
               return (
                 <span
@@ -224,7 +235,8 @@ export function ComboChart({
                       // position-exception: chart marks overlay the numeric plot
                       "pointer-events-none absolute inset-x-0",
                       negative ? "rounded-b-sm" : "rounded-t-sm",
-                      useMuted ? tone.muted : tone.solid,
+                      // Always the legend's fill: a paler bar reads as another series.
+                      tone.solid,
                     )}
                     style={{
                       top: `${topPercent}%`,
@@ -367,17 +379,24 @@ export function ComboChart({
                     "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40) w-full overflow-visible"
                   }
                 >
+                  {/* A page-coloured edge under every line keeps it readable where it crosses a bar. */}
+                  {lineSeries.map((item) => (
+                    <polyline
+                      key={item.id}
+                      data-slot="combo-chart-line-edge"
+                      fill="none"
+                      className="stroke-background"
+                      strokeWidth={5}
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                      points={pointsAttribute(linePoints(item))}
+                    />
+                  ))}
                   {lineSeries.map((item) => {
                     const toneIndex = seriesIndexById.get(item.id) ?? 0;
                     const tone = CHART_TONE_CLASS[chartToneFor(item.tone, toneIndex)];
-                    const points = data.map((category, index) => {
-                      const val = reportedValue(category.values[item.id]);
-                      return {
-                        x: (index + 0.5) * SVG_COL_WIDTH,
-                        y: yFraction(val) * SVG_HEIGHT,
-                      };
-                    });
-                    const pointsAttr = points.map((pt) => `${pt.x},${pt.y}`).join(" ");
+                    const points = linePoints(item);
 
                     return (
                       <g key={item.id} className={tone.text}>
@@ -391,7 +410,7 @@ export function ComboChart({
                           strokeLinecap="round"
                           strokeDasharray={item.dashed ? "5 3" : undefined}
                           vectorEffect="non-scaling-stroke"
-                          points={pointsAttr}
+                          points={pointsAttribute(points)}
                         />
                         {points.map((pt, pointIndex) => (
                           <circle

@@ -25,7 +25,7 @@ import {
   fieldStyles,
   type FieldSize,
 } from "../field/field";
-import { editCurrencyText, settleCurrencyText, textFromValue, type CurrencyFieldRefusal, type CurrencyText, type CurrencyTextOptions } from "./currency-text";
+import { editCurrencyText, groupCurrencyText, settleCurrencyText, textFromValue, type CurrencyFieldRefusal, type CurrencyText, type CurrencyTextOptions } from "./currency-text";
 
 /** What `onChange` reports next to the number. */
 export interface CurrencyFieldChangeDetails {
@@ -282,10 +282,10 @@ export function CurrencyField({
   const latest = useRef({ reset: () => {}, submit: () => {} });
   useEffect(() => {
     latest.current = {
-      // Enter submits without leaving the field: show the amount that is sent, as on blur.
+      // Enter submits without leaving the field: show the amount that is sent.
       submit: () => {
         setValidating(true);
-        setState(settleCurrencyText(state, options));
+        setState(groupCurrencyText(state, options));
       },
       reset: () => {
         setValidating(false);

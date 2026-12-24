@@ -128,6 +128,9 @@ describe("init", () => {
     ["a condition with a semicolon", '@import "x.css" supports(display: grid; color: red);\n', '@import "x.css" supports(display: grid; color: red);\n@import "@revido/kit/css";\n'],
     ["a last import without semicolon", '@import "tailwindcss"', '@import "tailwindcss";\n@import "@revido/kit/css";'],
     ["one with a line after it", '@import "tailwindcss"\n', '@import "tailwindcss";\n@import "@revido/kit/css";\n'],
+    ["three levels of brackets", '@import "tailwindcss" supports((display: grid) and (not (display: inline-grid)));\n', '@import "tailwindcss" supports((display: grid) and (not (display: inline-grid)));\n@import "@revido/kit/css";\n'],
+    ["a source with a bracket", '@import "tailwindcss" source("../a)b");\n', '@import "tailwindcss" source("../a)b");\n@import "@revido/kit/css";\n'],
+    ["the import, not the settings after it,", "@import 'tailwindcss';\n@plugin 'tailwindcss-animate';\n@config '../tw.ts';\n", "@import 'tailwindcss';\n@import \"@revido/kit/css\";\n@plugin 'tailwindcss-animate';\n@config '../tw.ts';\n"],
     ["Tailwind settings", '@config "./tw.js";\n@IMPORT "tailwindcss";\n', '@config "./tw.js";\n@IMPORT "tailwindcss";\n@import "@revido/kit/css";\n'],
     ["Windows line endings", '@import "tailwindcss";\r\nbody {}\r\n', '@import "tailwindcss";\r\n@import "@revido/kit/css";\r\nbody {}\r\n'],
   ])("adds the Kit after the imports below %s", (_name, before, after) => {

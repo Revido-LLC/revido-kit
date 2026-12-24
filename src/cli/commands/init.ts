@@ -16,7 +16,7 @@ export const KIT_CSS_IMPORT = '@import "@revido/kit/css";';
 
 export const TAILWIND_CSS_IMPORT = '@import "tailwindcss";';
 
-const KIT_CSS_IMPORT_REGEX = /@import\s+(["'])@revido\/kit\/css\1\s*;?/g;
+const KIT_CSS_IMPORT_REGEX = /@import\s+(["'])@revido\/kit\/css\1\s*;?/gi;
 
 export type Framework = "next" | "vite" | "unknown";
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
@@ -55,8 +55,12 @@ function withoutComments(css: string): string {
   return css.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, (comment) => comment.replace(/[^\r\n]/g, " "));
 }
 
-/** The imports at the top of a stylesheet, with the statements that may stand before or between them. */
-const LEADING_IMPORTS = /^(?:\s*(?:@(?:charset|config|plugin|source)\s[^;{}]*;|@layer\s[^;{}]*;|@import\s+(?:url\(\s*(?:"[^"]*"|'[^']*'|[^)"']*)\s*\)|"[^"]*"|'[^']*')(?:\((?:[^()]|\([^()]*\))*\)|[^;{}()])*(?:;|$)))+/i;
+const SETTING = /\s*@(?:config|plugin|source)\s[^;{}]*;/.source;
+const ADDRESS = /(?:url\((?:\s*"[^"]*"\s*|\s*'[^']*'\s*|[^)"']*)\)|"[^"]*"|'[^']*')/.source;
+/** Such as `layer(base)` or `supports(display: grid; color: red)`. */
+const CONDITION = /(?:\((?:"[^"]*"|'[^']*'|[^()"']|\((?:[^()]|\([^()]*\))*\))*\)|[^;{}()])*/.source;
+/** The imports at the top of a stylesheet, up to the last one, with the statements that may stand before or between them. */
+const LEADING_IMPORTS = new RegExp(`^(?:(?:${SETTING})*\\s*(?:@(?:charset|layer)\\s[^;{}]*;|@import\\s+${ADDRESS}${CONDITION}(?:;|$)))+`, "i");
 
 /** The line ending a stylesheet uses. */
 const newlineOf = (css: string) => css.includes("\r\n") ? "\r\n" : "\n";
@@ -103,7 +107,7 @@ const SKIPPED_FOLDERS = new Set(["node_modules", "dist", "build", "out", "covera
 const MAX_DEPTH = 6;
 
 /** Imports that make Tailwind write utilities; `reference` only borrows its theme. */
-const buildsTailwind = (css: string) => [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?["'\s);]([^;]*)/gi)].some(([, options]) => !/\breference\b/.test(options!.replace(/"[^"]*"|'[^']*'/g, "")));
+const buildsTailwind = (css: string) => [...withoutComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?["'\s);]([^;]*)/gi)].some(([, options]) => !/\breference\b/i.test(options!.replace(/"[^"]*"|'[^']*'/g, "")));
 
 /** The app's stylesheets that build Tailwind themselves. */
 function findTailwindStylesheets(cwd: string, folder = "", depth = 0): string[] {

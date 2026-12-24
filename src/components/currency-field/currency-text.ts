@@ -183,6 +183,17 @@ function caretAfterDigits(text: string, digits: number): number {
   return index;
 }
 
+/** A text that waits as typed, written the field's way with the decimals it has: someone may go on typing. */
+export function groupCurrencyText(current: CurrencyText, options: CurrencyTextOptions): CurrencyText {
+  const { separators, decimals } = options;
+  if (current.refusal || current.value === null || current.pending === "") return current;
+  const at = decimalIndex(current.text, separators, current.pending);
+  const digits = at === -1 ? 0 : Math.min(decimals, countDigits(current.text.slice(at)));
+  const next = textFromValue(current.value, { ...options, decimals: digits });
+  // "5." keeps its point: the next digit is a decimal.
+  return at !== -1 && digits === 0 && decimals > 0 ? { ...next, text: next.text + separators.decimal } : next;
+}
+
 /** The text when the field is left: settled and with all its decimals, or untouched when it was refused. */
 export function settleCurrencyText(current: CurrencyText, options: CurrencyTextOptions): CurrencyText {
   return current.refusal ? current : textFromValue(current.value, options);

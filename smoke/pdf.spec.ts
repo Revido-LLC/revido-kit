@@ -32,7 +32,8 @@ test("an app with pdf.js and the loader previews a PDF in the full viewer", asyn
   const width = (await first.boundingBox())!.width;
   await dialog.getByRole("button", { name: "Zoom in" }).click();
   await expect(dialog.getByText("125%")).toBeVisible();
-  await expect.poll(async () => (await first.boundingBox())!.width / width).toBeCloseTo(1.25, 1);
+  // Zooming draws the pages again: while they are swapped there is no box to measure.
+  await expect.poll(async () => ((await first.boundingBox())?.width ?? 0) / width).toBeCloseTo(1.25, 1);
   await expect(dialog.locator("iframe")).toHaveCount(0);
 });
 

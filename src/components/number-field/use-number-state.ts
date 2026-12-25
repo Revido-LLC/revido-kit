@@ -11,9 +11,14 @@ function tidy(value: number): number {
 export interface KitNumberState extends NumberFieldState {
   /** Tells the state which browser event the next `setInputValue` comes from. */
   noteEdit: (event: Event) => void;
+  /** Tells the state what an edit is about to replace, so that replacing a number is not taken for adding to it. */
+  noteReplacement: (replacement: Replacement) => void;
   /** Where the decimals start in the shown text, or -1. */
   decimalAt: number;
 }
+
+/** An edit announced by the browser: `data` goes where `start` to `end` of `text` was selected. */
+interface Replacement { text: string; start: number; end: number; data: string | null }
 
 /**
  * React Aria's number field state with the Kit's own reading of numbers. React Aria drops the separators a locale does
@@ -50,6 +55,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
   }
 
   const edit = useRef<Event | null>(null);
+  const replacement = useRef<Replacement | null>(null);
 
   // React Aria's state keeps doing the validation, on our number.
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
@@ -84,10 +90,12 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     ...base,
     inputValue: shown.text,
     noteEdit: (event) => { edit.current = event; },
+    noteReplacement: (next) => { replacement.current = next; },
     decimalAt: text.decimalAt(shown.text, shown.inserted),
     setInputValue: (nextText) => {
       const event = edit.current;
       edit.current = null;
+      replacement.current = null;
       setShown((current) => {
         const inserted = Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join("");
         // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
@@ -100,7 +108,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
     // Autofill and dictation replace the whole text; every other edit adds to what is there.
-    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted)) && text.isPartial(candidate, minValue, maxValue),
+    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue),
     canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
     canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
     // From empty the first step lands on the range's own edge, or on 0.
@@ -199,11 +207,23 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
       return range && at !== -1 ? range.start + at : -1;
     },
     /** True when an edit puts a second number into one that keeps its decimals. */
-    joins: (previous: string, next: string, inserted: string) => {
+    joins: (previous: string, next: string, inserted: string, replacement: Replacement | null = null) => {
       const range = find(previous);
       const at = range ? decimalIndex(previous.slice(range.start, range.end), separators, inserted) : -1;
-      const pasted = insertedText(previous, next);
-      return range !== null && at !== -1 && joinsNumbers(next.replace(pasted, ""), previous[range.start + at], pasted, separators);
+      if (range === null || at === -1) return false;
+      let pasted = insertedText(previous, next);
+      let kept = next.replace(pasted, "");
+      // 250.5 replaced by 1,250.5 looks like "1," put before it: only the selection tells. It counts for the edit it
+      // was noted for and no other, because some edits come without an announcement (`execCommand`).
+      if (replacement?.text === previous && replacement.data !== null) {
+        const before = previous.slice(0, replacement.start);
+        const after = previous.slice(replacement.end);
+        if (before + replacement.data + after === next) {
+          pasted = replacement.data;
+          kept = before + after;
+        }
+      }
+      return joinsNumbers(kept, previous[range.start + at], pasted, separators);
     },
     isPercent: style === "percent",
     isDecimal: (char: string) => char === separators.decimal || char === "٫",

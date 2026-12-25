@@ -418,3 +418,46 @@ describe("Tabs without panels", () => {
     await waitFor(() => expect(screen.getByRole("tab", { name: "A" })).toHaveAttribute("aria-controls", screen.getByRole("tabpanel").id));
   });
 });
+
+describe("TabList tabs that fold", () => {
+  for (const explicit of [false, true]) {
+    it(`moves the focus of a tab that folds on a resize, ${explicit ? "with" : "without"} items of its own`, async () => {
+      // A strip the test resizes by hand, with 80px tabs.
+      const observers: Array<{ callback: ResizeObserverCallback; targets: Set<Element> }> = [];
+      vi.stubGlobal("ResizeObserver", class {
+        targets = new Set<Element>();
+        constructor(callback: ResizeObserverCallback) { observers.push({ callback, targets: this.targets }); }
+        observe(target: Element) { this.targets.add(target); }
+        unobserve(target: Element) { this.targets.delete(target); }
+        disconnect() { this.targets.clear(); }
+      });
+      const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+        return this.dataset.slot === "tab" || this.dataset.slot === "tab-overflow-measure" ? 80 : 0;
+      });
+      const resize = (available: number) => act(() => {
+        const list = document.querySelector('[data-slot="tab-list"]')!;
+        for (const observer of observers) if (observer.targets.has(list)) observer.callback([{ target: list, contentRect: { width: available } } as unknown as ResizeObserverEntry], {} as ResizeObserver);
+      });
+      try {
+        render(
+          <Tabs defaultSelectedKey="overview">
+            <TabList aria-label="Sections" overflow={explicit ? { items: [{ id: "updates", label: "Updates" }] } : undefined}>
+              <Tab id="overview">Overview</Tab>
+              <Tab id="issues">Issues</Tab>
+              <Tab id="team">Team</Tab>
+            </TabList>
+          </Tabs>,
+        );
+        resize(1000);
+        const team = screen.getByRole("tab", { name: "Team" });
+        act(() => team.focus());
+        resize(200);
+        await waitFor(() => expect(screen.queryByRole("tab", { name: "Team" })).toBeNull());
+        // React Aria's own reset: the next tab there was, or with none after, the nearest one left before.
+        const next = screen.getByRole("tab", { name: explicit ? "More sections" : "Overview" });
+        await waitFor(() => expect(document.activeElement).toBe(next));
+        expect(next).toHaveAttribute("tabindex", "0");
+      } finally { width.mockRestore(); vi.unstubAllGlobals(); }
+    });
+  }
+});

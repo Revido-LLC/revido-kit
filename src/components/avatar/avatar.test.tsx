@@ -42,7 +42,7 @@ describe("getInitials", () => {
     expect(getInitials("Ada Lovelace", 1)).toBe("A");
     expect(getInitials("")).toBe("?");
     // Whole characters: half an emoji shows as a broken glyph.
-    expect(getInitials("👩‍👩‍👧‍👦 🇳🇱")).toBe("👩‍👩‍👧‍👦🇳🇱");
+    expect(getInitials("👩‍👩‍👧‍👦 🇳🇱")).toBe("👩‍👩‍👧‍👦");
     expect(getInitials("👍🏽", 1)).toBe("👍🏽");
   });
 });

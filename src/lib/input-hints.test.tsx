@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import { Input } from "../components/input/input";
 import { TextField } from "../components/input/text-field";
 import { SearchField } from "../components/search-field/search-field";
+
+afterEach(cleanup);
 
 describe("keyboard hints for phones", () => {
   it("fit the input type", () => {

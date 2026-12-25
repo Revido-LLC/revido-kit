@@ -54,6 +54,8 @@ const faults = (page: Page) => page.evaluate(() => {
   });
   for (const control of document.querySelectorAll("#root button, #root a[href]")) {
     const { left, right, width } = control.getBoundingClientRect();
+    // What stands in a part that scrolls is one swipe away.
+    if (["auto", "scroll"].includes(getComputedStyle(clipper(control) ?? document.body).overflowX)) continue;
     if (width && !hidden(control) && (right > innerWidth + 1 || left < -1)) found.add(`control off the screen: ${name(control)} ${control.getAttribute("aria-label") ?? ""}`);
   }
   for (const picture of document.querySelectorAll("#root [data-slot=avatar], #root svg.lucide")) {
@@ -65,7 +67,7 @@ const faults = (page: Page) => page.evaluate(() => {
 
 const widths = (page: Page, selector: string) => page.locator(selector).evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().width)));
 
-for (const part of ["rows", "header", "email", "chat", "composer", "chips", "frame"]) {
+for (const part of ["rows", "header", "email", "chat", "composer", "chips", "text", "table", "frame"]) {
   for (const { width, query } of SCREENS) {
     test(`${part} holds worst-case content at ${width}px${query}`, async ({ page }) => {
       const errors: string[] = [];

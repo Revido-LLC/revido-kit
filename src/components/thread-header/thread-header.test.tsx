@@ -28,13 +28,15 @@ describe("ThreadHeader", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
-  it("truncates long names, keeps the full text and never wraps its actions", () => {
+  it("truncates long names, keeps the full text and gives its actions a second row before the name disappears", () => {
     const long = "Rijwielhersteldersvereniging Kleine Kattenburgerstraat en omstreken";
     const { container } = render(<ThreadHeader title={long} description={long} actions={<Button>Assign</Button>} />);
     expect(screen.getByRole("heading")).toHaveClass("min-w-0", "truncate");
     expect(screen.getByRole("heading")).toHaveAttribute("title", long);
     expect(container.querySelector("p")).toHaveClass("truncate");
-    expect(container.querySelector('[data-slot="thread-header-actions"]')).toHaveClass("shrink-0", "whitespace-nowrap");
+    expect(container.querySelector('[data-slot="thread-header-actions"]')).toHaveClass("ms-auto", "whitespace-nowrap");
+    expect(container.querySelector('[data-slot="thread-header-name"]')!.parentElement).toHaveClass("basis-(--size-step-24)");
+    expect(container.querySelector('[data-slot="thread-header"]')!.firstElementChild).toHaveClass("flex-wrap");
   });
 
   it("lets labels give way to the name, one at a time", () => {

@@ -431,7 +431,8 @@ export function DataTable<TData extends { id: string }>({
         data-slot="data-table-scroll"
         style={maxHeight ? { maxHeight } : undefined}
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft !== 0)}
-        className={cn("isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
+        // `relative` keeps hidden text for screen readers inside: in a wide table it would make the page itself scroll.
+        className={cn("relative isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
       >
         <Table
           aria-label={ariaLabel}
@@ -487,6 +488,7 @@ export function DataTable<TData extends { id: string }>({
               const canSort = !loading && header.column.getCanSort();
               const sorted = header.column.getIsSorted();
               const end = columnAlign?.[header.column.id] === "end";
+              const headerText = typeof header.column.columnDef.header === "string" ? header.column.columnDef.header : undefined;
               return (
                 <Column
                   key={header.id}
@@ -508,19 +510,19 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className={cn(touchTarget, "group/sort relative inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
+                      className={cn(touchTarget, "group/sort relative inline-flex max-w-full cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
-                      <table.FlexRender header={header} />
+                      <span className="min-w-0 truncate" title={headerText}><table.FlexRender header={header} /></span>
                       {sorted === "asc" ? (
-                        <ChevronUp className="size-(--size-step-3-5)" aria-hidden />
+                        <ChevronUp className="size-(--size-step-3-5) shrink-0" aria-hidden />
                       ) : sorted === "desc" ? (
-                        <ChevronDown className="size-(--size-step-3-5)" aria-hidden />
+                        <ChevronDown className="size-(--size-step-3-5) shrink-0" aria-hidden />
                       ) : (
-                        <ChevronsUpDown className="size-(--size-step-3-5) text-foreground-quaternary transition-colors group-hover/sort:text-foreground" aria-hidden />
+                        <ChevronsUpDown className="size-(--size-step-3-5) shrink-0 text-foreground-quaternary transition-colors group-hover/sort:text-foreground" aria-hidden />
                       )}
                     </AriaButton>
-                  ) : (
+                  ) : headerText ? <div className="truncate" title={headerText}>{headerText}</div> : (
                     <table.FlexRender header={header} />
                   )}
                 </Column>

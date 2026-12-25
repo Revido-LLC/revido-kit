@@ -72,12 +72,13 @@ describe("ConversationRow", () => {
     expect(slot(row(), "reply")).toBeNull();
   });
 
-  it("truncates long text and never the amount or the time", () => {
+  it("truncates long text and never the amount, and keeps 40% of the row for the title", () => {
     const long = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft";
     const row = one({ title: long, preview: `${long} ${long}`, time: "Yesterday", reply: { text: long, value: "€ 1,284.50" } });
     for (const element of within(row).getAllByText(new RegExp(long))) expect(element).toHaveClass("min-w-0", "truncate");
     expect(slot(row, "value")).toHaveClass("shrink-0", "whitespace-nowrap", "tabular-nums");
-    expect(slot(row, "time")).toHaveClass("whitespace-nowrap", "tabular-nums");
+    expect(slot(row, "time")).toHaveClass("min-w-0", "tabular-nums");
+    expect(slot(row, "title")!.parentElement).toHaveClass("grid-cols-[minmax(40%,1fr)_auto_auto]");
   });
 
   it("shows two preview lines when comfortable", () => {

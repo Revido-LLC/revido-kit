@@ -102,7 +102,8 @@
 .full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}
 .doc-preview{border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
 .preview-label{padding:13px 18px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper);font-size:11px;letter-spacing:.08em;color:var(--site-muted);font-weight:650}
-.preview-content{min-block-size:160px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:clamp(16px,2vw,32px)}
+/* --preview-height: the known height of a tall preview (preview-heights.ts), kept free while it loads. */
+.preview-content{--preview-pad:clamp(16px,2vw,32px);min-block-size:max(160px,calc(var(--preview-height,0px) + 2*var(--preview-pad)));display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:var(--preview-pad)}
 /* Every live preview sits in this box (see preview-stage.tsx). Inline components are centred on the line and blocks keep
    their natural width, never less than the floor. Two kinds of part have no natural width: one that measures its container
    (Tailwind's @container) and one drawn along a track (a slider, meter, progress bar or resize handle). A preview holding

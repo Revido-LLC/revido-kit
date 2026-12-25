@@ -16,6 +16,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* An address, a link or a compound longer than its line breaks instead of leaving its box. */
+  body {
+    overflow-wrap: break-word;
+  }
+
   code,
   kbd,
   pre,

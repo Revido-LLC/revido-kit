@@ -1,10 +1,10 @@
 import { Archive, Clock, FileText, Home, MoreHorizontal, PencilLine, Settings } from "lucide-react";
 import { Component, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { AppFrame, AttachmentCard, AttachmentChip, AttachmentList, Avatar, AvatarGroup, Badge, Button, ChatBubble, ChatMessageGroup, ChatReplyPreview, Chip, ComposerSurface, Conversation, ConversationRow, CountChip, DraftStatus, EmailMessage, EmailThread, FilterBar, KitProvider, ListView, Menu, MenuItem, RecipientFields, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, ThreadHeader, type FilterValue, type RecipientFieldsValue } from "../../src";
+import { AppFrame, AuthLayout, Callout, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, EmptyState, ListRowGroup, StatCard, StatCardAction, TextField, AttachmentCard, AttachmentChip, AttachmentList, Avatar, AvatarGroup, Badge, Button, ChatBubble, ChatMessageGroup, ChatReplyPreview, Chip, ComposerSurface, Conversation, ConversationRow, CountChip, DraftStatus, EmailMessage, EmailThread, FilterBar, KitProvider, ListView, Menu, MenuItem, RecipientFields, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, ThreadHeader, type FilterValue, type RecipientFieldsValue } from "../../src";
 import "./style.css";
 
-/** The parts of an inbox with the longest, shortest, strangest and emptiest content. `?part=rows|header|email|chat|composer|chips|frame`, `&dark`, `&dir=rtl`. */
+/** The parts of an inbox with the longest, shortest, strangest and emptiest content. `?part=rows|header|email|chat|composer|chips|text|table|frame`, `&dark`, `&dir=rtl`. */
 const params = new URLSearchParams(location.search);
 const rtl = params.get("dir") === "rtl";
 document.documentElement.classList.toggle("dark", params.has("dark"));
@@ -92,6 +92,21 @@ const PARTS: Record<string, () => ReactNode> = {
     </div>
   ),
 };
+
+PARTS.text = () => (
+  <div className="flex flex-col gap-4">
+    {[EMAIL, URL_TEXT, GERMAN, "J"].map((text) => <Card key={text}><CardHeader><CardTitle>{text}</CardTitle><CardDescription>{text}</CardDescription></CardHeader><CardContent><TextField label={text} description={text} errorMessage={text} isInvalid defaultValue={text} /><p>{text}</p></CardContent></Card>)}
+    <div className="grid grid-cols-2 gap-3"><StatCard label={GERMAN} value={HUGE} action={<StatCardAction>{FRENCH}</StatCardAction>} /><StatCard label={EMAIL} value={0} detail={EMAIL} /></div>
+    <ListRowGroup label={EMAIL} count={HUGE} />
+    <Callout title={URL_TEXT}>{EMAIL}</Callout>
+    <EmptyState icon={Archive} title={EMAIL} description={URL_TEXT} />
+    <AuthLayout title={EMAIL} description={URL_TEXT}>{GERMAN}</AuthLayout>
+  </div>
+);
+PARTS.table = () => (
+  <DataTable aria-label="People" selectable data={NAMES.filter(Boolean).map((name, index) => ({ id: String(index), name, email: EMAIL, amount: HUGE }))} columnWidths={{ name: "9rem", email: "10rem", amount: "40rem" }}
+    columns={[{ accessorKey: "name", header: GERMAN, enableSorting: true }, { accessorKey: "email", header: FRENCH, enableSorting: false }, { accessorKey: "amount", header: "Amount", cell: () => <span className="flex justify-end">0<span className="sr-only">Paid</span></span> }]} />
+);
 
 const root = createRoot(document.getElementById("root")!);
 const part = params.get("part") ?? "rows";

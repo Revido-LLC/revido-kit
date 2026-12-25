@@ -247,3 +247,12 @@
   .gallery { grid-template-columns: minmax(0, 1fr); }
   .exampleInfo button { min-block-size: 44px; min-inline-size: 44px; }
 }
+/* The page must not move when the font arrives: the links stand below each other on every phone, because side by side they
+   fit in one font and not in the other, and the prompt keeps room for its longest wrapping. */
+@media (max-width: 480px) {
+  .showcaseLinks { flex-direction: column; align-items: flex-start; }
+  .agentPrompt p { min-block-size: calc(6 * 1.55em); }
+}
+@media (max-width: 379px) {
+  .agentPrompt p { min-block-size: calc(7 * 1.55em); }
+}

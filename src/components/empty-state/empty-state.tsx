@@ -82,7 +82,7 @@ export function EmptyState({
           strokeWidth={1.5}
         /> : null}
       </div> : null}
-      <div className={cn("flex min-w-0 flex-col gap-1", !inline && "items-center")}>
+      <div className={cn("flex min-w-0 flex-col gap-1 wrap-anywhere", !inline && "items-center")}>
         {inline ? <span className="text-xs text-foreground-tertiary">{title}</span> : <h3 className={compact ? "text-body font-medium text-foreground-secondary" : "text-sm font-medium text-foreground"}>{title}</h3>}
         {description != null ? <p className="max-w-sm text-body text-foreground-tertiary">{description}</p> : null}
       </div>

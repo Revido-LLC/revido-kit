@@ -362,8 +362,8 @@ export function ListRowGroup({ label, count, divided = false, className, ref, ..
       )}
       {...props}
     >
-      <span>{label}</span>
-      {count != null ? <span className="tabular-nums text-foreground-tertiary">{count}</span> : null}
+      <span className="min-w-0 truncate">{label}</span>
+      {count != null ? <span className="shrink-0 tabular-nums text-foreground-tertiary">{count}</span> : null}
     </div>
   );
 }

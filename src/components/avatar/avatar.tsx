@@ -59,7 +59,9 @@ const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
 /** What a reader sees as one character: an emoji or an accented letter can be several code units. */
 const characters = (text: string) => typeof Intl.Segmenter === "function" ? Array.from(new Intl.Segmenter().segment(text), ({ segment }) => segment) : Array.from(text);
 
-/** Up to two initials from a name or email: "Ada Lovelace" → "AL", "ada@x.io" → "AD". */
+const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
+
+/** Up to two initials from a name or email: "Ada Lovelace" → "AL", "ada@x.io" → "AD". An emoji fills the avatar by itself. */
 export function getInitials(name?: string | null, max = 2): string {
   const source = (name ?? "").trim();
   if (!source) return "?";
@@ -67,7 +69,7 @@ export function getInitials(name?: string | null, max = 2): string {
   const words = base.split(/[\s._-]+/).filter(Boolean);
   const first = characters(words[0] ?? base);
   const letters = words.length >= 2 ? [first[0]!, characters(words[words.length - 1]!)[0]!] : first.slice(0, 2);
-  return letters.slice(0, max).join("").toUpperCase();
+  return letters.slice(0, EMOJI.test(letters.join("")) ? 1 : max).join("").toUpperCase();
 }
 
 interface AvatarContextValue {
@@ -322,6 +324,8 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
             className={cn(
               "relative inline-flex shrink-0 items-center justify-center bg-secondary font-medium tabular-nums text-foreground-secondary",
               SIZE[size],
+              // A long count makes the chip wider; the text would cover its neighbours.
+              overflow > 99 && "w-auto px-1",
               SHAPE[shape ?? "person"][size],
             )}
           >

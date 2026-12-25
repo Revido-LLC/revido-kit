@@ -100,12 +100,12 @@ export interface CardTitleProps extends ComponentProps<"div"> {
 
 /** Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page outline needs one. */
 export function CardTitle({ className, size = "default", ...props }: CardTitleProps) {
-  return <div data-slot="card-title" data-size={size} className={cn("leading-none font-semibold text-foreground", size === "large" && "text-base", className)} {...props} />;
+  return <div data-slot="card-title" data-size={size} className={cn("leading-none font-semibold wrap-anywhere text-foreground", size === "large" && "text-base", className)} {...props} />;
 }
 
 /** Secondary line under the CardTitle. */
 export function CardDescription({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-description" className={cn("text-body text-foreground-tertiary", className)} {...props} />;
+  return <div data-slot="card-description" className={cn("text-body wrap-anywhere text-foreground-tertiary", className)} {...props} />;
 }
 
 /** Top-right slot in a CardHeader for a button or menu. */

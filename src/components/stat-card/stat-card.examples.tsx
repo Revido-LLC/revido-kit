@@ -50,7 +50,7 @@ export const { meta, examples } = defineExamples(
       name: "Pressable cards",
       description: "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
       render: () => (
-        <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
+        <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard pressable label="Orders to process" value="13" detail="6 need attention" action={<StatCardAction href="#orders">Process orders</StatCardAction>} />
           <StatCard pressable label="Open quotes" value="3" detail="1 waits for your decision" action={<StatCardAction href="#quotes">View open quotes</StatCardAction>} />
           <StatCard pressable label="Planned pickups" value="2" action={<StatCardAction href="#pickups">View pickups</StatCardAction>} />
@@ -67,7 +67,7 @@ export const { meta, examples } = defineExamples(
       name: "Metrics row",
       description: "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       render: () => (
-        <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
+        <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard label="Pipeline" value="$128k" detail="12 open" />
           <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
           <StatCard label="Overdue" value="3" detail="Need follow-up" valueClassName="text-destructive" />
@@ -80,7 +80,7 @@ export const { meta, examples } = defineExamples(
       name: "Aligned footer actions",
       description: "Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       render: () => (
-        <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
+        <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard
             label="Receivables"
             value="$73.5k"

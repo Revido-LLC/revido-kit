@@ -386,13 +386,13 @@ export const { meta, examples } = defineExamples(
 </SidebarFooter>`,
     },
 
-    { name: "Row states", description: "Pinned and disabled rows, and more on request.", render: () => (
+    { name: "Row states", description: "Pinned and disabled rows.", render: () => (
       <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row">
         <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
         <SidebarColumn><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>
       </div></SidebarProvider>
     ), code: `// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
     { name: "Rev empty recents", description: "The empty state appears only when there are no saved chats.", render: () => <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row"><div className="flex h-(--size-step-12) items-center border-b border-border px-2 md:hidden"><SidebarTrigger /></div><SidebarColumn><Sidebar aria-label="Rev empty"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Recents"><p className="px-2 text-xs text-foreground-tertiary">Saved chats appear here.</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarColumn></div></SidebarProvider>, code: `<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>` },
   ],
 );

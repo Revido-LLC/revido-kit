@@ -177,11 +177,11 @@ test.describe("link tabs on a server-rendered page", () => {
       await expect(exact(page, name)).toHaveCount(0);
     };
     /** Holds the mouse on a tab of the server-rendered strip while the page hydrates and the tab folds into More. */
-    const pressThroughFolding = async (page: Page, name: string, button: "left" | "middle" = "left") => {
+    const pressThroughFolding = async (page: Page, name: string) => {
       await exact(page, name).hover();
-      await page.mouse.down({ button });
+      await page.mouse.down();
       await fold(page, name);
-      await page.mouse.up({ button });
+      await page.mouse.up();
     };
 
     // `s8` is still on screen before hydration; `s16` has to be scrolled to.
@@ -264,6 +264,31 @@ test.describe("link tabs on a server-rendered page", () => {
       await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
       await atRest(page);
     });
+
+    // Nothing marks a tab under a finger as `:active`, so only what the browser does with the finger can tell.
+    for (const [name, end] of [["slid onto another folded tab", "s7"], ["lifted from a layer that came to cover the strip", undefined]] as const) {
+      test(`a touch on a folding tab ${name} does not count`, async ({ page, context, browserName }) => {
+        test.skip(browserName !== "chromium", "Only Chromium can hold a finger down.");
+        await page.goto("/tabs-hydration.html?many");
+        const middle = async (tabName: string) => {
+          const { x, y, width, height } = (await exact(page, tabName).boundingBox())!;
+          return { x: x + width / 2, y: y + height / 2 };
+        };
+        const from = await middle("s8");
+        const to = end ? await middle(end) : from;
+        const cdp = await context.newCDPSession(page);
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [from] });
+        await fold(page, "s8");
+        if (end) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [to] });
+        else await page.evaluate(() => {
+          const layer = document.body.appendChild(document.createElement("div"));
+          layer.style.cssText = "position: fixed; inset: 0";
+        });
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        await page.waitForTimeout(200);
+        await atRest(page);
+      });
+    }
 
     test("a press where a folded tab was, begun after hydration, is not that tab's", async ({ page }) => {
       await page.goto("/tabs-hydration.html?many");

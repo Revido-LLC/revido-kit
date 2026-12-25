@@ -198,7 +198,8 @@ function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
 /**
  * A tab can fold into More while a press begun before hydration is still on it. The release then lands on whatever
  * took its place, with a click or without one. `onFolded` gets the tab that was under such a release. Any press the
- * page sees begin, a wheel turn, or a touch that turns into a scroll, ends the watch.
+ * page sees begin, a wheel turn, or a touch that turns into a scroll, ends the watch. A middle press is not passed
+ * on: a folding link tab opens nothing then.
  */
 function watchFoldedPress(foldedTabAt: (x: number, y: number) => string | undefined, onFolded: (key: string, event: MouseEvent) => void) {
   const types = ["pointerdown", "pointercancel", "wheel", "pointerup", "click"];
@@ -240,6 +241,9 @@ export function TabList<T extends object>({ className, children, items, overflow
   const availableWidth = useRef(0);
   // Never reset: only a press begun before hydration goes unseen, and any later press proves that one is over.
   const sawPressBegin = useRef(false);
+  // The tab that had focus from before mount, until it is known whether it folds as the strip is first measured.
+  const earlyFocus = useRef<Key>(undefined);
+  const foldedKeys = useRef<string[]>([]);
   // Where the server-rendered tabs were, in viewport coordinates, and the release that ended on a folded one.
   const serverBoxes = useRef<Map<string, DOMRect>>(undefined);
   const foldedRelease = useRef<MouseEvent>(undefined);
@@ -277,19 +281,26 @@ export function TabList<T extends object>({ className, children, items, overflow
     if (!state || !trackRef.current?.contains(focused)) return;
     const key = [...state.collection.getKeys()].find((item) => String(item) === (focused as HTMLElement).dataset.key);
     if (key === undefined) return;
+    earlyFocus.current = key;
     state.selectionManager.setFocused(true);
     state.selectionManager.setFocusedKey(key);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
   }, []);
 
   useEffect(() => {
+    // React Aria's hidden copy of the strip has no track, and nothing to press.
+    if (!trackRef.current) return;
     // What a press from before mount is still on. An engine may not tell, as for a finger just put down.
     const active = Array.from(document.querySelectorAll(":active")).pop();
     const held = active && (active.closest<HTMLElement>(`a, button, [role="button"], ${SEGMENT_SELECTOR}`)?.dataset.key ?? null);
     return watchFoldedPress(
-      (x, y) => [...serverBoxes.current ?? []].find(([key, box]) => (held === undefined || held === key)
-        && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
-        && ![...trackRef.current!.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].some((tab) => tab.dataset.key === key))?.[0],
+      (x, y) => {
+        // Something else covering the strip was not the tab: only the strip, or bare page around it, may be there.
+        const frame = trackRef.current!.parentElement!, under = document.elementFromPoint(x, y);
+        if (!under || !(frame.contains(under) || under.contains(frame))) return undefined;
+        return [...serverBoxes.current ?? []].find(([key, box]) => (held === undefined || held === key)
+          && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom && foldedKeys.current.includes(key))?.[0];
+      },
       (key, event) => { foldedRelease.current = event; setPressedKey(key); },
     );
   }, [setPressedKey]);
@@ -303,9 +314,12 @@ export function TabList<T extends object>({ className, children, items, overflow
     setPressedKey(null);
   });
 
-  // A tab that folds while focused takes the focus with it, and React Aria would leave the strip without a tab stop.
   useEffect(() => {
-    if (!state || !collapsed.some((tab) => tab.props.id === state.selectionManager.focusedKey)) return;
+    // Only a folded tab can take a release: not one still in the strip, or removed since.
+    foldedKeys.current = collapsed.map((tab) => String(tab.props.id));
+    // A tab focused from before mount that folds at once leaves React Aria without a tab stop. Later folds do not.
+    if (!state || !collapsed.some((tab) => tab.props.id === earlyFocus.current)) return;
+    earlyFocus.current = undefined;
     state.selectionManager.setFocused(false);
     state.selectionManager.setFocusedKey(selectedKey ?? null);
   });
@@ -339,6 +353,7 @@ export function TabList<T extends object>({ className, children, items, overflow
           total -= widths.current.get(tab.props.id!)! + gap;
         }
       }
+      if (!next.includes(earlyFocus.current!)) earlyFocus.current = undefined;
       // The first time, these are still the server's tabs.
       serverBoxes.current ??= new Map(Array.from(segments, (segment) => [segment.dataset.key!, segment.getBoundingClientRect()]));
       setCollapsed(next);

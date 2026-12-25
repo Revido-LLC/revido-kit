@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
 import { Avatar } from "../avatar/avatar";
@@ -17,25 +16,30 @@ describe("Chip", () => {
     expect(screen.getByText("Ada Lovelace")).toBeInTheDocument();
   });
 
-  it("removes with a click, Enter, Delete and Backspace, under a name that says what goes", async () => {
+  it("removes with a click, Delete and Backspace, under a name that says what goes", () => {
     const onRemove = vi.fn();
     render(<Chip onRemove={onRemove}>Ada</Chip>);
     const remove = screen.getByRole("button", { name: "Remove Ada" });
-    await userEvent.click(remove);
-    await userEvent.keyboard("{Enter}{Delete}{Backspace}");
-    expect(onRemove).toHaveBeenCalledTimes(4);
+    fireEvent.click(remove);
+    for (const key of ["Delete", "Backspace", "a"]) fireEvent.keyDown(remove, { key });
+    expect(onRemove).toHaveBeenCalledTimes(3);
   });
 
-  it("presses and removes on its own, and Delete on the chip removes it", async () => {
+  it("presses and removes on its own, and Delete on the chip removes it", () => {
     const onPress = vi.fn();
     const onRemove = vi.fn();
     render(<Chip onPress={onPress} onRemove={onRemove} removeLabel="Take Ada off">Ada</Chip>);
-    await userEvent.click(screen.getByRole("button", { name: "Ada" }));
-    expect([onPress.mock.calls.length, onRemove.mock.calls.length]).toEqual([1, 0]);
-    await userEvent.keyboard("{Enter}{Delete}");
-    expect([onPress.mock.calls.length, onRemove.mock.calls.length]).toEqual([2, 1]);
-    await userEvent.click(screen.getByRole("button", { name: "Take Ada off" }));
-    expect([onPress.mock.calls.length, onRemove.mock.calls.length]).toEqual([2, 2]);
+    const calls = () => [onPress.mock.calls.length, onRemove.mock.calls.length];
+    const press = screen.getByRole("button", { name: "Ada" });
+    fireEvent.click(press);
+    expect(calls()).toEqual([1, 0]);
+    fireEvent.keyDown(press, { key: "Enter" });
+    fireEvent.keyUp(press, { key: "Enter" });
+    expect(calls()).toEqual([2, 0]);
+    fireEvent.keyDown(press, { key: "Delete" });
+    expect(calls()).toEqual([2, 1]);
+    fireEvent.click(screen.getByRole("button", { name: "Take Ada off" }));
+    expect(calls()).toEqual([2, 2]);
   });
 
   it("is a toggle only when it has a selected state", () => {

@@ -46,7 +46,7 @@ export function categoryColors(index: number, mode: Mode, color?: MainColor): Ca
   const within = (l: number, edge: number) => (mode === "light" ? Math.min(l, edge) : Math.max(l, edge));
   return {
     text: hued(own ? within(own.l, limit.text) : limit.text, c, h),
-    dot: own ? hued(within(own.l, limit.dot), own.c, h) : hued(...dot, h),
+    dot: own ? hued(within(own.l, limit.dot), own.c, h) : hued(dot[0], dot[1], h),
     tint: mode === "light" ? [hued(0.6, own ? c : 0.15, h), 10] : [hued(0.65, own ? c : 0.15, h), 18],
   };
 }

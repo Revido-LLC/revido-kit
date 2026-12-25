@@ -7,7 +7,6 @@ import {
   useState,
   type CSSProperties,
   type HTMLAttributes,
-  type PointerEvent as ReactPointerEvent,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -26,6 +25,7 @@ import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../li
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
+import { useSheetDrag } from "./use-sheet-drag";
 import {
   DialogBody,
   DialogClose,
@@ -50,7 +50,9 @@ const SIDES = {
   left:
   // direction-exception: sheet side names describe physical screen edges
   "inset-y-(--drawer-inset) left-(--drawer-inset) overflow-clip rounded-dialog border",
-  bottom: "inset-x-0 bottom-0 w-full rounded-t-dialog border-t",
+  bottom:
+  // position-exception: the fill below the edge shows when the sheet is pulled up past its place
+  "inset-x-0 bottom-0 w-full rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
 } as const;
 
 const WIDTHS = {
@@ -101,7 +103,7 @@ export interface SheetProps {
   finalFocusRef?: RefObject<HTMLElement | null>;
   /** Maximum height of a bottom sheet. Defaults to `95vh`. */
   maxHeight?: CSSProperties["maxHeight"];
-  /** Called after a downward grabber swipe. Return `false` to keep the sheet open. */
+  /** Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. */
   onRequestClose?: () => boolean | void;
   /** Accessible name when the sheet has no `SheetTitle`. */
   "aria-label"?: string;
@@ -141,8 +143,10 @@ export function Sheet({
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
   const [portalHost, setPortalHost] = useState<Element | null>(null);
-  const transition = reduceMotion ? { duration: 0 } : springs.panel;
-  const fade = reduceMotion ? { duration: 0 } : { duration: 0.18 };
+  const { draggedOut, grabberProps } = useSheetDrag({ isOpen: state.isOpen, reduceMotion: Boolean(reduceMotion), onRequestClose, close: state.close });
+  const instant = reduceMotion || draggedOut;
+  const transition = instant ? { duration: 0 } : springs.panel;
+  const fade = instant ? { duration: 0 } : { duration: 0.18 };
   // `pointer-events-auto` keeps the panel hittable when a nested Radix modal
   // popover sets `body { pointer-events: none }` — otherwise chrome clicks fall
   // through and React Aria dismisses the whole sheet.
@@ -153,10 +157,6 @@ export function Sheet({
     className,
   );
   const panelStyle = side === "bottom" ? { maxHeight } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
-  const requestSwipeClose = () => {
-    if (onRequestClose?.() !== false) state.close();
-  };
-
   const content = (
     <DialogDescriptionProvider value={value}>
       <AriaDialog
@@ -171,7 +171,7 @@ export function Sheet({
       >
         {(opts) => <>
           <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} />
-          {side === "bottom" ? <SheetGrabber onSwipeDown={requestSwipeClose} /> : null}
+          {side === "bottom" ? <SheetGrabber {...grabberProps} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}
       </AriaDialog>
@@ -246,28 +246,15 @@ export function Sheet({
   );
 }
 
-function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
-  const start = useRef<{ pointerId: number; x: number; y: number } | null>(null);
-  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    start.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const origin = start.current;
-    start.current = null;
-    if (!origin || origin.pointerId !== event.pointerId) return;
-    const dx = event.clientX - origin.x;
-    const dy = event.clientY - origin.y;
-    if (dy >= 72 && dy > Math.abs(dx) * 1.5) onSwipeDown();
-  };
+function SheetGrabber(props: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       data-slot="sheet-grabber"
       aria-hidden="true"
-      className="group/sheet-grabber flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onPointerCancel={() => { start.current = null; }}
+      className={
+      // position-exception: the area above the panel belongs to the grabber too, so a thumb has 44px
+      "group/sheet-grabber relative flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center before:absolute before:inset-x-0 before:-top-4 before:bottom-0 active:cursor-grabbing"}
+      {...props}
     >
       <span className="h-(--size-step-1) w-(--size-step-9) rounded-full bg-foreground-tertiary transition-colors duration-(--duration-fast) ease-standard hover:bg-border-strong active:bg-foreground-tertiary group-hover/sheet-grabber:bg-border-strong group-active/sheet-grabber:bg-foreground-tertiary motion-reduce:transition-none" />
     </div>

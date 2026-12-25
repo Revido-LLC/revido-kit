@@ -73,6 +73,26 @@ describe("Sheet", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("keeps the sheet when the finger stops short, goes back up or is taken over by the browser", () => {
+    const onRequestClose = vi.fn();
+    render(<Motion><Sheet side="bottom" isOpen onRequestClose={onRequestClose} aria-label="Decision">Body</Sheet></Motion>);
+    const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
+    const panel = document.querySelector<HTMLElement>('[data-slot="sheet-panel"]')!;
+    fireEvent.pointerDown(grabber, { pointerId: 1, clientY: 40 });
+    fireEvent.pointerMove(grabber, { pointerId: 1, clientY: 50 });
+    expect(panel.style.translate).toBe("0 10px");
+    // A second finger changes nothing.
+    fireEvent.pointerMove(grabber, { pointerId: 2, clientY: 400 });
+    expect(panel.style.translate).toBe("0 10px");
+    fireEvent.pointerUp(grabber, { pointerId: 1, clientY: 50 });
+    expect(panel.style.translate).toBe("");
+    fireEvent.pointerDown(grabber, { pointerId: 1, clientY: 40 });
+    fireEvent.pointerMove(grabber, { pointerId: 1, clientY: 300 });
+    fireEvent.pointerCancel(grabber, { pointerId: 1 });
+    expect(panel.style.translate).toBe("");
+    expect(onRequestClose).not.toHaveBeenCalled();
+  });
+
   it("keeps its footer outside the scrolling body with safe area padding", () => {
     render(<Motion><Sheet side="bottom" defaultOpen aria-label="Decision"><SheetBody>Decision body</SheetBody><SheetFooter>Approve</SheetFooter></Sheet></Motion>);
     const body = document.querySelector('[data-slot="dialog-body"]')!;

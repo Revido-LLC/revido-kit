@@ -10,6 +10,8 @@ import { surfaceTier } from "./surface-styles";
 export const popoverMotion = cn(
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
   "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+  // Grow from the trigger, not from the layer's own centre. React Aria sets the point; without it the centre is used.
+  "origin-(--trigger-anchor-point)",
   "motion-reduce:entering:animate-none motion-reduce:exiting:animate-none",
 );
 

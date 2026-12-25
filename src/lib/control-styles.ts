@@ -34,10 +34,11 @@ const common = [
   "outline-none",
   // Hover: primary-tinted border + subtle lift shadow. Native :hover is included explicitly because
   // tailwindcss-react-aria-components gates hover: on [data-hovered] for [data-rac] elements.
+  // It keeps Tailwind's own hover condition, or the hover look would stay on after a tap on a touch screen.
   // Gated with :not(:focus) so hovering a focused input never overrides the focus state.
   "hover:border-input-hover hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
+  "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-hover",
+  "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
   // Press / active: stronger primary border + tactile inset primary-tinted shadow.
   "active:border-input-active active:shadow-control-active pressed:border-input-active pressed:shadow-control-active",
   "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-active",
@@ -53,7 +54,7 @@ const common = [
   // Invalid keeps destructive border across rest, hover, press, and focus.
   "aria-invalid:border-destructive data-invalid:border-destructive invalid:border-destructive",
   "aria-invalid:hover:border-destructive data-invalid:hover:border-destructive invalid:hover:border-destructive",
-  "aria-invalid:[&:hover:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:hover:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive",
   "aria-invalid:active:border-destructive data-invalid:active:border-destructive invalid:active:border-destructive",
   "aria-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive",
   "aria-invalid:focus:border-destructive data-invalid:focus:border-destructive invalid:focus:border-destructive",
@@ -74,7 +75,7 @@ const surfaces = {
   subtle:
     "border-border-subtle bg-background-input-subtle focus-visible:bg-background-control [&:has(:focus-visible)]:bg-background-control disabled:hover:border-border-subtle data-disabled:hover:border-border-subtle disabled:active:border-border-subtle data-disabled:active:border-border-subtle read-only:hover:border-border-subtle data-readonly:hover:border-border-subtle read-only:active:border-border-subtle data-readonly:active:border-border-subtle",
   ghost:
-    "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover hover:shadow-none [&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none active:border-transparent active:bg-background-active active:shadow-none pressed:border-transparent pressed:bg-background-active pressed:shadow-none [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none [&:has(:active)]:border-transparent [&:has(:active)]:shadow-none focus-visible:border-transparent focus-visible:shadow-none [&:has(:focus-visible)]:border-transparent [&:has(:focus-visible)]:shadow-none disabled:hover:border-transparent data-disabled:hover:border-transparent disabled:hover:bg-transparent data-disabled:hover:bg-transparent read-only:hover:border-transparent data-readonly:hover:border-transparent",
+    "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover hover:shadow-none [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none active:border-transparent active:bg-background-active active:shadow-none pressed:border-transparent pressed:bg-background-active pressed:shadow-none [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none [&:has(:active)]:border-transparent [&:has(:active)]:shadow-none focus-visible:border-transparent focus-visible:shadow-none [&:has(:focus-visible)]:border-transparent [&:has(:focus-visible)]:shadow-none disabled:hover:border-transparent data-disabled:hover:border-transparent disabled:hover:bg-transparent data-disabled:hover:bg-transparent read-only:hover:border-transparent data-readonly:hover:border-transparent",
 } as const;
 
 export const controlVariants = cva(common, {

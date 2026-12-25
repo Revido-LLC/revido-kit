@@ -186,7 +186,7 @@ export function EmailMessage({
     aria-label={props["aria-label"] ?? [draft ? t("Unsent email from {sender}", { sender }) : t("Email from {sender}", { sender }), draft ? undefined : time].filter(Boolean).join(", ")}
     className={cn(
       "@container/email relative flex min-w-0 flex-col rounded-card border border-transparent px-4 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
-      expanded ? "gap-3 py-3.5" : "cursor-pointer py-2.5 transition-colors duration-(--duration-fast) ease-standard hover:bg-background-hover [&:hover]:bg-background-hover motion-reduce:transition-none",
+      expanded ? "gap-3 py-3.5" : "cursor-pointer py-2.5 transition-colors duration-(--duration-fast) ease-standard hover:bg-background-hover [@media(hover:hover)]:[&:hover]:bg-background-hover motion-reduce:transition-none",
       draft && "border-dashed border-primary bg-background-brand",
       highlighted && "chat-highlight",
       className,
@@ -220,7 +220,7 @@ export function EmailMessage({
       actions={expanded ? actions : null}
       second={!expanded ? <span id={`${id}-snippet`} dir="auto" data-slot="email-snippet" className="min-w-0 truncate text-body leading-5 text-foreground-tertiary">{preview}</span>
         : direct || copies || details ? <button type="button" data-slot="email-recipients" aria-expanded={detailsOpen} aria-controls={detailsOpen ? `${id}-details` : undefined} onClick={() => setDetailsOpen(!detailsOpen)}
-          className="flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-sm text-xs leading-5 text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none [&:hover]:text-foreground">
+          className="flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-sm text-xs leading-5 text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none [@media(hover:hover)]:[&:hover]:text-foreground">
           {direct ? <span className="min-w-0 truncate">{direct}{copies ? "," : null}</span> : null}
           {/* Keeps room of its own, so a copy is noticed also when a long recipient is cut off. */}
           {copies ? <span data-slot="email-copies" className={cn("truncate", direct && "min-w-(--size-step-12)")}>{direct ? " " : null}{copies}</span> : null}

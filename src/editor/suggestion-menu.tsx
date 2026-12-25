@@ -180,6 +180,6 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     {state.noMatch ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{noMatch}</div> : null}
     {state.trigger === "@" && !state.query && filters.length && !short ? <div className="px-2 py-1 text-xs text-foreground-tertiary">{t(filters.some((filter) => filter.id === "deals") ? "Tip: type deal acme to search deals only" : "Tip: type doc onboarding to search docs only")}</div> : null}
     {state.announcement ? <div role="status" aria-live="polite" className={state.announcement.startsWith("Pick an option") ? "px-2 py-1 text-xs text-foreground-tertiary" : "sr-only"}>{state.announcement}</div> : null}
-    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : <div className="[&_a]:rounded-control [&_a]:text-foreground-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a]:outline-none [&_a:hover]:text-foreground [&_a:focus-visible]:ring-2 [&_a:focus-visible]:ring-ring">{footer ?? state.footer}</div>}
+    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : <div className="[&_a]:rounded-control [&_a]:text-foreground-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a]:outline-none [@media(hover:hover)]:[&_a:hover]:text-foreground [&_a:focus-visible]:ring-2 [&_a:focus-visible]:ring-ring">{footer ?? state.footer}</div>}
   </div>, portalHost);
 }

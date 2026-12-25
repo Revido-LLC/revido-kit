@@ -392,8 +392,10 @@
   text-underline-offset: 0.25em;
 }
 
-[data-slot="prose"][data-density] a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  [data-slot="prose"][data-density] a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 /* On a full colour a link has the colour of the text, so its underline is always there. */

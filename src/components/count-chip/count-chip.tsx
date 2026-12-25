@@ -3,7 +3,7 @@
 import type { HTMLAttributes, Ref } from "react";
 import { useNumberFormatter } from "react-aria";
 import { cn } from "../../lib/cn";
-import { labelSize, type LabelSize } from "../../lib/label-styles";
+import { labelSize, type LabelSize } from "../../lib/chip-styles";
 
 export interface CountChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
   ref?: Ref<HTMLSpanElement>;

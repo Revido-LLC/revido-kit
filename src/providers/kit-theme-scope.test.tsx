@@ -39,7 +39,7 @@ it("applies the corners of a snapshot that has them", () => {
 });
 
 it("keeps the conversations, labels and sidebar of a snapshot from before they had their own variables", () => {
-  const later = /^--(chat|label-|background-brand$|radius-bubble$|sidebar-marker$)/;
+  const later = /^--(chat(?!-bubble-max-width)|label-|background-brand$|radius-bubble$|sidebar-marker$)/;
   const older = Object.fromEntries(Object.entries(createKitThemeSnapshot(createTheme({ name: "acme", colors: { brand: "#136f53" } }))
     .variables).filter(([name]) => !later.test(name)));
   const style = styleOf({ version: 1, mode: "light", variables: older });
@@ -58,4 +58,14 @@ it("applies the conversations of a snapshot that has them", () => {
   const theme = createKitThemeSnapshot(createTheme({ name: "acme", chat: { surface: "page", radius: 6 }, sidebar: { marker: 3 }, font: { labels: "sentence" } }));
   const style = styleOf(theme);
   expect(["--chat", "--radius-bubble", "--sidebar-marker", "--label-case"].map((name) => style.getPropertyValue(name))).toEqual(["var(--background)", "0.375rem", "0.1875rem", "none"]);
+});
+
+it("fills in the categories of a snapshot from before there were eight, on its own page and with its own first four", () => {
+  const theme = createKitThemeSnapshot(undefined, "dark");
+  const older = Object.fromEntries(Object.entries(theme.variables).filter(([name]) => !/category-[5-8]|-dot$/.test(name))) as KitThemeSnapshot["variables"];
+  const style = styleOf({ ...theme, variables: { ...older, "--category-1": "#b388ff", "--background": "#101010" } });
+  expect(style.getPropertyValue("--category-1-dot")).toBe("#b388ff");
+  expect(style.getPropertyValue("--category-8")).toBe(theme.variables["--category-8"]);
+  expect(style.getPropertyValue("--category-8-dot")).toBe(theme.variables["--category-8-dot"]);
+  expect(style.getPropertyValue("--badge-category-8")).toMatch(/^color-mix\(in srgb, .+ 18%, #101010\)$/);
 });

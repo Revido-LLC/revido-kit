@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
+import { CATEGORY_COUNT, categoryColors } from "../tokens/categories";
 import type { KitThemeSnapshot } from "../tokens/theme-snapshot";
 
 export interface KitThemeScopeProps {
@@ -29,7 +30,13 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   if (!primary) return variables;
   const [hover, active] = mode === "dark" ? [80, 100] : [45, 75];
   const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
-  return { "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px", ...FOLLOWING, ...variables };
+  const page = variables["--background"];
+  const categories = Object.fromEntries(Array.from({ length: CATEGORY_COUNT }, (_, index) => {
+    const { text, dot, tint: [color, percent] } = categoryColors(index, mode);
+    const name = `--category-${index + 1}` as const;
+    return [[name, text], [`${name}-dot`, variables[name] ?? dot], ...(page ? [[`--badge-category-${index + 1}`, `color-mix(in srgb, ${color} ${percent}%, ${page})`]] : [])];
+  }).flat());
+  return { ...categories, "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px", ...FOLLOWING, ...variables };
 }
 
 /**

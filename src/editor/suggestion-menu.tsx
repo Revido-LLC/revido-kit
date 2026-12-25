@@ -7,6 +7,7 @@ import { ListBox } from "react-aria-components";
 import { ChevronRight } from "lucide-react";
 import { SelectItem } from "../components/select/select";
 import { kitLayerStyle, popoverSurface } from "../lib/overlay";
+import { choice, choiceButton } from "../lib/chip-styles";
 import { cn } from "../lib/cn";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 
@@ -157,7 +158,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
   const typeWords = filters.flatMap((filter) => filter.typeWords ?? []).join(", ");
   const filterRow = filters.length ? <div role="group" aria-label={t("Filter by type")} aria-description={t("Or type a type word and a space, like {example}. Type words: {words}. Control, Shift and the arrow keys change the filter.", { example: filters.some((filter) => filter.id === "deals") ? "deal acme" : "doc onboarding", words: typeWords })} className="relative shrink-0 border-b border-border-subtle">
     <div ref={filterScroll} onScroll={measureFilterOverflow} className="flex gap-1 overflow-x-auto whitespace-nowrap p-1.5 pe-16 scrollbar-subtle">
-      {[{ id: "all", label: t("All") }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn("shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover", partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
+      {[{ id: "all", label: t("All") }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn(choiceButton, "h-(--size-step-6) px-2.5", (state.filterId ?? "all") === filter.id ? choice.on : choice.off, partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
     </div>{fade ? <button type="button" aria-label={t("More filters")} onPointerDown={(event) => event.preventDefault()}
       onClick={() => { const row = filterScroll.current; if (!row) return;
         const { scrolled, clearWidth, place, toScrollLeft } = measureFilterRow(row);

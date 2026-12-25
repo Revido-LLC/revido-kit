@@ -2,14 +2,16 @@
 
 import { type KitMessageFormatter } from "../../lib/messages";
 import { useKitMessages } from "../../providers/kit-messages";
-import { ArrowLeft, ChevronRight, ListFilter, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, ListFilter, X } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { chipSurface, choiceFrame } from "../../lib/chip-styles";
 import { chipRemoveButton, interactiveMotion } from "../../lib/surface-styles";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { viewControlClass } from "../../lib/view-control";
 import { Button, type ButtonProps } from "../button/button";
+import { CountChip } from "../count-chip/count-chip";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../command/command";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { Popover, PopoverTrigger } from "../popover/popover";
@@ -325,9 +327,7 @@ function FieldPicker({
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <span className="min-w-0 flex-1 truncate" title={field.label}>{field.label}</span>
                       {isFieldActive(field, clause) ? (
-                        <span className="rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
-                          {clause.values.length}
-                        </span>
+                        <CountChip announce count={clause.values.length} />
                       ) : null}
                       <ChevronRight
                         aria-hidden
@@ -432,11 +432,9 @@ function FieldPicker({
 /* Chips                                                                      */
 /* ------------------------------------------------------------------------- */
 
-const segment = cn(
-  "inline-flex h-full shrink-0 items-center gap-1.5 px-2 outline-none",
-  interactiveMotion,
-  "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-);
+const segment = "inline-flex h-full shrink-0 items-center gap-1.5";
+/** A part of the chip that opens something. It keeps the brand text of the chip around it. */
+const segmentButton = cn(segment, interactiveMotion, "px-1.5 text-primary-text hover:bg-primary/10 pressed:bg-primary/20 focus-visible:ring-inset");
 
 function FilterChip({
   field,
@@ -460,17 +458,17 @@ function FilterChip({
       role="group"
       aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className="inline-flex h-control-compact max-w-(--size-step-80) items-stretch divide-x divide-border-subtle overflow-hidden rounded-control border border-border bg-background-raised text-xs text-foreground"
+      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm max-w-(--size-step-80) pe-1")}
     >
-      <span className={cn(segment, "text-foreground-secondary [&_svg]:size-(--size-step-3-5)")}>
+      <span className={cn(segment, "ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5)")}>
         {field.icon}
         {field.label}
       </span>
       {field.negatable === false ? (
-        <span className={cn(segment, "text-foreground-tertiary")}>{opText}</span>
+        <span className={cn(segment, "px-1.5 font-normal")}>{opText}</span>
       ) : (
         <MenuTrigger>
-          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segment, "rounded-none text-foreground-tertiary")}>
+          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "font-normal")}>
             {opText}
           </Button>
           <Menu
@@ -488,9 +486,10 @@ function FilterChip({
         </MenuTrigger>
       )}
       <PopoverTrigger>
-        <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segment, "min-w-0 shrink rounded-none font-normal")}>
+        <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "min-w-0 shrink")}>
           <OptionLeadingContent leading={firstLeading} />
           <span className="truncate" title={summary(field, clause.values)}>{summary(field, clause.values)}</span>
+          <ChevronDown aria-hidden />
         </Button>
         <Popover aria-label={t("{label} values", { label: field.label })} size="sm" className="p-0">
           <OptionList
@@ -508,7 +507,7 @@ function FilterChip({
         disabled={isDisabled}
         aria-label={t("Remove {label} filter", { label: field.label })}
         onClick={onRemove}
-        className={cn(chipRemoveButton, "self-center")}
+        className={cn(chipRemoveButton, "text-primary-text", isDisabled && "opacity-50")}
       >
         <X aria-hidden />
       </button>
@@ -566,9 +565,7 @@ export function FilterButton({
       >
         <ListFilter /> <span className="max-sm:sr-only">{label}</span>
         {count > 0 ? (
-          <span aria-hidden className={cn("rounded-pill bg-primary text-primary-foreground tabular-nums", size === "md" || size === "lg" ? "px-2 text-xs leading-5" : "px-1.5 text-2xs leading-4")}>
-            {count}
-          </span>
+          <CountChip count={count} tone="attention" size={size === "lg" ? "md" : "sm"} />
         ) : null}
       </Button>
       <Popover aria-label={t("Add filter")} size="xl" className="p-0">

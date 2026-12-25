@@ -10,8 +10,9 @@ import {
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
-import { chipRemoveButton } from "../../lib/surface-styles";
-import { badgeVariants, type BadgeTone } from "../badge/badge";
+import { chipDot, chipSurface, chipText, chipTone, thingBody, thingFrame, thingSize } from "../../lib/chip-styles";
+import { chipRemoveButton, focusRing } from "../../lib/surface-styles";
+import { Badge, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
 import { Spinner } from "../spinner/spinner";
@@ -136,15 +137,18 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
     {label ? <FieldLabel>{label}</FieldLabel> : null}
-    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
+    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto py-px", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
       {/* Only the chips and the input wrap, so the arrow keeps its place at the end. */}
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
         {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
           <TagList items={selected} className="flex flex-wrap gap-1">
             {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
-              className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-2 focus-visible:ring-ring", locked && "opacity-60")}>
-              <span>{item.label}</span>
-              {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton> : null}
+              className={cn(thingFrame, thingSize[size === "sm" || size === "compact" ? "sm" : "md"], chipSurface.ring, focusRing, locked && "opacity-60")}>
+              <span className={cn(thingBody, !locked && "pe-1")}>
+                {item.tone ? <span aria-hidden className={cn(chipDot, chipTone[item.tone].dot)} /> : null}
+                <span className={chipText}>{item.label}</span>
+              </span>
+              {!locked ? <span className="flex shrink-0 pe-0.75"><AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton></span> : null}
             </Tag>}
           </TagList>
         </TagGroup>}</ComboBoxValue> : null}
@@ -164,7 +168,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
           className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus:bg-background-hover pressed:bg-background-active selected:bg-background-selected disabled:cursor-not-allowed disabled:opacity-50">
-          <Text slot="label" className={badgeVariants({ tone: item.tone, size: "sm" })}>{item.label}</Text>
+          <Text slot="label">{item.tone ? <Badge size="sm" tone={item.tone} variant={item.tone.startsWith("category") ? "plain" : undefined}>{item.label}</Badge> : item.label}</Text>
           {item.description || item.disabledReason ? <Text slot="description" className="text-xs text-foreground-tertiary">{[item.description, item.disabledReason].filter(Boolean).join(". ")}</Text> : null}
         </ListBoxItem>}
       </ListBox>

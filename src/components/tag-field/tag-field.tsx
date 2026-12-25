@@ -1,12 +1,10 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useId, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
-import { chipRemoveButton } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
-import { Badge } from "../badge/badge";
+import { Chip } from "../chip/chip";
 import { fieldStyles, type FieldSize } from "../field/field";
 
 export interface TagFieldProps {
@@ -145,22 +143,17 @@ export function TagField({
       <div
         data-slot="tag-field-control"
         data-disabled={isDisabled ? "" : undefined}
-        className={cn(controlMultilineVariants({ size }), "flex flex-wrap items-center gap-1.5 py-1", error && "border-destructive")}
+        className={cn(controlMultilineVariants({ size }), "flex flex-wrap items-center gap-1.5 py-0.5", error && "border-destructive")}
       >
         {value.map((tag) => (
-          <Badge key={tag.toLowerCase()} size="sm" data-slot="tag-field-tag" className="max-w-full">
-            <span className="min-w-0 truncate">{tag}</span>
-            {isDisabled ? null : (
-              <button
-                type="button"
-                aria-label={t("Remove {tag}", { tag })}
-                onClick={() => remove(tag)}
-                className={chipRemoveButton}
-              >
-                <X aria-hidden />
-              </button>
-            )}
-          </Badge>
+          <Chip
+            key={tag.toLowerCase()}
+            data-slot="tag-field-tag"
+            onRemove={isDisabled ? undefined : () => remove(tag)}
+            removeLabel={t("Remove {tag}", { tag })}
+          >
+            {tag}
+          </Chip>
         ))}
         <input
           ref={ref}
@@ -179,7 +172,7 @@ export function TagField({
           onBlur={() => {
             if (draft.trim()) commit(draft);
           }}
-          className="h-(--size-step-6) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed"
+          className="h-(--size-step-7) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed"
         />
       </div>
       {error ? (

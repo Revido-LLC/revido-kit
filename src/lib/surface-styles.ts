@@ -71,16 +71,21 @@ export const interactiveCard = [
   disabledState,
 ].join(" ");
 
-/** Compact, text-color-inheriting remove button for chips, tags, and multi-select pills. */
+/**
+ * Quiet remove button at the end of a chip: a 20px mark that reacts to a press within 24px, and within 44px on
+ * touch, so the chip itself does not grow. Do not clip the chip around it.
+ */
 export const chipRemoveButton = [
-  "inline-flex size-(--size-step-4) shrink-0 cursor-pointer items-center justify-center rounded-sm text-current opacity-65",
+  "relative inline-flex size-(--size-step-5) shrink-0 cursor-pointer items-center justify-center rounded-badge text-foreground-tertiary",
   interactiveMotion,
-  "hover:opacity-100 hover:bg-background-hover active:bg-background-active",
-  "[&:hover:not(:disabled):not([data-disabled])]:opacity-100 [&:hover:not(:disabled):not([data-disabled])]:bg-background-hover",
+  // position-exception: invisible hit area centred on the button
+  "before:absolute before:inset-[calc((100%_-_var(--size-step-6))/2)] pointer-coarse:before:inset-[calc((100%_-_var(--size-step-11))/2)]",
+  "hover:text-foreground hover:bg-background-hover active:bg-background-active",
+  "[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:text-foreground [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:bg-background-hover",
   "[&:active:not(:disabled):not([data-disabled])]:bg-background-active",
-  "[&_svg]:size-(--size-step-3)",
+  "[&_svg]:size-(--size-step-3-5)",
   focusRing,
-  disabledState,
+  "disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
 ].join(" ");
 
 /** Table headers are the only tinted band; detail and data rows sit on the page. */

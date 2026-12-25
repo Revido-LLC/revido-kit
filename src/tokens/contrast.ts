@@ -132,10 +132,13 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
     background: `badge-${tone}`,
     minimum: 4.5,
   })),
-  ...([1, 2, 3, 4] as const).flatMap((n) => [
+  ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [
     { foreground: `category-${n}`, background: `badge-category-${n}`, minimum: 4.5 },
     { foreground: `category-${n}`, background: "background", minimum: 4.5 },
     { foreground: `category-${n}`, background: "background-raised", minimum: 4.5 },
+    ...["background", "background-raised"].map((background) => ({ foreground: `category-${n}-dot`, background, minimum: 3 })),
+    // A chip without a ring sits right on its row.
+    ...["background-hover", "background-selected"].map((background) => ({ foreground: `category-${n}-dot`, background, over: "background-raised", minimum: 3 })),
   ]),
   { foreground: "muted-foreground", background: "muted", minimum: 4.5 },
   { foreground: "secondary-foreground", background: "secondary", minimum: 4.5 },

@@ -42,6 +42,8 @@ describe("surface-styles interactive primitives", () => {
     expect(disabledState).toContain("data-disabled:opacity-50");
     expect(rowState).toContain("hover:bg-background-hover");
     expect(rowState).toContain("active:bg-background-active");
+    // This rule is stronger than `selected:`, so without the exception a hovered selected row looks unselected.
+    expect(rowState).toContain(":not([data-selected])]:bg-background-hover");
     expect(rowPadding.compact).toBe("px-3 py-2");
     expect(rowPadding.default).toBe("px-4 py-3");
   });

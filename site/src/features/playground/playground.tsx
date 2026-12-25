@@ -1,11 +1,11 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Callout, ColorPicker, FieldLabel, MessageCopyButton, MultiComboBox, SegmentedControl, Select, SelectItem, Slider, Switch} from '@revido/kit';
+import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Callout, ColorPicker, FieldLabel, MessageCopyButton, MultiComboBox, SegmentedControl, Select, SelectItem, Slider, Switch, TextField} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import {CodeBlock} from '../catalog/code-block';
 import {
-  DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, differs, isChanged, isChoice, parsePlayground, serializePlayground,
+  CATEGORIES, DEFAULT_STATE, MAIN_COLORS, PILL, STARTING_POINTS, VALUE_GROUPS, differs, isChanged, isChoice, parsePlayground, readValue, serializePlayground,
   themeCode, themeFromLook, valueOf, withValue, type ChoiceValue, type Look, type ModeView, type NumberValue, type PlaygroundState, type Scope, type ThemeValue,
 } from './model';
 import {Specimen, previewKey, type Settle, type Variant} from './specimen';
@@ -14,8 +14,7 @@ export interface PlaygroundEntry {slug: string; name: string; parent?: string}
 
 const MODES = [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}, {value: 'both', label: 'Both'}] as const;
 const SCOPES = [{value: 'both', label: 'Both modes'}, {value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}] as const;
-const optionLabel = (option: string) => option === '0' ? 'White' : option[0]!.toUpperCase() + option.slice(1);
-const BRAND = '#4460E6';
+const optionLabel = (option: string) => option === '0' ? 'White' : option[0]!.toUpperCase() + option.slice(1).replace('-', ' ');
 const KIT = {light: createKitThemeSnapshot(undefined, 'light'), dark: createKitThemeSnapshot(undefined, 'dark')};
 
 interface ControlProps<T> {value: T; look: Look; scope: Scope; onChange: (look: Look) => void}
@@ -51,13 +50,34 @@ function ValueChoice({value, look, scope, onChange}: ControlProps<ChoiceValue>) 
   const mixed = at === 'both' && differs(look, value.path);
   const label = <ValueLabel value={value} scope={scope} shown={mixed ? perMode(look, value.path) : undefined} />;
   const choose = (next: string) => onChange(withValue(look, value.path, next, at));
-  if (value.options.join('').length > 26) return <Select label={label} size="sm" placeholder="Differs per mode" selectedKey={mixed ? null : current} onSelectionChange={next => { if (next !== null) choose(String(next)); }}>
+  if (value.perMode || value.options.join('').length > 26) return <Select label={label} size="sm" placeholder="Differs per mode" selectedKey={mixed ? null : current} onSelectionChange={next => { if (next !== null) choose(String(next)); }}>
     {value.options.map(option => <SelectItem key={option} id={option}>{optionLabel(option)}</SelectItem>)}
   </Select>;
   return <div className="flex min-w-0 flex-col gap-1.5">
     <FieldLabel elementType="span">{label}</FieldLabel>
     <SegmentedControl aria-label={value.label} size="sm" value={current} onChange={choose} options={value.options.map(option => ({value: option, label: optionLabel(option)}))} />
   </div>;
+}
+
+/** How many values of a folded group are not the Kit default. */
+const Changed = ({count}: {count: number}) => count > 0 && <span className="font-normal text-foreground-tertiary"> {count} changed</span>;
+
+function MainColor({color: {path, label, base}, look, onChange}: {color: (typeof MAIN_COLORS)[number]; look: Look; onChange: (look: Look) => void}) {
+  return <div className="flex items-center justify-between gap-2"><FieldLabel elementType="span">{label}</FieldLabel><ColorPicker aria-label={label} size="sm" value={String(look[path] ?? base)} onChange={hex => onChange(withValue(look, path, hex === base ? undefined : hex))} presets={path === 'colors.brand' ? [base, '#136F53', '#AA4825', '#5749CC'] : [base]} /></div>;
+}
+
+/** Hex colors as text. What is typed stays as typed; the theme takes it once every color is complete. */
+function CategoryColors({look, onChange}: {look: Look; onChange: (look: Look) => void}) {
+  const current = String(look[CATEGORIES] ?? '');
+  const [draft, setDraft] = useState({text: '', theme: ''});
+  // A look that came from elsewhere, such as a starting point, replaces the draft.
+  const text = draft.theme === current ? draft.text : current.replaceAll(',', ', ');
+  const usable = (typed: string) => typed.trim() === '' ? '' : readValue(CATEGORIES, typed);
+  return <TextField label="Category colors" description="Up to 8 hex colors, such as #7C3AED, #0D9488" size="sm" spellCheck="false" value={text} isInvalid={usable(text) === undefined} onChange={typed => {
+    const theme = String(usable(typed) ?? current);
+    setDraft({text: typed, theme});
+    if (theme !== current) onChange(withValue(look, CATEGORIES, theme || undefined));
+  }} />;
 }
 
 function CopyLink({search}: {search: string}) {
@@ -127,12 +147,19 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
     const theme = themeFromLook(look);
     const modes: Mode[] = mode === 'both' ? ['light', 'dark'] : [mode];
     return modes.flatMap(each => [
-      ...(compare ? [{id: `kit-${each}`, label: `Kit default, ${each}`, theme: KIT[each]}] : []),
+      ...(compare && !state.screen ? [{id: `kit-${each}`, label: `Kit default, ${each}`, theme: KIT[each]}] : []),
       {id: `theme-${each}`, label: `This theme, ${each}`, theme: createKitThemeSnapshot(theme, each)},
     ]);
-  }, [look, mode, compare]);
-  const ready = opened && state.show.every(slug => settled[slug] === previewKey(slug, state.examples));
+  }, [look, mode, compare, state.screen]);
+  const shown = state.screen ? state.show.slice(0, 1) : state.show;
+  const ready = opened && shown.every(slug => settled[slug] === previewKey(slug, state.examples));
   const code = themeCode(look);
+
+  const problem = ignored.length > 0 && <Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout>;
+  if (state.screen) return <div data-playground="screen" data-ready={ready}>
+    {problem}
+    {opened && shown.map(slug => <Specimen key={slug} slug={slug} name={names.get(slug)?.name ?? slug} parent={names.get(slug)?.parent} variants={variants} examples={state.examples} onSettled={onSettled} screen />)}
+  </div>;
 
   return <div data-playground={bare ? 'bare' : 'full'} data-ready={ready} className={bare ? 'bg-background p-6' : 'grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]'}>
     {!bare && <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
@@ -164,24 +191,28 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
           }} />
         </div>
         <Accordion type="multiple" variant="flush" density="compact" defaultExpandedKeys={[VALUE_GROUPS[0]!.label]}>
-          {VALUE_GROUPS.map(group => {
-            const changed = group.values.filter(value => isChanged(look, value.path)).length;
-            return <AccordionItem key={group.label} id={group.label}>
-              <AccordionTrigger>{group.label}{changed > 0 && <span className="font-normal text-foreground-tertiary"> {changed} changed</span>}</AccordionTrigger>
+          {VALUE_GROUPS.map(group => <AccordionItem key={group.label} id={group.label}>
+              <AccordionTrigger>{group.label}<Changed count={group.values.filter(value => isChanged(look, value.path)).length} /></AccordionTrigger>
               <AccordionContent><div className="flex flex-col gap-3">
                 {group.hint && <p className="text-xs text-foreground-tertiary">{group.hint}</p>}
                 {group.values.map(value => isChoice(value)
                   ? <ValueChoice key={value.path} value={value} look={look} scope={scope} onChange={setLook} />
                   : <ValueSlider key={value.path} value={value} look={look} scope={scope} onChange={setLook} />)}
               </div></AccordionContent>
-            </AccordionItem>;
-          })}
+            </AccordionItem>)}
+          <AccordionItem id="colors">
+            <AccordionTrigger>More colors<Changed count={[...MAIN_COLORS.slice(1).map(color => color.path), CATEGORIES].filter(path => look[path] !== undefined).length} /></AccordionTrigger>
+            <AccordionContent><div className="flex flex-col gap-3">
+              {MAIN_COLORS.slice(1).map(color => <MainColor key={color.path} color={color} look={look} onChange={setLook} />)}
+              <CategoryColors look={look} onChange={setLook} />
+            </div></AccordionContent>
+          </AccordionItem>
         </Accordion>
-        <div className="flex items-center justify-between gap-2 px-3"><FieldLabel elementType="span">Brand color</FieldLabel><ColorPicker aria-label="Brand color" size="sm" value={String(look['colors.brand'] ?? BRAND)} onChange={hex => setLook(withValue(look, 'colors.brand', hex === BRAND ? undefined : hex))} presets={[BRAND, '#136F53', '#AA4825', '#5749CC']} /></div>
+        <div className="flex flex-col px-3"><MainColor color={MAIN_COLORS[0]} look={look} onChange={setLook} /></div>
       </div>
     </aside>}
     <div className="flex min-w-0 flex-col gap-8 lg:col-start-2">
-      {ignored.length > 0 && <Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout>}
+      {problem}
       {opened && state.show.map(slug => <Specimen key={slug} slug={slug} name={names.get(slug)?.name ?? slug} parent={names.get(slug)?.parent} variants={variants} examples={state.examples} onSettled={onSettled} />)}
       {opened && state.show.length === 0 && <p className="text-body text-foreground-tertiary">Choose a component to see it in this theme.</p>}
       {!bare && <section aria-labelledby="use-theme" className="flex min-w-0 flex-col gap-3">

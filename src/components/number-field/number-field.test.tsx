@@ -273,6 +273,52 @@ describe("NumberField reading and stepping", () => {
     expect(onChange).toHaveBeenLastCalledWith(127);
   });
 
+  it("lets an amount replace one it shares its ends with", () => {
+    for (const [before, after] of [[250.5, "1,250.5"], [2.5, "1,202.5"], [10.25, "1,000.25"]] as const) {
+      const onChange = show({ defaultValue: before });
+      const input = field() as HTMLInputElement;
+      input.setSelectionRange(0, input.value.length);
+      fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: after }));
+      fireEvent.input(input, { target: { value: after }, inputType: "insertText", data: after });
+      fireEvent.blur(input);
+      expect(onChange).toHaveBeenLastCalledWith(Number(after.replace(",", "")));
+      cleanup();
+      // The same text put in front of the number is still a second amount.
+      const joined = show({ defaultValue: before });
+      const again = field() as HTMLInputElement;
+      again.setSelectionRange(0, 0);
+      fireEvent(again, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: "1," }));
+      fireEvent.input(again, { target: { value: `1,${before}` }, inputType: "insertText", data: "1," });
+      fireEvent.blur(again);
+      expect(joined).not.toHaveBeenCalled();
+      cleanup();
+      // A selection noted for a refused edit says nothing about the next one, which can come without a `beforeinput`.
+      const stale = show({ defaultValue: before });
+      const last = field() as HTMLInputElement;
+      last.setSelectionRange(0, last.value.length);
+      fireEvent(last, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: "x" }));
+      fireEvent.input(last, { target: { value: `1,${before}` }, inputType: "insertText", data: "1," });
+      fireEvent.blur(last);
+      expect(stale).not.toHaveBeenCalled();
+      cleanup();
+    }
+  });
+
+  it("forgets a replacement once it is done", () => {
+    // The app keeps 250.5, so the field shows it again after the replacement was accepted.
+    const onChange = show({ value: 250.5 });
+    const input = field() as HTMLInputElement;
+    input.setSelectionRange(0, input.value.length);
+    fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: "1,250.5" }));
+    fireEvent.input(input, { target: { value: "1,250.5" }, inputType: "insertText", data: "1,250.5" });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(input).toHaveValue("250.5");
+    fireEvent.input(input, { target: { value: "1,250.5" }, inputType: "insertText", data: "1," });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
   it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
     const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
     const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };

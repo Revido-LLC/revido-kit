@@ -158,4 +158,40 @@ test.describe("link tabs on a server-rendered page", () => {
       await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
     });
   }
+
+  test("a trailing tab focused before hydration that folds leaves one tab stop", { tag: "@webkit" }, async ({ page }) => {
+    await page.setViewportSize({ width: 260, height: 600 });
+    await page.goto("/tabs-hydration.html");
+    await tab(page, "files").focus();
+    await page.evaluate(() => window.hydrate());
+    await expect(tab(page, "files")).toHaveCount(0);
+    await page.waitForTimeout(500);
+    await expect(strip(page).locator('[role=tab][tabindex="0"]')).toHaveCount(1);
+  });
+
+  test("a press on a Kit button inside a tab begun before hydration acts once, and is not the tab's", { tag: "@webkit" }, async ({ page }) => {
+    // Room for all three tabs on an iPhone too, so none folds into More.
+    await page.setViewportSize({ width: 800, height: 600 });
+    await page.goto("/tabs-hydration.html?buttons");
+    await page.getByRole("button", { name: "kit" }).hover();
+    await page.mouse.down();
+    await hydrate(page);
+    await page.mouse.up();
+    await expect.poll(() => page.evaluate(() => window.buttonPresses)).toEqual(["files"]);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.buttonPresses)).toEqual(["files"]);
+    expect(await visits(page)).toEqual([]);
+    await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("a press on a disabled Kit button inside a tab begun before hydration does nothing", async ({ page }) => {
+    await page.goto("/tabs-hydration.html?buttons&disabled");
+    await page.getByRole("button", { name: "kit" }).hover();
+    await page.mouse.down();
+    await hydrate(page);
+    await page.mouse.up();
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.buttonPresses)).toEqual([]);
+    expect(await visits(page)).toEqual([]);
+  });
 });

@@ -27,6 +27,7 @@ import { AttachmentList } from "../components/attachment/attachment-list";
 import { AttachmentPreview } from "../components/attachment/attachment-preview";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
 import { Amount } from "../components/amount/amount";
+import { AppFrame } from "../components/app-frame/app-frame";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { BarChart } from "../components/bar-chart/bar-chart";
@@ -166,7 +167,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
-  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, AppFrame, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, ButtonGroup, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,

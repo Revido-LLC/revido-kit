@@ -38,15 +38,19 @@ component follows, so nothing needs a class or a CSS override.
 | `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
 | `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
 | `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
+| `shadow.button` | `0` | Depth of primary buttons: `1` is a light top edge and a small brand shadow |
 | `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
 | `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
 | `surface.canvas` | `75` | Light-mode gray behind the app shell: `0`, `25`, `50`, `75` or `100` |
+| `frame.inset` | `0` | Room (px) around the page in `AppFrame`: `0` is edge to edge, `8` makes the page a raised sheet. Drawers keep the same distance from the window |
+| `frame.radius` | `16` | Corners (px) of that sheet |
 | `chat.surface` | `"canvas"` | Background behind the messages of a conversation |
 | `chat.incoming`, `chat.outgoing` | `"raised"`, `"brand"` | Received and sent bubbles; `outgoing` also colors `MessagePreview` |
 | `chat.border`, `chat.radius` | `1`, dialog corner | Strength of the bubble line, bubble corners (px) |
 | `sidebar.surface` | `"canvas"` | Sidebar background |
-| `sidebar.current` | `"neutral"` | Color of the current item: `"neutral"` or `"brand"` |
+| `sidebar.current` | `"neutral"` | The current item: a `"neutral"` or `"brand"` tint, or `"raised"`, a lifted surface with a brand icon |
 | `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item |
+| `avatar.color` | `"neutral"` | Initials without a photo: `"neutral"` gray, or `"auto"` for a soft color picked from the name |
 | `font.labels` | `"uppercase"` | Small group labels in menus, lists and the sidebar: `"uppercase"` or `"sentence"` |
 
 ```ts
@@ -60,13 +64,28 @@ createTheme({
 });
 ```
 
+```ts
+// An app shell with depth from surfaces instead of lines: a white sheet on a cool gray frame.
+createTheme({
+  name: "acme",
+  colors: { gray: { hue: 262, chroma: 0.02 } },
+  surface: { page: 0, canvas: 100 },
+  frame: { inset: 8, radius: 16 },
+  sidebar: { current: "raised" },
+  avatar: { color: "auto" },
+  shadow: { button: 1 },
+});
+```
+
+`frame` needs the page inside `AppFrame`; the other values work everywhere.
+
 Backgrounds of a part go by role, so they fit both modes and text on them stays
 readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"`
 (a light tint of the brand color).
 
-**Per mode.** `shadow.hover`, every `border` value, `chat.surface`, `.incoming`,
-`.outgoing`, `.border` and `sidebar.surface` take one value for both modes, or one
-each. A mode you leave out keeps its default:
+**Per mode.** `shadow.hover`, `shadow.button`, every `border` value, `chat.surface`,
+`.incoming`, `.outgoing`, `.border`, `sidebar.surface`, `sidebar.current` and
+`avatar.color` take one value for both modes, or one each. A mode you leave out keeps its default:
 
 ```ts
 createTheme({

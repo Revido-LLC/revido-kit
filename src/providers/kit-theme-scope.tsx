@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
+import { AVATAR_COLORS, avatarShades } from "../tokens/avatar-colors";
 import type { KitThemeSnapshot } from "../tokens/theme-snapshot";
 
 export interface KitThemeScopeProps {
@@ -21,9 +22,15 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   if (!primary) return variables;
   const [hover, active] = mode === "dark" ? [80, 100] : [45, 75];
   const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
-  const same = { "--radius-bubble": "--radius-dialog", "--chat": "--background-canvas", "--chat-incoming": "--background-raised", "--chat-outgoing": "--primary-subtle", "--chat-incoming-border": "--border-subtle", "--background-brand": "--badge-primary" } as const;
+  const same = { "--radius-bubble": "--radius-dialog", "--chat": "--background-canvas", "--chat-incoming": "--background-raised", "--chat-outgoing": "--primary-subtle", "--chat-incoming-border": "--border-subtle", "--background-brand": "--badge-primary", "--sidebar-accent-icon": "--sidebar-accent-foreground" } as const;
   const parts = Object.fromEntries(Object.entries(same).flatMap(([name, source]) => variables[source] ? [[name, variables[source]]] : []));
+  const initials = Object.fromEntries(AVATAR_COLORS.flatMap((name) => {
+    const { start, end, text } = avatarShades(name, mode);
+    return [[`--avatar-${name}`, start], [`--avatar-${name}-end`, end], [`--avatar-${name}-foreground`, text]];
+  }));
+  const flat = "0 0 #0000";
   return {
+    ...initials, "--avatar-tint": "0%", "--frame-inset": "0rem", "--radius-frame": "0rem", "--shadow-frame": flat, "--shadow-button": flat, "--shadow-sidebar-accent": flat,
     "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
     "--chat-outgoing-border": `color-mix(in oklab, ${primary} 15%, transparent)`, "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
     ...parts, ...variables,

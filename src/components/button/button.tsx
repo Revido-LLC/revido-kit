@@ -33,7 +33,7 @@ export const buttonVariants = cvaMerged(
     variants: {
       /** Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. */
       variant: {
-        primary: `bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${pressShadow}`,
+        primary: `bg-primary text-primary-foreground shadow-button hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${pressShadow}`,
         secondary: `bg-secondary text-secondary-foreground hover:bg-secondary-hover pressed:bg-background-active ${pressShadow}`,
         outline: `border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active ${pressShadow}`,
         /** Outlined with brand-coloured text: a repeated action (one per row or card) beside a single filled primary. */

@@ -62,19 +62,19 @@ export function useSidebar(): SidebarContextValue {
 }
 
 export interface SidebarProviderProps {
-  /** Content rendered inside the sidebar provider; provide it when composing its body or slots. */
+  /** The app shell: the sidebar and the page. */
   children: ReactNode;
-  /** Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). */
+  /** Controlled collapsed state. Keep it in a cookie to avoid a flash on load. */
   collapsed?: boolean;
-  /** Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed. */
+  /** Start as the icon rail (uncontrolled). */
   defaultCollapsed?: boolean;
-  /** Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
+  /** Called when the person collapses or expands the sidebar. */
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer. */
+  /** Controlled open state of the phone sheet. */
   mobileOpen?: boolean;
-  /** Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open. */
+  /** Start with the phone sheet open (uncontrolled). */
   defaultMobileOpen?: boolean;
-  /** Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
+  /** Called when the phone sheet opens or closes. */
   onMobileOpenChange?: (open: boolean) => void;
 }
 
@@ -287,7 +287,7 @@ export function SidebarContent({ size = "md", className, children, ...props }: S
       {...props}
     >
       {/* Anchor to the scrolling content so the surface travels with its row. */}
-      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className={cn("rounded-control bg-sidebar-accent shadow-none", markerClass)} />
+      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className={cn("rounded-control bg-sidebar-accent shadow-sidebar-accent", markerClass)} />
       {children}
     </nav>
   );
@@ -345,7 +345,7 @@ const itemClass = (isActive: boolean | undefined) =>
     "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
     "group-data-[size=lg]/sidebar-nav:h-row group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
-      ? cn("bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:before:hidden", markerClass)
+      ? cn("bg-sidebar-accent text-sidebar-accent-foreground shadow-sidebar-accent group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:shadow-none group-data-pill/sidebar-nav:before:hidden", markerClass)
       : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-sidebar-foreground",
   );
 
@@ -355,13 +355,14 @@ function ItemContent({
   badge,
   badgeLabel,
   isActive,
-  trailing, trailingLabel, count, wrapLabel,
+  trailing, trailingLabel, count, countTone = "attention", wrapLabel,
 }: {
   icon?: ReactNode;
   label: ReactNode;
   badge?: ReactNode;
   badgeLabel?: string;
   count?: number;
+  countTone?: SidebarItemProps["countTone"];
   isActive?: boolean;
   trailing?: ReactNode;
   trailingLabel?: string;
@@ -369,6 +370,7 @@ function ItemContent({
   wrapLabel?: boolean;
 }) {
   const { isRail } = useSidebar();
+  const isTotal = countTone === "quiet";
   return (
     <>
       {icon ? (
@@ -376,14 +378,15 @@ function ItemContent({
           aria-hidden
           className={cn(
             "flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)",
-            isActive ? "text-sidebar-accent-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
+            // A section header is not the current item itself, so its icon keeps the text color.
+            isActive ? (wrapLabel ? "text-sidebar-accent-foreground" : "text-sidebar-accent-icon") : "text-foreground-tertiary group-hover/item:text-foreground",
           )}
         >
           {icon}
         </span>
       ) : null}
       <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
-      {count != null ? <CountChip count={count} tone="attention" overlay={isRail} /> : null}
+      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal} /> : null}
       {badge != null ? (
         <span
           className={cn(
@@ -425,14 +428,16 @@ export interface SidebarItemProps {
   badgeLabel?: string;
   /** Non-interactive trailing visual. Give it a label when it conveys information. */
   trailing?: ReactNode;
-  /** Text for the trailing control in the sidebar item; customize it for the surrounding action. */
+  /** Accessible text for `trailing`. */
   trailingLabel?: string;
   /** Disable navigation or the action while retaining its reason. */
   isDisabled?: boolean;
-  /** Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. */
+  /** Why the item is disabled, in its tooltip. */
   disabledReason?: string;
-  /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
+  /** Count at the end of the row, or on the corner of the icon in the rail. */
   count?: number;
+  /** `attention` (default): something needs action, a solid chip on every row. `quiet`: a total as text, solid on the current row; not in the rail. */
+  countTone?: "attention" | "quiet";
   /** Plain-text label for the rail tooltip when `children` isn't a string. */
   tooltip?: string;
   /**
@@ -448,7 +453,7 @@ export interface SidebarItemProps {
  * shows the icon only, with the label as a right-hand tooltip and still in
  * the accessible name. Navigating closes a peeking sidebar.
  */
-export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
+export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, countTone, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
   const child = asChild && isValidElement<{ "aria-current"?: unknown; children?: ReactNode }>(children) ? children : null;
   const current = [ariaCurrent, child?.props["aria-current"]]
@@ -470,7 +475,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
 
   if (isDisabled && disabledReason) {
     const label = child?.props.children ?? children;
-    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} /></Button>;
+    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} /></Button>;
   }
 
   let trigger: ReactElement;
@@ -489,13 +494,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
             element.props.onClick?.(event);
             closeAfterPress();
           },
-          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />,
+          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
     return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail, isDisabled ? disabledReason : undefined);
   }
 
-  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />;
+  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />;
   trigger = href ? (
     <AriaLink {...shared} href={href} isDisabled={isDisabled} onPress={closeAfterPress} className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}>
       {content}
@@ -526,17 +531,17 @@ function withRailTooltip(trigger: ReactElement, label: string | undefined, isRai
 }
 
 export interface SidebarSectionProps {
-  /** Icon shown by sidebar section; choose it when the item needs a recognizable visual cue. */
+  /** Leading 16px icon, all that shows in the rail. */
   icon?: ReactNode;
-  /** Accessible name for the sidebar section; provide it when the control needs a clear label. */
+  /** The section's name. */
   label: string;
   /** Highlights the header (e.g. the current page is inside the section). */
   isActive?: boolean;
   /** Controlled expanded state. */
   expanded?: boolean;
-  /** Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes. */
+  /** Start expanded (uncontrolled). */
   defaultExpanded?: boolean;
-  /** Receive expanded changes from the sidebar section; use it to synchronize controlled state. */
+  /** Called when the section opens or closes. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Nested items (28px rows, 14px icons), shown indented under the header when expanded. */
   children: ReactNode;
@@ -679,7 +684,7 @@ export function SidebarToggle({ className }: { className?: string }) {
 
 /** Opens the sidebar's mobile sheet from an app header below the md breakpoint. */
 export function SidebarTrigger({ className, label: labelMessageOverride }: { className?: string;
-  /** Accessible name for the sidebar trigger; provide it when the control needs a clear label. */
+  /** Accessible name; "Open navigation" by default. */
   label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Open navigation") : labelMessageOverride;

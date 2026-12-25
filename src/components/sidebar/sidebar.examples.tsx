@@ -195,7 +195,7 @@ export const { meta, examples } = defineExamples(
       "Escape — close a peeking sidebar",
     ],
     tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
-    related: ["Tooltip", "Breadcrumbs", "Tabs"],
+    related: ["AppFrame", "Breadcrumbs", "Tabs"],
     subcomponents: [
       "SidebarProvider",
       "SidebarHeader",
@@ -324,6 +324,27 @@ export const { meta, examples } = defineExamples(
 </SidebarItem>`,
     },
     {
+      name: "Totals and attention",
+      description: "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row.",
+      render: () => (
+        <Frame>
+          <SidebarProvider>
+            <SidebarColumn><Sidebar aria-label="Orders">
+              <SidebarContent>
+                <SidebarGroup label="Orders">
+                  <SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
+                  <SidebarItem icon={<FolderKanban />} count={48} countTone="quiet">In progress</SidebarItem>
+                  <SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar></SidebarColumn>
+          </SidebarProvider>
+        </Frame>
+      ),
+      code: `<SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
+<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>`,
+    },
+    {
       name: "Primary action",
       description: "The app's one main action above the first group: a full-width primary button, an icon button in the rail.",
       render: () => (
@@ -354,7 +375,7 @@ export const { meta, examples } = defineExamples(
 </SidebarFooter>`,
     },
 
-    { name: "Rev current, pinned, disabled and empty", description: "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.", render: () => (
+    { name: "Rev current, pinned, disabled and empty", description: "A pinned row, a disabled row with its reason, and more rows on request.", render: () => (
       <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row">
         <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
         <SidebarColumn><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>

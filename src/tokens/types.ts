@@ -63,6 +63,9 @@ export type PageStep = 0 | 25 | 50;
 /** Light-mode gray steps for the shell behind the page. */
 export type SurfaceStep = PageStep | 75 | 100;
 
+/** How the current item of the sidebar stands out. */
+export type CurrentItemLook = "neutral" | "brand" | "raised";
+
 export interface ThemeInput {
   /** Theme id, used for the `[data-kit-theme]` selector of non-default themes. */
   name: string;
@@ -83,9 +86,11 @@ export interface ThemeInput {
   /**
    * Shadow strength. `card` lifts cards in light mode; dark cards have no
    * shadow. `hover` lifts a hovered field, checkbox, switch or clickable card.
+   * `button` gives primary buttons depth, a light top edge and a small brand
+   * shadow: 0 is flat (the Revido look), 1 is full depth.
    * Menus and dialogs keep their shadow, because they float over other content.
    */
-  shadow?: { card?: number; hover?: Strength };
+  shadow?: { card?: number; hover?: Strength; button?: Strength };
   /**
    * Line strength. `input` is the border of form fields; in dark mode it never
    * drops below 1, where it carries the 3:1 contrast.
@@ -97,16 +102,25 @@ export interface ThemeInput {
    */
   surface?: { page?: PageStep; canvas?: SurfaceStep };
   /**
+   * The app layout of `AppFrame`, in px. With an `inset` the content is a raised
+   * sheet with that much room around it and corners of `radius`; 0, the default,
+   * is edge to edge with square corners.
+   */
+  frame?: { inset?: number; radius?: number };
+  /**
    * Conversations: the `surface` behind the messages, the `incoming` and
    * `outgoing` bubbles, the bubble `border` strength and the bubble `radius` in
    * px, which follows `radius.dialog` when it is not set.
    */
   chat?: { surface?: PerMode<SurfaceName>; incoming?: PerMode<SurfaceName>; outgoing?: PerMode<SurfaceName>; border?: Strength; radius?: number };
   /**
-   * App navigation: its `surface`, the color of the `current` item, and the
-   * width in px of a brand `marker` on the outer edge beside it, 0 for none.
+   * App navigation: its `surface`, the look of the `current` item (a `neutral`
+   * or `brand` tint, or a `raised` surface), and the width in px of a brand
+   * `marker` on the outer edge beside it, 0 for none.
    */
-  sidebar?: { surface?: PerMode<SurfaceName>; current?: "neutral" | "brand"; marker?: number };
+  sidebar?: { surface?: PerMode<SurfaceName>; current?: PerMode<CurrentItemLook>; marker?: number };
+  /** Initials without a photo: `neutral` gray, or `auto` for a color picked from the name. */
+  avatar?: { color?: PerMode<"neutral" | "auto"> };
   /** Control height and list-row height. */
   density: "compact" | "balanced" | "comfortable";
   /**
@@ -124,6 +138,8 @@ export interface Theme extends ThemeInput {
   border: Required<NonNullable<ThemeInput["border"]>>;
   surface: Required<NonNullable<ThemeInput["surface"]>>;
   chat: Required<NonNullable<ThemeInput["chat"]>>;
+  frame: Required<NonNullable<ThemeInput["frame"]>>;
   sidebar: Required<NonNullable<ThemeInput["sidebar"]>>;
+  avatar: Required<NonNullable<ThemeInput["avatar"]>>;
   font: Required<ThemeInput["font"]>;
 }

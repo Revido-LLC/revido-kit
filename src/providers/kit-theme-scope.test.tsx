@@ -37,3 +37,14 @@ it("applies the corners of a snapshot that has them", () => {
   expect(style.getPropertyValue("--radius-button")).toBe("0.5rem");
   expect(style.getPropertyValue("--radius-badge")).toBe("0.375rem");
 });
+
+it("keeps the flat, edge-to-edge look of a snapshot from before the app frame, raised items and colored initials", () => {
+  const now = createKitThemeSnapshot(createTheme({ name: "acme", colors: { brand: "#136f53" }, sidebar: { current: "brand" } }), "dark").variables;
+  const later = /^--(frame-inset|radius-frame|shadow-(frame|button|sidebar-accent)|sidebar-accent-icon|avatar-.*)$/;
+  const older = Object.fromEntries(Object.entries(now).filter(([name]) => !later.test(name)));
+  expect(Object.keys(now).length - Object.keys(older).length).toBe(6 + 1 + 3 * 8);
+  const style = styleOf({ version: 1, mode: "dark", variables: older });
+  for (const [name, value] of Object.entries(now)) {
+    if (later.test(name)) expect(style.getPropertyValue(name), name).toBe(value);
+  }
+});

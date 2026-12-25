@@ -296,13 +296,13 @@ describe("SidebarContent sliding indicator", () => {
     const pill = indicator();
     expect(document.querySelectorAll('[data-slot="sidebar-indicator"]')).toHaveLength(1);
     expect(pill).toHaveAttribute("aria-hidden", "true");
-    expect(pill).toHaveClass("pointer-events-none", "absolute", "rounded-control", "bg-sidebar-accent", "shadow-none");
+    expect(pill).toHaveClass("pointer-events-none", "absolute", "rounded-control", "bg-sidebar-accent", "shadow-sidebar-accent");
     expect(pill?.style.width).toBe("204px");
     expect(pill?.style.height).toBe("32px");
     expect(pill?.style.transform).toBe("translate(8px, 28px)");
     expect(pill?.className).not.toContain("transition-");
     expect(document.querySelector('[data-slot="sidebar-content"]')).toHaveAttribute("data-pill");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-raised", "group-data-pill/sidebar-nav:bg-transparent");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-raised", "shadow-sidebar-accent", "group-data-pill/sidebar-nav:bg-transparent", "group-data-pill/sidebar-nav:shadow-none");
     expect(screen.getByRole("link", { name: "Inbox" })).toHaveClass("hover:bg-background-hover");
     expect(screen.getByRole("link", { name: "Inbox" })).not.toHaveClass("transition-colors");
   });
@@ -504,6 +504,43 @@ describe("Sidebar examples", () => {
 it("positions a count on the rail item without replacing its icon",()=>{
  const {container}=render(<SidebarProvider collapsed><Sidebar><SidebarContent><SidebarItem icon={<span>Icon</span>} count={8}>Inbox, 8 ready</SidebarItem></SidebarContent></Sidebar></SidebarProvider>);
  const count=container.querySelector('[data-slot="count-chip"]');expect(count).toHaveTextContent("8");expect(count).toHaveClass("absolute");expect(screen.getByRole("button",{name:"Inbox, 8 ready"})).toHaveTextContent("Icon");
+});
+
+describe("SidebarItem counts and icon", () => {
+  const chip = (name: RegExp) => screen.getByRole("link", { name }).querySelector('[data-slot="count-chip"]');
+  const Counts = ({ collapsed = false }: { collapsed?: boolean }) => (
+    <SidebarProvider collapsed={collapsed}>
+      <Sidebar aria-label="Main">
+        <SidebarContent>
+          <SidebarItem href="/orders" icon={<svg />} count={12} countTone="quiet" isActive>Orders</SidebarItem>
+          <SidebarItem href="/drafts" icon={<svg />} count={4} countTone="quiet">Drafts</SidebarItem>
+          <SidebarItem href="/issues" icon={<svg />} count={3}>Issues</SidebarItem>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+
+  it("shows a total as quiet text and as a solid chip on the current row; a needs-attention count stays solid everywhere", () => {
+    render(<Counts />);
+    expect(chip(/Orders/)).toHaveAttribute("data-tone", "attention");
+    expect(chip(/Drafts/)).toHaveAttribute("data-tone", "quiet");
+    expect(chip(/Issues/)).toHaveAttribute("data-tone", "attention");
+    // A total says something the label does not, so it is read with it.
+    expect(screen.getByRole("link", { name: "Drafts 4" })).toBeInTheDocument();
+  });
+
+  it("leaves totals out of the rail, where only a needs-attention count marks an icon", () => {
+    render(<Counts collapsed />);
+    expect(chip(/Orders/)).toBeNull();
+    expect(chip(/Drafts/)).toBeNull();
+    expect(chip(/Issues/)).toHaveClass("absolute");
+  });
+
+  it("gives the icon of the current row its own color, and a section header's icon the color of its text", () => {
+    render(<MotionShell active="Users" />);
+    expect(screen.getByRole("link", { name: "Users" }).querySelector("svg")!.parentElement).toHaveClass("text-sidebar-accent-icon");
+    expect(screen.getByRole("button", { name: "Admin" }).querySelector("svg")!.parentElement).toHaveClass("text-sidebar-accent-foreground");
+  });
 });
 
 describe("SidebarSection header label", () => {

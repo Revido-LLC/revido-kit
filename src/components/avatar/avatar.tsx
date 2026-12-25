@@ -9,31 +9,51 @@ import {
   useEffect,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { AVATAR_COLORS, avatarColorFor, type AvatarColorName } from "../../tokens/avatar-colors";
 
-export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 /** People are circles; companies (clients, organisations) are rounded squares. */
 export type AvatarShape = "person" | "company";
 export type AvatarImageStatus = "idle" | "loading" | "loaded" | "error";
 
-export const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+export const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
+/** Gray, a color picked from the name, or one named color. */
+export type AvatarColor = "neutral" | "auto" | AvatarColorName;
+export { AVATAR_COLORS };
 
-/** 16 · 20 · 24 · 32 · 40 px, with an initials size that fits each. */
+/** 16 · 20 · 24 · 32 · 40 · 64 px, with an initials size that fits each. */
 const SIZE: Record<AvatarSize, string> = {
   xs: "size-(--size-step-4) text-2xs",
   sm: "size-(--size-step-5) text-2xs",
   md: "size-(--size-step-6) text-2xs",
   lg: "size-(--size-step-8) text-xs",
   xl: "size-(--size-step-10) text-sm",
+  "2xl": "size-(--size-step-16) text-2xl",
 };
-const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-(--size-step-2-5)", sm: "w-(--size-step-3-5)", md: "w-(--size-step-4-5)", lg: "w-(--size-step-6-5)", xl: "w-(--size-step-8-5)" };
+const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-(--size-step-2-5)", sm: "w-(--size-step-3-5)", md: "w-(--size-step-4-5)", lg: "w-(--size-step-6-5)", xl: "w-(--size-step-8-5)", "2xl": "w-(--size-step-14)" };
+
+/**
+ * The badge at each avatar size, in px: its diameter, how far it reaches past the corner, and the gap cut around it.
+ * Its centre is on the edge of the circle, which leaves the most room for the initials.
+ */
+const BADGE: Record<AvatarSize, readonly [size: number, out: number, gap: number]> = {
+  xs: [8, 2, 1],
+  sm: [10, 2, 1.5],
+  md: [12, 2, 1.5],
+  lg: [14, 3, 2],
+  xl: [18, 4, 2],
+  "2xl": [28, 5, 3],
+};
+const rem = (px: number) => `${px / 16}rem`;
 
 const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
-  person: { xs: "rounded-pill", sm: "rounded-pill", md: "rounded-pill", lg: "rounded-pill", xl: "rounded-pill" },
-  company: { xs: "rounded-sm", sm: "rounded-sm", md: "rounded-sm", lg: "rounded-control", xl: "rounded-control" },
+  person: { xs: "rounded-pill", sm: "rounded-pill", md: "rounded-pill", lg: "rounded-pill", xl: "rounded-pill", "2xl": "rounded-pill" },
+  company: { xs: "rounded-sm", sm: "rounded-sm", md: "rounded-sm", lg: "rounded-control", xl: "rounded-control", "2xl": "rounded-card" },
 };
 
 /** Up to two initials from a name or email: "Ada Lovelace" → "AL", "ada@x.io" → "AD". */
@@ -50,6 +70,8 @@ export function getInitials(name?: string | null, max = 2): string {
 interface AvatarContextValue {
   status: AvatarImageStatus;
   setStatus: (status: AvatarImageStatus) => void;
+  /** The gradient of the initials; undefined for the neutral fill. */
+  tint?: CSSProperties;
 }
 const AvatarContext = createContext<AvatarContextValue | null>(null);
 
@@ -59,8 +81,21 @@ interface AvatarGroupContextValue {
 }
 const AvatarGroupContext = createContext<AvatarGroupContextValue>({});
 
-export interface AvatarProps extends ComponentProps<"span"> {
-  /** 16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size. */
+/** The variables `avatar-tint` paints with. Without a color of its own an avatar takes the theme's share of the name's color. */
+function tintFor(color: AvatarColor | undefined, name: string | null | undefined): CSSProperties | undefined {
+  if (color === "neutral") return undefined;
+  const picked = color && color !== "auto" ? color : name?.trim() ? avatarColorFor(name) : undefined;
+  if (!picked) return undefined;
+  return {
+    "--avatar-start": `var(--avatar-${picked})`,
+    "--avatar-end": `var(--avatar-${picked}-end)`,
+    "--avatar-text": `var(--avatar-${picked}-foreground)`,
+    "--avatar-share": color ? "100%" : "var(--avatar-tint)",
+  } as CSSProperties;
+}
+
+export interface AvatarProps extends Omit<ComponentProps<"span">, "color"> {
+  /** 16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size. */
   size?: AvatarSize;
   /** `person` (circle, default) or `company` (rounded square). */
   shape?: AvatarShape;
@@ -68,49 +103,92 @@ export interface AvatarProps extends ComponentProps<"span"> {
   src?: string | null;
   /** Person or company name: initials fallback, image alt and accessible name. */
   name?: string | null;
+  /** Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`. */
+  color?: AvatarColor;
+  /** Small mark at the bottom end corner: a logo, icon or status. Not shown in an AvatarGroup. */
+  badge?: ReactNode;
+  /** What the badge says; without it the badge is decorative. */
+  badgeLabel?: string;
 }
 
 /**
  * A person's or company's picture with an initials fallback on an opaque neutral
- * tint. People are circles, companies rounded squares (`shape="company"`).
+ * tint or a color picked from the name. People are circles, companies rounded
+ * squares (`shape="company"`).
  *
  * Simple form: `<Avatar name="Ada Lovelace" src={url} size="md" />`.
  * Compound form (shadcn-compatible): `<Avatar><AvatarImage src alt />
  * <AvatarFallback>AL</AvatarFallback></Avatar>`. Stack several with
- * AvatarGroup. Not for icons or logos without a fallback — use an icon.
+ * AvatarGroup. `badge` cuts its own gap out of the picture, so it fits any
+ * background. Not for icons or logos without a fallback — use an icon.
  */
-export function Avatar({ size, shape, src, name, className, children, ...props }: AvatarProps) {
+export function Avatar({ size, shape, src, name, color, badge, badgeLabel, className, children, ...props }: AvatarProps) {
   const group = useContext(AvatarGroupContext);
   const [status, setStatus] = useState<AvatarImageStatus>("idle");
-  // AvatarGroup always provides a size. Stacked avatars overlap, so they show one initial.
+  // AvatarGroup always provides a size. Stacked avatars overlap, so they show one initial and no badge.
   const inGroup = group.size !== undefined;
   const resolvedSize = size ?? group.size ?? "lg";
   const resolvedShape = shape ?? group.shape ?? "person";
   const simple = children == null && (src != null || name != null);
+  const hasBadge = badge != null && badge !== false && !inGroup;
+  // One letter where a second would not fit: in the smallest size, under the next avatar, or beside a badge on a small one.
+  const oneInitial = resolvedSize === "xs" || inGroup || (hasBadge && (resolvedSize === "sm" || resolvedSize === "md"));
+  const content = simple ? (
+    <>
+      {src ? <AvatarImage src={src} alt="" /> : null}
+      <AvatarFallback aria-hidden>{getInitials(name, oneInitial ? 1 : 2)}</AvatarFallback>
+    </>
+  ) : (
+    children
+  );
+  const { role = simple && name ? "img" : undefined, "aria-label": label = simple && name ? name : undefined, ...rest } = props;
+  const picture = { role, "aria-label": label };
+  const [badgeSize, badgeOut, badgeGap] = BADGE[resolvedSize];
 
   return (
-    <AvatarContext.Provider value={{ status, setStatus }}>
+    <AvatarContext.Provider value={{ status, setStatus, tint: tintFor(color, name) }}>
       <span
         data-slot="avatar"
         data-shape={resolvedShape}
         data-size={resolvedSize}
-        role={simple && name ? "img" : undefined}
-        aria-label={simple && name ? name : undefined}
+        {...(hasBadge ? null : picture)}
         className={cn(
-          "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden align-middle font-medium",
+          "relative inline-flex shrink-0 select-none items-center justify-center align-middle font-medium",
+          !hasBadge && "overflow-hidden",
           SIZE[resolvedSize],
           SHAPE[resolvedShape][resolvedSize],
           className,
         )}
-        {...props}
+        {...rest}
       >
-        {simple ? (
+        {hasBadge ? (
           <>
-            {src ? <AvatarImage src={src} alt="" /> : null}
-            <AvatarFallback aria-hidden>{getInitials(name, resolvedSize === "xs" || inGroup ? 1 : 2)}</AvatarFallback>
+            {/* The picture is its own image, so the badge beside it can have a name too. */}
+            <span
+              {...picture}
+              data-slot="avatar-picture"
+              className="inline-flex size-full items-center justify-center overflow-hidden rounded-[inherit] avatar-cutout"
+              style={{ "--avatar-badge-at": rem(badgeSize / 2 - badgeOut), "--avatar-badge-cut": rem(badgeSize / 2 + badgeGap) } as CSSProperties}
+            >
+              {content}
+            </span>
+            <span
+              data-slot="avatar-badge"
+              role={badgeLabel ? "img" : undefined}
+              aria-label={badgeLabel}
+              aria-hidden={badgeLabel ? undefined : true}
+              className={cn(
+                // position-exception: the badge overlays the avatar's corner, centred in the gap cut out for it
+                "absolute inline-flex size-(--avatar-badge-size) items-center justify-center overflow-hidden rounded-pill text-foreground-secondary",
+                "[&>img]:size-full [&>img]:object-cover [&>svg]:size-full [&>*>svg]:size-2/3",
+              )}
+              style={{ "--avatar-badge-size": rem(badgeSize), bottom: rem(-badgeOut), insetInlineEnd: rem(-badgeOut) } as CSSProperties}
+            >
+              {badge}
+            </span>
           </>
         ) : (
-          children
+          content
         )}
       </span>
     </AvatarContext.Provider>
@@ -177,7 +255,7 @@ export interface AvatarFallbackProps extends ComponentProps<"span"> {
 }
 
 /** Initials (or an icon) shown while the image loads, or when there is none. */
-export function AvatarFallback({ delayMs, className, ...props }: AvatarFallbackProps) {
+export function AvatarFallback({ delayMs, className, style, ...props }: AvatarFallbackProps) {
   const context = useContext(AvatarContext);
   const [canRender, setCanRender] = useState(delayMs === undefined);
 
@@ -192,9 +270,11 @@ export function AvatarFallback({ delayMs, className, ...props }: AvatarFallbackP
     <span
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center bg-secondary leading-none text-foreground-secondary",
+        "flex size-full items-center justify-center bg-secondary leading-none",
+        context?.tint ? "avatar-tint" : "text-foreground-secondary",
         className,
       )}
+      style={context?.tint ? { ...context.tint, ...style } : style}
       {...props}
     />
   );
@@ -205,9 +285,9 @@ export interface AvatarGroupProps extends ComponentProps<"div"> {
   max?: number;
   /** Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`. */
   size?: AvatarSize;
-  /** Avatar outline shape in avatar group; choose it to match the identity treatment. */
+  /** Shape for every Avatar in the group. */
   shape?: AvatarShape;
-  /** Content rendered inside the avatar group; provide it when composing its body or slots. */
+  /** The Avatars. */
   children: ReactNode;
 }
 

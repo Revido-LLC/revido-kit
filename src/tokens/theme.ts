@@ -23,11 +23,13 @@ export const revidoTheme: Theme = {
     info: { l: 0.52, c: 0.14, h: 245 },
   },
   radius: { control: 6, card: 8, dialog: 10, button: 9999, badge: 9999 },
-  shadow: { card: 1, hover: 1 },
+  shadow: { card: 1, hover: 1, button: 0 },
   border: { subtle: 1, default: 1, strong: 1, input: 1 },
   surface: { page: 25, canvas: 75 },
+  frame: { inset: 0, radius: 16 },
   chat: { surface: "canvas", incoming: "raised", outgoing: "brand", border: 1, radius: 10 },
   sidebar: { surface: "canvas", current: "neutral", marker: 0 },
+  avatar: { color: "neutral" },
   density: "balanced",
   font: {
     sans: `var(--font-inter, "Inter Variable"), "Inter Variable", "Inter", ${SANS_FALLBACK}`,
@@ -49,15 +51,22 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  * Derive a client theme from the Revido defaults. Only override what the
  * brand needs — usually `colors.brand`, sometimes `colors.gray` and `font`.
  * Corners, shadows, lines and page shade are separate values for the whole Kit;
- * `chat` and `sidebar` set those parts on their own. Change one, or several
+ * `frame`, `chat`, `sidebar` and `avatar` set those parts on their own. Change one, or several
  * together for a softer or sharper look.
  *
  * @example createTheme({ name: "acme", colors: { brand: "#16A34A" } })
  * @example createTheme({ name: "acme", font: { sans: '"Geist", system-ui, sans-serif', features: "normal" } })
  * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
  * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { surface: "page", radius: 6 }, sidebar: { surface: "brand" } })
+ * @example createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8 }, sidebar: { current: "raised" }, avatar: { color: "auto" } })
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
+  for (const [part, value] of Object.entries(overrides)) {
+    // Spreading a number or a string would lose it without a word.
+    if (part in revidoTheme && typeof revidoTheme[part as keyof Theme] === "object" && (Array.isArray(value) || (typeof value !== "object" && value !== undefined))) {
+      throw new Error(`Kit theme "${overrides.name}": ${part} must be an object of values, not ${JSON.stringify(value)}.`);
+    }
+  }
   const radius = merged(revidoTheme.radius, overrides.radius);
   const theme: Theme = {
     name: overrides.name,
@@ -66,8 +75,10 @@ export function createTheme(overrides: ThemeOverrides): Theme {
     shadow: merged(revidoTheme.shadow, overrides.shadow),
     border: merged(revidoTheme.border, overrides.border),
     surface: merged(revidoTheme.surface, overrides.surface),
+    frame: merged(revidoTheme.frame, overrides.frame),
     chat: merged({ ...revidoTheme.chat, radius: radius.dialog }, overrides.chat),
     sidebar: merged(revidoTheme.sidebar, overrides.sidebar),
+    avatar: merged(revidoTheme.avatar, overrides.avatar),
     density: overrides.density ?? revidoTheme.density,
     font: merged(revidoTheme.font, overrides.font),
   };
@@ -90,7 +101,7 @@ const SURFACE_STEPS = [...PAGE_STEPS, 75, 100];
 const SURFACE_NAMES: readonly SurfaceName[] = ["page", "canvas", "raised", "sunken", "brand"];
 
 /** Themes also come from JSON and app settings, where a bad value would end up as broken CSS without a word. */
-function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font }: Theme) {
+function checkLook({ name, radius, shadow, border, surface, frame, chat, sidebar, avatar, font }: Theme) {
   type Check = (path: string, value: unknown) => void;
   const refuse = (path: string, value: unknown, expected: string): never => {
     throw new Error(`Kit theme "${name}": ${path} must be ${expected}, not ${JSON.stringify(value) ?? String(value)}.`);
@@ -113,14 +124,18 @@ function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font 
   for (const [key, value] of Object.entries(radius)) amount(`radius.${key}`, value);
   amount("shadow.card", shadow.card);
   perMode(amount)("shadow.hover", shadow.hover);
+  perMode(amount)("shadow.button", shadow.button);
   for (const [key, value] of Object.entries(border)) perMode(amount)(`border.${key}`, value);
   oneOf(PAGE_STEPS)("surface.page", surface.page);
   oneOf(SURFACE_STEPS)("surface.canvas", surface.canvas);
+  amount("frame.inset", frame.inset);
+  amount("frame.radius", frame.radius);
   for (const key of ["surface", "incoming", "outgoing"] as const) surfaceName(`chat.${key}`, chat[key]);
   perMode(amount)("chat.border", chat.border);
   amount("chat.radius", chat.radius);
   surfaceName("sidebar.surface", sidebar.surface);
-  oneOf(["neutral", "brand"])("sidebar.current", sidebar.current);
+  perMode(oneOf(["neutral", "brand", "raised"]))("sidebar.current", sidebar.current);
   amount("sidebar.marker", sidebar.marker);
+  perMode(oneOf(["neutral", "auto"]))("avatar.color", avatar.color);
   oneOf(["uppercase", "sentence"])("font.labels", font.labels);
 }

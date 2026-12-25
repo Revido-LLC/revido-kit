@@ -194,7 +194,7 @@ export const { meta, examples } = defineExamples(
       "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
       "Escape — close a peeking sidebar",
     ],
-    tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
+    tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-marker", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
     related: ["Tooltip", "Breadcrumbs", "Tabs"],
     subcomponents: [
       "SidebarProvider",

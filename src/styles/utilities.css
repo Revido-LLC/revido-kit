@@ -65,13 +65,13 @@
   }
 }
 
-/* Chat widths apply to the article, so text, media and metadata share one limit. */
 /* Small group labels, in the case the theme sets with font.labels. */
 @utility label-case {
   text-transform: var(--label-case);
   letter-spacing: var(--label-tracking);
 }
 
+/* Chat widths apply to the article, so text, media and metadata share one limit. */
 @utility chat-message-width {
   max-width: 85%;
   @media (min-width: 48rem) { max-width: 72%; }

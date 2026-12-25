@@ -19,6 +19,14 @@ describe("cn", () => {
   it("keeps text size and text colour apart", () => {
     expect(cn("text-body", "text-foreground")).toBe("text-body text-foreground");
   });
+
+  // Both stay: the stylesheet has label-case before these, so the caller's class wins (e2e/theme-look.spec.ts).
+  it.each(["normal-case", "tracking-normal", "text-xs"])("keeps %s beside label-case", (className) => {
+    expect(cn("label-case", className)).toBe(`label-case ${className}`);
+  });
+  it("replaces the bubble corner with the caller's", () => {
+    expect(cn("rounded-bubble", "rounded-card")).toBe("rounded-card");
+  });
 });
 
 describe("cvaMerged", () => {

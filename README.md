@@ -455,7 +455,7 @@ component follows, so nothing needs a class or a CSS override.
 | `surface.canvas` | `75` | Light-mode gray behind the app shell: `0`, `25`, `50`, `75` or `100` |
 | `chat.surface` | `"canvas"` | Background behind the messages of a conversation |
 | `chat.incoming`, `chat.outgoing` | `"raised"`, `"brand"` | Received and sent bubbles; `outgoing` also colors `MessagePreview` |
-| `chat.border`, `chat.radius` | `1`, dialog corner | Strength of the bubble line, bubble corners (px) |
+| `chat.border`, `chat.radius` | `1`, dialog corner | Strength of the bubble line (a received one also follows `border.subtle`), bubble corners (px) |
 | `sidebar.surface` | `"canvas"` | Sidebar background |
 | `sidebar.current` | `"neutral"` | Color of the current item: `"neutral"` or `"brand"` |
 | `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item |

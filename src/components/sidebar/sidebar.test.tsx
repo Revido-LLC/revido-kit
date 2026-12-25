@@ -136,6 +136,14 @@ describe("Sidebar", () => {
     expect(within(screen.getByRole("dialog", { name: "Main" })).getByTestId("mobile-probe")).toHaveTextContent("true");
   });
 
+  it("sets the item height for the whole navigation", () => {
+    const { rerender } = render(<SidebarProvider><SidebarContent><SidebarItem href="/home">Home</SidebarItem></SidebarContent></SidebarProvider>);
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-size", "md");
+    rerender(<SidebarProvider><SidebarContent size="lg"><SidebarItem href="/home">Home</SidebarItem></SidebarContent></SidebarProvider>);
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-size", "lg");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("h-control", "group-data-[size=lg]/sidebar-nav:h-row");
+  });
+
   it("renders labelled groups and marks the current page", () => {
     render(<Shell />);
     expect(sidebar()).toHaveAttribute("data-state", "expanded");
@@ -387,6 +395,18 @@ describe("SidebarContent sliding indicator", () => {
     nav.scrollTop = 100;
     fireEvent.scroll(nav);
     expect(indicator()?.style.transform).toBe("translate(8px, 198px)");
+  });
+
+  it("draws the theme's marker once: on the moving surface, or on the current item until that is measured", () => {
+    const marker = "before:w-(--sidebar-marker)";
+    const { unmount } = render(<MotionShell />);
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass(marker);
+    expect(screen.getByRole("link", { name: "Inbox" })).not.toHaveClass(marker);
+    unmount();
+    setup();
+    render(<MotionShell />);
+    expect(indicator()).toHaveClass(marker);
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("group-data-pill/sidebar-nav:before:hidden");
   });
 
   it("keeps the static active surface when layout is unavailable", () => {

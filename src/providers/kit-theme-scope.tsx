@@ -15,19 +15,21 @@ export interface KitThemeScopeProps {
   className?: string;
 }
 
+/** Variables that came later and follow an older one, so conversations and labels keep the look they had. */
+const FOLLOWING: KitThemeSnapshot["variables"] = {
+  "--background-brand": "var(--badge-primary)", "--radius-bubble": "var(--radius-dialog)",
+  "--chat": "var(--background-canvas)", "--chat-incoming": "var(--background-raised)", "--chat-outgoing": "var(--primary-subtle)",
+  "--chat-incoming-border": "var(--border-subtle)", "--chat-outgoing-border": "color-mix(in oklab, var(--primary) 15%, transparent)",
+  "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
+};
+
 /** Snapshots saved before these variables existed keep their own look instead of taking it from the page around them. */
 function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnapshot["variables"] {
   const primary = variables["--primary"];
   if (!primary) return variables;
   const [hover, active] = mode === "dark" ? [80, 100] : [45, 75];
   const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
-  const same = { "--radius-bubble": "--radius-dialog", "--chat": "--background-canvas", "--chat-incoming": "--background-raised", "--chat-outgoing": "--primary-subtle", "--chat-incoming-border": "--border-subtle", "--background-brand": "--badge-primary" } as const;
-  const parts = Object.fromEntries(Object.entries(same).flatMap(([name, source]) => variables[source] ? [[name, variables[source]]] : []));
-  return {
-    "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
-    "--chat-outgoing-border": `color-mix(in oklab, ${primary} 15%, transparent)`, "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
-    ...parts, ...variables,
-  };
+  return { "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px", ...FOLLOWING, ...variables };
 }
 
 /**

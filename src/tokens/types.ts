@@ -34,7 +34,7 @@ export interface TokenDef {
   /** Value for light mode (also used for dark when `dark` is omitted). */
   light: string;
   dark?: string;
-  /** Primitive scale names used by CSS for each opaque mode. */
+  /** The variable CSS points at in each mode: a scale step for an opaque color, or the token this one follows. */
   ref?: { light?: string; dark?: string };
   /** What the token is for. Required: agents and the /design hub read it. */
   description: string;
@@ -98,8 +98,9 @@ export interface ThemeInput {
   surface?: { page?: PageStep; canvas?: SurfaceStep };
   /**
    * Conversations: the `surface` behind the messages, the `incoming` and
-   * `outgoing` bubbles, the bubble `border` strength and the bubble `radius` in
-   * px, which follows `radius.dialog` when it is not set.
+   * `outgoing` bubbles, the bubble `border` strength (on top of `border.subtle`
+   * for a received one) and the bubble `radius` in px, which follows
+   * `radius.dialog` when it is not set.
    */
   chat?: { surface?: PerMode<SurfaceName>; incoming?: PerMode<SurfaceName>; outgoing?: PerMode<SurfaceName>; border?: Strength; radius?: number };
   /**

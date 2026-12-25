@@ -123,22 +123,27 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   const d = DENSITY[theme.density];
   const page = n(surface.page);
   const canvas = n(surface.canvas);
-  /** The named backgrounds a theme can give to a part, in light and dark. */
-  const surfaces: Record<SurfaceName, readonly [light: string, dark: string]> = {
-    page: [page, n(950)],
-    canvas: [canvas, n(975)],
-    raised: [n(0), n(900)],
-    sunken: [n(100), n(975)],
+  /** The named backgrounds a theme can give to a part: the token of each and its value per mode. */
+  type Source = Record<Mode | "token", string>;
+  const surfaces: Record<SurfaceName, Source> = {
+    page: { token: "background", light: page, dark: n(950) },
+    canvas: { token: "background-canvas", light: canvas, dark: n(975) },
+    raised: { token: "background-raised", light: n(0), dark: n(900) },
+    sunken: { token: "background-sunken", light: n(100), dark: n(975) },
     // Lighter than the brand tint of small parts, which still has to show on top of it.
-    brand: [`color-mix(in srgb, ${a(500)} 7%, ${n(0)})`, `color-mix(in srgb, ${a(500)} 18%, ${n(950)})`],
+    brand: { token: "background-brand", light: `color-mix(in srgb, ${a(500)} 7%, ${n(0)})`, dark: `color-mix(in srgb, ${a(500)} 18%, ${n(950)})` },
   };
-  const surfaceOf = (value: PerMode<SurfaceName>, fallback: SurfaceName, options = surfaces): [string, string] => [
-    options[inMode(value, "light", fallback)][0],
-    options[inMode(value, "dark", fallback)][1],
-  ];
-  const brandTint: [string, string] = [a(500, 0.1), a(500, 0.2)];
   /** A brand bubble is see-through, so it takes on the surface behind the messages. */
-  const bubbles = { ...surfaces, brand: brandTint };
+  const bubbles: typeof surfaces = { ...surfaces, brand: { token: "primary-subtle", light: a(500, 0.1), dark: a(500, 0.2) } };
+  const surfaceOf = (value: PerMode<SurfaceName>, fallback: SurfaceName, options = surfaces) => ({
+    light: options[inMode(value, "light", fallback)], dark: options[inMode(value, "dark", fallback)],
+  });
+  /** Points at the token it takes its color from, so a stylesheet that sets only that token, such as a theme rendered earlier, still colors conversations. */
+  const chatColor = (name: string, path: string, { light, dark }: Record<Mode, Source>, description: string): TokenDef =>
+    ({ ...color(name, path, light.light, dark.dark, description), ref: { light: light.token, dark: dark.token } });
+  const chatLine: Record<Mode, number> = { light: inMode(chat.border, "light", 1), dark: inMode(chat.border, "dark", 1) };
+  const outgoingLine = (mode: Mode) => `color-mix(in oklab, var(--primary) ${Math.min(15 * chatLine[mode], 100)}%, transparent)`;
+  const sidebarSurface = surfaceOf(sidebar.surface, "canvas");
 
   const tokens: TokenDef[] = [
     // ── Surfaces ───────────────────────────────────────────────────────────
@@ -162,7 +167,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Pressed / current-page state layer (e.g. active sidebar item)."),
     color("background-selected", "color.background.selected", a(500, 0.12), a(500, 0.22),
       "Selected rows and items. Accent-tinted, translucent."),
-    color("background-brand", "color.background.brand", ...surfaces.brand,
+    color("background-brand", "color.background.brand", surfaces.brand.light, surfaces.brand.dark,
       "Light, opaque brand tint, for a panel or a selected row that covers other content."),
     color("card", "color.card.default", n(0), n(900), "shadcn alias of background-raised for Card."),
     color("card-foreground", "color.card.foreground", n(950), n(100), "Text on cards."),
@@ -210,7 +215,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("primary", "color.primary.default", a(500), darkPrimary, "Brand accent: primary buttons, focus, selection."),
     color("primary-foreground", "color.primary.foreground", onBrand, onBrand, "Text on primary fills."),
     color("primary-hover", "color.primary.hover", primaryHover(brandLightness), primaryHover(darkPrimaryLightness), "Hovered primary fill. Derived from the brand so the label keeps AA contrast."),
-    color("primary-subtle", "color.primary.subtle", ...brandTint, "Tinted accent background (badges, highlights)."),
+    color("primary-subtle", "color.primary.subtle", bubbles.brand.light, bubbles.brand.dark, "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
     color("primary-text-hover", "color.primary.textHover", a(700), a(200),
       "Hovered accent-coloured text and links on surfaces (AA)."),
@@ -283,21 +288,20 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("overlay-heavy", "color.overlay.heavy", ink(60), n(1000, 0.72), "Backdrop for lightboxes and focus modes."),
 
     // ── Shell (shadcn sidebar contract) ─────────────────────────────────────
-    color("sidebar", "color.sidebar.default", ...surfaceOf(sidebar.surface, "canvas"), "Sidebar background. Theme: sidebar.surface."),
+    color("sidebar", "color.sidebar.default", sidebarSurface.light.light, sidebarSurface.dark.dark, "Sidebar background. Theme: sidebar.surface."),
     color("sidebar-foreground", "color.sidebar.foreground", n(700), n(300), "Sidebar item text."),
-    color("sidebar-accent", "color.sidebar.accent", ...(sidebar.current === "brand" ? brandTint : [ink(11), white(14)] as const), "Active sidebar item. Theme: sidebar.current."),
+    color("sidebar-accent", "color.sidebar.accent", ...(sidebar.current === "brand" ? [bubbles.brand.light, bubbles.brand.dark] as const : [ink(11), white(14)] as const), "Active sidebar item. Theme: sidebar.current."),
     color("sidebar-accent-foreground", "color.sidebar.accent-foreground", ...(sidebar.current === "brand" ? [a(600), a(300)] as const : [n(950), n(100)] as const), "Text and icon of the active sidebar item. Theme: sidebar.current."),
     color("sidebar-border", "color.sidebar.border", ...line(6, 5.5, border.subtle), "Sidebar separators."),
     color("sidebar-ring", "color.sidebar.ring", lightRing, a(400), "Sidebar focus ring."),
 
     // ── Conversations ──────────────────────────────────────────────────────
-    color("chat", "color.chat.default", ...surfaceOf(chat.surface, "canvas"), "Behind the messages of a conversation. Theme: chat.surface."),
-    color("chat-incoming", "color.chat.incoming", ...surfaceOf(chat.incoming, "raised", bubbles), "Received message bubble. Theme: chat.incoming."),
-    color("chat-outgoing", "color.chat.outgoing", ...surfaceOf(chat.outgoing, "brand", bubbles), "Sent message bubble and message preview. Theme: chat.outgoing."),
-    color("chat-incoming-border", "color.chat.incomingBorder", ...line(6, 5.5, chat.border), "Border of a received message bubble. Theme: chat.border."),
-    color("chat-outgoing-border", "color.chat.outgoingBorder",
-      brandAlpha(Math.min(0.15 * inMode(chat.border, "light", 1), 1)), oklch(darkPrimaryLightness, brandColor.c, brandColor.h, Math.min(0.15 * inMode(chat.border, "dark", 1), 1)),
-      "Border of a sent message bubble. Theme: chat.border."),
+    chatColor("chat", "color.chat.default", surfaceOf(chat.surface, "canvas"), "Behind the messages of a conversation. Theme: chat.surface."),
+    chatColor("chat-incoming", "color.chat.incoming", surfaceOf(chat.incoming, "raised", bubbles), "Received message bubble. Theme: chat.incoming."),
+    chatColor("chat-outgoing", "color.chat.outgoing", surfaceOf(chat.outgoing, "brand", bubbles), "Sent message bubble and message preview. Theme: chat.outgoing."),
+    { ...color("chat-incoming-border", "color.chat.incomingBorder", ...line(6 * chatLine.light, 5.5 * chatLine.dark, border.subtle), "Border of a received message bubble: border-subtle times the theme's chat.border."),
+      ref: { light: chatLine.light === 1 ? "border-subtle" : undefined, dark: chatLine.dark === 1 ? "border-subtle" : undefined } },
+    color("chat-outgoing-border", "color.chat.outgoingBorder", outgoingLine("light"), outgoingLine("dark"), "Border of a sent message bubble. Theme: chat.border."),
 
     // ── Charts: cobalt shades first, categorical only for > 4 series ────────
     color("chart-1", "color.chart.1", a(500), a(400), "Chart series 1 (sequential cobalt)."),
@@ -336,6 +340,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "radius-button", path: "radius.button", type: "dimension", light: corner(radius.button),
       description: "Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button." },
     { name: "radius-bubble", path: "radius.bubble", type: "dimension", light: corner(chat.radius),
+      ...(chat.radius === radius.dialog ? { ref: { light: "radius-dialog" } } : {}),
       description: "Message bubbles and previews. Follows radius-dialog unless the theme sets chat.radius." },
     { name: "radius-badge", path: "radius.badge", type: "dimension", light: corner(radius.badge),
       description: "Badges, tags and chips. A full pill unless the theme sets radius.badge." },
@@ -431,7 +436,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   // at their primitive step without changing JSON, email, or contrast checks.
   const refs = new Map(scaleEntries(theme).map(({ name, value }) => [value, name]));
   for (const token of tokens) {
-    if (token.type !== "color") continue;
+    if (token.type !== "color" || token.ref) continue;
     const light = refs.get(token.light);
     const dark = token.dark === undefined ? undefined : refs.get(token.dark);
     if (light || dark) token.ref = { light, dark };

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { wcagAaFailures } from "./__fixtures__/contrast";
 import { contrastRatio, contrastReport, parseOklch, resolver } from "./contrast";
+import { defineTokens } from "./definitions";
 import { renderThemeCss, renderTokensCss, themeVariables } from "./render";
 import { createTheme, revidoTheme } from "./theme";
 import type { Mode, ThemeInput } from "./types";
@@ -141,19 +142,36 @@ describe("theme look values", () => {
 
   it("sets conversations on their own, with bubbles that follow the dialog corner until chat.radius is set", () => {
     const base = themeVariables(revidoTheme, "light");
-    expect(base["--chat"]).toBe(base["--background-canvas"]);
-    expect(base["--chat-incoming"]).toBe(base["--background-raised"]);
-    expect(base["--chat-outgoing"]).toBe(base["--primary-subtle"]);
-    expect(base["--chat-incoming-border"]).toBe(base["--border-subtle"]);
+    // By reference, so a stylesheet that sets only the older variable still colors conversations.
+    expect(base).toMatchObject({
+      "--chat": "var(--background-canvas)", "--chat-incoming": "var(--background-raised)", "--chat-outgoing": "var(--primary-subtle)",
+      "--chat-incoming-border": "var(--border-subtle)", "--chat-outgoing-border": "color-mix(in oklab, var(--primary) 15%, transparent)", "--radius-bubble": "var(--radius-dialog)",
+    });
+    for (const theme of [revidoTheme, createTheme({ name: "acme", surface: { page: 0, canvas: 100 }, border: { subtle: 0.5 }, colors: { brand: "#16A34A" } })]) {
+      for (const mode of ["light", "dark"] as const) {
+        // The resolved value in tokens.json is the one of the token it points at.
+        const { raw } = resolver(theme, mode);
+        for (const { name, ref } of defineTokens(theme).filter((token) => token.path.startsWith("color.chat."))) {
+          const source = ref?.[mode];
+          if (source) expect(raw(name), `${mode} ${name}`).toBe(raw(source));
+        }
+      }
+    }
 
-    expect(themeVariables(createTheme({ name: "acme", radius: { dialog: 16 } }), "light")["--radius-bubble"]).toBe("1rem");
+    expect(themeVariables(createTheme({ name: "acme", radius: { dialog: 16 } }), "light")).toMatchObject({ "--radius-dialog": "1rem", "--radius-bubble": "var(--radius-dialog)" });
     const chat = createTheme({ name: "acme", radius: { dialog: 16 }, chat: { radius: 8, surface: "page", incoming: { light: "sunken" }, border: { light: 0 } } });
     const [light, dark] = [themeVariables(chat, "light"), themeVariables(chat, "dark")];
     expect([light["--radius-bubble"], light["--radius-dialog"]]).toEqual(["0.5rem", "1rem"]);
-    expect([light["--chat"], dark["--chat"]]).toEqual([light["--background"], dark["--background"]]);
-    expect([light["--chat-incoming"], dark["--chat-incoming"]]).toEqual([light["--background-sunken"], dark["--background-raised"]]);
-    expect([alpha(chat, "chat-incoming-border"), alpha(chat, "chat-outgoing-border")]).toEqual([0, 0]);
-    expect(alpha(chat, "chat-outgoing-border", "dark")).toBeCloseTo(0.15);
+    expect([light["--chat"], dark["--chat"]]).toEqual(["var(--background)", "var(--background)"]);
+    expect([light["--chat-incoming"], dark["--chat-incoming"]]).toEqual(["var(--background-sunken)", "var(--background-raised)"]);
+    expect(alpha(chat, "chat-incoming-border")).toBe(0);
+    expect([light["--chat-outgoing-border"], dark["--chat-outgoing-border"]]).toEqual([0, 15].map((share) => `color-mix(in oklab, var(--primary) ${share}%, transparent)`));
+  });
+
+  it("keeps the line of a received bubble on border.subtle, times chat.border", () => {
+    const subtle = alpha(revidoTheme, "border-subtle");
+    expect(alpha(createTheme({ name: "acme", border: { subtle: 0 } }), "chat-incoming-border")).toBe(0);
+    expect(alpha(createTheme({ name: "acme", border: { subtle: 0.5 }, chat: { border: 3 } }), "chat-incoming-border")).toBeCloseTo(subtle * 1.5);
   });
 
   it("sets the sidebar on its own, away from the shell behind the page", () => {

@@ -37,3 +37,25 @@ it("applies the corners of a snapshot that has them", () => {
   expect(style.getPropertyValue("--radius-button")).toBe("0.5rem");
   expect(style.getPropertyValue("--radius-badge")).toBe("0.375rem");
 });
+
+it("keeps the conversations, labels and sidebar of a snapshot from before they had their own variables", () => {
+  const later = /^--(chat|label-|background-brand$|radius-bubble$|sidebar-marker$)/;
+  const older = Object.fromEntries(Object.entries(createKitThemeSnapshot(createTheme({ name: "acme", colors: { brand: "#136f53" } }))
+    .variables).filter(([name]) => !later.test(name)));
+  const style = styleOf({ version: 1, mode: "light", variables: older });
+  // Set on the scope itself, so each follows the snapshot and not the theme of the page around it.
+  expect(Object.fromEntries(["--chat", "--chat-incoming", "--chat-outgoing", "--chat-incoming-border", "--chat-outgoing-border", "--radius-bubble"]
+    .map((name) => [name, style.getPropertyValue(name)]))).toEqual({
+    "--chat": "var(--background-canvas)", "--chat-incoming": "var(--background-raised)", "--chat-outgoing": "var(--primary-subtle)",
+    "--chat-incoming-border": "var(--border-subtle)", "--chat-outgoing-border": "color-mix(in oklab, var(--primary) 15%, transparent)", "--radius-bubble": "var(--radius-dialog)",
+  });
+  expect(["--label-case", "--label-tracking", "--sidebar-marker"].map((name) => style.getPropertyValue(name))).toEqual(["uppercase", "0.025em", "0rem"]);
+  // Every variable a scope could take from the page around it is one of the snapshot's or one of these.
+  for (const name of Object.keys(createKitThemeSnapshot().variables)) expect(style.getPropertyValue(name), name).not.toBe("");
+});
+
+it("applies the conversations of a snapshot that has them", () => {
+  const theme = createKitThemeSnapshot(createTheme({ name: "acme", chat: { surface: "page", radius: 6 }, sidebar: { marker: 3 }, font: { labels: "sentence" } }));
+  const style = styleOf(theme);
+  expect(["--chat", "--radius-bubble", "--sidebar-marker", "--label-case"].map((name) => style.getPropertyValue(name))).toEqual(["var(--background)", "0.375rem", "0.1875rem", "none"]);
+});

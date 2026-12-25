@@ -3,6 +3,7 @@
 import { useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactElement, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
+import { touchTarget } from "../../lib/control-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 
 export type StepDotsVariant = "dots" | "lines";
@@ -117,6 +118,8 @@ export function StepDots({
       className={cn(
         "inline-flex min-w-0 items-center",
         size === "sm" ? "gap-1.5" : "gap-2",
+        // 24px from dot to dot, so each has its own part of the row to press.
+        "pointer-coarse:gap-4",
         framed && "rounded-pill border border-border bg-background-raised/90 px-2.5 py-1.5 shadow-card backdrop-blur-xs",
         className,
       )}
@@ -142,8 +145,9 @@ export function StepDots({
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
               "group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
-              // position-exception: invisible touch-target pseudo-element; the button's own relative is its containing block
-              "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]",
+              touchTarget,
+              // position-exception: half the gap at each side: wider would cover the dot beside it
+              "pointer-coarse:after:-inset-x-2",
             )}
           >
             <span

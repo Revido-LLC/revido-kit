@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { Toaster as Sonner, toast, type ToasterProps as SonnerProps } from "sonner";
 import { cn } from "../../lib/cn";
+import { touchTarget } from "../../lib/control-styles";
 
 export { toast };
 
@@ -16,8 +17,13 @@ const TOKEN_VARS = {
   "--border-radius": "var(--radius-card)",
 } as CSSProperties;
 
+/** Sonner's own distances, further from the edge where a phone's notch or home bar is. */
+const edge = (distance: string) => Object.fromEntries(["top", "right", "bottom", "left"].map((side) => [side, `max(${distance}, env(safe-area-inset-${side}, 0px))`]));
+const DESKTOP_OFFSET = edge("24px");
+const PHONE_OFFSET = edge("16px");
+
 /** Shared Kit interaction states for sonner's own buttons (action, cancel, close). */
-const toastButtonState = "outline-none transition-[background-color,color,opacity] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none";
+const toastButtonState = `${touchTarget} outline-none transition-[background-color,color,opacity] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none`;
 
 /**
  * Mount once near the app root; then call `toast("Saved")`,
@@ -34,6 +40,8 @@ export function Toaster({ className, style, toastOptions, position = "bottom-cen
     <Sonner
       position={position}
       gap={8}
+      offset={DESKTOP_OFFSET}
+      mobileOffset={PHONE_OFFSET}
       className={cn("z-toast!", className)}
       style={{ ...TOKEN_VARS, ...style }}
       toastOptions={{
@@ -46,8 +54,8 @@ export function Toaster({ className, style, toastOptions, position = "bottom-cen
           error: "border-destructive/50! [&_[data-icon]]:text-destructive",
           warning: "border-warning/50! [&_[data-icon]]:text-warning",
           info: "border-primary/50! [&_[data-icon]]:text-primary-text",
-          actionButton: `rounded-button font-medium ${toastButtonState}`,
-          cancelButton: `rounded-button ${toastButtonState}`,
+          actionButton: `relative rounded-button font-medium ${toastButtonState}`,
+          cancelButton: `relative rounded-button ${toastButtonState}`,
           closeButton: `rounded-control ${toastButtonState}`,
           ...toastOptions?.classNames,
         },

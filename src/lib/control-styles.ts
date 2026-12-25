@@ -25,8 +25,11 @@ export const controlIconSize = {
   compact: "[&_svg:not([class*='size-'])]:size-(--size-step-3-5)",
 } as const;
 
-/** iPhones zoom in on a focused field whose text is smaller than 16px; `lg` is the touch size. */
-const touchText = "pointer-coarse:text-base";
+/**
+ * iPhones zoom the page in on a focused field whose text is smaller than 16px, and stay zoomed. Everything that takes
+ * typing carries this class; with a mouse the text keeps the size of its control.
+ */
+export const touchText = "pointer-coarse:text-base";
 
 const common = [
   "min-w-0 border text-foreground",
@@ -99,10 +102,10 @@ export const controlInputVariants = cva([
 ], {
   variants: {
     size: {
-      sm: `${controlHeight.sm} px-2 text-xs`,
-      md: `${controlHeight.md} px-2.5 text-body`,
+      sm: `${controlHeight.sm} px-2 text-xs ${touchText}`,
+      md: `${controlHeight.md} px-2.5 text-body ${touchText}`,
       lg: `${controlHeight.lg} px-3 text-sm ${touchText}`,
-      compact: `${controlHeight.sm} px-2 text-xs`,
+      compact: `${controlHeight.sm} px-2 text-xs ${touchText}`,
     },
     variant: surfaces,
     shape: controlShapes,
@@ -118,10 +121,10 @@ export const controlMultilineVariants = cva([
 ], {
   variants: {
     size: {
-      sm: "px-2 text-xs",
-      md: "px-2.5 text-body",
+      sm: `px-2 text-xs ${touchText}`,
+      md: `px-2.5 text-body ${touchText}`,
       lg: `px-3 text-sm ${touchText}`,
-      compact: "px-2 text-xs",
+      compact: `px-2 text-xs ${touchText}`,
     },
     variant: surfaces,
   },
@@ -137,6 +140,14 @@ export const controlAffordanceVariants = cva(
     compact: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
   }, shape: controlShapes }, defaultVariants: { size: "md", shape: "control" } },
 );
+
+/**
+ * A 44px area to press on touch screens, on a control that is drawn smaller: invisible, centred on the control, and it
+ * moves nothing. The control itself is its containing block, so give it `relative` or another position.
+ */
+export const touchTarget =
+  // position-exception: invisible touch-target pseudo-element, centred on its own control
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
 
 /**
  * A button inside a field frame with a real 44px box (`size="lg"`). The box is taller than the 40px frame and centred

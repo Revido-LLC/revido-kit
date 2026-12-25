@@ -5,7 +5,7 @@ import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, 
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
 import { cn, cvaMerged } from "../../lib/cn";
-import { actionIconColor, controlHeight, controlIconSize } from "../../lib/control-styles";
+import { actionIconColor, controlHeight, controlIconSize, touchTarget } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
 import { pressShadow } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -25,9 +25,7 @@ export const buttonVariants = cvaMerged(
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     actionIconColor,
     "cursor-pointer select-none",
-    // Coarse pointers get a 44px hit area through an invisible pseudo-element centred on the button.
-    // position-exception: invisible touch-target pseudo-element; the button's own `relative` is its containing block
-    "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]",
+    touchTarget,
   ],
   {
     variants: {

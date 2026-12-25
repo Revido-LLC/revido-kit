@@ -31,6 +31,7 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { touchTarget } from "../../lib/control-styles";
 import { rowState, tableStyle } from "../../lib/surface-styles";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
@@ -276,6 +277,7 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
 }
 
 const endAlignClassName = "text-end tabular-nums";
+const selectionBox = `relative flex items-center justify-center ${touchTarget}`;
 
 export function DataTable<TData extends { id: string }>({
   data,
@@ -460,7 +462,7 @@ export function DataTable<TData extends { id: string }>({
                 style={selectionStyle}
                 className={cn("h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
-                <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
+                <AriaCheckbox slot="selection" isDisabled={loading} className={selectionBox}>
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                     <span
                       className={checkboxBoxClassName({
@@ -503,7 +505,7 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className={cn("group/sort inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
+                      className={cn(touchTarget, "group/sort relative inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
                       <table.FlexRender header={header} />
@@ -562,7 +564,7 @@ export function DataTable<TData extends { id: string }>({
               >
                 {selectable ? (
                   <Cell key="select" style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
-                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
+                    <AriaCheckbox slot="selection" className={selectionBox} aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
                           className={checkboxBoxClassName({

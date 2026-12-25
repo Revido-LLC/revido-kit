@@ -33,6 +33,18 @@
   h3 {
     letter-spacing: -0.012em;
   }
+
+  /* On touch, two quick taps on a control are two presses, not a zoom, and a long press does not select its text. */
+  @media (pointer: coarse) {
+    button,
+    label,
+    summary,
+    [role="button"] {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
 }
 
 @layer components {

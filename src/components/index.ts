@@ -36,6 +36,7 @@ export * from "./description-list";
 export * from "./dialog";
 export * from "./display-options";
 export * from "./editable-title";
+export * from "./email-message";
 export * from "./empty-state";
 export * from "./file-preview";
 export * from "./field";

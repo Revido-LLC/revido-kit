@@ -18,6 +18,8 @@ export interface AttachmentCardProps extends Omit<HTMLAttributes<Element>, "chil
   onOpen?: (item: AttachmentItem) => void;
   /** Accessible action name. Pass a translation for non-English UIs. @default `Open ${item.name}` */
   openLabel?: string;
+  /** `lg`: a roomier tile with a tinted square per kind of file, for reading surfaces such as EmailMessage. @default "md" */
+  size?: "md" | "lg";
   /** Ref to the card's link or focusable text root. */
   ref?: Ref<HTMLElement>;
 }
@@ -36,6 +38,15 @@ export function attachmentTypeLabel(item: AttachmentItem): string {
   return "File";
 }
 
+/** Category tones: they say what kind of file it is, never a state. */
+const KIND_TILE: Record<string, string> = {
+  PDF: "bg-badge-category-3 text-category-3",
+  Excel: "bg-badge-category-2 text-category-2",
+  CSV: "bg-badge-category-2 text-category-2",
+  Word: "bg-badge-primary text-primary-text",
+  Image: "bg-badge-category-1 text-category-1",
+};
+
 function middleName(name: string): string {
   if (name.length <= 24) return name;
   const dot = name.lastIndexOf(".");
@@ -45,23 +56,25 @@ function middleName(name: string): string {
 }
 
 /** A sent file card or image thumbnail. Use below message text; draft uploads use AttachmentChip. */
-export function AttachmentCard({ item, typeLabel, onOpen, openLabel, className, ref, ...props }: AttachmentCardProps) {
+export function AttachmentCard({ item, typeLabel, onOpen, openLabel, size: cardSize = "md", className, ref, ...props }: AttachmentCardProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
   const { pressProps, isPressed } = usePress({ onPress: () => onOpen?.(item) });
   const { hoverProps, isHovered } = useHover({});
   const [failedUrl, setFailedUrl] = useState<string>();
-  const label = typeLabel ?? t(attachmentTypeLabel(item) as KitMessageKey);
+  const kind = attachmentTypeLabel(item);
+  const large = cardSize === "lg";
+  const label = typeLabel ?? t(kind as KitMessageKey);
   const size = formatFileSize(item.size, locale);
   const accessibleName = `${item.name}, ${label}, ${size}`;
   const Icon = attachmentIcon(item.type, item.name);
   const preview = Boolean(item.previewUrl && (item.type.toLowerCase().startsWith("image/") || /\.(png|jpe?g|gif|webp|svg|avif|heic)$/i.test(item.name)) && failedUrl !== item.previewUrl);
   const classes = cn(preview
     ? "inline-flex h-(--size-step-30) max-w-(--size-step-40) shrink-0 overflow-hidden rounded-card border border-border bg-background-raised outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    : "inline-flex max-w-(--size-step-64) min-w-0 items-center gap-2 rounded-card border border-border bg-background-raised px-2.5 py-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring", className);
+    : cn("inline-flex max-w-(--size-step-64) min-w-0 items-center border border-border bg-background-raised text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring", large ? "gap-3 rounded-dialog p-2.5 pe-4 text-body" : "gap-2 rounded-card px-2.5 py-2 text-xs"), className);
   const content = preview
     ? <img data-slot="attachment-thumbnail" src={item.previewUrl} alt={item.name} title={item.name} onError={() => setFailedUrl(item.previewUrl)} className="h-full w-full max-w-(--size-step-40) rounded-card object-cover" />
-    : <><span aria-hidden className="flex size-(--size-step-8) shrink-0 items-center justify-center rounded-control bg-muted text-foreground-tertiary"><Icon className="size-(--size-step-4)" /></span><span className="min-w-0"><span data-slot="attachment-name" title={item.name} className="block truncate font-medium">{middleName(item.name)}</span><span data-slot="attachment-detail" className="block text-2xs text-foreground-tertiary">{label} · {size}</span></span></>;
+    : <><span aria-hidden className={cn("flex shrink-0 items-center justify-center rounded-control", large ? "size-(--size-step-9)" : "size-(--size-step-8)", large && KIND_TILE[kind] ? KIND_TILE[kind] : "bg-muted text-foreground-tertiary")}><Icon className={large ? "size-(--size-step-5)" : "size-(--size-step-4)"} /></span><span className="min-w-0 text-start"><span data-slot="attachment-name" title={item.name} className="block truncate font-medium">{middleName(item.name)}</span><span data-slot="attachment-detail" className="block text-2xs text-foreground-tertiary">{label} · {size}</span></span></>;
   if (onOpen) return <button ref={ref as Ref<HTMLButtonElement>} type="button" {...mergeProps(props, pressProps, hoverProps)} aria-label={openLabel ?? t("Open {name}", { name: item.name })} data-slot="attachment-card" data-hovered={isHovered || undefined} data-pressed={isPressed || undefined} className={cn(classes, "cursor-pointer data-[hovered]:bg-background-hover data-[pressed]:bg-background-active")}>{content}</button>;
   if (item.href) return <AriaLink ref={ref as Ref<HTMLAnchorElement>} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={accessibleName} data-slot="attachment-card" className={classes} {...props}>{content}</AriaLink>;
   return <span ref={ref as Ref<HTMLSpanElement>} role="text" tabIndex={0} aria-label={accessibleName} data-slot="attachment-card" className={classes} {...props}>{content}</span>;

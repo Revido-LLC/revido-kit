@@ -58,7 +58,8 @@ After a change to how something looks, look at it: `pnpm look <slug…>` saves o
 per component to `site/.look/` (or `--out <folder>`) and prints each path. Add
 `--examples` for every documented example, `--mode both`, `--width 390` for a phone,
 `--set <createTheme path>=<value>` for a theme and `--compare` to put the default beside
-it. It uses the site's dev server, or starts one. `--url https://kit.revido.co` shows the
+it. `pnpm look inbox --screen --width 1440` shows one screen at full window size, without a
+box around it. It uses the site's dev server, or starts one. `--url https://kit.revido.co` shows the
 released Kit. The same view for people is `/playground` on the site; its address holds
 the whole view (`site/src/features/playground/model.ts`). A new theme value belongs there too.
 

@@ -4,6 +4,7 @@
 //   pnpm look button badge                                  the Kit default, light
 //   pnpm look tabs --set radius.button=8 --set shadow.card=0 --mode both --compare
 //   pnpm look invoice-review --width 390 --examples --out /tmp/shots
+//   pnpm look inbox --screen --width 1440                 one screen that fills the window, like the real app
 //   pnpm look button --url https://kit.revido.co            the released Kit instead of this checkout
 //
 // Theme values use their createTheme() path. Without --url it uses this checkout's dev server, and starts one when none
@@ -25,6 +26,7 @@ const {values, positionals} = parseArgs({
     mode: {type: 'string', default: 'light'},
     compare: {type: 'boolean', default: false},
     examples: {type: 'boolean', default: false},
+    screen: {type: 'boolean', default: false},
     width: {type: 'string', default: '1280'},
     out: {type: 'string', default: resolve(site, '.look')},
     url: {type: 'string'},
@@ -69,7 +71,7 @@ try {
   const params = [
     ...(positionals.length > 0 ? [`show=${positionals.join(',')}`] : []),
     ...values.set.map(entry => entry.replace('=#', '=')),
-    `mode=${values.mode}`, `compare=${values.compare ? 1 : 0}`, `examples=${values.examples ? 1 : 0}`, 'bare=1',
+    `mode=${values.mode}`, `compare=${values.compare ? 1 : 0}`, `examples=${values.examples ? 1 : 0}`, values.screen ? 'screen=1' : 'bare=1',
   ];
   const address = `${origin}/playground?${params.join('&')}`;
   const page = await browser.newPage({viewport: {width: Number(values.width), height: 900}, reducedMotion: 'reduce'});

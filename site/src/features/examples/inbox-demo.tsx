@@ -20,8 +20,8 @@ type Tone = 'category-1' | 'category-2' | 'category-3' | 'category-4';
 interface Item {id: string; name: string; company?: boolean; channel: Channel; time: string; preview: string; label?: [string, Tone]; reply?: {text: string; value?: string}; owner?: string; unread?: boolean; address: string}
 
 const items: Item[] = [
-  {id: 'hanna', name: 'Hanna Vos', channel: 'chat', time: '10:32', preview: 'Is my bike ready today?', label: ['Repair', 'category-1'], reply: {text: 'Chain and brake pads replaced', value: '€ 84.50'}, owner: 'Milan Peters', address: '+31 20 555 0142'},
-  {id: 'club', name: 'Riverside Cycling Club', company: true, channel: 'email', time: '09:41', preview: 'Spring check for twelve bikes', label: ['Quote', 'category-2'], reply: {text: 'Quote with two dates', value: '€ 1,284.00'}, owner: 'Ines Costa', unread: true, address: 'club@example.org'},
+  {id: 'hanna', name: 'Hanna Vos', channel: 'chat', time: '10:32', preview: 'Is my bike ready today?', label: ['Repair', 'category-1'], reply: {text: 'Chain and brake pads replaced', value: '€\u00a084.50'}, owner: 'Milan Peters', address: '+31 20 555 0142'},
+  {id: 'club', name: 'Riverside Cycling Club', company: true, channel: 'email', time: '09:41', preview: 'Spring check for twelve bikes', label: ['Quote', 'category-2'], reply: {text: 'Quote with two dates', value: '€\u00a01,284.00'}, owner: 'Ines Costa', unread: true, address: 'club@example.org'},
   {id: 'tom', name: 'Tom Okafor', channel: 'chat', time: '09:05', preview: 'My rear wheel clicks when I ride uphill', label: ['Repair', 'category-1'], reply: {text: 'Free check on Thursday'}, unread: true, address: '+31 20 555 0177'},
   {id: 'ana', name: 'Ana Lima', channel: 'email', time: 'Yesterday', preview: 'Invoice for the new saddle', label: ['Billing', 'category-3'], owner: 'Milan Peters', address: 'ana@example.net'},
   {id: 'sam', name: 'Sam Reyes', channel: 'chat', time: 'Yesterday', preview: 'Thanks, it rides like new!', address: '+31 20 555 0119'},
@@ -30,8 +30,8 @@ const items: Item[] = [
 
 /** The prepared answers in full, per conversation. */
 const replies: Record<string, string> = {
-  hanna: 'Hi Hanna, your bike is ready. We replaced the chain and both brake pads. The total is € 84.50. You can collect it today until 18:00.',
-  club: 'Hi Joris,\n\nWe can check all twelve bikes on Tuesday 3 or Thursday 5 March. The total is € 1,284.00, small parts included.\n\nWhich day suits the club best?\n\nKind regards,\nInes',
+  hanna: 'Hi Hanna, your bike is ready. We replaced the chain and both brake pads. The total is €\u00a084.50. You can collect it today until 18:00.',
+  club: 'Hi Joris,\n\nWe can check all twelve bikes on Tuesday 3 or Thursday 5 March. The total is €\u00a01,284.00, small parts included.\n\nWhich day suits the club best?\n\nKind regards,\nInes',
   tom: 'Hi Tom, that sounds like a loose spoke. Can you bring the bike on Thursday? The check is free.',
 };
 
@@ -85,7 +85,7 @@ function ChatMessages({sent}: {sent: readonly string[]}) {
       <ChatBubble messageId="2" sender="Hanna Vos" direction="in" position="last" time="16:21" text="And the front brake squeals when it rains. Could you check both?" />
     </ChatMessageGroup>
     <ChatMessageGroup direction="out" sender="Milan Peters" showSender={false}>
-      <ChatBubble messageId="3" sender="Milan Peters" direction="out" position="single" time="17:05" status="read" text="Hi Hanna, we will replace the chain and check the brake pads. I expect it to stay below € 90." />
+      <ChatBubble messageId="3" sender="Milan Peters" direction="out" position="single" time="17:05" status="read" text={'Hi Hanna, we will replace the chain and check the brake pads. I expect it to stay below €\u00a090.'} />
     </ChatMessageGroup>
     <ChatDaySeparator>Today</ChatDaySeparator>
     <ChatMessageGroup direction="in" sender="Hanna Vos" showSender={false}>
@@ -131,7 +131,7 @@ function ReplyArea({item, onSend}: {item: Item; onSend: (text: string) => void})
 function CustomerPanel({item}: {item: Item}) {
   return <aside aria-label="Customer" className="hidden w-(--size-step-72) shrink-0 flex-col gap-6 overflow-y-auto border-s border-border-subtle p-6 @min-[80rem]/inbox:flex">
     <div className="flex flex-col items-center gap-1 text-center"><Person item={item} size="2xl" /><h3 className="pt-2 text-base font-semibold">{item.name}</h3><p className="text-body text-foreground-tertiary">Customer since 2024</p></div>
-    <DescriptionList items={[{term: channelName[item.channel], description: item.address}, {term: 'Last repair', description: '12 January'}, {term: 'Bikes', description: item.company ? '12' : '1'}]} />
+    <DescriptionList items={[{term: channelName[item.channel], details: item.address}, {term: 'Last repair', details: '12 January'}, {term: 'Bikes', details: item.company ? '12' : '1'}]} />
   </aside>;
 }
 

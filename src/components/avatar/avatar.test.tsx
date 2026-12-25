@@ -248,7 +248,7 @@ describe("Avatar color", () => {
   it("picks the same color for a name every time, whatever its case and spacing, and spreads names over the palette", () => {
     expect(avatarColorFor("Ada Lovelace")).toBe(avatarColorFor("  ada  LOVELACE "));
     // Written down, so a change of the function that would recolor everyone does not pass unseen.
-    expect(["Ada Lovelace", "Grace Hopper", "Alan Turing", "Łukasz Żak", "山田太郎"].map(avatarColorFor)).toMatchInlineSnapshot();
+    expect(["Ada Lovelace", "Grace Hopper", "Alan Turing", "Łukasz Żak", "山田太郎"].map(avatarColorFor)).toEqual(["lime", "cyan", "red", "blue", "blue"]);
     const first = ["Ana", "Ben", "Cleo", "Dan", "Eva", "Finn", "Gus", "Hana", "Ivo", "Jun"];
     const last = ["Costa", "Meyer", "Okafor", "Silva", "Tan", "Weber", "Young", "Zhou"];
     const counts = new Map<string, number>();

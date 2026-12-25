@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
-import { Home, Settings, Users } from "lucide-react";
-import { AppFrame, Avatar, Button, Menu, MenuItem, MenuTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle } from "../../src/components";
+import { Bell, CircleHelp, Home, Settings, Users } from "lucide-react";
+import { AppFrame, Avatar, Button, Menu, MenuItem, MenuTrigger, Popover, PopoverTrigger, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../../src/components";
 import { KitProvider } from "../../src/providers/kit-provider";
 import { clampToSrgb, createTheme, renderTokensCss } from "../../src/tokens";
 import "./style.css";
@@ -24,6 +24,16 @@ const nav = (
         <SidebarSection icon={<Settings />} label="Setup"><SidebarItem icon={<Users />}>Team</SidebarItem></SidebarSection>
       </SidebarGroup>
     </SidebarContent>
+    <SidebarFooter>
+      <PopoverTrigger>
+        <SidebarItem icon={<Bell />} count={3} badgeLabel="3 unread">Notifications</SidebarItem>
+        <Popover aria-label="Notifications"><Button variant="secondary">Mark all read</Button></Popover>
+      </PopoverTrigger>
+      <MenuTrigger>
+        <SidebarItem icon={<CircleHelp />}>Help</SidebarItem>
+        <Menu><MenuItem id="keys">Shortcuts</MenuItem></Menu>
+      </MenuTrigger>
+    </SidebarFooter>
   </Sidebar>
 );
 
@@ -32,6 +42,7 @@ createRoot(document.getElementById("root")!).render(
     <SidebarProvider defaultCollapsed={params.has("rail")}>
       <AppFrame className="h-dvh" sidebar={nav}>
         <header data-testid="bar" className="sticky top-0 z-sticky-header flex shrink-0 justify-between bg-background p-2">
+          <SidebarTrigger />
           <Button>Save</Button>
           <MenuTrigger><Button variant="secondary">More</Button><Menu><MenuItem id="a">Print</MenuItem><MenuItem id="b">Split</MenuItem></Menu></MenuTrigger>
         </header>

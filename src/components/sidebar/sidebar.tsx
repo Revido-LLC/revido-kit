@@ -20,7 +20,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
+import { Button as AriaButton, Focusable, Link as AriaLink, PopoverContext, useSlottedContext, type PressEvent } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
@@ -181,21 +181,26 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
   // While peeking: Escape anywhere and a press outside the panel close it.
   // (Document-level, because the control that opened the peek is replaced
   // when the rail expands, so focus may no longer be inside the panel.)
+  // Not while a row's own menu or popover is open: that sits outside the panel, and is anchored to it.
+  const endPeek = useCallback(() => {
+    if (!panelRef.current?.querySelector('[aria-haspopup][aria-expanded="true"]')) setPeeking(false);
+  }, [setPeeking]);
   useEffect(() => {
     if (!peeking) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPeeking(false);
+      if (event.key === "Escape") endPeek();
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) setPeeking(false);
+      if (!panelRef.current?.contains(event.target as Node)) endPeek();
     };
-    document.addEventListener("keydown", onKeyDown);
+    // While capturing: a focused row with a tooltip keeps its key presses to itself.
+    document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("pointerdown", onPointerDown);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [peeking, setPeeking]);
+  }, [peeking, endPeek]);
 
   return (
     <>
@@ -219,7 +224,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
         onMouseLeave={() => {
           if (!peeking) return;
           cancelClose();
-          closeTimer.current = setTimeout(() => setPeeking(false), 200);
+          closeTimer.current = setTimeout(endPeek, 200);
         }}
         className={cn(
           "group/sidebar relative flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
@@ -451,7 +456,9 @@ export interface SidebarItemProps {
 /**
  * One navigation row: icon + label, 32px, tinted when active. In the rail it
  * shows the icon only, with the label as a right-hand tooltip and still in
- * the accessible name. Navigating closes a peeking sidebar.
+ * the accessible name. Navigating closes a peeking sidebar and the mobile sheet.
+ *
+ * Also works as the button of a `PopoverTrigger` or `MenuTrigger`: it opens that and the sidebar stays.
  */
 export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, countTone, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
@@ -460,7 +467,11 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     .map((value) => (value === true ? "true" : value))
     .find((value): value is "page" | "true" => value === "page" || value === "true");
   const active = isActive ?? current !== undefined;
-  const closeAfterPress = () => {
+  // Set by the trigger around this row. The ref is the element it anchors to, so a trigger further out does not count.
+  const popup = useSlottedContext(PopoverContext);
+  const isTrigger = !href && !asChild && (popup?.trigger === "DialogTrigger" || popup?.trigger === "MenuTrigger");
+  const closeAfterPress = (event?: PressEvent) => {
+    if (isTrigger && popup?.triggerRef?.current === event?.target) return;
     setPeeking(false);
     if (isMobile) setMobileOpen(false);
   };
@@ -509,11 +520,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     <AriaButton
       {...shared}
       isDisabled={isDisabled}
-      onPress={() => {
+      // React Aria sets this itself for a menu, and only for a menu.
+      aria-haspopup={popup?.trigger === "DialogTrigger" ? "dialog" : undefined}
+      onPress={(event) => {
         onPress?.();
-        closeAfterPress();
+        closeAfterPress(event);
       }}
-      className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
+      className={cn(itemClass(active), isTrigger && !active && "pressed:bg-background-active pressed:text-foreground", isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
     >
       {content}
     </AriaButton>
@@ -718,8 +731,7 @@ export interface SidebarAccountProps {
  * rail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.
  *
  * Use it for the signed-in person's menu (switch account, language, sign out). Not for
- * navigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the
- * mobile sheet on press, and that would close the menu it opens.
+ * navigation: that is `SidebarItem`.
  */
 export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label": ariaLabel, isPending = false, className }: SidebarAccountProps) {
   const { isRail } = useSidebar();

@@ -3,6 +3,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { forwardRef, type AnchorHTMLAttributes } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
+import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import { examples, meta } from "./sidebar.examples";
 import {
   Sidebar,
@@ -563,5 +565,83 @@ describe("SidebarSection header label", () => {
     const label = within(header).getByText("Give feedback and status");
     expect(label).toHaveClass("break-words");
     expect(label).not.toHaveClass("truncate");
+  });
+});
+
+describe("SidebarItem as a trigger", () => {
+  const nav = (
+    <Sidebar aria-label="Main">
+      <SidebarContent>
+        <SidebarSection icon={<svg />} label="Setup"><SidebarItem href="/team">Team</SidebarItem></SidebarSection>
+      </SidebarContent>
+      <SidebarFooter>
+        <PopoverTrigger>
+          <SidebarItem icon={<svg />} count={3} badgeLabel="3 unread">Notifications</SidebarItem>
+          <Popover aria-label="Notifications"><button>Mark all read</button></Popover>
+        </PopoverTrigger>
+        <MenuTrigger>
+          <SidebarItem icon={<svg />}>Help</SidebarItem>
+          <Menu><MenuItem id="keys">Shortcuts</MenuItem></Menu>
+        </MenuTrigger>
+      </SidebarFooter>
+    </Sidebar>
+  );
+  const row = (name: RegExp) => screen.getByRole("button", { name });
+  const escape = () => { fireEvent.keyDown(document.activeElement!, { key: "Escape" }); fireEvent.keyUp(document.activeElement!, { key: "Escape" }); };
+
+  it.each([false, true])("opens its popover, says so and gets the focus back (rail: %s)", async (collapsed) => {
+    render(<KitProvider><SidebarProvider defaultCollapsed={collapsed}>{nav}</SidebarProvider></KitProvider>);
+    const trigger = row(/^Notifications/);
+    expect(trigger).toHaveAccessibleName("Notifications 3 unread");
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(within(trigger).getByText("3")).toHaveAttribute("data-slot", "count-chip");
+    act(() => trigger.focus());
+    fireEvent.click(trigger);
+    expect(await screen.findByRole("dialog", { name: "Notifications" })).toBeInTheDocument();
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    escape();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("opens a menu", async () => {
+    render(<KitProvider><SidebarProvider>{nav}</SidebarProvider></KitProvider>);
+    expect(row(/^Help/)).toHaveAttribute("aria-haspopup", "true");
+    fireEvent.click(row(/^Help/));
+    expect(await screen.findByRole("menuitem", { name: "Shortcuts" })).toBeInTheDocument();
+  });
+
+  it("leaves the mobile sheet open", async () => {
+    render(<KitProvider><SidebarProvider defaultMobileOpen>{nav}</SidebarProvider></KitProvider>);
+    fireEvent.click(within(screen.getByRole("dialog", { name: "Main" })).getByRole("button", { name: /^Notifications/ }));
+    expect(await screen.findByRole("button", { name: "Mark all read" })).toBeInTheDocument();
+    expect(document.querySelector("[data-mobile]")).toBeInTheDocument();
+  });
+
+  it("holds a peeking sidebar open until the popover is closed", async () => {
+    render(<KitProvider><SidebarProvider defaultCollapsed>{nav}</SidebarProvider></KitProvider>);
+    fireEvent.click(row(/^Setup/));
+    expect(sidebar()).toHaveAttribute("data-peeking");
+    act(() => row(/^Notifications/).focus());
+    fireEvent.click(row(/^Notifications/));
+    await screen.findByRole("dialog", { name: "Notifications" });
+    fireEvent.pointerDown(document.body);
+    expect(sidebar()).toHaveAttribute("data-peeking");
+    escape();
+    await waitFor(() => expect(row(/^Notifications/)).toHaveFocus());
+    expect(sidebar()).toHaveAttribute("data-peeking");
+    escape();
+    expect(sidebar()).not.toHaveAttribute("data-peeking");
+  });
+
+  it("still closes the sheet for a row that is no trigger", () => {
+    const onPress = vi.fn();
+    render(<KitProvider><SidebarProvider defaultMobileOpen><Sidebar aria-label="Main"><SidebarItem onPress={onPress}>Refresh</SidebarItem></Sidebar></SidebarProvider></KitProvider>);
+    const item = within(screen.getByRole("dialog", { name: "Main" })).getByRole("button", { name: "Refresh" });
+    expect(item).not.toHaveAttribute("aria-haspopup");
+    fireEvent.click(item);
+    expect(onPress).toHaveBeenCalledOnce();
+    expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
   });
 });

@@ -1,9 +1,10 @@
 "use client";
 
-import { BarChart3, FolderKanban, Home, Inbox, Languages, LogOut, Pin, Plus, Settings, Shield, Users } from "lucide-react";
+import { BarChart3, Bell, FolderKanban, Home, Inbox, Languages, LogOut, Pin, Plus, Settings, Shield, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Menu, MenuItem, MenuSeparator } from "../menu/menu";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import {
   Sidebar,
   SidebarAccount,
@@ -325,7 +326,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Totals and attention",
-      description: "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row.",
+      description: "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
       render: () => (
         <Frame>
           <SidebarProvider>
@@ -337,12 +338,22 @@ export const { meta, examples } = defineExamples(
                   <SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
                 </SidebarGroup>
               </SidebarContent>
+              <SidebarFooter>
+                <PopoverTrigger>
+                  <SidebarItem icon={<Bell />} count={2} badgeLabel="2 unread">Notifications</SidebarItem>
+                  <Popover aria-label="Notifications">Two orders are ready to ship.</Popover>
+                </PopoverTrigger>
+              </SidebarFooter>
             </Sidebar></SidebarColumn>
           </SidebarProvider>
         </Frame>
       ),
       code: `<SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
-<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>`,
+<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
+<PopoverTrigger>
+  <SidebarItem icon={<Bell />} count={2} badgeLabel="2 unread">Notifications</SidebarItem>
+  <Popover aria-label="Notifications">…</Popover>
+</PopoverTrigger>`,
     },
     {
       name: "Primary action",

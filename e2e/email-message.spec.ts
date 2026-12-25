@@ -1,4 +1,7 @@
+import { createRequire } from "node:module";
 import { expect, test } from "./test";
+
+const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
 const open = (query: string) => `/email-message.html?${query}`;
 
@@ -43,3 +46,18 @@ test("opening an email leaves its name and date in place", async ({ page }) => {
     expect(await top('[data-slot="email-sender"]') - await top("time")).toBe(before);
   }
 });
+
+for (const [look, query] of [["light", ""], ["dark", "theme=dark"], ["right-to-left", "dir=rtl"]] as const) for (const width of [390, 900]) {
+  test(`axe finds nothing in ${look} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(open(query));
+    await page.getByRole("button", { name: "Show quoted text" }).click();
+    for (const trigger of await page.locator('[data-slot="email-recipients"]').all()) await trigger.click();
+    await page.addScriptTag({ path: axePath });
+    const found = await page.evaluate(async () => {
+      const { violations } = await (window as unknown as { axe: { run: (selector: string) => Promise<{ violations: { id: string; nodes: { html: string; failureSummary?: string }[] }[] }> } }).axe.run('[data-slot="email-message"], [data-slot="email-thread"]');
+      return violations.map(({ id, nodes }) => ({ id, nodes: nodes.map(({ html, failureSummary }) => `${html} ${failureSummary}`) }));
+    });
+    expect(found).toEqual([]);
+  });
+}

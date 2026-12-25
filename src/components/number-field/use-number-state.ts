@@ -11,9 +11,14 @@ function tidy(value: number): number {
 export interface KitNumberState extends NumberFieldState {
   /** Tells the state which browser event the next `setInputValue` comes from. */
   noteEdit: (event: Event) => void;
+  /** Tells the state what is selected right before an edit, so that replacing a number is not taken for adding to it. */
+  noteSelection: (selection: EditSelection) => void;
   /** Where the decimals start in the shown text, or -1. */
   decimalAt: number;
 }
+
+/** The text before an edit and the part of it that was selected. */
+interface EditSelection { text: string; start: number; end: number }
 
 /**
  * React Aria's number field state with the Kit's own reading of numbers. React Aria drops the separators a locale does
@@ -50,6 +55,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
   }
 
   const edit = useRef<Event | null>(null);
+  const selection = useRef<EditSelection | null>(null);
 
   // React Aria's state keeps doing the validation, on our number.
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
@@ -84,6 +90,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     ...base,
     inputValue: shown.text,
     noteEdit: (event) => { edit.current = event; },
+    noteSelection: (next) => { selection.current = next; },
     decimalAt: text.decimalAt(shown.text, shown.inserted),
     setInputValue: (nextText) => {
       const event = edit.current;
@@ -100,7 +107,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
     // Autofill and dictation replace the whole text; every other edit adds to what is there.
-    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted)) && text.isPartial(candidate, minValue, maxValue),
+    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted, selection.current)) && text.isPartial(candidate, minValue, maxValue),
     canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
     canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
     // From empty the first step lands on the range's own edge, or on 0.
@@ -199,11 +206,22 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
       return range && at !== -1 ? range.start + at : -1;
     },
     /** True when an edit puts a second number into one that keeps its decimals. */
-    joins: (previous: string, next: string, inserted: string) => {
+    joins: (previous: string, next: string, inserted: string, selection: EditSelection | null = null) => {
       const range = find(previous);
       const at = range ? decimalIndex(previous.slice(range.start, range.end), separators, inserted) : -1;
-      const pasted = insertedText(previous, next);
-      return range !== null && at !== -1 && joinsNumbers(next.replace(pasted, ""), previous[range.start + at], pasted, separators);
+      if (range === null || at === -1) return false;
+      let pasted = insertedText(previous, next);
+      let kept = next.replace(pasted, "");
+      // 250.5 replaced by 1,250.5 looks like "1," put before it: only the selection tells.
+      if (selection?.text === previous) {
+        const before = previous.slice(0, selection.start);
+        const after = previous.slice(selection.end);
+        if (next.length >= before.length + after.length && next.startsWith(before) && next.endsWith(after)) {
+          pasted = next.slice(before.length, next.length - after.length);
+          kept = before + after;
+        }
+      }
+      return joinsNumbers(kept, previous[range.start + at], pasted, separators);
     },
     isPercent: style === "percent",
     isDecimal: (char: string) => char === separators.decimal || char === "٫",

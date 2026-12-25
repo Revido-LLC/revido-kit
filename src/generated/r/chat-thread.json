@@ -18,7 +18,7 @@
     {
       "path": "components/chat-thread.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-thread\n// Supply your own: edit, send\nimport { ChatThread, ChatBubble, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\", \"m2\"]} className=\"h-(--size-step-72)\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"Your order is on its way.\" status=\"read\" />\n      <ChatBubble messageId=\"m2\" sender=\"You\" direction=\"out\" status=\"draft\" text=\"Prepared reply\" onOpen={edit} openLabel=\"Edit reply\" footer={<Button size=\"sm\" onPress={send}>Send</Button>} />\n    </ChatThread>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"Your order is on its way.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -28,7 +28,7 @@ Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply acc
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `editor` (required) | `ReactNode` |  | Editor node placed in chat composer shell; provide it when composing a new message. |
-| `leading` | `ReactNode` |  | Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier. |
+| `leading` | `ReactNode` |  | Controls before the editor, such as attach. |
 | `top` | `ReactNode` |  | Reply/edit preview above the composer controls. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in chat composer shell; use it for metadata or a secondary control. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
@@ -87,7 +87,7 @@ Usage fragment · Supply the application values shown below.
     },
     "leading": {
       "x-kit": "node",
-      "description": "Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier."
+      "description": "Controls before the editor, such as attach."
     },
     "editor": {
       "x-kit": "node",
@@ -115,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-composer-shell/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-composer-shell/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatComposerShell.)
 
 ## Unsupported props
 

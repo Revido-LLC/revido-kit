@@ -87,7 +87,7 @@ test.describe('every component page, as shipped',()=>{
 
  test('no other page scrolls sideways on a phone',async({page})=>{
   await page.setViewportSize({width:375,height:812});
-  for(const path of ['/','/docs','/components','/examples','/examples/invoice-review','/examples/event-explorer','/examples/monitor-settings','/build','/share']){
+  for(const path of ['/','/docs','/components','/examples','/examples/inbox','/examples/invoice-review','/examples/event-explorer','/examples/monitor-settings','/build','/share']){
    await page.goto(path);
    await expect(page.locator('#main-content')).toBeVisible();
    expect(await overflow(page),path).toBeLessThanOrEqual(0);

@@ -95,8 +95,8 @@ export interface EmailMessageProps extends Omit<HTMLAttributes<HTMLElement>, "ch
   onExpandedChange?: (expanded: boolean) => void;
 }
 
-/** 15px on a 24px line: the reading size of an email, between the scale's 14 and 16. Rich text inside follows it. */
-const READING = "text-[0.9375rem] leading-6 [&_[data-slot=prose]]:text-[0.9375rem] [&_[data-slot=prose]]:leading-6";
+/** The reading size of an email. Rich text inside follows it. */
+const READING = "text-reading [&_[data-slot=prose]]:text-reading";
 /** Pictures shrink; text keeps a readable line; a wide table keeps its columns and scrolls. */
 const CONTENT = "[&_img]:h-auto [&_img]:max-w-full [&_:is(p,ul,ol,blockquote)]:max-w-prose [&_[data-slot=prose]_table]:table-auto";
 

@@ -3,7 +3,7 @@ import registry from '@revido/kit/registry.json';
 import {notFound} from 'next/navigation';
 import {relatedComponentPath} from '../../../features/catalog/documentation';
 import {WorkflowDemo} from '../../../features/examples/workflow-demo';
-import {workflowExamples} from '../../../features/examples/workflow-examples';
+import {inspirationOf, workflowExamples} from '../../../features/examples/workflow-examples';
 import {kitStarterUrl} from '../../../features/home/agent-start';
 import {StructuredData} from '../../../features/seo/json-ld';
 import {pageMetadata, trimDescription} from '../../../features/seo/metadata';
@@ -33,21 +33,22 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
   const example = workflowExamples.find(item => item.slug === workflow);
   if (!example) notFound();
 
+  const wide = 'wide' in example;
   return <main id="main-content" tabIndex={-1} className={styles.page}>
     <StructuredData data={[examplePageJsonLd(example), breadcrumbJsonLd([{name: 'Examples', path: '/examples'}, {name: example.title, path: `/examples/${example.slug}`}])]} />
     <Link href="/examples" variant="subtle" className={styles.workflowBack}>All examples</Link>
     <header className={styles.workflowHeading}>
-      <p>Independent example inspired by {example.inspiration}</p>
+      <p>{inspirationOf(example) ? `Independent example inspired by ${inspirationOf(example)}` : 'Whole app screen'}</p>
       <h1>{example.title}</h1>
       <p>{example.description}</p>
     </header>
     <section className={`site-grid ${styles.workflowCanvas}`} aria-label={example.title + ' demo'}>
-      <Card padding="none" className={styles.workflowWindow}>
+      <Card padding="none" className={`${styles.workflowWindow} ${wide ? styles.workflowWide : ''}`}>
         <header className={styles.workflowBar}>
           <h2>{example.title}</h2>
           <Badge tone="neutral" variant="soft" size="sm">Sample data</Badge>
         </header>
-        <div className={styles.workflowBody}><WorkflowDemo workflow={example.slug} /></div>
+        <div className={wide ? undefined : styles.workflowBody}><WorkflowDemo workflow={example.slug} /></div>
       </Card>
     </section>
     <section className={styles.workflowComponents} aria-labelledby="built-with">
@@ -59,6 +60,7 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
       })}</ul>
     </section>
     <footer className={styles.workflowFooter}>
+      <Link href={`/playground?show=${example.slug}`} variant="subtle">See it in other themes</Link>
       <Button href={kitStarterUrl} shape="control">Get the Next.js starter</Button>
       <Link href="/docs#coding-agents" variant="subtle">Build with your coding agent</Link>
     </footer>

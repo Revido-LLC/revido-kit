@@ -91,7 +91,7 @@ export interface PlaygroundState {
 }
 
 /** What opens by default: one real screen, then the parts a look changes most. */
-export const DEFAULT_SHOW = ['invoice-review', 'button', 'badge', 'segmented-control', 'text-field', 'select', 'card', 'chat-thread', 'sidebar', 'calendar', 'callout', 'filter-bar'] as const;
+export const DEFAULT_SHOW = ['inbox', 'invoice-review', 'button', 'badge', 'segmented-control', 'text-field', 'select', 'card', 'chat-thread', 'sidebar', 'calendar', 'callout', 'filter-bar'] as const;
 export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mode: 'light', compare: true, examples: false, bare: false};
 
 /** Two places to start from. They only fill in values; there is no soft or sharp kit behind them. */

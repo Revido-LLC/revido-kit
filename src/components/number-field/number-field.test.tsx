@@ -319,6 +319,24 @@ describe("NumberField reading and stepping", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  it("brings back a replaced amount with undo and redo", () => {
+    for (const [before, after] of [[250.5, "1,250.5"], [2.5, "1,202.5"], [10.25, "1,000.25"]] as const) {
+      const onChange = show({ defaultValue: before });
+      const input = field() as HTMLInputElement;
+      input.setSelectionRange(0, input.value.length);
+      fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: after }));
+      fireEvent.input(input, { target: { value: after }, inputType: "insertText", data: after });
+      for (const [inputType, text] of [["historyUndo", String(before)], ["historyRedo", after]] as const) {
+        fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType }));
+        fireEvent.input(input, { target: { value: text }, inputType });
+        expect(input, inputType).toHaveValue(text);
+      }
+      fireEvent.blur(input);
+      expect(onChange).toHaveBeenLastCalledWith(Number(after.replace(",", "")));
+      cleanup();
+    }
+  });
+
   it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
     const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
     const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };

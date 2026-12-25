@@ -27,6 +27,21 @@ for (const { before, text } of replacements) {
   });
 }
 
+for (const { before, text } of replacements) {
+  test(`undo and redo bring back ${before} and ${text}`, async ({ page }) => {
+    await page.goto("/field-format.html");
+    const field = page.getByRole("textbox", { name: "Amount" });
+    await field.fill(before);
+    await field.press("ControlOrMeta+a");
+    await page.keyboard.insertText(text);
+    await expect(field).toHaveValue(text);
+    await field.press("ControlOrMeta+z");
+    await expect(field).toHaveValue(before);
+    await field.press("ControlOrMeta+Shift+z");
+    await expect(field).toHaveValue(text);
+  });
+}
+
 test("a second amount pasted into one that keeps its decimals is refused", async ({ page }) => {
   await page.goto("/field-format.html");
   const field = page.getByRole("textbox", { name: "Amount" });

@@ -107,8 +107,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
-    // Autofill and dictation replace the whole text; every other edit adds to what is there.
-    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue),
+    validate: (candidate) => !(addsToText(edit.current) && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue),
     canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
     canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
     // From empty the first step lands on the range's own edge, or on 0.
@@ -135,6 +134,13 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
       if (!Object.is(next, number)) base.commitValidation();
     },
   };
+}
+
+/** Autofill and dictation replace the whole text, undo and redo bring back an accepted one; every other edit adds to what is there. */
+function addsToText(edit: Event | null): boolean {
+  if (edit === null) return true;
+  const { inputType } = edit as InputEvent;
+  return Boolean(inputType) && !inputType.startsWith("history");
 }
 
 function clampRange(value: number, min: number, max: number): number {

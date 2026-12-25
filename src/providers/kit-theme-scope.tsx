@@ -21,6 +21,9 @@ export interface KitThemeScopeProps {
 const FOLLOWING: KitThemeSnapshot["variables"] = {
   "--background-brand": "var(--badge-primary)", "--radius-bubble": "var(--radius-dialog)",
   "--chat": "var(--background-canvas)", "--chat-incoming": "var(--background-raised)", "--chat-outgoing": "var(--primary-subtle)",
+  "--chat-outgoing-foreground": "var(--foreground)", "--chat-outgoing-secondary": "var(--foreground-secondary)", "--chat-outgoing-accent": "var(--primary-text)", "--chat-outgoing-well": "var(--background-hover)",
+  "--chat-success": "var(--success-subtle)", "--chat-success-foreground": "var(--foreground)", "--chat-success-secondary": "var(--foreground-secondary)", "--chat-success-accent": "var(--primary-text)", "--chat-success-well": "var(--background-hover)",
+  "--shadow-bubble": "0 0 #0000",
   "--chat-incoming-border": "var(--border-subtle)", "--chat-outgoing-border": "color-mix(in oklab, var(--primary) 15%, transparent)",
   "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
 };

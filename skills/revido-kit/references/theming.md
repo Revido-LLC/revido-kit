@@ -44,9 +44,10 @@ component follows, so nothing needs a class or a CSS override.
 | `surface.canvas` | `75` | Light-mode gray behind the app shell: `0`, `25`, `50`, `75` or `100` |
 | `frame.inset` | `0` | Room (px) around the page in `AppFrame`: `0` is edge to edge, `8` makes the page a raised sheet. Drawers keep the same distance from the window |
 | `frame.radius` | `16` | Corners (px) of that sheet |
-| `chat.surface` | `"canvas"` | Background behind the messages of a conversation |
-| `chat.incoming`, `chat.outgoing` | `"raised"`, `"brand"` | Received and sent bubbles; `outgoing` also colors `MessagePreview` |
-| `chat.border`, `chat.radius` | `1`, dialog corner | Strength of the bubble line (a received one also follows `border.subtle`), bubble corners (px) |
+| `chat.surface` | `"page"` | Background behind the messages of a conversation |
+| `chat.incoming` | fits the surface | Received bubbles: soft gray on the page, white on a tinted surface |
+| `chat.outgoing` | `"brand-solid"` | Sent bubbles: the full brand color with white or dark text, whichever reads better. `"brand"` is a soft tint |
+| `chat.border`, `chat.radius` | `0`, `20` | Strength of a line around bubbles, bubble corners (px) |
 | `sidebar.surface` | `"canvas"` | Sidebar background |
 | `sidebar.current` | `"neutral"` | The current item: a `"neutral"` or `"brand"` tint, or `"raised"`, a lifted surface with a brand icon |
 | `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item |
@@ -81,7 +82,7 @@ createTheme({
 
 Backgrounds of a part go by role, so they fit both modes and text on them stays
 readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"`
-(a light tint of the brand color).
+(a light tint of the brand color). `chat.outgoing` also takes `"brand-solid"`.
 
 **Per mode.** `shadow.hover`, `shadow.button`, every `border` value, `chat.surface`,
 `.incoming`, `.outgoing`, `.border`, `sidebar.surface`, `sidebar.current` and
@@ -91,7 +92,7 @@ readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"
 createTheme({
   name: "acme",
   border: { strong: { light: 0.6 } }, // dark mode keeps its lines
-  chat: { surface: "page", incoming: { light: "sunken" }, border: 0, radius: 6 },
+  chat: { surface: "canvas", outgoing: { light: "brand" }, radius: 12 }, // dark mode keeps the full brand color
   sidebar: { surface: "brand", current: "brand", marker: 3 },
 });
 ```

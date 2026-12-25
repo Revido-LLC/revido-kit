@@ -2938,7 +2938,8 @@
           },
           "time": {
             "type": "string",
-            "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57."
+            "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.",
+            "default": ""
           },
           "dateTime": {
             "type": "string",
@@ -2997,7 +2998,7 @@
           },
           "footer": {
             "x-kit": "node",
-            "description": "Content below the body of chat bubble; provide it for timestamps or actions."
+            "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."
           },
           "media": {
             "x-kit": "node",
@@ -3018,9 +3019,19 @@
               "sent",
               "delivered",
               "read",
-              "failed"
+              "failed",
+              "draft"
             ],
-            "description": "Current status shown by chat bubble; provide it when users need to see the item lifecycle."
+            "description": "Delivery state shown beside the time. `draft` is a prepared message that has not been sent."
+          },
+          "draftLabel": {
+            "x-kit": "node",
+            "description": "Draft only: says that it was not sent. Text or a node.",
+            "default": "Not sent"
+          },
+          "openLabel": {
+            "type": "string",
+            "description": "Draft only: name of that button."
           },
           "edited": {
             "type": "boolean",
@@ -3204,7 +3215,6 @@
         "required": [
           "messageId",
           "sender",
-          "time",
           "direction"
         ]
       },
@@ -3213,11 +3223,13 @@
         "header",
         "footer",
         "media",
+        "draftLabel",
         "actions"
       ],
       "description": "One accessible chat article with grouped corners, media, reply and delivery metadata.",
       "events": [
         "onReactionClick",
+        "onOpen",
         "onRetry",
         "onQuoteClick"
       ]
@@ -3286,7 +3298,7 @@
       "slots": [
         "default"
       ],
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band.",
+      "description": "Quiet date text that stays in view while its day scrolls.",
       "events": []
     },
     "ChatMessageActions": {
@@ -37020,40 +37032,6 @@
       }
     },
     {
-      "id": "chat-bubble/bubble-states",
-      "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-      "spec": {
-        "kitVersion": "0.36.2",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "ChatThread",
-            "props": {
-              "messageIds": [
-                "m1"
-              ],
-              "className": "h-(--size-step-72)"
-            },
-            "children": [
-              "element-1"
-            ]
-          },
-          "element-1": {
-            "type": "ChatBubble",
-            "props": {
-              "messageId": "m1",
-              "sender": "You",
-              "direction": "out",
-              "time": "17:57",
-              "text": "The preview is ready.",
-              "status": "read"
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "chat-bubble/mixed-thread-nederlands",
       "description": "Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.",
       "spec": {
@@ -37101,40 +37079,6 @@
               "sender": "Jan",
               "text": "The welcome screen preview",
               "media": "image"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "chat-thread/bubble-states",
-      "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-      "spec": {
-        "kitVersion": "0.36.2",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "ChatThread",
-            "props": {
-              "messageIds": [
-                "m1"
-              ],
-              "className": "h-(--size-step-72)"
-            },
-            "children": [
-              "element-1"
-            ]
-          },
-          "element-1": {
-            "type": "ChatBubble",
-            "props": {
-              "messageId": "m1",
-              "sender": "You",
-              "direction": "out",
-              "time": "17:57",
-              "text": "The preview is ready.",
-              "status": "read"
             }
           }
         }

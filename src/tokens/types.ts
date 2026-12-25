@@ -57,6 +57,8 @@ export type Strength = PerMode<number>;
  * the page, or `brand`, a light tint of the brand color.
  */
 export type SurfaceName = "page" | "canvas" | "raised" | "sunken" | "brand";
+/** Sent bubbles can also be `brand-solid`: the full brand color, with white or dark text, whichever reads better. */
+export type OutgoingName = SurfaceName | "brand-solid";
 
 /** Light-mode gray steps for the page, light enough to keep status text readable on a tint of it. 0 is white. */
 export type PageStep = 0 | 25 | 50;
@@ -115,11 +117,11 @@ export interface ThemeInput {
   frame?: { inset?: number; radius?: number };
   /**
    * Conversations: the `surface` behind the messages, the `incoming` and
-   * `outgoing` bubbles, the bubble `border` strength (on top of `border.subtle`
-   * for a received one) and the bubble `radius` in px, which follows
-   * `radius.dialog` when it is not set.
+   * `outgoing` bubbles, the bubble `border` strength and the bubble `radius` in
+   * px. Left out, `incoming` stands out from the surface: a soft gray on the
+   * page, white on a tinted surface.
    */
-  chat?: { surface?: PerMode<SurfaceName>; incoming?: PerMode<SurfaceName>; outgoing?: PerMode<SurfaceName>; border?: Strength; radius?: number };
+  chat?: { surface?: PerMode<SurfaceName>; incoming?: PerMode<SurfaceName>; outgoing?: PerMode<OutgoingName>; border?: Strength; radius?: number };
   /**
    * App navigation: its `surface`, the look of the `current` item (a `neutral`
    * or `brand` tint, or a `raised` surface), and the width in px of a brand

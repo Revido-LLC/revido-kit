@@ -40,7 +40,7 @@ it("supports consumer-owned rich content and slots with exactly one inbound acce
  const surface=container.querySelector('[data-slot="chat-bubble"]');expect(surface).toHaveClass("border-s-3","border-s-primary");expect(container.querySelector('[data-slot="chat-header"]')).toHaveTextContent("Customer");expect(container.querySelector('[data-slot="chat-media"]')).toHaveTextContent("Attachment");expect(container.querySelector('[data-slot="chat-body"]')).toHaveTextContent("Safe rich body");expect(container.querySelector('[data-slot="chat-footer"]')).toHaveTextContent("Delivery details");
 });
 it("chooses outgoing semantic tone without requiring a transport or application context",()=>{
- const {container}=render(<ChatBubble messageId="out" sender="Team" time="10:32" direction="out" tone="success" text="Reply"/>);expect(container.querySelector('[data-slot="chat-bubble"]')).toHaveClass("bg-success-subtle");
+ const {container}=render(<ChatBubble messageId="out" sender="Team" time="10:32" direction="out" tone="success" text="Reply"/>);expect(container.querySelector('[data-slot="chat-bubble"]')).toHaveAttribute("data-bubble","success");
 });
 
 it.each(["deleted","unsupported"] as const)("suppresses every original slot for %s messages",state=>{const {container}=render(<ChatBubble messageId="gone" sender="Customer" time="10:32" direction="in" {...{[state]:true}} header="Private subject" footer="Private action" media="Private attachment" text="Private message"/>); expect(container).not.toHaveTextContent("Private");});

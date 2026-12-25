@@ -4583,10 +4583,12 @@
       "category": "data-display",
       "status": "beta",
       "description": "One accessible chat article with grouped corners, media, reply and delivery metadata.",
-      "docs": "One accessible chat article with grouped corners, media, reply and delivery metadata.\nUse in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.\nDeleted/unsupported states suppress original content, attachments, quotes, reactions and actions.",
+      "docs": "One accessible chat article with grouped corners, media, reply and delivery metadata.\nUse in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.\nDeleted/unsupported states suppress original content, attachments, quotes, reactions and actions.\nThe look is the same for every channel; show where a conversation comes from in its header.",
       "whenToUse": [
         "Use ChatBubble when composing ChatThread.",
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -4607,15 +4609,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -4656,13 +4658,6 @@
           "type": "string",
           "required": true,
           "description": "Sender name shown by chat bubble; provide it when a message needs attribution.",
-          "source": "kit"
-        },
-        {
-          "name": "time",
-          "type": "string",
-          "required": true,
-          "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57.",
           "source": "kit"
         },
         {
@@ -4717,6 +4712,14 @@
           "source": "kit"
         },
         {
+          "name": "draftLabel",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"Not sent\"",
+          "description": "Draft only: says that it was not sent. Text or a node.",
+          "source": "kit"
+        },
+        {
           "name": "edited",
           "type": "boolean",
           "required": false,
@@ -4727,7 +4730,7 @@
           "name": "footer",
           "type": "ReactNode",
           "required": false,
-          "description": "Content below the body of chat bubble; provide it for timestamps or actions.",
+          "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble.",
           "source": "kit"
         },
         {
@@ -4752,6 +4755,13 @@
           "source": "kit"
         },
         {
+          "name": "onOpen",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Draft only: makes the text a button, for example to edit it.",
+          "source": "kit"
+        },
+        {
           "name": "onQuoteClick",
           "type": "((messageId: string) => void)",
           "required": false,
@@ -4770,6 +4780,13 @@
           "type": "(() => void)",
           "required": false,
           "description": "Handle retry from the chat bubble; provide it when the application needs to respond to that interaction.",
+          "source": "kit"
+        },
+        {
+          "name": "openLabel",
+          "type": "string",
+          "required": false,
+          "description": "Draft only: name of that button.",
           "source": "kit"
         },
         {
@@ -4804,9 +4821,9 @@
         },
         {
           "name": "status",
-          "type": "ChatDeliveryStatus",
+          "type": "ChatDeliveryStatus | \"draft\"",
           "required": false,
-          "description": "Current status shown by chat bubble; provide it when users need to see the item lifecycle.",
+          "description": "Delivery state shown beside the time. `draft` is a prepared message that has not been sent.",
           "source": "kit"
         },
         {
@@ -4815,6 +4832,14 @@
           "required": false,
           "default": "\"\"",
           "description": "Plain text: preserves line breaks and safely linkifies HTTP(S) URLs.",
+          "source": "kit"
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": false,
+          "default": "\"\"",
+          "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.",
           "source": "kit"
         },
         {
@@ -4851,7 +4876,9 @@
       "docs": "Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls.",
       "whenToUse": [
         "Use ChatComposerShell when composing ChatThread.",
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -4872,15 +4899,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -4945,11 +4972,13 @@
       "component": "ChatDaySeparator",
       "category": "data-display",
       "status": "beta",
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band.",
-      "docs": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band. Pass a groupChatMessages label, not unread state.",
+      "description": "Quiet date text that stays in view while its day scrolls.",
+      "docs": "Quiet date text that stays in view while its day scrolls. It covers messages only behind its own words. Pass a groupChatMessages label, not unread state.",
       "whenToUse": [
         "Use ChatDaySeparator when composing ChatThread.",
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -4970,15 +4999,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -5165,7 +5194,9 @@
       "docs": "Consecutive bubbles, with an incoming avatar/name or outgoing origin once. System notices sit between groups.",
       "whenToUse": [
         "Use ChatMessageGroup when composing ChatThread.",
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -5186,15 +5217,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -5655,7 +5686,9 @@
       "docs": "A quiet event between sender groups; event sentences are consumer-owned and should be localized there.",
       "whenToUse": [
         "Use ChatSystemNotice when composing ChatThread.",
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -5676,15 +5709,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -5730,7 +5763,9 @@
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
       "docs": "Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,\nand announce only appended messages (history never re-announces). Set a height with className.\nUp/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.\nLoaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.",
       "whenToUse": [
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -5750,15 +5785,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -5782,8 +5817,8 @@
       "examples": [
         {
           "name": "Bubble states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "code": "<ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n</ChatThread>"
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "code": "<ChatThread messageIds={[\"m1\", \"m2\"]} className=\"h-(--size-step-72)\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"Your order is on its way.\" status=\"read\" />\n  <ChatBubble messageId=\"m2\" sender=\"You\" direction=\"out\" status=\"draft\" text=\"Prepared reply\" onOpen={edit} openLabel=\"Edit reply\" footer={<Button size=\"sm\" onPress={send}>Send</Button>} />\n</ChatThread>"
         },
         {
           "name": "Mixed thread · English",
@@ -5794,6 +5829,11 @@
           "name": "Mixed thread · Nederlands",
           "description": "Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.",
           "code": "<KitProvider locale=\"nl-NL\" messages={{ \"This message was deleted\": \"Dit bericht is verwijderd\", \"Retry sending message\": \"Bericht opnieuw verzenden\" }}>\n  <ChatBubble messageId=\"m1\" sender=\"Jan\" time=\"17:57\" direction=\"in\" deleted />\n</KitProvider>"
+        },
+        {
+          "name": "Two channels",
+          "description": "One look for every channel. The app shows where the conversation comes from in its header.",
+          "code": "<Header icon={channel.icon} title={customer.name} subtitle={channel.name} />\n<ChatThread variant=\"direct\" messageIds={messages.map(m => m.id)}>…</ChatThread>"
         },
         {
           "name": "Voice and video slots",
@@ -5871,7 +5911,9 @@
       "docs": "Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling.",
       "whenToUse": [
         "Use ChatUnreadDivider when composing ChatThread.",
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -5892,15 +5934,15 @@
         "Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message."
       ],
       "tokens": [
-        "card",
-        "background-canvas",
-        "background-raised",
-        "primary-subtle",
-        "primary-text",
+        "chat",
+        "chat-incoming",
+        "chat-outgoing",
+        "chat-outgoing-foreground",
+        "chat-outgoing-secondary",
+        "chat-success",
         "foreground",
         "foreground-secondary",
-        "border-subtle",
-        "radius-dialog"
+        "radius-bubble"
       ],
       "related": [
         "Avatar",
@@ -21497,7 +21539,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "A prepared message with editable prose and always-visible supporting content.",
-      "docs": "Prepared message presentation. Consumers own provenance, pricing, drafts and every action.",
+      "docs": "A prepared message on its own, outside a conversation. It is the draft bubble of\nChatBubble status=\"draft\"; use that one between other messages.\nConsumers own provenance, pricing, drafts and every action.",
       "whenToUse": [
         "Review a prepared reply before an explicit action"
       ],

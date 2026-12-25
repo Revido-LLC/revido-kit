@@ -66,7 +66,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **BarChart**: Compare categories in workflow order or values over a short sequence. Not for: Repeating headline numbers already shown in StatCard.
 - **Breakdown**: Totals that people must be able to check: invoices, proposals, statements. Not for: Many comparable rows — use DataTable with a footer.
 - **ChatReplyPreview**: Place in ChatComposerShell.top while replying or editing. Not for: Message quotes use ChatBubble.quote.
-- **ChatThread**: Messaging and WhatsApp conversations with distinct incoming/outgoing messages. Not for: Audit events: use Timeline.
+- **ChatThread**: Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header. Not for: Audit events: use Timeline.
 - **CitationMarker**: Show a numbered source beside a decision reason or agent contribution. Not for: Uncited claims — label them as an assumption.
 - **ComboChart**: Compare volume bars against a trend or target line on a shared scale. Not for: A single non-negative bar series — use BarChart.
 - **ContextMeter**: Show remaining context beside a chat model choice. Not for: A full progress summary is needed; use Meter.

@@ -7,7 +7,9 @@
 - Import: `import { MessagePreview } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/message-preview
 
-Prepared message presentation. Consumers own provenance, pricing, drafts and every action.
+A prepared message on its own, outside a conversation. It is the draft bubble of
+ChatBubble status="draft"; use that one between other messages.
+Consumers own provenance, pricing, drafts and every action.
 
 ## When to use
 

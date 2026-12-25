@@ -1,13 +1,13 @@
 # ChatDaySeparator
 
-> In-flow date row with a sticky opaque pill and a transparent, nonblocking band.
+> Quiet date text that stays in view while its day scrolls.
 
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatDaySeparator } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/chat-day-separator
 
-In-flow date row with a sticky opaque pill and a transparent, nonblocking band. Pass a groupChatMessages label, not unread state.
+Quiet date text that stays in view while its day scrolls. It covers messages only behind its own words. Pass a groupChatMessages label, not unread state.
 
 ## When to use
 
@@ -51,15 +51,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-day-separator/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatDaySeparator.)
+- `chat-day-separator/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 

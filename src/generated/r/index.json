@@ -217,7 +217,7 @@
       "name": "chat-day-separator",
       "type": "registry:ui",
       "title": "ChatDaySeparator",
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band."
+      "description": "Quiet date text that stays in view while its day scrolls."
     },
     {
       "name": "chat-message-actions",

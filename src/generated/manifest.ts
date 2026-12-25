@@ -3639,7 +3639,7 @@ export const manifest: KitManifest = {
         "properties": {
           "messageId": {"type":"string","description":"Stable identity shared with ChatThread.messageIds and quoted replies."},
           "sender": {"type":"string","description":"Sender name shown by chat bubble; provide it when a message needs attribution."},
-          "time": {"type":"string","description":"Time formatted by the consumer in the thread locale/timezone, e.g. 17:57."},
+          "time": {"type":"string","description":"Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.","default":""},
           "dateTime": {"type":"string","description":"Machine-readable ISO timestamp for the time element."},
           "direction": {"type":"string","enum":["in","out"],"description":"Incoming or outgoing alignment for chat bubble; set it from the message author."},
           "position": {
@@ -3659,15 +3659,17 @@ export const manifest: KitManifest = {
           },
           "accent": {"type":"boolean","description":"One inset accent for the currently relevant message; never adds a second border.","default":false},
           "header": {"x-kit":"node","description":"Content above the body of chat bubble; provide it when the message needs a heading or context."},
-          "footer": {"x-kit":"node","description":"Content below the body of chat bubble; provide it for timestamps or actions."},
+          "footer": {"x-kit":"node","description":"Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."},
           "media": {"x-kit":"node","description":"Media attachment type shown by chat bubble; provide it when the message includes an attachment."},
           "highlighted": {"type":"boolean","description":"Consumer clears this after a quoted-message jump to replay the flash."},
           "selected": {"type":"boolean","description":"Visual selection state; consumers own multi-select behavior."},
           "status": {
             "type": "string",
-            "enum": ["sending","sent","delivered","read","failed"],
-            "description": "Current status shown by chat bubble; provide it when users need to see the item lifecycle."
+            "enum": ["sending","sent","delivered","read","failed","draft"],
+            "description": "Delivery state shown beside the time. `draft` is a prepared message that has not been sent."
           },
+          "draftLabel": {"x-kit":"node","description":"Draft only: says that it was not sent. Text or a node.","default":"Not sent"},
+          "openLabel": {"type":"string","description":"Draft only: name of that button."},
           "edited": {"type":"boolean","description":"Mark chat bubble as edited; enable it after a message revision."},
           "quote": {
             "type": "object",
@@ -3737,11 +3739,11 @@ export const manifest: KitManifest = {
         },
         "additionalProperties": false,
         "x-kit-aria": true,
-        "required": ["messageId","sender","time","direction"]
+        "required": ["messageId","sender","direction"]
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
-      "slots": ["children","header","footer","media","actions"],
+      "slots": ["children","header","footer","media","draftLabel","actions"],
       "events": [
         {
           "name": "onReactionClick",
@@ -3752,20 +3754,12 @@ export const manifest: KitManifest = {
             "additionalProperties": false
           }
         },
+        {"name":"onOpen","payload":{"type":"object","properties":{},"additionalProperties":false}},
         {"name":"onRetry","payload":{"type":"object","properties":{},"additionalProperties":false}},
         {"name":"onQuoteClick","payload":{"type":"string"}}
       ],
       "actions": [],
       "candidates": [
-        {
-          "id": "chat-bubble/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          }
-        },
         {
           "id": "chat-bubble/mixed-thread-nederlands",
           "description": "Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.",
@@ -3777,7 +3771,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -3786,6 +3785,7 @@ export const manifest: KitManifest = {
         {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
         {"prop":"onReactionClick.payload.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"onReactionClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"onQuoteClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
         {"prop":"reactions[].onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
@@ -3830,17 +3830,19 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-composer-shell/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          },
-          "unsupported": "Parent example does not contain ChatComposerShell."
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "element": {"type":"ChatComposerShell","props":{}},
+          "unsupported": "Prop onOpen is not settable; use component events/actions."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatComposerShell.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Parent example does not contain ChatComposerShell.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -3854,7 +3856,7 @@ export const manifest: KitManifest = {
       "status": "beta",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band.",
+      "description": "Quiet date text that stays in view while its day scrolls.",
       "whenToUse": ["Use ChatDaySeparator in ChatThread."],
       "whenNotToUse": ["Use ChatThread for the full pattern."],
       "props": {
@@ -3882,17 +3884,19 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-day-separator/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          },
-          "unsupported": "Parent example does not contain ChatDaySeparator."
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "element": {"type":"ChatDaySeparator","props":{}},
+          "unsupported": "Prop onOpen is not settable; use component events/actions."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatDaySeparator.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Parent example does not contain ChatDaySeparator.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -4108,17 +4112,19 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-message-group/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          },
-          "unsupported": "Parent example does not contain ChatMessageGroup."
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "element": {"type":"ChatMessageGroup","props":{}},
+          "unsupported": "Prop onOpen is not settable; use component events/actions."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatMessageGroup.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Parent example does not contain ChatMessageGroup.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -4311,17 +4317,19 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-system-notice/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          },
-          "unsupported": "Parent example does not contain ChatSystemNotice."
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "element": {"type":"ChatSystemNotice","props":{}},
+          "unsupported": "Prop onOpen is not settable; use component events/actions."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatSystemNotice.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Parent example does not contain ChatSystemNotice.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -4337,7 +4345,9 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
       "whenToUse": [
-        "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
+        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
+        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
+        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
@@ -4388,16 +4398,19 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-thread/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          }
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "element": {"type":"ChatThread","props":{}},
+          "unsupported": "Prop onOpen is not settable; use component events/actions."
         }
       ],
-      "readiness": "composable",
-      "readinessReasons": ["Prop messageIds is not a literal or binding.","Parent example does not contain ChatThread.","Prop attachments is not a literal or binding."],
+      "readiness": "documented",
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Parent example does not contain ChatThread.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -4444,17 +4457,19 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-unread-divider/bubble-states",
-          "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"The preview is ready.","status":"read"}}]
-          },
-          "unsupported": "Parent example does not contain ChatUnreadDivider."
+          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
+          "element": {"type":"ChatUnreadDivider","props":{}},
+          "unsupported": "Prop onOpen is not settable; use component events/actions."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatUnreadDivider.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onOpen is not settable; use component events/actions.",
+        "Prop messageIds is not a literal or binding.",
+        "Parent example does not contain ChatUnreadDivider.",
+        "Element Header is outside the Kit catalog.",
+        "Prop attachments is not a literal or binding."
+      ],
       "unsupported": [
         {
           "prop": "$inherits",

@@ -197,6 +197,7 @@ Runtime export gaps: none.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onReactionClick.payload.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onReactionClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onQuoteClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `reactions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.

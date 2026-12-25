@@ -486,6 +486,8 @@ export const kitMessageKeys = [
   "delivered",
   "read",
   "failed",
+  "Not sent",
+  "{sender}: {text}, {status}",
   "This message was deleted",
   "Unsupported message",
   "Media unavailable",

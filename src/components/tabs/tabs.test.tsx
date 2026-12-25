@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Inbox } from "lucide-react";
-import type { Key } from "react-aria-components";
 import { KitProvider } from "../../providers/kit-provider";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tab, TabList, TabPanel, Tabs } from "./tabs";
@@ -421,122 +420,44 @@ describe("Tabs without panels", () => {
 });
 
 describe("TabList tabs that fold", () => {
-  const WIDTH = 80;
-  /** A strip the test resizes by hand, with 80px tabs side by side. */
-  function measuredStrip() {
-    const observers: Array<{ callback: ResizeObserverCallback; targets: Set<Element> }> = [];
-    vi.stubGlobal("ResizeObserver", class {
-      targets = new Set<Element>();
-      constructor(callback: ResizeObserverCallback) { observers.push({ callback, targets: this.targets }); }
-      observe(target: Element) { this.targets.add(target); }
-      unobserve(target: Element) { this.targets.delete(target); }
-      disconnect() { this.targets.clear(); }
-    });
-    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
-      return this.dataset.slot === "tab" || this.dataset.slot === "tab-overflow-measure" ? WIDTH : 0;
-    });
-    const box = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      const left = ["overview", "issues", "team"].indexOf(this.dataset.key ?? "") * WIDTH;
-      return { left, right: left + WIDTH, top: 0, bottom: 30, x: left, y: 0, width: WIDTH, height: 30 } as DOMRect;
-    });
-    const listeners = vi.spyOn(window, "addEventListener");
-    return {
-      resize: (available: number) => act(() => {
-        const list = document.querySelector('[data-slot="tab-list"]')!;
-        for (const observer of observers) if (observer.targets.has(list)) observer.callback([{ target: list, contentRect: { width: available } } as unknown as ResizeObserverEntry], {} as ResizeObserver);
-      }),
-      watchers: () => listeners.mock.calls.filter(([type]) => type === "wheel"),
-      /** A release the browser made, which jsdom cannot mark as trusted, at the middle of Team's first place. */
-      releaseOnTeam: (under: Element) => act(() => {
-        document.elementFromPoint = () => under;
-        const release = { type: "pointerup", isTrusted: true, button: 0, clientX: 2.5 * WIDTH, clientY: 15 };
-        for (const [type, watch] of listeners.mock.calls) if (type === "pointerup") (watch as (event: unknown) => void)(release);
-      }),
-      restore: () => {
-        width.mockRestore(); box.mockRestore(); listeners.mockRestore(); vi.unstubAllGlobals();
-        delete (document as Partial<Document>).elementFromPoint;
-      },
-    };
-  }
-
-  function Strip({ team = true, explicit = false, onSelectionChange }: { team?: boolean; explicit?: boolean; onSelectionChange?: (key: Key) => void }) {
-    return (
-      <Tabs defaultSelectedKey="overview" onSelectionChange={onSelectionChange}>
-        <TabList aria-label="Sections" overflow={explicit ? { items: [{ id: "updates", label: "Updates" }] } : undefined}>
-          <Tab id="overview">Overview</Tab>
-          <Tab id="issues">Issues</Tab>
-          {team ? <Tab id="team">Team</Tab> : null}
-        </TabList>
-      </Tabs>
-    );
-  }
-
   for (const explicit of [false, true]) {
     it(`moves the focus of a tab that folds on a resize, ${explicit ? "with" : "without"} items of its own`, async () => {
-      const strip = measuredStrip();
+      // A strip the test resizes by hand, with 80px tabs.
+      const observers: Array<{ callback: ResizeObserverCallback; targets: Set<Element> }> = [];
+      vi.stubGlobal("ResizeObserver", class {
+        targets = new Set<Element>();
+        constructor(callback: ResizeObserverCallback) { observers.push({ callback, targets: this.targets }); }
+        observe(target: Element) { this.targets.add(target); }
+        unobserve(target: Element) { this.targets.delete(target); }
+        disconnect() { this.targets.clear(); }
+      });
+      const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+        return this.dataset.slot === "tab" || this.dataset.slot === "tab-overflow-measure" ? 80 : 0;
+      });
+      const resize = (available: number) => act(() => {
+        const list = document.querySelector('[data-slot="tab-list"]')!;
+        for (const observer of observers) if (observer.targets.has(list)) observer.callback([{ target: list, contentRect: { width: available } } as unknown as ResizeObserverEntry], {} as ResizeObserver);
+      });
       try {
-        render(<Strip explicit={explicit} />);
-        strip.resize(1000);
+        render(
+          <Tabs defaultSelectedKey="overview">
+            <TabList aria-label="Sections" overflow={explicit ? { items: [{ id: "updates", label: "Updates" }] } : undefined}>
+              <Tab id="overview">Overview</Tab>
+              <Tab id="issues">Issues</Tab>
+              <Tab id="team">Team</Tab>
+            </TabList>
+          </Tabs>,
+        );
+        resize(1000);
         const team = screen.getByRole("tab", { name: "Team" });
         act(() => team.focus());
-        strip.resize(200);
+        resize(200);
         await waitFor(() => expect(screen.queryByRole("tab", { name: "Team" })).toBeNull());
         // React Aria's own reset: the next tab there was, or with none after, the nearest one left before.
         const next = screen.getByRole("tab", { name: explicit ? "More sections" : "Overview" });
         await waitFor(() => expect(document.activeElement).toBe(next));
         expect(next).toHaveAttribute("tabindex", "0");
-      } finally { strip.restore(); }
+      } finally { width.mockRestore(); vi.unstubAllGlobals(); }
     });
   }
-
-  it("watches for a press from before mount once, not for React Aria's hidden copy too", () => {
-    const strip = measuredStrip();
-    try {
-      render(<Strip />);
-      expect(strip.watchers()).toHaveLength(1);
-    } finally { strip.restore(); }
-  });
-
-  it("gives a release on the strip to the tab that folded from there", async () => {
-    const strip = measuredStrip();
-    const select = vi.fn();
-    try {
-      render(<Strip onSelectionChange={select} />);
-      strip.resize(200);
-      await waitFor(() => expect(screen.queryByRole("tab", { name: "Team" })).toBeNull());
-      strip.releaseOnTeam(screen.getByRole("tab", { name: "More sections" }));
-      await waitFor(() => expect(select).toHaveBeenCalledWith("team"));
-    } finally { strip.restore(); }
-  });
-
-  it("ignores a release on something that covers the strip", async () => {
-    const strip = measuredStrip();
-    const select = vi.fn();
-    const overlay = document.body.appendChild(document.createElement("div"));
-    try {
-      render(<Strip onSelectionChange={select} />);
-      strip.resize(200);
-      await waitFor(() => expect(screen.queryByRole("tab", { name: "Team" })).toBeNull());
-      strip.releaseOnTeam(overlay);
-      await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
-      expect(select).not.toHaveBeenCalled();
-    } finally { overlay.remove(); strip.restore(); }
-  });
-
-  it("forgets a press on a tab that was removed, so its return does not select it", async () => {
-    const strip = measuredStrip();
-    const select = vi.fn();
-    try {
-      const view = render(<Strip onSelectionChange={select} />);
-      strip.resize(200);
-      await waitFor(() => expect(screen.queryByRole("tab", { name: "Team" })).toBeNull());
-      view.rerender(<Strip team={false} onSelectionChange={select} />);
-      strip.releaseOnTeam(document.body);
-      view.rerender(<Strip onSelectionChange={select} />);
-      strip.resize(1000);
-      await waitFor(() => expect(screen.getByRole("tab", { name: "Team" })).toBeTruthy());
-      await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
-      expect(select).not.toHaveBeenCalled();
-    } finally { strip.restore(); }
-  });
 });

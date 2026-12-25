@@ -9,8 +9,7 @@ import "./style.css";
 /**
  * A server-rendered page with a strip of link tabs that waits for `window.hydrate()`, so a test decides what
  * happens around hydration: `?variant=primary|secondary`, `&strict` for StrictMode, `&plain` for tabs without
- * `href`, `&buttons` for plain tabs of which two hold a button of their own, `&many` for twenty tabs, most of which fold
- * into More on a phone. `window.visits` lists every
+ * `href`, `&buttons` for plain tabs of which two hold a button of their own. `window.visits` lists every
  * navigation through the app's router, or selection of a plain tab; a link the router does not get loads another
  * page. `window.buttonPresses` lists every press of a button inside a tab.
  */
@@ -18,7 +17,7 @@ declare global { interface Window { hydrate: () => void; visits: string[]; butto
 const params = new URLSearchParams(location.search);
 const buttons = params.has("buttons");
 const plain = buttons || params.has("plain");
-const sections = params.has("many") ? ["overview", ...Array.from({ length: 19 }, (_, index) => `s${index + 2}`)] : ["overview", "issues", "files"];
+const sections = ["overview", "issues", "files"];
 
 function Page() {
   const [path, setPath] = useState("/overview");

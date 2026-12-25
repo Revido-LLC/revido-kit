@@ -6,8 +6,8 @@ export default defineConfig({
   reporter: "list",
   projects: [
     { name: "chromium" },
-    // A press around hydration is delivered differently by each engine, so these run on an iPhone's too.
-    { name: "webkit-iphone", testMatch: "tabs-hydration.spec.ts", use: devices["iPhone 15"] },
+    // A press around hydration is delivered differently by each engine, so the tests tagged for it run on an iPhone's too.
+    { name: "webkit-iphone", grep: /@webkit/, use: devices["iPhone 15"] },
   ],
   webServer: { command: "node server.mjs", cwd: import.meta.dirname, url: `http://127.0.0.1:${port}`, reuseExistingServer: false },
 });

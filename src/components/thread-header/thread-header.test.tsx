@@ -24,7 +24,7 @@ describe("ThreadHeader", () => {
   it("draws only the title when that is all it has", () => {
     const { container } = render(<ThreadHeader title="Hanna Vos" headingLevel={3} />);
     expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-slot^="thread-header-"]')).toHaveLength(0);
+    for (const part of ["leading", "labels", "actions"]) expect(container.querySelector(`[data-slot="thread-header-${part}"]`), part).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
   });
 

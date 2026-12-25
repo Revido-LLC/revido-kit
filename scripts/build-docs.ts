@@ -432,7 +432,7 @@ export function flattenTokens(json: unknown): Map<string, FlatToken> {
   return out;
 }
 
-// Tailwind v4 defaults the Kit keeps; theme.css adds 2xs and body.
+// Tailwind v4 defaults the Kit keeps; theme.css adds 2xs, body and reading.
 const TAILWIND_TEXT: Record<string, [string, string]> = {
   xs: ["0.75rem", "1rem"],
   sm: ["0.875rem", "1.25rem"],
@@ -440,7 +440,7 @@ const TAILWIND_TEXT: Record<string, [string, string]> = {
   xl: ["1.25rem", "1.75rem"],
   "2xl": ["1.5rem", "2rem"],
 };
-const TYPE_ORDER = ["2xs", "xs", "body", "sm", "base", "xl", "2xl"];
+const TYPE_ORDER = ["2xs", "xs", "body", "sm", "reading", "base", "xl", "2xl"];
 
 function readFoundations(): Registry["foundations"] {
   const css = readFileSync(resolve(GENERATED, "theme.css"), "utf8");

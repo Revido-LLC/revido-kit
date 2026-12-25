@@ -97,7 +97,7 @@ export interface EditorProps {
   defaultMarkdown?: string;
   /** Called after each edit with the document as JSON and as Markdown; save it here. */
   onChange?: (value: { json: RichDoc; markdown: string }) => void;
-  /** Visual treatment for the editor; choose the variant that matches its context and emphasis. */
+  /** Surface: bare, document or composer. */
   variant?: "inline" | "document" | "composer";
   /** The content can be read, not edited. */
   readOnly?: boolean;
@@ -110,7 +110,7 @@ export interface EditorProps {
   /** Menu copy and optional type filters, keyed by trigger character. */
   triggerMenus?: Record<string, ReferenceTriggerMenu>;
   /** @default "auto" */
-  /** Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. */
+  /** Side on which menus open. */
   menuPlacement?: "auto" | "top" | "bottom";
   /** Composer shell used as the top edge when a suggestion menu opens above it. */
   menuAnchorRef?: RefObject<HTMLElement | null>;

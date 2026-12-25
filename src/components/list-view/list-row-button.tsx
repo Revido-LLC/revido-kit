@@ -17,7 +17,7 @@ export interface ListRowButtonProps extends Omit<ButtonProps, "children" | "titl
  trailing?: ReactNode;
  /** Extra line below the description. */
  supporting?: ReactNode;
- /** Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows. */
+ /** `comfortable` uses larger text. @default "compact" */
  density?: "compact" | "comfortable";
  /** Marks the current row. */
  selected?: boolean;

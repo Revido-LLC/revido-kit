@@ -127,6 +127,10 @@ export * from "./draft-status";
 
 export * from "./message-preview";
 
+export * from "./composer-surface";
+export * from "./conversation-row";
+export * from "./thread-header";
+
 
 export * from "./responsive-panel";
 

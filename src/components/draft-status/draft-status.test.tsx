@@ -17,6 +17,15 @@ describe("DraftStatus", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("says a prepared reply is ready and that nothing was sent", () => {
+    const { container, rerender } = render(<DraftStatus status="ready" onRetry={() => {}} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Reply ready Not sent yet");
+    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("button")).toBeNull();
+    rerender(<KitProvider motion={false} messages={{ "Reply ready": "Antwoord klaar", "Not sent yet": "Nog niet verstuurd" }}><DraftStatus status="ready" /></KitProvider>);
+    expect(screen.getByRole("status")).toHaveTextContent("Antwoord klaar Nog niet verstuurd");
+  });
+
   it("localizes state and retry through KitProvider messages and retries on press", () => {
     const onRetry = vi.fn();
     render(<KitProvider motion={false} locale="nl-NL" messages={{ "Offline · retrying": "Offline · we proberen het opnieuw", "Retry": "Opnieuw proberen" }}><DraftStatus status="offline" onRetry={onRetry} /></KitProvider>);

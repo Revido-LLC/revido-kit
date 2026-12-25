@@ -24,7 +24,7 @@ export function baseUtility(token) {
 }
 
 const SIDES = "[trblxyse]?";
-const TYPE_SIZES = "(?:xs|sm|base|lg|xl|[2-9]xl|2xs|body)";
+const TYPE_SIZES = "(?:xs|sm|base|lg|xl|[2-9]xl|2xs|body|reading)";
 
 const PLACEMENT = [
   new RegExp(`^m${SIDES}-`),

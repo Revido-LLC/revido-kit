@@ -159,7 +159,7 @@ export function ListView<T extends object>({
       selectionMode={selectionMode}
       className={cn(
         "group/list-view flex flex-col outline-none",
-        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px",
+        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px has-[>[data-slot=conversation-row]]:gap-0.5",
         className,
       )}
       {...props}

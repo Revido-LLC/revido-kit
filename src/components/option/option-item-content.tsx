@@ -35,7 +35,7 @@ export function PriorityIcon({ level }: {
 export function OptionLeadingContent({ leading, inheritColor = false }: {
   /** Icon, avatar, status or other visual. */
   leading?: OptionLeading;
-  /** Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. */
+  /** Use the surrounding text colour. */
   inheritColor?: boolean }) {
   if (!leading) return null;
   let visual: ReactNode;
@@ -60,6 +60,19 @@ function OptionShortcut({ shortcut }: { shortcut: string }) {
   const ref = useRef<HTMLElement>(null);
   const [props, mergedRef] = useContextProps({ children: shortcut }, ref, KeyboardContext);
   return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="" />;
+}
+
+/** Decorative check of a chosen row; the row itself reports its selection. Internal. */
+export function OptionSelectionMark({ mode, isSelected }: { mode: "single" | "multiple"; isSelected: boolean }) {
+  return (
+    <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
+      "flex size-(--size-step-4) shrink-0 items-center justify-center",
+      mode === "multiple" ? "rounded-sm border" : "text-primary-text",
+      mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
+    )}>
+      {isSelected ? <Check className={mode === "multiple" ? "size-(--size-step-3)" : "size-(--size-step-4)"} /> : null}
+    </span>
+  );
 }
 
 export interface OptionItemContentProps {
@@ -111,18 +124,9 @@ export function OptionItemContent({
   const list = presentation === "list";
   const Label = textSlots ? Text : "span";
   const multi = list && selectionMode === "multiple";
-  const selection = (mode: "single" | "multiple") => (
-    <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
-      "flex size-(--size-step-4) shrink-0 items-center justify-center",
-      mode === "multiple" ? "rounded-sm border" : "text-primary-text",
-      mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
-    )}>
-      {isSelected ? <Check className={mode === "multiple" ? "size-(--size-step-3)" : "size-(--size-step-4)"} /> : null}
-    </span>
-  );
   const twoLines = list && (description != null || disabledReason != null);
   return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:h-(--size-step-5) [&>[data-slot=option-selection]]:h-(--size-step-5)" : "items-center", tone === "danger" && "text-destructive")}>
-    {multi ? selection("multiple") : null}
+    {multi ? <OptionSelectionMark mode="multiple" isSelected={isSelected} /> : null}
     <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-2">
@@ -137,7 +141,7 @@ export function OptionItemContent({
     </span> : null}
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
-    {list && selectionMode === "single" ? selection("single") : null}
+    {list && selectionMode === "single" ? <OptionSelectionMark mode="single" isSelected={isSelected} /> : null}
     {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary rtl:rotate-180" /> : null}
   </span>;
 }

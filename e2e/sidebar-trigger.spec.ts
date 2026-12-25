@@ -50,6 +50,8 @@ test("names the row in a tooltip in the rail, out of the way of the popover", as
   await page.setViewportSize({ width: 1200, height: 700 });
   await page.goto("/app-frame.html?sheet&rail");
   const row = page.locator('[data-slot="sidebar-item"]', { hasText: "Notifications" });
+  // A first move, so the browser counts as used with a mouse; otherwise nothing shows on hover.
+  await page.mouse.move(600, 300);
   await row.hover();
   await expect(page.getByRole("tooltip")).toHaveText("Notifications");
   await row.click();

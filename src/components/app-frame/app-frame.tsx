@@ -1,4 +1,4 @@
-import type { ComponentProps, HTMLAttributes, ReactNode, Ref } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "../../lib/cn";
 
 export interface AppFrameProps extends HTMLAttributes<HTMLDivElement> {
@@ -9,10 +9,10 @@ export interface AppFrameProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   /** `main` (default), or `div` inside a page that already has a main landmark. */
   contentAs?: "main" | "div";
-  /** Ref of the scrolling content. */
+  /** Ref of the scrolling content, to restore or follow its scroll position. */
   contentRef?: Ref<HTMLElement>;
-  /** Props for the scrolling content, such as an `id` for a skip link. */
-  contentProps?: Omit<ComponentProps<"div">, "children" | "ref">;
+  /** The content's `id`, for a skip link. */
+  contentId?: string;
 }
 
 /**
@@ -20,10 +20,10 @@ export interface AppFrameProps extends HTMLAttributes<HTMLDivElement> {
  * the content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own
  * corners, a soft ring and a shadow. Below `md` the content always fills the screen.
  *
- * Give it a height (`className="h-dvh"`) and put `SidebarProvider` around it. The content scrolls inside the sheet,
- * so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).
+ * It fills a flex parent that has a height (`<div className="flex h-dvh">`), inside `SidebarProvider`. It adds no
+ * header or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).
  */
-export function AppFrame({ sidebar, children, contentAs: Content = "main", contentRef, contentProps, className, ref, ...props }: AppFrameProps) {
+export function AppFrame({ sidebar, children, contentAs: Content = "main", contentRef, contentId, className, ref, ...props }: AppFrameProps) {
   return (
     <div
       ref={ref}
@@ -40,7 +40,7 @@ export function AppFrame({ sidebar, children, contentAs: Content = "main", conte
       {sidebar}
       <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col md:py-(--frame-inset) md:pe-(--frame-inset)", !sidebar && "md:ps-(--frame-inset)")}>
         <Content
-          {...contentProps}
+          id={contentId}
           ref={contentRef as Ref<HTMLDivElement>}
           data-slot="app-frame-content"
           className={cn(
@@ -48,7 +48,6 @@ export function AppFrame({ sidebar, children, contentAs: Content = "main", conte
             "relative flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-background md:rounded-frame md:shadow-frame",
             // Browsers make a scroll container with nothing focusable in it a Tab stop.
             "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-            contentProps?.className,
           )}
         >
           {children}

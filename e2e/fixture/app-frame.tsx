@@ -40,7 +40,7 @@ const nav = (
 createRoot(document.getElementById("root")!).render(
   <KitProvider>
     <SidebarProvider defaultCollapsed={params.has("rail")}>
-      <AppFrame className="h-dvh" sidebar={nav}>
+      <div className="flex h-dvh"><AppFrame sidebar={nav}>
         <header data-testid="bar" className="sticky top-0 z-sticky-header flex shrink-0 justify-between bg-background p-2">
           <SidebarTrigger />
           <Button>Save</Button>
@@ -48,7 +48,7 @@ createRoot(document.getElementById("root")!).render(
         </header>
         <div className="bg-background-selected p-4"><Avatar name="Ada Lovelace" size="2xl" badge={<span className="size-full bg-success" />} /></div>
         {Array.from({ length: 60 }, (_, index) => <p key={index} className="shrink-0 px-4 py-2 text-body">Order {index}</p>)}
-      </AppFrame>
+      </AppFrame></div>
     </SidebarProvider>
   </KitProvider>,
 );

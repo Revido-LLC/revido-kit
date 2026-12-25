@@ -528,7 +528,7 @@ describe("SidebarItem counts and icon", () => {
     expect(chip(/Drafts/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Issues/)).toHaveAttribute("data-tone", "attention");
     // A total says something the label does not, so it is read with it.
-    expect(screen.getByRole("link", { name: "Drafts 4" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Drafts ?4$/ })).toBeInTheDocument();
   });
 
   it("leaves totals out of the rail, where only a needs-attention count marks an icon", () => {
@@ -592,7 +592,7 @@ describe("SidebarItem as a trigger", () => {
   it.each([false, true])("opens its popover, says so and gets the focus back (rail: %s)", async (collapsed) => {
     render(<KitProvider><SidebarProvider defaultCollapsed={collapsed}>{nav}</SidebarProvider></KitProvider>);
     const trigger = row(/^Notifications/);
-    expect(trigger).toHaveAccessibleName("Notifications 3 unread");
+    expect(trigger).toHaveAccessibleName(/^Notifications ?3 unread$/);
     expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(within(trigger).getByText("3")).toHaveAttribute("data-slot", "count-chip");

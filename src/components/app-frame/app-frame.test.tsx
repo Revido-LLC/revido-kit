@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SidebarSection } from "../sidebar/sidebar";
 import { AppFrame } from "./app-frame";
 
@@ -32,14 +32,11 @@ describe("AppFrame", () => {
     expect(slot("sidebar").compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("forwards the ref, id and scroll handler to the scrolling content, for skip links and scroll restoration", () => {
-    const onScroll = vi.fn();
+  it("puts the ref and id on the scrolling content, for skip links and scroll restoration", () => {
     const ref = { current: null as HTMLElement | null };
-    render(<AppFrame contentRef={ref} contentProps={{ id: "content", tabIndex: -1, onScroll }}>Body</AppFrame>);
+    render(<AppFrame contentRef={ref} contentId="content">Body</AppFrame>);
     expect(ref.current).toBe(screen.getByRole("main"));
     expect(ref.current).toHaveAttribute("id", "content");
-    fireEvent.scroll(ref.current!);
-    expect(onScroll).toHaveBeenCalledOnce();
   });
 
   it("can be embedded in a page that already has a main landmark", () => {

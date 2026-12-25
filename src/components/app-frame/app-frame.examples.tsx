@@ -49,7 +49,7 @@ function Desk({ collapsed = false }: { collapsed?: boolean }) {
   );
 }
 
-/** Examples render in a fixed frame; in an app AppFrame gets `h-dvh`. */
+/** Examples render in a fixed window; in an app this is `<div className="flex h-dvh">`. */
 const Window = ({ children }: { children: ReactNode }) => <div className="flex h-(--size-step-96) w-full min-w-0 overflow-hidden rounded-card border border-border">{children}</div>;
 
 const SHEET = createKitThemeSnapshot(createTheme({ name: "sheet", surface: { page: 0 }, frame: { inset: 8 }, sidebar: { current: "raised" } }));
@@ -73,10 +73,12 @@ export const { meta, examples } = defineExamples(
       description: "The default look: the page fills everything beside the sidebar and scrolls on its own.",
       render: () => <Window><Desk /></Window>,
       code: `<SidebarProvider>
-  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-    <PageContent>{children}</PageContent>
-  </AppFrame>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+      <PageContent>{children}</PageContent>
+    </AppFrame>
+  </div>
 </SidebarProvider>`,
     },
     {
@@ -91,7 +93,9 @@ createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8, radius: 16 
       description: "A collapsed sidebar gives its room to the page; a section that peeks open floats over the sheet.",
       render: () => <KitThemeScope theme={SHEET}><Window><Desk collapsed /></Window></KitThemeScope>,
       code: `<SidebarProvider defaultCollapsed>
-  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>{children}</AppFrame>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>{children}</AppFrame>
+  </div>
 </SidebarProvider>`,
     },
   ],

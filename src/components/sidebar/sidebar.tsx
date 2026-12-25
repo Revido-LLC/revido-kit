@@ -266,7 +266,9 @@ export function SidebarHeader({ className, ...props }: HTMLAttributes<HTMLDivEle
 }
 
 /** The theme's brand marker beside the current item, on the outer edge of the sidebar's 8px padding. */
-const markerClass = "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-['']";
+const markerClass =
+  // position-exception: a marker outside the row, on the edge of the sidebar
+  "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-['']";
 
 export interface SidebarContentProps extends HTMLAttributes<HTMLElement> {
   /** Item height: `lg` uses the list row height. */

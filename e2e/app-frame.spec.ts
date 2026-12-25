@@ -5,7 +5,19 @@ import { expect, test, type Page } from "./test";
 const SHEET = '[data-slot="app-frame-content"]';
 const box = async (page: Page, selector: string) => (await page.locator(selector).boundingBox())!;
 const css = (page: Page, selector: string, property: string) => page.locator(selector).first().evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
-/** What is painted on top at a point. */
+/** The color on screen at a point. */
+async function paintedAt(page: Page, x: number, y: number) {
+  const shot = (await page.screenshot({ clip: { x, y, width: 1, height: 1 }, scale: "css" })).toString("base64");
+  return page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement("canvas").getContext("2d")!;
+    canvas.drawImage(image, 0, 0);
+    return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  }, shot);
+}
+/** What is on top at a point. */
 const slotAt = (page: Page, x: number, y: number) => page.evaluate(([left, top]) => document.elementFromPoint(left!, top!)?.closest("[data-slot]")?.getAttribute("data-slot"), [x, y]);
 
 test("fills everything beside the sidebar by default", async ({ page }) => {
@@ -21,8 +33,13 @@ for (const [query, x] of [["?sheet", 220], ["?sheet&rtl", 8]] as const) {
     await page.goto(`/app-frame.html${query}`);
     expect(await box(page, SHEET)).toEqual({ x, y: 8, width: 972, height: 684 });
     expect(await css(page, SHEET, "border-top-left-radius")).toBe("16px");
-    // A square corner of the page would cover the frame outside the curve.
-    expect(await slotAt(page, x + 1, 9)).toBe("app-frame");
+    // Both corners cut off what the page puts there, such as a colored header.
+    await page.locator('[data-testid="bar"]').evaluate((bar) => { bar.style.backgroundColor = "rgb(255, 0, 0)"; });
+    expect(await paintedAt(page, x + 486, 12)).toEqual([255, 0, 0]);
+    for (const corner of [x + 1, x + 970]) {
+      const [red, green] = await paintedAt(page, corner, 9);
+      expect(red! - green!).toBeLessThan(30);
+    }
     // The first row of the sidebar starts level with the sheet.
     expect((await box(page, '[data-slot="sidebar-header"]')).y).toBe(8);
   });

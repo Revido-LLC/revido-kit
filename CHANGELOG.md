@@ -1,5 +1,12 @@
 # @revido/kit
 
+## 0.36.1
+
+### Patch Changes
+
+- 9a6d5f8: NumberField: an amount inserted over the selected one without a paste, as some on-screen keyboards and tools do, is no longer refused when the two begin or end alike. Inserting `1,250.5` over the whole of `250.5` kept `250.5`. Pasting over it already worked.
+- 13eed26: Tabs: a press on a Kit `Button` inside a tab, made before the page is interactive, now presses the button. A tab focused before the page was interactive that folds into More as the strip is first measured no longer leaves the strip without a tab stop. A very early press on a tab that folds into More is still lost.
+
 ## 0.36.0
 
 ### Minor Changes

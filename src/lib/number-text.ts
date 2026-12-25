@@ -148,20 +148,26 @@ function areGroups(groups: string[], allowsPairs: boolean): boolean {
 /** Arabic has characters of its own for these; in any locale they can mean only one thing. */
 const own = (text: string, { decimal, group }: ResolvedSeparators) => text.replaceAll("٫", decimal).replaceAll("٬", group);
 
+/** Whether a person put the character at this place of the text there. The others come from formatting. @internal */
+export type IsTyped = (at: number) => boolean;
+const ALL_TYPED: IsTyped = () => true;
+
+const separatorsIn = (text: string) => Array.from(text.matchAll(/[^\p{Nd}]/gu), ({ 0: char, index: at }) => ({ char, at }));
+
 /** Where the decimals start in digits with separators, or -1. See `readDigits` for the arguments. @internal */
-export function decimalIndex(source: string, separators: ResolvedSeparators, insertedSource: string = source): number {
+export function decimalIndex(source: string, separators: ResolvedSeparators, isTyped: IsTyped = ALL_TYPED): number {
   const text = own(source, separators);
-  const inserted = own(insertedSource, separators);
-  const found = Array.from(text).filter((char) => !isDigit(char));
-  const points = found.filter((char) => !GROUP_ONLY.test(char));
+  const found = separatorsIn(text);
+  const points = found.filter(({ char }) => !GROUP_ONLY.test(char));
   const last = points.at(-1);
-  if (last === undefined || points.filter((char) => char === last).length !== 1) return -1;
+  if (last === undefined || points.filter(({ char }) => char === last.char).length !== 1) return -1;
+  if (last.char === separators.decimal) return last.at;
   // A group separator the field wrote itself never starts decimals, whatever was typed before it.
-  if (last === separators.group && last !== separators.decimal && !inserted.includes(last)) return -1;
-  const [before = "", after = ""] = text.split(last);
-  const isGroup = after.length === 3 && before.length <= 3 && !/^0*$/.test(before);
+  if (last.char === separators.group && !isTyped(last.at)) return -1;
+  const before = text.slice(0, last.at);
+  const isGroup = text.length - last.at === 4 && before.length <= 3 && !/^0*$/.test(before);
   // Next to other separators the last one starts the decimals; alone it does unless it can only be a group.
-  return last === separators.decimal || found.length > 1 || (inserted.includes(last) && !isGroup) ? text.indexOf(last) : -1;
+  return found.length > 1 || (isTyped(last.at) && !isGroup) ? last.at : -1;
 }
 
 /**
@@ -169,53 +175,75 @@ export function decimalIndex(source: string, separators: ResolvedSeparators, ins
  * `3,80` is 3.8 in English too, because no group of thousands has two digits. Returns null when the text cannot be read
  * one way only.
  *
- * `inserted` holds the separators a person typed or pasted. Those left over from formatting only group: `1,234` with
- * its last digit deleted is 123.
+ * `isTyped` tells the separators a person typed or pasted from those left over from formatting, which only group:
+ * `1,234` with its last digit deleted is 123.
  * @internal
  */
-export function readDigits(source: string, separators: ResolvedSeparators, insertedSource: string = source): NumberDigits | null {
+export function readDigits(source: string, separators: ResolvedSeparators, isTyped: IsTyped = ALL_TYPED): NumberDigits | null {
   const text = own(source, separators);
-  const inserted = own(insertedSource, separators);
-  const typed = (char: string) => inserted.includes(char);
   const plain = (value: string) => Array.from(value).filter(isDigit).join("");
-  const at = decimalIndex(text, separators, inserted);
+  const at = decimalIndex(text, separators, isTyped);
   const whole = at === -1 ? text : text.slice(0, at);
   const fraction = at === -1 ? undefined : text.slice(at + 1);
   if (fraction !== undefined && Array.from(fraction).some((char) => !isDigit(char))) return null;
+  const found = separatorsIn(whole);
   // The field's own decimal separator never groups: `5.50` with a comma typed after it is not 550.
-  if (whole.includes(separators.decimal) && !typed(separators.decimal)) return null;
+  if (found.some(({ char, at: place }) => char === separators.decimal && !isTyped(place))) return null;
   // A second kind of grouping character is not a number: "1.234 567,8,9".
-  const groupers = new Set(Array.from(whole).filter((char) => !isDigit(char)).map((char) => GROUP_ONLY.test(char) ? " " : char));
+  const groupers = new Set(found.map(({ char }) => GROUP_ONLY.test(char) ? " " : char));
   if (groupers.size > 1) return null;
-  const typedGroups = Array.from(whole).some((char) => !isDigit(char) && typed(char));
-  if (typedGroups && !areGroups(whole.split(/[^\p{Nd}]/u), groupers.has(",") || groupers.has(" "))) return null;
+  const hasTypedGroups = found.some(({ at: place }) => isTyped(place));
+  if (hasTypedGroups && !areGroups(whole.split(/[^\p{Nd}]/u), groupers.has(",") || groupers.has(" "))) return null;
   return { integer: plain(whole), fraction };
 }
 
-/** True when a paste brings a separator into a number that keeps its decimals: `7.00` and `.500` are two amounts, not 700,500. @internal */
-export function joinsNumbers(kept: string, decimal: string | undefined, pasted: string, separators: ResolvedSeparators): boolean {
-  return decimal !== undefined && pasted.length > 1 && kept.includes(decimal) && Array.from(pasted).some((char) => isSeparator(char, separators) && !GROUP_ONLY.test(char));
+/**
+ * True when `data`, put between `before` and `after`, brings a separator into a number that keeps its decimals: `7.00`
+ * and `.500` are two amounts, not 700,500. New whole digits for the old decimals are one: `1,250` over the 250 of 250.5.
+ * @internal
+ */
+export function joinsNumbers(before: string, after: string, decimal: string | undefined, data: string, separators: ResolvedSeparators): boolean {
+  if (decimal === undefined || data.length < 2 || !(before + after).includes(decimal)) return false;
+  if (after.startsWith(decimal) && !/\p{Nd}/u.test(before) && !data.includes(decimal) && areGroups(data.trim().split(/[^\p{Nd}]/u), !data.includes("."))) return false;
+  return Array.from(data).some((char) => isSeparator(char, separators) && !GROUP_ONLY.test(char));
 }
 
-/** The characters `next` has that `previous` had not, by the part that changed. @internal */
-export function insertedText(previous: string, next: string): string {
-  let start = 0;
-  while (start < previous.length && previous[start] === next[start]) start += 1;
-  let end = 0;
-  while (end < previous.length - start && end < next.length - start && previous.at(-1 - end) === next.at(-1 - end)) end += 1;
-  return next.slice(start, next.length - end);
+/** What an edit did: `data` came in the place of `start` to `end` of the text before. @internal */
+export interface TextEdit { start: number; end: number; data: string }
+
+/** The part that differs between two texts. Of two places it can be at, as in `1,,2`, it takes the one at the caret. */
+function difference(previous: string, next: string, caret: number): TextEdit {
+  const longest = Math.min(previous.length, next.length);
+  const before = (end: number): TextEdit => {
+    let same = 0;
+    while (same < Math.min(longest, next.length - end) && previous.at(-1 - same) === next.at(-1 - same)) same += 1;
+    let start = 0;
+    while (start < longest - same && previous[start] === next[start]) start += 1;
+    return { start, end: previous.length - same, data: next.slice(start, next.length - same) };
+  };
+  const [near, any] = [before(caret), before(0)];
+  // A caret that is somewhere else would make the difference larger than it is.
+  return near.data.length <= any.data.length ? near : any;
 }
 
 /**
- * What an edit put into the text. Without a named kind of edit (autofill, assistive tools) the whole text is new. A
- * suggestion or dictation that replaces everything says so itself: `3,800` replaced by `3,80` looks like a deletion.
+ * How `previous` became `next`, with the caret at `caret` after it. The event knows best what it put there: `250.5`
+ * replaced by `1,250.5` looks like `1,` typed before it, and `3,800` replaced by `3,80` like a deletion. An event
+ * without a named kind of edit (autofill, assistive tools) replaces the whole text. Without an event only the
+ * difference is known.
  * @internal
  */
-export function insertedByEdit(edit: Event | null, previous: string, next: string): string {
-  const { inputType, data } = (edit ?? {}) as Partial<InputEvent>;
-  if (!inputType) return next;
-  const changed = insertedText(previous, next);
+export function findEdit(event: Event | null, previous: string, next: string, caret: number): TextEdit {
+  const { inputType, data } = (event ?? {}) as Partial<InputEvent>;
+  const whole = { start: 0, end: previous.length, data: next };
+  if (event && !inputType) return whole;
+  const changed = difference(previous, next, caret);
   // A composition reports the whole word it is on, with the field's own separators in it.
-  if (!inputType.startsWith("insert") || inputType === "insertCompositionText") return changed;
-  return data ?? (changed || next);
+  if (!inputType?.startsWith("insert") || inputType === "insertCompositionText") return changed;
+  if (typeof data === "string") {
+    const start = caret - data.length;
+    const end = previous.length - (next.length - caret);
+    if (start >= 0 && end >= start && previous.slice(0, start) + data + previous.slice(end) === next) return { start, end, data };
+  }
+  return changed.data === "" ? whole : changed;
 }

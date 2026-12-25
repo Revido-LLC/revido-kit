@@ -586,6 +586,7 @@ downloaded app.
 |---|---|
 | `scrollbar-subtle` | Thin, token-coloured scrollbar on large scroll areas (boards, columns, long panels). |
 | `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. Pure CSS (scroll-driven animation); browsers without scroll timelines show no fade. |
+| `scroll-fade-y` | The same for a region that scrolls up and down, such as a list with a maximum height. |
 
 ## Developing the Kit
 

@@ -91,13 +91,15 @@ const OPTIONAL: Record<OptionalPath, true> = {'colors.categories': true};
 describe('playground settings', () => {
   const kit = createTheme({name: 'kit'});
   const refuses = (path: string, value: unknown): string | undefined => {
-    const [group, key] = path.split('.') as [string, string | undefined];
-    try { createTheme({name: 'x', [group]: key ? {[key]: value} : value} as Parameters<typeof createTheme>[0]); } catch (error) { return (error as Error).message; }
+    const values = path.split('.').reduceRight<unknown>((inner, key) => ({[key]: inner}), value) as object;
+    try { createTheme({name: 'x', ...values} as Parameters<typeof createTheme>[0]); } catch (error) { return (error as Error).message; }
     return undefined;
   };
 
   it('has every setting of the theme, and none that the theme lost', () => {
-    const paths = Object.entries(kit).flatMap(([group, set]) => typeof set === 'object' ? Object.keys(set).map(key => `${group}.${key}`) : [group]);
+    const paths = Object.entries(kit).flatMap(([group, set]) => typeof set !== 'object' ? [group]
+      // The gray steps of light and dark mode differ, so each mode is a setting of its own.
+      : Object.keys(set).flatMap(key => group === 'surface' ? [`${group}.${key}.light`, `${group}.${key}.dark`] : [`${group}.${key}`]));
     const here = [...VALUES.map(value => value.path), ...MAIN_COLORS.map(color => color.path), CATEGORIES];
     expect([...here, ...ELSEWHERE].sort()).toEqual([...new Set([...paths, ...Object.keys(OPTIONAL)])].sort());
   });

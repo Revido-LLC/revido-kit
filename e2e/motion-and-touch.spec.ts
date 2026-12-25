@@ -345,19 +345,24 @@ test.describe("on a wide screen", () => {
 
   test("a loading bar that starts again starts from the left", async ({ page }) => {
     await page.goto("/overlay-motion.html?parts");
+    // Follows the bar, not the clock: on a busy machine every step comes late.
     const widths = await page.getByRole("button", { name: "Load" }).evaluate(async (button: HTMLElement) => {
-      const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-      const width = () => { const bar = document.querySelector("[data-slot=top-progress-bar] > div"); return bar ? new DOMMatrix(getComputedStyle(bar).transform).a : 0; };
+      const bar = () => document.querySelector("[data-slot=top-progress-bar] > div");
+      const width = () => new DOMMatrix(getComputedStyle(bar()!).transform).a;
+      const until = async (ready: () => boolean) => { for (let left = 300; left > 0 && !ready(); left--) await new Promise(requestAnimationFrame); };
       button.click();
-      await wait(300);
+      await until(() => !!bar());
       button.click();
-      await wait(300);
+      await until(() => bar()?.parentElement!.getAttribute("aria-valuenow") === "100");
+      const last = bar()!;
+      for (const animation of last.getAnimations()) animation.finish();
       const full = width();
       button.click();
-      await wait(60);
-      return { full, again: width() };
+      await until(() => !!bar() && bar() !== last);
+      return { full, isNew: bar() !== last, again: width() };
     });
     expect(widths.full).toBeGreaterThan(0.95);
+    expect(widths.isNew).toBe(true);
     expect(widths.again).toBeLessThan(0.3);
   });
 

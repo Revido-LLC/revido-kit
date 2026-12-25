@@ -74,6 +74,8 @@ test("the packed Kit exposes working component examples and shared controls", as
   const country = demo.getByRole("combobox", {name: "Country"});
   await expect(country).toHaveValue("Netherlands");
   await country.scrollIntoViewIfNeeded();
+  // The scroll event comes a frame later, and an open list closes when the page scrolls.
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
   await country.focus();
   const france = page.getByRole("option", {name: "France"});
   await expect(france.locator("[data-slot=country-flag]")).toHaveAttribute("data-country", "FR");
@@ -235,18 +237,20 @@ test("Inter loads with the Revido stylistic features", async ({ page }) => {
   expect(font.features).toContain("ss01");
 });
 
-test("Kit utilities: scroll-fade-x fades only where there is more to scroll; scrollbar-subtle is thin", async ({ page }) => {
+test("Kit utilities: scroll-fade-x and -y fade only where there is more to scroll; scrollbar-subtle is thin", async ({ page }) => {
   const fadeEnd = (id: string) =>
     page.getByTestId(id).evaluate((el) => getComputedStyle(el).getPropertyValue("--kit-fade-end").trim());
   const fadeStart = (id: string) =>
     page.getByTestId(id).evaluate((el) => getComputedStyle(el).getPropertyValue("--kit-fade-start").trim());
-  // Overflowing row at scroll 0: right edge fades, left doesn't.
-  expect(await fadeEnd("fade-row")).toBe("24px");
-  expect(await fadeStart("fade-row")).toBe("0px");
-  // Scrolled to the end: left edge fades, right doesn't.
-  await page.getByTestId("fade-row").evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
-  await expect.poll(() => fadeEnd("fade-row")).toBe("0px");
-  expect(await fadeStart("fade-row")).toBe("24px");
+  for (const id of ["fade-row", "fade-column"]) {
+    // Overflowing at scroll 0: the far edge fades, the near one doesn't.
+    expect(await fadeEnd(id)).toBe("24px");
+    expect(await fadeStart(id)).toBe("0px");
+    // Scrolled to the end: the other way around.
+    await page.getByTestId(id).evaluate((el) => el.scrollTo({ left: el.scrollWidth, top: el.scrollHeight }));
+    await expect.poll(() => fadeEnd(id)).toBe("0px");
+    expect(await fadeStart(id)).toBe("24px");
+  }
   // A row that fits never fades.
   expect(await fadeEnd("fit-row")).toBe("0px");
   expect(await page.getByTestId("subtle-scroll").evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe("thin");

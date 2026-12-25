@@ -292,6 +292,15 @@ describe("NumberField reading and stepping", () => {
       fireEvent.blur(again);
       expect(joined).not.toHaveBeenCalled();
       cleanup();
+      // A selection noted for a refused edit says nothing about the next one, which can come without a `beforeinput`.
+      const stale = show({ defaultValue: before });
+      const last = field() as HTMLInputElement;
+      last.setSelectionRange(0, last.value.length);
+      fireEvent(last, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: "x" }));
+      fireEvent.input(last, { target: { value: `1,${before}` }, inputType: "insertText", data: "1," });
+      fireEvent.blur(last);
+      expect(stale).not.toHaveBeenCalled();
+      cleanup();
     }
   });
 

@@ -30,8 +30,23 @@ for (const { before, text } of replacements) {
 test("a second amount pasted into one that keeps its decimals is refused", async ({ page }) => {
   await page.goto("/field-format.html");
   const field = page.getByRole("textbox", { name: "Amount" });
-  await field.fill("7.5");
-  await field.press("Home");
-  await page.keyboard.insertText("1,250.5");
-  await expect(field).toHaveValue("7.5");
+  for (const caret of [0, 3]) {
+    await field.fill("7.5");
+    // Not the Home key: the field uses it for its smallest value.
+    await field.evaluate((input: HTMLInputElement, at) => input.setSelectionRange(at, at), caret);
+    await page.keyboard.insertText("1,250.5");
+    await expect(field).toHaveValue("7.5");
+  }
+});
+
+test("a refused edit does not change how the next one is read", async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("250.5");
+  await field.press("ControlOrMeta+a");
+  await field.press("x");
+  await expect(field).toHaveValue("250.5");
+  // Extensions and on-screen keyboards insert this way; the browser sends no `beforeinput` for it.
+  await field.evaluate((input: HTMLInputElement) => { input.setSelectionRange(0, 0); document.execCommand("insertText", false, "100,"); });
+  await expect(field).toHaveValue("250.5");
 });

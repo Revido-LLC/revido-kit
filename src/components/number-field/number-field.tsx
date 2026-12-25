@@ -134,15 +134,15 @@ export function NumberField({
   const labelId = nameForButtons.label ? undefined : label != null ? field.labelProps.id : props["aria-labelledby"];
   const linked = (slot: string, isTranslated: boolean) => isTranslated && labelId ? { id: `${buttonId}-${slot}`, "aria-labelledby": `${buttonId}-${slot} ${labelId}` } : {};
   // Deleting the decimal separator would turn 3.80 into 380: step over it.
-  const { decimalAt, noteSelection } = state;
-  const selectionNoted = useRef(noteSelection);
-  useEffect(() => { selectionNoted.current = noteSelection; });
+  const { decimalAt, noteReplacement } = state;
+  const note = useRef(noteReplacement);
+  useEffect(() => { note.current = noteReplacement; });
   useEffect(() => {
     const input = inputRef.current;
     if (!input || decimalAt === -1) return;
     const onBeforeInput = (event: InputEvent) => {
       const { selectionStart, selectionEnd, value } = input;
-      if (selectionStart !== null && selectionEnd !== null) selectionNoted.current({ text: value, start: selectionStart, end: selectionEnd });
+      if (selectionStart !== null && selectionEnd !== null) note.current({ text: value, start: selectionStart, end: selectionEnd, data: event.data });
       const isBackward = event.inputType === "deleteContentBackward";
       if (selectionStart === null || selectionStart !== selectionEnd || (!isBackward && event.inputType !== "deleteContentForward")) return;
       if (selectionStart !== (isBackward ? decimalAt + 1 : decimalAt) || !/\p{Nd}/u.test(value.charAt(decimalAt + 1))) return;
@@ -150,7 +150,7 @@ export function NumberField({
       const caret = isBackward ? decimalAt : decimalAt + 1;
       input.setSelectionRange(caret, caret);
     };
-    // Capture: React Aria judges the edit in its own listener, which has to know the selection by then.
+    // Capture: React Aria judges the edit in its own listener, which has to know what it replaces by then.
     input.addEventListener("beforeinput", onBeforeInput, true);
     return () => input.removeEventListener("beforeinput", onBeforeInput, true);
   }, [decimalAt]);

@@ -43,8 +43,8 @@ function ReactionSpace({ isOut, children }: { isOut: boolean; children: ReactNod
   }, []);
   return <div data-slot="chat-reaction-space" className="relative w-full" style={{ paddingBottom: reserve }}>
     <div ref={rowRef} data-slot="chat-reactions" className={
-      // position-exception: message actions and metadata float over a bubble
-      cn("absolute inset-x-0 -top-2 z-raised flex max-w-full flex-wrap items-center gap-1 px-2", isOut && "justify-end")
+      cn(// position-exception: message actions and metadata float over a bubble
+        "absolute inset-x-0 -top-2 z-raised flex max-w-full flex-wrap items-center gap-1 px-2", isOut && "justify-end")
     }>{children}</div>
   </div>;
 }
@@ -59,15 +59,15 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   ref?: Ref<HTMLElement>;
   /** Stable identity shared with ChatThread.messageIds and quoted replies. */
   messageId: string;
-  /** Sender name shown by chat bubble; provide it when a message needs attribution. */
+  /** Sender name, read out with the message. */
   sender: string;
   /** Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft. */
   time?: string;
   /** Machine-readable ISO timestamp for the time element. */
   dateTime?: string;
-  /** Incoming or outgoing alignment for chat bubble; set it from the message author. */
+  /** Received (`in`) or sent (`out`). */
   direction: "in" | "out";
-  /** Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run. */
+  /** Place in a run of messages from one sender. */
   position?: ChatBubblePosition;
   /** Plain text: preserves line breaks and safely linkifies HTTP(S) URLs. */
   text?: string;
@@ -79,11 +79,11 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   tone?: "primary" | "success" | "neutral";
   /** One inset accent for the currently relevant message; never adds a second border. */
   accent?: boolean;
-  /** Content above the body of chat bubble; provide it when the message needs a heading or context. */
+  /** Heading or context above the text. */
   header?: ReactNode;
-  /** Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble. */
+  /** Content below the text. A draft puts it below the bubble. */
   footer?: ReactNode;
-  /** Media attachment type shown by chat bubble; provide it when the message includes an attachment. */
+  /** Your own media above the text; use `attachments` for photos and files. */
   media?: ReactNode;
   /** Consumer clears this after a quoted-message jump to replay the flash. */
   highlighted?: boolean;
@@ -99,21 +99,21 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   onOpen?: () => void;
   /** Draft only: name of that button. */
   openLabel?: string;
-  /** Mark chat bubble as edited; enable it after a message revision. */
+  /** Show "edited" beside the time. */
   edited?: boolean;
-  /** Handle retry from the chat bubble; provide it when the application needs to respond to that interaction. */
+  /** Send a failed message again. */
   onRetry?: () => void;
-  /** Quoted message preview in chat bubble; provide it when the message replies to another item. */
+  /** The message this one answers. */
   quote?: ChatQuote;
-  /** Handle quote Click from the chat bubble; provide it when the application needs to respond to that interaction. */
+  /** Go to the quoted message. */
   onQuoteClick?: (messageId: string) => void;
-  /** Reaction data shown by chat bubble; provide it when users have reacted to the message. */
+  /** Reactions under the bubble. */
   reactions?: readonly ChatReaction[];
   /** At most four images per bubble; documents and player slots follow the grid. */
   attachments?: readonly ChatAttachment[];
-  /** Show the deleted-message treatment in chat bubble; enable it when content has been removed. */
+  /** Say that the message was deleted. */
   deleted?: boolean;
-  /** Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. */
+  /** Say that this kind of message cannot be shown. */
   unsupported?: boolean;
   /** Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls. */
   actions?: ReactNode;
@@ -207,8 +207,8 @@ export function ChatBubble({ messageId, sender, time = "", dateTime, direction, 
   </>;
   const article = { ...mergeProps(props, hoverProps), ref: articleRef, "data-highlighted": highlighted || undefined, "data-selected": selected || undefined, "data-hovered": isHovered || undefined, "data-slot": "chat-message", "data-chat-message": messageId, "data-direction": direction, "data-position": position, "aria-label": articleLabel, tabIndex: props.tabIndex ?? 0, className: cn("group/chat chat-message-width relative flex w-fit min-w-0 flex-col text-foreground outline-none", isOut ? "self-end" : "self-start", className) };
   const toolbar = actions && !placeholder ? <div data-slot="chat-actions" className={
-    // position-exception: message actions and metadata float over a bubble
-    cn("absolute -top-7 z-raised flex items-center gap-0.5 rounded-button-outer border border-border-subtle bg-background-raised p-0.5 shadow-card pointer-events-none opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:opacity-100 group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100", isOut ? "end-0" : "start-0")
+    cn(// position-exception: message actions and metadata float over a bubble
+      "absolute -top-7 z-raised flex items-center gap-0.5 rounded-button-outer border border-border-subtle bg-background-raised p-0.5 shadow-card pointer-events-none opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:opacity-100 group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100", isOut ? "end-0" : "start-0")
   }>{actions}</div> : null;
 
   if (isDraft) return <ChatBubbleContext.Provider value={articleRef}><article {...article}>

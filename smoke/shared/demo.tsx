@@ -147,6 +147,9 @@ export function Demo() {
             <span key={tab} className="shrink-0">{tab}</span>
           ))}
         </div>
+        <div data-testid="fade-column" className="h-16 overflow-y-auto scroll-fade-y">
+          {["Overview", "Issues", "Triage", "Milestones", "QA", "Team"].map((tab) => <p key={tab}>{tab}</p>)}
+        </div>
         <div data-testid="fit-row" className="flex w-80 gap-4 overflow-x-auto scroll-fade-x">
           <span>Overview</span>
         </div>

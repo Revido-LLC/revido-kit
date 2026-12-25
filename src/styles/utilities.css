@@ -8,7 +8,9 @@
  *                     chip rows) that still has content that way. No fade when
  *                     the row doesn't overflow. Pair with a hidden scrollbar.
  *
- * scroll-fade-x is a scroll-driven animation (no JS); browsers without scroll
+ *   scroll-fade-y     The same for a region that scrolls up and down.
+ *
+ * The fades are scroll-driven animations (no JS); browsers without scroll
  * timelines (Firefox today) simply show no fade.
  */
 
@@ -43,13 +45,27 @@
       #000 calc(100% - var(--kit-fade-end)),
       transparent
     );
-    animation: kit-scroll-fade-x linear both;
+    animation: kit-scroll-fade linear both;
     animation-timeline: scroll(self inline);
   }
 }
 
+@utility scroll-fade-y {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--kit-fade-start),
+      #000 calc(100% - var(--kit-fade-end)),
+      transparent
+    );
+    animation: kit-scroll-fade linear both;
+    animation-timeline: scroll(self block);
+  }
+}
+
 /* An inactive timeline (nothing to scroll) leaves both edges at 0px: no fade. */
-@keyframes kit-scroll-fade-x {
+@keyframes kit-scroll-fade {
   0% {
     --kit-fade-start: 0px;
     --kit-fade-end: 1.5rem;

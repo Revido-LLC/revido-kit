@@ -10,4 +10,6 @@ Parts for an inbox. `ConversationRow` is a row for conversations, tickets and em
 
 `ComposerSurface` is the same sheet without an editor: a prepared reply with Edit and Send. It is in the main entry and does not load the editor. With `elevation="raised"` nothing moves when an `EditorComposer` takes its place.
 
+A composer `header` that is taller than its maximum fades out where it scrolls. The new `scroll-fade-y` utility does the same for any region that scrolls up and down.
+
 `Conversation width="wide"` centres messages and composer in a 784px column. New `text-reading` size (15px on a 24px line) for text people read: messages, emails and replies.

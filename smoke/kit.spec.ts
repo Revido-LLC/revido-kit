@@ -74,6 +74,8 @@ test("the packed Kit exposes working component examples and shared controls", as
   const country = demo.getByRole("combobox", {name: "Country"});
   await expect(country).toHaveValue("Netherlands");
   await country.scrollIntoViewIfNeeded();
+  // The scroll event comes a frame later, and an open list closes when the page scrolls.
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
   await country.focus();
   const france = page.getByRole("option", {name: "France"});
   await expect(france.locator("[data-slot=country-flag]")).toHaveAttribute("data-country", "FR");

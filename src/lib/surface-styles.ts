@@ -81,7 +81,7 @@ export const chipRemoveButton = [
   // position-exception: invisible hit area centred on the button
   "before:absolute before:inset-[calc((100%_-_var(--size-step-6))/2)] pointer-coarse:before:inset-[calc((100%_-_var(--size-step-11))/2)]",
   "hover:text-foreground hover:bg-background-hover active:bg-background-active",
-  "[&:hover:not(:disabled):not([data-disabled])]:text-foreground [&:hover:not(:disabled):not([data-disabled])]:bg-background-hover",
+  "[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:text-foreground [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:bg-background-hover",
   "[&:active:not(:disabled):not([data-disabled])]:bg-background-active",
   "[&_svg]:size-(--size-step-3-5)",
   focusRing,

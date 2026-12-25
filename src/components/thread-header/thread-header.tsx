@@ -46,8 +46,8 @@ export function ThreadHeader({ title, description, leading, labels, actions, onB
           </Button>
         ) : null}
         {leading != null ? <div data-slot="thread-header-leading" className={cn("flex shrink-0 items-center @max-[18rem]/thread-header:hidden", look.avatar)}>{leading}</div> : null}
-        {/* Actions that would leave the name less than 96px go to a second row. */}
-        <div className="flex min-w-0 flex-1 basis-(--size-step-24) flex-col">
+        {/* Actions that would leave the name less than 96px go to a second row, at its end. */}
+        <div className="flex min-w-0 grow-[9999] basis-(--size-step-24) flex-col">
           {/* The name comes first: a label with no room beside it wraps to a next line, which this one-line box cuts off. */}
           <div data-slot="thread-header-name" className={cn("flex min-w-0 flex-wrap content-start items-center gap-2 overflow-clip", look.line)}>
             <Heading dir="auto" title={fullText(title)} className={cn("min-w-0 truncate", look.title)}>{title}</Heading>
@@ -55,7 +55,7 @@ export function ThreadHeader({ title, description, leading, labels, actions, onB
           </div>
           {description != null ? <div className="flex min-w-0"><p dir="auto" title={fullText(description)} className={cn("min-w-0 truncate", look.description)}>{description}</p></div> : null}
         </div>
-        {actions != null ? <div data-slot="thread-header-actions" className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1 whitespace-nowrap @max-[18rem]/thread-header:w-full">{actions}</div> : null}
+        {actions != null ? <div data-slot="thread-header-actions" className="flex min-w-0 grow flex-wrap items-center justify-end gap-1 whitespace-nowrap @max-[18rem]/thread-header:w-full">{actions}</div> : null}
       </div>
     </div>
   );

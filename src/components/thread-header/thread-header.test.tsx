@@ -34,7 +34,7 @@ describe("ThreadHeader", () => {
     expect(screen.getByRole("heading")).toHaveClass("min-w-0", "truncate");
     expect(screen.getByRole("heading")).toHaveAttribute("title", long);
     expect(container.querySelector("p")).toHaveClass("truncate");
-    expect(container.querySelector('[data-slot="thread-header-actions"]')).toHaveClass("ms-auto", "whitespace-nowrap");
+    expect(container.querySelector('[data-slot="thread-header-actions"]')).toHaveClass("justify-end", "whitespace-nowrap");
     expect(container.querySelector('[data-slot="thread-header-name"]')!.parentElement).toHaveClass("basis-(--size-step-24)");
     expect(container.querySelector('[data-slot="thread-header"]')!.firstElementChild).toHaveClass("flex-wrap");
   });

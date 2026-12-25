@@ -101,10 +101,10 @@ export function ConversationRow({
             <Text slot="description" elementType="div" className="contents">
               {isUnread ? <span className="sr-only">{t("Unread")}</span> : null}
               {isWaiting ? <span className="sr-only">{t("Waiting for a reply")}</span> : null}
-              <span data-slot="conversation-row-preview" className={cn("col-start-1 row-start-2 flex min-w-0 items-start gap-3", look.preview, swaps ? "col-end-3 row-actions-idle:col-end-4" : "col-end-4")}>
+              <span data-slot="conversation-row-preview" className={cn("col-start-1 row-start-2 flex min-w-0 items-start justify-between gap-3", look.preview, swaps ? "col-end-3 row-actions-idle:col-end-4" : "col-end-4")}>
                 <span dir="auto" className={cn("min-w-0", density === "comfortable" ? "line-clamp-2 wrap-anywhere" : "truncate", !hasPreview ? "text-foreground-tertiary" : isUnread ? "text-foreground" : "text-foreground-secondary")}>{hasPreview ? preview : t("No subject")}</span>
                 {labels != null || (ownerNode && !hasReply) ? (
-                  <span className={cn("ms-auto flex max-w-3/5 flex-1 shrink-0 items-center justify-end gap-1.5", look.line, swaps && "row-actions-shown:sr-only")}>
+                  <span className={cn("flex max-w-3/5 flex-1 shrink-0 items-center justify-end gap-1.5", look.line, swaps && "row-actions-shown:sr-only")}>
                     {labels != null ? <span data-slot="conversation-row-labels" className="flex min-w-0 items-center gap-1 *:min-w-0 *:shrink">{labels}</span> : null}
                     {hasReply ? null : ownerNode}
                   </span>
@@ -118,7 +118,7 @@ export function ConversationRow({
                   {ownerNode}
                 </span>
               ) : null}
-              {time != null ? <span data-slot="conversation-row-time" className={cn("col-start-2 row-start-1 flex min-w-0 items-center justify-self-end ps-3", look.line, look.time, swaps ? "row-actions-idle:col-end-4 row-actions-shown:sr-only" : "col-end-4")}><span className="min-w-0 truncate">{time}</span></span> : null}
+              {time != null ? <span data-slot="conversation-row-time" className={cn("col-start-2 row-start-1 flex max-w-full min-w-0 items-center justify-self-end ps-3", look.line, look.time, swaps ? "row-actions-idle:col-end-4 row-actions-shown:sr-only" : "col-end-4")}><span className="min-w-0 truncate">{time}</span></span> : null}
             </Text>
             {swaps ? (
               <div

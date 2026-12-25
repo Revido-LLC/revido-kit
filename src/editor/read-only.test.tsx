@@ -55,7 +55,7 @@ describe("EditorReadOnly", () => {
       "href",
       "/issues/i1"
     );
-    expect(screen.getByText("Future")).toHaveClass("bg-background-raised");
+    expect(screen.getByText("Future").closest("[data-type=reference]")).toHaveClass("bg-background-raised");
     expect(screen.getByText("Future").closest("a")).toBeNull();
   });
   it("renders persisted image dimensions, alt text and caption", () => {

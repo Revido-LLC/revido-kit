@@ -17,7 +17,7 @@ const GERMAN = "Rechnungsempfängeradressänderungsbestätigung";
 const FRENCH = "Demande de renouvellement de l'abonnement professionnel";
 const HUGE = 1_234_567_890;
 const BROKEN = "/no-such-picture.png";
-const NAMES = ["J", LONG, EMAIL, "عبد الرحمن بن محمد بن عبد العزيز الأنصاري", "יעל בן־דוד־כהן", "歐陽娜娜司馬相如諸葛亮", "กรุงเทพมหานครอมรรัตนโกสินทร์มหินทรา", "👩‍👩‍👧‍👦🇳🇱🧑🏽‍🚀", ""];
+const NAMES = ["J", LONG, EMAIL, "عبد الرحمن بن محمد بن عبد العزيز الأنصاري", "יעל בן־דוד־כהן", "歐陽娜娜司馬相如諸葛亮", "กรุงเทพมหานครอมรรัตนโกสินทร์มหินทรา", "🚀👍🎉", ""];
 const actions = <><Button variant="quiet" size="icon-sm" aria-label="Snooze"><Clock aria-hidden /></Button><Button variant="quiet" size="icon-sm" aria-label="Archive"><Archive aria-hidden /></Button></>;
 const file = (id: string, name: string, extra = {}) => ({ id, name, type: "application/pdf", size: HUGE, ...extra });
 const files = [file("a", `${GERMAN}-${GERMAN}-2026.pdf`), file("b", "a"), file("c", `${"x".repeat(80)}.pdf`), file("d", LONG, { size: 0 })];

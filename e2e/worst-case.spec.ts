@@ -88,6 +88,9 @@ test("a name keeps room beside long labels, dates and buttons on a small phone",
   const [title, preview] = await Promise.all(["title", "preview"].map((slot) => row.locator(`[data-slot=conversation-row-${slot}]`).evaluate((element) => ({ whole: element.parentElement!.closest("div")!.clientWidth, own: element.getBoundingClientRect().width, text: element.firstElementChild!.getBoundingClientRect().width }))));
   expect(title!.own).toBeGreaterThanOrEqual(title!.whole * 0.4 - 1);
   expect(preview!.text).toBeGreaterThan(60);
+  const time = (await row.locator("[data-slot=conversation-row-time]").boundingBox())!;
+  const name = (await row.locator("[data-slot=conversation-row-title]").boundingBox())!;
+  expect(time.x).toBeGreaterThanOrEqual(name.x + name.width - 1);
 
   await page.goto("/worst-case.html?part=header");
   const headings = await widths(page, "[data-slot=thread-header-name]");
@@ -96,6 +99,9 @@ test("a name keeps room beside long labels, dates and buttons on a small phone",
   await page.goto("/worst-case.html?part=email");
   const long = page.locator("[data-slot=email-sender]", { hasText: "Maximiliana Alexandrina" });
   for (const box of await long.all()) expect((await box.boundingBox())!.width).toBeGreaterThanOrEqual(60);
+  const copies = (await page.locator("[data-slot=email-recipients]").first().boundingBox())!;
+  const status = (await page.locator("[data-slot=email-status]:not(:empty)").first().boundingBox())!;
+  expect(status.y >= copies.y + copies.height - 1 || status.x >= copies.x + copies.width - 1).toBe(true);
   // A subject beside a long status still reads as words.
   expect((await page.locator("[data-slot=email-thread] h2").first().boundingBox())!.width).toBeGreaterThan(120);
 });

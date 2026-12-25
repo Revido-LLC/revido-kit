@@ -22,7 +22,11 @@ describe("ReferenceChip", () => {
   });
   it("uses a neutral stored-label fallback for unknown types and refuses executable hrefs", () => {
     const { container } = render(<ReferenceChip attrs={{ type: "unknown", id: "x1", label: "Archived record" }} sources={[]} />);
-    expect(screen.getByText("Archived record")).toHaveClass("bg-background-raised");
+    const chip = container.querySelector('[data-type="reference"]');
+    expect(chip).toHaveClass("bg-background-raised", "max-w-full");
+    expect(chip).toHaveTextContent("Archived record");
+    // A long name ends in an ellipsis inside the chip.
+    expect(screen.getByText("Archived record")).toHaveClass("min-w-0", "truncate");
     expect(container.querySelector("a")).toBeNull();
     render(<ReferenceChip attrs={{ type: "user", id: "u1", label: "Ana" }} sources={[{ ...user, href: () => "javascript:alert(1)" }]} />);
     expect(screen.queryByRole("link")).toBeNull();

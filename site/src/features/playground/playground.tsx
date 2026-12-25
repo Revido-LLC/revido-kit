@@ -1,0 +1,159 @@
+'use client';
+
+import {useCallback, useEffect, useMemo, useState} from 'react';
+import {Button, Callout, ColorPicker, MessageCopyButton, MultiComboBox, SegmentedControl, Slider, Switch} from '@revido/kit';
+import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
+import {CodeBlock} from '../catalog/code-block';
+import {
+  CHOICES, DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, parsePlayground, serializePlayground,
+  themeCode, themeFromLook, valueOf, withValue, type Look, type ModeView, type NumberValue, type PlaygroundState,
+} from './model';
+import {Specimen, type Variant} from './specimen';
+
+export interface PlaygroundEntry {slug: string; name: string; parent?: string}
+
+const MODES = [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}, {value: 'both', label: 'Both'}] as const;
+const steps = (path: string) => CHOICES[path]!.options.map(step => ({value: step, label: step === '0' ? 'White' : step}));
+const DENSITIES = CHOICES.density!.options.map(value => ({value, label: value[0]!.toUpperCase() + value.slice(1)}));
+const BRAND = '#4460E6';
+const KIT = {light: createKitThemeSnapshot(undefined, 'light'), dark: createKitThemeSnapshot(undefined, 'dark')};
+
+/** A slider in the unit of the value; the last step of a corner that can be a pill is the pill. */
+function ValueSlider({value, look, onChange}: {value: NumberValue; look: Look; onChange: (look: Look) => void}) {
+  const current = Number(valueOf(look, value.path));
+  const end = value.pill ? value.max + value.step : value.max;
+  const shown = value.pill && current >= PILL ? 'pill' : String(current);
+  return <Slider
+    label={<>{value.label} <span className="font-normal text-foreground-tertiary tabular-nums">{shown}</span></>}
+    min={value.min} max={end} step={value.step} value={Math.min(current, end)}
+    onChange={next => {
+      const number = Math.round(Number(next) * 10) / 10;
+      onChange(withValue(look, value.path, value.pill && number >= end ? PILL : number));
+    }}
+  />;
+}
+
+function Choice({path, label, options, look, onChange}: {path: string; label: string; options: readonly {value: string; label: string}[]; look: Look; onChange: (look: Look) => void}) {
+  return <div className="flex min-w-0 flex-col gap-1.5">
+    <span className="text-xs font-medium">{label}</span>
+    <SegmentedControl aria-label={label} size="sm" value={String(valueOf(look, path))} onChange={value => onChange(withValue(look, path, value))} options={[...options]} />
+  </div>;
+}
+
+function CopyLink({search}: {search: string}) {
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = async () => {
+    const link = `${window.location.origin}${window.location.pathname}${search}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(search);
+    } catch {
+      window.prompt('Copy this link', link);
+    }
+  };
+  const done = copied === search;
+  return <Button size="sm" variant="outline" onPress={copy}><span aria-live="polite">{done ? 'Link copied' : 'Copy link'}</span></Button>;
+}
+
+/**
+ * Any component in any Kit theme, beside the unchanged Kit. The server renders the default view; the address applies
+ * after mount and follows every change, so a link always opens what its sender saw. `data-ready` turns true once every
+ * preview is on screen, which is what a screenshot waits for.
+ */
+export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
+  const [state, setState] = useState<PlaygroundState>(DEFAULT_STATE);
+  const [ignored, setIgnored] = useState<string[]>([]);
+  const [opened, setOpened] = useState(false);
+  const [tuning, setTuning] = useState(false);
+  const [settled, setSettled] = useState<ReadonlySet<string>>(new Set());
+  const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry])), [entries]);
+
+  useEffect(() => {
+    const read = () => {
+      const result = parsePlayground(window.location.search, new Set(names.keys()));
+      setState(result.state);
+      setIgnored(result.ignored);
+      setOpened(true);
+    };
+    read();
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, [names]);
+
+  const search = serializePlayground(state);
+  useEffect(() => {
+    if (!opened || ignored.length > 0 || search === window.location.search) return;
+    // Safari refuses more than 100 history writes in 30 seconds, and dragging a slider makes far more changes.
+    const timer = setTimeout(() => {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${search}`);
+      } catch {
+        /* The view still works; only the shareable address lags behind. */
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search, opened, ignored]);
+
+  const patch = useCallback((next: Partial<PlaygroundState>) => {
+    setIgnored([]);
+    setState(current => ({...current, ...next}));
+  }, []);
+  const setLook = (look: Look) => patch({look});
+  const onSettled = useCallback((key: string) => setSettled(current => current.has(key) ? current : new Set(current).add(key)), []);
+
+  const {look, mode, compare, bare} = state;
+  const variants = useMemo<Variant[]>(() => {
+    const theme = themeFromLook(look);
+    const modes: Mode[] = mode === 'both' ? ['light', 'dark'] : [mode];
+    return modes.flatMap(each => [
+      ...(compare ? [{id: `kit-${each}`, label: `Kit default, ${each}`, theme: KIT[each]}] : []),
+      {id: `theme-${each}`, label: `This theme, ${each}`, theme: createKitThemeSnapshot(theme, each)},
+    ]);
+  }, [look, mode, compare]);
+  const ready = opened && state.show.every(slug => settled.has(`${slug}:${state.examples}`));
+  const code = themeCode(look);
+
+  return <div data-playground={bare ? 'bare' : 'full'} data-ready={ready} className={bare ? 'bg-background p-6' : 'grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]'}>
+    {!bare && <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
+      <MultiComboBox label="Components and screens" placeholder="Add a component" items={entries.map(entry => ({id: entry.slug, label: entry.name}))} selectedKeys={[...state.show]} onSelectionChange={show => patch({show})} />
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <SegmentedControl aria-label="Mode" size="sm" value={mode} onChange={next => patch({mode: next as ModeView})} options={[...MODES]} />
+        <Switch isSelected={compare} onChange={next => patch({compare: next})}>Beside the Kit default</Switch>
+        <Switch isSelected={state.examples} onChange={next => patch({examples: next})}>Every example</Switch>
+        <CopyLink search={search} />
+      </div>
+    </div>}
+    {!bare && <aside aria-label="Theme values" className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 playground-values lg:overflow-y-auto lg:px-2 lg:pb-4 scrollbar-subtle">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Start from">
+        <Button size="sm" variant="outline" aria-pressed={Object.keys(look).length === 0} onPress={() => setLook({})}>Kit default</Button>
+        {STARTING_POINTS.map(point => <Button key={point.label} size="sm" variant="outline" aria-pressed={serializePlayground({...DEFAULT_STATE, look: point.look}) === serializePlayground({...DEFAULT_STATE, look})} onPress={() => setLook(point.look)}>{point.label}</Button>)}
+        <Button size="sm" variant="ghost" className="lg:hidden" aria-expanded={tuning} aria-controls="theme-values" onPress={() => setTuning(!tuning)}>{tuning ? 'Hide values' : 'Every value'}</Button>
+      </div>
+      <div id="theme-values" className={`${tuning ? 'flex' : 'hidden'} min-w-0 flex-col gap-6 px-2 lg:flex lg:px-0`}>
+        {VALUE_GROUPS.map(group => <div key={group.label} role="group" aria-label={group.label} className="flex flex-col gap-3">
+          <div><h2 className="text-sm font-semibold">{group.label}</h2><p className="text-xs text-foreground-tertiary">{group.hint}</p></div>
+          {group.values.map(value => <ValueSlider key={value.path} value={value} look={look} onChange={setLook} />)}
+        </div>)}
+        <div role="group" aria-label="Surface and size" className="flex flex-col gap-3">
+          <h2 className="text-sm font-semibold">Surface and size</h2>
+          <Choice path="surface.page" label="Page, light mode" options={steps('surface.page')} look={look} onChange={setLook} />
+          <Choice path="surface.canvas" label="Sidebar, light mode" options={steps('surface.canvas')} look={look} onChange={setLook} />
+          <Choice path="density" label="Density" options={DENSITIES} look={look} onChange={setLook} />
+          <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium">Brand color</span><ColorPicker aria-label="Brand color" size="sm" value={String(look['colors.brand'] ?? BRAND)} onChange={hex => setLook(withValue(look, 'colors.brand', hex === BRAND ? undefined : hex))} presets={[BRAND, '#136F53', '#AA4825', '#5749CC']} /></div>
+        </div>
+      </div>
+    </aside>}
+    <div className="flex min-w-0 flex-col gap-8 lg:col-start-2">
+      {ignored.length > 0 && <Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout>}
+      {opened && state.show.map(slug => <Specimen key={slug} slug={slug} name={names.get(slug)?.name ?? slug} parent={names.get(slug)?.parent} variants={variants} examples={state.examples} onSettled={onSettled} />)}
+      {opened && state.show.length === 0 && <p className="text-body text-foreground-tertiary">Choose a component to see it in this theme.</p>}
+      {!bare && <section aria-labelledby="use-theme" className="flex min-w-0 flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="use-theme" className="text-sm font-semibold">Use this theme</h2>
+          <MessageCopyButton text={code} label="Copy theme code" />
+        </div>
+        <CodeBlock label="Theme code">{code}</CodeBlock>
+      </section>}
+    </div>
+  </div>;
+}

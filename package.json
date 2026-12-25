@@ -234,7 +234,8 @@
     "eval": "tsx evals/kit/run.ts",
     "changeset": "changeset",
     "version:kit": "changeset version && pnpm build",
-    "playground": "pnpm --filter @revido-kit/playground dev"
+    "playground": "pnpm --filter @revido-kit/playground dev",
+    "look": "pnpm --filter @revido-kit/site look"
   },
   "peerDependencies": {
     "eslint": "^9 || ^10",

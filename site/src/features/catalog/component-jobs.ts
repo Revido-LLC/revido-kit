@@ -68,6 +68,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'map-pin-picker': 'collect-input',
   'multi-combo-box': 'collect-input',
   'number-field': 'collect-input',
+  'recipient-fields': 'collect-input',
   'one-time-code-field': 'collect-input',
   'map-area-editor': 'collect-input',
   'phone-field': 'collect-input',
@@ -174,6 +175,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'step-dots': 'navigate',
   tabs: 'navigate',
   // structure-a-page
+  'app-frame': 'structure-a-page',
   'auth-layout': 'structure-a-page',
   accordion: 'structure-a-page',
   card: 'structure-a-page',

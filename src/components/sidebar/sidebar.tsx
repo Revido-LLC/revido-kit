@@ -306,7 +306,7 @@ export function SidebarFooter({ className, ...props }: HTMLAttributes<HTMLDivEle
 }
 
 export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
-  /** Small group heading; becomes a hairline in the rail (still named for screen readers). */
+  /** Small group heading; a hairline in the rail. */
   label?: ReactNode;
 }
 
@@ -422,7 +422,7 @@ export interface SidebarItemProps {
   href?: string;
   /** Action instead of navigation. */
   onPress?: () => void;
-  /** Current item: tinted row, `aria-current="page"` unless `aria-current` says otherwise. */
+  /** Current item; also sets `aria-current`. */
   isActive?: boolean;
   /**
    * What the current row stands for: `page` (default) for a destination, `true` for a view, mailbox or filter
@@ -433,23 +433,23 @@ export interface SidebarItemProps {
   badge?: ReactNode;
   /** Accessible text for an icon-only badge, such as "Pinned". */
   badgeLabel?: string;
-  /** Non-interactive trailing visual. Give it a label when it conveys information. */
+  /** Trailing visual, not a control. */
   trailing?: ReactNode;
   /** Accessible name of `trailing`. */
   trailingLabel?: string;
-  /** Disable navigation or the action while retaining its reason. */
+  /** Not available now. */
   isDisabled?: boolean;
   /** With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. */
   disabledReason?: string;
-  /** Count at the end of the row, or on the corner of the icon in the rail. */
+  /** What needs action, as a solid chip; on the icon in the rail. */
   count?: number;
-  /** `attention` (default): something needs action, a solid chip on every row. `quiet`: a total as text, solid on the current row; not in the rail. */
+  /** `quiet` is a plain total: text, solid on the current row, not in the rail. */
   countTone?: "attention" | "quiet";
-  /** Plain-text label for the rail tooltip when `children` isn't a string. */
+  /** Rail tooltip when `children` isn't text. */
   tooltip?: string;
   /**
-   * Render your own link (e.g. Next's `<Link>` for prefetching) with item
-   * styles: `<SidebarItem asChild icon={…}><Link href="/x">Projects</Link></SidebarItem>`.
+   * Style your own router link as the item:
+   * `<SidebarItem asChild icon={…}><Link href="/x">Projects</Link></SidebarItem>`.
    */
   asChild?: boolean;
   className?: string;
@@ -550,7 +550,7 @@ export interface SidebarSectionProps {
   icon?: ReactNode;
   /** Visible name of the section; its accessible name in the rail. */
   label: string;
-  /** Highlights the header (e.g. the current page is inside the section). */
+  /** The current page is inside the section. */
   isActive?: boolean;
   /** Controlled expanded state. */
   expanded?: boolean;
@@ -558,7 +558,7 @@ export interface SidebarSectionProps {
   defaultExpanded?: boolean;
   /** Called when the section expands or collapses. */
   onExpandedChange?: (expanded: boolean) => void;
-  /** Nested items (28px rows, 14px icons), shown indented under the header when expanded. */
+  /** Nested items, shown when expanded. */
   children: ReactNode;
   className?: string;
 }
@@ -712,7 +712,7 @@ export function SidebarTrigger({ className, label: labelMessageOverride }: { cla
 }
 
 export interface SidebarAccountProps {
-  /** The signed-in person: initials, the visible name and the tooltip in the rail. */
+  /** The signed-in person. */
   name: string;
   /** Optional second line under the name (company, role, email). */
   description?: ReactNode;
@@ -720,9 +720,9 @@ export interface SidebarAccountProps {
   avatarSrc?: string | null;
   /** The `Menu` the row opens, above it (`placement="top start"` by default). */
   menu: ReactElement;
-  /** Accessible name of the row, such as "Account menu for Ada". Defaults to the name. */
+  /** Such as "Account menu for Ada". Defaults to the name. */
   "aria-label"?: string;
-  /** Something the menu started is on its way (sign-out): the row shows a spinner and is busy. */
+  /** A menu action such as sign-out is running: shows a spinner. */
   isPending?: boolean;
   className?: string;
 }

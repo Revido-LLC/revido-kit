@@ -78,7 +78,7 @@ createTheme({
 });
 ```
 
-`frame` needs the page inside `AppFrame`; the other values work everywhere.
+`frame` needs the page inside `AppFrame`, which fills a flex parent with a height (`<div className="flex h-dvh">`); the other values work everywhere.
 
 Backgrounds of a part go by role, so they fit both modes and text on them stays
 readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"`

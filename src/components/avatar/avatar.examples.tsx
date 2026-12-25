@@ -48,7 +48,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Sizes and shapes",
-      description: "16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.",
+      description: "People are circles, companies rounded squares.",
       render: () => (
         <ExampleMatrix label="Avatar sizes and shapes" rows={SHAPES} columns={AVATAR_SIZES}
           renderCell={(shape, size) => <Avatar size={size} shape={shape} name={shape === "person" ? "Ada Lovelace" : "Acme Corp"} />} />
@@ -113,7 +113,7 @@ export const { meta, examples } = defineExamples(
 
     {
       name: "Small project team",
-      description: "List the avatars by hand when the team is small enough to show everyone.",
+      description: "A team small enough to show everyone.",
       render: () => (
         <AvatarGroup>
           <Avatar name="Priya Nair" />
@@ -129,7 +129,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Initials without a photo",
-      description: "Compose the image and fallback parts yourself when you need control over the initials.",
+      description: "Compose the parts to choose the initials yourself.",
       render: () => (
         <Avatar>
           <AvatarImage alt="Priya Nair" />

@@ -14,7 +14,9 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ## When to use
 
-- Messaging and WhatsApp conversations with distinct incoming/outgoing messages.
+- Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.
+- A prepared reply that was not sent: ChatBubble status="draft", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.
+- Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing "brand" is a soft tint instead of the full brand color.
 - Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.
 - Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.
 - Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.
@@ -52,13 +54,14 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ### Bubble states
 
-Delivery states, accessible retry, unsupported content and unavailable media.
+Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
-  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
+<ChatThread messageIds={["m1", "m2"]} className="h-(--size-step-72)">
+  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="Your order is on its way." status="read" />
+  <ChatBubble messageId="m2" sender="You" direction="out" status="draft" text="Prepared reply" onOpen={edit} openLabel="Edit reply" footer={<Button size="sm" onPress={send}>Send</Button>} />
 </ChatThread>
 ```
 
@@ -89,6 +92,17 @@ Usage fragment · Supply the application values shown below.
 </KitProvider>
 ```
 
+### Two channels
+
+One look for every channel. The app shows where the conversation comes from in its header.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Header icon={channel.icon} title={customer.name} subtitle={channel.name} />
+<ChatThread variant="direct" messageIds={messages.map(m => m.id)}>…</ChatThread>
+```
+
 ### Voice and video slots
 
 App-owned players, thumbnails and transcripts fit the same message surface; no network or media session is owned by the Kit.
@@ -101,15 +115,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -121,7 +135,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **composable**
+- Readiness: **documented**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -201,7 +215,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-thread/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media.
+- `chat-thread/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 

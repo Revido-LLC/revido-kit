@@ -4,11 +4,14 @@ import { contrastRatio, resolver } from "../../tokens/contrast";
 import { revidoTheme } from "../../tokens/theme";
 
 describe("ChatBubble design", () => {
-  it.each(["light", "dark"] as const)("keeps body, metadata, links and read receipts AA on incoming/outgoing surfaces in %s", (mode) => {
+  it.each(["light", "dark"] as const)("keeps text, time, links and ticks AA in every bubble, and on the layer behind a quote, in %s", (mode) => {
     const { solid } = resolver(revidoTheme, mode);
-    for (const surface of ["card", "primary-subtle"]) {
-      for (const foreground of ["foreground", "foreground-secondary", "primary-text"]) {
-        expect(contrastRatio(solid(foreground, surface), solid(surface)), `${foreground} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+    for (const foreground of ["foreground", "foreground-secondary", "primary-text"]) {
+      expect(contrastRatio(solid(foreground), solid("chat-incoming")), `${foreground} on incoming`).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const bubble of ["chat-outgoing", "chat-success"]) for (const role of ["foreground", "secondary", "accent"]) {
+      for (const layer of [solid(bubble), solid(`${bubble}-well`, bubble)]) {
+        expect(contrastRatio(solid(`${bubble}-${role}`), layer), `${role} on ${bubble}`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
@@ -29,13 +32,19 @@ describe("ChatBubble design", () => {
       expect(source(file)).not.toMatch(/(?:#[0-9a-f]{6}|dark:|text-\[\d)/i);
     }
   });
-  it("ships responsive limits, logical grouped corners and safe-area padding without detached tails", () => {
+  it("caps bubbles by the thread, joins the bubbles of a run and keeps the composer in the safe area", () => {
     const css = readFileSync(new URL("../../styles/utilities.css", import.meta.url), "utf8");
-    expect(css).toContain("max-width: 85%");
-    expect(css).toContain("max-width: 72%");
-    expect(css).toContain("border-end-start-radius: var(--radius-sm)");
-    expect(css).toContain("border-start-end-radius: var(--radius-sm)");
-    expect(css).not.toContain('[data-slot="chat-bubble"]::after');
+    expect(css).toContain("max-width: max(68%, min(var(--chat-bubble-max-width), 26rem))");
+    expect(css).toContain("grid-template-columns: minmax(0, 46rem)");
+    expect(css).toContain("--bubble-tight: min(0.375rem, var(--radius-bubble))");
+    expect(css).toContain("--bubble-es: var(--bubble-tight)");
+    expect(css).toContain("--bubble-se: var(--bubble-tight)");
     expect(css).toContain("env(safe-area-inset-bottom)");
+  });
+  it("re-points the Kit's text, link and layer colours inside a sent bubble", () => {
+    const css = readFileSync(new URL("../../styles/utilities.css", import.meta.url), "utf8");
+    for (const name of ["foreground", "foreground-secondary", "primary-text", "ring", "background-sunken", "border"]) {
+      expect(css, name).toMatch(new RegExp(`--${name}: (var\\(--bubble-|color-mix\\(in srgb, var\\(--bubble-text)`));
+    }
   });
 });

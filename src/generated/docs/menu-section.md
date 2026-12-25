@@ -31,7 +31,7 @@ Groups related items under an optional heading. Selection can be set per section
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Static `MenuItem`s (for dynamic lists, map them yourself). |
-| `title` | `ReactNode` |  | Small uppercase heading for the group. |
+| `title` | `ReactNode` |  | Small heading for the group. |
 | `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
@@ -95,7 +95,7 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Small uppercase heading for the group."
+      "description": "Small heading for the group."
     },
     "selectionMode": {
       "type": "string",

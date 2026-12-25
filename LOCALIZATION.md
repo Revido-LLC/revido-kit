@@ -67,13 +67,10 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 <!-- generated:messages -->
 | Component / implementation | Message keys |
 |---|---|
-| agent/bridge | `failed` |
 | agent/data-table-target | `clear row selection`; `clear the row filter`; `filter rows by “{query}”`; `select {count} rows`; `sort {column} ascending`; `sort {column} descending` |
 | agent/proposal | `A person must review this suggestion`; `Accept`; `Accept suggestion`; `Couldn't save the decision. {error}`; `Reject`; `Reject suggestion`; `The selection mode changed.`; `The suggested option is no longer available.`; `The suggested tab is no longer available.`; `The suggested value is outside the current bounds.`; `There is no record in the suggested direction.`; `This control is disabled.`; `This drawer is closed.`; `This record changed. Review a new suggestion.`; `This suggestion belongs to a different record or field.`; `This suggestion's target is no longer mounted.`; `Try again.`; `{actor} suggests`; `{actor} suggests {description}` |
-| agent/runtime | `failed` |
-| agent/targets | `None`; `Step {current} of {total}`; `add a comment: {body}`; `close this record`; `collapse this section`; `expand this section`; `failed`; `navigate to the next record`; `navigate to the previous record`; `open this record`; `select the {key} tab`; `set {label} to {value}` |
-| agent/types | `failed` |
-| agent/use-agent-proposals | `Awaiting reviewer`; `failed` |
+| agent/targets | `None`; `Step {current} of {total}`; `add a comment: {body}`; `close this record`; `collapse this section`; `expand this section`; `navigate to the next record`; `navigate to the previous record`; `open this record`; `select the {key} tab`; `set {label} to {value}` |
+| agent/use-agent-proposals | `Awaiting reviewer` |
 | address-fields/address-data | `MD` |
 | address-fields/address-fields | `Address`; `Choose an option from the list.`; `Country`; `This state doesn't match the postal code.`; `Use a format like {example}.`; `Use at most {maxLength} characters.`; `{label} is required.`; `{postcode} is in {state}.` |
 | address-fields/address-format | `Addition`; `Address line 3`; `Apartment, suite, etc.`; `Area`; `City`; `County`; `Department`; `District`; `Do/Si`; `Eircode`; `Emirate`; `House number`; `Island`; `Neighbourhood`; `Oblast`; `PIN code`; `Parish`; `Post town`; `Postal code`; `Prefecture`; `Province`; `Sorting code`; `State`; `Street`; `Street address`; `Suburb`; `Townland`; `Village / township`; `ZIP code` |
@@ -99,7 +96,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | chat/chat-reaction-picker | `Choose a reaction`; `Emoji results`; `More emoji`; `No emoji found`; `Quick reactions`; `React with {emoji}`; `Search emoji` |
 | chat/chat-reply-preview | `Audio`; `Cancel editing`; `Cancel reply`; `Document`; `Editing message`; `Photo`; `Replying to {sender}`; `Video` |
 | chat/chat-thread | `1 new message`; `Chat messages`; `Could not load older messages. Try again.`; `Jump to latest`; `Load older messages`; `Loading older messages…`; `{count} new messages` |
-| chat/chat | `1 new message`; `Media unavailable`; `Message attachments`; `Open {name}`; `Reply to {sender}: {text}`; `Retry`; `Retry sending message`; `This message was deleted`; `Unsupported message`; `delivered`; `edited`; `failed`; `read`; `sending`; `sent`; `{count} new messages`; `{emoji}, {count} reactions`; `{sender}, {time}: {text}`; `{sender}, {time}: {text}, {status}` |
+| chat/chat | `1 new message`; `Media unavailable`; `Message attachments`; `Not sent`; `Open {name}`; `Reply to {sender}: {text}`; `Retry`; `Retry sending message`; `This message was deleted`; `Unsupported message`; `delivered`; `edited`; `failed`; `read`; `sending`; `sent`; `{count} new messages`; `{emoji}, {count} reactions`; `{sender}, {time}: {text}`; `{sender}, {time}: {text}, {status}`; `{sender}: {text}, {status}` |
 | chat/group-chat-messages | `Today`; `Yesterday` |
 | citation-marker/citation-marker | `Source {number}: {title}` |
 | color-picker/color-picker | `Hex`; `Hue`; `Preset colors`; `Saturation and brightness`; `Use {color}` |
@@ -136,8 +133,9 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | link/link | `(opens in a new tab)` |
 | list-view/list-view | `Move down`; `Move up`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
 | menu/menu | `Context menu` |
+| message-preview/message-preview | `Not sent` |
 | message/message-group | `Answer actions`; `Copy answer` |
-| message/message | `+{count} more`; `Attachments`; `Copied`; `Copy`; `Couldn't copy`; `Edit`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.`; `failed` |
+| message/message | `+{count} more`; `Attachments`; `Copied`; `Copy`; `Couldn't copy`; `Edit`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.` |
 | meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
 | model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
 | multi-combobox/multi-combobox | `Backspace`; `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
@@ -186,8 +184,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | work-item/work-item | `Could not save the name. Try again.`; `Enter`; `Rename {name}` |
 | work-steps/work-steps | `1 step`; `Assistant is responding`; `Thinking`; `Worked for {duration} · {steps}`; `Writing the answer`; `{count} not completed`; `{count} steps` |
 | compose/renderer | `Can't render {type}` |
-| editor/agent-controller | `failed` |
-| editor/agent-target | `Accept`; `Accept suggestion`; `Could not apply this suggestion`; `Reject`; `Reject suggestion`; `Rev is writing…`; `The original anchor is missing or ambiguous. This suggestion is appended at the end for review.`; `failed`; `{actor} suggests an edit` |
+| editor/agent-target | `Accept`; `Accept suggestion`; `Could not apply this suggestion`; `Reject`; `Reject suggestion`; `Rev is writing…`; `The original anchor is missing or ambiguous. This suggestion is appended at the end for review.`; `{actor} suggests an edit` |
 | editor/composer | `Attach file`; `Drop files to attach`; `Resize composer`; `Send comment`; `Stop` |
 | editor/context-format-menu | `Comment`; `Format`; `Format text`; `Link`; `Turn into` |
 | editor/editor | `Embed video`; `Enter`; `Upload image`; `Upload video`; `Write, or type / for commands`; `{count} words` |
@@ -209,13 +206,10 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editor/text-style-controls | `Default`; `Font`; `Font size`; `Highlight color`; `Text color` |
 | editor/types | `Basic blocks`; `Lists`; `Other` |
 | editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
-| map/google-loader | `failed` |
 | map/map-area-editor | `Add a corner between corners {from} and {to}`; `Arrow keys move this corner, Delete removes it.`; `Backspace`; `Clear`; `Corner {index} of {total}`; `Drag a corner to move it, or tap the map to add one.`; `Drag the corner or use the arrow keys to move it.`; `Enter`; `Enter adds a corner here.`; `Remove corner`; `Start with a square`; `Tab`; `Tap the map to add the first corner.`; `Tap the map to add the next corner.`; `The outline crosses itself`; `This area has {count} corners, the most it can have.`; `Undo` |
 | map/map-pin-picker | `Couldn't find your location. Tap the map instead.`; `Tap the map or use the arrow keys to move the point.`; `Tap the map to set the point.`; `Use my location`; `Use the center of the map` |
-| map/map-provider | `failed` |
 | map/map-split | `List or map` |
-| map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out`; `failed` |
-| map/types | `failed` |
+| map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out` |
 | lib/date-names | `Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec`; `January, February, March, April, May, June, July, August, September, October, November, December`; `Mon, Tue, Wed, Thu, Fri, Sat, Sun`; `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`; `{month} {year}`; `{month}/{day}/{year}`; `{weekday}, {month} {day}`; `{weekday}, {month} {day}, {year}` |
 <!-- /generated:messages -->
 

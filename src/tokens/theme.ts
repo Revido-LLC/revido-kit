@@ -1,4 +1,4 @@
-import type { Mode, PerMode, SurfaceName, Theme, ThemeInput } from "./types";
+import type { Mode, OutgoingName, PerMode, SurfaceName, Theme, ThemeInput } from "./types";
 
 /** System font stack after the primary family (used when the web font is loading or missing). */
 const SANS_FALLBACK = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -26,7 +26,7 @@ export const revidoTheme: Theme = {
   shadow: { card: 1, hover: 1 },
   border: { subtle: 1, default: 1, strong: 1, input: 1 },
   surface: { page: 25, canvas: 75 },
-  chat: { surface: "canvas", incoming: "raised", outgoing: "brand", border: 1, radius: 10 },
+  chat: { surface: "page", incoming: { light: "sunken", dark: "raised" }, outgoing: "brand-solid", border: 0, radius: 20 },
   sidebar: { surface: "canvas", current: "neutral", marker: 0 },
   density: "balanced",
   font: {
@@ -55,24 +55,35 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  * @example createTheme({ name: "acme", colors: { brand: "#16A34A" } })
  * @example createTheme({ name: "acme", font: { sans: '"Geist", system-ui, sans-serif', features: "normal" } })
  * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
- * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { surface: "page", radius: 6 }, sidebar: { surface: "brand" } })
+ * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { outgoing: "brand", radius: 12 }, sidebar: { surface: "brand" } })
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
-  const radius = merged(revidoTheme.radius, overrides.radius);
   const theme: Theme = {
     name: overrides.name,
     colors: merged(revidoTheme.colors, overrides.colors),
-    radius,
+    radius: merged(revidoTheme.radius, overrides.radius),
     shadow: merged(revidoTheme.shadow, overrides.shadow),
     border: merged(revidoTheme.border, overrides.border),
     surface: merged(revidoTheme.surface, overrides.surface),
-    chat: merged({ ...revidoTheme.chat, radius: radius.dialog }, overrides.chat),
+    chat: chatLook(overrides.chat),
     sidebar: merged(revidoTheme.sidebar, overrides.sidebar),
     density: overrides.density ?? revidoTheme.density,
     font: merged(revidoTheme.font, overrides.font),
   };
   checkLook(theme);
   return theme;
+}
+
+/** Received bubbles stand out from the surface behind them: soft gray on the page, white or raised on a tinted surface. */
+function chatLook(overrides: ThemeInput["chat"]): Theme["chat"] {
+  const chat = merged(revidoTheme.chat, overrides);
+  const on = (mode: Mode): SurfaceName => {
+    const surface = inMode(chat.surface, mode, "page");
+    return surface === "raised" || (surface === "page" && mode === "light") ? "sunken" : "raised";
+  };
+  const own = overrides?.incoming;
+  const incoming = typeof own === "string" ? own : merged({ light: on("light"), dark: on("dark") }, own);
+  return { ...chat, incoming };
 }
 
 /** `overrides` over `base`; an undefined value, such as an unset app setting, keeps the default. */
@@ -88,6 +99,7 @@ export function inMode<T extends string | number>(value: PerMode<T>, mode: Mode,
 const PAGE_STEPS = [0, 25, 50];
 const SURFACE_STEPS = [...PAGE_STEPS, 75, 100];
 const SURFACE_NAMES: readonly SurfaceName[] = ["page", "canvas", "raised", "sunken", "brand"];
+const OUTGOING_NAMES: readonly OutgoingName[] = [...SURFACE_NAMES, "brand-solid"];
 
 /** Themes also come from JSON and app settings, where a bad value would end up as broken CSS without a word. */
 function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font }: Theme) {
@@ -116,7 +128,8 @@ function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font 
   for (const [key, value] of Object.entries(border)) perMode(amount)(`border.${key}`, value);
   oneOf(PAGE_STEPS)("surface.page", surface.page);
   oneOf(SURFACE_STEPS)("surface.canvas", surface.canvas);
-  for (const key of ["surface", "incoming", "outgoing"] as const) surfaceName(`chat.${key}`, chat[key]);
+  for (const key of ["surface", "incoming"] as const) surfaceName(`chat.${key}`, chat[key]);
+  perMode(oneOf(OUTGOING_NAMES))("chat.outgoing", chat.outgoing);
   perMode(amount)("chat.border", chat.border);
   amount("chat.radius", chat.radius);
   surfaceName("sidebar.surface", sidebar.surface);

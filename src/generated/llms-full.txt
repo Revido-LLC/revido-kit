@@ -6,7 +6,7 @@ Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style wi
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.
 
-Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover} strength (1 = default, 0 = flat), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
+Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover} strength (1 = default, 0 = flat), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}, `font.labels` "uppercase"|"sentence" for group labels. Parts with their own look: `chat` {surface, incoming, outgoing, border, radius}, where `outgoing` is "brand-solid" by default and also takes "brand" for a soft tint, and `sidebar` {surface, current: "neutral"|"brand", marker: px}, where a surface is "page"|"canvas"|"raised"|"sunken"|"brand". Strengths (except `shadow.card`) and part surfaces also take one value per mode: `border: { strong: { light: 0.6 } }`; a mode left out keeps its default. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
 
 Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.
 
@@ -123,7 +123,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [Breakdown](https://kit.revido.co/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
 - [ChatBubble](https://kit.revido.co/components/chat-bubble.md) [beta]: One accessible chat article with grouped corners, media, reply and delivery metadata.
 - [ChatComposerShell](https://kit.revido.co/components/chat-composer-shell.md) [beta]: Sticky, safe-area-aware composer layout.
-- [ChatDaySeparator](https://kit.revido.co/components/chat-day-separator.md) [beta]: In-flow date row with a sticky opaque pill and a transparent, nonblocking band.
+- [ChatDaySeparator](https://kit.revido.co/components/chat-day-separator.md) [beta]: Quiet date text that stays in view while its day scrolls.
 - [ChatMessageGroup](https://kit.revido.co/components/chat-message-group.md) [beta]: Consecutive bubbles, with an incoming avatar/name or outgoing origin once.
 - [ChatReplyPreview](https://kit.revido.co/components/chat-reply-preview.md) [beta]: Compact reply or editing context above a chat composer with a one-line snippet and cancellation.
 - [ChatSystemNotice](https://kit.revido.co/components/chat-system-notice.md) [beta]: A quiet event between sender groups; event sentences are consumer-owned and should be localized there.
@@ -281,7 +281,7 @@ added automatically), the second the nested `Menu`.
 - [Command](https://kit.revido.co/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 - [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
 - [CommandEmpty](https://kit.revido.co/components/command-empty.md): Shown when nothing matches the search.
-- [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders small uppercase).
+- [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders as a small label).
 - [CommandInput](https://kit.revido.co/components/command-input.md): The search field (36px row with a search icon).
 - [CommandItem](https://kit.revido.co/components/command-item.md): One result.
 - [CommandList](https://kit.revido.co/components/command-list.md): Scrollable results area (max 320px; `size="lg"` or `CommandDialog size="lg"` allows up to 60% of the viewport).
@@ -8441,6 +8441,7 @@ Usage fragment · Supply the application values shown below.
 One accessible chat article with grouped corners, media, reply and delivery metadata.
 Use in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.
 Deleted/unsupported states suppress original content, attachments, quotes, reactions and actions.
+The look is the same for every channel; show where a conversation comes from in its header.
 
 ## When to use
 
@@ -8463,7 +8464,6 @@ Deleted/unsupported states suppress original content, attachments, quotes, react
 | `direction` (required) | `"in" \| "out"` |  | Incoming or outgoing alignment for chat bubble; set it from the message author. |
 | `messageId` (required) | `string` |  | Stable identity shared with ChatThread.messageIds and quoted replies. |
 | `sender` (required) | `string` |  | Sender name shown by chat bubble; provide it when a message needs attribution. |
-| `time` (required) | `string` |  | Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. |
 | `accent` | `boolean` | `false` | One inset accent for the currently relevant message; never adds a second border. |
 | `actions` | `ReactNode` |  | Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls. |
 | `attachments` | `readonly ChatAttachment[]` | `[]` | At most four images per bubble; documents and player slots follow the grid. |
@@ -8471,20 +8471,24 @@ Deleted/unsupported states suppress original content, attachments, quotes, react
 | `children` | `ReactNode` |  | Rich body, e.g. EditorReadOnly. Supply text or aria-label as its accessible summary. |
 | `dateTime` | `string` |  | Machine-readable ISO timestamp for the time element. |
 | `deleted` | `boolean` |  | Show the deleted-message treatment in chat bubble; enable it when content has been removed. |
+| `draftLabel` | `ReactNode` | `"Not sent"` | Draft only: says that it was not sent. Text or a node. |
 | `edited` | `boolean` |  | Mark chat bubble as edited; enable it after a message revision. |
-| `footer` | `ReactNode` |  | Content below the body of chat bubble; provide it for timestamps or actions. |
+| `footer` | `ReactNode` |  | Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble. |
 | `header` | `ReactNode` |  | Content above the body of chat bubble; provide it when the message needs a heading or context. |
 | `highlighted` | `boolean` |  | Consumer clears this after a quoted-message jump to replay the flash. |
 | `media` | `ReactNode` |  | Media attachment type shown by chat bubble; provide it when the message includes an attachment. |
+| `onOpen` | `(() => void)` |  | Draft only: makes the text a button, for example to edit it. |
 | `onQuoteClick` | `((messageId: string) => void)` |  | Handle quote Click from the chat bubble; provide it when the application needs to respond to that interaction. |
 | `onReactionClick` | `((reaction: ChatReaction) => void)` |  | Fallback callback for reaction chips without their own onPress. |
 | `onRetry` | `(() => void)` |  | Handle retry from the chat bubble; provide it when the application needs to respond to that interaction. |
+| `openLabel` | `string` |  | Draft only: name of that button. |
 | `position` | `ChatBubblePosition` | `"single"` | Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run. |
 | `quote` | `ChatQuote` |  | Quoted message preview in chat bubble; provide it when the message replies to another item. |
 | `reactions` | `readonly ChatReaction[]` | `[]` | Reaction data shown by chat bubble; provide it when users have reacted to the message. |
 | `selected` | `boolean` |  | Visual selection state; consumers own multi-select behavior. |
-| `status` | `ChatDeliveryStatus` |  | Current status shown by chat bubble; provide it when users need to see the item lifecycle. |
+| `status` | `ChatDeliveryStatus \| "draft"` |  | Delivery state shown beside the time. `draft` is a prepared message that has not been sent. |
 | `text` | `string` | `""` | Plain text: preserves line breaks and safely linkifies HTTP(S) URLs. |
+| `time` | `string` | `""` | Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft. |
 | `tone` | `"primary" \| "success" \| "neutral"` | `"primary"` | Semantic outgoing tone, independent of transport. Incoming bubbles stay neutral. |
 | `unsupported` | `boolean` |  | Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -8505,15 +8509,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -8529,7 +8533,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`, `header`, `footer`, `media`, `actions`
+- Slots: `children`, `header`, `footer`, `media`, `draftLabel`, `actions`
 
 ### Props schema
 
@@ -8547,7 +8551,8 @@ Usage fragment · Supply the application values shown below.
     },
     "time": {
       "type": "string",
-      "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57."
+      "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.",
+      "default": ""
     },
     "dateTime": {
       "type": "string",
@@ -8606,7 +8611,7 @@ Usage fragment · Supply the application values shown below.
     },
     "footer": {
       "x-kit": "node",
-      "description": "Content below the body of chat bubble; provide it for timestamps or actions."
+      "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."
     },
     "media": {
       "x-kit": "node",
@@ -8627,9 +8632,19 @@ Usage fragment · Supply the application values shown below.
         "sent",
         "delivered",
         "read",
-        "failed"
+        "failed",
+        "draft"
       ],
-      "description": "Current status shown by chat bubble; provide it when users need to see the item lifecycle."
+      "description": "Delivery state shown beside the time. `draft` is a prepared message that has not been sent."
+    },
+    "draftLabel": {
+      "x-kit": "node",
+      "description": "Draft only: says that it was not sent. Text or a node.",
+      "default": "Not sent"
+    },
+    "openLabel": {
+      "type": "string",
+      "description": "Draft only: name of that button."
     },
     "edited": {
       "type": "boolean",
@@ -8813,7 +8828,6 @@ Usage fragment · Supply the application values shown below.
   "required": [
     "messageId",
     "sender",
-    "time",
     "direction"
   ]
 }
@@ -8846,6 +8860,14 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
+    "name": "onOpen",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onRetry",
     "payload": {
       "type": "object",
@@ -8864,7 +8886,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-bubble/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media.
 - `chat-bubble/mixed-thread-nederlands` — Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
 
 ## Unsupported props
@@ -8873,6 +8894,7 @@ Usage fragment · Supply the application values shown below.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onReactionClick.payload.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onReactionClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onQuoteClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `reactions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -8931,15 +8953,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -8997,7 +9019,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-composer-shell/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatComposerShell.)
+- `chat-composer-shell/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 
@@ -9007,14 +9029,14 @@ Usage fragment · Supply the application values shown below.
 
 # ChatDaySeparator
 
-> In-flow date row with a sticky opaque pill and a transparent, nonblocking band.
+> Quiet date text that stays in view while its day scrolls.
 
 - Status: **beta**
 - Category: Data display
 - Import: `import { ChatDaySeparator } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/chat-day-separator
 
-In-flow date row with a sticky opaque pill and a transparent, nonblocking band. Pass a groupChatMessages label, not unread state.
+Quiet date text that stays in view while its day scrolls. It covers messages only behind its own words. Pass a groupChatMessages label, not unread state.
 
 ## When to use
 
@@ -9058,15 +9080,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -9108,7 +9130,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-day-separator/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatDaySeparator.)
+- `chat-day-separator/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 
@@ -9569,15 +9591,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -9648,7 +9670,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-message-group/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatMessageGroup.)
+- `chat-message-group/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 
@@ -10094,15 +10116,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -10144,7 +10166,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-system-notice/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatSystemNotice.)
+- `chat-system-notice/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 
@@ -10168,7 +10190,9 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ## When to use
 
-- Messaging and WhatsApp conversations with distinct incoming/outgoing messages.
+- Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.
+- A prepared reply that was not sent: ChatBubble status="draft", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.
+- Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing "brand" is a soft tint instead of the full brand color.
 - Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.
 - Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.
 - Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.
@@ -10206,13 +10230,14 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ### Bubble states
 
-Delivery states, accessible retry, unsupported content and unavailable media.
+Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
-  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
+<ChatThread messageIds={["m1", "m2"]} className="h-(--size-step-72)">
+  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="Your order is on its way." status="read" />
+  <ChatBubble messageId="m2" sender="You" direction="out" status="draft" text="Prepared reply" onOpen={edit} openLabel="Edit reply" footer={<Button size="sm" onPress={send}>Send</Button>} />
 </ChatThread>
 ```
 
@@ -10243,6 +10268,17 @@ Usage fragment · Supply the application values shown below.
 </KitProvider>
 ```
 
+### Two channels
+
+One look for every channel. The app shows where the conversation comes from in its header.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Header icon={channel.icon} title={customer.name} subtitle={channel.name} />
+<ChatThread variant="direct" messageIds={messages.map(m => m.id)}>…</ChatThread>
+```
+
 ### Voice and video slots
 
 App-owned players, thumbnails and transcripts fit the same message surface; no network or media session is owned by the Kit.
@@ -10255,15 +10291,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -10275,7 +10311,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **composable**
+- Readiness: **documented**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -10355,7 +10391,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-thread/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media.
+- `chat-thread/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 
@@ -10415,15 +10451,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -10472,7 +10508,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-unread-divider/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatUnreadDivider.)
+- `chat-unread-divider/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 
@@ -13443,14 +13479,14 @@ Usage fragment · Supply the application values shown below.
 
 # CommandGroup
 
-> A titled group of items (`heading` renders small uppercase).
+> A titled group of items (`heading` renders as a small label).
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandGroup } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/command-group
 
-A titled group of items (`heading` renders small uppercase).
+A titled group of items (`heading` renders as a small label).
 
 ## When to use
 
@@ -41117,7 +41153,7 @@ Groups related items under an optional heading. Selection can be set per section
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Static `MenuItem`s (for dynamic lists, map them yourself). |
-| `title` | `ReactNode` |  | Small uppercase heading for the group. |
+| `title` | `ReactNode` |  | Small heading for the group. |
 | `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
@@ -41181,7 +41217,7 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Small uppercase heading for the group."
+      "description": "Small heading for the group."
     },
     "selectionMode": {
       "type": "string",
@@ -42713,7 +42749,9 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { MessagePreview } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/message-preview
 
-Prepared message presentation. Consumers own provenance, pricing, drafts and every action.
+A prepared message on its own, outside a conversation. It is the draft bubble of
+ChatBubble status="draft"; use that one between other messages.
+Consumers own provenance, pricing, drafts and every action.
 
 ## When to use
 
@@ -65018,9 +65056,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65141,9 +65179,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65281,9 +65319,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65389,6 +65427,7 @@ Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `"md" \| "lg"` | `"md"` | Item height: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -65417,9 +65456,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65446,6 +65485,15 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "Item height: `lg` uses the list row height.",
+      "default": "md"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -65527,9 +65575,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65635,9 +65683,9 @@ const [active, setActive] = useState("home");
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65743,9 +65791,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -65866,9 +65914,9 @@ const [active, setActive] = useState("home");
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -66046,9 +66094,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -66192,9 +66240,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -66330,9 +66378,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -66440,9 +66488,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)

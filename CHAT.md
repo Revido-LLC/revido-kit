@@ -96,8 +96,8 @@ and `Opnieuw proberen` respectively through `KitProvider.messages`.
 | `groupChatMessages(messages, options)` | `locale`, `timeZone`, `now`, `groupGapMs` (300000), `messages` catalog, optional `compareTiebreak`. Returns `{ key, label, groups: [{ key, senderId, direction, items }] }[]`. |
 | `ChatThread` | `variant="direct|group"` (default group), `messageIds`, `children`, `className` (bounded height), `hasOlder`, `onLoadOlder`, `loadingOlder`, `aria-label`. DOM `ref`/props target the scroll log. |
 | `ChatMessageGroup` | `direction="in\|out"`, `sender`, `avatarSrc`, `showSender` (true), `originLabel`, `children`. |
-| `ChatBubble` | `messageId`, `sender`, `time`, optional ISO `dateTime`, `direction="in\|out"`, `position="single\|first\|middle\|last"`, `text` or `children`, `status`, `edited`, `onRetry`, `quote`, `onQuoteClick`, `reactions`, `attachments`, `deleted`, `unsupported`, `actions`, `bodyClassName`, `highlighted`, `selected`, `onReactionClick`, `aria-label`. |
-| `ChatDaySeparator` | `children` (localized group label); sticky centered pill. |
+| `ChatBubble` | `messageId`, `sender`, `time`, optional ISO `dateTime`, `direction="in\|out"`, `position="single\|first\|middle\|last"`, `text` or `children`, `status`, `draftLabel`, `onOpen`, `openLabel`, `edited`, `onRetry`, `quote`, `onQuoteClick`, `reactions`, `attachments`, `deleted`, `unsupported`, `actions`, `bodyClassName`, `highlighted`, `selected`, `onReactionClick`, `aria-label`. |
+| `ChatDaySeparator` | `children` (localized group label); quiet sticky text, centered. |
 | `ChatUnreadDivider` | `count`; optional `children` and `aria-label` override the generated count phrase. |
 | `ChatSystemNotice` | `children` (consumer-localized event sentence). Put it between groups. |
 | `ChatComposerShell` | `top` (reply/edit context), `leading`, `editor`, `trailing`; layout only, sticky and safe-area aware. Put it beside the thread in a bounded flex column. |
@@ -132,24 +132,42 @@ const sections = groupChatMessages(messages, {
 
 ## Message content
 
-Bubbles deliberately have no tails: logical adjoining corner radii communicate
-grouping without detached wedges or translucent fill seams in light, dark or RTL.
-`ChatMessageGroup` reserves 4px between articles, including each article's in-flow
-reaction chips and retry row. Outgoing retry aligns with the bubble's inline end.
-Use 12–16px between groups (the examples use `space-y-4`).
+Bubbles look the same for every channel, so an app that brings several together
+shows an icon and name for the channel in its own header. They have no tails: the
+corners on the sender's side are tight (6px) where two bubbles of a run meet and
+round (`chat.radius`) at its ends, in light, dark and RTL. `ChatMessageGroup` keeps
+3px between messages, including reaction chips and the failed row, and shows the
+avatar beside the last one. Use 12px between groups (`gap-3`).
+
+A bubble takes at most 85% of a narrow row and 68% of a wide one, and `ChatThread`
+keeps messages in a centred column of 736px. A group also works outside a thread,
+for example between emails on a page. If the theme makes received bubbles white and
+turns `shadow.card` off, give them a line there with `chat.border`.
+
+Inside a sent bubble the Kit's own color names (`text-foreground`, `text-primary-text`,
+`bg-background-sunken`, `border-border` …) mean the bubble's colors, so links, code,
+quotes and buttons read on any brand. Status colors keep their meaning: put them in a
+`Badge`, or in the header or footer of a tinted bubble.
+
+`status="draft"` is a prepared message that was not sent: a dashed brand edge, no time
+or ticks, and `draftLabel` (text or node, "Not sent" by default) at its top, after
+`header`. `onOpen` with `openLabel` makes the text a button, and `footer` holds the
+actions below the bubble. `MessagePreview` is the same bubble outside a conversation.
 
 Keep each day's separator inside its day section, followed by the groups and
-notices in normal flow. The separator reserves only its compact padded row. Its pill is opaque; the
-rest of the sticky row is transparent and ignores pointer events so it does not
+notices in normal flow. The separator reserves only its compact padded row. Its words cover what scrolls
+behind them; the rest of the sticky row is transparent and ignores pointer events so it does not
 cover or block bubble actions.
-Do not absolutely position the pill or pull the following notice/divider upward.
+Do not absolutely position the label or pull the following notice/divider upward.
 
 `text` preserves line breaks and safely linkifies HTTP(S) URLs. Its renderer is
 an inline span with no paragraph margins, body margin or minimum height. An
 invisible inline metadata reservation keeps short messages on one line; the
 visible time/edited/ticks sit at the logical end of the final line, wrapping only
 when the reservation does not fit. Long words wrap safely, including in RTL.
-Rich `children` may contain blocks, so their metadata uses a compact separate row.
+Rich `children` that end in a paragraph, directly or in `EditorReadOnly`, keep the
+time on their last line in the same way; after a list, table or other block it gets a
+row of its own. One to three emoji without words are shown large.
 Use `bodyClassName="[&_p]:m-0"` to remove paragraph margins from a rich renderer,
 or style its own composition. Do not force block children into the plain-text
 inline layout. Attachment captions use the same text reservation; media remains
@@ -160,12 +178,13 @@ not import the editor engine. Supply a plain `text` summary or `aria-label` for
 rich content so the article's accessible name includes its body.
 
 Delivery `status` is `sending` (clock), `sent` (single tick), `delivered` (double
-tick), `read` (accent double tick) or `failed` (retry icon). Every state has an
+tick), `read` (heavier and brighter double tick) or `failed` (warning icon, and a line
+below the bubble). Every state has an
 accessible text name; failed messages show an accessible retry action when
 `onRetry` is supplied. Deleted/unsupported placeholders suppress original body,
 quotes, attachments, reactions and hover actions.
 
-`quote={{ messageId, sender, text }}` shows a single-line snapshot;
+`quote={{ messageId, sender, text }}` shows a snapshot of at most two lines;
 `onQuoteClick(messageId)` lets the app load/scroll/focus the original message.
 `reactions={[{ emoji, count, selected, onPress }]}` renders accessible toggle
 chips, or static badges when no callback is supplied. Nonpositive counts are hidden.
@@ -173,8 +192,9 @@ Hover actions are absolutely positioned without reflow, visible on hover or focu
 
 Attachment forms (all have stable `id`):
 
-- `{ kind: "image", src, alt, onOpen? }`: a grid of one to four images. Supply a
-  separate bubble for additional images. Broken URLs show the unavailable state.
+- `{ kind: "image", src, alt, onOpen? }`: one image in its own shape, or a grid of up
+  to four. Without a caption the time stands on the image. Supply a separate bubble
+  for additional images. Broken URLs show the unavailable state.
 - `{ kind: "document", name, size?, onOpen? }`: filename, icon and formatted size.
 - `{ kind: "audio" | "video", label, children?, unavailable? }`: consumer player,
   voice note or video-thumbnail slot. Without content it shows unavailable media.

@@ -217,7 +217,7 @@
       "name": "chat-day-separator",
       "type": "registry:ui",
       "title": "ChatDaySeparator",
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band."
+      "description": "Quiet date text that stays in view while its day scrolls."
     },
     {
       "name": "chat-message-actions",
@@ -343,7 +343,7 @@
       "name": "command-group",
       "type": "registry:ui",
       "title": "CommandGroup",
-      "description": "A titled group of items (`heading` renders small uppercase)."
+      "description": "A titled group of items (`heading` renders as a small label)."
     },
     {
       "name": "command-input",

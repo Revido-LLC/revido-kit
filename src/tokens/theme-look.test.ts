@@ -139,21 +139,51 @@ describe("theme look values", () => {
     expect(createTheme(light)).toEqual(light);
   });
 
-  it("sets conversations on their own, with bubbles that follow the dialog corner until chat.radius is set", () => {
-    const base = themeVariables(revidoTheme, "light");
-    expect(base["--chat"]).toBe(base["--background-canvas"]);
-    expect(base["--chat-incoming"]).toBe(base["--background-raised"]);
-    expect(base["--chat-outgoing"]).toBe(base["--primary-subtle"]);
-    expect(base["--chat-incoming-border"]).toBe(base["--border-subtle"]);
-
-    expect(themeVariables(createTheme({ name: "acme", radius: { dialog: 16 } }), "light")["--radius-bubble"]).toBe("1rem");
-    const chat = createTheme({ name: "acme", radius: { dialog: 16 }, chat: { radius: 8, surface: "page", incoming: { light: "sunken" }, border: { light: 0 } } });
-    const [light, dark] = [themeVariables(chat, "light"), themeVariables(chat, "dark")];
-    expect([light["--radius-bubble"], light["--radius-dialog"]]).toEqual(["0.5rem", "1rem"]);
+  it("shows conversations on the page, with gray received and full-brand sent bubbles", () => {
+    const [light, dark] = [themeVariables(revidoTheme, "light"), themeVariables(revidoTheme, "dark")];
     expect([light["--chat"], dark["--chat"]]).toEqual([light["--background"], dark["--background"]]);
-    expect([light["--chat-incoming"], dark["--chat-incoming"]]).toEqual([light["--background-sunken"], dark["--background-raised"]]);
-    expect([alpha(chat, "chat-incoming-border"), alpha(chat, "chat-outgoing-border")]).toEqual([0, 0]);
-    expect(alpha(chat, "chat-outgoing-border", "dark")).toBeCloseTo(0.15);
+    expect(light["--chat-incoming"]).toBe(light["--background-sunken"]);
+    expect(light["--chat-outgoing"]).toBe(light["--primary"]);
+    expect([alpha(revidoTheme, "chat-incoming-border"), alpha(revidoTheme, "chat-outgoing-border", "dark")]).toEqual([0, 0]);
+    expect([light["--shadow-bubble"], dark["--shadow-bubble"]]).toEqual([FLAT, FLAT]);
+    expect(light["--radius-bubble"]).toBe("1.25rem");
+    expect(themeVariables(createTheme({ name: "acme", radius: { dialog: 4 } }), "light")["--radius-bubble"]).toBe("1.25rem");
+  });
+
+  it("makes received bubbles stand out from the surface the theme chooses", () => {
+    const on = (chat: ThemeInput["chat"], shadow?: ThemeInput["shadow"]) => themeVariables(createTheme({ name: "acme", chat, shadow }), "light");
+    for (const surface of ["canvas", "sunken", "brand"] as const) {
+      expect(on({ surface })["--chat-incoming"], surface).toBe(on({})["--background-raised"]);
+      expect(on({ surface })["--shadow-bubble"], surface).not.toBe(FLAT);
+      expect(on({ surface }, { card: 0 })["--shadow-bubble"], surface).toBe(FLAT);
+    }
+    expect(on({ surface: "raised" })["--chat-incoming"]).toBe(on({})["--background-sunken"]);
+    // A theme that names one mode keeps the fitting bubble in the other.
+    expect(createTheme({ name: "acme", chat: { surface: "canvas", incoming: { dark: "sunken" } } }).chat.incoming).toEqual({ light: "raised", dark: "sunken" });
+  });
+
+  it("sets each part of a conversation on its own", () => {
+    const chat = createTheme({ name: "acme", chat: { radius: 8, surface: "canvas", outgoing: { light: "brand" }, border: { light: 1 } } });
+    const [light, dark] = [themeVariables(chat, "light"), themeVariables(chat, "dark")];
+    expect([light["--radius-bubble"], light["--radius-dialog"]]).toEqual(["0.5rem", "0.625rem"]);
+    expect(light["--chat"]).toBe(light["--background-canvas"]);
+    // The tint takes normal text and brand links; dark mode keeps the full brand colour.
+    expect([light["--chat-outgoing-foreground"], light["--chat-outgoing-accent"]]).toEqual([light["--foreground"], light["--primary-text"]]);
+    expect(dark["--chat-outgoing"]).toBe(themeVariables(revidoTheme, "dark")["--chat-outgoing"]);
+    expect(light["--chat-incoming-border"]).toBe(light["--border-subtle"]);
+    expect([alpha(chat, "chat-outgoing-border"), alpha(chat, "chat-outgoing-border", "dark")]).toEqual([0.15, 0]);
+    expect(createTheme(chat)).toEqual(chat);
+  });
+
+  it("keeps text in a sent bubble readable for any brand colour", () => {
+    for (const l of [0.2, 0.35, 0.45, 0.5, 0.55, 0.6, 0.65, 0.75, 0.9]) for (const h of [0, 50, 100, 150, 200, 260, 320]) {
+      for (const outgoing of ["brand-solid", "brand"] as const) {
+        const brand = { l, c: 0.16, h };
+        const theme = createTheme({ name: "acme", colors: { brand, success: brand }, chat: { outgoing } });
+        const failures = contrastReport(theme).filter(({ background, pass }) => /^(chat|background-brand)/.test(background) && !pass);
+        expect(failures, `${outgoing} ${l} ${h}`).toEqual([]);
+      }
+    }
   });
 
   it("sets the sidebar on its own, away from the shell behind the page", () => {
@@ -180,9 +210,9 @@ describe("theme look values", () => {
   it.each(NAMES)("keeps text readable with %s behind the messages or the sidebar, whatever the bubbles are", (surface) => {
     for (const brand of [undefined, "#16A34A", "#1D4ED8", "#F59E0B", "#111111"]) {
       for (const page of [0, 50] as const) {
-        for (const bubble of NAMES) {
+        for (const bubble of NAMES) for (const outgoing of [bubble, "brand-solid"] as const) {
           const theme = createTheme({
-            name: "acme", surface: { page, canvas: 100 }, chat: { surface, incoming: bubble, outgoing: bubble },
+            name: "acme", surface: { page, canvas: 100 }, chat: { surface, incoming: bubble, outgoing },
             sidebar: { surface, current: "brand" }, ...(brand ? { colors: { brand } } : {}),
           });
           const failures = contrastReport(theme).filter(({ background, pass }) => /^(chat|sidebar)/.test(background) && !pass);
@@ -198,6 +228,8 @@ describe("theme look values", () => {
     refused({ border: { strong: { ligth: 1 } } }, 'border.strong must be one value or { light, dark }, not {"ligth":1}.');
     refused({ shadow: { card: { light: 1 } } }, 'shadow.card must be a number of 0 or more, not {"light":1}.');
     refused({ chat: { incoming: "blue" } }, 'chat.incoming must be page, canvas, raised, sunken, brand, not "blue".');
+    refused({ chat: { incoming: "brand-solid" } }, 'chat.incoming must be page, canvas, raised, sunken, brand, not "brand-solid".');
+    refused({ chat: { outgoing: { dark: "solid" } } }, 'chat.outgoing.dark must be page, canvas, raised, sunken, brand, brand-solid, not "solid".');
     refused({ sidebar: { surface: { dark: "x" } } }, 'sidebar.surface.dark must be page, canvas, raised, sunken, brand, not "x".');
     refused({ sidebar: { marker: "3" } }, 'sidebar.marker must be a number of 0 or more, not "3".');
     refused({ font: { labels: "Title" } }, 'font.labels must be uppercase, sentence, not "Title".');

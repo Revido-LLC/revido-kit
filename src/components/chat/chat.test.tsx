@@ -40,8 +40,9 @@ describe("ChatBubble", () => {
     expect(icon).not.toBeNull();
     expect(icon).toHaveClass("text-current");
     expect(icon).not.toHaveClass("text-foreground");
-    if (status === "read") expect(delivery).toHaveClass("text-primary-text");
-    else expect(delivery).not.toHaveClass("text-primary-text");
+    // Read ticks are heavier as well as brighter, so they do not depend on colour.
+    if (status === "read") { expect(delivery).toHaveClass("text-primary-text"); expect(icon).toHaveClass("[stroke-width:2.25]"); }
+    else { expect(delivery).not.toHaveClass("text-primary-text"); expect(icon).not.toHaveClass("[stroke-width:2.25]"); }
   });
 
   it.each(["single", "first", "middle", "last"] as const)("exposes the %s grouping position for logical-corner styling", (position) => {
@@ -253,6 +254,71 @@ describe("ChatBubble", () => {
     expect(screen.getByRole("article")).toHaveAccessibleName("Jan، 17:57: The preview is ready.، مقروء");
     expect(screen.getByRole("img", { name: "مقروء" })).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: "read" })).toBeNull();
+  });
+});
+
+describe("ChatBubble look", () => {
+  const surface = (container: HTMLElement) => container.querySelector('[data-slot="chat-bubble"]')!;
+
+  it("gives incoming, outgoing, success and neutral bubbles their own colours", () => {
+    const look = (props: Partial<ComponentProps<typeof ChatBubble>>) => {
+      const { container, unmount } = render(<ChatBubble {...buildBubble(props)} />);
+      const value = surface(container).getAttribute("data-bubble");
+      unmount();
+      return value;
+    };
+    expect(look({ direction: "in", tone: "success" })).toBe("in");
+    expect(look({ direction: "out" })).toBe("out");
+    expect(look({ direction: "out", tone: "success" })).toBe("success");
+    expect(look({ direction: "out", tone: "neutral" })).toBe("in");
+  });
+
+  it("shows the time on a photo without words, and below it with a caption", () => {
+    const attachments = [{ id: "image", kind: "image" as const, src: "/photo.webp", alt: "Doorstep" }];
+    const { container, rerender } = render(<ChatBubble {...buildBubble({ text: "", attachments })} />);
+    expect(container.querySelector(".chat-scrim")).toHaveTextContent("17:57");
+    rerender(<ChatBubble {...buildBubble({ text: "Here?", attachments })} />);
+    expect(container.querySelector(".chat-scrim")).toBeNull();
+    expect(container.querySelector('[data-slot="chat-body"]')).toHaveTextContent("Here?");
+  });
+
+  it("shows up to three emoji large, but not digits or emoji beside words", () => {
+    const isLarge = (text: string) => {
+      const { container, unmount } = render(<ChatBubble {...buildBubble({ text })} />);
+      const large = container.querySelector(".chat-text-emoji") !== null;
+      unmount();
+      return large;
+    };
+    for (const text of ["👍", "❤️ 🎉", "👨‍👩‍👧", "🇳🇱"]) expect(isLarge(text), text).toBe(true);
+    for (const text of ["12", "ok 👍", "👍👍👍👍", ""]) expect(isLarge(text), text).toBe(false);
+  });
+
+  it("says a failed message failed, with or without a retry", () => {
+    const { container } = render(<ChatBubble {...buildBubble({ direction: "out", status: "failed" })} />);
+    expect(container.querySelector('[data-slot="chat-failed"]')).toHaveTextContent("failed");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("ChatBubble draft", () => {
+  it("says it was not sent, has no time or ticks, and keeps its actions below the bubble", () => {
+    const ref = { current: null as HTMLElement | null };
+    const { container } = render(<ChatBubble messageId="d" sender="You" direction="out" status="draft" text="Prepared" ref={ref} footer={<button>Send</button>} />);
+    expect(ref.current).toBe(screen.getByRole("article", { name: "You: Prepared, Not sent" }));
+    expect(screen.getByText("Not sent")).toBeVisible();
+    expect(container.querySelector('[data-slot="chat-delivery"], time')).toBeNull();
+    const bubble = container.querySelector('[data-slot="chat-bubble"]')!;
+    expect(bubble).toHaveAttribute("data-bubble", "draft");
+    expect(bubble).not.toContainElement(screen.getByRole("button", { name: "Send" }));
+  });
+
+  it("takes its own label and heading, and opens from its text", () => {
+    const onOpen = vi.fn();
+    render(<ChatBubble messageId="d" sender="You" direction="out" status="draft" header="Reply ready" draftLabel="not sent yet" text="Prepared" onOpen={onOpen} openLabel="Edit reply" />);
+    expect(screen.getByRole("article")).toHaveAccessibleName("You: Prepared, not sent yet");
+    expect(screen.getByText("Reply ready")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Edit reply" }));
+    expect(onOpen).toHaveBeenCalledOnce();
   });
 });
 

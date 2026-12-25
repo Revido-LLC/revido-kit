@@ -65,16 +65,60 @@
   }
 }
 
-/* Chat widths apply to the article, so text, media and metadata share one limit. */
 /* Small group labels, in the case the theme sets with font.labels. */
 @utility label-case {
   text-transform: var(--label-case);
   letter-spacing: var(--label-tracking);
 }
 
+/*
+ * Conversations.
+ *
+ * A bubble takes 85% of a narrow thread and 68% of a wide one. The percentages
+ * are of the row it stands in, so a thread in a side panel behaves like a phone
+ * without a container query, and so does a group outside a thread.
+ */
 @utility chat-message-width {
-  max-width: 85%;
-  @media (min-width: 48rem) { max-width: 72%; }
+  max-width: max(68%, min(var(--chat-bubble-max-width), 26rem));
+}
+
+/* The messages stay in one readable column, centred in a wide thread. */
+@utility chat-column {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  justify-content: center;
+  align-content: start;
+}
+
+@utility chat-text {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  & [data-slot="editor-read-only"], & [data-slot="prose"] { font-size: inherit; line-height: inherit; }
+}
+
+/* One to three emoji on their own, as large as people know them. */
+@utility chat-text-emoji {
+  font-size: 2rem;
+  line-height: 2.5rem;
+}
+
+/* A photo, quote or file against the edge of the bubble: its corners run parallel to the bubble's. */
+@utility chat-inset {
+  border-radius: min(0.5rem, var(--radius-bubble));
+}
+@utility chat-inset-top {
+  border-start-start-radius: max(calc(var(--bubble-ss) - 0.25rem), 0.125rem);
+  border-start-end-radius: max(calc(var(--bubble-se) - 0.25rem), 0.125rem);
+}
+@utility chat-inset-bottom {
+  border-end-start-radius: max(calc(var(--bubble-es) - 0.25rem), 0.125rem);
+  border-end-end-radius: max(calc(var(--bubble-ee) - 0.25rem), 0.125rem);
+}
+
+/* The time on a photo without a caption: white on a scrim that reads on any picture. */
+@utility chat-scrim {
+  background: oklch(0 0 0 / 60%);
+  color: oklch(1 0 0);
 }
 
 @utility chat-composer-safe-area {
@@ -82,28 +126,150 @@
 }
 
 @layer components {
-  /* Logical adjoining corners communicate grouping without detached bubble tails. */
+  /* Selection and focus. Set on the message, outside the bubble's own colours. */
+  [data-slot="chat-message"] {
+    --bubble-ring: 0 0 #0000;
+    /* Read here: inside a sent bubble --primary means the colour of its links. */
+    --bubble-flash: var(--primary);
+    &[data-selected] { --bubble-ring: 0 0 0 2px var(--chat), 0 0 0 4px var(--primary); }
+    &:focus-visible { --bubble-ring: 0 0 0 2px var(--chat), 0 0 0 4px var(--ring); }
+  }
+
+  [data-bubble] {
+    --bubble-tight: min(0.375rem, var(--radius-bubble));
+    --bubble-ss: var(--radius-bubble);
+    --bubble-se: var(--radius-bubble);
+    --bubble-es: var(--radius-bubble);
+    --bubble-ee: var(--radius-bubble);
+    --bubble-line: transparent;
+    border-start-start-radius: var(--bubble-ss);
+    border-start-end-radius: var(--bubble-se);
+    border-end-start-radius: var(--bubble-es);
+    border-end-end-radius: var(--bubble-ee);
+    box-shadow: inset 0 0 0 1px var(--bubble-line), var(--bubble-ring, 0 0 #0000), var(--bubble-lift, 0 0 #0000);
+    color: var(--foreground);
+  }
+
+  /* Messages of one run belong together: tight corners where they meet, on the sender's side. */
   [data-slot="chat-message"][data-direction="in"] {
-    &[data-position="first"] > [data-slot="chat-bubble"],
-    &[data-position="middle"] > [data-slot="chat-bubble"] { border-end-start-radius: var(--radius-sm); }
-    &[data-position="middle"] > [data-slot="chat-bubble"],
-    &[data-position="last"] > [data-slot="chat-bubble"] { border-start-start-radius: var(--radius-sm); }
+    &:is([data-position="first"], [data-position="middle"]) > [data-bubble] { --bubble-es: var(--bubble-tight); }
+    &:is([data-position="middle"], [data-position="last"]) > [data-bubble] { --bubble-ss: var(--bubble-tight); }
   }
   [data-slot="chat-message"][data-direction="out"] {
-    &[data-position="first"] > [data-slot="chat-bubble"],
-    &[data-position="middle"] > [data-slot="chat-bubble"] { border-end-end-radius: var(--radius-sm); }
-    &[data-position="middle"] > [data-slot="chat-bubble"],
-    &[data-position="last"] > [data-slot="chat-bubble"] { border-start-end-radius: var(--radius-sm); }
+    &:is([data-position="first"], [data-position="middle"]) > [data-bubble] { --bubble-ee: var(--bubble-tight); }
+    &:is([data-position="middle"], [data-position="last"]) > [data-bubble] { --bubble-se: var(--bubble-tight); }
+  }
+
+  [data-bubble="in"] {
+    background-color: var(--chat-incoming);
+    --bubble-line: var(--chat-incoming-border);
+    --bubble-lift: var(--shadow-bubble);
+    /* Grays of the Kit are too close to a gray bubble, so layers inside it are ink. */
+    --background-sunken: color-mix(in srgb, var(--foreground) 6%, transparent);
+    --muted: color-mix(in srgb, var(--foreground) 6%, transparent);
+    --secondary: color-mix(in srgb, var(--foreground) 9%, transparent);
+    --secondary-hover: color-mix(in srgb, var(--foreground) 14%, transparent);
+  }
+
+  [data-bubble="out"] {
+    --bubble-fill: var(--chat-outgoing);
+    --bubble-line: var(--chat-outgoing-border);
+    --bubble-text: var(--chat-outgoing-foreground);
+    --bubble-soft: var(--chat-outgoing-secondary);
+    --bubble-accent: var(--chat-outgoing-accent);
+    --bubble-well: var(--chat-outgoing-well);
+  }
+  [data-bubble="success"] {
+    --bubble-fill: var(--chat-success);
+    --bubble-text: var(--chat-success-foreground);
+    --bubble-soft: var(--chat-success-secondary);
+    --bubble-accent: var(--chat-success-accent);
+    --bubble-well: var(--chat-success-well);
+  }
+
+  /*
+   * Inside a sent bubble the Kit's own colour names mean the bubble's colours,
+   * so links, code, quotes, buttons and app content read on any brand. Status
+   * colours keep their meaning; on a full colour put them in a Badge.
+   */
+  [data-bubble="out"], [data-bubble="success"] {
+    background-color: var(--bubble-fill);
+    --foreground: var(--bubble-text);
+    --secondary-foreground: var(--bubble-text);
+    --accent-foreground: var(--bubble-text);
+    --foreground-secondary: var(--bubble-soft);
+    --foreground-tertiary: var(--bubble-soft);
+    --muted-foreground: var(--bubble-soft);
+    --primary: var(--bubble-accent);
+    --primary-hover: var(--bubble-accent);
+    --primary-foreground: var(--bubble-fill);
+    --primary-text: var(--bubble-accent);
+    --primary-text-hover: var(--bubble-accent);
+    --ring: var(--bubble-accent);
+    --background: var(--bubble-fill);
+    --background-sunken: var(--bubble-well);
+    --background-control: var(--bubble-well);
+    --background-hover: var(--bubble-well);
+    --background-active: var(--bubble-well);
+    --secondary: var(--bubble-well);
+    --secondary-hover: var(--bubble-well);
+    --muted: var(--bubble-well);
+    --accent: var(--bubble-well);
+    --primary-subtle: var(--bubble-well);
+    --badge-neutral: var(--bubble-well);
+    --badge-primary: var(--bubble-well);
+    --border: color-mix(in srgb, var(--bubble-text) 28%, transparent);
+    --border-subtle: color-mix(in srgb, var(--bubble-text) 20%, transparent);
+    --border-strong: color-mix(in srgb, var(--bubble-text) 50%, transparent);
+    --input: color-mix(in srgb, var(--bubble-text) 60%, transparent);
+    & ::selection { background-color: color-mix(in srgb, var(--bubble-text) 30%, transparent); }
+  }
+
+  /* Prepared, not sent: an outline of the message it will become. */
+  [data-bubble="draft"] {
+    --draft-color: var(--primary);
+    background-color: var(--background-brand);
+    border: 1.5px dashed color-mix(in srgb, var(--draft-color) 60%, transparent);
+    &[data-tone="success"] { --draft-color: var(--success); background-color: var(--badge-success); }
+    &[data-tone="neutral"] { --draft-color: var(--foreground-tertiary); background-color: var(--background-raised); }
+    &:has([data-slot$="-open"]:hover) { border-color: var(--draft-color); }
+  }
+
+  /*
+   * Rich text ends in a paragraph: keep room for the time on its last line, as
+   * plain text does. Anything else, such as a list or table, gets a line below.
+   */
+  [data-slot="chat-content"] > p:last-child, [data-slot="chat-content"] > [data-slot="editor-read-only"]:last-child > p:last-child {
+    &::after {
+      content: var(--chat-meta);
+      visibility: hidden;
+      display: inline-block;
+      padding-inline: 0.625rem var(--chat-ticks, 0px);
+      font-size: 0.6875rem;
+      line-height: 1rem;
+      white-space: nowrap;
+    }
+  }
+  [data-slot="chat-content"]:has(> p:last-child, > [data-slot="editor-read-only"]:last-child > p:last-child) + [data-slot="chat-meta"] {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    padding: 0;
   }
 }
 
+/* The flash after a jump to a quoted message. */
 @utility chat-highlight {
   animation: kit-chat-highlight 1.5s ease-out;
-  @media (prefers-reduced-motion: reduce) { animation: none; outline: 2px solid var(--primary); }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    outline: 2px solid var(--bubble-flash, var(--primary));
+    outline-offset: 2px;
+  }
 }
 @keyframes kit-chat-highlight {
-  from { box-shadow: 0 0 0 3px var(--primary); }
-  to { box-shadow: 0 0 0 0 transparent; }
+  from, 40% { box-shadow: 0 0 0 2px var(--chat), 0 0 0 5px var(--bubble-flash, var(--primary)); }
+  to { box-shadow: 0 0 0 2px transparent, 0 0 0 5px transparent; }
 }
 
 @utility animate-mark-breathe {
@@ -153,3 +319,12 @@
 [data-slot="prose"][data-density] a:hover {
   text-decoration-color: currentColor;
 }
+
+/* On a full colour a link has the colour of the text, so its underline is always there. */
+:is([data-bubble="out"], [data-bubble="success"]) :is([data-slot="link"], [data-slot="chat-content"] a:not([data-slot])) {
+  background-image: none;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
+  text-underline-offset: 0.2em;
+}
+[data-bubble="draft"][data-tone] { box-shadow: var(--bubble-ring, 0 0 #0000); }

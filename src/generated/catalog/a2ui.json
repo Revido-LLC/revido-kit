@@ -2698,7 +2698,8 @@
         },
         "time": {
           "type": "string",
-          "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57."
+          "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.",
+          "default": ""
         },
         "dateTime": {
           "type": "string",
@@ -2757,7 +2758,7 @@
         },
         "footer": {
           "x-kit": "node",
-          "description": "Content below the body of chat bubble; provide it for timestamps or actions."
+          "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."
         },
         "media": {
           "x-kit": "node",
@@ -2778,9 +2779,19 @@
             "sent",
             "delivered",
             "read",
-            "failed"
+            "failed",
+            "draft"
           ],
-          "description": "Current status shown by chat bubble; provide it when users need to see the item lifecycle."
+          "description": "Delivery state shown beside the time. `draft` is a prepared message that has not been sent."
+        },
+        "draftLabel": {
+          "x-kit": "node",
+          "description": "Draft only: says that it was not sent. Text or a node.",
+          "default": "Not sent"
+        },
+        "openLabel": {
+          "type": "string",
+          "description": "Draft only: name of that button."
         },
         "edited": {
           "type": "boolean",
@@ -2964,7 +2975,6 @@
       "required": [
         "messageId",
         "sender",
-        "time",
         "direction"
       ],
       "description": "One accessible chat article with grouped corners, media, reply and delivery metadata."
@@ -3019,7 +3029,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band."
+      "description": "Quiet date text that stays in view while its day scrolls."
     },
     "ChatMessageActions": {
       "type": "object",
@@ -4756,7 +4766,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A titled group of items (`heading` renders small uppercase)."
+      "description": "A titled group of items (`heading` renders as a small label)."
     },
     "CommandInput": {
       "type": "object",
@@ -16497,7 +16507,7 @@
         },
         "title": {
           "x-kit": "node",
-          "description": "Small uppercase heading for the group."
+          "description": "Small heading for the group."
         },
         "selectionMode": {
           "type": "string",
@@ -25916,6 +25926,15 @@
     "SidebarContent": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Item height: `lg` uses the list row height.",
+          "default": "md"
+        },
         "children": {
           "x-kit": "node"
         },

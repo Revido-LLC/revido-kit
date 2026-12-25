@@ -21,11 +21,15 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   if (!primary) return variables;
   const [hover, active] = mode === "dark" ? [80, 100] : [45, 75];
   const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
-  const same = { "--radius-bubble": "--radius-dialog", "--chat": "--background-canvas", "--chat-incoming": "--background-raised", "--chat-outgoing": "--primary-subtle", "--chat-incoming-border": "--border-subtle", "--background-brand": "--badge-primary" } as const;
+  const same = {
+    "--radius-bubble": "--radius-dialog", "--chat": "--background-canvas", "--chat-incoming": "--background-raised", "--chat-incoming-border": "--border-subtle", "--background-brand": "--badge-primary",
+    "--chat-outgoing": "--primary-subtle", "--chat-outgoing-foreground": "--foreground", "--chat-outgoing-secondary": "--foreground-secondary", "--chat-outgoing-accent": "--primary-text", "--chat-outgoing-well": "--background-hover",
+    "--chat-success": "--success-subtle", "--chat-success-foreground": "--foreground", "--chat-success-secondary": "--foreground-secondary", "--chat-success-accent": "--primary-text", "--chat-success-well": "--background-hover",
+  } as const;
   const parts = Object.fromEntries(Object.entries(same).flatMap(([name, source]) => variables[source] ? [[name, variables[source]]] : []));
   return {
     "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
-    "--chat-outgoing-border": `color-mix(in oklab, ${primary} 15%, transparent)`, "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
+    "--chat-outgoing-border": `color-mix(in oklab, ${primary} 15%, transparent)`, "--shadow-bubble": "0 0 #0000", "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
     ...parts, ...variables,
   };
 }

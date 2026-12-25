@@ -16,7 +16,7 @@ export function ChatActionsExample() {
   const [mode, setMode] = useState<"reply" | "edit" | null>("reply");
   const [selected, setSelected] = useState(false);
   const [highlighted, setHighlighted] = useState(false);
-  return <div className="flex w-full justify-center"><div ref={root} className="flex w-full max-w-xl flex-col gap-6 rounded-dialog border border-border bg-background-canvas pt-12">
+  return <div className="flex w-full justify-center"><div ref={root} className="flex w-full max-w-xl flex-col gap-6 rounded-dialog border border-border bg-chat pt-12">
     <div className="flex flex-col gap-4 px-4 pb-6">
       <ChatBubble ref={anchor} messageId="actions-demo" sender="Jan" time="17:57" direction="in" text="See you tomorrow 👋" highlighted={highlighted} selected={selected} onReactionClick={() => setReaction(null)} reactions={reaction ? [{ emoji: reaction, count: 1, selected: true }] : []} actions={<ChatMessageActions onReact={() => setPicker(true)} onReply={() => setMode("reply")} replyShortcut onEditShortcut={() => setMode("edit")} items={[
         { id: "edit", label: "Edit", shortcut: "E", onPress: () => setMode("edit") },

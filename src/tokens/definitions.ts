@@ -1,4 +1,4 @@
-import { hexToOklch } from "./color";
+import { clampToSrgb, contrastRatio, hexToOklch, oklchToSrgb, parseOklch } from "./color";
 import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
 import { createTheme, inMode } from "./theme";
 import type { Mode, PerMode, Strength, SurfaceName, ThemeInput, TokenDef } from "./types";
@@ -94,6 +94,31 @@ function shadow(theme: ThemeInput, layers: Array<[number, number, number, number
     .join(", ");
 }
 
+/** One kind of sent bubble in one mode: its fill, and the text, links and inner layers that fit it. */
+interface Bubble { fill: string; foreground: string; secondary: string; accent: string; well: string }
+
+/** A bubble in a full color. Its text is white or near-black, whichever reads better, and a color between the two moves just enough. */
+function solidBubble({ l, c, h }: { l: number; c: number; h: number }, white: string, dark: string): Bubble {
+  const rgb = (css: string) => oklchToSrgb(parseOklch(clampToSrgb(css)));
+  const fillAt = (lightness: number) => clampToSrgb(oklch(lightness, c, h));
+  const ratio = (text: string, fill: string) => contrastRatio(rgb(text), rgb(fill));
+  const onDark = ratio(white, fillAt(l)) >= ratio(dark, fillAt(l));
+  const text = onDark ? white : dark;
+  let lightness = l;
+  while (ratio(text, fillAt(lightness)) < 5) lightness += onDark ? -0.005 : 0.005;
+  const fill = fillAt(lightness);
+  // The time is as soft as it can be while it still reads: 4.5:1, with a margin for rounding.
+  const [a, b] = [rgb(text), rgb(fill)];
+  const soft = (share: number) => ({ mode: "rgb" as const, r: a.r * share + b.r * (1 - share), g: a.g * share + b.g * (1 - share), b: a.b * share + b.b * (1 - share) });
+  let share = 0.75;
+  while (share < 1 && contrastRatio(soft(share), b) < 4.6) share += 0.01;
+  return {
+    fill, foreground: text, accent: text,
+    secondary: `color-mix(in srgb, ${clampToSrgb(text)} ${Math.round(share * 100)}%, ${fill})`,
+    well: onDark ? oklch(0, 0, 0, 0.16) : oklch(1, 0, 0, 0.24),
+  };
+}
+
 export function defineTokens(theme: ThemeInput): TokenDef[] {
   const { radius, shadow: elevation, border, surface, chat, sidebar, font } = createTheme(theme);
   const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
@@ -120,6 +145,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     ink(Math.min(light * inMode(strength, "light", 1), 100)),
     white(Math.min(dark * Math.max(inMode(strength, "dark", 1), darkMinimum), 100)),
   ];
+  const bubbleLine = { light: inMode(chat.border, "light", 0), dark: inMode(chat.border, "dark", 0) };
   const d = DENSITY[theme.density];
   const page = n(surface.page);
   const canvas = n(surface.canvas);
@@ -137,8 +163,30 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     options[inMode(value, "dark", fallback)][1],
   ];
   const brandTint: [string, string] = [a(500, 0.1), a(500, 0.2)];
-  /** A brand bubble is see-through, so it takes on the surface behind the messages. */
-  const bubbles = { ...surfaces, brand: brandTint };
+  /** A bubble in a soft tint of a color: a fixed lightness, so text reads the same on every hue. */
+  const tint = ({ c, h }: { c: number; h: number }): [string, string] => [oklch(0.93, Math.min(c * 0.5, 0.045), h), oklch(0.33, Math.min(c * 0.5, 0.08), h)];
+  /** A raised bubble has no line or shadow in dark mode, so it sits one step above a card. */
+  const bubbles = { ...surfaces, raised: [n(0), n(850)] as const, brand: tint(brandColor) };
+  /** What goes with a sent bubble in one mode. `tone="success"` is solid or a tint, whichever the brand bubble is. */
+  const sent = (mode: Mode, main: { l: number; c: number; h: number }, tinted: (name: SurfaceName) => string): Bubble => {
+    const name = inMode(chat.outgoing, mode, "brand-solid");
+    if (name === "brand-solid") return solidBubble(main, n(0), n(1000));
+    return mode === "light"
+      ? { fill: tinted(name), foreground: n(950), secondary: n(700), accent: a(600), well: white(55) }
+      : { fill: tinted(name), foreground: n(100), secondary: n(300), accent: a(300), well: n(1000, 0.28) };
+  };
+  const successInput = theme.colors.success;
+  const successColor = typeof successInput === "string" ? hexToOklch(successInput) : successInput;
+  const outgoing = (["light", "dark"] as const).map((mode, i) =>
+    sent(mode, mode === "light" ? brandColor : { ...brandColor, l: darkPrimaryLightness }, (name) => bubbles[name][i]!)) as [Bubble, Bubble];
+  const succeeded = (["light", "dark"] as const).map((mode, i) => sent(mode, successColor, () => tint(successColor)[i]!)) as [Bubble, Bubble];
+  const bubbleTokens = (name: string, path: string, [light, dark]: [Bubble, Bubble], what: string) => [
+    color(name, `${path}.default`, light.fill, dark.fill, `${what} bubble. Theme: chat.outgoing.`),
+    color(`${name}-foreground`, `${path}.foreground`, light.foreground, dark.foreground, `Text in a ${what.toLowerCase()} bubble.`),
+    color(`${name}-secondary`, `${path}.secondary`, light.secondary, dark.secondary, `Time, delivery ticks and other small text in a ${what.toLowerCase()} bubble.`),
+    color(`${name}-accent`, `${path}.accent`, light.accent, dark.accent, `Links, quoted names and read ticks in a ${what.toLowerCase()} bubble.`),
+    color(`${name}-well`, `${path}.well`, light.well, dark.well, `Layer behind a quote, document or code in a ${what.toLowerCase()} bubble.`),
+  ];
 
   const tokens: TokenDef[] = [
     // ── Surfaces ───────────────────────────────────────────────────────────
@@ -291,15 +339,15 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("sidebar-ring", "color.sidebar.ring", lightRing, a(400), "Sidebar focus ring."),
 
     // ── Conversations ──────────────────────────────────────────────────────
-    color("chat", "color.chat.default", ...surfaceOf(chat.surface, "canvas"), "Behind the messages of a conversation. Theme: chat.surface."),
+    color("chat", "color.chat.default", ...surfaceOf(chat.surface, "page"), "Behind the messages of a conversation. Theme: chat.surface."),
     color("chat-incoming", "color.chat.incoming", ...surfaceOf(chat.incoming, "raised", bubbles), "Received message bubble. Theme: chat.incoming."),
-    color("chat-outgoing", "color.chat.outgoing", ...surfaceOf(chat.outgoing, "brand", bubbles), "Sent message bubble and message preview. Theme: chat.outgoing."),
-    color("chat-incoming-border", "color.chat.incomingBorder", ...line(6, 5.5, chat.border), "Border of a received message bubble. Theme: chat.border."),
+    ...bubbleTokens("chat-outgoing", "color.chat.outgoing", outgoing, "Sent message"),
+    ...bubbleTokens("chat-success", "color.chat.success", succeeded, "Success-tone sent message"),
+    color("chat-incoming-border", "color.chat.incomingBorder", ...line(6, 5.5, bubbleLine), "Line around a received message bubble; none by default. Theme: chat.border."),
     color("chat-outgoing-border", "color.chat.outgoingBorder",
-      brandAlpha(Math.min(0.15 * inMode(chat.border, "light", 1), 1)), oklch(darkPrimaryLightness, brandColor.c, brandColor.h, Math.min(0.15 * inMode(chat.border, "dark", 1), 1)),
-      "Border of a sent message bubble. Theme: chat.border."),
+      brandAlpha(Math.min(0.15 * bubbleLine.light, 1)), oklch(darkPrimaryLightness, brandColor.c, brandColor.h, Math.min(0.15 * bubbleLine.dark, 1)),
+      "Line around a sent message bubble; none by default. Theme: chat.border."),
 
-    // ── Charts: cobalt shades first, categorical only for > 4 series ────────
     color("chart-1", "color.chart.1", a(500), a(400), "Chart series 1 (sequential cobalt)."),
     color("chart-2", "color.chart.2", a(300), a(200), "Chart series 2 (sequential cobalt)."),
     color("chart-3", "color.chart.3", a(700), a(600), "Chart series 3 (sequential cobalt)."),
@@ -336,13 +384,16 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "radius-button", path: "radius.button", type: "dimension", light: corner(radius.button),
       description: "Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button." },
     { name: "radius-bubble", path: "radius.bubble", type: "dimension", light: corner(chat.radius),
-      description: "Message bubbles and previews. Follows radius-dialog unless the theme sets chat.radius." },
+      description: "Message bubbles and previews. Theme: chat.radius." },
     { name: "radius-badge", path: "radius.badge", type: "dimension", light: corner(radius.badge),
       description: "Badges, tags and chips. A full pill unless the theme sets radius.badge." },
 
     { name: "shadow-card", path: "shadow.card", type: "shadow",
       light: shadow(theme, [[1, 2, 0, 0.25, 6], [1, 3, 0, 0.25, 8]], elevation.card), dark: FLAT_SHADOW,
       description: "Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border." },
+    { name: "shadow-bubble", path: "shadow.bubble", type: "shadow",
+      light: inMode(chat.incoming, "light", "sunken") === "raised" ? shadow(theme, [[1, 1, 0, 0.25, 8], [1, 3, 0, 0.25, 5]], elevation.card) : FLAT_SHADOW, dark: FLAT_SHADOW,
+      description: "Lift of a white received bubble on a tinted chat surface, scaled by the theme's shadow.card. Flat for gray bubbles and in dark mode." },
     { name: "shadow-control-hover", path: "shadow.control.hover", type: "shadow",
       light: hoverShadow("light", (faded) => `0 1px 2px 0 ${a(500, faded(0.1))}, 0 0 0 2px ${a(500, faded(0.14))}`),
       dark: hoverShadow("dark", (faded) => `0 1px 2px 0 ${oklch(0, 0, 0, faded(0.32))}, 0 0 0 2px ${a(400, faded(0.22))}`),

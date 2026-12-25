@@ -43,7 +43,8 @@ export function Chip({ leading, onRemove, removeLabel, onPress, isInvalid, isDis
   const start = isInvalid ? <CircleAlert role="img" aria-label={t("Invalid")} className="text-destructive" /> : leading;
   const body = (
     <>
-      {start ? <span data-slot="chip-leading" aria-hidden={isInvalid ? undefined : true} className={thingLeading}>{start}</span> : null}{start ? " " : null}
+      {/* The space keeps "Invalid" apart from the text in the accessible name. */}
+      {start ? <><span data-slot="chip-leading" aria-hidden={isInvalid ? undefined : true} className={thingLeading}>{start}</span>{" "}</> : null}
       <span data-slot="chip-label" className={chipText}>{children}</span>
     </>
   );

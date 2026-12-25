@@ -458,7 +458,7 @@ function FilterChip({
       role="group"
       aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm min-w-0 max-w-[min(100%,var(--size-step-80))] pe-1")}
+      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm min-w-0 max-w-[min(100%,var(--size-step-80))] pe-1", isDisabled && "border-primary/15 bg-badge-primary/50")}
     >
       <span className={cn(segment, "ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5)", isDisabled && "opacity-50")}>
         {field.icon}
@@ -507,7 +507,7 @@ function FilterChip({
         disabled={isDisabled}
         aria-label={t("Remove {label} filter", { label: field.label })}
         onClick={onRemove}
-        className={cn(chipRemoveButton, "text-primary-text")}
+        className={cn(chipRemoveButton, "text-primary-text disabled:opacity-50")}
       >
         <X aria-hidden />
       </button>

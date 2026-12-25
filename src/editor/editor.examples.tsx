@@ -294,6 +294,7 @@ const editorExamples = defineExamples(
       "Import from @revido/kit/editor and install its optional TipTap 3.30.5 peers.",
     ],
     whenNotToUse: [
+      "Showing an email someone received or sent: use EmailMessage. The email profile is for writing one.",
       "Single-line names (TextField or EditableTitle).",
       "Editing the JSON and Markdown independently: JSON preserves reference identities, media dimensions, marks and anchors; Markdown serves integrations, search, email and diffs.",
       "Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview.",

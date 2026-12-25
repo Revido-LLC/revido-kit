@@ -35,7 +35,7 @@ describe("ChatBubble design", () => {
   it("caps bubbles by the thread, joins the bubbles of a run and keeps the composer in the safe area", () => {
     const css = readFileSync(new URL("../../styles/utilities.css", import.meta.url), "utf8");
     expect(css).toContain("max-width: max(68%, min(var(--chat-bubble-max-width), 26rem))");
-    expect(css).toContain("grid-template-columns: minmax(0, 46rem)");
+    expect(css).toContain("grid-template-columns: minmax(0, 45rem)");
     expect(css).toContain("--bubble-tight: min(0.375rem, var(--radius-bubble))");
     expect(css).toContain("--bubble-es: var(--bubble-tight)");
     expect(css).toContain("--bubble-se: var(--bubble-tight)");

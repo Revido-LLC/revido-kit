@@ -1,5 +1,6 @@
 /**
  * Transactional email for Revido apps: one layout, a few blocks, no React and no dependencies.
+ * To send an email, use this; to show an email someone received or sent, use `EmailMessage` from `@revido/kit`.
  * Every email should be `renderEmail({ … })` with these blocks; do not write email HTML in an app.
  */
 export { emailColors, emailPalette, type EmailColor, type EmailPaletteColor } from "../generated/email";

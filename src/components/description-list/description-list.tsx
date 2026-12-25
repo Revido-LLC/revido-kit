@@ -31,6 +31,8 @@ export interface DescriptionListProps extends Omit<HTMLAttributes<HTMLDivElement
    * `1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).
    */
   columns?: DescriptionListColumns;
+  /** `stacked`: each term above its value. `inline`: terms in one column, values aligned in the next; `columns` does not apply. @default "stacked" */
+  layout?: "stacked" | "inline";
 }
 
 function isEmpty(details: ReactNode): boolean {
@@ -47,15 +49,16 @@ function isEmpty(details: ReactNode): boolean {
  * `PropertyGrid` with property controls in a record drawer), not for dashboard numbers (use `StatGroup` or
  * `StatCard`), and not for tabular data (use `DataTable`).
  */
-export function DescriptionList({ items, columns = "auto", className, ref, ...props }: DescriptionListProps) {
+export function DescriptionList({ items, columns = "auto", layout = "stacked", className, ref, ...props }: DescriptionListProps) {
   const t = useKitMessages();
+  const inline = layout === "inline";
   return (
     <div {...props} ref={ref} data-slot="description-list" className={cn("@container/description-list min-w-0", className)}>
-      <dl className={cn("grid min-w-0 gap-x-6 gap-y-4", COLUMNS[columns])}>
+      <dl className={cn("grid min-w-0", inline ? "grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1" : ["gap-x-6 gap-y-4", COLUMNS[columns]])}>
         {items.map(({ term, details }, index) => {
           const empty = isEmpty(details);
           return (
-            <div key={`${index}:${term}`} data-slot="description-list-item" data-empty={empty || undefined} className="flex min-w-0 flex-col gap-0.5">
+            <div key={`${index}:${term}`} data-slot="description-list-item" data-empty={empty || undefined} className={inline ? "col-span-2 grid min-w-0 grid-cols-subgrid items-baseline" : "flex min-w-0 flex-col gap-0.5"}>
               <dt className="min-w-0 text-xs leading-4 text-foreground-tertiary">{term}</dt>
               <dd className={cn("min-w-0 break-words text-body", empty ? "text-foreground-tertiary" : "text-foreground")}>
                 {empty ? (

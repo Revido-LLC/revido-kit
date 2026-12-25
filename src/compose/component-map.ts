@@ -7,6 +7,8 @@ import { MessagePreview } from "../components/message-preview/message-preview";
 import { ComposerSurface } from "../components/composer-surface/composer-surface";
 import { ConversationRow } from "../components/conversation-row/conversation-row";
 import { ThreadHeader } from "../components/thread-header/thread-header";
+import { EmailMessage } from "../components/email-message/email-message";
+import { EmailThread } from "../components/email-message/email-thread";
 import { ListRowButton } from "../components/list-view/list-row-button";
 import { HoverCard } from "../components/hover-card/hover-card";
 import { CitationMarker } from "../components/citation-marker/citation-marker";
@@ -207,7 +209,7 @@ export const componentMap: ComponentMap = Object.freeze({
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper, TimeField,
-  CommandTrigger, MessagePreview, ComposerSurface, ConversationRow, ThreadHeader, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
+  CommandTrigger, EmailMessage, EmailThread, MessagePreview, ComposerSurface, ConversationRow, ThreadHeader, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,

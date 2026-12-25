@@ -5,6 +5,9 @@ authorized media URLs, read cursors, sending/retry and rich-text conversion.
 All components and the grouping helper below are exported by `@revido/kit`.
 The [ChatThread examples](https://kit.revido.co/components/chat-thread) show English and Dutch conversations.
 
+For email, use `EmailMessage` and `EmailThread` instead of a bubble. An email and a
+`ChatMessageGroup` can follow each other in one timeline.
+
 ## Draft persistence
 
 `useDraftSync<T, Version>` and the framework-independent `createDraftSync` are

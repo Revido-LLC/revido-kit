@@ -161,7 +161,7 @@
 /* The messages stay in one readable column, centred in a wide thread. */
 @utility chat-column {
   display: grid;
-  grid-template-columns: minmax(0, 46rem);
+  grid-template-columns: minmax(0, 45rem);
   justify-content: center;
   align-content: start;
 }

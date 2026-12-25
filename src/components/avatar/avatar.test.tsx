@@ -27,6 +27,12 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it("shows a question mark for a person without a name", () => {
+  const { container } = render(<Avatar name={null} />);
+  expect(container).toHaveTextContent("?");
+  expect(container.querySelector("[role=img]")).toBeNull();
+});
+
 describe("getInitials", () => {
   it("takes first and last initials, or the email's local part", () => {
     expect(getInitials("Ada Lovelace")).toBe("AL");
@@ -35,6 +41,9 @@ describe("getInitials", () => {
     expect(getInitials("ada.lovelace@revido.co")).toBe("AL");
     expect(getInitials("Ada Lovelace", 1)).toBe("A");
     expect(getInitials("")).toBe("?");
+    // Whole characters: half an emoji shows as a broken glyph.
+    expect(getInitials("👩‍👩‍👧‍👦 🇳🇱")).toBe("👩‍👩‍👧‍👦🇳🇱");
+    expect(getInitials("👍🏽", 1)).toBe("👍🏽");
   });
 });
 

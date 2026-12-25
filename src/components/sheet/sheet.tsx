@@ -55,12 +55,12 @@ function PresentOverlay(props: ComponentProps<typeof MotionModalOverlay>) {
 // width. `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
 const FLOATING = "top-[max(var(--drawer-inset),var(--safe-top))] bottom-[calc(var(--keyboard)+max(var(--drawer-inset),var(--safe-bottom)))]";
 const SIDES = {
-  right:
+  right: cn(FLOATING,
   // direction-exception: sheet side names describe physical screen edges
-  `${FLOATING} right-[max(var(--drawer-inset),var(--safe-right))] overflow-clip rounded-dialog border`,
-  left:
+  "right-[max(var(--drawer-inset),var(--safe-right))] overflow-clip rounded-dialog border"),
+  left: cn(FLOATING,
   // direction-exception: sheet side names describe physical screen edges
-  `${FLOATING} left-[max(var(--drawer-inset),var(--safe-left))] overflow-clip rounded-dialog border`,
+  "left-[max(var(--drawer-inset),var(--safe-left))] overflow-clip rounded-dialog border"),
   bottom:
   // position-exception: the fill below the edge shows when the sheet is pulled up past its place
   "inset-x-0 bottom-(--keyboard) w-full pb-(--safe-bottom) rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",

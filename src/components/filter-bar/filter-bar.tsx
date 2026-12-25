@@ -460,9 +460,9 @@ function FilterChip({
       data-slot="filter-chip"
       className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm min-w-0 max-w-[min(100%,var(--size-step-80))] pe-1", isDisabled && "border-primary/15 bg-badge-primary/50")}
     >
-      <span className={cn(segment, "ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5)", isDisabled && "opacity-50")}>
+      <span className={cn(segment, "min-w-0 shrink ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5) [&_svg]:shrink-0", isDisabled && "opacity-50")}>
         {field.icon}
-        {field.label}
+        <span className="truncate" title={field.label}>{field.label}</span>
       </span>
       {field.negatable === false ? (
         <span className={cn(segment, "px-1.5 font-normal", isDisabled && "opacity-50")}>{opText}</span>

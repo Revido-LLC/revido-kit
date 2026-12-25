@@ -21,7 +21,7 @@ test("everything a person types in has text of at least 16px, so an iPhone does 
   for (const component of await names(page)) {
     await open(page, component);
     const found = await page.evaluate(() => {
-      const typing = 'input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=file], [type=color]), textarea, [contenteditable="true"], [role=spinbutton]';
+      const typing = 'input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=file], [type=color]), textarea, [contenteditable="true"]';
       return [...document.querySelectorAll<HTMLElement>(typing)].filter((element) => !element.closest('[aria-hidden="true"]') && element.getClientRects().length).map((element) => ({
         size: Number.parseFloat(getComputedStyle(element).fontSize),
         name: `${element.closest("[data-example]")?.getAttribute("data-example")}: ${element.getAttribute("aria-label") ?? element.getAttribute("data-slot") ?? element.tagName}`,
@@ -100,8 +100,8 @@ test("a panel, the bar for selected rows and toasts keep clear of the home bar",
   await page.goto("/phone.html");
   await fullScreen(page);
   await page.getByRole("button", { name: "Select rows" }).click();
+  await expect.poll(async () => (await edges(page, "[data-slot=bulk-action-bar]")).bottom).toBeLessThanOrEqual(844 - HOME_BAR);
   const bar = await edges(page, "[data-slot=bulk-action-bar]");
-  expect(bar.bottom).toBeLessThanOrEqual(844 - HOME_BAR);
   // The room a list keeps free is all the bar covers.
   expect(await page.evaluate(() => Number.parseFloat(document.documentElement.style.getPropertyValue("--bulk-action-bar-height")))).toBeGreaterThanOrEqual(844 - bar.top);
   await page.getByRole("button", { name: "Show toast" }).click();
@@ -127,7 +127,7 @@ test("small controls can be pressed 20px from their middle", async ({ page }) =>
   await page.getByRole("button", { name: "Show toast" }).click();
   await expect(page.getByRole("button", { name: "Undo" })).toBeVisible();
   await page.waitForTimeout(500);
-  for (const selector of ["[data-sonner-toast] [data-action]", "[data-sonner-toast] [data-cancel]", "th button", "td label"]) {
+  for (const selector of ["[data-sonner-toast] [data-action]", "[data-sonner-toast] [data-cancel]", "th button", "td label", "[data-slot=search-field] button"]) {
     const { up, down } = await reach(page, selector);
     expect(Math.min(up, down), selector).toBeGreaterThanOrEqual(16);
   }

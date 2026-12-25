@@ -131,16 +131,6 @@ export const controlMultilineVariants = cva([
   defaultVariants: { size: "md", variant: "default" },
 });
 
-export const controlAffordanceVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none",
-  { variants: { size: {
-    sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
-    md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",
-    lg: "size-(--size-step-6) [&_svg]:size-(--size-step-4)",
-    compact: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
-  }, shape: controlShapes }, defaultVariants: { size: "md", shape: "control" } },
-);
-
 /**
  * A 44px area to press on touch screens, on a control that is drawn smaller: invisible, centred on the control, and it
  * moves nothing. The control itself is its containing block, so give it `relative` or another position.
@@ -148,6 +138,24 @@ export const controlAffordanceVariants = cva(
 export const touchTarget =
   // position-exception: invisible touch-target pseudo-element, centred on its own control
   "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+
+/**
+ * The same for a small button inside a field frame: 44px high and 4px wider at each side, so it leaves the text and the
+ * button beside it alone.
+ */
+const fieldTouchTarget =
+  // position-exception: invisible touch-target pseudo-element, centred on its own control
+  "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+
+export const controlAffordanceVariants = cva(
+  [fieldTouchTarget, "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none"],
+  { variants: { size: {
+    sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
+    md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",
+    lg: "size-(--size-step-6) [&_svg]:size-(--size-step-4)",
+    compact: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
+  }, shape: controlShapes }, defaultVariants: { size: "md", shape: "control" } },
+);
 
 /**
  * A button inside a field frame with a real 44px box (`size="lg"`). The box is taller than the 40px frame and centred

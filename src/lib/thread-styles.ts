@@ -16,7 +16,7 @@ export const conversationRowStyle = {
   value: "font-semibold text-foreground tabular-nums",
 } as const;
 
-/** 64px tall with a 36px avatar. With very large text on a phone the avatar goes and the actions take a second row. */
+/** 64px tall with a 36px avatar. Without room for the name the actions take a second row, and with very large text on a phone the avatar goes. */
 export const threadHeaderStyle = {
   root: "border-b border-border-subtle",
   bar: "min-h-(--size-step-16) gap-2 px-4 py-2 md:gap-3 md:px-6",

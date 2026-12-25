@@ -323,7 +323,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
         <>
           <h2
             id={labelId}
-            className="relative z-raised px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
+            className="relative z-raised truncate px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>
@@ -389,14 +389,14 @@ function ItemContent({
           {icon}
         </span>
       ) : null}
-      <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
+      <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "wrap-anywhere" : "truncate")}>{label}</span>
       {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal} className={isRail ? (isActive ? "ring-sidebar-accent" : "ring-sidebar") : undefined} /> : null}
       {badge != null ? (
         <span
           className={cn(
             "shrink-0 group-data-rail/sidebar:hidden",
             typeof badge === "string" || typeof badge === "number"
-              ? "text-xs text-foreground-tertiary tabular-nums"
+              ? "max-w-1/2 truncate text-xs text-foreground-tertiary tabular-nums"
               : undefined,
           )}
         >
@@ -632,7 +632,8 @@ export function SidebarSection({
         aria-expanded={expanded}
         aria-controls={panelId}
         onPress={() => setExpanded(!expanded)}
-        className={cn(itemClass(false), isActive && "text-foreground")}
+        // Its label wraps, so the header grows with it.
+        className={cn(itemClass(false), "h-auto min-h-control py-1 group-data-[item-size=lg]/sidebar:h-auto group-data-[item-size=lg]/sidebar:min-h-row", isActive && "text-foreground")}
       >
         <ItemContent
           icon={icon}

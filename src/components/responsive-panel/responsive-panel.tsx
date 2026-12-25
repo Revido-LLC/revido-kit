@@ -69,6 +69,7 @@ function PanelContent({ label, modal, onDismiss, onKeyDown, className, children,
       role={modal ? "dialog" : undefined} aria-modal={modal || undefined} aria-label={modal ? label : props["aria-label"]}
       className={cn("flex min-h-0 min-w-0 flex-col bg-background", modal &&
         // position-exception: responsive panel becomes a viewport modal on small screens
+        // direction-exception: the notch is on a physical side of the screen
         "screen-insets fixed inset-0 z-modal overflow-auto overscroll-contain pt-(--safe-top) pr-(--safe-right) pb-(--safe-bottom) pl-(--safe-left)", className)}
       onKeyDown={event => {
         onKeyDown?.(event);

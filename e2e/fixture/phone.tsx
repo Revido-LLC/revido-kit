@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BulkActionBar, Button, CommandDialog, CommandInput, CommandItem, CommandList, DataTable, Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, KitProvider, Peek, PeekBody, PeekFooter, PeekHeader, PeekTitle, ResponsivePanel, Sheet, SheetBody, SheetFooter, SheetHeader, SheetTitle, StepDots, TextField, Toaster, toast } from "../../src";
+import { BulkActionBar, Button, CommandDialog, CommandInput, CommandItem, CommandList, DataTable, Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, KitProvider, Peek, PeekBody, PeekFooter, PeekHeader, PeekTitle, ResponsivePanel, SearchField, Sheet, SheetBody, SheetFooter, SheetHeader, SheetTitle, StepDots, TextField, Toaster, toast } from "../../src";
 import "./style.css";
 
 /** Everything that is fixed to the screen, with a long body, a field at its end and a footer. */
@@ -38,6 +38,7 @@ function Phone() {
       <Toaster closeButton />
       <StepDots count={5} step={step} onStepChange={setStep} />
       <output aria-label="Current step">{step}</output>
+      <SearchField aria-label="Find" defaultValue="Ada" />
       <DataTable aria-label="People" selectable data={[{ id: "1", name: "Ada" }, { id: "2", name: "Bo" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }]} />
     </main>
   );

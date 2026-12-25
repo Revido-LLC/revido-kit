@@ -65,7 +65,7 @@ describe("Sheet", () => {
     const onRequestClose = vi.fn(() => true);
     const onOpenChange = vi.fn();
     render(<Motion><Sheet side="bottom" isOpen onOpenChange={onOpenChange} onRequestClose={onRequestClose} maxHeight="70vh" aria-label="Decision">Body</Sheet></Motion>);
-    expect((document.querySelector('[data-slot="sheet-panel"]') as HTMLElement).style.maxHeight).toBe("70vh");
+    expect((document.querySelector('[data-slot="sheet-panel"]') as HTMLElement).style.maxHeight).toMatch(/^min\(70vh, /);
     const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
     fireEvent.pointerDown(grabber, { pointerId: 1, clientX: 100, clientY: 40 });
     fireEvent.pointerUp(grabber, { pointerId: 1, clientX: 100, clientY: 140 });
@@ -118,7 +118,7 @@ describe("Sheet", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
     // Inset on top, bottom and its own edge (token gap), at every size, rather than flush full-bleed.
-    expect(panel).toHaveClass("inset-y-(--drawer-inset)", `${side}-(--drawer-inset)`, "rounded-dialog", "border", "shadow-dialog");
+    expect(panel).toHaveClass("top-[max(var(--drawer-inset),var(--safe-top))]", `${side}-[max(var(--drawer-inset),var(--safe-${side}))]`, "rounded-dialog", "border", "shadow-dialog");
     expect(panel).not.toHaveClass("inset-y-0", "h-full");
     expect(panel.style.maxWidth).toContain("--drawer-inset");
   });
@@ -127,7 +127,7 @@ describe("Sheet", () => {
     render(<Example side="bottom" />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
-    expect(panel).toHaveClass("inset-x-0", "bottom-0", "rounded-t-dialog");
+    expect(panel).toHaveClass("inset-x-0", "bottom-(--keyboard)", "rounded-t-dialog");
   });
 
   it("opens as a modal dialog on the drawer layer with the token width", () => {

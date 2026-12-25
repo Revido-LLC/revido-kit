@@ -137,7 +137,7 @@ function PlainText({ text }: { text: string }) {
 
 function Unavailable({ label, className }: { label?: string; className?: string }) {
   const t = useKitMessages();
-  return <span data-slot="chat-media-unavailable" className={cn("chat-inset flex items-center gap-2 bg-background-sunken p-3 text-xs text-foreground-secondary", className)}><Icon as={ImageOff} tone="inherit" />{label ? <span>{label} · {t("Media unavailable")}</span> : t("Media unavailable")}</span>;
+  return <span data-slot="chat-media-unavailable" className={cn("chat-inset flex items-center gap-2 bg-background-sunken p-3 text-xs text-foreground-secondary", className)}><Icon as={ImageOff} tone="inherit" />{label ? <span className="min-w-0 wrap-anywhere">{label} · {t("Media unavailable")}</span> : t("Media unavailable")}</span>;
 }
 function ChatImage({ attachment, single }: { attachment: Extract<ChatAttachment, { kind: "image" }>; single: boolean }) {
   const t = useKitMessages();

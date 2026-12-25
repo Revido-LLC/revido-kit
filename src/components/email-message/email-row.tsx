@@ -78,18 +78,19 @@ export function EmailRow({ ref, avatar, title, heading, size = "sm", strong, tog
   return <div ref={ref} data-slot="email-header" className={cn("flex min-w-0 gap-3 @md/email:gap-3.5", className)}>
     {avatar ? <Avatar name={avatar.name} src={avatar.src} size="xl" aria-hidden /> : null}
     <div className="flex min-w-0 flex-1 flex-wrap content-start items-center gap-x-3">
-      <div className="order-1 flex min-w-0 flex-1 basis-0 items-center gap-x-2">
+      {/* The name keeps 80px: a longer date goes to a line of its own. */}
+      <div className="order-1 flex min-w-0 flex-1 basis-(--size-step-20) items-center gap-x-2">
         {before}
         {heading ? <h2 className="flex min-w-0">{label}</h2> : <span data-slot="email-sender" className="flex min-w-0 shrink">{label}</span>}
         {after}
-        {large && status ? <div data-slot="email-status" aria-live="polite" className="flex h-(--size-step-7) shrink-0 items-center gap-1.5 self-start text-xs text-foreground-tertiary">{status}</div> : null}
+        {large && status ? <div data-slot="email-status" aria-live="polite" className="flex h-(--size-step-7) max-w-2/5 shrink-0 items-center gap-1.5 self-start text-xs text-foreground-tertiary *:min-w-0">{status}</div> : null}
       </div>
-      {time ? <div className="order-2 flex shrink-0 items-center gap-1.5 text-xs leading-5 whitespace-nowrap text-foreground-tertiary @md/email:order-3">{time}</div> : null}
+      {time ? <div className="order-2 flex max-w-full shrink-0 items-center gap-1.5 text-xs leading-5 text-foreground-tertiary @md/email:order-3 @md/email:whitespace-nowrap">{time}</div> : null}
       {actions ? <div data-slot="email-actions" className="order-6 flex h-(--size-step-5) shrink-0 items-center gap-0.5 @md/email:order-4">{actions}</div> : null}
       <span aria-hidden className="order-3 basis-full @md/email:order-5" />
       <div className="order-4 flex min-w-0 flex-1 basis-0 @md/email:order-6">{second}</div>
       {/* Always present, also when empty, so a status that arrives later is announced. */}
-      <div data-slot="email-status" aria-live="polite" className="order-5 flex max-w-full shrink-0 items-center gap-1.5 text-xs leading-5 text-foreground-tertiary empty:sr-only @md/email:order-2">{large ? null : status}</div>
+      <div data-slot="email-status" aria-live="polite" className="order-5 flex max-w-full shrink-0 items-center gap-1.5 *:min-w-0 text-xs leading-5 text-foreground-tertiary empty:sr-only @md/email:order-2">{large ? null : status}</div>
     </div>
   </div>;
 }

@@ -49,9 +49,10 @@ export function ComposerShell({ "data-slot": slot, elevation, isCompact = false,
       ) : null}
       {children}
       {footer ? (
-        <div data-slot={`${slot}-footer`} className={cn("flex items-center gap-1", raised && look.footer)}>
-          <div className="flex min-w-0 items-center gap-1">{footer.left}</div>
-          <div className="flex flex-1 shrink-0 items-center justify-end gap-1">{footer.right}</div>
+        <div data-slot={`${slot}-footer`} className={cn("flex flex-wrap items-center gap-1", raised && look.footer)}>
+          {/* Tools and actions with no room side by side stand on two rows. */}
+          <div className="flex min-w-0 flex-wrap items-center gap-1">{footer.left}</div>
+          <div className="flex min-w-0 grow flex-wrap items-center justify-end gap-1">{footer.right}</div>
         </div>
       ) : null}
     </div>

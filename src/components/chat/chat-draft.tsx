@@ -30,7 +30,7 @@ export function ChatDraft({ tone, heading, label, onOpen, openLabel, isDisabled,
   const body = <span className={cn("flex min-w-0 flex-col gap-2 wrap-anywhere", isCompact ? "text-body" : "chat-text")}>{children}</span>;
   return <>
     <div data-slot={slot === "chat-draft" ? "chat-bubble" : `${slot}-surface`} data-bubble="draft" data-tone={tone} className={cn("flex min-w-0 flex-col gap-1", isCompact ? "p-2.5" : "px-3.5 py-2.5", isHighlighted && "chat-highlight")}>
-      {heading || label ? <div data-slot={`${slot}-heading`} className="flex flex-wrap items-center gap-x-1 text-xs text-foreground-secondary">
+      {heading || label ? <div data-slot={`${slot}-heading`} className="flex min-w-0 flex-wrap items-center gap-x-1 text-xs wrap-anywhere text-foreground-secondary *:min-w-0">
         <span className={cn("font-semibold", tone === "success" ? "text-success" : tone === "neutral" ? "text-foreground" : "text-primary-text")}>{heading || label}</span>
         {heading && label ? <><span aria-hidden>·</span><span>{label}</span></> : null}
       </div> : null}

@@ -29,7 +29,7 @@ export interface ConversationRowProps extends Omit<GridListItemProps, "className
   leading?: ReactNode;
   /** Third line: a prepared answer or your last message. */
   reply?: ConversationRowReply;
-  /** Small badges at the end of the second line. */
+  /** Small badges at the end of the second line, at most 60% of it; longer ones truncate. */
   labels?: ReactNode;
   /** A 20px avatar (`size="sm"`) at the end of the last line. */
   owner?: ReactNode;
@@ -91,8 +91,9 @@ export function ConversationRow({
         <>
           {selectionMode === "multiple" ? <span className={look.leading}><OptionSelectionMark mode="multiple" isSelected={isSelected} /></span> : null}
           {leading != null ? <span data-slot="conversation-row-leading" className={look.leading}>{leading}</span> : null}
-          {/* Columns: text, time, actions. The actions always hold their own width, so showing them moves nothing. */}
-          <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto]">
+          {/* Columns: text, time, actions. The actions always hold their own width, so showing them moves nothing.
+              The title keeps 40% of the row: a time longer than the rest is cut. */}
+          <div className="grid min-w-0 flex-1 grid-cols-[minmax(40%,1fr)_auto_auto]">
             <span data-slot="conversation-row-title" className={cn("col-start-1 row-start-1 flex min-w-0 items-center", look.line, look.title, isUnread || isWaiting ? "font-semibold" : "font-medium")}>
               <span dir="auto" className="min-w-0 truncate">{title}</span>
             </span>
@@ -103,8 +104,8 @@ export function ConversationRow({
               <span data-slot="conversation-row-preview" className={cn("col-start-1 row-start-2 flex min-w-0 items-start gap-3", look.preview, swaps ? "col-end-3 row-actions-idle:col-end-4" : "col-end-4")}>
                 <span dir="auto" className={cn("min-w-0", density === "comfortable" ? "line-clamp-2 wrap-anywhere" : "truncate", !hasPreview ? "text-foreground-tertiary" : isUnread ? "text-foreground" : "text-foreground-secondary")}>{hasPreview ? preview : t("No subject")}</span>
                 {labels != null || (ownerNode && !hasReply) ? (
-                  <span className={cn("flex flex-1 shrink-0 items-center justify-end gap-1.5", look.line, swaps && "row-actions-shown:sr-only")}>
-                    {labels != null ? <span data-slot="conversation-row-labels" className="flex shrink-0 items-center gap-1">{labels}</span> : null}
+                  <span className={cn("ms-auto flex max-w-3/5 flex-1 shrink-0 items-center justify-end gap-1.5", look.line, swaps && "row-actions-shown:sr-only")}>
+                    {labels != null ? <span data-slot="conversation-row-labels" className="flex min-w-0 items-center gap-1 *:min-w-0 *:shrink">{labels}</span> : null}
                     {hasReply ? null : ownerNode}
                   </span>
                 ) : null}
@@ -117,7 +118,7 @@ export function ConversationRow({
                   {ownerNode}
                 </span>
               ) : null}
-              {time != null ? <span data-slot="conversation-row-time" className={cn("col-start-2 row-start-1 flex items-center justify-self-end ps-3 whitespace-nowrap", look.line, look.time, swaps ? "row-actions-idle:col-end-4 row-actions-shown:sr-only" : "col-end-4")}>{time}</span> : null}
+              {time != null ? <span data-slot="conversation-row-time" className={cn("col-start-2 row-start-1 flex min-w-0 items-center justify-self-end ps-3", look.line, look.time, swaps ? "row-actions-idle:col-end-4 row-actions-shown:sr-only" : "col-end-4")}><span className="min-w-0 truncate">{time}</span></span> : null}
             </Text>
             {swaps ? (
               <div

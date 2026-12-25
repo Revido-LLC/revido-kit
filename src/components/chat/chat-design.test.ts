@@ -39,7 +39,7 @@ describe("ChatBubble design", () => {
     expect(css).toContain("--bubble-tight: min(0.375rem, var(--radius-bubble))");
     expect(css).toContain("--bubble-es: var(--bubble-tight)");
     expect(css).toContain("--bubble-se: var(--bubble-tight)");
-    expect(css).toContain("env(safe-area-inset-bottom)");
+    expect(css).toContain("--safe-bottom: max(0px, env(safe-area-inset-bottom, 0px) - var(--keyboard))");
   });
   it("re-points the Kit's text, link and layer colours inside a sent bubble", () => {
     const css = readFileSync(new URL("../../styles/utilities.css", import.meta.url), "utf8");

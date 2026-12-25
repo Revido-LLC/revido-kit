@@ -277,7 +277,10 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
 }
 
 const endAlignClassName = "text-end tabular-nums";
-const selectionBox = `relative flex items-center justify-center ${touchTarget}`;
+/** On touch the whole cell presses the checkbox: 44px would reach into the rows above and below. The cell is `relative`. */
+const selectionBox =
+// position-exception: invisible touch target that fills the checkbox's own cell
+"flex items-center justify-center pointer-coarse:after:absolute pointer-coarse:after:inset-0";
 
 export function DataTable<TData extends { id: string }>({
   data,
@@ -460,7 +463,7 @@ export function DataTable<TData extends { id: string }>({
               <Column
                 key="select"
                 style={selectionStyle}
-                className={cn("h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("relative h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className={selectionBox}>
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -563,7 +566,7 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell key="select" style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell key="select" style={selectionStyle} className={cn("relative w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className={selectionBox} aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span

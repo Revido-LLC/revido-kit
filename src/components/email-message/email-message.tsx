@@ -201,7 +201,7 @@ export function EmailMessage({
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-content` : undefined, describedBy: !expanded && preview ? `${id}-snippet` : undefined } : undefined}
       before={unread ? <span data-slot="email-unread" className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary" /><span className="sr-only">{t("Unread")}</span></span> : null}
       after={<>
-        {senderLabel ? <span data-slot="email-sender-label" className="flex shrink-0">{typeof senderLabel === "string" ? <Badge size="sm" variant="outline">{senderLabel}</Badge> : senderLabel}</span> : null}
+        {senderLabel ? <span data-slot="email-sender-label" className="flex max-w-1/2 shrink-0 *:min-w-0">{typeof senderLabel === "string" ? <Badge size="sm" variant="outline">{senderLabel}</Badge> : senderLabel}</span> : null}
         {/* Takes what the name leaves over; with too little room it wraps to a second line, which is clipped. */}
         {email && expanded ? <span className="hidden h-(--size-step-5) min-w-0 flex-1 basis-0 flex-wrap overflow-hidden @md/email:flex"><span className="h-(--size-step-5)" /><bdi dir="ltr" data-slot="email-address" className={
           // direction-exception: an address always reads left to right, but stays next to the name

@@ -56,15 +56,18 @@ const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
   company: { xs: "rounded-sm", sm: "rounded-sm", md: "rounded-sm", lg: "rounded-control", xl: "rounded-control", "2xl": "rounded-card" },
 };
 
+/** What a reader sees as one character: an emoji or an accented letter can be several code units. */
+const characters = (text: string) => typeof Intl.Segmenter === "function" ? Array.from(new Intl.Segmenter().segment(text), ({ segment }) => segment) : Array.from(text);
+
 /** Up to two initials from a name or email: "Ada Lovelace" → "AL", "ada@x.io" → "AD". */
 export function getInitials(name?: string | null, max = 2): string {
   const source = (name ?? "").trim();
   if (!source) return "?";
   const base = source.includes("@") && !source.includes(" ") ? source.split("@")[0]! : source;
   const words = base.split(/[\s._-]+/).filter(Boolean);
-  const letters =
-    words.length >= 2 ? words[0]![0]! + words[words.length - 1]![0]! : (words[0] ?? base).slice(0, 2);
-  return letters.slice(0, max).toUpperCase();
+  const first = characters(words[0] ?? base);
+  const letters = words.length >= 2 ? [first[0]!, characters(words[words.length - 1]!)[0]!] : first.slice(0, 2);
+  return letters.slice(0, max).join("").toUpperCase();
 }
 
 interface AvatarContextValue {
@@ -129,7 +132,7 @@ export function Avatar({ size, shape, src, name, color, badge, badgeLabel, class
   const inGroup = group.size !== undefined;
   const resolvedSize = size ?? group.size ?? "lg";
   const resolvedShape = shape ?? group.shape ?? "person";
-  const simple = children == null && (src != null || name != null);
+  const simple = children == null;
   const hasBadge = badge != null && badge !== false && !inGroup;
   // One letter where a second would not fit: in the smallest size, under the next avatar, or beside a badge on a small one.
   const oneInitial = resolvedSize === "xs" || inGroup || (hasBadge && (resolvedSize === "sm" || resolvedSize === "md"));

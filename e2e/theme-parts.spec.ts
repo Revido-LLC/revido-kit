@@ -117,5 +117,6 @@ test("SidebarContent lg gives items the list row height and leaves nested and fo
   await page.goto("/theme-parts.html");
   expect(await heights()).toEqual({ Home: "32px", Users: "28px", Settings: "32px" });
   await page.goto("/theme-parts.html?lg");
-  expect(await heights()).toEqual({ Home: await variable(page, "var(--size-row)", "height"), Users: "28px", Settings: "32px" });
+  const row = await variable(page, "var(--size-row)", "height");
+  expect(await heights()).toEqual({ Home: row, Users: "28px", Settings: row });
 });

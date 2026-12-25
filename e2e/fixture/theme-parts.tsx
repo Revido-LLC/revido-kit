@@ -44,8 +44,8 @@ function Navigation() {
   };
   return (
     <SidebarProvider collapsed={params.has("rail")}>
-      <Sidebar aria-label="Main">
-        <SidebarContent size={params.has("lg") ? "lg" : undefined}>
+      <Sidebar aria-label="Main" itemSize={params.has("lg") ? "lg" : undefined}>
+        <SidebarContent>
           <SidebarGroup label="Workspace">{item("Home", Home)}{item("Inbox", Inbox)}</SidebarGroup>
           {params.has("rail") ? null : <SidebarGroup label="Manage"><SidebarSection label="Admin" defaultExpanded>{item("Users")}</SidebarSection></SidebarGroup>}
         </SidebarContent>

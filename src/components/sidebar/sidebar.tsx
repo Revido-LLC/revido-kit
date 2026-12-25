@@ -149,6 +149,8 @@ export function SidebarProvider({
 /* ------------------------------------------------------------------------- */
 
 export interface SidebarProps extends HTMLAttributes<HTMLElement> {
+  /** Item height in the whole sidebar: `lg` uses the list row height. */
+  itemSize?: "md" | "lg";
   ref?: Ref<HTMLElement>;
 }
 
@@ -167,7 +169,7 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
  * grid column). Not for in-page section
  * navigation — use Tabs or a list.
  */
-export function Sidebar({ className, children, ...props }: SidebarProps) {
+export function Sidebar({ itemSize = "md", className, children, ...props }: SidebarProps) {
   const value = useSidebar();
   const { collapsed, peeking, isRail, setPeeking, mobileOpen, setMobileOpen } = value;
   const panelRef = useRef<HTMLDivElement>(null);
@@ -220,6 +222,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
         ref={panelRef}
         data-slot="sidebar-panel"
         data-rail={isRail || undefined}
+        data-item-size={itemSize}
         onMouseEnter={cancelClose}
         onMouseLeave={() => {
           if (!peeking) return;
@@ -241,7 +244,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
     </aside>
     <Sheet side="left" size="xs" isOpen={mobileOpen} onOpenChange={setMobileOpen} aria-label={props["aria-label"]}>
       <SidebarContext.Provider value={{ ...value, collapsed: false, peeking: false, isRail: false, isMobile: true }}>
-        <div data-slot="sidebar-panel" data-mobile className="group/sidebar flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground">
+        <div data-slot="sidebar-panel" data-mobile data-item-size={itemSize} className="group/sidebar flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground">
           {children}
         </div>
       </SidebarContext.Provider>
@@ -270,13 +273,8 @@ const markerClass =
   // position-exception: marker stands in the sidebar's own padding, beside the item
   "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-['']";
 
-export interface SidebarContentProps extends HTMLAttributes<HTMLElement> {
-  /** Item height: `lg` uses the list row height. */
-  size?: "md" | "lg";
-}
-
 /** Scrollable middle: groups 24px apart (12px with a hairline in the rail). */
-export function SidebarContent({ size = "md", className, children, ...props }: SidebarContentProps) {
+export function SidebarContent({ className, children, ...props }: HTMLAttributes<HTMLElement>) {
   const trackRef = useRef<HTMLElement>(null);
   const { isRail } = useSidebar();
   const { box, animated } = useSegmentIndicator(trackRef, '[data-slot="sidebar-item"]', [isRail]);
@@ -285,7 +283,6 @@ export function SidebarContent({ size = "md", className, children, ...props }: S
       ref={trackRef}
       data-slot="sidebar-content"
       data-pill={box ? "" : undefined}
-      data-size={size}
       className={cn(
         "group/sidebar-nav relative isolate flex min-h-0 flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto px-2 pt-2 pb-3 [scrollbar-width:none]",
         "group-data-rail/sidebar:gap-3",
@@ -350,7 +347,7 @@ const itemClass = (isActive: boolean | undefined) =>
   cn(
     "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-(--size-step-11)",
     "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
-    "group-data-[size=lg]/sidebar-nav:h-row group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
+    "group-data-[item-size=lg]/sidebar:h-row group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
       ? cn("bg-sidebar-accent text-sidebar-accent-foreground shadow-sidebar-accent group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:shadow-none group-data-pill/sidebar-nav:before:hidden", markerClass)
       : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-sidebar-foreground",

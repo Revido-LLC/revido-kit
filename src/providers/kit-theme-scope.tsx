@@ -6,6 +6,7 @@ import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/Porta
 import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
 import { CATEGORY_COUNT, categoryColors } from "../tokens/categories";
+import { AVATAR_COLORS, avatarShades } from "../tokens/avatar-colors";
 import type { KitThemeSnapshot } from "../tokens/theme-snapshot";
 
 export interface KitThemeScopeProps {
@@ -36,7 +37,18 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
     const name = `--category-${index + 1}` as const;
     return [[name, text], [`${name}-dot`, variables[name] ?? dot], ...(page ? [[`--badge-category-${index + 1}`, `color-mix(in srgb, ${color} ${percent}%, ${page})`]] : [])];
   }).flat());
-  return { ...categories, "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px", ...FOLLOWING, ...variables };
+  const initials = Object.fromEntries(AVATAR_COLORS.flatMap((name) => {
+    const { start, end, text } = avatarShades(name, mode);
+    return [[`--avatar-${name}`, start], [`--avatar-${name}-end`, end], [`--avatar-${name}-foreground`, text]];
+  }));
+  const flat = "0 0 #0000";
+  return {
+    ...categories, ...initials, "--avatar-tint": "0%",
+    "--frame-inset": "0rem", "--radius-frame": "0rem", "--shadow-frame": flat, "--shadow-button": flat, "--shadow-sidebar-accent": flat,
+    "--sidebar-accent-icon": variables["--sidebar-accent-foreground"],
+    "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
+    ...FOLLOWING, ...variables,
+  };
 }
 
 /**

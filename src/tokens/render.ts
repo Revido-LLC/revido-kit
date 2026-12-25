@@ -91,6 +91,7 @@ ${colors.join("\n")}
   --radius-button-outer: calc(var(--radius-button) + 0.125rem);
   --radius-badge: var(--radius-badge);
   --radius-bubble: var(--radius-bubble);
+  --radius-frame: var(--radius-frame);
   --radius-sm: calc(var(--radius-control) - 0.125rem);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);
@@ -103,6 +104,9 @@ ${colors.join("\n")}
   --shadow-control-hover: var(--shadow-control-hover);
   --shadow-control-active: var(--shadow-control-active);
   --shadow-control-focus: var(--shadow-control-focus);
+  --shadow-button: var(--shadow-button);
+  --shadow-frame: var(--shadow-frame);
+  --shadow-sidebar-accent: var(--shadow-sidebar-accent);
   --shadow-popover: var(--shadow-popover);
   --shadow-dialog: var(--shadow-dialog);
 

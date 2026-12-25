@@ -1,3 +1,4 @@
+import { AVATAR_COLORS } from "./avatar-colors";
 import { defineTokens } from "./definitions";
 import type { Mode, ThemeInput } from "./types";
 
@@ -150,7 +151,9 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   { foreground: "primary", background: "background", minimum: 3 },
   // Parts a theme can give their own surface: the text the Kit puts on each.
   ...(["foreground", "sidebar-foreground", "foreground-tertiary"] as const).map((foreground) => ({ foreground, background: "sidebar", minimum: 4.5 })),
-  { foreground: "sidebar-accent-foreground", background: "sidebar-accent", over: "sidebar", minimum: 4.5 },
+  ...(["sidebar-accent-foreground", "sidebar-accent-icon"] as const).map((foreground) => ({ foreground, background: "sidebar-accent", over: "sidebar", minimum: 4.5 })),
+  // Initials sit on a gradient: both ends pass, so everything between them does.
+  ...AVATAR_COLORS.flatMap((name) => [`avatar-${name}`, `avatar-${name}-end`].map((background) => ({ foreground: `avatar-${name}-foreground`, background, minimum: 4.5 }))),
   ...(["foreground", "foreground-secondary", "foreground-tertiary"] as const).map((foreground) => ({ foreground, background: "chat", minimum: 4.5 })),
   // Small text in a bubble is foreground-secondary: foreground-tertiary is too faint on a brand tint.
   ...(["chat-incoming", "chat-outgoing"] as const).flatMap((background) =>

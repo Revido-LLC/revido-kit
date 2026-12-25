@@ -1,8 +1,9 @@
 import { CATEGORY_COUNT, categoryColors } from "./categories";
+import { AVATAR_COLORS, avatarShades } from "./avatar-colors";
 import { hexToOklch } from "./color";
 import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
 import { createTheme, inMode } from "./theme";
-import type { Mode, PerMode, Strength, SurfaceName, ThemeInput, TokenDef } from "./types";
+import type { CurrentItemLook, Mode, PerMode, Strength, SurfaceName, ThemeInput, TokenDef } from "./types";
 
 /**
  * Every token Revido Kit emits, derived from a theme.
@@ -40,6 +41,19 @@ const corner = (n: number) => (n >= 9999 ? "9999px" : px(n));
 
 /** No shadow. `none` is not allowed in a list, so it would also remove a ring drawn beside it. */
 const FLAT_SHADOW = "0 0 #0000";
+
+type ShadowLayer = [y: number, blur: number, spread: number, lightness: number, alpha: number];
+
+/**
+ * How deep the raised parts of the app shell look, in one place so they are tuned together: the sheet of `AppFrame`,
+ * the raised current item of the sidebar and primary buttons with `shadow.button`. Opacities are percentages.
+ */
+const DEPTH = {
+  /** The ring takes over from the shadow in dark mode, so it is stronger there. */
+  sheet: { ring: { light: 6, dark: 7 }, shadow: [[1, 2, 0, 0.25, 4], [12, 32, -12, 0.25, 12]] as ShadowLayer[] },
+  current: { ring: { light: 6, dark: 7 }, shadow: [[1, 2, 0, 0.25, 6], [2, 6, -2, 0.25, 6]] as ShadowLayer[] },
+  button: { edge: { light: 20, dark: 18 }, tint: 35, darkShadow: 45 },
+} as const;
 
 /** Legacy and shadcn-compatible names still spell out their semantic surface role. */
 const ROLE_TIERS: Record<string, string> = {
@@ -83,9 +97,9 @@ function color(
   return { name, path, type: "color", light, dark, description: ROLE_TIERS[name] ? `Role: ${ROLE_TIERS[name]}. ${description}` : description, deprecated };
 }
 
-function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>, strength = 1): string {
+function shadow(theme: ThemeInput, layers: readonly ShadowLayer[], strength = 1): string {
   if (strength <= 0) return FLAT_SHADOW;
-  // [y, blur, spread, lightness, alpha%] — tinted with the neutral hue.
+  // Tinted with the neutral hue.
   const gray = theme.colors.gray;
   const hue = typeof gray === "string" ? hexToOklch(gray).h : gray.hue;
   return layers
@@ -94,7 +108,7 @@ function shadow(theme: ThemeInput, layers: Array<[number, number, number, number
 }
 
 export function defineTokens(theme: ThemeInput): TokenDef[] {
-  const { radius, shadow: elevation, border, surface, chat, sidebar, font } = createTheme(theme);
+  const { radius, shadow: elevation, border, surface, frame, chat, sidebar, avatar, font } = createTheme(theme);
   const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
   const a = (step: Parameters<typeof accent>[1], alpha?: number) => accent(theme, step, alpha);
   const brand = theme.colors.brand;
@@ -132,6 +146,25 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // Lighter than the brand tint of small parts, which still has to show on top of it.
     brand: { token: "background-brand", light: `color-mix(in srgb, ${a(500)} 7%, ${n(0)})`, dark: `color-mix(in srgb, ${a(500)} 18%, ${n(950)})` },
   };
+  const brandTint: [string, string] = [a(500, 0.1), a(500, 0.2)];
+  /** The current sidebar item: its fill, its text and its icon, in light and dark. */
+  const currentLooks: Record<CurrentItemLook, Record<"fill" | "text" | "icon", readonly [string, string]>> = {
+    neutral: { fill: [ink(11), white(14)], text: [n(950), n(100)], icon: [n(950), n(100)] },
+    brand: { fill: brandTint, text: [a(600), a(300)], icon: [a(600), a(300)] },
+    // See-through in dark, so the row also stands out from the lighter panel of a peeking sidebar.
+    raised: { fill: [n(0), white(12)], text: [n(950), n(100)], icon: [a(600), a(300)] },
+  };
+  const currentItem = (part: "fill" | "text" | "icon"): [string, string] => [
+    currentLooks[inMode(sidebar.current, "light", "neutral")][part][0],
+    currentLooks[inMode(sidebar.current, "dark", "neutral")][part][1],
+  ];
+  /** A 1px ring and, in light mode, a shadow: a raised part of the shell. Dark mode has the ring alone. */
+  const raised = (depth: typeof DEPTH.sheet | typeof DEPTH.current): Record<Mode, string> => ({
+    light: `0 0 0 1px ${ink(depth.ring.light)}, ${shadow(theme, depth.shadow)}`,
+    dark: `0 0 0 1px ${white(depth.ring.dark)}`,
+  });
+  const hasInset = frame.inset > 0;
+  const avatarTint = (mode: Mode) => (inMode(avatar.color, mode, "neutral") === "auto" ? "100%" : "0%");
   /** A brand bubble is see-through, so it takes on the surface behind the messages. */
   const bubbles: typeof surfaces = { ...surfaces, brand: { token: "primary-subtle", light: a(500, 0.1), dark: a(500, 0.2) } };
   const surfaceOf = (value: PerMode<SurfaceName>, fallback: SurfaceName, options = surfaces) => ({
@@ -291,8 +324,9 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // ── Shell (shadcn sidebar contract) ─────────────────────────────────────
     color("sidebar", "color.sidebar.default", sidebarSurface.light.light, sidebarSurface.dark.dark, "Sidebar background. Theme: sidebar.surface."),
     color("sidebar-foreground", "color.sidebar.foreground", n(700), n(300), "Sidebar item text."),
-    color("sidebar-accent", "color.sidebar.accent", ...(sidebar.current === "brand" ? [bubbles.brand.light, bubbles.brand.dark] as const : [ink(11), white(14)] as const), "Active sidebar item. Theme: sidebar.current."),
-    color("sidebar-accent-foreground", "color.sidebar.accent-foreground", ...(sidebar.current === "brand" ? [a(600), a(300)] as const : [n(950), n(100)] as const), "Text and icon of the active sidebar item. Theme: sidebar.current."),
+    color("sidebar-accent", "color.sidebar.accent", ...currentItem("fill"), "Active sidebar item. Theme: sidebar.current."),
+    color("sidebar-accent-foreground", "color.sidebar.accent-foreground", ...currentItem("text"), "Text of the active sidebar item. Theme: sidebar.current."),
+    color("sidebar-accent-icon", "color.sidebar.accentIcon", ...currentItem("icon"), "Icon of the active sidebar item: its text color, or the brand on a raised item. Theme: sidebar.current."),
     color("sidebar-border", "color.sidebar.border", ...line(6, 5.5, border.subtle), "Sidebar separators."),
     color("sidebar-ring", "color.sidebar.ring", lightRing, a(400), "Sidebar focus ring."),
 
@@ -303,6 +337,16 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { ...color("chat-incoming-border", "color.chat.incomingBorder", ...line(6 * chatLine.light, 5.5 * chatLine.dark, border.subtle), "Border of a received message bubble: border-subtle times the theme's chat.border."),
       ref: { light: chatLine.light === 1 ? "border-subtle" : undefined, dark: chatLine.dark === 1 ? "border-subtle" : undefined } },
     color("chat-outgoing-border", "color.chat.outgoingBorder", outgoingLine("light"), outgoingLine("dark"), "Border of a sent message bubble. Theme: chat.border."),
+
+    // ── Initials ───────────────────────────────────────────────────────────
+    ...AVATAR_COLORS.flatMap((name) => {
+      const [light, dark] = [avatarShades(name, "light"), avatarShades(name, "dark")];
+      return [
+        color(`avatar-${name}`, `color.avatar.${name}.start`, light.start, dark.start, `Start (top left) of the ${name} gradient behind initials.`),
+        color(`avatar-${name}-end`, `color.avatar.${name}.end`, light.end, dark.end, `End (bottom right) of the ${name} gradient behind initials.`),
+        color(`avatar-${name}-foreground`, `color.avatar.${name}.foreground`, light.text, dark.text, `Initials on the ${name} gradient (AA).`),
+      ];
+    }),
 
     // ── Charts: cobalt shades first, categorical only for > 4 series ────────
     color("chart-1", "color.chart.1", a(500), a(400), "Chart series 1 (sequential cobalt)."),
@@ -329,6 +373,14 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     const strength = inMode(elevation.hover, mode, 1);
     return strength <= 0 ? FLAT_SHADOW : layers((alpha) => Math.min(alpha * strength, 1));
   };
+  /** A lit top edge with a small shadow under it. In dark the shadow is black: a brand one would glow. */
+  const buttonDepth = (mode: Mode) => {
+    const strength = inMode(elevation.button, mode, 0);
+    if (strength <= 0) return FLAT_SHADOW;
+    const faded = (percent: number) => Math.min((percent * strength) / 100, 1);
+    const under = mode === "light" ? brandAlpha(faded(DEPTH.button.tint)) : oklch(0, 0, 0, faded(DEPTH.button.darkShadow));
+    return `inset 0 1px 0 0 ${n(0, faded(DEPTH.button.edge[mode]))}, 0 1px 2px 0 ${under}`;
+  };
   tokens.push(
     { name: "radius-control", path: "radius.control", type: "dimension", light: corner(radius.control),
       description: "Inputs, selects, menus items and other non-button controls." },
@@ -343,6 +395,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "radius-bubble", path: "radius.bubble", type: "dimension", light: corner(chat.radius),
       ...(chat.radius === radius.dialog ? { ref: { light: "radius-dialog" } } : {}),
       description: "Message bubbles and previews. Follows radius-dialog unless the theme sets chat.radius." },
+    { name: "radius-frame", path: "radius.frame", type: "dimension", light: hasInset ? corner(frame.radius) : px(0),
+      description: "Content sheet of AppFrame. Square until the theme sets frame.inset. Theme: frame.radius." },
     { name: "radius-badge", path: "radius.badge", type: "dimension", light: corner(radius.badge),
       description: "Badges, tags and chips. A full pill unless the theme sets radius.badge." },
 
@@ -361,6 +415,16 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       light: `0 1px 2px 0 ${a(500, 0.12)}`,
       dark: `0 1px 2px 0 oklch(0 0 0 / 32%)`,
       description: "Primary-tinted base depth paired with the brand focus ring on focused input-like controls." },
+    { name: "shadow-button", path: "shadow.button", type: "shadow",
+      light: buttonDepth("light"), dark: buttonDepth("dark"),
+      description: "Light top edge and small shadow of a primary button. Flat unless the theme sets shadow.button." },
+    { name: "shadow-frame", path: "shadow.frame", type: "shadow",
+      light: hasInset ? raised(DEPTH.sheet).light : FLAT_SHADOW, dark: hasInset ? raised(DEPTH.sheet).dark : FLAT_SHADOW,
+      description: "Ring and shadow of the content sheet of AppFrame; the ring alone in dark. Flat until the theme sets frame.inset." },
+    { name: "shadow-sidebar-accent", path: "shadow.sidebarAccent", type: "shadow",
+      light: inMode(sidebar.current, "light", "neutral") === "raised" ? raised(DEPTH.current).light : FLAT_SHADOW,
+      dark: inMode(sidebar.current, "dark", "neutral") === "raised" ? raised(DEPTH.current).dark : FLAT_SHADOW,
+      description: "Ring and shadow of the active sidebar item. Flat unless sidebar.current is raised." },
     { name: "shadow-popover", path: "shadow.popover", type: "shadow",
       light: shadow(theme, [[2, 4, 0, 0.25, 6], [8, 24, -4, 0.25, 14]]),
       dark: "0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%)",
@@ -414,10 +478,12 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "sidebar-width", path: "layout.sidebar.width", type: "dimension", light: "220px", description: "Expanded sidebar width." },
     { name: "sidebar-marker", path: "layout.sidebar.marker", type: "dimension", light: px(sidebar.marker), description: "Width of the brand marker beside the active sidebar item; 0 hides it. Theme: sidebar.marker." },
     { name: "sidebar-width-collapsed", path: "layout.sidebar.collapsed", type: "dimension", light: "48px", description: "Collapsed sidebar icon rail: a 32px item plus 8px either side." },
+    { name: "frame-inset", path: "layout.frame.inset", type: "dimension", light: px(frame.inset), description: "Room around the content sheet of AppFrame from md up; 0 is edge to edge. Theme: frame.inset." },
+    { name: "avatar-tint", path: "layout.avatar.tint", type: "dimension", light: avatarTint("light"), dark: avatarTint("dark"), description: "Share of the color picked from the name in initials that follow the theme: 0% is neutral gray. Theme: avatar.color." },
     { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
     { name: "conversation-width", path: "layout.conversation.width", type: "dimension", light: "36rem", description: "Readable conversation column, shared by messages and composer." },
     { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
-    { name: "drawer-inset", path: "layout.drawer.inset", type: "dimension", light: "var(--shell-inset, 0.75rem)", description: "Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set." },
+    { name: "drawer-inset", path: "layout.drawer.inset", type: "dimension", light: `var(--shell-inset, ${hasInset ? px(frame.inset) : "0.75rem"})`, description: "Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset." },
     { name: "drawer-width-xs", path: "layout.drawer.xs", type: "dimension", light: "18rem", description: "Compact sidebar drawer." },
     { name: "peek-width-default", path: "layout.peek.default", type: "dimension", light: "480px", description: "Default Peek width before user resizing." },
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },

@@ -71,6 +71,34 @@
   letter-spacing: var(--label-tracking);
 }
 
+/*
+ * Initials in a color. The avatar sets --avatar-start, --avatar-end and --avatar-text; --avatar-share is 100% for a
+ * color the app asked for, or the theme's --avatar-tint, where 0% gives the neutral fill.
+ */
+@utility avatar-tint {
+  color: color-mix(in srgb, var(--avatar-text) var(--avatar-share), var(--foreground-secondary));
+  background-image: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--avatar-start) var(--avatar-share), var(--secondary)),
+    color-mix(in srgb, var(--avatar-end) var(--avatar-share), var(--secondary))
+  );
+}
+
+/*
+ * The gap around an avatar's badge, cut out of the picture so any surface behind it shows through. The avatar sets
+ * --avatar-badge-at (from the bottom end corner to the badge's centre) and --avatar-badge-cut (the gap's radius).
+ */
+@utility avatar-cutout {
+  --avatar-cut-x: calc(100% - var(--avatar-badge-at));
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) { --avatar-cut-x: var(--avatar-badge-at); }
+  /* Half a pixel from clear to solid keeps the edge smooth. */
+  mask-image: radial-gradient(
+    circle at var(--avatar-cut-x) calc(100% - var(--avatar-badge-at)),
+    transparent calc(var(--avatar-badge-cut) - 0.25px),
+    #000 calc(var(--avatar-badge-cut) + 0.25px)
+  );
+}
+
 /* Chat widths apply to the article, so text, media and metadata share one limit. */
 @utility chat-message-width {
   max-width: 85%;

@@ -20,7 +20,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
+import { Button as AriaButton, Focusable, Link as AriaLink, PopoverContext, useSlottedContext, type PressEvent } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
@@ -64,7 +64,7 @@ export function useSidebar(): SidebarContextValue {
 export interface SidebarProviderProps {
   /** The app: the `Sidebar` and the page beside it. */
   children: ReactNode;
-  /** Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). */
+  /** Controlled collapsed state. Keep it in a cookie to avoid a flash on load. */
   collapsed?: boolean;
   /** Starts as the icon rail, when uncontrolled. */
   defaultCollapsed?: boolean;
@@ -181,21 +181,26 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
   // While peeking: Escape anywhere and a press outside the panel close it.
   // (Document-level, because the control that opened the peek is replaced
   // when the rail expands, so focus may no longer be inside the panel.)
+  // Not while a row's own menu or popover is open: that sits outside the panel, and is anchored to it.
+  const endPeek = useCallback(() => {
+    if (!panelRef.current?.querySelector('[aria-haspopup][aria-expanded="true"]')) setPeeking(false);
+  }, [setPeeking]);
   useEffect(() => {
     if (!peeking) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPeeking(false);
+      if (event.key === "Escape") endPeek();
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) setPeeking(false);
+      if (!panelRef.current?.contains(event.target as Node)) endPeek();
     };
-    document.addEventListener("keydown", onKeyDown);
+    // While capturing: a focused row with a tooltip keeps its key presses to itself.
+    document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("pointerdown", onPointerDown);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [peeking, setPeeking]);
+  }, [peeking, endPeek]);
 
   return (
     <>
@@ -219,7 +224,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
         onMouseLeave={() => {
           if (!peeking) return;
           cancelClose();
-          closeTimer.current = setTimeout(() => setPeeking(false), 200);
+          closeTimer.current = setTimeout(endPeek, 200);
         }}
         className={cn(
           "group/sidebar relative flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
@@ -287,7 +292,7 @@ export function SidebarContent({ size = "md", className, children, ...props }: S
       {...props}
     >
       {/* Anchor to the scrolling content so the surface travels with its row. */}
-      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className={cn("rounded-control bg-sidebar-accent shadow-none", markerClass)} />
+      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className={cn("rounded-control bg-sidebar-accent shadow-sidebar-accent", markerClass)} />
       {children}
     </nav>
   );
@@ -345,7 +350,7 @@ const itemClass = (isActive: boolean | undefined) =>
     "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
     "group-data-[size=lg]/sidebar-nav:h-row group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
-      ? cn("bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:before:hidden", markerClass)
+      ? cn("bg-sidebar-accent text-sidebar-accent-foreground shadow-sidebar-accent group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:shadow-none group-data-pill/sidebar-nav:before:hidden", markerClass)
       : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-sidebar-foreground",
   );
 
@@ -355,13 +360,14 @@ function ItemContent({
   badge,
   badgeLabel,
   isActive,
-  trailing, trailingLabel, count, wrapLabel,
+  trailing, trailingLabel, count, countTone = "attention", wrapLabel,
 }: {
   icon?: ReactNode;
   label: ReactNode;
   badge?: ReactNode;
   badgeLabel?: string;
   count?: number;
+  countTone?: SidebarItemProps["countTone"];
   isActive?: boolean;
   trailing?: ReactNode;
   trailingLabel?: string;
@@ -369,6 +375,7 @@ function ItemContent({
   wrapLabel?: boolean;
 }) {
   const { isRail } = useSidebar();
+  const isTotal = countTone === "quiet";
   return (
     <>
       {icon ? (
@@ -376,14 +383,15 @@ function ItemContent({
           aria-hidden
           className={cn(
             "flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)",
-            isActive ? "text-sidebar-accent-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
+            // A section header is not the current item itself, so its icon keeps the text color.
+            isActive ? (wrapLabel ? "text-sidebar-accent-foreground" : "text-sidebar-accent-icon") : "text-foreground-tertiary group-hover/item:text-foreground",
           )}
         >
           {icon}
         </span>
       ) : null}
       <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
-      {count != null ? <CountChip count={count} tone="attention" overlay={isRail} /> : null}
+      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal} /> : null}
       {badge != null ? (
         <span
           className={cn(
@@ -431,8 +439,10 @@ export interface SidebarItemProps {
   isDisabled?: boolean;
   /** With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. */
   disabledReason?: string;
-  /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
+  /** Count at the end of the row, or on the corner of the icon in the rail. */
   count?: number;
+  /** `attention` (default): something needs action, a solid chip on every row. `quiet`: a total as text, solid on the current row; not in the rail. */
+  countTone?: "attention" | "quiet";
   /** Plain-text label for the rail tooltip when `children` isn't a string. */
   tooltip?: string;
   /**
@@ -446,16 +456,22 @@ export interface SidebarItemProps {
 /**
  * One navigation row: icon + label, 32px, tinted when active. In the rail it
  * shows the icon only, with the label as a right-hand tooltip and still in
- * the accessible name. Navigating closes a peeking sidebar.
+ * the accessible name. Navigating closes a peeking sidebar and the mobile sheet.
+ *
+ * Also works as the button of a `PopoverTrigger` or `MenuTrigger`: it opens that and the sidebar stays.
  */
-export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
+export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, countTone, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
   const child = asChild && isValidElement<{ "aria-current"?: unknown; children?: ReactNode }>(children) ? children : null;
   const current = [ariaCurrent, child?.props["aria-current"]]
     .map((value) => (value === true ? "true" : value))
     .find((value): value is "page" | "true" => value === "page" || value === "true");
   const active = isActive ?? current !== undefined;
-  const closeAfterPress = () => {
+  // Set by the trigger around this row. The ref is the element it anchors to, so a trigger further out does not count.
+  const popup = useSlottedContext(PopoverContext);
+  const isTrigger = !href && !asChild && (popup?.trigger === "DialogTrigger" || popup?.trigger === "MenuTrigger");
+  const closeAfterPress = (event?: PressEvent) => {
+    if (isTrigger && popup?.triggerRef?.current === event?.target) return;
     setPeeking(false);
     if (isMobile) setMobileOpen(false);
   };
@@ -470,7 +486,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
 
   if (isDisabled && disabledReason) {
     const label = child?.props.children ?? children;
-    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} /></Button>;
+    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} /></Button>;
   }
 
   let trigger: ReactElement;
@@ -489,13 +505,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
             element.props.onClick?.(event);
             closeAfterPress();
           },
-          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />,
+          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
     return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail, isDisabled ? disabledReason : undefined);
   }
 
-  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />;
+  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />;
   trigger = href ? (
     <AriaLink {...shared} href={href} isDisabled={isDisabled} onPress={closeAfterPress} className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}>
       {content}
@@ -504,11 +520,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     <AriaButton
       {...shared}
       isDisabled={isDisabled}
-      onPress={() => {
+      // React Aria sets this itself for a menu, and only for a menu.
+      aria-haspopup={popup?.trigger === "DialogTrigger" ? "dialog" : undefined}
+      onPress={(event) => {
         onPress?.();
-        closeAfterPress();
+        closeAfterPress(event);
       }}
-      className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
+      className={cn(itemClass(active), isTrigger && !active && "pressed:bg-background-active pressed:text-foreground", isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
     >
       {content}
     </AriaButton>
@@ -713,8 +731,7 @@ export interface SidebarAccountProps {
  * rail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.
  *
  * Use it for the signed-in person's menu (switch account, language, sign out). Not for
- * navigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the
- * mobile sheet on press, and that would close the menu it opens.
+ * navigation: that is `SidebarItem`.
  */
 export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label": ariaLabel, isPending = false, className }: SidebarAccountProps) {
   const { isRail } = useSidebar();

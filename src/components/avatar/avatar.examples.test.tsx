@@ -18,9 +18,9 @@ describe("Avatar examples", () => {
     render(<>{examples[0]!.render()}</>);
     const matrix = screen.getByRole("table", { name: "Avatar sizes and shapes" });
     expect(within(matrix).getAllByRole("rowheader")).toHaveLength(2);
-    expect(within(matrix).getAllByRole("cell")).toHaveLength(10);
-    expect(within(matrix).getAllByRole("img", { name: "Ada Lovelace" })).toHaveLength(5);
-    expect(within(matrix).getAllByRole("img", { name: "Acme Corp" })).toHaveLength(5);
+    expect(within(matrix).getAllByRole("cell")).toHaveLength(12);
+    expect(within(matrix).getAllByRole("img", { name: "Ada Lovelace" })).toHaveLength(6);
+    expect(within(matrix).getAllByRole("img", { name: "Acme Corp" })).toHaveLength(6);
   });
 
   // Docs sites, the agent docs and the component previews all render this example. A real missing file would send a

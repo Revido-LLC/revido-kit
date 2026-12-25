@@ -194,6 +194,74 @@ describe("theme look values", () => {
     expect(themeVariables(revidoTheme, "light")["--label-case"]).toBe("uppercase");
   });
 
+  it("keeps the content edge to edge by default, and lifts it into a sheet with frame.inset", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const base = themeVariables(revidoTheme, mode);
+      expect([base["--frame-inset"], base["--radius-frame"], base["--shadow-frame"]]).toEqual(["0rem", "0rem", FLAT]);
+      expect(base["--drawer-inset"]).toBe("var(--shell-inset, 0.75rem)");
+    }
+    const theme = createTheme({ name: "acme", frame: { inset: 8 } });
+    const [light, dark] = [themeVariables(theme, "light"), themeVariables(theme, "dark")];
+    expect([light["--frame-inset"], light["--radius-frame"], dark["--frame-inset"], dark["--radius-frame"]]).toEqual(["0.5rem", "1rem", "0.5rem", "1rem"]);
+    // A ring and two soft shadows in light; in dark a black shadow would not show, so the ring stands alone.
+    expect(light["--shadow-frame"]).toMatch(/^0 0 0 1px .*, 0 1px 2px 0px .* 4%\), 0 12px 32px -12px .* 12%\)$/);
+    expect(dark["--shadow-frame"]).toMatch(/^0 0 0 1px [^,]*$/);
+    // Drawers float at the same distance from the window as the sheet.
+    expect(light["--drawer-inset"]).toBe("var(--shell-inset, 0.5rem)");
+    expect(themeVariables(createTheme({ name: "acme", frame: { inset: 8, radius: 0 } }), "light")["--radius-frame"]).toBe("0rem");
+    // Corners on content that touches the window edge would show the background through them.
+    expect(themeVariables(createTheme({ name: "acme", frame: { radius: 20 } }), "light")["--radius-frame"]).toBe("0rem");
+  });
+
+  it("raises the current sidebar item, in both modes or in one", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const base = themeVariables(revidoTheme, mode);
+      expect(base["--shadow-sidebar-accent"]).toBe(FLAT);
+      expect(base["--sidebar-accent-icon"]).toBe(base["--sidebar-accent-foreground"]);
+      const own = themeVariables(createTheme({ name: "acme", sidebar: { current: "raised" } }), mode);
+      expect(own["--sidebar-accent-icon"]).toBe(own["--primary-text"]);
+      expect(own["--sidebar-accent-foreground"]).toBe(own["--foreground"]);
+      expect(own["--shadow-sidebar-accent"]).toMatch(mode === "light" ? /^0 0 0 1px .*, 0 1px 2px/ : /^0 0 0 1px [^,]*$/);
+    }
+    const raised = createTheme({ name: "acme", sidebar: { current: "raised" } });
+    expect(themeVariables(raised, "light")["--sidebar-accent"]).toBe(themeVariables(raised, "light")["--background-raised"]);
+    // Lighter than the sidebar in dark, and than the panel a collapsed sidebar peeks in.
+    const { solid } = resolver(raised, "dark");
+    for (const under of ["sidebar", "popover"]) expect(contrastRatio(solid("sidebar-accent", under), solid(under)), under).toBeGreaterThan(1.25);
+
+    const mixed = createTheme({ name: "acme", sidebar: { current: { light: "raised" } } });
+    expect(themeVariables(mixed, "dark")["--sidebar-accent"]).toBe(themeVariables(revidoTheme, "dark")["--sidebar-accent"]);
+    expect(themeVariables(mixed, "dark")["--shadow-sidebar-accent"]).toBe(FLAT);
+  });
+
+  it("colors initials from the name in both modes or in one, and never by default", () => {
+    expect(["light", "dark"].map((mode) => themeVariables(revidoTheme, mode as Mode)["--avatar-tint"])).toEqual(["0%", "0%"]);
+    const light = createTheme({ name: "acme", avatar: { color: { light: "auto" } } });
+    expect([themeVariables(light, "light")["--avatar-tint"], themeVariables(light, "dark")["--avatar-tint"]]).toEqual(["100%", "0%"]);
+    // The mode switch is only a class, so dark has to say it where it differs.
+    expect(renderTokensCss([light]).split(".dark {")[1]).toContain("--avatar-tint: 0%;");
+  });
+
+  it("gives primary buttons depth in the brand color, flat by default", () => {
+    for (const mode of ["light", "dark"] as const) expect(themeVariables(revidoTheme, mode)["--shadow-button"]).toBe(FLAT);
+    const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, shadow: { button: 1 } });
+    const [light, dark] = [themeVariables(theme, "light")["--shadow-button"]!, themeVariables(theme, "dark")["--shadow-button"]!];
+    expect(light).toMatch(/^inset 0 1px 0 0 oklch\(1 0 \d+ \/ 20%\), 0 1px 2px 0 oklch\(.* \/ 35%\)$/);
+    expect(light.split(", ")[1]).toContain(String(Math.round(parseOklch(resolver(theme, "light").raw("primary")).h)));
+    expect(dark).toMatch(/oklch\(0 0 0 \/ 45%\)$/);
+    expect(themeVariables(createTheme({ name: "acme", shadow: { button: { light: 1 } } }), "dark")["--shadow-button"]).toBe(FLAT);
+  });
+
+  it("reaches a cool gray frame around a white sheet with colors.gray and surface", () => {
+    const theme = createTheme({ name: "acme", colors: { gray: { hue: 262, chroma: 0.02 } }, surface: { page: 0, canvas: 100 }, frame: { inset: 8 } });
+    const { solid } = resolver(theme, "light");
+    const hex = (token: string) => (["r", "g", "b"] as const).map((channel) => Math.round(solid(token)[channel] * 255));
+    expect(hex("background")).toEqual([255, 255, 255]);
+    // The target is #eef1f6; every channel within 4 of 255.
+    for (const [index, channel] of [0xee, 0xf1, 0xf6].entries()) expect(Math.abs(hex("sidebar")[index]! - channel)).toBeLessThanOrEqual(4);
+    expect([wcagAaFailures(theme, "light"), wcagAaFailures(theme, "dark")]).toEqual([[], []]);
+  });
+
   const NAMES = ["page", "canvas", "raised", "sunken", "brand"] as const;
   it.each(NAMES)("keeps text readable with %s behind the messages or the sidebar, whatever the bubbles are", (surface) => {
     for (const brand of [undefined, "#16A34A", "#1D4ED8", "#F59E0B", "#111111"]) {
@@ -201,7 +269,7 @@ describe("theme look values", () => {
         for (const bubble of NAMES) {
           const theme = createTheme({
             name: "acme", surface: { page, canvas: 100 }, chat: { surface, incoming: bubble, outgoing: bubble },
-            sidebar: { surface, current: "brand" }, ...(brand ? { colors: { brand } } : {}),
+            sidebar: { surface, current: page ? "brand" : "raised" }, ...(brand ? { colors: { brand } } : {}),
           });
           const failures = contrastReport(theme).filter(({ background, pass }) => /^(chat|sidebar)/.test(background) && !pass);
           expect(failures, `${brand} page ${page}, ${bubble} bubbles`).toEqual([]);
@@ -218,6 +286,14 @@ describe("theme look values", () => {
     refused({ chat: { incoming: "blue" } }, 'chat.incoming must be page, canvas, raised, sunken, brand, not "blue".');
     refused({ sidebar: { surface: { dark: "x" } } }, 'sidebar.surface.dark must be page, canvas, raised, sunken, brand, not "x".');
     refused({ sidebar: { marker: "3" } }, 'sidebar.marker must be a number of 0 or more, not "3".');
+    refused({ sidebar: { current: "lifted" } }, 'sidebar.current must be neutral, brand, raised, not "lifted".');
+    refused({ frame: { inset: -8 } }, "frame.inset must be a number of 0 or more, not -8.");
+    refused({ frame: { radius: "16px" } }, 'frame.radius must be a number of 0 or more, not "16px".');
+    refused({ frame: { inset: { light: 8 } } }, 'frame.inset must be a number of 0 or more, not {"light":8}.');
+    refused({ frame: 8 }, "frame must be an object of values, not 8.");
+    refused({ avatar: "auto" }, 'avatar must be an object of values, not "auto".');
+    refused({ avatar: { color: { dark: "blue" } } }, 'avatar.color.dark must be neutral, auto, not "blue".');
+    refused({ shadow: { button: "1" } }, 'shadow.button must be a number of 0 or more, not "1".');
     refused({ font: { labels: "Title" } }, 'font.labels must be uppercase, sentence, not "Title".');
   });
 });

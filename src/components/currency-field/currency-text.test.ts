@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { insertedText } from "../../lib/number-text";
 import { EMPTY_TEXT, editCurrencyText, settleCurrencyText, textFromValue, type CurrencyText, type CurrencyTextOptions } from "./currency-text";
 
 const EN: CurrencyTextOptions = { separators: { decimal: ".", group: "," }, decimals: 2, allowsNegative: false, units: ["€", "eur", "lekë"] };
@@ -165,9 +164,4 @@ describe("textFromValue", () => {
     expect(textFromValue(null, EN).text).toBe("");
     expect(textFromValue(Number.NaN, EN).text).toBe("");
   });
-});
-
-it("insertedText finds what changed", () => {
-  expect(insertedText("1,234", "1,2.34")).toBe(".");
-  expect(insertedText("12", "1")).toBe("");
 });

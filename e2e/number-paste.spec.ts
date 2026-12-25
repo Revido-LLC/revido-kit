@@ -112,3 +112,30 @@ test("a refused edit does not change how the next one is read", async ({ page })
   await field.evaluate((input: HTMLInputElement) => { input.setSelectionRange(0, 0); document.execCommand("insertText", false, "100,"); });
   await expect(field).toHaveValue("250.5");
 });
+
+test("Backspace brings back the number that was there", async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("");
+  await field.pressSequentially("1,234");
+  await field.press("Backspace");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("1.23");
+});
+
+test("undo and redo leave a number alone once the field has written it", async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("");
+  await field.pressSequentially("1234");
+  await field.blur();
+  await expect(field).toHaveValue("1,234");
+  await field.focus();
+  for (const keys of ["ControlOrMeta+z", "ControlOrMeta+z", "ControlOrMeta+Shift+z", "ControlOrMeta+Shift+z"]) {
+    await field.press(keys);
+    await expect(field).toHaveValue("1,234");
+  }
+  await field.blur();
+  await expect(field).toHaveValue("1,234");
+});

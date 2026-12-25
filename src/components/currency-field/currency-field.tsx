@@ -13,7 +13,7 @@ import {
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { groupSizesOf, insertedByEdit, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
+import { findEdit, groupSizesOf, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
 import { useKitMessages } from "../../providers/kit-messages";
 import {
   FieldAdornment,
@@ -238,7 +238,7 @@ export function CurrencyField({
     const caret = input.selectionStart ?? raw.length;
     const inputType = (event.nativeEvent as InputEvent).inputType as string | undefined;
     const inserted = pasteStart.current !== null ? raw.slice(pasteStart.current, caret)
-      : insertedByEdit(event.nativeEvent, state.text, raw);
+      : findEdit(event.nativeEvent, state.text, raw).data;
     pasteStart.current = null;
     const { next, caret: nextCaret } = editCurrencyText(state, {
       raw,

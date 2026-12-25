@@ -211,7 +211,8 @@ describe("NumberField reading and stepping", () => {
   it.each([
     ["en-US", "1,000", "1,0000", 10000],
     ["en-US", "1,500", "1,5000", 15000],
-    ["en-US", "12,500", "12,50", 1250],
+    // Back at 12,50, which was twelve and a half when it was typed.
+    ["en-US", "12,500", "12,50", 12.5],
     ["en-US", "1,000,000", "1,000,00", 100000],
     ["de-DE", "1.000", "1.0000", 10000],
   ])("goes on from thousands somebody typed: %s %s then %s", (locale, typed, next, number) => {

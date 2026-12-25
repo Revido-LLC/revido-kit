@@ -1,7 +1,7 @@
 import { NumberParser } from "@internationalized/number";
 import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
-import { decimalIndex, endsWord, findNumber, formatWithSeparators, insertedByEdit, insertedText, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, resolveSeparators, withoutPoint, type NumberSeparators } from "../../lib/number-text";
+import { decimalIndex, endsWord, findEdit, findNumber, formatWithSeparators, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, resolveSeparators, withoutPoint, type IsTyped, type NumberSeparators, type TextEdit } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
 function tidy(value: number): number {
@@ -9,26 +9,31 @@ function tidy(value: number): number {
 }
 
 export interface KitNumberState extends NumberFieldState {
-  /** Tells the state which browser event the next `setInputValue` comes from. */
+  /** Tells the state which browser event the next `validate` or `setInputValue` comes from. */
   noteEdit: (event: Event) => void;
-  /** Tells the state what an edit is about to replace, so that replacing a number is not taken for adding to it. */
-  noteReplacement: (replacement: Replacement) => void;
   /** Where the decimals start in the shown text, or -1. */
   decimalAt: number;
 }
 
-/** An edit announced by the browser: `data` goes where `start` to `end` of `text` was selected. */
-interface Replacement { text: string; start: number; end: number; data: string | null }
+/** A text the field showed, and for each of its characters whether a person put it there (the others came from formatting). */
+export interface NumberEntry { text: string; typed: readonly boolean[] }
 
-/** The texts the field went through since it last wrote its own, each with the separators a person put there (the others came from formatting). `at` is the one shown. */
-interface History { entries: { text: string; inserted: string }[]; at: number }
+/** The texts the field went through since it last wrote its own. `at` is the one shown; `since` is where a number was last settled. */
+interface History { entries: NumberEntry[]; at: number; since: number }
 
-/** Where undo or redo goes: the nearest entry with that text, because one undo can take back several edits. -1 for other edits and for a text the field did not show. */
+/** A text the field wrote. @internal */
+export const written = (text: string): NumberEntry => ({ text, typed: Array.from({ length: text.length }, () => false) });
+/** A text a person put there as a whole. @internal */
+export const entered = (text: string): NumberEntry => ({ text, typed: Array.from({ length: text.length }, () => true) });
+const isTypedIn = ({ typed }: NumberEntry, from = 0): IsTyped => (at) => typed[from + at]!;
+
+const historyEdit = (event: Event | null) => /^history(Undo|Redo)$/.exec((event as InputEvent | null)?.inputType ?? "")?.[1];
+
+/** Where undo or redo goes: the nearest entry with that text, because one undo can take back several edits. -1 when the field did not show it. */
 function findRestored({ entries, at }: History, event: Event | null, nextText: string): number {
-  const inputType = (event as InputEvent | null)?.inputType;
   const texts = entries.map((entry) => entry.text);
-  if (inputType === "historyRedo") return texts.indexOf(nextText, at + 1);
-  return inputType === "historyUndo" && at > 0 ? texts.lastIndexOf(nextText, at - 1) : -1;
+  if (historyEdit(event) === "Redo") return texts.indexOf(nextText, at + 1);
+  return at > 0 ? texts.lastIndexOf(nextText, at - 1) : -1;
 }
 
 /**
@@ -57,13 +62,13 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
   };
 
   // What is shown, with the edits around it that undo and redo can go back to.
-  const [history, setHistory] = useState<History>(() => ({ entries: [{ text: text.format(number), inserted: "" }], at: 0 }));
+  const [history, setHistory] = useState<History>(() => ({ entries: [written(text.format(number))], at: 0, since: 0 }));
   const shown = history.entries[history.at]!;
   const show = (next: number) => setHistory((current) => {
-    const entry = { text: text.format(next), inserted: "" };
+    const entry = written(text.format(next));
     // Browsers forget their edits when the text is set for them, and keep them when it stays the same.
-    if (entry.text !== current.entries[current.at]!.text) return { entries: [entry], at: 0 };
-    return { ...current, entries: current.entries.map((old, index) => index === current.at ? entry : old) };
+    if (entry.text !== current.entries[current.at]!.text) return { entries: [entry], at: 0, since: 0 };
+    return { ...current, entries: [...current.entries.slice(0, current.at), entry, ...current.entries.slice(current.at + 1)], since: current.at };
   });
   const [previous, setPrevious] = useState({ number, text });
   if (!Object.is(previous.number, number) || previous.text !== text) {
@@ -72,14 +77,13 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
   }
 
   const edit = useRef<Event | null>(null);
-  const replacement = useRef<Replacement | null>(null);
 
   // React Aria's state keeps doing the validation, on our number.
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
   const parsed = useMemo(() => {
-    const read = text.parse(shown.text, shown.inserted);
+    const read = text.parse(shown);
     // Some formats cannot be read back, such as 1.2K for 1234: until someone edits the text it stands for the value.
-    return Number.isNaN(read) && shown.inserted === "" && shown.text === text.format(number) ? number : read;
+    return Number.isNaN(read) && !shown.typed.includes(true) && shown.text === text.format(number) ? number : read;
   }, [text, shown, number]);
 
   const stepSize = step !== undefined && step > 0 ? step : text.isPercent ? 0.01 : 1;
@@ -107,31 +111,27 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     ...base,
     inputValue: shown.text,
     noteEdit: (event) => { edit.current = event; },
-    noteReplacement: (next) => { replacement.current = next; },
-    decimalAt: text.decimalAt(shown.text, shown.inserted),
+    decimalAt: text.decimalAt(shown),
     setInputValue: (nextText) => {
       const event = edit.current;
       edit.current = null;
-      replacement.current = null;
       setHistory((current) => {
-        const restored = findRestored(current, event, nextText);
-        if (restored !== -1) return { ...current, at: restored };
-        const { text: oldText, inserted: oldInserted } = current.entries[current.at]!;
-        const inserted = Array.from(oldInserted + insertedByEdit(event, oldText, nextText)).filter((char) => nextText.includes(char)).join("");
-        // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
-        const isGrouped = text.decimalAt(nextText, inserted) === -1 && !Number.isNaN(text.parse(nextText, inserted));
-        // A decimal separator that groups here (1.234.567 in English) stays the person's: the field never writes it so.
-        const entry = { text: nextText, inserted: isGrouped ? Array.from(inserted).filter(text.isDecimal).join("") : inserted };
-        return { entries: [...current.entries.slice(0, current.at + 1), entry], at: current.at + 1 };
+        if (historyEdit(event)) {
+          const restored = findRestored(current, event, nextText);
+          return restored === -1 ? current : { ...current, at: restored };
+        }
+        const { entries, at, since } = current;
+        const entry = text.edit(entries[at]!, findEdit(event, entries[at]!.text, nextText), entries.slice(since, at));
+        return { entries: [...entries.slice(0, at + 1), entry], at: at + 1, since: Math.min(since, at) };
       });
     },
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
-    // Autofill and dictation replace the whole text, undo and redo bring back an accepted one; every other edit adds to what is there.
+    // Undo and redo only bring back what the field showed: once it wrote a text of its own, the browser's steps no longer fit it.
     validate: (candidate) => {
-      const adds = (edit.current === null || (edit.current as InputEvent).inputType) && findRestored(history, edit.current, candidate) === -1;
-      const isValid = !(adds && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue);
+      const isValid = historyEdit(edit.current) ? findRestored(history, edit.current, candidate) !== -1
+        : !text.joins(shown, findEdit(edit.current, shown.text, candidate)) && text.isPartial(candidate, minValue, maxValue);
       if (!isValid) edit.current = null;
       return isValid;
     },
@@ -149,7 +149,7 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
         if (value === undefined) show(NaN); else show(number);
         return;
       }
-      const read = override === undefined ? parsed : text.parse(override, override);
+      const read = override === undefined ? parsed : text.parse(entered(override));
       if (Number.isNaN(read)) {
         show(number);
         return;
@@ -204,10 +204,12 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
   };
   /** Left next to the number, digits would join it, a point would become its decimal separator, and "m" would hide in "mm" and "K" in "1.2K". */
   const isStray = (rest: string) => /\p{Nd}/u.test(rest) || Array.from(rest).some((char) => !/\s/u.test(char) && isSeparator(char, separators)) || ((units.length > 0 || notation === "compact") && /\p{L}/u.test(rest));
-  const parse = (text: string, inserted: string): number => {
+  const parse = (entry: NumberEntry): number => {
+    const { text } = entry;
     const range = find(text);
-    if (!range) return /\p{Nd}/u.test(text) ? NaN : parser.parse(text);
-    const digits = readDigits(text.slice(range.start, range.end), separators, inserted);
+    // Without digits there is no number, though the parser makes 0 of an empty percentage.
+    if (!range) return NaN;
+    const digits = readDigits(text.slice(range.start, range.end), separators, isTypedIn(entry, range.start));
     if (!digits) return NaN;
     const system = parser.getNumberingSystem(digits.integer || digits.fraction || "0");
     const { decimal } = resolveSeparators(locale, undefined, { ...formatOptions, numberingSystem: system });
@@ -226,37 +228,36 @@ export function createNumberText(locale: string, formatOptions: Intl.NumberForma
     return Math.abs(Math.abs(read) * 100 - size) <= 0.5 * 10 ** -maximumFractionDigits! + size * 1e-9 ? read : sign * tidy(size / 100);
   };
   const write = (value: number) => Number.isNaN(value) ? "" : isCustom ? formatWithSeparators(format, value, separators) : format.format(value);
+  const decimalAt = (entry: NumberEntry) => {
+    const range = find(entry.text);
+    const at = range ? decimalIndex(entry.text.slice(range.start, range.end), separators, isTypedIn(entry, range.start)) : -1;
+    return range && at !== -1 ? range.start + at : -1;
+  };
+  const isDecimal = (char: string) => char === separators.decimal || char === "٫";
   return {
-    decimalAt: (text: string, inserted: string) => {
-      const range = find(text);
-      const at = range ? decimalIndex(text.slice(range.start, range.end), separators, inserted) : -1;
-      return range && at !== -1 ? range.start + at : -1;
+    decimalAt,
+    /** The text after an edit. `earlier` holds the texts before it, back to where the number was last settled. */
+    edit: ({ text: oldText, typed: oldTyped }: NumberEntry, { start, end, data }: TextEdit, earlier: NumberEntry[]): NumberEntry => {
+      const text = oldText.slice(0, start) + data + oldText.slice(end);
+      // Deleting back to a number the person saw brings back that number: `1,23`, a 4 and Backspace is 1.23 again.
+      const seen = data === "" ? earlier.filter((entry) => entry.text === text).at(-1) : undefined;
+      if (seen && !Number.isNaN(parse(seen))) return seen;
+      const typed = [...oldTyped.slice(0, start), ...entered(data).typed, ...oldTyped.slice(end)];
+      // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
+      const isGrouped = decimalAt({ text, typed }) === -1 && !Number.isNaN(parse({ text, typed }));
+      // A decimal separator that groups here (1.234.567 in English) stays the person's: the field never writes it so.
+      return { text, typed: isGrouped ? typed.map((isTyped, at) => isTyped && isDecimal(text.charAt(at))) : typed };
     },
     /** True when an edit puts a second number into one that keeps its decimals. */
-    joins: (previous: string, next: string, inserted: string, replacement: Replacement | null = null) => {
-      const range = find(previous);
-      const at = range ? decimalIndex(previous.slice(range.start, range.end), separators, inserted) : -1;
-      if (range === null || at === -1) return false;
-      let pasted = insertedText(previous, next);
-      let kept = next.replace(pasted, "");
-      // 250.5 replaced by 1,250.5 looks like "1," put before it: only the selection tells. It counts for the edit it
-      // was noted for and no other, because some edits come without an announcement (`execCommand`).
-      if (replacement?.text === previous && replacement.data !== null) {
-        const before = previous.slice(0, replacement.start);
-        const after = previous.slice(replacement.end);
-        if (before + replacement.data + after === next) {
-          pasted = replacement.data;
-          kept = before + after;
-        }
-      }
-      return joinsNumbers(kept, previous[range.start + at], pasted, separators);
+    joins: (entry: NumberEntry, { start, end, data }: TextEdit) => {
+      const at = decimalAt(entry);
+      return at !== -1 && joinsNumbers(entry.text.slice(0, start) + entry.text.slice(end), entry.text[at], data, separators);
     },
     isPercent: style === "percent",
-    isDecimal: (char: string) => char === separators.decimal || char === "٫",
     format: write,
     parse,
     round: (value: number) => {
-      const rounded = parse(write(value), "");
+      const rounded = parse(written(write(value)));
       return Number.isNaN(rounded) ? value : rounded;
     },
     isPartial: (text: string, minValue?: number, maxValue?: number) => {

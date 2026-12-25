@@ -12,6 +12,10 @@ const variable = (page: Page, value: string, property = "background-color") => p
   return painted;
 }, [value, property]);
 
+/** What a bubble paints: its fill, its line and its first corner. The line is a shadow inside the edge, before the ring and the lift. */
+const look = (locator: Locator) => styles(locator, "background-color", "box-shadow", "border-top-left-radius");
+const lined = (page: Page, line: string) => variable(page, `inset 0 0 0 1px ${line}, 0 0 #0000, 0 0 #0000`, "box-shadow");
+
 /** The pixel columns of a sidebar row that are painted in the brand color, halfway up the row. */
 async function markerColumns(page: Page, name: string) {
   const row = (await page.getByRole("button", { name, exact: true }).boundingBox())!;
@@ -33,13 +37,15 @@ async function markerColumns(page: Page, name: string) {
 }
 
 for (const mode of ["", "&dark"]) {
-  test(`the default theme paints conversations and labels as before they had their own values (${mode || "light"})`, async ({ page }) => {
+  // A deliberate change of the Revido look is written down here: gray and full-brand bubbles on the page, round and without lines.
+  test(`the default theme paints conversations, labels and the sidebar in the Revido look (${mode || "light"})`, async ({ page }) => {
     await page.goto(`/theme-parts.html?${mode}`);
-    const paint = ["background-color", "border-top-color", "border-top-left-radius"];
-    expect(await styles(bubble(page, "conversation", "in"), ...paint)).toEqual([await variable(page, "var(--background-raised)"), await variable(page, "var(--border-subtle)"), "10px"]);
-    expect(await styles(bubble(page, "conversation", "out"), ...paint)).toEqual([
-      await variable(page, "var(--primary-subtle)"), await variable(page, "color-mix(in oklab, var(--primary) 15%, transparent)"), "10px"]);
-    expect(await styles(page.getByTestId("conversation").getByRole("log"), "background-color")).toEqual([await variable(page, "var(--background-canvas)")]);
+    expect(await styles(page.getByTestId("conversation").getByRole("log"), "background-color")).toEqual([await variable(page, "var(--background)")]);
+    expect(await look(bubble(page, "conversation", "in"))).toEqual([await variable(page, mode ? "var(--gray-850)" : "var(--background-sunken)"), await lined(page, "var(--chat-incoming-border)"), "20px"]);
+    expect(await look(bubble(page, "conversation", "out"))).toEqual([await variable(page, "var(--primary)"), await lined(page, "var(--chat-outgoing-border)"), "20px"]);
+    expect(await styles(bubble(page, "conversation", "out"), "color")).toEqual([await variable(page, "var(--primary-foreground)", "color")]);
+    // No line at strength 0: its color is fully transparent.
+    for (const line of ["var(--chat-incoming-border)", "var(--chat-outgoing-border)"]) expect(await variable(page, line), line).toMatch(/ \/ 0\)$|, 0\)$/);
 
     const label = ["text-transform", "letter-spacing"];
     const before = await styles(page.getByTestId("before"), ...label);
@@ -57,23 +63,34 @@ for (const mode of ["", "&dark"]) {
 
 test("a theme sets conversations and labels on their own", async ({ page }) => {
   await page.goto("/theme-parts.html?parts");
-  expect(await styles(bubble(page, "conversation", "in"), "background-color", "border-top-left-radius")).toEqual([await variable(page, "var(--background-sunken)"), "6px"]);
-  expect(await styles(bubble(page, "conversation", "out"), "background-color", "border-top-color")).toEqual([await variable(page, "var(--background-raised)"), await variable(page, "color-mix(in oklab, var(--primary) 0%, transparent)", "border-top-color")]);
+  expect(await look(bubble(page, "conversation", "in"))).toEqual([await variable(page, "var(--background-sunken)"), await lined(page, "var(--border-subtle)"), "6px"]);
+  expect(await look(bubble(page, "conversation", "out"))).toEqual([await variable(page, "var(--chat-outgoing)"), await lined(page, "var(--chat-outgoing-border)"), "6px"]);
+  expect(await variable(page, "var(--chat-outgoing)")).toBe(await variable(page, "var(--background-raised)"));
+  expect(await variable(page, "var(--chat-outgoing-border)")).toMatch(/ \/ 0\.15\)$/);
   expect(await styles(page.getByTestId("conversation").getByRole("log"), "background-color")).toEqual([await variable(page, "var(--background)")]);
   expect(await styles(page.getByTestId("label"), "text-transform", "letter-spacing")).toEqual(["none", await variable(page, "0em", "letter-spacing")]);
 
   // The snapshot in the scope was saved without these values: it keeps its own look inside this page.
-  expect(await styles(bubble(page, "older", "in"), "background-color", "border-top-left-radius")).toEqual([await variable(page, "var(--background-raised)"), "10px"]);
-  expect(await styles(bubble(page, "older", "out"), "background-color")).toEqual([await variable(page, "var(--primary-subtle)")]);
+  expect(await look(bubble(page, "older", "in"))).toEqual([await variable(page, "var(--background-raised)"), await lined(page, "var(--border-subtle)"), "10px"]);
+  expect(await styles(bubble(page, "older", "out"), "background-color", "border-top-left-radius")).toEqual([await variable(page, "var(--primary-subtle)"), "10px"]);
   expect(await styles(page.getByTestId("older").getByRole("log"), "background-color")).toEqual([await variable(page, "var(--background-canvas)")]);
 });
 
-test("conversations follow a stylesheet from before they had variables of their own", async ({ page }) => {
-  await page.goto("/theme-parts.html?older-css");
-  expect(await styles(page.getByTestId("conversation").getByRole("log"), "background-color")).toEqual(["rgb(1, 2, 3)"]);
-  expect(await styles(bubble(page, "conversation", "out"), "background-color", "border-top-left-radius", "border-top-color")).toEqual([
-    "rgb(0, 200, 0)", "20px", await variable(page, "color-mix(in oklab, rgb(0 100 0) 15%, transparent)")]);
-});
+for (const mode of ["", "&dark"]) {
+  test(`conversations follow a stylesheet from before they had variables of their own (${mode || "light"})`, async ({ page }) => {
+    await page.goto(`/theme-parts.html?older-css${mode}`);
+    expect(await styles(page.getByTestId("conversation").getByRole("log"), "background-color")).toEqual(["rgb(1, 2, 3)"]);
+    expect(await styles(bubble(page, "conversation", "in"), "background-color")).toEqual([mode ? "rgb(7, 8, 9)" : "rgb(4, 5, 6)"]);
+    const sent = bubble(page, "conversation", "out");
+    expect(await styles(sent, "background-color", "color")).toEqual(["rgb(250, 220, 90)", "rgb(20, 10, 0)"]);
+    // The brand of that stylesheet is pale with dark text, so the time and links must be dark as well.
+    const paint = (css: string) => variable(page, css, "color");
+    const [soft, accent] = await sent.evaluate((element) => ["--bubble-soft", "--bubble-accent"].map((name) => getComputedStyle(element).getPropertyValue(name)));
+    expect(await styles(sent.locator("time"), "color")).toEqual([await paint(soft!)]);
+    expect(await paint(accent!)).toBe("rgb(20, 10, 0)");
+    expect(await paint(soft!)).toBe(await paint("color-mix(in srgb, rgb(20 10 0) 92%, rgb(250 220 90))"));
+  });
+}
 
 for (const query of ["", "&dark", "&rail", "&lg"]) {
   test(`the sidebar marker is one bar on the outer edge, in both directions (${query || "expanded"})`, async ({ page }) => {

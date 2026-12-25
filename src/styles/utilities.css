@@ -308,7 +308,7 @@
     border: 1.5px dashed color-mix(in srgb, var(--draft-color) 60%, transparent);
     &[data-tone="success"] { --draft-color: var(--success); background-color: var(--badge-success); }
     &[data-tone="neutral"] { --draft-color: var(--foreground-tertiary); background-color: var(--background-raised); }
-    &:has([data-slot$="-open"]:hover) { border-color: var(--draft-color); }
+    @media (hover: hover) { &:has([data-slot$="-open"]:hover) { border-color: var(--draft-color); } }
   }
 
   /*

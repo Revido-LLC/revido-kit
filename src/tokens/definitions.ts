@@ -108,7 +108,11 @@ function shadow(theme: ThemeInput, layers: readonly ShadowLayer[], strength = 1)
 }
 
 /** One kind of sent bubble in one mode: its fill, and the text, links and inner layers that fit it. */
-interface Bubble { fill: string; foreground: string; secondary: string; accent: string; well: string }
+interface Bubble {
+  fill: string; foreground: string; secondary: string; accent: string; well: string;
+  /** On a full color: how much of the text color the small text has, in percent. The rest is the fill. */
+  softness?: number;
+}
 
 /** A bubble in a full color. Its text is white or near-black, whichever reads better, and a color between the two moves just enough. */
 function solidBubble({ l, c, h }: { l: number; c: number; h: number }, white: string, dark: string): Bubble {
@@ -125,9 +129,10 @@ function solidBubble({ l, c, h }: { l: number; c: number; h: number }, white: st
   const soft = (share: number) => ({ mode: "rgb" as const, r: a.r * share + b.r * (1 - share), g: a.g * share + b.g * (1 - share), b: a.b * share + b.b * (1 - share) });
   let share = 0.75;
   while (share < 1 && contrastRatio(soft(share), b) < 4.6) share += 0.01;
+  const softness = Math.round(share * 100);
   return {
-    fill, foreground: text, accent: text,
-    secondary: `color-mix(in srgb, ${clampToSrgb(text)} ${Math.round(share * 100)}%, ${fill})`,
+    fill, foreground: text, accent: text, softness,
+    secondary: `color-mix(in srgb, ${clampToSrgb(text)} ${softness}%, ${fill})`,
     well: onDark ? oklch(0, 0, 0, 0.16) : oklch(1, 0, 0, 0.24),
   };
 }
@@ -210,13 +215,22 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   const outgoing = (["light", "dark"] as const).map((mode) =>
     sent(mode, mode === "light" ? brandColor : { ...brandColor, l: darkPrimaryLightness }, (name) => bubbles[name][mode])) as [Bubble, Bubble];
   const succeeded = (["light", "dark"] as const).map((mode, i) => sent(mode, successColor, () => tint(successColor)[i]!)) as [Bubble, Bubble];
-  const bubbleTokens = (name: string, path: string, [light, dark]: [Bubble, Bubble], what: string) => [
-    color(name, `${path}.default`, light.fill, dark.fill, `${what} bubble. Theme: chat.outgoing.`),
-    color(`${name}-foreground`, `${path}.foreground`, light.foreground, dark.foreground, `Text in a ${what.toLowerCase()} bubble.`),
-    color(`${name}-secondary`, `${path}.secondary`, light.secondary, dark.secondary, `Time, delivery ticks and other small text in a ${what.toLowerCase()} bubble.`),
-    color(`${name}-accent`, `${path}.accent`, light.accent, dark.accent, `Links, quoted names and read ticks in a ${what.toLowerCase()} bubble.`),
-    color(`${name}-well`, `${path}.well`, light.well, dark.well, `Layer behind a quote, document or code in a ${what.toLowerCase()} bubble.`),
-  ];
+  const bubbleTokens = (name: string, path: string, [light, dark]: [Bubble, Bubble], what: string): TokenDef[] => {
+    // On a full color, small text and links come from the bubble's own text and fill, so they still read when a stylesheet changes those.
+    const onFull = (value: (softness: number) => string) => ({
+      light: light.softness === undefined ? undefined : value(light.softness),
+      dark: dark.softness === undefined ? undefined : value(dark.softness),
+    });
+    return [
+      color(name, `${path}.default`, light.fill, dark.fill, `${what} bubble. Theme: chat.outgoing.`),
+      color(`${name}-foreground`, `${path}.foreground`, light.foreground, dark.foreground, `Text in a ${what.toLowerCase()} bubble.`),
+      { ...color(`${name}-secondary`, `${path}.secondary`, light.secondary, dark.secondary, `Time, delivery ticks and other small text in a ${what.toLowerCase()} bubble.`),
+        css: onFull((softness) => `color-mix(in srgb, var(--${name}-foreground) ${softness}%, var(--${name}))`) },
+      { ...color(`${name}-accent`, `${path}.accent`, light.accent, dark.accent, `Links, quoted names and read ticks in a ${what.toLowerCase()} bubble.`),
+        ref: onFull(() => `${name}-foreground`) },
+      color(`${name}-well`, `${path}.well`, light.well, dark.well, `Layer behind a quote, document or code in a ${what.toLowerCase()} bubble.`),
+    ];
+  };
   /**
    * Points at the token a conversation color is the same as, so a stylesheet that sets only that one, such as a theme
    * rendered before conversations had their own, still colors them.
@@ -564,9 +578,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   // at their primitive step without changing JSON, email, or contrast checks.
   const refs = new Map(scaleEntries(theme).map(({ name, value }) => [value, name]));
   for (const token of tokens) {
-    if (token.type !== "color" || token.ref) continue;
-    const light = refs.get(token.light);
-    const dark = token.dark === undefined ? undefined : refs.get(token.dark);
+    if (token.type !== "color") continue;
+    // A token can follow another one in a single mode; the other mode still gets its step.
+    const light = token.ref?.light ?? refs.get(token.light);
+    const dark = token.ref?.dark ?? (token.dark === undefined ? undefined : refs.get(token.dark));
     if (light || dark) token.ref = { light, dark };
   }
   return tokens;

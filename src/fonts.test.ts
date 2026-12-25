@@ -41,7 +41,7 @@ describe("Kit fonts", () => {
     expect(base).toContain("font-family: var(--font-sans)");
     expect(base).toContain("font-feature-settings: var(--font-features)");
     const acme = createTheme({ name: "acme", font: { sans: '"Geist", system-ui', features: "normal" } });
-    expect(acme.font).toEqual({ sans: '"Geist", system-ui', mono: revidoTheme.font.mono, features: "normal" });
+    expect(acme.font).toEqual({ sans: '"Geist", system-ui', mono: revidoTheme.font.mono, features: "normal", labels: "uppercase" });
   });
 
   it("keeps revidoFont out of the 'use client' Next entry", () => {

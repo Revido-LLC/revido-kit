@@ -39,6 +39,6 @@ export function CountChip({ count, max = 99, tone = "neutral", size = "sm", over
     className={cn("inline-flex shrink-0 items-center justify-center rounded-pill leading-none tabular-nums", tone === "quiet" ? "font-medium" : "font-semibold", labelSize[size],
       overlay ?
       // position-exception: unread count overlaps its parent icon
-      "pointer-events-none absolute top-0 end-0 ring-2 ring-background" : "",
+      "pointer-events-none absolute top-0 end-0 h-(--size-step-4) min-w-(--size-step-4) px-1 text-2xs ring-2 ring-background" : "",
       TONE[tone], className)}>{label}</span>;
 }

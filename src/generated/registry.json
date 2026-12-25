@@ -4735,15 +4735,15 @@
       "docs": "One accessible chat article with grouped corners, media, reply and delivery metadata.\nUse in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.\nDeleted/unsupported states suppress original content, attachments, quotes, reactions and actions.\nThe look is the same for every channel; show where a conversation comes from in its header.",
       "whenToUse": [
         "Use ChatBubble when composing ChatThread.",
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -4792,7 +4792,7 @@
           "name": "direction",
           "type": "\"in\" | \"out\"",
           "required": true,
-          "description": "Incoming or outgoing alignment for chat bubble; set it from the message author.",
+          "description": "Received (`in`) or sent (`out`).",
           "source": "kit"
         },
         {
@@ -4806,7 +4806,7 @@
           "name": "sender",
           "type": "string",
           "required": true,
-          "description": "Sender name shown by chat bubble; provide it when a message needs attribution.",
+          "description": "Sender name, read out with the message.",
           "source": "kit"
         },
         {
@@ -4857,7 +4857,7 @@
           "name": "deleted",
           "type": "boolean",
           "required": false,
-          "description": "Show the deleted-message treatment in chat bubble; enable it when content has been removed.",
+          "description": "Say that the message was deleted.",
           "source": "kit"
         },
         {
@@ -4872,21 +4872,21 @@
           "name": "edited",
           "type": "boolean",
           "required": false,
-          "description": "Mark chat bubble as edited; enable it after a message revision.",
+          "description": "Show \"edited\" beside the time.",
           "source": "kit"
         },
         {
           "name": "footer",
           "type": "ReactNode",
           "required": false,
-          "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble.",
+          "description": "Content below the text. A draft puts it below the bubble.",
           "source": "kit"
         },
         {
           "name": "header",
           "type": "ReactNode",
           "required": false,
-          "description": "Content above the body of chat bubble; provide it when the message needs a heading or context.",
+          "description": "Heading or context above the text.",
           "source": "kit"
         },
         {
@@ -4900,7 +4900,7 @@
           "name": "media",
           "type": "ReactNode",
           "required": false,
-          "description": "Media attachment type shown by chat bubble; provide it when the message includes an attachment.",
+          "description": "Your own media above the text; use `attachments` for photos and files.",
           "source": "kit"
         },
         {
@@ -4914,7 +4914,7 @@
           "name": "onQuoteClick",
           "type": "((messageId: string) => void)",
           "required": false,
-          "description": "Handle quote Click from the chat bubble; provide it when the application needs to respond to that interaction.",
+          "description": "Go to the quoted message.",
           "source": "kit"
         },
         {
@@ -4928,7 +4928,7 @@
           "name": "onRetry",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle retry from the chat bubble; provide it when the application needs to respond to that interaction.",
+          "description": "Send a failed message again.",
           "source": "kit"
         },
         {
@@ -4943,14 +4943,14 @@
           "type": "ChatBubblePosition",
           "required": false,
           "default": "\"single\"",
-          "description": "Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run.",
+          "description": "Place in a run of messages from one sender.",
           "source": "kit"
         },
         {
           "name": "quote",
           "type": "ChatQuote",
           "required": false,
-          "description": "Quoted message preview in chat bubble; provide it when the message replies to another item.",
+          "description": "The message this one answers.",
           "source": "kit"
         },
         {
@@ -4958,7 +4958,7 @@
           "type": "readonly ChatReaction[]",
           "required": false,
           "default": "[]",
-          "description": "Reaction data shown by chat bubble; provide it when users have reacted to the message.",
+          "description": "Reactions under the bubble.",
           "source": "kit"
         },
         {
@@ -5003,7 +5003,7 @@
           "name": "unsupported",
           "type": "boolean",
           "required": false,
-          "description": "Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered.",
+          "description": "Say that this kind of message cannot be shown.",
           "source": "kit"
         },
         {
@@ -5025,15 +5025,15 @@
       "docs": "Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls.",
       "whenToUse": [
         "Use ChatComposerShell when composing ChatThread.",
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -5089,7 +5089,7 @@
           "name": "leading",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier.",
+          "description": "Controls before the editor, such as attach.",
           "source": "kit"
         },
         {
@@ -5125,15 +5125,15 @@
       "docs": "Quiet date text that stays in view while its day scrolls. It covers messages only behind its own words. Pass a groupChatMessages label, not unread state.",
       "whenToUse": [
         "Use ChatDaySeparator when composing ChatThread.",
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -5343,15 +5343,15 @@
       "docs": "Consecutive bubbles, with an incoming avatar/name or outgoing origin once. System notices sit between groups.",
       "whenToUse": [
         "Use ChatMessageGroup when composing ChatThread.",
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -5400,21 +5400,21 @@
           "name": "direction",
           "type": "\"in\" | \"out\"",
           "required": true,
-          "description": "Incoming or outgoing alignment for chat message group; set it from the message author.",
+          "description": "Received (`in`) or sent (`out`).",
           "source": "kit"
         },
         {
           "name": "sender",
           "type": "string",
           "required": true,
-          "description": "Sender name shown by chat message group; provide it when a message needs attribution.",
+          "description": "Sender name above received messages.",
           "source": "kit"
         },
         {
           "name": "avatarSrc",
           "type": "string",
           "required": false,
-          "description": "Sender avatar URL in chat message group; provide it when a sender image is available.",
+          "description": "Sender photo URL; initials without it.",
           "source": "kit"
         },
         {
@@ -5835,15 +5835,15 @@
       "docs": "A quiet event between sender groups; event sentences are consumer-owned and should be localized there.",
       "whenToUse": [
         "Use ChatSystemNotice when composing ChatThread.",
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -5912,15 +5912,15 @@
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
       "docs": "Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,\nand announce only appended messages (history never re-announces). Set a height with className.\nUp/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.\nLoaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.",
       "whenToUse": [
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -5966,8 +5966,8 @@
       "examples": [
         {
           "name": "Bubble states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "code": "<ChatThread messageIds={[\"m1\", \"m2\"]} className=\"h-(--size-step-72)\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"Your order is on its way.\" status=\"read\" />\n  <ChatBubble messageId=\"m2\" sender=\"You\" direction=\"out\" status=\"draft\" text=\"Prepared reply\" onOpen={edit} openLabel=\"Edit reply\" footer={<Button size=\"sm\" onPress={send}>Send</Button>} />\n</ChatThread>"
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "code": "<ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"Your order is on its way.\" status=\"read\" />\n</ChatThread>"
         },
         {
           "name": "Mixed thread · English",
@@ -5981,8 +5981,8 @@
         },
         {
           "name": "Two channels",
-          "description": "One look for every channel. The app shows where the conversation comes from in its header.",
-          "code": "<Header icon={channel.icon} title={customer.name} subtitle={channel.name} />\n<ChatThread variant=\"direct\" messageIds={messages.map(m => m.id)}>…</ChatThread>"
+          "description": "One look for every channel; the app header names it.",
+          "code": "<ChatThread variant=\"direct\" messageIds={messages.map(m => m.id)}>…</ChatThread>"
         },
         {
           "name": "Voice and video slots",
@@ -6060,15 +6060,15 @@
       "docs": "Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling.",
       "whenToUse": [
         "Use ChatUnreadDivider when composing ChatThread.",
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -6117,7 +6117,7 @@
           "name": "count",
           "type": "number",
           "required": true,
-          "description": "Numeric total shown by chat unread divider; provide it when users need the size of the associated set.",
+          "description": "Number of unread messages.",
           "source": "kit"
         },
         {

@@ -393,7 +393,7 @@ function ItemContent({
         </span>
       ) : null}
       <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
-      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal} /> : null}
+      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal} className={isRail ? (isActive ? "ring-sidebar-accent" : "ring-sidebar") : undefined} /> : null}
       {badge != null ? (
         <span
           className={cn(

@@ -7,8 +7,11 @@ const at = async (locator: Locator) => (await locator.boundingBox())!;
 async function expectAnchored(row: Locator, popup: Locator) {
   await expect(popup).toBeVisible();
   await expect.poll(async () => Math.abs((await at(popup)).x - (await at(row)).x)).toBeLessThanOrEqual(4);
-  const [a, b] = [await at(row), await at(popup)];
-  expect(Math.round(a.y - (b.y + b.height))).toBe(6);
+  // It grows from the row, so the distance is only right once it is open.
+  await expect.poll(async () => {
+    const [a, b] = [await at(row), await at(popup)];
+    return Math.round(a.y - (b.y + b.height));
+  }).toBe(6);
 }
 
 for (const query of ["?sheet", "?sheet&rail"]) {

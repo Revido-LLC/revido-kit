@@ -12,7 +12,7 @@ import type { EmailMessageProps } from "./email-message";
 import { EmailRow, EmailThreadContext, isSurfaceClick, useExpansion } from "./email-row";
 
 export interface EmailThreadProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
-  /** Ref to the section. */
+  /** Ref to the thread. */
   ref?: Ref<HTMLElement>;
   /** Subject, shown as the heading. */
   subject?: string;
@@ -95,7 +95,8 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dat
     if (collapsible && headerRef.current?.contains(event.target as Node) && isSurfaceClick(event)) expansion.toggle();
   };
 
-  return <section {...props} ref={ref} onClick={toggleFromSurface} data-slot="email-thread" data-expanded={expanded || undefined} data-unread={unread || undefined} aria-label={props["aria-label"] ?? subject} className={cn("relative flex min-w-0 flex-col items-center", className)}>
+  // A group, not a landmark: a list of threads would flood the landmarks, and subjects repeat.
+  return <div role="group" {...props} ref={ref as Ref<HTMLDivElement>} onClick={toggleFromSurface} data-slot="email-thread" data-expanded={expanded || undefined} data-unread={unread || undefined} aria-label={props["aria-label"] ?? subject} className={cn("relative flex min-w-0 flex-col items-center", className)}>
     <div data-slot="email-thread-column" className="@container/email flex w-full max-w-3xl min-w-0 flex-col">
     {subject ? <EmailRow
       ref={headerRef}
@@ -107,7 +108,7 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dat
       className={cn("rounded-card px-4 outline-none", expanded ? "py-3" : "py-2.5", collapsible && "cursor-pointer transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none", collapsible && !expanded && "hover:bg-background-hover [@media(hover:hover)]:[&:hover]:bg-background-hover")}
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-emails` : undefined } : undefined}
       before={unread && !expanded ? <span className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary" /><span className="sr-only">{t("Unread")}</span></span> : null}
-      after={!expanded && total > 0 ? <Badge size="sm" aria-label={totalLabel} className="tabular-nums">{total}</Badge> : null}
+      after={!expanded && total > 0 ? <Badge size="sm" className="tabular-nums"><span aria-hidden>{total}</span><span className="sr-only">{totalLabel}</span></Badge> : null}
       status={meta}
       time={!expanded && time ? <time dateTime={dateTime} className={unread ? "font-medium text-foreground" : undefined}>{time}</time> : null}
       actions={collapsible ? <Icon as={ChevronDown} tone="tertiary" className={cn("transition-transform duration-(--duration-fast) motion-reduce:transition-none", expanded && "rotate-180")} /> : null}
@@ -126,5 +127,5 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dat
       </div>)}
     </div> : null}
     </div>
-  </section>;
+  </div>;
 }

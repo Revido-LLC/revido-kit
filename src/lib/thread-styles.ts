@@ -19,7 +19,7 @@ export const conversationRowStyle = {
 /** 64px tall with a 36px avatar. With very large text on a phone the avatar goes and the actions take a second row. */
 export const threadHeaderStyle = {
   root: "border-b border-border-subtle",
-  bar: "min-h-(--size-step-16) gap-3 px-4 py-2 md:px-6",
+  bar: "min-h-(--size-step-16) gap-2 px-4 py-2 md:gap-3 md:px-6",
   avatar: "[&>[data-slot=avatar]]:size-(--size-step-9)",
   line: "h-(--size-step-5)",
   title: "text-reading leading-5 font-semibold text-foreground",

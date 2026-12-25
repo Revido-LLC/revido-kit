@@ -5,8 +5,8 @@ const DOM_ESCAPE_HATCHES = new Set([
 
 /** Schemas describe settable data; mounted references and callbacks belong to the app. */
 export function blockedPropReason(name: string): string | undefined {
-  if (/^on/i.test(name)) return "Event handlers are not settable props; use component events/actions with an app binding.";
-  if (DOM_ESCAPE_HATCHES.has(name)) return "DOM escape hatches and mounted references are not settable manifest props.";
+  if (/^on/i.test(name)) return "Event handler; use component events/actions with an app binding.";
+  if (DOM_ESCAPE_HATCHES.has(name)) return "DOM escape hatch or mounted reference; not settable.";
   return undefined;
 }
 

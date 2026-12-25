@@ -27,7 +27,7 @@ function block(selector: string, scheme: "light" | "dark", lines: string[]): str
 }
 
 function tokenValue(t: TokenDef, value: string, mode: Mode): string {
-  return t.ref?.[mode] ? `var(--${t.ref[mode]})` : value;
+  return t.css?.[mode] ?? (t.ref?.[mode] ? `var(--${t.ref[mode]})` : value);
 }
 
 function declaration(t: TokenDef, value: string, mode: Mode): string {

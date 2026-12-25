@@ -36,6 +36,8 @@ export interface TokenDef {
   dark?: string;
   /** The variable CSS points at in each mode: a scale step for an opaque color, or the token this one follows. */
   ref?: { light?: string; dark?: string };
+  /** What CSS says in each mode for a color mixed from other tokens, so it follows them. `light` and `dark` keep the resolved color. */
+  css?: { light?: string; dark?: string };
   /** What the token is for. Required: agents and the /design hub read it. */
   description: string;
   /** Set on back-compat aliases: the token to use instead. */

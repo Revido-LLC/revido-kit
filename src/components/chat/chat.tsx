@@ -254,11 +254,11 @@ export function ChatBubble({ messageId, sender, time = "", dateTime, direction, 
 
 export interface ChatMessageGroupProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
-  /** Incoming or outgoing alignment for chat message group; set it from the message author. */
+  /** Received (`in`) or sent (`out`). */
   direction: "in" | "out";
-  /** Sender name shown by chat message group; provide it when a message needs attribution. */
+  /** Sender name above received messages. */
   sender: string;
-  /** Sender avatar URL in chat message group; provide it when a sender image is available. */
+  /** Sender photo URL; initials without it. */
   avatarSrc?: string;
   /** Hide avatar and sender for 1:1 threads; article names remain available to assistive technology. @default true */
   showSender?: boolean;
@@ -288,7 +288,7 @@ export function ChatDaySeparator({ children, className, ref, ...props }: Compone
 }
 /** Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling. */
 export function ChatUnreadDivider({ count, className, children, ref, ...props }: ComponentProps<"div"> & {
-  /** Numeric total shown by chat unread divider; provide it when users need the size of the associated set. */
+  /** Number of unread messages. */
   count: number }) {
   const t = useKitMessages();
   const label = count === 1 ? t("1 new message") : t("{count} new messages", { count });
@@ -301,7 +301,7 @@ export function ChatSystemNotice({ children, className, ref, ...props }: Compone
 export interface ChatComposerShellProps extends Omit<ComponentProps<"div">, "children"> {
   /** Reply/edit preview above the composer controls. */
   top?: ReactNode;
-  /** Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier. */
+  /** Controls before the editor, such as attach. */
   leading?: ReactNode;
   /** Editor node placed in chat composer shell; provide it when composing a new message. */
   editor: ReactNode;

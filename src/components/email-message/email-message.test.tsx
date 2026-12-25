@@ -223,6 +223,12 @@ const articles = () => screen.queryAllByRole("article").map((article) => article
 const open = () => [...document.querySelectorAll('[data-slot="email-message"][data-expanded]')].map((article) => article.getAttribute("aria-label")!.replace("Email from ", "").split(",")[0]);
 
 describe("EmailThread", () => {
+  it("is a named group, so a list of threads adds no landmarks", () => {
+    render(<EmailThread subject="Delivery">{email()}</EmailThread>);
+    expect(screen.getByRole("group", { name: "Delivery" })).toBe(slot("email-thread"));
+    expect(screen.queryByRole("region")).toBeNull();
+  });
+
   it("shows the subject once, the count and the last activity, and opens the newest email", () => {
     render(<EmailThread subject="Late delivery" time="Today">{run(3)}</EmailThread>);
     expect(screen.getAllByRole("heading", { name: "Late delivery" })).toHaveLength(1);

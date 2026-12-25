@@ -27,7 +27,7 @@ Unread boundary. Count is a snapshot from the consumer's read cursor, independen
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `count` (required) | `number` |  | Numeric total shown by chat unread divider; provide it when users need the size of the associated set. |
+| `count` (required) | `number` |  | Number of unread messages. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -81,7 +81,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "count": {
       "type": "number",
-      "description": "Numeric total shown by chat unread divider; provide it when users need the size of the associated set."
+      "description": "Number of unread messages."
     },
     "children": {
       "x-kit": "node"
@@ -104,7 +104,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-unread-divider/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-unread-divider/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatUnreadDivider.)
 
 ## Unsupported props
 

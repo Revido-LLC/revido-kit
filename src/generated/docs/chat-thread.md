@@ -14,15 +14,15 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ## When to use
 
-- Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.
-- A prepared reply that was not sent: ChatBubble status="draft", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.
-- Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing "brand" is a soft tint instead of the full brand color.
+- Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.
+- Unsent reply: ChatBubble status="draft" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.
+- Look: theme.chat; outgoing "brand" is a soft tint.
 - Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.
 - Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.
 - Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.
 - Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.
 - All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.
-- Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.
+- Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.
 - The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages.
 
 ## When not to use
@@ -54,14 +54,13 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ### Bubble states
 
-Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.
+Delivery states, retry, missing content and an unsent reply.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatThread messageIds={["m1", "m2"]} className="h-(--size-step-72)">
+<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
   <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="Your order is on its way." status="read" />
-  <ChatBubble messageId="m2" sender="You" direction="out" status="draft" text="Prepared reply" onOpen={edit} openLabel="Edit reply" footer={<Button size="sm" onPress={send}>Send</Button>} />
 </ChatThread>
 ```
 
@@ -94,12 +93,11 @@ Usage fragment · Supply the application values shown below.
 
 ### Two channels
 
-One look for every channel. The app shows where the conversation comes from in its header.
+One look for every channel; the app header names it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Header icon={channel.icon} title={customer.name} subtitle={channel.name} />
 <ChatThread variant="direct" messageIds={messages.map(m => m.id)}>…</ChatThread>
 ```
 
@@ -135,7 +133,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -215,7 +213,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-thread/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-thread/bubble-states` — Delivery states, retry, missing content and an unsent reply.
 
 ## Unsupported props
 

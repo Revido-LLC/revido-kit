@@ -544,12 +544,13 @@ opens exactly what you saw and an agent can open one without clicking:
 
 | Parameter | Value |
 |---|---|
-| `show` | Component slugs such as `button,date-picker`, or a screen such as `invoice-review` |
-| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `chat.*`, `sidebar.*`, `font.labels`, `density`, `colors.brand`, `colors.gray` | Theme values; colors as six hex digits, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode |
+| `show` | Component slugs such as `button,date-picker`, or a screen such as `inbox` or `invoice-review` |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode |
 | `mode` | `light`, `dark` or `both` |
 | `compare` | `0` hides the unchanged Kit |
 | `examples` | `1` shows every documented example |
 | `bare` | `1` shows only the components, for a screenshot |
+| `screen` | `1` shows the first one alone and fills the window with it, like the real app: `?show=inbox&screen=1` |
 
 The page names anything in the address it could not use. For a script, wait for
 `[data-playground][data-ready=true]`, then capture each `[data-specimen]`.

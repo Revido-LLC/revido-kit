@@ -138,12 +138,13 @@ describe("Sidebar", () => {
     expect(within(screen.getByRole("dialog", { name: "Main" })).getByTestId("mobile-probe")).toHaveTextContent("true");
   });
 
-  it("sets the item height for the whole navigation", () => {
-    const { rerender } = render(<SidebarProvider><SidebarContent><SidebarItem href="/home">Home</SidebarItem></SidebarContent></SidebarProvider>);
-    expect(screen.getByRole("navigation")).toHaveAttribute("data-size", "md");
-    rerender(<SidebarProvider><SidebarContent size="lg"><SidebarItem href="/home">Home</SidebarItem></SidebarContent></SidebarProvider>);
-    expect(screen.getByRole("navigation")).toHaveAttribute("data-size", "lg");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("h-control", "group-data-[size=lg]/sidebar-nav:h-row");
+  it("sets the item height for the whole sidebar, footer included", () => {
+    const { container, rerender } = render(<SidebarProvider><Sidebar><SidebarFooter><SidebarItem href="/home">Home</SidebarItem></SidebarFooter></Sidebar></SidebarProvider>);
+    const panel = container.querySelector("[data-slot=sidebar-panel]");
+    expect(panel).toHaveAttribute("data-item-size", "md");
+    rerender(<SidebarProvider><Sidebar itemSize="lg"><SidebarFooter><SidebarItem href="/home">Home</SidebarItem></SidebarFooter></Sidebar></SidebarProvider>);
+    expect(panel).toHaveAttribute("data-item-size", "lg");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("h-control", "group-data-[item-size=lg]/sidebar:h-row");
   });
 
   it("renders labelled groups and marks the current page", () => {

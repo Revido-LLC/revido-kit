@@ -162,9 +162,13 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
     }
   }
 
-  const typed = Array.from(new Set(previous.pending + inserted)).filter((char) => isSeparator(char, separators) && raw.includes(char)).join("");
+  const before = raw.slice(0, Math.max(0, caret - inserted.length));
+  const after = raw.slice(caret);
+  // The field's own decimal separator stays its own when another is typed next to it: 95,00 and `,853` is not 9.500.853.
+  const isOwn = (char: string) => char === separators.decimal && !previous.pending.includes(char) && (before + after).includes(char);
+  const typed = Array.from(new Set(previous.pending + inserted)).filter((char) => isSeparator(char, separators) && raw.includes(char) && !isOwn(char)).join("");
   const isPaste = inserted.length > 1;
-  if (range && at !== -1 && joinsNumbers(raw.slice(0, Math.max(0, caret - inserted.length)) + raw.slice(caret), previous.text[range.start + at], inserted, separators)) {
+  if (range && at !== -1 && joinsNumbers(before, after, previous.text[range.start + at], inserted, separators)) {
     return { next: { text: raw, value: null, refusal: "text", pending: typed }, caret };
   }
   const next = read(raw, typed, isPaste, options);

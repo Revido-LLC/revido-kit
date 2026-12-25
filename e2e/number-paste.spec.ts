@@ -1,4 +1,4 @@
-import { expect, test } from "./test";
+import { expect, test, type Locator } from "./test";
 
 /** Pairs that share their first or last characters: comparing the two texts makes a replacement look like an insertion. */
 const replacements = [
@@ -113,7 +113,7 @@ test("a refused edit does not change how the next one is read", async ({ page })
   await expect(field).toHaveValue("250.5");
 });
 
-test("Backspace brings back the number that was there", async ({ page }) => {
+test("Backspace brings back the number that was there", { tag: "@webkit" }, async ({ page }) => {
   await page.goto("/field-format.html");
   const field = page.getByRole("textbox", { name: "Amount" });
   await field.fill("");
@@ -124,7 +124,7 @@ test("Backspace brings back the number that was there", async ({ page }) => {
   await expect(field).toHaveValue("1.23");
 });
 
-test("undo and redo leave a number alone once the field has written it", async ({ page }) => {
+test("undo and redo leave a number alone once the field has written it", { tag: "@webkit" }, async ({ page }) => {
   await page.goto("/field-format.html");
   const field = page.getByRole("textbox", { name: "Amount" });
   await field.fill("");
@@ -138,4 +138,80 @@ test("undo and redo leave a number alone once the field has written it", async (
   }
   await field.blur();
   await expect(field).toHaveValue("1,234");
+});
+
+/** Selects from one place to the other; without a second one it puts the caret there. */
+const select = (field: Locator, from: number, to = from) => field.evaluate((input: HTMLInputElement, [start, end]) => { input.focus(); input.setSelectionRange(start!, end!); }, [from, to]);
+
+test("a new number does not take over how the old one was typed", { tag: "@webkit" }, async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("");
+  await field.pressSequentially("1,23");
+  await field.press("ControlOrMeta+a");
+  await page.keyboard.insertText("1,234");
+  await expect(field).toHaveValue("1,234");
+  await field.press("Backspace");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("123");
+});
+
+test("a typed comma starts decimals, also next to the field's own", { tag: "@webkit" }, async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  // The caret says which of the two commas is the new one, and which one goes.
+  for (const { at, key } of [{ at: 1, key: "Delete" }, { at: 2, key: "Backspace" }]) {
+    await field.fill("1234");
+    await field.blur();
+    await select(field, 5);
+    await field.press("Backspace");
+    await expect(field).toHaveValue("1,23");
+    await select(field, at);
+    await field.press(",");
+    await expect(field).toHaveValue("1,,23");
+    await select(field, 2);
+    await field.press(key);
+    await expect(field).toHaveValue("1,23");
+    await field.blur();
+    await expect(field).toHaveValue("1.23");
+  }
+});
+
+test("typing over a part of a number reads like deleting it first", { tag: "@webkit" }, async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("");
+  await field.pressSequentially("1,234");
+  await select(field, 3, 5);
+  await field.press("5");
+  await expect(field).toHaveValue("1,25");
+  await field.blur();
+  await expect(field).toHaveValue("1.25");
+});
+
+test("other whole digits can be pasted over the old ones", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("250.5");
+  await page.evaluate(() => navigator.clipboard.writeText("1,250"));
+  await select(field, 0, 3);
+  await field.press("ControlOrMeta+v");
+  await expect(field).toHaveValue("1,250.5");
+});
+
+test("a word can be deleted and brought back", { tag: "@webkit" }, async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("1234.5");
+  await field.blur();
+  await expect(field).toHaveValue("1,234.5");
+  await select(field, 7);
+  await field.press("ControlOrMeta+Backspace");
+  await expect(field).toHaveValue("");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,234.5");
+  await field.blur();
+  await expect(field).toHaveValue("1,234.5");
 });

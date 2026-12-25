@@ -83,9 +83,25 @@ describe("typing", () => {
     };
     for (const text of [".500", ",500", "1,500.00"]) expect(pasteInto(7, 4, text), text).toMatchObject({ value: null, refusal: "text" });
     expect(pasteInto(12, 0, "1,")).toMatchObject({ value: null, refusal: "text" });
-    // Digits only, and a paste over the old decimals, are plain edits.
+    // Digits only, a paste over the old decimals and one over all the whole digits are plain edits.
+    expect(pasteInto(250.5, 0, "1,250", 3)).toMatchObject({ value: 1250.5, refusal: null });
+    for (const text of ["1,50", "1.250", "1,250.5"]) expect(pasteInto(250.5, 0, text, 3), text).toMatchObject({ value: null, refusal: "text" });
     expect(pasteInto(7, 0, "50")).toMatchObject({ value: 507, refusal: null });
     expect(pasteInto(7, 1, ".50", 4)).toMatchObject({ value: 7.5, refusal: null });
+  });
+
+  it("refuses a second amount typed after the field's own decimals", () => {
+    const euro = textFromValue(95, DE);
+    const typeInto = (start: CurrencyText, at: number, keys: string, options = DE) => Array.from(keys).reduce((state, key, index) => {
+      const caret = at + index;
+      return editCurrencyText(state, { raw: state.text.slice(0, caret) + key + state.text.slice(caret), caret: caret + 1, inserted: key }, options).next;
+    }, start);
+    for (const keys of [",853", "٫853"]) expect(typeInto(euro, 5, keys), keys).toMatchObject({ text: `95,00${keys}`, value: null, refusal: "text" });
+    // Taking it back leaves the amount.
+    expect(editCurrencyText(typeInto(euro, 5, ","), { raw: "95,00", caret: 5, inserted: "", deleted: "backward" }, DE).next).toMatchObject({ value: 95, refusal: null });
+    // The Arabic sign is a decimal separator too: 152,015 has one already.
+    const three = { ...DE, decimals: 3 };
+    expect(typeInto(textFromValue(152.015, three), 1, "٫", three)).toMatchObject({ text: "1٫52,015", value: null, refusal: "text" });
   });
 
   it("keeps the zeros of a number whose first digit is replaced", () => {

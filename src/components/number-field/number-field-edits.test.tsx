@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it } from "vitest";
 import { NumberField } from "./number-field";
+import { createNumberText, entered, written } from "./use-number-state";
 
 afterEach(cleanup);
 
@@ -25,8 +26,10 @@ function edit(locale: string, formatOptions: Intl.NumberFormatOptions = {}, defa
     const next = input.value.slice(0, start) + data + input.value.slice(start + removed.length);
     const init = { inputType, data: inputType.startsWith("insert") ? data : null, bubbles: true, cancelable: true };
     if (!fireEvent(input, new InputEvent("beforeinput", init))) return false;
-    fireEvent.input(input, { target: { value: next }, ...init });
-    if (input.value === next) act(() => input.setSelectionRange(start + data.length, start + data.length));
+    const caret = start + data.length;
+    // The caret is in its new place by the time a browser reports the edit.
+    fireEvent.input(input, { target: { value: next, selectionStart: caret, selectionEnd: caret }, ...init });
+    if (input.value === next) act(() => input.setSelectionRange(caret, caret));
     return input.value === next;
   };
   const change = (inputType: string, data: string, from = input.selectionStart!, to = input.selectionEnd!) => {
@@ -43,7 +46,9 @@ function edit(locale: string, formatOptions: Intl.NumberFormatOptions = {}, defa
   };
   const field = {
     get text() { return input.value.replace(/\s/gu, " "); },
-    get caret() { return input.selectionStart!; },
+    get raw() { return input.value; },
+    /** Whether the next edit takes the place of everything. */
+    get isAllSelected() { return input.selectionStart === 0 && input.selectionEnd === input.value.length; },
     /** The number the form would send now. */
     get reads() { return container.querySelector<HTMLInputElement>("[name=sum]")!.value; },
     get saved() { return Number.isNaN(saved) ? "" : String(saved); },
@@ -51,6 +56,8 @@ function edit(locale: string, formatOptions: Intl.NumberFormatOptions = {}, defa
     paste: (text: string) => change("insertText", text),
     select: (from: number, to = from) => input.setSelectionRange(from, to),
     backspace: () => { const { selectionStart: from, selectionEnd: to } = input; change("deleteContentBackward", "", from === to ? Math.max(0, from! - 1) : from!, to!); },
+    delete: () => { const { selectionStart: from, selectionEnd: to } = input; change("deleteContentForward", "", from!, from === to ? Math.min(input.value.length, to! + 1) : to!); },
+    deleteWord: (from: number, to: number) => { input.setSelectionRange(to, to); change("deleteWordBackward", "", from, to); },
     undo: () => move(done!, undone!, "historyUndo"),
     redo: () => move(undone!, done!, "historyRedo"),
     focus: () => { act(() => input.focus()); input.setSelectionRange(input.value.length, input.value.length); },
@@ -119,6 +126,109 @@ describe("NumberField saves the number it shows", () => {
     field.backspace();
     expect([field.text, field.reads]).toEqual(["1,23", "123"]);
   });
+
+  it("without what an earlier number was, once a new one took its place", () => {
+    const field = edit("en-US");
+    field.type("1,23");
+    field.select(0, 4);
+    field.paste("1,234");
+    field.backspace();
+    expect([field.text, field.reads]).toEqual(["1,23", "123"]);
+    // The same when the old number is deleted first.
+    field.select(0, 4);
+    field.backspace();
+    field.type("1,2");
+    field.select(0, 3);
+    field.backspace();
+    field.paste("1,234");
+    field.backspace();
+    field.backspace();
+    expect([field.text, field.reads]).toEqual(["1,2", "12"]);
+  });
+
+  it("and undo takes a number back with the way it was typed", () => {
+    const field = edit("en-US");
+    field.type("1,234");
+    field.select(0, 5);
+    field.type("9");
+    field.undo();
+    field.backspace();
+    expect([field.text, field.reads]).toEqual(["1,23", "1.23"]);
+  });
+
+  it("with the comma a person typed, not the field's own that stood there before", () => {
+    const field = edit("en-US", {}, 1234);
+    field.backspace();
+    expect([field.text, field.reads]).toEqual(["1,23", "123"]);
+    field.select(1);
+    field.type(",");
+    expect([field.text, field.reads]).toEqual(["1,,23", ""]);
+    field.delete();
+    expect([field.text, field.reads]).toEqual(["1,23", "1.23"]);
+  });
+
+  it("knows which of two equal commas a person typed", () => {
+    const field = edit("en-US", {}, 1234);
+    field.backspace();
+    field.select(2);
+    field.type(",");
+    expect(field.text).toBe("1,,23");
+    field.select(2);
+    field.backspace();
+    expect([field.text, field.reads]).toEqual(["1,23", "1.23"]);
+    field.select(1);
+    field.type(",");
+    field.undo();
+    field.undo();
+    // Now the typed one goes and the field's own stays.
+    field.select(3);
+    field.backspace();
+    expect([field.text, field.reads]).toEqual(["1,23", "123"]);
+  });
+
+  it.each([["en-US", "1,234", "1,25", "1.25"], ["nl-NL", "1.234", "1.25", "1.25"]])("after typing over a part of it: %s %s", (locale, typed, text, number) => {
+    const field = edit(locale);
+    field.type(typed);
+    field.select(3, 5);
+    field.type("5");
+    expect([field.text, field.reads]).toEqual([text, number]);
+    field.type("4");
+    expect(field.reads).toBe("1254");
+    cleanup();
+    // The field's own separator only groups, also then.
+    const settled = edit(locale, {}, 1234);
+    settled.select(3, 5);
+    settled.type("5");
+    expect([settled.text, settled.reads]).toEqual([text, "125"]);
+  });
+
+  it("when other whole digits are pasted over the old ones", () => {
+    const field = edit("en-US", {}, 250.5);
+    field.select(0, 3);
+    field.paste("1,250");
+    expect([field.text, field.reads]).toEqual(["1,250.5", "1250.5"]);
+    cleanup();
+    const euro = edit("nl-NL", EUR, -250.5);
+    euro.select(euro.text.indexOf("2"), euro.text.indexOf(","));
+    euro.paste("1.250");
+    expect([euro.text, euro.reads]).toEqual(["€ -1.250,50", "-1250.5"]);
+  });
+
+  it.each([[250.5, 0, 3, "1,50"], [250.5, 0, 3, "1.250"], [250.5, 0, 3, "1,250.5"], [250.5, 0, 2, "1,250"], [250.5, 0, 0, "1,250"], [1250.5, 2, 5, "1,250"]])("and refuses two amounts in one: %s, %s to %s replaced by %s", (value, from, to, text) => {
+    const field = edit("en-US", {}, value);
+    const before = [field.text, field.reads];
+    field.select(from, to);
+    field.paste(text);
+    expect([field.text, field.reads]).toEqual(before);
+  });
+
+  it("after a word is deleted", () => {
+    const field = edit("fr-FR", {}, 12345);
+    field.deleteWord(3, 6);
+    expect([field.text, field.reads]).toEqual(["12 ", "12"]);
+    field.undo();
+    expect([field.text, field.reads]).toEqual(["12 345", "12345"]);
+  });
 });
 
 /** The same row of numbers on every run (mulberry32). */
@@ -132,17 +242,23 @@ function randomFrom(seed: number) {
   };
 }
 
+const separatorsOf = (text: string) => text.replace(/[^.,\s’]/gu, "");
+const SEEDS = [20261225, 7, 1234, 98765];
+
 describe("NumberField after any row of edits", () => {
-  it.each([
+  it.each(SEEDS.flatMap((seed) => ([
     ["en-US", {}, NaN], ["en-US", {}, 12345], ["en-US", TWO, NaN], ["en-US", PERCENT, NaN],
     ["nl-NL", {}, 1234], ["nl-NL", EUR, 95], ["de-DE", TWO, 1234.5], ["fr-FR", {}, 12345], ["de-CH", EUR, 1234.5], ["en-IN", {}, 123456],
-  ] as const)("%s %j from %s", (locale, formatOptions, start) => {
-    const random = randomFrom(20261225);
+  ] as const).map((field) => [...field, seed] as const)))("%s %j from %s, seed %i", (locale, formatOptions, start, seed) => {
+    const random = randomFrom(seed);
+    const numberText = createNumberText(locale, formatOptions, {});
+    // What a text can say: with every separator typed, or with every one from formatting.
+    const readings = (text: string) => [entered, written].map((origin) => numberText.parse(origin(text))).map((number) => Number.isNaN(number) ? "" : String(number));
     const pick = <T,>(from: readonly T[]) => from[random(from.length)]!;
-    for (let round = 0; round < 4; round += 1) {
+    for (let round = 0; round < 2; round += 1) {
       const field = edit(locale, formatOptions, start);
       let steps: string[] = [];
-      // What every text said when it was last shown, since the field last wrote the number itself.
+      // What every text said when it was last shown, since the number was settled or got another separator.
       let said = new Map([[field.text, field.reads]]);
       // Undo reaches further back: until the field shows a text of its own.
       let shown = new Set([field.text]);
@@ -152,12 +268,13 @@ describe("NumberField after any row of edits", () => {
         move: () => { const at = random(field.text.length + 1); steps.push(String(at)); field.select(at); },
         end: () => field.select(field.text.length),
         all: () => field.select(0, field.text.length),
-        backspace: field.backspace, undo: field.undo, redo: field.redo,
+        part: () => { const from = random(field.text.length + 1); const to = from + random(field.text.length + 1 - from); steps.push(`${from}-${to}`); field.select(from, to); },
+        backspace: field.backspace, delete: field.delete, undo: field.undo, redo: field.redo,
         leave: () => { field.blur(); field.focus(); },
       };
       for (let count = 0; count < 25; count += 1) {
-        const before = { text: field.text, reads: field.reads };
-        const step = pick(["type", "type", "type", "type", "backspace", "backspace", "undo", "undo", "redo", "paste", "move", "end", "all", "leave"]);
+        const before = { text: field.text, reads: field.reads, isAllSelected: field.isAllSelected };
+        const step = pick(["type", "type", "type", "type", "backspace", "backspace", "undo", "undo", "redo", "delete", "paste", "move", "end", "all", "part", "leave"]);
         steps.push(step);
         does[step]!();
         const where = `${steps.join(" ")}: ${before.text} (${before.reads}) became ${field.text} (${field.reads})`;
@@ -171,9 +288,12 @@ describe("NumberField after any row of edits", () => {
           if (text !== before.text) { shown = new Set(); steps = [text]; }
         } else if (step === "undo" || step === "redo") {
           if (text !== before.text) expect(shown.has(text), where).toBe(true);
-        } else if (step === "backspace" && said.get(text)) {
+        } else if (text !== before.text && (before.isAllSelected || separatorsOf(text) !== separatorsOf(before.text))) {
+          said = new Map();
+        } else if ((step === "backspace" || step === "delete") && said.get(text)) {
           expect(reads, where).toBe(said.get(text));
         }
+        expect(["", ...readings(field.raw)], where).toContain(reads);
         if (!/\d/.test(text)) expect(reads, where).toBe("");
         said.set(text, reads);
         shown.add(text);

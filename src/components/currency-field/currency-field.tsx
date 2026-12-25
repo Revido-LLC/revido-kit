@@ -238,7 +238,7 @@ export function CurrencyField({
     const caret = input.selectionStart ?? raw.length;
     const inputType = (event.nativeEvent as InputEvent).inputType as string | undefined;
     const inserted = pasteStart.current !== null ? raw.slice(pasteStart.current, caret)
-      : findEdit(event.nativeEvent, state.text, raw).data;
+      : findEdit(event.nativeEvent, state.text, raw, caret).data;
     pasteStart.current = null;
     const { next, caret: nextCaret } = editCurrencyText(state, {
       raw,

@@ -71,17 +71,24 @@ describe("separators in their own place", () => {
 });
 
 describe("findEdit", () => {
-  const edit = (previous: string, next: string, init?: InputEventInit) => findEdit(init ? Object.assign(new Event("input"), init) : null, previous, next);
+  const edit = (previous: string, next: string, init?: InputEventInit, caret = next.length) => findEdit(init ? Object.assign(new Event("input"), init) : null, previous, next, caret);
   it("finds the part that changed", () => {
-    expect(edit("1,234", "1,2.34")).toEqual({ start: 3, end: 3, data: "." });
+    expect(edit("1,234", "1,2.34", undefined, 4)).toEqual({ start: 3, end: 3, data: "." });
     expect(edit("12", "1")).toEqual({ start: 1, end: 2, data: "" });
   });
   it("believes the event about what it put there", () => {
     expect(edit("250.5", "1,250.5", { inputType: "insertText", data: "1,250.5" })).toEqual({ start: 0, end: 5, data: "1,250.5" });
-    expect(edit("250.5", "1,250.5", { inputType: "insertText", data: "1," })).toEqual({ start: 0, end: 0, data: "1," });
+    expect(edit("250.5", "1,250.5", { inputType: "insertText", data: "1," }, 2)).toEqual({ start: 0, end: 0, data: "1," });
     expect(edit("3,800", "3,80", { inputType: "insertText", data: "3,80" })).toEqual({ start: 0, end: 5, data: "3,80" });
     // A composition reports more than it changed.
     expect(edit("1,23", "1,234", { inputType: "insertCompositionText", data: "1,234" })).toEqual({ start: 4, end: 4, data: "4" });
+  });
+  it("takes the place at the caret when two would do", () => {
+    const [typed, deleted] = [{ inputType: "insertText", data: "," }, { inputType: "deleteContentBackward" }];
+    expect([1, 2].map((at) => edit("1,23", "1,,23", typed, at + 1))).toEqual([{ start: 1, end: 1, data: "," }, { start: 2, end: 2, data: "," }]);
+    expect([1, 2].map((at) => edit("1,,23", "1,23", deleted, at))).toEqual([{ start: 1, end: 2, data: "" }, { start: 2, end: 3, data: "" }]);
+    // A caret that is not at the edit does not make more of it.
+    expect(edit("1,234,567", "1234,567", deleted, 8)).toEqual({ start: 1, end: 2, data: "" });
   });
   it("takes a text without a named kind of edit as new", () => {
     expect(edit("1,234", "1,23", {})).toEqual({ start: 0, end: 5, data: "1,23" });

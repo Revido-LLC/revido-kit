@@ -197,41 +197,53 @@ export function readDigits(source: string, separators: ResolvedSeparators, isTyp
   return { integer: plain(whole), fraction };
 }
 
-/** True when a paste brings a separator into a number that keeps its decimals: `7.00` and `.500` are two amounts, not 700,500. @internal */
-export function joinsNumbers(kept: string, decimal: string | undefined, pasted: string, separators: ResolvedSeparators): boolean {
-  return decimal !== undefined && pasted.length > 1 && kept.includes(decimal) && Array.from(pasted).some((char) => isSeparator(char, separators) && !GROUP_ONLY.test(char));
+/**
+ * True when `data`, put between `before` and `after`, brings a separator into a number that keeps its decimals: `7.00`
+ * and `.500` are two amounts, not 700,500. New whole digits for the old decimals are one: `1,250` over the 250 of 250.5.
+ * @internal
+ */
+export function joinsNumbers(before: string, after: string, decimal: string | undefined, data: string, separators: ResolvedSeparators): boolean {
+  if (decimal === undefined || data.length < 2 || !(before + after).includes(decimal)) return false;
+  if (after.startsWith(decimal) && !/\p{Nd}/u.test(before) && !data.includes(decimal) && areGroups(data.trim().split(/[^\p{Nd}]/u), !data.includes("."))) return false;
+  return Array.from(data).some((char) => isSeparator(char, separators) && !GROUP_ONLY.test(char));
 }
 
 /** What an edit did: `data` came in the place of `start` to `end` of the text before. @internal */
 export interface TextEdit { start: number; end: number; data: string }
 
-/** The part that differs between two texts. */
-function difference(previous: string, next: string): TextEdit {
-  let start = 0;
-  while (start < previous.length && previous[start] === next[start]) start += 1;
-  let same = 0;
-  while (same < previous.length - start && same < next.length - start && previous.at(-1 - same) === next.at(-1 - same)) same += 1;
-  return { start, end: previous.length - same, data: next.slice(start, next.length - same) };
+/** The part that differs between two texts. Of two places it can be at, as in `1,,2`, it takes the one at the caret. */
+function difference(previous: string, next: string, caret: number): TextEdit {
+  const longest = Math.min(previous.length, next.length);
+  const before = (end: number): TextEdit => {
+    let same = 0;
+    while (same < Math.min(longest, next.length - end) && previous.at(-1 - same) === next.at(-1 - same)) same += 1;
+    let start = 0;
+    while (start < longest - same && previous[start] === next[start]) start += 1;
+    return { start, end: previous.length - same, data: next.slice(start, next.length - same) };
+  };
+  const [near, any] = [before(caret), before(0)];
+  // A caret that is somewhere else would make the difference larger than it is.
+  return near.data.length <= any.data.length ? near : any;
 }
 
 /**
- * How `previous` became `next`. The event knows best what it put there: `250.5` replaced by `1,250.5` looks like `1,`
- * typed before it, and `3,800` replaced by `3,80` like a deletion. An event without a named kind of edit (autofill,
- * assistive tools) replaces the whole text. Without an event only the difference is known.
+ * How `previous` became `next`, with the caret at `caret` after it. The event knows best what it put there: `250.5`
+ * replaced by `1,250.5` looks like `1,` typed before it, and `3,800` replaced by `3,80` like a deletion. An event
+ * without a named kind of edit (autofill, assistive tools) replaces the whole text. Without an event only the
+ * difference is known.
  * @internal
  */
-export function findEdit(event: Event | null, previous: string, next: string): TextEdit {
+export function findEdit(event: Event | null, previous: string, next: string, caret: number): TextEdit {
   const { inputType, data } = (event ?? {}) as Partial<InputEvent>;
   const whole = { start: 0, end: previous.length, data: next };
   if (event && !inputType) return whole;
-  const changed = difference(previous, next);
+  const changed = difference(previous, next, caret);
   // A composition reports the whole word it is on, with the field's own separators in it.
   if (!inputType?.startsWith("insert") || inputType === "insertCompositionText") return changed;
   if (typeof data === "string") {
-    for (let start = 0; start <= changed.start; start += 1) {
-      const end = previous.length - (next.length - start - data.length);
-      if (end >= start && previous.slice(0, start) + data + previous.slice(end) === next) return { start, end, data };
-    }
+    const start = caret - data.length;
+    const end = previous.length - (next.length - caret);
+    if (start >= 0 && end >= start && previous.slice(0, start) + data + previous.slice(end) === next) return { start, end, data };
   }
   return changed.data === "" ? whole : changed;
 }

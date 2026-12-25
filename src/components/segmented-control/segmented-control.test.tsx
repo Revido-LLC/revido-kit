@@ -123,6 +123,8 @@ describe("SegmentedControl", () => {
       setup();
       const { rerender } = render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={options} />);
       await act(async () => { await new Promise((resolve) => requestAnimationFrame(() => resolve(null))); });
+      // From the keyboard it jumps, so say that this change came from a pointer.
+      fireEvent.pointerDown(document.body);
       rerender(<SegmentedControl aria-label="Project view" value="list" onChange={vi.fn()} options={options} />);
       const pill = indicator();
       expect(pill?.style.width).toBe("40px");

@@ -319,6 +319,72 @@ describe("NumberField reading and stepping", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  it("brings back a replaced amount with undo and redo", () => {
+    for (const [before, after] of [[250.5, "1,250.5"], [2.5, "1,202.5"], [10.25, "1,000.25"]] as const) {
+      const onChange = show({ defaultValue: before });
+      const input = field() as HTMLInputElement;
+      input.setSelectionRange(0, input.value.length);
+      fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: after }));
+      fireEvent.input(input, { target: { value: after }, inputType: "insertText", data: after });
+      for (const [inputType, text] of [["historyUndo", String(before)], ["historyRedo", after]] as const) {
+        fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType }));
+        fireEvent.input(input, { target: { value: text }, inputType });
+        expect(input, inputType).toHaveValue(text);
+      }
+      fireEvent.blur(input);
+      expect(onChange).toHaveBeenLastCalledWith(Number(after.replace(",", "")));
+      cleanup();
+    }
+  });
+
+  it("reads a number that undo or redo brings back as it was typed", () => {
+    for (const { start, steps, number } of [
+      { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["historyUndo", "1,23"]], number: 1.23 },
+      { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["historyUndo", "1,23"], ["historyRedo", "1,234"]], number: 1234 },
+      { start: 1234, steps: [["insertFromAutoComplete", ""], ["insertText", "1,23"], ["historyUndo", ""], ["historyUndo", "1,234"], ["historyRedo", ""], ["historyRedo", "1,23"]], number: 1.23 },
+      { start: 1234.5, steps: [["deleteContentBackward", ""], ["insertText", "1,23"], ["historyUndo", "1,234.5"]], number: 1234.5 },
+      // The same text twice: 123 left by Backspace, then 1.23 typed over it.
+      { start: 1234, steps: [["deleteContentBackward", "1,23"], ["insertText", "1,234"], ["insertText", "1,23"], ["historyUndo", "1,234"], ["historyUndo", "1,23"]], number: 123 },
+      { start: 1234, steps: [["deleteContentBackward", "1,23"], ["insertText", "1,234"], ["insertText", "1,23"], ["historyUndo", "1,234"], ["historyUndo", "1,23"], ["historyRedo", "1,234"], ["historyRedo", "1,23"]], number: 1.23 },
+      { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["deleteContentBackward", "1,23"], ["insertText", "1,235"], ["historyUndo", "1,23"], ["historyUndo", "1,234"], ["historyUndo", "1,23"]], number: 1.23 },
+      // An edit after an undo: what was undone is gone.
+      { start: undefined, steps: [["insertText", "1,23"], ["historyUndo", ""], ["insertText", "1"], ["insertText", "1,234"], ["deleteContentBackward", "1,23"]], number: 123 },
+    ] as const) {
+      const onChange = show({ defaultValue: start });
+      for (const [inputType, text] of steps) {
+        fireEvent.input(field(), { target: { value: text }, inputType });
+        expect(field(), `${inputType} ${text}`).toHaveValue(text);
+      }
+      fireEvent.blur(field());
+      if (number === start) expect(onChange).not.toHaveBeenCalled();
+      else expect(onChange).toHaveBeenLastCalledWith(number);
+      cleanup();
+    }
+  });
+
+  it("brings back a replaced amount after leaving the field", () => {
+    show({ defaultValue: 250.5 });
+    const edit = (inputType: string, value: string) => fireEvent.input(field(), { target: { value }, inputType });
+    edit("deleteContentBackward", "");
+    edit("insertText", "1,250.5");
+    // The field writes the same text, so the browser can still undo.
+    fireEvent.blur(field());
+    edit("historyUndo", "250.5");
+    expect(field()).toHaveValue("250.5");
+    edit("historyRedo", "1,250.5");
+    expect(field()).toHaveValue("1,250.5");
+  });
+
+  it("does not bring back an amount it refused", () => {
+    const onChange = show({ defaultValue: 250.5 });
+    for (const inputType of ["insertText", "historyRedo"]) {
+      fireEvent.input(field(), { target: { value: "100,250.5" }, inputType });
+      expect(field(), inputType).toHaveValue("250.5");
+    }
+    fireEvent.blur(field());
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
     const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
     const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };

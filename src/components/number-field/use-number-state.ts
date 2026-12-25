@@ -20,6 +20,17 @@ export interface KitNumberState extends NumberFieldState {
 /** An edit announced by the browser: `data` goes where `start` to `end` of `text` was selected. */
 interface Replacement { text: string; start: number; end: number; data: string | null }
 
+/** The texts the field went through since it last wrote its own, each with the separators a person put there (the others came from formatting). `at` is the one shown. */
+interface History { entries: { text: string; inserted: string }[]; at: number }
+
+/** Where undo or redo goes: the nearest entry with that text, because one undo can take back several edits. -1 for other edits and for a text the field did not show. */
+function findRestored({ entries, at }: History, event: Event | null, nextText: string): number {
+  const inputType = (event as InputEvent | null)?.inputType;
+  const texts = entries.map((entry) => entry.text);
+  if (inputType === "historyRedo") return texts.indexOf(nextText, at + 1);
+  return inputType === "historyUndo" && at > 0 ? texts.lastIndexOf(nextText, at - 1) : -1;
+}
+
 /**
  * React Aria's number field state with the Kit's own reading of numbers. React Aria drops the separators a locale does
  * not expect, so `3,80` became 380 in English (and in every language the browser has no data for), and it moves a typed
@@ -45,9 +56,15 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     onChange?.(next);
   };
 
-  // What is shown, and which of its separators a person put there (the others came from formatting).
-  const [shown, setShown] = useState(() => ({ text: text.format(number), inserted: "" }));
-  const show = (next: number) => setShown({ text: text.format(next), inserted: "" });
+  // What is shown, with the edits around it that undo and redo can go back to.
+  const [history, setHistory] = useState<History>(() => ({ entries: [{ text: text.format(number), inserted: "" }], at: 0 }));
+  const shown = history.entries[history.at]!;
+  const show = (next: number) => setHistory((current) => {
+    const entry = { text: text.format(next), inserted: "" };
+    // Browsers forget their edits when the text is set for them, and keep them when it stays the same.
+    if (entry.text !== current.entries[current.at]!.text) return { entries: [entry], at: 0 };
+    return { ...current, entries: current.entries.map((old, index) => index === current.at ? entry : old) };
+  });
   const [previous, setPrevious] = useState({ number, text });
   if (!Object.is(previous.number, number) || previous.text !== text) {
     setPrevious({ number, text });
@@ -96,19 +113,28 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
       const event = edit.current;
       edit.current = null;
       replacement.current = null;
-      setShown((current) => {
-        const inserted = Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join("");
+      setHistory((current) => {
+        const restored = findRestored(current, event, nextText);
+        if (restored !== -1) return { ...current, at: restored };
+        const { text: oldText, inserted: oldInserted } = current.entries[current.at]!;
+        const inserted = Array.from(oldInserted + insertedByEdit(event, oldText, nextText)).filter((char) => nextText.includes(char)).join("");
         // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
         const isGrouped = text.decimalAt(nextText, inserted) === -1 && !Number.isNaN(text.parse(nextText, inserted));
         // A decimal separator that groups here (1.234.567 in English) stays the person's: the field never writes it so.
-        return { text: nextText, inserted: isGrouped ? Array.from(inserted).filter(text.isDecimal).join("") : inserted };
+        const entry = { text: nextText, inserted: isGrouped ? Array.from(inserted).filter(text.isDecimal).join("") : inserted };
+        return { entries: [...current.entries.slice(0, current.at + 1), entry], at: current.at + 1 };
       });
     },
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
-    // Autofill and dictation replace the whole text; every other edit adds to what is there.
-    validate: (candidate) => !((edit.current === null || (edit.current as InputEvent).inputType) && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue),
+    // Autofill and dictation replace the whole text, undo and redo bring back an accepted one; every other edit adds to what is there.
+    validate: (candidate) => {
+      const adds = (edit.current === null || (edit.current as InputEvent).inputType) && findRestored(history, edit.current, candidate) === -1;
+      const isValid = !(adds && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue);
+      if (!isValid) edit.current = null;
+      return isValid;
+    },
     canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
     canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
     // From empty the first step lands on the range's own edge, or on 0.

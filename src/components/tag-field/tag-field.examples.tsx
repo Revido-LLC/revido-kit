@@ -13,12 +13,12 @@ function Limited() {
   const [value, setValue] = useState<string[]>([]);
   return (
     <TagField
-      label="Recipients"
+      label="Hashtags"
       value={value}
       onChange={setValue}
       maxTags={3}
-      validate={(tag) => (/^\S+@\S+\.\S+$/.test(tag) ? null : "Enter a valid email address.")}
-      placeholder="name@company.com"
+      validate={(tag) => (/^#\w+$/.test(tag) ? null : "Start a hashtag with #, without spaces.")}
+      placeholder="#spring"
     />
   );
 }
@@ -29,11 +29,11 @@ export const { meta, examples } = defineExamples(
     category: "forms",
     status: "beta",
     description: "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.",
-    whenToUse: ["Keywords, labels or recipients the person types freely."],
-    whenNotToUse: ["Choosing from a fixed list — use MultiComboBox.", "One value — use TextField."],
+    whenToUse: ["Keywords or labels the person types freely."],
+    whenNotToUse: ["E-mail recipients — use RecipientField.", "Choosing from a fixed list — use MultiComboBox.", "One value — use TextField."],
     keyboard: ["Enter, comma or Tab — turn the typed text into a tag", "Backspace in the empty input — remove the last tag", "Paste — commas and new lines split into several tags"],
     tokens: ["border-input", "background-control", "badge-neutral", "destructive"],
-    related: ["MultiComboBox", "TextField", "Badge"],
+    related: ["RecipientField", "MultiComboBox", "TextField", "Badge"],
     preview: () => <Keywords />,
     playground: () => <Keywords />,
   },
@@ -48,7 +48,7 @@ export const { meta, examples } = defineExamples(
       name: "Validation and a limit",
       description: "`validate` refuses a tag with a message under the field; `maxTags` caps the list.",
       render: () => <Limited />,
-      code: `<TagField label="Recipients" value={value} onChange={setValue} maxTags={3} validate={(tag) => (isEmail(tag) ? null : "Enter a valid email address.")} />`,
+      code: `<TagField label="Hashtags" value={value} onChange={setValue} maxTags={3} validate={(tag) => (/^#\\w+$/.test(tag) ? null : "Start a hashtag with #, without spaces.")} />`,
     },
   ],
 );

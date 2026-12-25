@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useId, useState, type ReactNode, type Ref } from "react";
+import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -42,6 +43,8 @@ export interface TagFieldProps {
   className?: string;
 }
 
+const SEPARATOR = /[,\n\r]/;
+
 /** Splits free text on commas and new lines into trimmed, non-empty tags. */
 export function splitTags(text: string): string[] {
   return text
@@ -58,8 +61,8 @@ export function splitTags(text: string): string[] {
  * looking at case, `maxTags` caps the list and `validate` can refuse a tag with
  * a message. The value is a plain `string[]`.
  *
- * Use for open-ended keywords, labels or e-mail recipients. When the choices
- * come from a fixed list use MultiComboBox; for one value use TextField.
+ * Use for open-ended keywords or labels. For people with an e-mail address use
+ * RecipientField, for choices from a fixed list MultiComboBox, for one value TextField.
  */
 export function TagField({
   ref,
@@ -83,11 +86,10 @@ export function TagField({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const helpId = `${inputId}-help`;
-  const [draft, setDraft] = useState("");
   const [validationMessage, setValidationMessage] = useState<string | null>(null);
   const error = errorMessage ?? validationMessage ?? undefined;
 
-  function commit(text: string) {
+  function commit(text: string): string {
     const next = [...value];
     let message: string | null = null;
     for (const tag of splitTags(text)) {
@@ -102,31 +104,19 @@ export function TagField({
     }
     setValidationMessage(message);
     if (next.length !== value.length) onChange(next);
-    setDraft("");
+    return "";
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    const pressed = event["key"];
-    if (pressed === "Enter" || pressed === ",") {
-      event.preventDefault();
-      if (draft.trim()) commit(draft);
-    } else if (pressed === "Tab") {
-      if (draft.trim()) {
-        event.preventDefault();
-        commit(draft);
-      }
-    } else if (pressed === "Backspace" && draft === "" && value.length > 0) {
+  const { draft, onTextChange, onKeyDown, onPaste, onBlur } = useTokenDraft({
+    onCommit: commit,
+    isFinished: (text) => SEPARATOR.test(text),
+    readPaste: (before, text, after) => (SEPARATOR.test(text) ? before + text + after : null),
+    onBackspace: () => {
+      if (!value.length) return;
       onChange(value.slice(0, -1));
       setValidationMessage(null);
-    }
-  }
-
-  function onPaste(event: ClipboardEvent<HTMLInputElement>) {
-    const text = event.clipboardData.getData("text");
-    if (!/[,\n\r]/.test(text)) return;
-    event.preventDefault();
-    commit(draft + text);
-  }
+    },
+  });
 
   function remove(tag: string) {
     onChange(value.filter((existing) => existing !== tag));
@@ -166,12 +156,10 @@ export function TagField({
           aria-label={label ? undefined : ariaLabel}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || description ? helpId : undefined}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => onTextChange(event.target.value)}
           onKeyDown={onKeyDown}
           onPaste={onPaste}
-          onBlur={() => {
-            if (draft.trim()) commit(draft);
-          }}
+          onBlur={onBlur}
           className="h-(--size-step-7) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed"
         />
       </div>

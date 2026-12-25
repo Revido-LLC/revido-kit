@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { wcagAaFailures } from "./__fixtures__/contrast";
+import { contrastRatio, parseOklch, resolver } from "./contrast";
+import { renderThemeCss, renderTokensCss, themeVariables } from "./render";
+import { createTheme, revidoTheme } from "./theme";
+import type { Mode, ThemeInput } from "./types";
+
+const FLAT = "0 0 #0000";
+const alpha = (theme: ThemeInput, token: string, mode: Mode = "light") => parseOklch(resolver(theme, mode).raw(token)).alpha;
+
+describe("theme look values", () => {
+  it("rounds buttons and badges fully by default and gives each its own radius", () => {
+    const base = themeVariables(revidoTheme, "light");
+    expect(base["--radius-button"]).toBe("9999px");
+    expect(base["--radius-badge"]).toBe("9999px");
+
+    const square = themeVariables(createTheme({ name: "acme", radius: { button: 8 } }), "light");
+    expect(square["--radius-button"]).toBe("0.5rem");
+    expect(square["--radius-badge"]).toBe("9999px");
+    expect(square["--radius-pill"]).toBe("9999px");
+    expect(square["--radius-control"]).toBe(base["--radius-control"]);
+
+    const css = renderThemeCss();
+    expect(css).toContain("--radius-button: var(--radius-button);");
+    expect(css).toContain("--radius-badge: var(--radius-badge);");
+    expect(css).toContain("--radius-button-inner: calc(var(--radius-button) - 0.125rem);");
+    expect(css).toContain("--radius-button-outer: calc(var(--radius-button) + 0.125rem);");
+  });
+
+  it("scales card and hover shadows on their own and never touches the other shadows", () => {
+    const base = themeVariables(revidoTheme, "light");
+    const flat = themeVariables(createTheme({ name: "acme", shadow: { card: 0 } }), "light");
+    expect(flat["--shadow-card"]).toBe(FLAT);
+    expect(flat["--shadow-control-hover"]).toBe(base["--shadow-control-hover"]);
+
+    for (const mode of ["light", "dark"] as const) {
+      const all = themeVariables(createTheme({ name: "acme", shadow: { card: 0, hover: 0 } }), mode);
+      const before = themeVariables(revidoTheme, mode);
+      expect(all["--shadow-control-hover"]).toBe(FLAT);
+      for (const name of ["control-active", "control-focus", "popover", "dialog"]) {
+        expect(all[`--shadow-${name}`], `${mode} ${name}`).toBe(before[`--shadow-${name}`]);
+      }
+    }
+
+    const half = themeVariables(createTheme({ name: "acme", shadow: { card: 0.5 } }), "light")["--shadow-card"]!;
+    const alphas = (value: string) => [...value.matchAll(/\/ ([\d.]+)%?\)/g)].map((match) => Number(match[1]));
+    expect(alphas(half)).toEqual(alphas(base["--shadow-card"]!).map((value) => value / 2));
+  });
+
+  it("writes a flat shadow as a value that still works inside a box-shadow list", () => {
+    // `none` in a list voids the whole declaration, and takes the focus ring with it.
+    for (const theme of [revidoTheme, createTheme({ name: "acme", shadow: { card: 0, hover: 0 } })]) {
+      for (const mode of ["light", "dark"] as const) {
+        for (const [name, value] of Object.entries(themeVariables(theme, mode))) {
+          if (name.startsWith("--shadow-")) expect(value, `${mode} ${name}`).not.toBe("none");
+        }
+      }
+    }
+  });
+
+  it("scales each line on its own, in light and dark", () => {
+    const soft = createTheme({ name: "acme", border: { strong: 0.5 } });
+    for (const mode of ["light", "dark"] as const) {
+      expect(alpha(soft, "border-strong", mode)).toBeCloseTo(alpha(revidoTheme, "border-strong", mode) / 2);
+      for (const token of ["border-subtle", "border", "input"]) expect(alpha(soft, token, mode), `${mode} ${token}`).toBe(alpha(revidoTheme, token, mode));
+    }
+    const quiet = createTheme({ name: "acme", border: { subtle: 0.5 } });
+    expect(alpha(quiet, "sidebar-border")).toBe(alpha(quiet, "border-subtle"));
+    expect(alpha(createTheme({ name: "acme", border: { strong: 9 } }), "border-strong")).toBe(1);
+  });
+
+  it("lets field borders soften in light but never below their contrast in dark", () => {
+    const soft = createTheme({ name: "acme", border: { input: 0.5 } });
+    expect(alpha(soft, "input")).toBeCloseTo(0.075);
+    expect(alpha(soft, "input", "dark")).toBe(alpha(revidoTheme, "input", "dark"));
+    expect(alpha(createTheme({ name: "acme", border: { input: 1.5 } }), "input", "dark")).toBeCloseTo(0.63);
+  });
+
+  it("moves the page, dialogs and badge fills together, and the shell on its own", () => {
+    const white = resolver(createTheme({ name: "acme", surface: { page: 0 } }), "light");
+    expect(white.raw("background")).toBe(white.raw("background-raised"));
+    expect(white.raw("background-dialog")).toBe(white.raw("background"));
+    expect(white.raw("badge-neutral")).toContain(white.raw("background"));
+    expect(white.raw("background-canvas")).toBe(resolver(revidoTheme, "light").raw("background-canvas"));
+
+    const shell = resolver(createTheme({ name: "acme", surface: { canvas: 50 } }), "light");
+    expect(shell.raw("sidebar")).toBe(shell.raw("background-canvas"));
+    expect(shell.raw("background-canvas")).toBe(shell.raw("background-input-subtle"));
+    expect(shell.raw("background")).toBe(resolver(revidoTheme, "light").raw("background"));
+
+    const dark = themeVariables(createTheme({ name: "revido", surface: { page: 0, canvas: 0 } }), "dark");
+    expect(dark["--background"]).toBe(themeVariables(revidoTheme, "dark")["--background"]);
+    expect(dark["--background-canvas"]).toBe(themeVariables(revidoTheme, "dark")["--background-canvas"]);
+  });
+
+  it.each([[0, 0], [25, 25], [50, 50], [50, 75], [50, 100]] as const)("keeps text readable on a page at gray %i in a shell at gray %i", (page, canvas) => {
+    for (const brand of [undefined, "#16A34A", "#1D4ED8"]) {
+      const theme = createTheme({ name: "acme", surface: { page, canvas }, ...(brand ? { colors: { brand } } : {}) });
+      expect(wcagAaFailures(theme, "light"), String(brand)).toEqual([]);
+      const { solid } = resolver(theme, "light");
+      for (const surface of ["background", "background-canvas", "background-dialog"]) {
+        expect(contrastRatio(solid("foreground-tertiary"), solid(surface)), `${brand} ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("keeps the default for a value that is not set, and names one it cannot use", () => {
+    const unset = createTheme({ name: "acme", radius: { button: undefined }, shadow: { card: undefined }, colors: { brand: undefined } });
+    expect(unset).toEqual({ ...revidoTheme, name: "acme" });
+    expect(() => createTheme({ name: "acme", radius: { button: -4 } })).toThrow('Kit theme "acme": radius.button must be a number of 0 or more, not -4.');
+    expect(() => createTheme({ name: "acme", border: { input: Number.NaN } })).toThrow("border.input must be a number of 0 or more");
+    // A theme read from JSON has no types to stop it.
+    expect(() => createTheme({ name: "acme", surface: { page: 75 as 50 } })).toThrow("surface.page must be 0, 25, 50, not 75.");
+    expect(() => createTheme({ name: "acme", surface: { canvas: 30 as 50 } })).toThrow("surface.canvas must be 0, 25, 50, 75, 100, not 30.");
+  });
+
+  it("restates flat shadows in dark mode, so they also hold in a nested dark region", () => {
+    const css = renderTokensCss([createTheme({ name: "acme", shadow: { card: 0, hover: 0 } })]);
+    const dark = css.slice(css.indexOf(".dark {"));
+    for (const name of ["shadow-card", "shadow-control-hover"]) expect(dark).toContain(`--${name}: 0 0 #0000;`);
+  });
+
+  it("gives the Revido look to a theme object written before these values existed", () => {
+    const { control, card, dialog } = revidoTheme.radius;
+    const { name, colors, density, font } = revidoTheme;
+    const old: ThemeInput = { name, colors, density, font, radius: { control, card, dialog } };
+    expect(renderTokensCss([old])).toBe(renderTokensCss([revidoTheme]));
+    expect(createTheme(old)).toEqual(revidoTheme);
+  });
+});

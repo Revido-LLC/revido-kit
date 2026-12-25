@@ -98,7 +98,7 @@ describe("Breadcrumbs", () => {
   it("gives ancestors hover and press backgrounds and keeps the current page plain", () => {
     render(<Breadcrumbs items={SHORT} />);
     const link = screen.getByRole("link", { name: "Projects" });
-    expect(link).toHaveClass("hover:bg-background-hover", "pressed:bg-background-active", "rounded-pill");
+    expect(link).toHaveClass("hover:bg-background-hover", "pressed:bg-background-active", "rounded-button");
     expect(screen.getByRole("link", { name: "Tasks" })).toHaveAttribute("aria-current", "page");
   });
 

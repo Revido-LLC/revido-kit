@@ -126,6 +126,7 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   ...(["primary", "destructive", "success", "warning", "info"] as const).map((fill) => ({ foreground: `${fill}-foreground`, background: fill, minimum: 4.5 })),
   ...(["destructive", "success", "warning", "info"] as const).map((role) => ({ foreground: role, background: `${role}-subtle`, minimum: 4.5 })),
   { foreground: "primary-text", background: "primary-subtle", minimum: 4.5 },
+  { foreground: "primary-text-hover", background: "primary-subtle", minimum: 4.5 },
   ...(["neutral", "primary", "success", "warning", "danger", "info"] as const).map((tone) => ({
     foreground: tone === "neutral" ? "foreground-secondary" : tone === "primary" ? "primary-text" : tone === "danger" ? "destructive" : tone,
     background: `badge-${tone}`,

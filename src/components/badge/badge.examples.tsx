@@ -48,7 +48,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["The badge has no focus stop or keyboard action; its status text is read in document order."],
     category: "data-display",
     status: "stable",
-    description: "Pill-shaped label: a soft tint plus text for a category, count or state.",
+    description: "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.",
     whenToUse: [
       "Categories, tags and counts next to a title or in a table cell.",
       "Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.",
@@ -76,7 +76,7 @@ export const { meta, examples } = defineExamples(
       "category-2",
       "category-3",
       "category-4",
-      "radius-pill",
+      "radius-badge",
     ],
     related: ["StatusLabel", "Kbd"],
     preview: () => (

@@ -284,7 +284,7 @@ export function DisplayOptions({
                     isSelected={value.properties.includes(p.id)}
                     onChange={() => toggleProperty(p.id)}
                     className={cn(
-                      "inline-flex h-(--size-step-6) cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
+                      "inline-flex h-(--size-step-6) cursor-pointer items-center gap-1 rounded-button border border-border px-2.5 text-xs text-foreground-secondary outline-none",
                       "transition-[background-color,border-color,color] duration-(--duration-fast) ease-standard",
                       "hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
                       "selected:border-primary/30 selected:bg-primary-subtle selected:text-primary-text",

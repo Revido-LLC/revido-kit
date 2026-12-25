@@ -40,9 +40,9 @@ selectors, so wrap each button in nothing of your own.
 | `gap` | `"md" \| "sm"` | `"sm"` | Space between buttons when not attached: `sm` 4px (default), `md` 8px. |
 | `isAttached` | `boolean` | `false` | Join the buttons into one control: interior corners are squared and neighbouring borders collapse into a single seam. `gap` is ignored. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Row (default) or column. |
-| `shape` | `"control" \| "pill"` |  | Pill (default) or control corners for the group's outer edge. |
+| `shape` | `"button" \| "control" \| "pill"` |  | Corners of the group's outer edge: `button` (default) follows the theme's buttons, `control` the fields, `pill` is always fully round. |
 | `size` | `"lg" \| "md" \| "sm" \| "xs"` |  | Control size shared with the buttons through {@link useButtonGroupStyle}. |
-| `variant` | `"danger" \| "ghost" \| "outline" \| "primary" \| "quiet" \| "secondary"` |  | Action priority shared with the buttons through {@link useButtonGroupStyle}. |
+| `variant` | `"danger" \| "ghost" \| "outline" \| "primary" \| "primary-outline" \| "quiet" \| "secondary"` |  | Action priority shared with the buttons through {@link useButtonGroupStyle}. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -129,7 +129,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -193,6 +193,7 @@ Usage fragment · Supply the application values shown below.
         "ghost",
         "outline",
         "primary",
+        "primary-outline",
         "quiet",
         "secondary"
       ],
@@ -201,10 +202,11 @@ Usage fragment · Supply the application values shown below.
     "shape": {
       "type": "string",
       "enum": [
+        "button",
         "control",
         "pill"
       ],
-      "description": "Pill (default) or control corners for the group's outer edge."
+      "description": "Corners of the group's outer edge: `button` (default) follows the theme's buttons, `control` the fields, `pill` is always fully round."
     },
     "children": {
       "x-kit": "node"

@@ -53,7 +53,7 @@ describe("manifest readiness", () => {
     expect(JSON.parse(published)).toEqual(manifest);
     const button = manifest.components.find((component) => component.name === "Button")!;
     expect(Object.keys(button.props.properties!).length).toBeLessThanOrEqual(18);
-    expect(button.props.properties?.shape?.default).toBe("pill");
+    expect(button.props.properties?.shape?.default).toBe("button");
     expect(button.inherits?.count).toBeGreaterThan(100);
     expect(button.unsupported.length).toBeLessThan(10);
   });

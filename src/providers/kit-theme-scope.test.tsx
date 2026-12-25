@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
+import { createTheme } from "../tokens/theme";
 import { createKitThemeSnapshot, type KitThemeSnapshot } from "../tokens/theme-snapshot";
 import { KitThemeScope } from "./kit-theme-scope";
 
@@ -21,4 +22,18 @@ it("gives a snapshot from before the control border variables borders of its own
 it("leaves a snapshot with its own borders as it is", () => {
   const theme = createKitThemeSnapshot(undefined, "dark");
   expect(styleOf(theme).getPropertyValue("--input-hover")).toBe(theme.variables["--input-hover"]);
+});
+
+it("keeps the pill buttons and badges of a snapshot from before they followed the theme", () => {
+  const { "--radius-button": _button, "--radius-badge": _badge, ...older } = createKitThemeSnapshot().variables;
+  const style = styleOf({ version: 1, mode: "light", variables: older });
+  expect(style.getPropertyValue("--radius-button")).toBe("9999px");
+  expect(style.getPropertyValue("--radius-badge")).toBe("9999px");
+});
+
+it("applies the corners of a snapshot that has them", () => {
+  const theme = createKitThemeSnapshot(createTheme({ name: "acme", radius: { button: 8, badge: 6 } }));
+  const style = styleOf(theme);
+  expect(style.getPropertyValue("--radius-button")).toBe("0.5rem");
+  expect(style.getPropertyValue("--radius-badge")).toBe("0.375rem");
 });

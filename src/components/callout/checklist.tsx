@@ -92,7 +92,7 @@ export function Checklist({ items, variant = "list", grouped = false, summary, m
     return <div ref={ref} data-slot="checklist" data-variant="compact" {...props} className={cn("min-w-0", className)}>
       <ul aria-label={ariaLabel} className="flex min-w-0 items-center gap-1">
         {visible.map((item) => <li key={item.id} className="min-w-0">
-          {item.onAction || item.href ? <Button variant="secondary" size="xs" href={item.href} onPress={item.onAction} aria-label={t("{action} {label}", { action: item.actionLabel ?? t("Add"), label: item.label })} title={item.label} className="max-w-(--size-step-20)"><span className="truncate">{item.label}</span></Button> : <span title={item.label} className="block max-w-(--size-step-20) truncate rounded-pill bg-background/50 px-2 py-0.5 text-xs text-foreground-secondary">{item.label}</span>}
+          {item.onAction || item.href ? <Button variant="secondary" size="xs" href={item.href} onPress={item.onAction} aria-label={t("{action} {label}", { action: item.actionLabel ?? t("Add"), label: item.label })} title={item.label} className="max-w-(--size-step-20)"><span className="truncate">{item.label}</span></Button> : <span title={item.label} className="block max-w-(--size-step-20) truncate rounded-badge bg-background/50 px-2 py-0.5 text-xs text-foreground-secondary">{item.label}</span>}
         </li>)}
         {hidden > 0 ? <li><Button variant="ghost" size="xs" aria-label={t("Show {count} more requirements", { count: hidden })} onPress={() => { if (onShowAll) onShowAll(); else setAllChips(true); }}>+{hidden}</Button></li> : null}
       </ul>

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "look": "node scripts/look.mjs",
     "build:previews": "tsx scripts/build-preview-map.ts",
     "prebuild": "pnpm build:previews && pnpm build:agent-docs",
     "build:agent-docs": "tsx scripts/build-agent-docs.ts",

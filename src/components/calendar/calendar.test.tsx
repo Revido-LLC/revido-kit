@@ -59,7 +59,7 @@ describe("Calendar", () => {
     expect(within(header).queryByRole("button", { name: "Choose year, 2026" })).toBeNull();
     for (const name of ["Previous", "Next"]) {
       const button = within(header).getByRole("button", { name });
-      expect(button).toHaveClass("size-(--size-step-7)", "rounded-pill");
+      expect(button).toHaveClass("size-(--size-step-7)", "rounded-button");
       expect(button.querySelector("svg")).toHaveAttribute("stroke-width", "1.5");
     }
   });
@@ -180,7 +180,7 @@ describe("Calendar", () => {
       expect(header).not.toHaveClass("uppercase");
     }
     expect(document.querySelector('[data-slot="calendar-summary"]')).toHaveClass("font-medium", "text-foreground-secondary");
-    expect(screen.getByRole("button", { name: "Today" })).toHaveClass("rounded-pill");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveClass("rounded-button");
   });
 
   it("replaces today's dot with an inner ring when selected", () => {

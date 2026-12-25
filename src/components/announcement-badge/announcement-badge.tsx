@@ -65,9 +65,9 @@ export function AnnouncementBadge({
   const safeHref = isSafeHref(href) ? href : undefined;
 
   const classes = cn(
-    "inline-flex min-w-0 max-w-full items-center rounded-pill border py-1 ps-1 pe-2.5 text-xs font-medium",
+    "inline-flex min-w-0 max-w-full items-center rounded-badge border py-1 ps-1 pe-2.5 text-xs font-medium",
     safeHref ? interactiveChip : interactiveMotion,
-    "gap-2 rounded-pill",
+    "gap-2 rounded-badge",
     variant === "surface"
       ? "border-border bg-background-raised text-foreground"
       : cn("border-transparent", SOFT_SURFACE[tone], safeHref && SOFT_LINK_HOVER[tone]),
@@ -88,7 +88,7 @@ export function AnnouncementBadge({
       ) : (
         <span
           data-slot="announcement-badge-lead"
-          className="inline-flex h-(--size-step-5) shrink-0 items-center gap-1 rounded-pill bg-background-raised px-2 text-2xs font-medium text-foreground"
+          className="inline-flex h-(--size-step-5) shrink-0 items-center gap-1 rounded-badge bg-background-raised px-2 text-2xs font-medium text-foreground"
         >
           {leadIcon}
           {lead}

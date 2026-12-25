@@ -63,7 +63,7 @@ const badgeBase = cva(
   [
     // `border` is always present (transparent for soft) so a consumer can add
     // a border colour through className, as with the old shadcn Badge.
-    "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-pill border border-transparent font-medium",
+    "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-badge border border-transparent font-medium",
     "transition-colors duration-(--duration-fast) ease-standard",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-3)",
   ],
@@ -120,7 +120,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * A pill-shaped label: tint + text for a category, count or state.
+ * A small label: tint + text for a category, count or state. Corners follow
+ * the theme's `radius.badge` (a pill unless the theme changes it).
  *
  * Use one Badge for every chip-like label instead of local `*Badge` stylings.
  * For work-item status use StatusLabel (icon + text); never communicate

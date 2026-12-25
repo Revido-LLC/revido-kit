@@ -14,10 +14,10 @@ export const BUTTON_GROUP_SIZES = ["xs", "sm", "md", "lg"] as const;
 export type ButtonGroupSize = (typeof BUTTON_GROUP_SIZES)[number];
 
 /** Button variants a group can hand down; `link` is deliberately absent: a link is not a grouped action. */
-export const BUTTON_GROUP_VARIANTS = ["primary", "secondary", "outline", "ghost", "quiet", "danger"] as const;
+export const BUTTON_GROUP_VARIANTS = ["primary", "secondary", "outline", "primary-outline", "ghost", "quiet", "danger"] as const;
 export type ButtonGroupVariant = (typeof BUTTON_GROUP_VARIANTS)[number];
 
-export const BUTTON_GROUP_SHAPES = ["pill", "control"] as const;
+export const BUTTON_GROUP_SHAPES = ["button", "pill", "control"] as const;
 export type ButtonGroupShape = (typeof BUTTON_GROUP_SHAPES)[number];
 
 /** Style variants a group shares with the controls inside it. */
@@ -54,11 +54,16 @@ const ATTACHED_VERTICAL_CORNERS =
   "[&>*:first-child]:rounded-t-control [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:rounded-t-none [&>*:last-child]:rounded-b-control";
 
 /**
- * Outer corners keep the group's shape while interior corners are squared.
+ * Outer corners follow the theme's button corners, or the group's own shape, while interior corners are squared.
  * The `:not()` selectors outrank a child's own `rounded-*` utility, so an
  * attached group joins whatever Button shape the children carry.
  */
 const ATTACHED_CORNERS: Record<ButtonGroupShape, Record<ButtonGroupOrientation, string>> = {
+  button: {
+    horizontal:
+      "[&>*:first-child]:rounded-s-button [&>*:not(:last-child)]:rounded-e-none [&>*:not(:first-child)]:rounded-s-none [&>*:last-child]:rounded-e-button",
+    vertical: ATTACHED_VERTICAL_CORNERS,
+  },
   pill: {
     horizontal:
       "[&>*:first-child]:rounded-s-pill [&>*:not(:last-child)]:rounded-e-none [&>*:not(:first-child)]:rounded-s-none [&>*:last-child]:rounded-e-pill",
@@ -96,7 +101,7 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   size?: ButtonGroupSize;
   /** Action priority shared with the buttons through {@link useButtonGroupStyle}. */
   variant?: ButtonGroupVariant;
-  /** Pill (default) or control corners for the group's outer edge. */
+  /** Corners of the group's outer edge: `button` (default) follows the theme's buttons, `control` the fields, `pill` is always fully round. */
   shape?: ButtonGroupShape;
 }
 
@@ -149,7 +154,7 @@ export function ButtonGroup({
           orientation === "horizontal" ? "flex-row items-stretch" : "flex-col items-stretch [&>*]:w-full",
           isAttached
             ? cn(
-                ATTACHED_CORNERS[shape ?? "pill"][orientation],
+                ATTACHED_CORNERS[shape ?? "button"][orientation],
                 ATTACHED_SEAM[orientation],
                 // The focused button owns the seam: lift it so its ring is not clipped by a neighbour.
                 orientation === "vertical" && "[&>*:focus-visible]:z-raised",

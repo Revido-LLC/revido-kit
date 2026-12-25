@@ -53,7 +53,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `onSelectionChange` | `((keys: string[]) => void)` |  | Receive selection changes from the multi combo box; use it to synchronize controlled state. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected multi combo box input. |
 | `selectedKeys` | `string[]` |  | Controlled selected Keys for the multi combo box; provide it when the application owns this state. |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. |
 | `size` | `ControlSize` | `"md"` | Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
@@ -107,7 +107,7 @@ Usage fragment · Supply the application values shown below.
 - `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-badge` — Badges, tags and chips. A full pill unless the theme sets radius.badge. (9999px)
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 
 ## Related
@@ -269,9 +269,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame.",
       "default": "control"
     },
     "emptyState": {

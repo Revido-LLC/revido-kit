@@ -72,6 +72,6 @@ describe("buttonVariants merging", () => {
     expect(buttonVariants({})).toContain("h-control-height-md");
     expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
     expect(buttonVariants({ shape: "control" })).toContain("rounded-control");
-    expect(buttonVariants({ shape: "control" })).not.toContain("rounded-pill");
+    expect(buttonVariants({ shape: "control" })).not.toContain("rounded-button");
   });
 });

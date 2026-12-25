@@ -136,7 +136,7 @@ export function EditorComposer({
   };
   // A built-in send exists only when the app passes `sendAction` (as before the
   // redesign), so composers with their own send button never show two.
-  const send = stopAction ? <Button variant="primary" size={compact ? "icon-sm" : "icon"} aria-label={stopAction.label ?? t("Stop")} disabled={stopAction.isDisabled} onPress={stopAction.onPress} className="rounded-pill"><Square aria-hidden className="size-(--size-step-3-5) fill-current" /></Button> : sendAction ? <Button
+  const send = stopAction ? <Button variant="primary" size={compact ? "icon-sm" : "icon"} aria-label={stopAction.label ?? t("Stop")} disabled={stopAction.isDisabled} onPress={stopAction.onPress}><Square aria-hidden className="size-(--size-step-3-5) fill-current" /></Button> : sendAction ? <Button
     // Empty or busy: still focusable and announced (aria-disabled, as before the
     // redesign), muted rather than primary, and presses are ignored.
     variant={canSend && !sendAction.loading ? "primary" : "ghost"}
@@ -147,7 +147,7 @@ export function EditorComposer({
     aria-disabled={!canSend || sendAction.loading || undefined}
     loading={sendAction.loading}
     onPress={() => { if (canSend && !sendAction.isDisabled && !sendAction.loading) sendAction.onPress(); }}
-    className={cn("rounded-pill", (!canSend || sendAction.loading) && "bg-muted text-foreground-tertiary")}
+    className={cn((!canSend || sendAction.loading) && "bg-muted text-foreground-tertiary")}
   ><ArrowUp aria-hidden className="size-(--size-step-4)" /></Button> : null;
   const min = Number.isFinite(minHeight) ? Math.max(16, minHeight) : 64;
   const max = Number.isFinite(maxHeight)
@@ -264,7 +264,7 @@ export function EditorComposer({
           data-slot="editor-composer-footer"
           className="flex items-center gap-1"
         >
-          <div className="flex min-w-0 items-center gap-1">{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Tooltip content={attachAction.label ?? t("Attach file")}><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()} className="rounded-pill"><Plus aria-hidden /></Button></Tooltip></> : null}{footer?.left}</div>
+          <div className="flex min-w-0 items-center gap-1">{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Tooltip content={attachAction.label ?? t("Attach file")}><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()}><Plus aria-hidden /></Button></Tooltip></> : null}{footer?.left}</div>
           <div className="flex flex-1 shrink-0 items-center justify-end gap-1">{footer?.right}{!compact && send ? <span data-slot="editor-composer-send">{send}</span> : null}</div>
         </div>
       ) : null}

@@ -3,10 +3,10 @@ import { cva } from "class-variance-authority";
 /** The three semantic control heights. `compact` remains an alias for existing consumers. */
 export type ControlSize = "sm" | "md" | "lg" | "compact";
 export type ControlVariant = "default" | "subtle" | "ghost";
-/** Corner radius of a field frame. Same names and meaning as Button's `shape`; `control` (6px) is the default. */
-export type ControlShape = "control" | "pill";
+/** Corners of a field frame, with Button's `shape` names: `control` (default) is the field radius, `button` matches the theme's buttons, `pill` is always fully round. */
+export type ControlShape = "control" | "button" | "pill";
 
-const controlShapes = { control: "rounded-control", pill: "rounded-pill" } as const;
+const controlShapes = { control: "rounded-control", button: "rounded-button", pill: "rounded-pill" } as const;
 
 export const controlHeight = {
   sm: "h-control-height-sm",

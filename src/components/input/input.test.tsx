@@ -169,6 +169,12 @@ describe("Input and TextField shape", () => {
     expect(screen.getByLabelText("Pill")).not.toHaveClass("rounded-control");
   });
 
+  it("takes the corners of the theme's buttons with shape=button", () => {
+    const { container } = render(<><Input aria-label="Bare" shape="button" /><TextField aria-label="Amount" shape="button" startAdornment="EUR" /></>);
+    expect(screen.getByLabelText("Bare")).toHaveClass("rounded-button");
+    expect(container.querySelector("[data-slot=input-group]")).toHaveClass("rounded-button");
+  });
+
   it("TextField single line and adorned follow shape; multiline stays control", () => {
     const { container, rerender } = render(<TextField aria-label="Name" shape="pill" />);
     expect(container.querySelector("input")).toHaveClass("rounded-pill");

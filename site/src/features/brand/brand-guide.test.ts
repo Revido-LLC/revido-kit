@@ -1,3 +1,4 @@
+import { revidoTheme } from '@revido/kit/tokens';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_GUIDE, brandPromptSuffix, sanitizeBrandGuide, themeFromGuide } from './brand-model';
 
@@ -25,7 +26,7 @@ describe('themeFromGuide', () => {
   it('starts from the Kit defaults when untouched', () => {
     const theme = themeFromGuide({ ...DEFAULT_GUIDE, name: 'Acme' });
     expect(theme.name).toBe('Acme');
-    expect(theme.radius).toEqual({ control: 6, card: 8, dialog: 10 });
+    expect(theme.radius).toEqual(revidoTheme.radius);
     expect(theme.density).toBe('balanced');
   });
 

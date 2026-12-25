@@ -115,7 +115,7 @@ export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttrib
 const features = tableFeatures({});
 const same = (a: DataGridValue, b: DataGridValue) => JSON.stringify(a) === JSON.stringify(b);
 const keyFor = (row: string, column: string) => JSON.stringify([row, column]);
-const actionClass = "rounded-pill px-2 py-1 text-xs text-foreground-secondary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover pressed:bg-background-active active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none";
+const actionClass = "rounded-button px-2 py-1 text-xs text-foreground-secondary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover pressed:bg-background-active active:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none";
 
 interface Save extends DataGridCellCommit {
   status: "pending" | "saved" | "error";

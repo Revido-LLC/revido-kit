@@ -45,7 +45,7 @@ code use PhoneField.
 | `onChange` | `((country: string) => void)` |  | Called with the new ISO alpha-2 code (upper case), or `null` when cleared. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected combo box input. |
 | `preferredCountries` | `readonly string[]` |  | Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored. |
-| `shape` | `ControlShape` |  | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` |  | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` |  | `md` 32px (default) or `compact` 28px. |
 | `value` | `string` |  | The selected country as an ISO 3166-1 alpha-2 code (`"NL"`), or `null` for none (controlled). |
 | `variant` | `ControlVariant` |  | Visual treatment for the combo box; choose the variant that matches its context and emphasis. |
@@ -159,9 +159,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar."
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round."
     },
     "value": {
       "anyOf": [

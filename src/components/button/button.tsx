@@ -31,17 +31,19 @@ export const buttonVariants = cvaMerged(
   ],
   {
     variants: {
-      /** Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. */
+      /** Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. */
       variant: {
         primary: `bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${pressShadow}`,
         secondary: `bg-secondary text-secondary-foreground hover:bg-secondary-hover pressed:bg-background-active ${pressShadow}`,
         outline: `border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active ${pressShadow}`,
+        /** Outlined with brand-coloured text: a repeated action (one per row or card) beside a single filled primary. */
+        "primary-outline": `border border-input bg-background-control text-primary-text hover:bg-primary-subtle hover:text-primary-text-hover pressed:bg-primary/20 ${pressShadow}`,
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
         danger: `bg-destructive-subtle text-destructive hover:bg-destructive-subtle-hover pressed:bg-destructive/25 ${pressShadow}`,
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:text-primary-text-hover hover:underline pressed:opacity-75",
       },
-      /** Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. */
+      /** Button height: a compact size in dense toolbars, an icon size for icon-only buttons. */
       size: {
         xs: "h-(--size-step-6) px-2.5 text-xs",
         sm: `${controlHeight.sm} px-3 text-xs ${controlIconSize.sm}`,
@@ -52,16 +54,17 @@ export const buttonVariants = cvaMerged(
         icon: "size-control-height-md",
         "icon-lg": "size-control-height-lg",
       },
-      /** Pill by default. Use control to align shape with form and toolbar controls. */
-      shape: { pill: "rounded-pill", control: "rounded-control" },
+      /** `button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round. */
+      shape: { button: "rounded-button", pill: "rounded-pill", control: "rounded-control" },
     },
     compoundVariants: [
       { variant: "link", className: "h-auto px-0 rounded-none" },
       // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
       { variant: "primary", className: "aria-pressed:bg-primary-hover" },
       { variant: ["secondary", "outline", "ghost", "quiet"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
+      { variant: "primary-outline", className: "aria-pressed:bg-primary/20" },
     ],
-    defaultVariants: { variant: "primary", size: "md", shape: "pill" },
+    defaultVariants: { variant: "primary", size: "md", shape: "button" },
   },
 );
 
@@ -73,6 +76,7 @@ const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
   primary: "aria-disabled:hover:bg-primary",
   secondary: "aria-disabled:hover:bg-secondary",
   outline: "aria-disabled:hover:bg-background-control",
+  "primary-outline": "aria-disabled:hover:bg-background-control aria-disabled:hover:text-primary-text",
   ghost: "aria-disabled:hover:bg-transparent",
   quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary",
   danger: "aria-disabled:hover:bg-destructive-subtle",
@@ -82,6 +86,7 @@ const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> =
   primary: "aria-disabled:hover:bg-primary-hover",
   secondary: "aria-disabled:hover:bg-background-active",
   outline: "aria-disabled:hover:bg-background-active",
+  "primary-outline": "aria-disabled:hover:bg-primary/20",
   ghost: "aria-disabled:hover:bg-background-active",
   quiet: "aria-disabled:hover:bg-background-active",
 };
@@ -140,8 +145,8 @@ export interface ButtonProps extends NativeButtonProps, DocumentLinkAttributes, 
 }
 
 /**
- * The action primitive: pill-shaped, 32px by default, cobalt `primary`,
- * soft-tint `danger`. A default-tone Icon follows the label color.
+ * The action primitive: 32px by default, cobalt `primary`, soft-tint `danger`,
+ * with corners from the theme's `radius.button` (a pill unless the theme changes it). A default-tone Icon follows the label color.
  *
  * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
  * toggle; the pressed state is styled and announced. Don't pair it with

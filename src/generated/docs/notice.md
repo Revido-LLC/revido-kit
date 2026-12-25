@@ -29,7 +29,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "…` |  | Action control displayed by notice; provide it when users can act on the shown state. |
+| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "q…` |  | Action control displayed by notice; provide it when users can act on the shown state. |
 | `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
 | `emphasis` | `"quiet" \| "strong"` | `"quiet"` | `quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says). |
 | `showIcon` | `boolean` | `true` | Controls whether the notice icon is shown or enabled; set it when that state applies. |
@@ -139,6 +139,7 @@ Usage fragment · Supply the application values shown below.
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",

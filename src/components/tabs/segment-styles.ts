@@ -8,12 +8,12 @@ import { interactiveMotion, surfaceTier } from "../../lib/surface-styles";
 export const segmentStyles = {
   // A recessed track under a raised pill. The track is not an input surface: in dark mode
   // the control tier equals the raised tier and shadow-card is off, so the pill would vanish.
-  track: `inline-flex w-fit max-w-full items-center gap-0.5 rounded-pill ${surfaceTier.inset} p-0.5`,
+  track: `inline-flex w-fit max-w-full items-center gap-0.5 rounded-button ${surfaceTier.inset} p-0.5`,
   /** The selected pill's surface, painted by `SegmentIndicator` once it is measured. */
   pill: `${surfaceTier.raised} shadow-card`,
   segment: [
     // `relative` lifts the label above the sliding pill (a positioned sibling rendered before the segments).
-    "relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
+    "relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-button-inner font-medium",
     "text-foreground-secondary outline-none select-none",
     interactiveMotion,
     "hover:text-foreground hover:not-selected:bg-background-hover pressed:bg-background-active selected:bg-background-raised selected:text-foreground selected:shadow-card",

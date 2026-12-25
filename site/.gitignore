@@ -11,3 +11,4 @@ next-env.d.ts
 /public/components/
 
 /public/kit-release.json
+.look/

@@ -71,7 +71,7 @@ Usage fragment · Supply the application values shown below.
 - `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 
 ## Related
 

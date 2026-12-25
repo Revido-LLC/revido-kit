@@ -40,17 +40,17 @@ describe("state precedence: disabled beats hover and press", () => {
   });
 
   it("EXPLAINED_DISABLED_HOVER covers every buttonVariants variant", () => {
-    const variants = keys(button, /variant: \{/, /\n\s{6}\},/, /^\s{8}(\w+):/gm);
-    expect(variants).toEqual(expect.arrayContaining(["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"]));
+    const variants = keys(button, /variant: \{/, /\n\s{6}\},/, /^\s{8}"?([\w-]+)"?:/gm);
+    expect(variants).toEqual(expect.arrayContaining(["primary", "secondary", "outline", "primary-outline", "ghost", "quiet", "danger", "link"]));
     expect(button).toContain("const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string>");
-    const explained = keys(button, /const EXPLAINED_DISABLED_HOVER[^=]*= \{/, /\n\};/, /^\s{2}(\w+):/gm);
+    const explained = keys(button, /const EXPLAINED_DISABLED_HOVER[^=]*= \{/, /\n\};/, /^\s{2}"?([\w-]+)"?:/gm);
     expect(explained.sort()).toEqual([...variants].sort());
   });
 
   it("every explained disabled hover restates the variant's resting look on hover", () => {
     const block = /const EXPLAINED_DISABLED_HOVER[^=]*= \{([\s\S]*?)\n\};/.exec(button)?.[1] ?? "";
-    const classes = [...block.matchAll(/^\s{2}\w+: "([^"]*)"/gm)].map((match) => match[1]!);
-    expect(classes).toHaveLength(7);
+    const classes = [...block.matchAll(/^\s{2}"?[\w-]+"?: "([^"]*)"/gm)].map((match) => match[1]!);
+    expect(classes).toHaveLength(8);
     for (const className of classes) expect(className).toMatch(/^aria-disabled:hover:/);
   });
 

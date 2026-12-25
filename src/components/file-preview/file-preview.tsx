@@ -218,7 +218,7 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
     <div data-slot="file-preview-toolbar" className="flex h-(--size-step-10) shrink-0 items-center justify-between gap-2 border-b border-border bg-background-raised px-3">
       <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground-secondary" aria-live="polite">{doc ? t(total === 1 ? "1 page" : "{count} pages", { count: total }) : t("Loading preview…")}</span>
       <div className="flex shrink-0 items-center gap-1.5">
-        <div className="inline-flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-sunken p-0.5">
+        <div className="inline-flex items-center gap-0.5 rounded-button-outer border border-border-subtle bg-background-sunken p-0.5">
           <Tooltip content={t("Zoom out")}>
             <Button variant="ghost" size="icon-xs" aria-label={t("Zoom out")} disabled={!doc || zoom === 0} onPress={() => setZoom(value => Math.max(0, value - 1))}><Minus /></Button>
           </Tooltip>

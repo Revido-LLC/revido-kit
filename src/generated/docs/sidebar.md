@@ -104,6 +104,18 @@ Usage fragment · Supply the application values shown below.
 </SidebarItem>
 ```
 
+### Views on one page
+
+Rows that switch a mailbox, view or filter without leaving the page: aria-current="true" selects the row and announces it as the current item, not the current page.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SidebarItem icon={<Inbox />} aria-current={view === "inbox" ? "true" : undefined} onPress={() => setView("inbox")}>
+  Inbox
+</SidebarItem>
+```
+
 ### Primary action
 
 The app's one main action above the first group: a full-width primary button, an icon button in the rail.

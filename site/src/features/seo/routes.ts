@@ -7,6 +7,7 @@ export function sitemapPaths({componentSlugs, workflowSlugs}: {componentSlugs: r
     '/',
     '/components',
     '/examples',
+    '/playground',
     '/docs',
     '/build',
     ...workflowSlugs.map(slug => `/examples/${slug}`),

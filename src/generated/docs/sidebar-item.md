@@ -29,7 +29,7 @@ the accessible name. Navigating closes a peeking sidebar.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-current` | `"page"` |  | Router-provided current page; also selects the row when `isActive` is omitted. |
+| `aria-current` | `"page" \| "true"` |  | What the current row stands for: `page` (default) for a destination, `true` for a view, mailbox or filter switched on the same page. Also selects the row when `isActive` is omitted, so a router can provide it. |
 | `asChild` | `boolean` |  | Render your own link (e.g. Next's `<Link>` for prefetching) with item styles: `<SidebarItem asChild icon={…}><Link href="/x">Projects</Link></SidebarItem>`. |
 | `badge` | `ReactNode` |  | Trailing count or status, hidden in the rail. |
 | `badgeLabel` | `string` |  | Accessible text for an icon-only badge, such as "Pinned". |
@@ -39,7 +39,7 @@ the accessible name. Navigating closes a peeking sidebar.
 | `disabledReason` | `string` |  | Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. |
 | `href` | `string` |  | Destination (routed through KitProvider's navigate). |
 | `icon` | `ReactNode` |  | Leading 16px icon (required for a readable rail). |
-| `isActive` | `boolean` |  | Current page: tinted row, `aria-current="page"`. |
+| `isActive` | `boolean` |  | Current item: tinted row, `aria-current="page"` unless `aria-current` says otherwise. |
 | `isDisabled` | `boolean` | `false` | Disable navigation or the action while retaining its reason. |
 | `onPress` | `(() => void)` |  | Action instead of navigation. |
 | `tooltip` | `string` |  | Plain-text label for the rail tooltip when `children` isn't a string. |
@@ -109,7 +109,7 @@ const [active, setActive] = useState("home");
     },
     "isActive": {
       "type": "boolean",
-      "description": "Current page: tinted row, `aria-current=\"page\"`."
+      "description": "Current item: tinted row, `aria-current=\"page\"` unless `aria-current` says otherwise."
     },
     "badge": {
       "x-kit": "node",
@@ -158,7 +158,10 @@ const [active, setActive] = useState("home");
   "patternProperties": {
     "^aria-(current)$": {
       "type": "string",
-      "const": "page"
+      "enum": [
+        "page",
+        "true"
+      ]
     }
   }
 }

@@ -48,9 +48,13 @@ export function themeVariables(theme: ThemeInput, mode: Mode, transform: ColorTr
   return variables;
 }
 
-/** CSS custom properties per theme × mode. The default theme owns :root. */
+/**
+ * CSS custom properties per theme × mode. The first theme owns `:root`, so an
+ * app writes `renderTokensCss([theme], clampToSrgb)` to a file and imports it
+ * after `@revido/kit/css` to restyle the whole app.
+ */
 export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform = (c) => c): string {
-  let out = HEADER("CSS custom properties for every Revido Kit token, per theme and colour mode.");
+  let out = "/* GENERATED from a Kit theme by renderTokensCss() — do not edit. Change the theme and render it again; inside the Kit, edit src/tokens/ and run `pnpm build`. */\n";
   for (const [i, theme] of themes.entries()) {
     const tokens = transformed(defineTokens(theme), transform);
     const base = i === 0 ? ":root, .light" : `[data-kit-theme="${theme.name}"]`;
@@ -58,8 +62,9 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
     out += `\n/* ── ${theme.name} ── */\n`;
     const primitives = scaleEntries(theme).map(({ name, value }) => `  --${name}: ${transform(value)};`);
     out += block(base, "light", [...primitives, ...tokens.map((t) => declaration(t, t.light, "light"))]);
-    // Every colour is restated in dark mode (explicit parity); other tokens only when they differ.
-    const darkTokens = tokens.filter((t) => t.dark !== undefined && (t.type === "color" || t.dark !== t.light));
+    // Every colour and shadow is restated in dark mode, so an app's theme file also wins over the Kit's own `.dark`
+    // in a nested dark region; other tokens only when they differ.
+    const darkTokens = tokens.filter((t) => t.dark !== undefined && (t.type === "color" || t.type === "shadow" || t.dark !== t.light));
     out += block(dark, "dark", darkTokens.map((t) => declaration(t, t.dark!, "dark")));
   }
   return out;
@@ -80,6 +85,11 @@ ${colors.join("\n")}
   --radius-card: var(--radius-card);
   --radius-dialog: var(--radius-dialog);
   --radius-pill: var(--radius-pill);
+  --radius-button: var(--radius-button);
+  /* One 2px inset in or out, so a selected tab fits its track and a toolbar fits the buttons it holds. */
+  --radius-button-inner: calc(var(--radius-button) - 0.125rem);
+  --radius-button-outer: calc(var(--radius-button) + 0.125rem);
+  --radius-badge: var(--radius-badge);
   --radius-sm: calc(var(--radius-control) - 0.125rem);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);

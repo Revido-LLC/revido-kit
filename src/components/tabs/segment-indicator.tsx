@@ -121,7 +121,7 @@ export function SegmentIndicator({ box, animated, slot, className }: SegmentIndi
         // direction-exception: indicator uses measured physical coordinates
 
         // position-exception: animated indicator overlays measured tabs
-        "pointer-events-none absolute top-0 left-0 rounded-pill",
+        "pointer-events-none absolute top-0 left-0 rounded-button-inner",
         segmentStyles.pill,
         animated && "transition-[transform,width,height] duration-(--duration-base) ease-emphasized motion-reduce:transition-none",
         className,

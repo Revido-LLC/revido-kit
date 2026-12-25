@@ -49,7 +49,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id (`null` when cleared). |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected combo box input. |
 | `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the combo box; choose the variant that matches its context and emphasis. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
@@ -332,9 +332,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
     },
     "label": {

@@ -67,8 +67,8 @@ describe("ButtonGroup", () => {
     const group = screen.getByRole("group", { name: "Actions" });
     expect(group.getAttribute("data-attached")).toBe("");
     expect(group).toHaveClass(
-      "[&>*:first-child]:rounded-s-pill",
-      "[&>*:last-child]:rounded-e-pill",
+      "[&>*:first-child]:rounded-s-button",
+      "[&>*:last-child]:rounded-e-button",
       "[&>*:not(:last-child)]:rounded-e-none",
       "[&>*:not(:first-child)]:rounded-s-none",
       "[&>*:not(:first-child)]:border-s-0",
@@ -133,7 +133,14 @@ describe("ButtonGroup", () => {
     );
     const group = screen.getByRole("group", { name: "Actions" });
     expect(group).toHaveClass("[&>*:first-child]:rounded-s-control", "[&>*:last-child]:rounded-e-control");
-    expect(group.className).not.toContain("rounded-s-pill");
+    expect(group.className).not.toContain("rounded-s-button");
+  });
+
+  it("stays round in every theme when attached with shape=pill", () => {
+    render(<ButtonGroup aria-label="Actions" isAttached shape="pill"><Button>One</Button></ButtonGroup>);
+    const group = screen.getByRole("group", { name: "Actions" });
+    expect(group).toHaveClass("[&>*:first-child]:rounded-s-pill", "[&>*:last-child]:rounded-e-pill");
+    expect(group.className).not.toContain("rounded-s-button");
   });
 
   it("forwards aria-label and aria-labelledby to the group", () => {

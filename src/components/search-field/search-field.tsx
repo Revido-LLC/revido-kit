@@ -33,7 +33,7 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
   size?: FieldSize;
   /** Visual treatment for the search field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /** @default "Search" */
   /** Hint shown before a value is entered; use it to suggest the expected search field input. */

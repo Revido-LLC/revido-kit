@@ -64,7 +64,7 @@ show an amount use Amount. Works in native forms (`name`) and with React Hook Fo
 | `onFocus` | `((event: FocusEvent<HTMLInputElement, Element>) => void)` |  | Called when the input gets the focus; its content is selected. |
 | `placeholder` | `string` |  | Hint shown while the field is empty, such as `"0"`. |
 | `separators` | `NumberSeparators` |  | The characters amounts are written with, such as `{ decimal: ",", group: " " }`. Default: the locale's. Set them for a language the browser has no number data for. |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame: `control` (default) for forms, `pill` for toolbars. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch. |
 | `startAdornment` | `ReactNode` |  | A unit before the amount. Replaces the currency symbol. |
 | `value` | `number` |  | The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`. |
@@ -311,9 +311,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
     },
     "align": {

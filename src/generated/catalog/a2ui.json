@@ -1735,7 +1735,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Pill-shaped label: a soft tint plus text for a category, count or state."
+      "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme."
     },
     "BarChart": {
       "type": "object",
@@ -2067,6 +2067,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -2077,7 +2078,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
           "default": "primary"
         },
         "size": {
@@ -2099,7 +2100,7 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons.",
           "default": "md"
         },
         "shape": {
@@ -2107,6 +2108,7 @@
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -2115,8 +2117,8 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls.",
-          "default": "pill"
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round.",
+          "default": "button"
         },
         "asChild": {
           "type": "boolean",
@@ -2195,7 +2197,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Primary, quieter and soft-tint danger intents; corners follow the theme's radius.button, a pill in the Revido theme. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
     },
     "ButtonGroup": {
       "type": "object",
@@ -2240,6 +2242,7 @@
             "ghost",
             "outline",
             "primary",
+            "primary-outline",
             "quiet",
             "secondary"
           ],
@@ -2248,10 +2251,11 @@
         "shape": {
           "type": "string",
           "enum": [
+            "button",
             "control",
             "pill"
           ],
-          "description": "Pill (default) or control corners for the group's outer edge."
+          "description": "Corners of the group's outer edge: `button` (default) follows the theme's buttons, `control` the fields, `pill` is always fully round."
         },
         "children": {
           "x-kit": "node"
@@ -4194,9 +4198,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
         "label": {
@@ -5139,6 +5144,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -5149,7 +5155,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
         },
         "size": {
           "anyOf": [
@@ -5170,13 +5176,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -5185,7 +5192,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -5920,9 +5927,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar."
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round."
         },
         "value": {
           "anyOf": [
@@ -6183,9 +6191,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
         "align": {
@@ -7213,9 +7222,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant.",
           "default": "control"
         },
         "emptyLabel": {
@@ -7339,9 +7349,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant.",
           "default": "control"
         },
         "emptyLabel": {
@@ -7622,6 +7633,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -7632,7 +7644,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
           "default": "secondary"
         },
         "size": {
@@ -7654,13 +7666,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -7669,7 +7682,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -11955,6 +11968,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -13554,6 +13568,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -13564,7 +13579,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
         },
         "size": {
           "anyOf": [
@@ -13585,13 +13600,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -13600,7 +13616,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "reloadDocument": {
           "type": "boolean",
@@ -14208,9 +14224,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
         "children": {
@@ -14463,6 +14480,7 @@
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -14471,7 +14489,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -15302,6 +15320,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -15312,7 +15331,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
         },
         "size": {
           "anyOf": [
@@ -15333,13 +15352,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -15348,7 +15368,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -17572,9 +17592,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame.",
           "default": "control"
         },
         "emptyState": {
@@ -17666,6 +17687,7 @@
                     "primary",
                     "secondary",
                     "outline",
+                    "primary-outline",
                     "ghost",
                     "quiet",
                     "danger",
@@ -17806,9 +17828,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
         "showStepper": {
@@ -19270,6 +19293,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -19280,7 +19304,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
           "default": "secondary"
         },
         "size": {
@@ -19302,13 +19326,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -19317,7 +19342,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -23948,6 +23973,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -23958,7 +23984,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
         },
         "size": {
           "anyOf": [
@@ -23979,13 +24005,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -23994,7 +24021,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -24170,9 +24197,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
         "placeholder": {
@@ -24701,9 +24729,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
         "id": {
@@ -25591,6 +25620,7 @@
                 "primary",
                 "secondary",
                 "outline",
+                "primary-outline",
                 "ghost",
                 "quiet",
                 "danger",
@@ -25601,7 +25631,7 @@
               "type": "null"
             }
           ],
-          "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+          "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
           "default": "secondary"
         },
         "size": {
@@ -25623,13 +25653,14 @@
               "type": "null"
             }
           ],
-          "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+          "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
         },
         "shape": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
+                "button",
                 "pill",
                 "control"
               ]
@@ -25638,7 +25669,7 @@
               "type": "null"
             }
           ],
-          "description": "Pill by default. Use control to align shape with form and toolbar controls."
+          "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
         "asChild": {
           "type": "boolean",
@@ -25975,7 +26006,7 @@
         },
         "isActive": {
           "type": "boolean",
-          "description": "Current page: tinted row, `aria-current=\"page\"`."
+          "description": "Current item: tinted row, `aria-current=\"page\"` unless `aria-current` says otherwise."
         },
         "badge": {
           "x-kit": "node",
@@ -26024,7 +26055,10 @@
       "patternProperties": {
         "^aria-(current)$": {
           "type": "string",
-          "const": "page"
+          "enum": [
+            "page",
+            "true"
+          ]
         }
       },
       "description": "One navigation row: icon + label, 32px, tinted when active."
@@ -26713,7 +26747,7 @@
         "label",
         "children"
       ],
-      "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction."
+      "description": "Primary action plus alternatives in one button: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction."
     },
     "StackedBarChart": {
       "type": "object",
@@ -28288,9 +28322,10 @@
           "type": "string",
           "enum": [
             "control",
+            "button",
             "pill"
           ],
-          "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+          "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`.",
           "default": "control"
         },
         "startAdornment": {

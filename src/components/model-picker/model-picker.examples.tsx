@@ -41,7 +41,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: ["A conversation can switch between available AI models.", "Draft P6: use server catalog shortLabel values after inline chips and reasoning UI receive approval."],
     whenNotToUse: ["Only one model is available; show its name as text."],
     keyboard: ["Enter / Space — open", "Arrow keys / type-ahead — find a model", "Enter — select", "Escape — close"],
-    tokens: ["background-raised", "foreground-secondary", "border", "primary-subtle", "radius-pill"],
+    tokens: ["background-raised", "foreground-secondary", "border", "primary-subtle", "radius-button", "radius-badge", "radius-pill"],
     related: ["Popover", "SearchField", "Button"],
     preview: () => <ModelChoice />,
     controls: { size: { type: "select", options: ["sm", "md"], default: "sm" }, disabled: { type: "boolean", default: false } },

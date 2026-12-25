@@ -43,7 +43,8 @@ describe("frozen semantic baseline", () => {
   // Deliberate dark-mode changes: the four feedback roles were re-tuned, and muted/secondary
   // were lifted a step because they equalled the card/popover surfaces they sit on. Control borders and
   // tertiary text (placeholders) went up for 3:1 and 4.5:1 on every surface: see "theme controls" in contrast.test.ts.
-  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary|input|foreground-tertiary|muted-foreground)$/;
+  // shadow-card is an invisible shadow instead of `none`, which cancelled every ring stacked with it.
+  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary|input|foreground-tertiary|muted-foreground|shadow-card)$/;
   // Deliberate interactive-state token changes in both modes (Hendriks audit):
   // border-strong separated from input, and hover/active/selected steps widened.
   // primary-hover now moves away from its label colour, so the label keeps AA for any brand.

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type Ref } from "react";
 import { flushSync } from "react-dom";
+import { useAfterPress } from "../../hooks/use-after-press";
 import { useControllableState } from "../../hooks/use-controllable-state";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
@@ -61,6 +62,8 @@ export function RecipientFields({
   const [isActive, setActive] = useState(false);
   const inputs = useRef<Partial<Record<Line, HTMLInputElement | null>>>({});
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hasLeft = useRef(false);
+  const afterPress = useAfterPress();
   const plain = variant === "plain";
   const dragType = (line: Line) => `kit-recipient-${id}-${line}`;
   const locked = isDisabled || isReadOnly;
@@ -81,6 +84,7 @@ export function RecipientFields({
   }
 
   function onFocus(line?: Line) {
+    hasLeft.current = false;
     clearTimeout(leaving.current);
     setActive(true);
     // The line in use stays when its last chip goes.
@@ -90,12 +94,14 @@ export function RecipientFields({
   function onBlur(event: FocusEvent<HTMLElement>) {
     if (event.target.ownerDocument.activeElement === event.target) return;
     clearTimeout(leaving.current);
-    leaving.current = setTimeout(() => {
+    hasLeft.current = true;
+    leaving.current = setTimeout(() => afterPress(() => {
+      if (!hasLeft.current) return;
       // Text that did not fit still waits in its line, so that line and the group stay open.
       const waiting = LINES.filter((line) => inputs.current[line]?.value.trim());
       setActive(waiting.length > 0);
       setOpened(new Set(waiting));
-    }, 0);
+    }), 0);
   }
 
   const change = (line: Line, next: Recipient[]) => setPeople({ ...value, [line]: next });
@@ -118,7 +124,8 @@ export function RecipientFields({
       role="group"
       aria-label={ariaLabel ?? t("Recipients")}
       data-slot="recipient-fields"
-      onFocus={() => onFocus()}
+      // The folded line opens on its click. Focus comes before that, and would take the button away from under it.
+      onFocus={isFolded ? undefined : () => onFocus()}
       onBlur={onBlur}
       className={cn("flex min-w-0 flex-col", !plain && "gap-3", className)}
     >

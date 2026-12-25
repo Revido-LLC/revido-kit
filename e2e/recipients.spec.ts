@@ -65,6 +65,9 @@ test("the keyboard walks, edits, moves and removes chips", async ({ page }) => {
   await page.keyboard.press("Backspace");
   await expect(chip(page, /Amir/)).toBeFocused();
   await expect(page.getByRole("tooltip")).toHaveText("Amir Haddad 3 <person3@example.com>");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  await expect(chip(page, /Amir/)).toBeFocused();
   await page.keyboard.press("Backspace");
   await expect(field(page)).toBeFocused();
   expect(await emails(page)).toEqual(["person1@example.com", "person2@example.com"]);
@@ -140,6 +143,15 @@ test("Cc and Bcc open, fold away empty, and all lines fold to one", async ({ pag
   await expect(field(page, "Cc")).toHaveCount(0);
 });
 
+test("a click on a button under the field arrives although the lines fold and grow", async ({ page }) => {
+  await page.goto("/recipients.html?count=5&bcc=2&fold&variant=plain");
+  await page.getByRole("button", { name: /and 3 more/ }).click();
+  await field(page).pressSequentially("last@example.com");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByTestId("sent")).toContainText("last@example.com");
+  await expect(page.getByRole("button", { name: /and 4 more/ })).toBeVisible();
+});
+
 test("a plain row is 40px and its buttons stay on the To line", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const count of [0, 1]) {
@@ -151,6 +163,27 @@ test("a plain row is 40px and its buttons stay on the To line", async ({ page })
   const cc = (await page.getByRole("button", { name: "Add Cc" }).boundingBox())!;
   expect(cc.y - row.y).toBeLessThan(40);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("a chip as wide as the row ends in an ellipsis and keeps its focus ring", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const query of ["variant=plain&composer", "variant=plain&composer&cc=5&bcc=5", "wrong"]) {
+    await page.goto(`/recipients.html?count=5&long&${query}`);
+    const chips = page.locator('[data-slot="recipient-field-chip"]');
+    await expect(chips.first()).toBeVisible();
+    for (const { start, end, height } of await chips.evaluateAll((all) => all.map((element) => {
+      const chip = element.getBoundingClientRect();
+      const row = element.closest('[data-slot="recipient-field-control"]')!.firstElementChild!.getBoundingClientRect();
+      return { start: chip.left - row.left, end: row.right - chip.right, height: chip.height };
+    }))) {
+      // 2px for the ring: the row scrolls when it grows tall, so it cuts off whatever is outside.
+      expect(start).toBeGreaterThanOrEqual(2);
+      expect(end).toBeGreaterThanOrEqual(2);
+      expect(height).toBe(28);
+    }
+    const long = chips.filter({ hasText: "very-long-mailbox" }).locator('[data-slot="chip-label"]');
+    expect(await long.evaluate((label) => label.scrollWidth > label.clientWidth && getComputedStyle(label).textOverflow === "ellipsis")).toBe(true);
+  }
 });
 
 test("a screen reader gets names, states and changes", async ({ page }) => {

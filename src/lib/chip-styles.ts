@@ -87,6 +87,8 @@ export const pressableFrame = [
 export const pressableFill = {
   off: "has-[>[data-press][data-hovered]]:bg-secondary has-[>[data-press][data-pressed]]:bg-secondary-hover",
   on: "has-[>[data-press][data-hovered]]:border-primary/70 has-[>[data-press][data-pressed]]:border-primary",
+  /** Off, for a chip that is pressable itself, without a button inside to fill it: a chip in a keyboard list. */
+  self: "hover:bg-secondary active:bg-secondary-hover",
 } as const;
 
 export type ChipStatusTone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";

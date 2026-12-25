@@ -94,7 +94,7 @@ function LoadedBody({ outcome, children }: { outcome: "text" | "error"; children
 }
 
 function ThreadList() {
-  return <div className="flex min-w-0 flex-col divide-y divide-border-subtle">
+  return <div className="flex justify-center"><div className="flex w-full max-w-3xl min-w-0 flex-col divide-y divide-border-subtle">
     <EmailThread subject="Order 48213: delivery is a week late" count={6} sender={mark.name} time="09:12" unread defaultExpanded={false}>
       <EmailMessage sender={anna.name} email={anna.email} senderLabel="Team" to={[mark]} time="Yesterday" snippet="Good news: the new delivery is confirmed for Friday."><LoadedBody outcome="error">{null}</LoadedBody></EmailMessage>
       <EmailMessage sender={mark.name} email={mark.email} to={[support]} time="Today, 09:12"><LoadedBody outcome="text"><p>Friday works, but only before noon.</p></LoadedBody></EmailMessage>
@@ -105,7 +105,7 @@ function ThreadList() {
     <EmailThread subject="Invoice 2026-0418" count={1} sender="Noordlicht Finance" time="16 Oct" meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
       <EmailMessage sender="Noordlicht Finance" email="finance@noordlicht.example" to={[mark]} time="16 Oct 2026, 08:00" text="Please find your invoice attached." />
     </EmailThread>
-  </div>;
+  </div></div>;
 }
 
 function SendingStates() {

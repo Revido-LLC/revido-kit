@@ -10,6 +10,14 @@ import { DescriptionList } from "./description-list";
 afterEach(cleanup);
 
 describe("DescriptionList", () => {
+  it("lines terms and values up in two columns when inline", () => {
+    render(<DescriptionList layout="inline" items={[{ term: "From", details: "Mark" }]} />);
+    const list = screen.getByText("From").closest("dl")!;
+    expect(list.className).toContain("grid-cols-[auto_minmax(0,1fr)]");
+    expect(list.className).not.toContain("@md/description-list");
+    expect(screen.getByText("Mark").parentElement!.className).toContain("grid-cols-subgrid");
+  });
+
   it("chooses columns from the container with the columns prop, auto by default", () => {
     const items = [{ term: "A", details: "a" }];
     const cls = (columns?: 1 | 2 | 3 | "auto") => render(<DescriptionList items={items} columns={columns} />).container.querySelector("dl")!.className;

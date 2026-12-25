@@ -108,7 +108,7 @@ function Contacts({ people }: { people: readonly Partial<EmailContact>[] }) {
 }
 
 /** Takes focus only while there is something to scroll, so the keyboard reaches all of a wide table or a long list. */
-function ScrollRegion({ fade = false, children, className, ...props }: HTMLAttributes<HTMLDivElement> & { fade?: boolean }) {
+function ScrollRegion({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
   useEffect(() => {
@@ -120,12 +120,12 @@ function ScrollRegion({ fade = false, children, className, ...props }: HTMLAttri
     for (const child of element.children) observer.observe(child);
     return () => observer.disconnect();
   }, [children]);
-  return <div {...props} ref={ref} tabIndex={scrolls ? 0 : undefined} className={cn("min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-ring", scrolls && "scrollbar-subtle", scrolls && fade && "ltr:scroll-fade-x", className)}>{children}</div>;
+  return <div {...props} ref={ref} tabIndex={scrolls ? 0 : undefined} className={cn("min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-ring", scrolls && "scrollbar-subtle", className)}>{children}</div>;
 }
 
-/** The body at full width: only something wide in it, such as a table, scrolls. */
+/** The body at full width, in the reading direction of its own text. Something wide in it, such as a table, scrolls. */
 function EmailBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <ScrollRegion {...props} fade className={cn("flex flex-col gap-3 overflow-x-auto rounded-sm", READING, CONTENT, className)} />;
+  return <ScrollRegion dir="auto" {...props} className={cn("flex flex-col gap-3 overflow-x-auto rounded-sm", READING, CONTENT, className)} />;
 }
 
 /**
@@ -203,7 +203,10 @@ export function EmailMessage({
       after={<>
         {senderLabel ? <span data-slot="email-sender-label" className="flex shrink-0">{typeof senderLabel === "string" ? <Badge size="sm" variant="outline">{senderLabel}</Badge> : senderLabel}</span> : null}
         {/* Takes what the name leaves over; with too little room it wraps to a second line, which is clipped. */}
-        {email && expanded ? <span className="hidden h-(--size-step-5) min-w-0 flex-1 basis-0 flex-wrap overflow-hidden @md/email:flex"><span className="h-(--size-step-5)" /><bdi dir="ltr" data-slot="email-address" className="min-w-(--size-step-24) flex-1 basis-0 truncate text-body leading-5 text-foreground-tertiary">{`<${email}>`}</bdi></span> : null}
+        {email && expanded ? <span className="hidden h-(--size-step-5) min-w-0 flex-1 basis-0 flex-wrap overflow-hidden @md/email:flex"><span className="h-(--size-step-5)" /><bdi dir="ltr" data-slot="email-address" className={
+          // direction-exception: an address always reads left to right, but stays next to the name
+          "min-w-(--size-step-24) flex-1 basis-0 truncate text-body leading-5 text-foreground-tertiary rtl:text-right"
+        }>{`<${email}>`}</bdi></span> : null}
       </>}
       status={statusContent || meta ? <>
         {statusContent}

@@ -588,6 +588,17 @@ offline recovery and app-owned version conflicts. The editor remains immediately
 editable while the initial server load fences writes. See [draft persistence](./CHAT.md#draft-persistence)
 for load/save contracts, late-load merging, flush and English/Dutch status copy.
 
+## Email
+
+To show an email someone received or sent, use `EmailMessage`, and `EmailThread` for a conversation with one subject.
+To send one, use `renderEmail` from `@revido/kit/email`; to write one, use the editor with `profile="email"`.
+
+- The body is `text`, or `children` for HTML the app has sanitised, in `<Prose density="compact">`. A wide table scrolls inside the email.
+- `to`, `cc` and `bcc` are lists of `{ email, name?, isMe? }`. The line under the sender always mentions a copy.
+- In an `EmailThread` the newest and unread emails start open and older ones fold. A body mounts on first opening, so a component in it can load it.
+- Give the thread `defaultExpanded={false}` for a list of threads that open in place.
+- `status="draft"` is a prepared email that has not been sent.
+
 ## Message review and shell controls
 
 Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view. Its default neutral treatment is unchanged. `CommandTrigger` opens an app-owned command palette; it is a button, with optional `onSearchText` for type-to-search.

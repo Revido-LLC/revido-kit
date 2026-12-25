@@ -11,7 +11,7 @@ description: Use when building, editing, or composing React UI screens, forms, d
 
 - **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
 
-- **Email:** transactional emails use `renderEmail` from `@revido/kit/email`, see [references/email.md](references/email.md).
+- **Email:** transactional emails use `renderEmail` from `@revido/kit/email`, see [references/email.md](references/email.md). To show an email someone received or sent, use `EmailMessage`.
 
 ## Look It Up Before You Write
 

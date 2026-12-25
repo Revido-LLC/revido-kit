@@ -16,6 +16,17 @@ describe("AttachmentCard", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("tints the square per kind of file only at the large size", () => {
+    const item = { id: "one", name: "offer.pdf", type: "application/pdf", size: 100 };
+    const { container, rerender } = render(<AttachmentCard item={item} />);
+    const tile = () => container.querySelector('[data-slot="attachment-card"] > [aria-hidden]')!.className;
+    expect(tile()).toContain("bg-muted");
+    rerender(<AttachmentCard item={item} size="lg" />);
+    expect(tile()).toContain("bg-badge-category-3");
+    rerender(<AttachmentCard item={{ ...item, name: "notes.md", type: "text/markdown" }} size="lg" />);
+    expect(tile()).toContain("bg-muted");
+  });
+
   it("falls back to the file card when a thumbnail fails", () => {
     const { container } = render(<AttachmentCard item={{ id: "photo", name: "broken.png", type: "image/png", size: 5, previewUrl: "/broken.png" }} />);
     fireEvent.error(screen.getByRole("img", { name: "broken.png" }));

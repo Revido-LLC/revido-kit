@@ -2,6 +2,8 @@
 
 Transactional emails use one layout, `renderEmail` from `@revido/kit/email`. It is plain string building with no React, so any server can call it. Do not write email HTML, colors or a header of your own in an app.
 
+To send an email, use `renderEmail`; to show an email someone received or sent, use `EmailMessage` and `EmailThread` from `@revido/kit`.
+
 ```ts
 import { emailActions, emailDetails, emailHtml, emailParagraphs, renderEmail, renderEmailText, type EmailProps } from "@revido/kit/email";
 

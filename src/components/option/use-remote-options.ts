@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useKitMessages } from "../providers/kit-messages";
+import { useKitMessages } from "../../providers/kit-messages";
 
 /**
  * Options from the server for the text in a search input (MultiComboBox, RecipientField). A newer search, `isDisabled`

@@ -7,7 +7,6 @@ import {
   Button as AriaButton, ComboBox as AriaComboBox, ComboBoxStateContext, ComboBoxValue, Group, Input, ListBox,
   ListBoxItem, Popover, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
-import { useRemoteOptions } from "../../hooks/use-remote-options";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
@@ -15,6 +14,7 @@ import { chipRemoveButton } from "../../lib/surface-styles";
 import { badgeVariants, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
+import { useRemoteOptions } from "../option/use-remote-options";
 import { Spinner } from "../spinner/spinner";
 
 /** Searchable option; semantic tones are shared with Badge and DataGrid. */

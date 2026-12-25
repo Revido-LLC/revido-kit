@@ -101,7 +101,9 @@ export function RecipientFields({
   const change = (line: Line, next: Recipient[]) => setPeople({ ...value, [line]: next });
   function move(from: Line, to: Line, index: number) {
     const person = value[from][index];
-    if (person) setPeople({ ...value, [from]: value[from].filter((_, position) => position !== index), [to]: [...value[to], person] });
+    if (!person) return undefined;
+    setPeople({ ...value, [from]: value[from].filter((_, position) => position !== index), [to]: [...value[to], person] });
+    return person;
   }
 
   const setInput = {
@@ -144,16 +146,17 @@ export function RecipientFields({
               const other = LINES.find((candidate) => candidate !== line && value[candidate].some((person) => recipientKey(person) === key));
               return other && labels[other];
             }}
-            moves={LINES.filter((other) => other !== line).map((other) => ({ id: other, label: labels[other], onMove: (index) => move(line, other, index) }))}
+            moves={LINES.filter((other) => other !== line).map((other) => ({ id: other, label: labels[other], onMove: (index) => void move(line, other, index) }))}
             drag={{
               type: dragType(line),
               accepts: LINES.filter((other) => other !== line).map(dragType),
+              field: labels[line],
               onDrop: (type, index) => move(LINES.find((other) => dragType(other) === type)!, line, index),
             }}
             end={line === "to" && hidden.length ? (
               <div className="flex items-center gap-1">
                 {hidden.map((other) => (
-                  <Button key={other} variant="quiet" size="xs" isDisabled={isDisabled} aria-label={t("Add {field}", { field: labels[other] })} onPress={() => open(other)}>{labels[other]}</Button>
+                  <Button key={other} variant="quiet" size="xs" aria-label={t("Add {field}", { field: labels[other] })} onClick={() => open(other)}>{labels[other]}</Button>
                 ))}
               </div>
             ) : undefined}
@@ -187,21 +190,21 @@ function FoldedLine({ value, labels, plain, name, onOpen }: {
     <button
       type="button"
       aria-expanded={false}
-      data-slot="recipient-folded"
+      data-slot="recipient-fields-folded"
       onClick={onOpen}
       className={cn(
         "flex min-w-0 cursor-pointer items-center gap-1 text-start text-body text-foreground",
         plain ? cn("h-(--size-step-7) flex-1 rounded-sm", focusRing) : cn(controlMultilineVariants(), "min-h-control-height-md"),
       )}
     >
-      {names.length ? <span className="min-w-0 truncate">{names.join(", ")}</span> : null}
-      {rest ? <span className="shrink-0">{t("and {count} more", { count: rest })}</span> : null}
+      {names.length ? <span className="min-w-0 truncate">{names.join(", ")}</span> : null}{" "}
+      {rest ? <span className="shrink-0">{t("and {count} more", { count: rest })}</span> : null}{" "}
       {bcc ? <span className="shrink-0 text-foreground-tertiary">{names.length ? "· " : ""}{t("{count} in Bcc", { count: bcc })}</span> : null}
     </button>
   );
   const label = visible.length ? labels.to : labels.bcc;
   return (
-    <div data-slot="recipient-folded-line" className={plain ? "flex min-w-0 items-center gap-2 border-b border-border-subtle pt-1.5 pb-1.25" : fieldStyles.root}>
+    <div data-slot="recipient-fields-line" className={plain ? "flex min-w-0 items-center gap-2 border-b border-border-subtle pt-1.5 pb-1.25" : fieldStyles.root}>
       <span className={plain ? "min-w-(--size-step-8) shrink-0 text-body text-foreground-tertiary" : fieldStyles.label}>{label}</span>
       {line}
       {name ? LINES.flatMap((key) => value[key].map(({ email }) => <input key={`${key} ${email}`} type="hidden" name={`${name}.${key}`} value={email} />)) : null}

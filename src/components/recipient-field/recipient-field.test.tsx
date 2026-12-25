@@ -331,7 +331,7 @@ describe("chips", () => {
     act(() => { vi.advanceTimersByTime(500); });
     expect(screen.getByRole("tooltip")).toHaveTextContent("mark@example.com");
     fireEvent.mouseOver(document.body);
-    fireEvent.mouseLeave(chip(/Mark/).closest('[data-slot="recipient-control"]')!);
+    fireEvent.mouseLeave(chip(/Mark/).closest('[data-slot="recipient-field-control"]')!);
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 });

@@ -36,11 +36,11 @@ export function RecipientChip({ id, recipient, isDisabled, isRemovable, drag, cl
       isDisabled={isDisabled}
       // The whole address in the accessible name: hover and tooltips do not reach every screen reader.
       textValue={[name, name === email ? "" : email, isValid ? "" : t("Not a valid address")].filter(Boolean).join(", ")}
-      data-slot="recipient-chip"
+      data-slot="recipient-field-chip"
       data-invalid={isValid ? undefined : ""}
       className={cn(
         badgeVariants(isValid ? undefined : { variant: "outline", tone: "danger" }),
-        "h-(--size-step-7) max-w-full shrink cursor-default gap-1.5 rounded-pill ps-1 pe-1.5 text-body text-foreground outline-none focus:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
+        "h-(--size-step-7) max-w-full shrink select-none gap-1.5 rounded-pill ps-1 pe-1.5 text-body text-foreground outline-none focus:bg-background-active focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         !isValid && "border-destructive ps-2",
         !isRemovable && "pe-2.5",
         className,

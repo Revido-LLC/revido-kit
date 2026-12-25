@@ -1,22 +1,22 @@
 "use client";
 
-import { useContext, useEffect, useMemo, useRef, useState, type ClipboardEvent, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref, type RefObject } from "react";
+import { useContext, useEffect, useId, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria";
 import {
-  ComboBox as AriaComboBox, ComboBoxStateContext, Group, Input, ListBox, Popover, TagGroup, TagList, Text, Tooltip, type Key,
+  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, Tooltip, type Key,
 } from "react-aria-components";
-import { useRemoteOptions } from "../../hooks/use-remote-options";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
-import { FieldHelp, FieldLabel, fieldStyles } from "../field/field";
+import { FieldLabel, fieldStyles } from "../field/field";
 import { Menu, MenuItem, MenuSection, MenuSeparator } from "../menu/menu";
 import { LoadFailure } from "../multi-combobox/multi-combobox";
 import type { Option } from "../option/option";
 import { optionMatches, optionRank } from "../option/option-filter";
+import { useRemoteOptions } from "../option/use-remote-options";
 import { listBoxClassName, listBoxPopoverClassName, renderSelectItems } from "../select/select";
 import { Spinner } from "../spinner/spinner";
 import { tooltipSurface } from "../tooltip/tooltip";
@@ -27,11 +27,11 @@ import {
 
 /** Enough to choose from; typing one more letter narrows a longer list. */
 const MAX_SUGGESTIONS = 50;
+const CHIP = '[data-slot="recipient-field-chip"]';
 const NO_SELECTION: Key[] = [];
 
 /** What the lines of one address field share with their chips. */
 export interface RecipientLineProps {
-  ref?: Ref<HTMLDivElement>;
   inputRef?: Ref<HTMLInputElement>;
   value: Recipient[];
   onChange: (value: Recipient[]) => void;
@@ -56,7 +56,7 @@ export interface RecipientLineProps {
   /** Other lines a chip can move to. */
   moves?: { id: string; label: string; onMove: (index: number) => void }[];
   /** Dragging chips between lines: the data type of this line, the types it takes, and the move itself. */
-  drag?: { type: string; accepts: string[]; onDrop: (type: string, index: number) => void };
+  drag?: { type: string; accepts: string[]; field: string; onDrop: (type: string, index: number) => Recipient | undefined };
   /** Controls at the end of the first row. */
   end?: ReactNode;
   className?: string;
@@ -68,7 +68,7 @@ export interface RecipientLineProps {
  * @internal
  */
 export function RecipientLine({
-  ref, inputRef: forwardedInputRef, value, onChange, suggestions, onSearch, variant = "field", label, "aria-label": ariaLabel, description, errorMessage,
+  inputRef: forwardedInputRef, value, onChange, suggestions, onSearch, variant = "field", label, "aria-label": ariaLabel, description, errorMessage,
   placeholder, isDisabled, isReadOnly, isRequired, room = Infinity, max, name, fieldOf, moves = [], drag, end, className,
 }: RecipientLineProps) {
   const t = useKitMessages();
@@ -76,8 +76,11 @@ export function RecipientLine({
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
   const placementProps = useOverlayPlacement();
   const { copy } = useClipboard();
+  const id = useId();
   const frameRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRefs = useMemo(() => mergeRefs(inputRef, forwardedInputRef ?? null), [forwardedInputRef]);
   const plain = variant === "plain";
   const locked = !!(isDisabled || isReadOnly);
 
@@ -182,7 +185,7 @@ export function RecipientLine({
   }
 
   function chips(): HTMLElement[] {
-    return [...(frameRef.current?.querySelectorAll<HTMLElement>('[data-slot="recipient-chip"]') ?? [])];
+    return [...(frameRef.current?.querySelectorAll<HTMLElement>(CHIP) ?? [])];
   }
   function focusChip(index: number) {
     (chips()[index] ?? inputRef.current)?.focus();
@@ -194,6 +197,13 @@ export function RecipientLine({
     nextFocus.current = null;
     focusChip(index);
   });
+
+  // A tall list scrolls inside the field: the input, behind the last chip, stays in view.
+  const count = useRef(value.length);
+  useEffect(() => {
+    if (value.length > count.current && editedIndex < 0 && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    count.current = value.length;
+  }, [value.length, editedIndex]);
 
   function remove(index: number) {
     const recipient = value[index];
@@ -227,7 +237,7 @@ export function RecipientLine({
     setMenuIndex(index);
   }
 
-  const chipOf = (target: EventTarget) => (target instanceof Element ? target.closest<HTMLElement>('[data-slot="recipient-chip"]') : null);
+  const chipOf = (target: EventTarget) => (target instanceof Element ? target.closest<HTMLElement>(CHIP) : null);
 
   /** Keys on a chip. React Aria's TagGroup moves between chips and removes them; this adds the way out and the actions. */
   function onChipKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -285,7 +295,8 @@ export function RecipientLine({
     onDrop: async ({ items: dropped }) => {
       for (const item of dropped) {
         const type = item.kind === "text" ? drag?.accepts.find((candidate) => item.types.has(candidate)) : undefined;
-        if (item.kind === "text" && type) drag!.onDrop(type, Number(await item.getText(type)));
+        const person = item.kind === "text" && type ? drag!.onDrop(type, Number(await item.getText(type))) : undefined;
+        if (person) announce(t("{name} moved to {field}", { name: recipientName(person), field: drag!.field }));
       }
     },
   });
@@ -317,106 +328,123 @@ export function RecipientLine({
     </TagGroup>
   ) : null;
 
+  const rowPadding = plain ? "pt-1.5 pb-1.25" : "p-px";
+  const helpText = notice && notice !== error ? notice : error ? undefined : description;
+  const describedBy = [error && `${id}-error`, helpText && `${id}-help`].filter(Boolean).join(" ") || undefined;
+
   const control = (
-    <Group
-      ref={frameRef}
-      data-slot="recipient-control"
-      data-readonly={isReadOnly ? "" : undefined}
+    <div
       {...mergeProps(drag ? dropProps : {}, { onDragStart: () => showHint(null, 0) })}
+      ref={frameRef}
+      data-slot="recipient-field-control"
+      data-disabled={isDisabled ? "" : undefined}
+      data-readonly={isReadOnly ? "" : undefined}
       onKeyDownCapture={onChipKeyDown}
-      onPointerDownCapture={(event: PointerEvent) => { pointer.current = event.pointerType; }}
-      onMouseDown={(event: MouseEvent) => {
+      onPointerDownCapture={(event) => { pointer.current = event.pointerType; }}
+      onMouseDown={(event) => {
         // The empty part of the frame is the input too.
-        if (event.target instanceof Element && event.target.closest('button, input, [data-slot="recipient-chip"]')) return;
+        if (event.target instanceof Element && event.target.closest(`button, input, ${CHIP}`)) return;
         event.preventDefault();
         inputRef.current?.focus();
       }}
-      onClick={(event: MouseEvent) => {
+      onClick={(event) => {
         // A mouse has right-click and double click. A finger, or a screen reader's press, has only this.
         const chip = chipOf(event.target);
         if (chip && pointer.current !== "mouse" && !(event.target as Element).closest("button")) openMenu(toIndex(chips().indexOf(chip)));
         pointer.current = "";
       }}
-      onMouseOver={(event: MouseEvent) => {
+      onMouseOver={(event) => {
         const chip = chipOf(event.target);
         if (chip !== hint) showHint(chip, chip ? 500 : 0);
       }}
       onMouseLeave={() => showHint(null, 0)}
-      onFocusCapture={(event: FocusEvent) => {
+      onFocusCapture={(event) => {
         const chip = chipOf(event.target);
         showHint(chip?.matches(":focus-visible") ? chip : null, 0);
       }}
       onBlurCapture={() => showHint(null, 0)}
       className={cn(
+        plain ? "text-body" : cn(controlMultilineVariants(), error && "border-destructive"),
         "flex min-w-0 flex-1 items-start gap-1.5",
-        !plain && cn(controlMultilineVariants(), "w-full p-px", error && "border-destructive"),
+        !plain && "p-px",
         plain && isDisabled && "opacity-50",
         isDropTarget && "rounded-control bg-background-selected",
       )}
     >
-      <div className={cn("flex max-h-(--size-step-48) min-w-0 flex-1 flex-wrap items-center gap-1 overflow-y-auto scrollbar-subtle", plain ? "py-1.5" : "p-px")}>
+      <div ref={scrollRef} className={cn("flex max-h-(--size-step-48) min-w-0 flex-1 flex-wrap items-center gap-1 overflow-y-auto scrollbar-subtle", rowPadding)}>
         {chipList}
-        <RecipientInput
-          inputRef={mergeRefs(inputRef, forwardedInputRef ?? null)}
-          isAddress={(text) => parseRecipients(text).every(({ email }) => isEmailAddress(email))}
-          placeholder={value.length ? undefined : placeholder}
-          onKeyDown={onKeyDown}
-          onPaste={onPaste}
-          onStart={() => focusChip(items.length - 1)}
-          onCancel={editing ? () => {
-            setEditing(null);
-            setDraft("");
-            nextFocus.current = editing.index;
-          } : undefined}
-          className={cn("h-(--size-step-7) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed pointer-coarse:text-base", !plain && "px-2", editedIndex >= 0 && "order-1")}
-        />
+        {/* Apart from the chips: React Aria would read those as options of the list. */}
+        <AriaComboBox<Option, "multiple">
+          className="contents"
+          id={id}
+          aria-labelledby={label ? `${id}-label` : undefined}
+          aria-label={label ? undefined : ariaLabel}
+          aria-describedby={describedBy}
+          // Each option is an action that adds a chip; the chips themselves are the selection.
+          selectionMode="multiple"
+          value={NO_SELECTION}
+          onChange={(selected) => pick(selected[0])}
+          items={options}
+          inputValue={draft}
+          onInputChange={onTextChange}
+          allowsCustomValue
+          isDisabled={isDisabled}
+          isReadOnly={isReadOnly}
+          isRequired={isRequired && !value.length}
+          isInvalid={!!error}
+          onBlur={(event) => {
+            if (editing && !draft.trim() && event.target.ownerDocument.activeElement !== event.target) finishEmptyEdit();
+            onBlur(event);
+          }}
+        >
+          <RecipientInput
+            inputRef={inputRefs}
+            isAddress={isAddressText}
+            placeholder={value.length ? undefined : placeholder}
+            onKeyDown={onKeyDown}
+            onPaste={onPaste}
+            onStart={() => focusChip(items.length - 1)}
+            onCancel={editing ? () => {
+              setEditing(null);
+              setDraft("");
+              nextFocus.current = editing.index;
+            } : undefined}
+            className={cn("h-(--size-step-7) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed pointer-coarse:text-base", !plain && "px-2", editedIndex >= 0 && "order-1")}
+          />
+          <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
+            <ListBox<Option> className={listBoxClassName}>{renderSelectItems}</ListBox>
+          </Popover>
+        </AriaComboBox>
       </div>
-      {remote.isPending && query ? <span className={cn("flex h-(--size-step-7) shrink-0 items-center", plain ? "py-1.5 box-content" : "p-px box-content")}><Spinner size="sm" label={t("Loading options")} className="text-foreground-tertiary" /></span> : null}
-      {end ? <div className={cn("flex h-(--size-step-7) shrink-0 items-center box-content", plain ? "py-1.5" : "p-px")}>{end}</div> : null}
-    </Group>
+      {remote.isPending && query ? <EndOfRow className={rowPadding}><Spinner size="sm" label={t("Loading options")} className="text-foreground-tertiary" /></EndOfRow> : null}
+      {end ? <EndOfRow className={rowPadding}>{end}</EndOfRow> : null}
+    </div>
   );
 
   const help = (
     <>
       {remote.error && query ? <LoadFailure message={remote.error} isDisabled={locked} onRetry={remote.retry} /> : null}
-      <FieldHelp description={notice && notice !== error ? notice : error ? undefined : description} errorMessage={error} />
+      {helpText ? <p id={`${id}-help`} data-slot="recipient-field-help" className={fieldStyles.description}>{helpText}</p> : null}
+      {error ? <p id={`${id}-error`} data-slot="recipient-field-error" className={fieldStyles.error}>{error}</p> : null}
     </>
   );
 
   return (
-    <AriaComboBox<Option, "multiple">
-      ref={ref}
+    <div
       data-slot="recipient-field"
-      aria-label={label ? undefined : ariaLabel}
-      // Each option is an action that adds a chip; the chips themselves are the selection.
-      selectionMode="multiple"
-      value={NO_SELECTION}
-      onChange={(selected) => pick(selected[0])}
-      items={options}
-      inputValue={draft}
-      onInputChange={onTextChange}
-      allowsCustomValue
-      isDisabled={isDisabled}
-      isReadOnly={isReadOnly}
-      isRequired={isRequired && !value.length}
-      isInvalid={!!error}
-      onBlur={(event) => {
-        if (editing && !draft.trim() && event.target.ownerDocument.activeElement !== event.target) finishEmptyEdit();
-        onBlur(event);
-      }}
-      className={cn(plain ? "group/field flex min-w-0 items-start gap-2 border-b border-border-subtle text-body" : fieldStyles.root, className)}
+      data-disabled={isDisabled ? "" : undefined}
+      data-required={isRequired ? "" : undefined}
+      data-invalid={error ? "" : undefined}
+      className={cn(plain ? "group/field flex min-w-0 items-start gap-2 border-b border-border-subtle" : fieldStyles.root, className)}
     >
       {label ? (
-        <FieldLabel className={cn(plain && "flex h-(--size-step-7) min-w-(--size-step-8) shrink-0 items-center py-1.5 box-content text-body font-normal text-foreground-tertiary", isRequired && "after:ps-0.5 after:text-destructive after:content-['*']")}>
+        <FieldLabel id={`${id}-label`} htmlFor={id} className={plain ? cn(ROW, rowPadding, "min-w-(--size-step-8) text-body font-normal text-foreground-tertiary") : undefined}>
           {label}
         </FieldLabel>
       ) : null}
       {plain ? <div className="flex min-w-0 flex-1 flex-col">{control}<div className="flex flex-col gap-1 pb-1.5 empty:hidden">{help}</div></div> : <>{control}{help}</>}
       <span role="status" className="sr-only">{announcement}</span>
-      {name ? value.concat(draft.trim() && !editing ? parseRecipients(draft) : []).map((recipient, index) => <input key={index} type="hidden" name={name} value={recipient.email} disabled={isDisabled} />) : null}
-      <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
-        <ListBox<Option> className={listBoxClassName}>{renderSelectItems}</ListBox>
-      </Popover>
+      {name ? value.concat(query && !editing ? parseRecipients(draft) : []).map((recipient, index) => <input key={index} type="hidden" name={name} value={recipient.email} disabled={isDisabled} />) : null}
       {hinted ? (
         <Tooltip {...placementProps} triggerRef={{ current: hint }} isOpen placement="top" offset={6} data-slot="tooltip" style={kitLayerStyle} className={tooltipSurface("wide")}>
           <span className="min-w-0 break-all">{formatRecipient(hinted)}</span>
@@ -425,11 +453,12 @@ export function RecipientLine({
       {menuFor && menuIndex !== null ? (
         <Menu
           aria-label={t("Actions for {name}", { name: recipientName(menuFor) })}
-          triggerRef={{ current: chips()[menuIndex] ?? null } as RefObject<HTMLElement | null>}
+          triggerRef={{ current: chips()[menuIndex] ?? null }}
           isOpen
           onOpenChange={(open) => {
             if (!open) setMenuIndex(null);
           }}
+          onClose={() => setMenuIndex(null)}
           autoFocus="first"
           onAction={(action) => {
             const index = menuIndex;
@@ -437,7 +466,7 @@ export function RecipientLine({
             else if (action === "copy") void copy(menuFor.email);
             else if (action === "remove") remove(index);
             else {
-              const move = moves.find(({ id }) => id === action);
+              const move = moves.find((other) => other.id === action);
               if (!move) return;
               nextFocus.current = index;
               announce(t("{name} moved to {field}", { name: recipientName(menuFor), field: move.label }));
@@ -448,15 +477,24 @@ export function RecipientLine({
           <MenuSection title={menuFor.email}>
             {locked ? null : <MenuItem id="edit">{t("Edit")}</MenuItem>}
             <MenuItem id="copy">{t("Copy address")}</MenuItem>
-            {locked ? null : moves.map(({ id, label: field }) => <MenuItem key={id} id={id}>{t("Move to {field}", { field })}</MenuItem>)}
+            {locked ? null : moves.map((other) => <MenuItem key={other.id} id={other.id}>{t("Move to {field}", { field: other.label })}</MenuItem>)}
           </MenuSection>
           {locked ? null : <MenuSeparator />}
           {locked ? null : <MenuSection><MenuItem id="remove" tone="danger">{t("Remove")}</MenuItem></MenuSection>}
         </Menu>
       ) : null}
-    </AriaComboBox>
+    </div>
   );
 }
+
+/** The height of one row of chips, whatever is in it. */
+const ROW = "box-content flex h-(--size-step-7) shrink-0 items-center";
+
+function EndOfRow({ className, children }: { className: string; children: ReactNode }) {
+  return <div className={cn(ROW, className)}>{children}</div>;
+}
+
+const isAddressText = (text: string) => parseRecipients(text).every(({ email }) => isEmailAddress(email));
 
 /** Addresses are unique in the field, but an app can pass the same one twice: both stay visible. */
 function chipKeys(value: Recipient[]): string[] {

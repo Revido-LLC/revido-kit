@@ -158,12 +158,11 @@ test("a screen reader gets names, states and changes", async ({ page }) => {
   await expect(page.getByRole("group", { name: "Recipients" }).first()).toMatchAriaSnapshot(`
     - group "Recipients":
       - text: To
-      - group:
-        - grid "Recipients":
-          - row "Mark Visser 1, person1@example.com"
-          - row "mark@example, Not a valid address"
-        - combobox "To"
-        - button "Add Bcc"
+      - grid "Recipients":
+        - row "Mark Visser 1, person1@example.com"
+        - row "mark@example, Not a valid address"
+      - combobox "To"
+      - button "Add Bcc"
   `);
   await expect(field(page)).toHaveAccessibleDescription(/“mark@example” is not a valid email address/);
   await field(page).pressSequentially("person41@example.com,");

@@ -1,14 +1,14 @@
 "use client";
 
-import { AlertTriangle, Bell, Check, Clock, Globe, Info, Package, PenLine, Scale, Sparkles, XCircle, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Bell, Check, Clock, Info, Package, Sparkles, XCircle, type LucideIcon } from "lucide-react";
 import { Button } from "../button/button";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
-import { Badge, BADGE_CATEGORY_TONES, BADGE_STATUS_TONES, BADGE_TONES, BADGE_VARIANTS, type BadgeCategoryTone, type BadgeTone } from "./badge";
+import { Badge, BADGE_CATEGORY_TONES, BADGE_STATUS_TONES, BADGE_TONES, BADGE_VARIANTS, type BadgeCategoryTone, type BadgeStatusTone, type BadgeTone } from "./badge";
 
 const SIZES = ["sm", "md"] as const;
 
-/** Leading icons for the playground. Badge has no icon prop: an icon is just a child. */
+/** Leading icons for the playground. */
 const ICONS = {
   none: null,
   check: Check,
@@ -20,26 +20,26 @@ const ICONS = {
 } as const satisfies Record<string, LucideIcon | null>;
 const ICON_OPTIONS = Object.keys(ICONS) as (keyof typeof ICONS)[];
 
-/** Default icon per tone for the "Tones with icon" example. */
-const TONE_ICONS: Record<BadgeTone, LucideIcon> = {
+/** Icon per state for the "With icon" example. */
+const TONE_ICONS: Record<BadgeStatusTone, LucideIcon> = {
   neutral: Clock,
   primary: Sparkles,
   success: Check,
   warning: AlertTriangle,
   danger: XCircle,
   info: Info,
-  "category-1": Package,
-  "category-2": Globe,
-  "category-3": Scale,
-  "category-4": PenLine,
 };
 
 /** Example kinds for the category tones. */
 const CATEGORY_LABELS: Record<BadgeCategoryTone, string> = {
-  "category-1": "Home delivery",
-  "category-2": "Netherlands",
-  "category-3": "Up to 10 kg",
-  "category-4": "Signature",
+  "category-1": "Design",
+  "category-2": "Research",
+  "category-3": "Legal",
+  "category-4": "Sales",
+  "category-5": "Travel",
+  "category-6": "Garden",
+  "category-7": "Support",
+  "category-8": "Archive",
 };
 
 export const { meta, examples } = defineExamples(
@@ -48,37 +48,19 @@ export const { meta, examples } = defineExamples(
     keyboard: ["The badge has no focus stop or keyboard action; its status text is read in document order."],
     category: "data-display",
     status: "stable",
-    description: "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.",
+    description: "Small read-only label: a colored dot for what kind, a soft tint for what state.",
     whenToUse: [
-      "Categories, tags and counts next to a title or in a table cell.",
-      "Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.",
-      "Using a status tone (success, warning, danger, info) to tell kinds apart: it reads as a state. Use category-1 to category-4.",
-      "A compact state that is not a work-item status (e.g. Draft, Overdue, Beta).",
+      "What kind something is, with a category tone (dot).",
+      "What state it is in, with a status tone (tint).",
     ],
     whenNotToUse: [
-      "Work-item status (todo, in progress, done) — use StatusLabel (icon + text).",
-      "Actions — a Badge is not clickable; use a Button or a chip control.",
-      "Long text — keep it to one or two words.",
+      "Work-item status: use StatusLabel.",
+      "Something to press or remove: use Chip.",
+      "Counts: use CountChip.",
+      "A status tone to tell kinds apart: it reads as a state.",
     ],
-    tokens: [
-      "badge-neutral",
-      "badge-primary",
-      "primary-text",
-      "badge-success",
-      "badge-warning",
-      "badge-danger",
-      "badge-info",
-      "badge-category-1",
-      "badge-category-2",
-      "badge-category-3",
-      "badge-category-4",
-      "category-1",
-      "category-2",
-      "category-3",
-      "category-4",
-      "radius-badge",
-    ],
-    related: ["StatusLabel", "Kbd"],
+    tokens: ["badge-neutral", "category-1", "category-1-dot", "badge-category-1", "radius-badge"],
+    related: ["Chip", "CountChip", "StatusLabel"],
     preview: () => (
       <div className="flex items-center gap-2">
         <Badge size="sm">Draft</Badge>
@@ -89,13 +71,12 @@ export const { meta, examples } = defineExamples(
     ),
     controls: {
       tone: { type: "select", options: BADGE_TONES, default: "neutral" },
-      variant: { type: "select", options: BADGE_VARIANTS, default: "soft" },
+      variant: { type: "select", options: ["default", ...BADGE_VARIANTS], default: "default" },
       size: { type: "select", options: SIZES, default: "md" },
       icon: {
         type: "select",
         options: ICON_OPTIONS,
         default: "none",
-        description: "Leading Lucide icon, passed as a child",
       },
       label: { type: "text", default: "Label" },
     },
@@ -104,10 +85,10 @@ export const { meta, examples } = defineExamples(
       return (
         <Badge
           tone={tone as BadgeTone}
-          variant={variant as (typeof BADGE_VARIANTS)[number]}
+          variant={variant === "default" ? undefined : variant as (typeof BADGE_VARIANTS)[number]}
           size={size as (typeof SIZES)[number]}
+          icon={Icon && <Icon />}
         >
-          {Icon && <Icon aria-hidden />}
           {label}
         </Badge>
       );
@@ -116,7 +97,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Tones × variants",
-      description: "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
+      description: "Soft is the default for a state.",
       render: () => (
         <ExampleMatrix label="Badge tones and variants" rows={BADGE_VARIANTS} columns={BADGE_STATUS_TONES}
           renderCell={(variant, tone) => <Badge variant={variant} tone={tone}>{tone[0]!.toUpperCase() + tone.slice(1)}</Badge>} />
@@ -137,40 +118,30 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With icon",
-      description:
-        "Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.",
+      description: "`icon` is decorative: the text carries the meaning.",
       render: () => (
         <div className="flex flex-col gap-2">
           <ExampleMatrix label="Badge tones with icons" rows={["soft", "outline"] as const} columns={BADGE_STATUS_TONES}
             renderCell={(variant, tone) => {
               const Icon = TONE_ICONS[tone];
-              return <Badge variant={variant} tone={tone}><Icon aria-hidden />{tone[0]!.toUpperCase() + tone.slice(1)}</Badge>;
+              return <Badge variant={variant} tone={tone} icon={<Icon />}>{tone[0]!.toUpperCase() + tone.slice(1)}</Badge>;
             }} />
           <ExampleMatrix label="Badge icon sizes" rows={SIZES} columns={["Label"] as const}
-            renderCell={(size) => <Badge size={size} tone="success"><Check aria-hidden />{size === "sm" ? "Small" : "Medium"}</Badge>} />
+            renderCell={(size) => <Badge size={size} tone="success" icon={<Check />}>{size === "sm" ? "Small" : "Medium"}</Badge>} />
         </div>
       ),
-      code: `<Badge tone="success"><Check aria-hidden />Approved</Badge>
-<Badge tone="warning" variant="outline"><AlertTriangle aria-hidden />Due soon</Badge>
-<Badge size="sm" tone="info"><Info aria-hidden />Sent</Badge>`,
+      code: `<Badge tone="success" icon={<Check />}>Approved</Badge>`,
     },
     {
       name: "Category tones",
-      description:
-        "Status tones (success, warning, danger, info) say what state something is in; category tones say what kind it is and carry no status. The Kit does not name the kinds: the app picks one tone per kind and keeps it. Pair each with an icon so colour is never the only signal.",
+      description: "Eight tones that say what kind something is. Pick one per kind and keep it; set your own in the theme with `colors.categories`.",
       render: () => (
-        <div className="flex flex-col gap-2">
-          <ExampleMatrix label="Badge category tones" rows={["soft", "outline", "dot"] as const} columns={BADGE_CATEGORY_TONES}
-            renderCell={(variant, tone) => {
-              const Icon = TONE_ICONS[tone];
-              return <Badge variant={variant} tone={tone}>{variant !== "dot" && <Icon aria-hidden />}{CATEGORY_LABELS[tone]}</Badge>;
-            }} />
-        </div>
+        <ExampleMatrix label="Badge category tones" rows={["dot", "plain", "icon", "soft", "outline"] as const} columns={BADGE_CATEGORY_TONES}
+          renderCell={(look, tone) => <Badge variant={look === "icon" ? "dot" : look} icon={look === "icon" ? <Package /> : undefined} tone={tone}>{CATEGORY_LABELS[tone]}</Badge>} />
       ),
-      code: `<Badge tone="category-1"><Package aria-hidden />Home delivery</Badge>
-<Badge tone="category-2"><Globe aria-hidden />Netherlands</Badge>
-<Badge tone="category-3"><Scale aria-hidden />Up to 10 kg</Badge>
-<Badge tone="category-4" variant="outline"><PenLine aria-hidden />Signature</Badge>`,
+      code: `<Badge tone="category-1">Design</Badge>
+<Badge tone="category-2" variant="plain" size="sm">Research</Badge>
+<Badge tone="category-3" icon={<Scale />}>Legal</Badge>`,
     },
     {
       name: "Notification counts",

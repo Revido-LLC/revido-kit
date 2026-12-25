@@ -3,7 +3,7 @@
 import { CircleAlert, X } from "lucide-react";
 import { Children, type HTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { chipSurface, chipText, pressableFrame, thingBody, thingFrame, thingLeading } from "../../lib/chip-styles";
+import { chipSurface, chipText, pressableFrame, thingBody, thingFrame, thingLeading, thingSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
 import { chipRemoveButton } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -56,6 +56,7 @@ export function Chip({ leading, onRemove, removeLabel, onPress, isInvalid, isDis
       data-disabled={isDisabled || undefined}
       className={cn(
         thingFrame,
+        thingSize.md,
         isInvalid ? chipSurface.invalid : isSelected ? chipSurface.selected : chipSurface.ring,
         onPress && pressableFrame,
         isDisabled && "opacity-50",

@@ -5,6 +5,7 @@ import { Plugin, PluginKey, type EditorState } from "@tiptap/pm/state";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
 import { useSyncExternalStore } from "react";
 import { isSafeRichUrl } from "../codec/schema";
+import { recordChipClassName } from "../../components/records/record-chip-style";
 import { ReferenceChip } from "../reference-chip";
 import type { ReferenceAttrs, ReferenceSource, ReferenceTriggerMenu } from "../types";
 import type { ReferenceSuggestionGroup, SuggestionBridge, SuggestionItem } from "./suggestions";
@@ -48,7 +49,7 @@ export function createReferences(getSources: () => ReferenceSource[]) {
       return ["span", mergeAttributes(HTMLAttributes, {
         "data-type": "reference", "data-reference-type": node.attrs.type,
         "data-id": node.attrs.id, "data-label": node.attrs.label,
-        class: "rounded-control bg-background-active px-1 text-foreground-secondary",
+        class: recordChipClassName,
       }), String(node.attrs.label)];
     },
     addNodeView() { return ReactNodeViewRenderer(ReferenceView); },

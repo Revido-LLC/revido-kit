@@ -28,7 +28,7 @@ export function ReferenceChip({ attrs, sources = [], editable = false, onNavigat
   const preview = editable ? null : source?.renderPreview?.(attrs);
   if (preview != null && preview !== false) {
     return <PopoverTrigger>
-      <Button {...attributes} variant="link" aria-label={attrs.label} className={cn(className, "cursor-pointer rounded-control px-1.5 text-inherit [font-size:inherit] [line-height:inherit]")}>
+      <Button {...attributes} variant="link" aria-label={attrs.label} className={className}>
         {content}
       </Button>
       <Popover aria-label={attrs.label} size="compact">

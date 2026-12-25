@@ -17,7 +17,7 @@ export const CATEGORY_DEFAULTS: readonly CategoryDefault[] = [
   { hue: 45, light: [0.48, 0.14], dark: [0.62, 0.165] },
   { hue: 220, light: [0.6, 0.11], dark: [0.78, 0.13] },
   { hue: 120, light: [0.62, 0.145], dark: [0.81, 0.15] },
-  { hue: 275, light: [0.6, 0.18], dark: [0.85, 0.075] },
+  { hue: 275, light: [0.6, 0.18], dark: [0.88, 0.059] },
   { hue: 95, light: [0.52, 0.108], dark: [0.7, 0.14] },
 ];
 

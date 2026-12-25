@@ -1,5 +1,5 @@
 import { Children, type HTMLAttributes, type ReactNode, type Ref } from "react";
-import { chipSurface, chipText, chipTone, labelFrame, labelSize, type LabelSize } from "../../lib/chip-styles";
+import { chipDot, chipSurface, chipText, chipTone, labelFrame, labelSize, type LabelSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
 
 /** Status tones: they say what STATE something is in (done, due, failed...). */
@@ -97,7 +97,7 @@ export function Badge({ className, variant: variantProp, tone: toneProp, size, i
           {icon}
         </span>
       ) : quiet ? (
-        <span aria-hidden data-slot="badge-dot" className={cn("size-(--size-step-2) shrink-0 rounded-pill", chipTone[tone].dot)} />
+        <span aria-hidden data-slot="badge-dot" className={cn(chipDot, chipTone[tone].dot)} />
       ) : null}
       {content.length > 0 && content.every(isText) ? <span data-slot="badge-label" className={chipText}>{children}</span> : children}
     </span>

@@ -141,9 +141,9 @@ export function KanbanCardTags({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/** An outline tag chip ("Bug", "Portal"). */
+/** A tag chip ("Bug", "Portal"): an outline, or the dot look for a category tone. */
 export function KanbanCardTag({ className, ...props }: Omit<ComponentProps<typeof Badge>, "size" | "variant">) {
-  return <Badge size="sm" variant="outline" className={cn("max-w-full truncate", className)} {...props} />;
+  return <Badge size="sm" variant={props.tone?.startsWith("category") ? "dot" : "outline"} className={className} {...props} />;
 }
 
 /** Last row: meta (client, value) on the left, measures and the avatar on the right. */

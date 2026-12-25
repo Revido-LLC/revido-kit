@@ -5,6 +5,7 @@ import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Avatar } from "../avatar/avatar";
 import { Chip } from "./chip";
+import { ChipSheet } from "./chip-sheet.demo";
 
 const PEOPLE = ["Ada Lovelace", "Grace Hopper", "Alan Turing"];
 
@@ -55,6 +56,11 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<Chip isInvalid onRemove={remove}>ada@example</Chip>
 <Chip isSelected={on} onPress={toggle}>Weekdays</Chip>`,
+    },
+    {
+      name: "All chips",
+      render: () => <ChipSheet />,
+      code: `<Badge tone="category-1">Design</Badge>`,
     },
   ],
 );

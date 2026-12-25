@@ -1,4 +1,4 @@
-import { interactiveMotion } from "./surface-styles";
+import { focusRing, interactiveMotion } from "./surface-styles";
 
 /**
  * Everything a chip is made of. Badge, Chip, AttachmentChip, AttachmentCard, FilterBar, TagField,
@@ -24,13 +24,46 @@ export const chipSurface = {
   invalid: "border-destructive bg-background-raised text-foreground",
 } as const;
 
-const chipFrame = "inline-flex max-w-full items-center whitespace-nowrap border font-medium";
+/** What every chip frame starts from. */
+export const chipFrame = "inline-flex max-w-full items-center whitespace-nowrap border font-medium";
 
 /** Frame of a label. The caller adds a size, corners come from `radius.badge`. */
 export const labelFrame = `${chipFrame} w-fit shrink-0 gap-1.5 rounded-badge`;
 
-/** Frame of a thing: a person or a tag, 28px. Its parts bring their own padding, so each can be pressed up to the edge. */
-export const thingFrame = `${chipFrame} h-(--size-step-7) min-w-0 rounded-badge text-xs`;
+/** Things: 28px, and 24px inside a small field. */
+export const thingSize = { sm: "h-(--size-step-6)", md: "h-(--size-step-7)" } as const;
+
+/** Frame of a thing: a person or a tag. Its parts bring their own padding, so each can be pressed up to the edge. */
+export const thingFrame = `${chipFrame} min-w-0 rounded-badge text-xs`;
+
+/** Frame of a file: larger corners that follow `radius.card` (12px in the Revido theme), so the tile inside fits them. */
+export const fileFrame = "inline-flex min-w-0 max-w-full items-center rounded-[calc(var(--radius-card)*1.5)] border";
+
+/** The 36px tile at the start of a file, and the space around it. */
+export const filePadding = "gap-2.5 p-1.25 pe-3";
+export const fileTile =
+  "flex size-(--size-step-9) shrink-0 items-center justify-center overflow-hidden rounded-control [&>img]:size-full [&>img]:object-cover [&>svg]:size-(--size-step-4-5)";
+/** Tints that a file kind is known by. They are deep in dark mode, with a light icon. */
+export const fileTone = {
+  pdf: "bg-badge-danger text-destructive",
+  sheet: "bg-badge-success text-success",
+  text: "bg-badge-info text-info",
+  image: "bg-badge-primary text-primary-text",
+  other: "bg-badge-neutral text-foreground-secondary",
+} as const;
+
+/** A control: a filter or a choice. It stands between buttons and fields, so its corners follow `radius.button`. */
+export const choiceFrame = `${chipFrame} rounded-button text-xs`;
+/** A choice that is one button. Add a height and side padding. */
+export const choiceButton = `${choiceFrame} shrink-0 cursor-pointer justify-center gap-1.5 ${interactiveMotion} ${focusRing}`;
+/** Fill of a choice that is off or on. */
+export const choice = {
+  off: "border-border bg-background-control text-foreground-secondary hover:bg-secondary hover:text-foreground",
+  on: chipSurface.selected,
+} as const;
+
+/** Color dot of a label. */
+export const chipDot = "size-(--size-step-2) shrink-0 rounded-pill";
 
 /** Text of a chip: one line that ends in an ellipsis when the parent is too narrow. */
 export const chipText = "min-w-0 truncate";

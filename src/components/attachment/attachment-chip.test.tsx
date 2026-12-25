@@ -28,7 +28,7 @@ describe("AttachmentChip", () => {
     expect(chip).toHaveTextContent("12 KB");
     expect(chip).toHaveTextContent(/quarterly.*….*\.pdf/);
     expect(chip?.querySelector('[data-slot="attachment-name"]')).toHaveAttribute("title", item.name);
-    expect(chip?.querySelector("svg")).toHaveClass("text-foreground-tertiary");
+    expect(chip?.querySelector('[data-slot="file-tile"]')).toHaveClass("size-(--size-step-9)", "bg-badge-danger", "text-destructive");
   });
   it("announces uploading progress", () => {
     render(<AttachmentChip item={{ ...item, status: "uploading", progress: 42 }} />);

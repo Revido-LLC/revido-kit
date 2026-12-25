@@ -16,7 +16,7 @@ export const CATEGORY_DEFAULTS: readonly CategoryDefault[] = [
   { hue: 350, light: [0.64, 0.2], dark: [0.77, 0.158] },
   { hue: 45, light: [0.48, 0.14], dark: [0.62, 0.165] },
   { hue: 220, light: [0.6, 0.11], dark: [0.78, 0.13] },
-  { hue: 120, light: [0.62, 0.145], dark: [0.81, 0.15] },
+  { hue: 120, light: [0.6, 0.14], dark: [0.81, 0.15] },
   { hue: 275, light: [0.6, 0.18], dark: [0.88, 0.059] },
   { hue: 95, light: [0.52, 0.108], dark: [0.7, 0.14] },
 ];
@@ -34,7 +34,7 @@ export interface CategoryColors {
 }
 
 /** Lightness limits that keep any hue readable: text and dots go no lighter than this in light mode and no darker in dark mode. */
-const LIMIT = { light: { text: 0.5, dot: 0.6, chroma: 0.15 }, dark: { text: 0.78, dot: 0.64, chroma: 0.13 } } as const;
+const LIMIT = { light: { text: 0.5, dot: 0.58, chroma: 0.15 }, dark: { text: 0.78, dot: 0.64, chroma: 0.13 } } as const;
 
 /** The colors of category `index` (0 to 7): from the app's own main color, or the Kit's. */
 export function categoryColors(index: number, mode: Mode, color?: MainColor): CategoryColors {

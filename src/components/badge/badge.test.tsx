@@ -48,7 +48,7 @@ describe("Badge", () => {
   });
 
   it.each(BADGE_TONES)("uses an opaque %s surface when a count overlaps an icon", (tone) => {
-    render(<Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>);
+    render(<Badge tone={tone} variant="soft" size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>);
     const element = badge("62");
     expect(element).toHaveClass(`bg-badge-${tone}`, "absolute", "rounded-badge");
     expect(element).toHaveAttribute("aria-hidden", "true");
@@ -99,8 +99,13 @@ describe("Badge", () => {
 
   it("ends long text in an ellipsis and never grows past its parent", () => {
     render(<Badge>{"Long "}{3}</Badge>);
+    // Text alone stays directly in the badge; beside an icon or dot it needs its own box to be cut.
+    expect(screen.getByText("Long 3")).toBe(badge("Long 3"));
+    expect(badge("Long 3")).toHaveClass("max-w-full", "truncate", "inline-block");
+    cleanup();
+    render(<Badge tone="category-1">{"Long "}{3}</Badge>);
     expect(screen.getByText("Long 3")).toHaveClass("min-w-0", "truncate");
-    expect(badge("Long 3")).toHaveClass("max-w-full");
+    expect(badge("Long 3")).toHaveClass("max-w-full", "inline-flex");
   });
 
   it("lets className override colours (legacy call sites)", () => {

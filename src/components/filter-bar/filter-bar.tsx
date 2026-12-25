@@ -434,7 +434,7 @@ function FieldPicker({
 
 const segment = "inline-flex h-full shrink-0 items-center gap-1.5";
 /** A part of the chip that opens something. It keeps the brand text of the chip around it. */
-const segmentButton = cn(segment, interactiveMotion, "px-1.5 text-primary-text hover:bg-primary/10 pressed:bg-primary/20 focus-visible:ring-inset");
+const segmentButton = cn(segment, interactiveMotion, "px-1.5 text-primary-text hover:bg-primary/10 pressed:bg-primary/20 focus-visible:ring-inset disabled:opacity-100");
 
 function FilterChip({
   field,
@@ -458,7 +458,7 @@ function FilterChip({
       role="group"
       aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm max-w-(--size-step-80) pe-1")}
+      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm min-w-0 max-w-[min(100%,var(--size-step-80))] pe-1", isDisabled && "opacity-50")}
     >
       <span className={cn(segment, "ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5)")}>
         {field.icon}
@@ -507,7 +507,7 @@ function FilterChip({
         disabled={isDisabled}
         aria-label={t("Remove {label} filter", { label: field.label })}
         onClick={onRemove}
-        className={cn(chipRemoveButton, "text-primary-text", isDisabled && "opacity-50")}
+        className={cn(chipRemoveButton, "text-primary-text")}
       >
         <X aria-hidden />
       </button>
@@ -520,11 +520,11 @@ function FilterChip({
 /* ------------------------------------------------------------------------- */
 
 export interface FilterControlProps {
-  /** Fields rendered by the filter bar; provide them when configuring its content. */
+  /** Fields people can filter by. */
   fields: readonly FilterField[];
   /** Active filters (controlled). Keep it in the URL so views are shareable. */
   value: FilterValue;
-  /** Receive changes from the filter bar; use it to update controlled application state. */
+  /** Called with the next filters. */
   onChange: (next: FilterValue) => void;
   /** Disable every trigger, chip and open picker while a query/mutation is pending. */
   isDisabled?: boolean;
@@ -545,7 +545,7 @@ export function FilterButton({
   size = "sm",
   className,
 }: FilterControlProps & {
-  /** Accessible name for the filter button; provide it when the control needs a clear label. */
+  /** Button text. */
   label?: string;
   /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it. */
   size?: ButtonProps["size"] }) {

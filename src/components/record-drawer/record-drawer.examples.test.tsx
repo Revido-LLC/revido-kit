@@ -10,12 +10,12 @@ describe("RecordDrawerShowcase", () => {
     render(examples.find((example) => example.name === "Comment visibility")!.render());
     const toggle = screen.getByRole("button", { name: "Internal" });
     const inherited = document.querySelector('[data-slot="comment-visibility-badge"][title]');
-    expect(inherited).toHaveClass("bg-warning-subtle", "h-(--size-step-5)");
+    expect(inherited).toHaveClass("bg-badge-warning", "h-(--size-step-5)");
     fireEvent.click(toggle);
     expect(screen.getByRole("button", { name: "Shared" })).toHaveAttribute("aria-pressed", "false");
     expect(inherited).toHaveTextContent("Internal");
     fireEvent.click(screen.getByRole("button", { name: "Shared" }));
-    expect(screen.getByRole("button", { name: "Internal" })).toHaveClass("bg-warning-subtle");
+    expect(screen.getByRole("button", { name: "Internal" })).toHaveClass("bg-badge-warning");
   });
   it("opens a complete non-modal record with editable title, property chips and comments after the description", async () => {
     render(<RecordDrawerShowcase />);

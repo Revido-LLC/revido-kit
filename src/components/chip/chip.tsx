@@ -20,6 +20,7 @@ export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onClic
   onPress?: () => void;
   /** Danger ring and icon, e.g. for a wrong address. */
   isInvalid?: boolean;
+  /** Dims the chip and stops its actions. */
   isDisabled?: boolean;
   /** Brand fill. With `onPress` the chip is a toggle. */
   isSelected?: boolean;

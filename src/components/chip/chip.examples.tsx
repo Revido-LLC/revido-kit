@@ -41,11 +41,13 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "People",
+      description: "An avatar at the start, a remove button at the end.",
       render: () => <People />,
       code: `<Chip leading={<Avatar name="Ada Lovelace" size="sm" />} onRemove={remove}>Ada Lovelace</Chip>`,
     },
     {
       name: "States",
+      description: "With an icon, selected, invalid and disabled.",
       render: () => (
         <div className="flex flex-wrap items-center gap-1.5">
           <Chip leading={<Hash aria-hidden />} onRemove={() => {}}>design</Chip>
@@ -59,6 +61,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "All chips",
+      description: "Every label, thing and control in every state, side by side.",
       render: () => <ChipSheet />,
       code: `<Badge tone="category-1">Design</Badge>`,
     },

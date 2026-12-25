@@ -94,6 +94,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'announcement-badge': 'show-records',
   avatar: 'show-records',
   badge: 'show-records',
+  chip: 'show-records',
   'count-chip': 'show-records',
   'data-grid': 'show-records',
   'data-table': 'show-records',

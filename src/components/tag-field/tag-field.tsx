@@ -143,7 +143,7 @@ export function TagField({
       <div
         data-slot="tag-field-control"
         data-disabled={isDisabled ? "" : undefined}
-        className={cn(controlMultilineVariants({ size }), "flex flex-wrap items-center gap-1.5 py-0.5", error && "border-destructive")}
+        className={cn(controlMultilineVariants({ size }), "flex flex-wrap items-center gap-1.5 py-0.5 has-[[data-slot=tag-field-tag]]:ps-0.75", error && "border-destructive")}
       >
         {value.map((tag) => (
           <Chip

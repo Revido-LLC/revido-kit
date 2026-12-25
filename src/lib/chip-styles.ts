@@ -30,6 +30,9 @@ export const chipFrame = "inline-flex max-w-full items-center whitespace-nowrap 
 /** Frame of a label. The caller adds a size, corners come from `radius.badge`. */
 export const labelFrame = `${chipFrame} w-fit shrink-0 gap-1.5 rounded-badge`;
 
+/** A label that is only text: a block, because a flex box cannot end its own text in an ellipsis. */
+export const labelTextOnly = { sm: "inline-block truncate text-center align-middle leading-4.5", md: "inline-block truncate text-center align-middle leading-5.5" } as const;
+
 /** Things: 28px, and 24px inside a small field. */
 export const thingSize = { sm: "h-(--size-step-6)", md: "h-(--size-step-7)" } as const;
 

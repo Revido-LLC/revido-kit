@@ -1,6 +1,7 @@
 import { Children, type HTMLAttributes, type ReactNode, type Ref } from "react";
-import { chipDot, chipSurface, chipText, chipTone, labelFrame, labelSize, type LabelSize } from "../../lib/chip-styles";
+import { chipSurface, chipText, chipTone, labelFrame, labelSize, labelTextOnly, type LabelSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
+import { BadgeDot } from "./badge-dot";
 
 /** Status tones: they say what STATE something is in (done, due, failed...). */
 export const BADGE_STATUS_TONES = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
@@ -75,16 +76,18 @@ export function Badge({ className, variant: variantProp, tone: toneProp, size, i
   const variant = variantProp ?? (tone.startsWith("category") ? "dot" : "soft");
   const quiet = variant === "dot" || variant === "plain";
   const content = Children.toArray(children);
+  const onlyText = content.length > 0 && content.every(isText);
+  const hasIcon = icon != null && icon !== false;
   return (
     <span
       ref={ref}
       data-slot="badge"
       data-variant={variant}
       data-tone={tone}
-      className={cn(badgeVariants({ variant, tone, size }), className)}
+      className={cn(badgeVariants({ variant, tone, size }), onlyText && !hasIcon && !quiet && labelTextOnly[size ?? "md"], className)}
       {...props}
     >
-      {icon != null && icon !== false ? (
+      {hasIcon ? (
         <span
           aria-hidden
           data-slot="badge-icon"
@@ -96,10 +99,8 @@ export function Badge({ className, variant: variantProp, tone: toneProp, size, i
         >
           {icon}
         </span>
-      ) : quiet ? (
-        <span aria-hidden data-slot="badge-dot" className={cn(chipDot, chipTone[tone].dot)} />
-      ) : null}
-      {content.length > 0 && content.every(isText) ? <span data-slot="badge-label" className={chipText}>{children}</span> : children}
+      ) : quiet ? <BadgeDot tone={tone} /> : null}
+      {onlyText && (hasIcon || quiet) ? <span data-slot="badge-label" className={chipText}>{children}</span> : children}
     </span>
   );
 }

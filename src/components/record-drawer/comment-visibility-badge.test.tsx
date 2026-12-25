@@ -10,7 +10,7 @@ describe("CommentVisibilityBadge", () => {
     const badges = container.querySelectorAll('[data-slot="comment-visibility-badge"]');
     expect(badges).toHaveLength(2);
     for (const badge of badges) {
-      expect(badge).toHaveClass("h-(--size-step-5)", "text-2xs", "bg-warning-subtle", "text-warning");
+      expect(badge).toHaveClass("h-(--size-step-5)", "text-xs", "bg-badge-warning", "text-warning");
       expect(badge.querySelector('.lucide-lock')).toBeInTheDocument();
       expect(badge).not.toHaveClass("aria-pressed:bg-background-active");
     }

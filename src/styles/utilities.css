@@ -150,6 +150,8 @@
   text-underline-offset: 0.25em;
 }
 
-[data-slot="prose"][data-density] a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  [data-slot="prose"][data-density] a:hover {
+    text-decoration-color: currentColor;
+  }
 }

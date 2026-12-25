@@ -243,7 +243,7 @@ export interface CommandDialogProps extends Omit<CommandProps, "children"> {
  * Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
  * put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
  * close the palette when selected (`closeOnSelect`); search resets each time
- * it opens.
+ * it opens. It opens and closes without animation.
  */
 export function CommandDialog({
   isOpen,
@@ -265,6 +265,8 @@ export function CommandDialog({
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
       aria-label={label}
+      // Opened from the keyboard many times a day, so it is there at once: no fade or zoom on the backdrop or the panel.
+      overlayClassName="animate-none! *:animate-none!"
     >
       <InDialogContext.Provider value>
         <CommandSizeContext.Provider value={size}>

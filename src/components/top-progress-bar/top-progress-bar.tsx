@@ -99,7 +99,7 @@ export function TopProgressBar({ active, delay = 120, label: labelMessageOverrid
       data-slot="top-progress-bar"
       data-phase={phase}
       className={cn(
-        "pointer-events-none transition-opacity duration-(--duration-slow) ease-exit",
+        "pointer-events-none transition-opacity duration-(--duration-slow) ease-standard",
         phase === "fading" ? "opacity-0" : "opacity-100",
         className,
       )}

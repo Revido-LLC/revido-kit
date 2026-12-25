@@ -21,7 +21,7 @@ For a working Next.js project, use the [public starter template](https://github.
 It includes a projects table, an edit drawer, and a repo-local guide for coding agents.
 The [quickstart](https://kit.revido.co/docs) covers CSS, fonts, and providers for existing apps.
 
-Peers are React 19, `lucide-react`, `motion` 14 or 15 and Tailwind CSS v4. Next.js is optional
+Peers are React 19, `lucide-react`, `motion` 14.9.1 or later and Tailwind CSS v4. Next.js is optional
 and needed only for `/next`. TipTap is optional: `/editor` needs it, and so do `/examples`
 and the `/examples/*` paths that show the editor or a component built on it (Editor,
 Conversation, Message, ModelPicker, PageHeader, PropertyEditor, the RecordDrawer family

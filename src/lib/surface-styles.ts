@@ -32,9 +32,12 @@ export const rowPadding = {
   default: "px-4 py-3",
 } as const;
 
-/** Row interactive surface states with explicit native :hover/:active guards for [data-rac] elements. */
+/**
+ * Row interactive surface states with explicit native :hover/:active guards for [data-rac] elements. An explicit `:hover`
+ * keeps the `(hover: hover)` condition Tailwind adds to `hover:`, or it would stay on after a tap on a touch screen.
+ */
 export const rowState =
-  "hover:bg-background-hover [&:hover:not(:disabled):not([data-disabled])]:bg-background-hover focus-visible:bg-background-hover pressed:bg-background-active active:bg-background-active [&:active:not(:disabled):not([data-disabled])]:bg-background-active selected:bg-background-selected data-selected:bg-background-selected";
+  "hover:bg-background-hover [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:bg-background-hover focus-visible:bg-background-hover pressed:bg-background-active active:bg-background-active [&:active:not(:disabled):not([data-disabled])]:bg-background-active selected:bg-background-selected data-selected:bg-background-selected";
 
 /** Complete interactive row primitive: motion + hover/active/selected + focus ring + disabled suppression. */
 export const interactiveRow = [
@@ -50,7 +53,7 @@ export const interactiveChip = [
   "inline-flex items-center gap-1.5 rounded-control border border-border bg-background-raised text-foreground",
   interactiveMotion,
   "hover:border-input-hover hover:bg-background-hover hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-input-hover [&:hover:not(:focus):not(:disabled):not([data-disabled])]:bg-background-hover [&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
+  "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-input-hover [@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:bg-background-hover [@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
   "active:border-primary/70 active:bg-background-active active:shadow-control-active",
   "pressed:border-primary/70 pressed:bg-background-active pressed:shadow-control-active",
   "[&:active:not(:disabled):not([data-disabled])]:border-primary/70 [&:active:not(:disabled):not([data-disabled])]:bg-background-active [&:active:not(:disabled):not([data-disabled])]:shadow-control-active",
@@ -63,7 +66,7 @@ export const interactiveCard = [
   "rounded-card border border-border bg-background-raised shadow-card",
   interactiveMotion,
   "hover:border-primary/40 hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-primary/40 [&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
+  "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-primary/40 [@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
   "active:border-primary/65 active:shadow-control-active",
   "pressed:border-primary/65 pressed:shadow-control-active",
   "[&:active:not(:disabled):not([data-disabled])]:border-primary/65 [&:active:not(:disabled):not([data-disabled])]:shadow-control-active",
@@ -76,7 +79,7 @@ export const chipRemoveButton = [
   "inline-flex size-(--size-step-4) shrink-0 cursor-pointer items-center justify-center rounded-sm text-current opacity-65",
   interactiveMotion,
   "hover:opacity-100 hover:bg-background-hover active:bg-background-active",
-  "[&:hover:not(:disabled):not([data-disabled])]:opacity-100 [&:hover:not(:disabled):not([data-disabled])]:bg-background-hover",
+  "[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:opacity-100 [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:bg-background-hover",
   "[&:active:not(:disabled):not([data-disabled])]:bg-background-active",
   "[&_svg]:size-(--size-step-3)",
   focusRing,

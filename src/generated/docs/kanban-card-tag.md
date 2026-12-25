@@ -1,13 +1,13 @@
 # KanbanCardTag
 
-> An outline tag chip ("Bug", "Portal").
+> A tag chip ("Bug", "Portal"): an outline, or the dot look for a category tone.
 
 - Status: **stable**
 - Category: Layout
 - Import: `import { KanbanCardTag } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/kanban-card-tag
 
-An outline tag chip ("Bug", "Portal").
+A tag chip ("Bug", "Portal"): an outline, or the dot look for a category tone.
 
 ## When to use
 
@@ -27,9 +27,10 @@ An outline tag chip ("Bug", "Portal").
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `tone` | `"category-1" \| "category-2" \| "category-3" \| "category-4" \| "danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` |  | Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`, `danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no status meaning. The Kit does not name the categories: the app picks one tone per kind and keeps it stable. |
+| `icon` | `ReactNode` |  | Icon or tiny picture before the text. Replaces the dot. Decorative. |
+| `tone` | `"category-1" \| "category-2" \| "category-3" \| "category-4" \| "category-5" \| "category-6" \| "category-7" \| "category-8" \| "danger" \| "info" \| "neutral" \| "prim…` |  | Status tones mean state. Category tones (`category-1` to `category-8`) mean kind: pick one per kind and keep it. Default `neutral`. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -74,7 +75,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `icon`, `children`
 
 ### Props schema
 
@@ -91,6 +92,10 @@ Usage fragment · Supply the application values shown below.
             "category-2",
             "category-3",
             "category-4",
+            "category-5",
+            "category-6",
+            "category-7",
+            "category-8",
             "danger",
             "info",
             "neutral",
@@ -103,14 +108,18 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
+      "description": "Status tones mean state. Category tones (`category-1` to `category-8`) mean kind: pick one per\nkind and keep it. Default `neutral`."
+    },
+    "icon": {
+      "x-kit": "node",
+      "description": "Icon or tiny picture before the text. Replaces the dot. Decorative."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

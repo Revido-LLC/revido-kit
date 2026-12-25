@@ -32,7 +32,7 @@ Compose an `AccordionTrigger` and an `AccordionContent` inside. Pass
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | AccordionTrigger and AccordionContent rendered inside the section. |
 | `id` (required) | `string` |  | Stable id that links this item to `expandedKeys`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` |  | Whether the disclosure is expanded by default (uncontrolled). |
 | `isDisabled` | `boolean` |  | Whether the disclosure is disabled. |
 | `isExpanded` | `boolean` |  | Whether the disclosure is expanded (controlled). |
@@ -99,7 +99,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

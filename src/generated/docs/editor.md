@@ -32,6 +32,7 @@ extra slash commands and errors remain app owned. See `@revido/kit/docs/localiza
 
 ## When not to use
 
+- Showing an email someone received or sent: use EmailMessage. The email profile is for writing one.
 - Single-line names (TextField or EditableTitle).
 - Editing the JSON and Markdown independently: JSON preserves reference identities, media dimensions, marks and anchors; Markdown serves integrations, search, email and diffs.
 - Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview.
@@ -56,14 +57,14 @@ extra slash commands and errors remain app owned. See `@revido/kit/docs/localiza
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Accessible name of the editor. |
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges, with callbacks for selected text and a pressed range. |
 | `defaultMarkdown` | `string` |  | Starting text as Markdown, when uncontrolled. |
 | `extraSlashCommands` | `SlashCommand[]` |  | The app's own slash commands, added to the Kit's. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
 | `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
-| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. |
+| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Side on which menus open. |
 | `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Called after each edit with the document as JSON and as Markdown; save it here. |
 | `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
 | `onSubmit` | `((event: KeyboardEvent) => void)` |  | Keyboard submission receives the original key event, including shiftKey. |
@@ -83,7 +84,7 @@ extra slash commands and errors remain app owned. See `@revido/kit/docs/localiza
 | `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
 | `triggerMenus` | `Record<string, ReferenceTriggerMenu>` |  | Menu copy and optional type filters, keyed by trigger character. |
 | `value` | `RichDoc` |  | The document, when the app controls it. |
-| `variant` | `"inline" \| "document" \| "composer"` |  | Visual treatment for the editor; choose the variant that matches its context and emphasis. |
+| `variant` | `"inline" \| "document" \| "composer"` |  | Surface: bare, document or composer. |
 
 ## Examples
 
@@ -267,6 +268,18 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 import { EditorComposer } from "@revido/kit/editor";
 <EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />
+```
+
+### Prepared reply
+
+Say above the text that a reply is ready and not sent, with quiet tools at the end, and label the send button.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+import { EditorComposer } from "@revido/kit/editor";
+import { Button, DraftStatus } from "@revido/kit";
+<EditorComposer elevation="raised" aria-label="Reply" value={draft} onChange={({ json }) => setDraft(json)} header={<div className="flex items-center gap-2"><DraftStatus status="ready" className="flex-1" /><Button variant="quiet" size="sm" onPress={discard}>Discard</Button></div>} sendAction={{ onPress: send, label: "Send", showLabel: true }} />
 ```
 
 ### Composer with attachments
@@ -521,7 +534,7 @@ import { EditorReadOnly } from "@revido/kit/editor";
         "document",
         "composer"
       ],
-      "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
+      "description": "Surface: bare, document or composer."
     },
     "readOnly": {
       "type": "boolean",
@@ -705,7 +718,7 @@ import { EditorReadOnly } from "@revido/kit/editor";
         "top",
         "bottom"
       ],
-      "description": "Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable."
+      "description": "Side on which menus open."
     },
     "menuAnchorRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -953,7 +966,7 @@ import { EditorReadOnly } from "@revido/kit/editor";
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

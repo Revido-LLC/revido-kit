@@ -29,7 +29,7 @@ Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 |---|---|---|---|
 | `size` | `"md" \| "lg"` | `"md"` | Item height: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
@@ -68,7 +68,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-content/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar-content/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
 
 ## Unsupported props
 

@@ -35,7 +35,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `createLabel` | `string` | `"Create"` | Text of the create action, before what was typed. |
 | `defaultSelectedKeys` | `string[]` | `[]` | Ids selected at first, when uncontrolled. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -54,8 +54,8 @@ label/empty-state props still take precedence. The complete catalog is in
 | `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `selectedKeys` | `string[]` |  | Ids of the selected options, when the app controls them. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. |
-| `size` | `ControlSize` | `"md"` | Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. |
-| `variant` | `ControlVariant` | `"default"` | Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. |
+| `size` | `ControlSize` | `"md"` | Control height; `sm` for dense layouts. |
+| `variant` | `ControlVariant` | `"default"` | Look of the field frame. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -151,7 +151,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "items": {
       "type": "array",
@@ -171,6 +171,10 @@ Usage fragment · Supply the application values shown below.
               "category-2",
               "category-3",
               "category-4",
+              "category-5",
+              "category-6",
+              "category-7",
+              "category-8",
               "danger",
               "info",
               "neutral",
@@ -253,7 +257,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets.",
+      "description": "Control height; `sm` for dense layouts.",
       "default": "md"
     },
     "variant": {
@@ -263,7 +267,7 @@ Usage fragment · Supply the application values shown below.
         "subtle",
         "ghost"
       ],
-      "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
+      "description": "Look of the field frame.",
       "default": "default"
     },
     "shape": {

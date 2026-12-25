@@ -26,9 +26,9 @@ The Avatar's image. Only rendered once it has loaded; until then (or on error) t
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `onLoadingStatusChange` | `((status: AvatarImageStatus) => void)` |  | Called as the image moves through loading → loaded/error (Radix-compatible). |
-| `src` | `string` |  | Address of the picture. While it loads, or if it fails, the fallback shows. |
+| `src` | `string` |  | Image URL. The fallback shows while it loads or if it fails. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Avatar](https://kit.revido.co/components/avatar.md) for the complete composition.
 
@@ -52,7 +52,8 @@ Usage fragment · Supply the application values shown below.
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
-- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--avatar-tint` — Share of the color picked from the name in initials that follow the theme: 0% is neutral gray. Theme: avatar.color. (0%)
+- `--avatar-blue` — Start (top left) of the blue gradient behind initials. (oklch(0.945 0.0273 250) / dark oklch(0.4 0.07 250))
 
 ## Related
 
@@ -74,14 +75,14 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "src": {
       "type": "string",
-      "description": "Address of the picture. While it loads, or if it fails, the fallback shows."
+      "description": "Image URL. The fallback shows while it loads or if it fails."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

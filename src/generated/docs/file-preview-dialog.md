@@ -38,7 +38,7 @@ PDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FileP
 | `title` (required) | `string` |  | Display heading shown in the dialog header. |
 | `actions` | `ReactNode` |  | Optional extra footer actions rendered between Close and Download. |
 | `blob` | `Blob` |  | File bytes passed to `FilePreview` (required for PDFs and fallback text reading). |
-| `className` | `string` |  | Placement classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `string` |  | Optional human description shown in the subtitle line. |
 | `downloadFileName` | `string` |  | Optional filename attribute for `downloadHref`. |
 | `downloadHref` | `string` |  | Optional direct download link (uses `reloadDocument` + `download`). |
@@ -232,7 +232,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

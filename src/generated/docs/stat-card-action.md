@@ -29,7 +29,7 @@ Prefer this over `Button variant="link"` inside metric cards.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Text or icon of the action. |
 | `aria-label` | `string` |  | Accessible name, needed for an icon alone. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `href` | `string` |  | Navigate through the Kit router when set. |
 | `isDisabled` | `boolean` |  | Turns the action off. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
@@ -94,7 +94,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",

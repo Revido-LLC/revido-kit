@@ -52,6 +52,12 @@
       "description": "Compound pill pairing a short lead badge with an announcement message and an optional sanitized link."
     },
     {
+      "name": "app-frame",
+      "type": "registry:ui",
+      "title": "AppFrame",
+      "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme."
+    },
+    {
       "name": "attachment-card",
       "type": "registry:ui",
       "title": "AttachmentCard",
@@ -85,7 +91,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Picture of a person (circle) or company (rounded square) with an initials fallback."
+      "description": "Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge."
     },
     {
       "name": "avatar-fallback",
@@ -109,7 +115,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme."
+      "description": "Small read-only label: a colored dot for what kind, a soft tint for what state."
     },
     {
       "name": "bar-chart",
@@ -292,6 +298,12 @@
       "description": "Slim segmented progress for an existing header; use with getChecklistSummary(items)."
     },
     {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A person, tag or picked value that can be pressed or removed."
+    },
+    {
       "name": "citation-marker",
       "type": "registry:ui",
       "title": "CitationMarker",
@@ -388,6 +400,12 @@
       "description": "One visibility treatment for comments and replies."
     },
     {
+      "name": "composer-surface",
+      "type": "registry:ui",
+      "title": "ComposerSurface",
+      "description": "The composer's sheet without an editor, for a prepared reply shown as text."
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "ContextMenu",
@@ -428,6 +446,12 @@
       "type": "registry:ui",
       "title": "ConversationOutlineMenu",
       "description": "Your questions as a submenu inside the page's single overflow Menu."
+    },
+    {
+      "name": "conversation-row",
+      "type": "registry:ui",
+      "title": "ConversationRow",
+      "description": "Inbox row for a ListView: who, when, about what, and the reply that waits."
     },
     {
       "name": "count-chip",
@@ -584,6 +608,18 @@
       "type": "registry:ui",
       "title": "EditorReadOnly",
       "description": "Read-only canonical JSON, with Markdown fallback for records awaiting backfill."
+    },
+    {
+      "name": "email-message",
+      "type": "registry:ui",
+      "title": "EmailMessage",
+      "description": "An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread."
+    },
+    {
+      "name": "email-thread",
+      "type": "registry:ui",
+      "title": "EmailThread",
+      "description": "An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older\nones folded into one quiet line."
     },
     {
       "name": "empty-state",
@@ -751,7 +787,7 @@
       "name": "kanban-card-tag",
       "type": "registry:ui",
       "title": "KanbanCardTag",
-      "description": "An outline tag chip (\"Bug\", \"Portal\")."
+      "description": "A tag chip (\"Bug\", \"Portal\"): an outline, or the dot look for a category tone."
     },
     {
       "name": "kanban-card-tags",
@@ -1258,6 +1294,18 @@
       "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click)."
     },
     {
+      "name": "recipient-field",
+      "type": "registry:ui",
+      "title": "RecipientField",
+      "description": "One line of people with an e-mail address, as chips."
+    },
+    {
+      "name": "recipient-fields",
+      "type": "registry:ui",
+      "title": "RecipientFields",
+      "description": "To, Cc and Bcc of a message: people as chips, with suggestions, pasted lists and addresses that can be corrected."
+    },
+    {
       "name": "record-card",
       "type": "registry:ui",
       "title": "RecordCard",
@@ -1718,6 +1766,12 @@
       "type": "registry:ui",
       "title": "TextField",
       "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
+    },
+    {
+      "name": "thread-header",
+      "type": "registry:ui",
+      "title": "ThreadHeader",
+      "description": "The top of a conversation or record pane: who it is, one quiet line, and its actions."
     },
     {
       "name": "tier-stepper",

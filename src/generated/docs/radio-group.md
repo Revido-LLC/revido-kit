@@ -38,7 +38,7 @@ children, exactly like the old Radix wrapper.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | `Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultValue` | `string` |  | The initially selected value (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
@@ -169,7 +169,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

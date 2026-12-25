@@ -38,7 +38,7 @@ notes (TextField).
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name of the number input when there is no visible label. |
 | `autoFocus` | `boolean` |  | Moves focus to the number input on mount. |
-| `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly PhoneFieldCountry[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
 | `countryNames` | `CountryNames` |  | Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: "Shqipëri" }`) or a function. Needed for a language the browser has no names for; countries left out keep the browser's name. Keep the object or function stable between renders. |
 | `defaultCountry` | `PhoneFieldCountry` | `"NL"` | Country selected while the value doesn't name one (ISO 3166-1 alpha-2). |
@@ -137,7 +137,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",

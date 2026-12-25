@@ -38,7 +38,7 @@ and exposes `data-state="checked|unchecked"` on the root.
 |---|---|---|---|
 | `checked` | `boolean` |  | Radix compatibility: prefer `isSelected`. |
 | `children` | `ReactNode` |  | Visible label rendered to the right of the track. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultChecked` | `boolean` |  | Radix compatibility: prefer `defaultSelected`. |
 | `defaultSelected` | `boolean` |  | Whether the switch is on initially (uncontrolled). |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
@@ -139,7 +139,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

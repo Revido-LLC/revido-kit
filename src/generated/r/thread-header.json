@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-header",
+  "type": "registry:ui",
+  "title": "ThreadHeader",
+  "description": "The top of a conversation or record pane: who it is, one quiet line, and its actions.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "conversation-row",
+    "conversation",
+    "page-header"
+  ],
+  "files": [
+    {
+      "path": "components/thread-header.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/thread-header\n// Supply your own: person, OwnerPicker, ownerId, setOwner, MoreMenu\nimport { ThreadHeader, Avatar, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ThreadHeader\n      leading={<Avatar size=\"xl\" name={person.name} src={person.photo} />}\n      title={person.name}\n      labels={<Badge size=\"sm\" tone=\"warning\">Workshop</Badge>}\n      description={person.email}\n      actions={<><OwnerPicker value={ownerId} onChange={setOwner} /><MoreMenu /></>}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/thread-header",
+    "import": "import { ThreadHeader } from \"@revido/kit\";"
+  }
+}

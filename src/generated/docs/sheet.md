@@ -30,7 +30,7 @@
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the sheet has no `SheetTitle`. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The sheet's parts: header, body and footer. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
@@ -40,7 +40,7 @@
 | `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
-| `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
+| `onRequestClose` | `(() => boolean \| void)` |  | Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
 
@@ -159,7 +159,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
-- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set. (var(--shell-inset, 0.75rem))
+- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
 - `z-overlay`
 
 ## Related
@@ -262,7 +262,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

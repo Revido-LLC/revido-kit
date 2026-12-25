@@ -37,7 +37,7 @@ on mouse and on touch (long press); controls inside the row never start a drag.
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Primary label (title). |
 | `children` | `ReactNode` |  | The row's content. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `leading` | `OptionLeading` |  | Semantic leading visual (status, priority, avatar, icon). |
 | `subtitle` | `ReactNode` |  | Secondary meta under the title (id, client, due…). |
 | `trailing` | `ReactNode` |  | Trailing property pickers / badges (status, assignee, priority). |
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "title": {
       "x-kit": "node",

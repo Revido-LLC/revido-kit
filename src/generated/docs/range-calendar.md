@@ -37,7 +37,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `presets` | `boolean \| RangePreset[]` |  | Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets` (Today, Last 7/30 days, This/Last month, This quarter, Year to date); built-in labels use the Kit message catalog; custom list labels remain app owned. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
@@ -108,7 +108,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "errorMessage": {
       "type": "string",

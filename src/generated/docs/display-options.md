@@ -47,7 +47,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `defaultValue` (required) | `DisplayValue` |  | The view's defaults: the button shows a dot when customised, and "Reset" returns here. |
 | `onChange` (required) | `(next: DisplayValue) => void` |  | Called with the new view settings. |
 | `value` (required) | `DisplayValue` |  | The current view settings. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `groupingRequired` | `boolean` | `false` | The view is always grouped: no "No grouping" choice. |
 | `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). |
 | `label` | `string` | `"Display"` | Text of the trigger. |
@@ -335,7 +335,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -362,7 +362,7 @@ Usage fragment · Supply the application values shown below.
     },
     "shared6": {
       "type": "string",
-      "description": "Compact list-only metadata, such as a person's project or organization role."
+      "description": "Short extra text in lists, such as a person's role."
     },
     "shared9": {
       "type": "string",

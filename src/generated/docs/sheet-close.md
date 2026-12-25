@@ -40,7 +40,7 @@ Closes the sheet. Same as `DialogClose`.
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height: a compact size in dense toolbars, an icon size for icon-only buttons. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Sheet](https://kit.revido.co/components/sheet.md) for the complete composition.
 
@@ -78,7 +78,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
-- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set. (var(--shell-inset, 0.75rem))
+- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
 - `z-overlay`
 
 ## Related
@@ -189,7 +189,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -33,7 +33,7 @@ navigation that should look like a button (use `<Button href>`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Link text. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `external` | `boolean` |  | Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon. Defaults to true for absolute `http(s)://` hrefs. |
 | `size` | `"body" \| "inherit" \| "label" \| "lg" \| "md" \| "sm" \| "xs"` | `"inherit"` | Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`. |
 | `underline` | `boolean` | `true` | Show the animated underline. Set to false for wordmarks and labelled navigation. |
@@ -148,7 +148,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

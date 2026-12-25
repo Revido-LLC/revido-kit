@@ -38,7 +38,7 @@ table (the table owns that).
 | `onChange` (required) | `(next: SortValue) => void` |  | Called with the new field and direction. |
 | `options` (required) | `readonly SortOption[]` |  | The fields people can sort by. |
 | `value` (required) | `SortValue` |  | The current field and direction. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `label` | `string` | `"Sort"` | Text of the trigger. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it. |
 
@@ -127,7 +127,7 @@ Usage fragment · Supply the application values shown below.
           },
           "meta": {
             "type": "string",
-            "description": "Compact list-only metadata, such as a person's project or organization role."
+            "description": "Short extra text in lists, such as a person's role."
           },
           "leading": {
             "oneOf": [
@@ -422,7 +422,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

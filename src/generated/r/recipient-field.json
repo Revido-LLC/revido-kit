@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recipient-field",
+  "type": "registry:ui",
+  "title": "RecipientField",
+  "description": "One line of people with an e-mail address, as chips.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "tag-field",
+    "multi-combo-box"
+  ],
+  "files": [
+    {
+      "path": "components/recipient-field.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-field\n// Supply your own: people, setPeople, findContacts\nimport { RecipientField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientField\n      label=\"Send the report to\"\n      value={people}\n      onChange={setPeople}\n      onSearch={(text) => findContacts(text)}\n      maxRecipients={5}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/recipient-field",
+    "import": "import { RecipientField } from \"@revido/kit\";"
+  }
+}

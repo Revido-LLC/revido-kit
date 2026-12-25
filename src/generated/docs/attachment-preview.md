@@ -30,25 +30,25 @@
 | `content` (required) | `AttachmentPreviewContent` |  | App-supplied file contents or loading/error state. |
 | `item` (required) | `AttachmentItem \| null` |  | File being previewed. `null` closes the dialog. |
 | `onOpenChange` (required) | `(open: boolean) => void` |  | Called when the dialog closes. |
-| `closeLabel` | `string` | `"Close"` | Close action name. Pass a translation for non-English UIs. |
+| `closeLabel` | `string` | `"Close"` | Close action name. |
 | `downloadHref` | `string` |  | Download destination, when available. |
-| `downloadLabel` | `string` | `"Download"` | Download action text. Pass a translation for non-English UIs. |
-| `errorLabel` | `string` | `"Could not preview this file"` | Error heading. Pass a translation for non-English UIs. |
+| `downloadLabel` | `string` | `"Download"` | Download action text. |
+| `errorLabel` | `string` | `"Could not preview this file"` | Error heading. |
 | `items` | `readonly AttachmentItem[]` |  | Files in navigation order. |
-| `loadingLabel` | `string` | `"Loading preview"` | Loading region name. Pass a translation for non-English UIs. |
-| `nextLabel` | `string` | `"Next file"` | Next file action. Pass a translation for non-English UIs. |
+| `loadingLabel` | `string` | `"Loading preview"` | Loading region name. |
+| `nextLabel` | `string` | `"Next file"` | Next file action. |
 | `onNavigate` | `((item: AttachmentItem) => void)` |  | Called when the user moves to another file. |
-| `openInNewTabLabel` | `string` | `"Open in new tab"` | PDF fallback link. Pass a translation for non-English UIs. |
-| `positionLabel` | `((index: number, total: number) => string)` | `` (index, total) => `${index} of ${total}` `` | Current position label. Pass a translation for non-English UIs. |
-| `previousLabel` | `string` | `"Previous file"` | Previous file action. Pass a translation for non-English UIs. |
-| `retryLabel` | `string` | `"Retry"` | Retry action text. Pass a translation for non-English UIs. |
-| `sheetLabel` | `((index: number) => string)` | `` (index) => `Sheet ${index}` `` | Sheet tab name for unnamed sheets. Pass a translation for non-English UIs. |
-| `sheetsLabel` | `string` | `"Sheets"` | Accessible sheet tab row name. Pass a translation for non-English UIs. |
-| `truncatedLabel` | `string` | `"Showing the first part of this file."` | Truncation note. Pass a translation for non-English UIs. |
-| `typeLabel` | `string` | `derived from the MIME type and extension` | File type text. Pass a translation for non-English UIs. |
-| `unavailableLabel` | `string` | `"Preview unavailable"` | Unavailable heading. Pass a translation for non-English UIs. |
+| `openInNewTabLabel` | `string` | `"Open in new tab"` | PDF fallback link. |
+| `positionLabel` | `((index: number, total: number) => string)` | `` (index, total) => `${index} of ${total}` `` | Current position label. |
+| `previousLabel` | `string` | `"Previous file"` | Previous file action. |
+| `retryLabel` | `string` | `"Retry"` | Retry action text. |
+| `sheetLabel` | `((index: number) => string)` | `` (index) => `Sheet ${index}` `` | Sheet tab name for unnamed sheets. |
+| `sheetsLabel` | `string` | `"Sheets"` | Accessible sheet tab row name. |
+| `truncatedLabel` | `string` | `"Showing the first part of this file."` | Truncation note. |
+| `typeLabel` | `string` | `derived from the MIME type and extension` | File type text. |
+| `unavailableLabel` | `string` | `"Preview unavailable"` | Unavailable heading. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -320,69 +320,69 @@ Usage fragment · Supply the application values shown below.
     },
     "typeLabel": {
       "type": "string",
-      "description": "File type text. Pass a translation for non-English UIs."
+      "description": "File type text."
     },
     "downloadLabel": {
       "type": "string",
-      "description": "Download action text. Pass a translation for non-English UIs.",
+      "description": "Download action text.",
       "default": "Download"
     },
     "closeLabel": {
       "type": "string",
-      "description": "Close action name. Pass a translation for non-English UIs.",
+      "description": "Close action name.",
       "default": "Close"
     },
     "openInNewTabLabel": {
       "type": "string",
-      "description": "PDF fallback link. Pass a translation for non-English UIs.",
+      "description": "PDF fallback link.",
       "default": "Open in new tab"
     },
     "loadingLabel": {
       "type": "string",
-      "description": "Loading region name. Pass a translation for non-English UIs.",
+      "description": "Loading region name.",
       "default": "Loading preview"
     },
     "unavailableLabel": {
       "type": "string",
-      "description": "Unavailable heading. Pass a translation for non-English UIs.",
+      "description": "Unavailable heading.",
       "default": "Preview unavailable"
     },
     "errorLabel": {
       "type": "string",
-      "description": "Error heading. Pass a translation for non-English UIs.",
+      "description": "Error heading.",
       "default": "Could not preview this file"
     },
     "retryLabel": {
       "type": "string",
-      "description": "Retry action text. Pass a translation for non-English UIs.",
+      "description": "Retry action text.",
       "default": "Retry"
     },
     "truncatedLabel": {
       "type": "string",
-      "description": "Truncation note. Pass a translation for non-English UIs.",
+      "description": "Truncation note.",
       "default": "Showing the first part of this file."
     },
     "previousLabel": {
       "type": "string",
-      "description": "Previous file action. Pass a translation for non-English UIs.",
+      "description": "Previous file action.",
       "default": "Previous file"
     },
     "nextLabel": {
       "type": "string",
-      "description": "Next file action. Pass a translation for non-English UIs.",
+      "description": "Next file action.",
       "default": "Next file"
     },
     "positionLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Current position label. Pass a translation for non-English UIs."
+      "description": "Current position label."
     },
     "sheetLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Sheet tab name for unnamed sheets. Pass a translation for non-English UIs."
+      "description": "Sheet tab name for unnamed sheets."
     },
     "sheetsLabel": {
       "type": "string",
-      "description": "Accessible sheet tab row name. Pass a translation for non-English UIs.",
+      "description": "Accessible sheet tab row name.",
       "default": "Sheets"
     },
     "children": {
@@ -390,7 +390,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

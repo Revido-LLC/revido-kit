@@ -33,7 +33,7 @@ button with the name in a tooltip. Use at most one. Not for navigation to a list
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The action's name; the tooltip and accessible name in the rail. |
 | `icon` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | Leading icon; the only visible part in the rail. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `href` | `string` |  | Navigate through the Kit router. |
 | `onPress` | `(() => void)` |  | Run an in-app action instead of navigating. |
 
@@ -68,7 +68,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -37,7 +37,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The popover's content. |
-| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
@@ -168,7 +168,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "offset": {
       "type": "number",

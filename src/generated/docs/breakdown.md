@@ -38,7 +38,7 @@ properties and StatGroup for unrelated metrics.
 | `operatorLabels` | `Partial<Record<BreakdownOperator \| "result", string>>` | `{ plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" }` | Spoken operator words. |
 | `result` | `Omit<BreakdownLine, "operator" \| "level">` |  | The result, under a rule, in semibold; spoken with "equals". |
 | `subtotalAfter` | `readonly string[]` |  | Intermediate results: line ids after which a hairline subtotal rule is drawn. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -235,7 +235,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

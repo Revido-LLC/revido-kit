@@ -42,7 +42,7 @@ column's width utility. App drag/drop refs and state are optional.
 | `statusIcon` | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` | `"todo"` | Status glyph before the name. |
 | `tooltip` | `string` |  | Explains the column in a tooltip on an info button beside the name. |
 | `trailing` | `ReactNode` |  | Extra control or metadata at the end of the header. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -191,7 +191,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

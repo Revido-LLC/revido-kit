@@ -42,7 +42,7 @@ and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 |---|---|---|---|
 | `checked` | `CheckedState` |  | Radix compatibility: `true`, `false` or `"indeterminate"` (controlled). Prefer `isSelected`/`isIndeterminate`. |
 | `children` | `ReactNode` |  | Visible label rendered to the right of the box. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultChecked` | `boolean` |  | Radix compatibility: prefer `defaultSelected`. |
 | `defaultSelected` | `boolean` |  | Whether the box is checked initially (uncontrolled). |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
@@ -188,7 +188,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

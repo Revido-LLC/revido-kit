@@ -33,7 +33,7 @@ Consecutive bubbles, with an incoming avatar/name or outgoing origin once. Syste
 | `originLabel` | `ReactNode` |  | Consumer-owned attribution shown once above outgoing groups, e.g. You · via phone. |
 | `showSender` | `boolean` | `true` | Hide avatar and sender for 1:1 threads; article names remain available to assistive technology. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
@@ -76,7 +76,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -118,7 +118,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -135,7 +135,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-message-group/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-message-group/email-message/email-and-chat-in-one-timeline#chat-message-group` — The bubble is a chat message, the full-width layout is an email.
 
 ## Unsupported props
 

@@ -28,7 +28,7 @@ Reply surface: ordered mixed records, final-size loading rows, retry, and in-pla
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `refs` (required) | `RecordRef[]` |  | The records to load and show. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record list; use compact in dense lists and default or comfortable where space allows. |
 | `label` | `string` |  | Accessible name of the list. |
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when a row is pressed. |
@@ -321,7 +321,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

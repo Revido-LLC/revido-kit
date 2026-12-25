@@ -31,7 +31,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 |---|---|---|---|
 | `onChange` (required) | `(emoji: string \| null) => void` |  | Persist a reaction or remove it with null; close the popover in this callback if desired. |
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
-| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
 | `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
@@ -169,7 +169,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean"

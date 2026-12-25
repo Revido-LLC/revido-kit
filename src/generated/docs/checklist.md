@@ -33,7 +33,7 @@ Readiness in a Callout. Use compact chips for a header, grouped rows for details
 | `summary` | `((summary: ChecklistSummary) => ReactNode)` |  | Render progress alongside the group title. Containers can also use getChecklistSummary. |
 | `variant` | `"list" \| "compact"` | `"list"` | Visual treatment for the checklist; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Callout](https://kit.revido.co/components/callout.md) for the complete composition.
 
@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

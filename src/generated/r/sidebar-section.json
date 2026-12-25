@@ -8,7 +8,7 @@
     "@revido/kit"
   ],
   "registryDependencies": [
-    "tooltip",
+    "app-frame",
     "breadcrumbs",
     "tabs"
   ],

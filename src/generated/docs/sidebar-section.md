@@ -29,13 +29,13 @@ section open, so nested pages stay one click away.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Nested items (28px rows, 14px icons), shown indented under the header when expanded. |
+| `children` (required) | `ReactNode` |  | Nested items, shown when expanded. |
 | `label` (required) | `string` |  | Visible name of the section; its accessible name in the rail. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` | Starts expanded, when uncontrolled. |
 | `expanded` | `boolean` |  | Controlled expanded state. |
 | `icon` | `ReactNode` |  | Leading icon; the only visible part in the rail. |
-| `isActive` | `boolean` |  | Highlights the header (e.g. the current page is inside the section). |
+| `isActive` | `boolean` |  | The current page is inside the section. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the section expands or collapses. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
@@ -67,7 +67,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -95,7 +95,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isActive": {
       "type": "boolean",
-      "description": "Highlights the header (e.g. the current page is inside the section)."
+      "description": "The current page is inside the section."
     },
     "expanded": {
       "type": "boolean",
@@ -108,11 +108,11 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Nested items (28px rows, 14px icons), shown indented under the header when expanded."
+      "description": "Nested items, shown when expanded."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -138,7 +138,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-section/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar-section/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
 
 ## Unsupported props
 

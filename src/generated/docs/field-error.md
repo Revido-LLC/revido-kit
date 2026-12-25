@@ -27,7 +27,7 @@ field is invalid; the text comes from `children` or native/`validate` errors.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ChildrenOrFunction<FieldErrorRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `ClassNameOrFunction<FieldErrorRenderProps>` | `'react-aria-FieldError'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `ClassNameOrFunction<FieldErrorRenderProps>` | `'react-aria-FieldError'` | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `elementType` | `string` | `'span'` | The HTML element type to render. Defaults to `'span'`. Set to `'div'` when using block-level children (e.g. `<ul>`) to avoid invalid HTML. |
 | `render` | `DOMRenderFunction<"div", FieldErrorRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
@@ -101,7 +101,7 @@ export default function InvalidReference() {
           "$ref": "#/definitions/shared1"
         }
       ],
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
       "default": "react-aria-FieldError"
     },
     "children": {

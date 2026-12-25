@@ -29,7 +29,7 @@ shell once; `Sidebar`, `SidebarToggle` and the content offset read it.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The app: the `Sidebar` and the page beside it. |
-| `collapsed` | `boolean` |  | Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). |
+| `collapsed` | `boolean` |  | Controlled collapsed state. Keep it in a cookie to avoid a flash on load. |
 | `defaultCollapsed` | `boolean` | `false` | Starts as the icon rail, when uncontrolled. |
 | `defaultMobileOpen` | `boolean` | `false` | Phone sheet starts open, when uncontrolled. |
 | `mobileOpen` | `boolean` |  | Phone sheet open state, when the app controls it. |
@@ -40,14 +40,19 @@ See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete comp
 
 ## Examples
 
-### Page header with sidebar
+### Edge to edge
 
 Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider>
+  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+    <PageContent>{children}</PageContent>
+  </AppFrame>
+</SidebarProvider>
 ```
 
 ## Tokens
@@ -64,7 +69,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -88,7 +93,7 @@ Usage fragment · Supply the application values shown below.
     },
     "collapsed": {
       "type": "boolean",
-      "description": "Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load)."
+      "description": "Controlled collapsed state. Keep it in a cookie to avoid a flash on load."
     },
     "defaultCollapsed": {
       "type": "boolean",
@@ -133,7 +138,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-provider/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar-provider/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
 
 ## Unsupported props
 

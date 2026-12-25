@@ -32,7 +32,7 @@ an items render function) so trailing sections can move into the menu.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `overflow` | `TabOverflow` |  | Extra sections inside More. Trailing primary tabs also collapse automatically. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "overflow": {
       "type": "object",

@@ -27,9 +27,9 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `ReactNode` |  | Small group heading; becomes a hairline in the rail (still named for screen readers). |
+| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
@@ -63,7 +63,7 @@ const [active, setActive] = useState("home");
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -83,14 +83,14 @@ const [active, setActive] = useState("home");
   "properties": {
     "label": {
       "x-kit": "node",
-      "description": "Small group heading; becomes a hairline in the rail (still named for screen readers)."
+      "description": "Small group heading; a hairline in the rail."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -103,7 +103,7 @@ const [active, setActive] = useState("home");
 
 ## Candidates
 
-- `sidebar-group/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar-group/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
 
 ## Unsupported props
 

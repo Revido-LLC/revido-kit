@@ -36,7 +36,7 @@ undiscoverable and absent on touch.
 |---|---|---|---|
 | `onClose` (required) | `() => void` |  | Called when the menu closes. |
 | `position` (required) | `Point \| null` |  | Where to open (from `useContextMenu().menuProps`); `null` = closed. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
@@ -126,7 +126,7 @@ const menu = useContextMenu();
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

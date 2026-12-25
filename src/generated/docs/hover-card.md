@@ -29,7 +29,7 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The preview. |
 | `trigger` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | Element that opens hover card; provide it so hover and focus can reveal the preview. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `delay` | `number` | `400` | Milliseconds before opening on hover; use the 400 ms default for record previews. |
 | `loaded` | `boolean` | `true` | The preview has loaded, so with `mention` it can describe the trigger. |
 | `mention` | `boolean` | `false` | Treat the trigger as a mention when its loaded preview describes the linked entity. |
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -32,7 +32,7 @@ Groups related items under an optional heading. Selection can be set per section
 |---|---|---|---|
 | `children` | `ReactNode` |  | Static `MenuItem`s (for dynamic lists, map them yourself). |
 | `title` | `ReactNode` |  | Small heading for the group. |
-| `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
@@ -126,7 +126,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
       "default": "react-aria-MenuSection"
     }
   },

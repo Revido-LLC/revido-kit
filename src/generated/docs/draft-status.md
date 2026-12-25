@@ -7,11 +7,12 @@
 - Import: `import { DraftStatus } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/draft-status
 
-Quiet, polite autosave feedback. A failed transport never disables its editor.
+Quiet, polite feedback about a draft: autosave, or a prepared reply nobody has sent. A failed transport never disables its editor.
 
 ## When to use
 
 - Autosaving drafts with useDraftSync or an app-owned persistence controller.
+- A prepared reply above a composer: `status="ready"`.
 
 ## When not to use
 
@@ -25,9 +26,9 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `status` (required) | `DraftSyncStatus` |  | loading, saved, saving, offline, error or app-owned conflict. |
+| `status` (required) | `DraftSyncStatus \| "ready"` |  | loading, saved, saving, offline, error or app-owned conflict; `ready` for a prepared reply that waits to be sent. |
 | `onRetry` | `(() => void)` |  | Show an accessible retry button for offline, error and conflict states. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -39,6 +40,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DraftStatus status={sync.status} onRetry={sync.retry} />
+```
+
+### Prepared reply
+
+A reply was prepared and waits for a person: it says so, and that nothing was sent. Put it first in the `header` of an EditorComposer.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DraftStatus status="ready" />
 ```
 
 ### Dutch
@@ -82,13 +93,14 @@ Usage fragment · Supply the application values shown below.
         "saving",
         "offline",
         "error",
-        "conflict"
+        "conflict",
+        "ready"
       ],
-      "description": "loading, saved, saving, offline, error or app-owned conflict."
+      "description": "loading, saved, saving, offline, error or app-owned conflict; `ready` for a prepared reply that waits to be sent."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -119,6 +131,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `draft-status/prepared-reply` — A reply was prepared and waits for a person: it says so, and that nothing was sent. Put it first in the `header` of an EditorComposer.
 - `draft-status/dutch` — Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.
 
 ## Unsupported props

@@ -11,7 +11,7 @@ The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
 Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
 put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
 close the palette when selected (`closeOnSelect`); search resets each time
-it opens.
+it opens. It opens and closes without animation.
 
 ## When to use
 
@@ -39,7 +39,7 @@ it opens.
 | `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
@@ -124,7 +124,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

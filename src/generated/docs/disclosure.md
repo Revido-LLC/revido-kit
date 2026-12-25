@@ -47,7 +47,7 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 | `title` (required) | `ReactNode` |  | Heading of the section, also its toggle. |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Item count after the title; at 0 the section starts closed. |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `density` | `"default" \| "compact"` | `"default"` | Main sections use default; property rail groups use compact. |
@@ -264,7 +264,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string",

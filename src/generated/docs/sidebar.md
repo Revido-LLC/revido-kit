@@ -42,7 +42,7 @@ navigation — use Tabs or a list.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -116,6 +116,21 @@ Usage fragment · Supply the application values shown below.
 </SidebarItem>
 ```
 
+### Totals and attention
+
+A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
+<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
+<PopoverTrigger>
+  <SidebarItem icon={<Bell />} count={2} badgeLabel="2 unread">Notifications</SidebarItem>
+  <Popover aria-label="Notifications">…</Popover>
+</PopoverTrigger>
+```
+
 ### Primary action
 
 The app's one main action above the first group: a full-width primary button, an icon button in the rail.
@@ -148,7 +163,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Rev current, pinned, disabled and empty
 
-A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+A pinned row, a disabled row with its reason, and more rows on request.
 
 Usage fragment · Supply the application values shown below.
 
@@ -181,7 +196,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -204,7 +219,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -217,7 +232,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
 
 ## Unsupported props
 

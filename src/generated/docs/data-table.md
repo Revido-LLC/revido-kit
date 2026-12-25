@@ -31,7 +31,7 @@
 | `aria-label` (required) | `string` |  | Accessible name for the table. |
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
 | `columnWidths` | `Readonly<Partial<Record<string, DataTableColumnWidth>>>` |  | Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare length ("10rem") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is truncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first column. Columns not listed keep sizing to their content. |
 | `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
@@ -553,7 +553,7 @@ const columns = helper.columns([
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "aria-label": {
       "type": "string"

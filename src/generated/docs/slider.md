@@ -37,7 +37,7 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultValue` | `SliderValue` |  | Starting value, when uncontrolled. |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `label` | `ReactNode` |  | Visible label above the track. |
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",

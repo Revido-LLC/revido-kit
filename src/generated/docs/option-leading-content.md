@@ -25,7 +25,7 @@ The same decorative 16px leading box in lists, selected values and chips.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `inheritColor` | `boolean` | `false` | Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. |
+| `inheritColor` | `boolean` | `false` | Use the surrounding text colour. |
 | `leading` | `OptionLeading` |  | Icon, avatar, status or other visual. |
 
 See [Option](https://kit.revido.co/components/option.md) for the complete composition.
@@ -261,7 +261,7 @@ Usage fragment · Supply the application values shown below.
     },
     "inheritColor": {
       "type": "boolean",
-      "description": "Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent.",
+      "description": "Use the surrounding text colour.",
       "default": false
     }
   },

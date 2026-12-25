@@ -45,7 +45,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `size` | `TabsSize` | `"md"` | `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | `secondary` is second-level navigation beneath primary tabs; never the only tab row. |
 | `children` | `ChildrenOrFunction<TabsRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

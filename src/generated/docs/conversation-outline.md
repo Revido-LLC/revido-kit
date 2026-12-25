@@ -31,7 +31,7 @@ scrolling log; omit it when there are fewer than two user messages.
 | `items` (required) | `readonly ConversationOutlineItem[]` |  | User messages, oldest first. At least two are needed to show the outline. |
 | `scrollContainer` (required) | `RefObject<HTMLElement \| null>` |  | The scrolling element containing the targets. Conversation passes its log. |
 | `aria-label` | `string` | `"Your messages"` | Accessible name. Pass a translation for non-English UIs. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Conversation](https://kit.revido.co/components/conversation.md) for the complete composition.
 
@@ -106,7 +106,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

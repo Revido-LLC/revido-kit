@@ -39,7 +39,7 @@ every map created. Google's logo and terms stay visible, as its terms require.
 | `defaultCenter` (required) | `LatLng` |  | Where the map starts when there is nothing to fit. |
 | `label` (required) | `string` |  | What the map shows, for screen readers, e.g. "Today's deliveries". |
 | `children` | `ReactNode` |  | MapMarker and MapRoute elements. They appear once the map does. |
-| `className` | `string` |  | Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultZoom` | `number` | `12` | Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building). |
 | `fitTo` | `readonly LatLng[]` |  | Points to bring into view: one shows its street, several show them all. The map moves again only when the points change, or its size does before anyone moved it, so it never jumps while someone looks around. A "Fit to view" button brings them back. |
 | `gestures` | `"cooperative" \| "greedy"` | `"cooperative"` | `cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only where the map fills the screen and there is no page to scroll. |
@@ -205,7 +205,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

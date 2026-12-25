@@ -55,7 +55,7 @@ and tooltip; open options keep their usual labels and selection behavior.
 | `options` (required) | `(Option \| OptionSection)[]` |  | Each option's leading is its value visual, shared by the closed chip and list. |
 | `value` (required) | `string \| string[] \| null` |  | Selected id or null in single mode; string[] in multiple mode. Selected ids in display order; the chip shows the first value and +N overflow. |
 | `allowNone` | `boolean` | `false` | Offer a neutral None choice. Clearing returns null (single) or [] (multiple). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `disabledReason` | `string` |  | Tooltip and accessible explanation while disabled. |
 | `icon` | `ReactNode` |  | Property icon: empty chip fallback and field label. A selected option uses only its own leading. |
 | `isDisabled` | `boolean` | `false` | Block changes while keeping the explanation focusable. |
@@ -889,12 +889,12 @@ export default function CompactControls() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "selectionMode": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared16"
+          "$ref": "#/definitions/shared15"
         },
         {
           "type": "string",
@@ -906,10 +906,10 @@ export default function CompactControls() {
     "value": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared17"
+          "$ref": "#/definitions/shared16"
         },
         {
-          "$ref": "#/definitions/shared18"
+          "$ref": "#/definitions/shared17"
         }
       ]
     }
@@ -925,10 +925,10 @@ export default function CompactControls() {
       "type": "object",
       "properties": {
         "selectionMode": {
-          "$ref": "#/definitions/shared16"
+          "$ref": "#/definitions/shared15"
         },
         "value": {
-          "$ref": "#/definitions/shared17"
+          "$ref": "#/definitions/shared16"
         }
       },
       "required": [
@@ -946,7 +946,7 @@ export default function CompactControls() {
           "const": "multiple"
         },
         "value": {
-          "$ref": "#/definitions/shared18"
+          "$ref": "#/definitions/shared17"
         }
       },
       "required": [
@@ -963,11 +963,7 @@ export default function CompactControls() {
       "type": "string",
       "description": "Stable identifier, used for selection, links and accessibility."
     },
-    "shared3": {
-      "type": "string",
-      "description": "Compact list-only metadata, such as a person's project or organization role."
-    },
-    "shared6": {
+    "shared5": {
       "type": "string",
       "enum": [
         "bell",
@@ -1000,7 +996,7 @@ export default function CompactControls() {
         "revido-assistant"
       ]
     },
-    "shared7": {
+    "shared6": {
       "type": "string",
       "enum": [
         "danger",
@@ -1013,7 +1009,7 @@ export default function CompactControls() {
         "warning"
       ]
     },
-    "shared5": {
+    "shared4": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1021,10 +1017,10 @@ export default function CompactControls() {
           "const": "icon"
         },
         "icon": {
-          "$ref": "#/definitions/shared6"
+          "$ref": "#/definitions/shared5"
         },
         "tone": {
-          "$ref": "#/definitions/shared7"
+          "$ref": "#/definitions/shared6"
         }
       },
       "required": [
@@ -1033,7 +1029,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared9": {
+    "shared8": {
       "type": "string",
       "enum": [
         "backlog",
@@ -1045,7 +1041,7 @@ export default function CompactControls() {
         "todo"
       ]
     },
-    "shared8": {
+    "shared7": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1053,7 +1049,7 @@ export default function CompactControls() {
           "const": "status"
         },
         "category": {
-          "$ref": "#/definitions/shared9"
+          "$ref": "#/definitions/shared8"
         },
         "color": {
           "type": "string"
@@ -1068,7 +1064,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared10": {
+    "shared9": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1095,7 +1091,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared11": {
+    "shared10": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1112,7 +1108,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared12": {
+    "shared11": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1129,7 +1125,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared13": {
+    "shared12": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1153,13 +1149,16 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared4": {
+    "shared3": {
       "oneOf": [
         {
-          "$ref": "#/definitions/shared5"
+          "$ref": "#/definitions/shared4"
         },
         {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared7"
+        },
+        {
+          "$ref": "#/definitions/shared9"
         },
         {
           "$ref": "#/definitions/shared10"
@@ -1169,18 +1168,15 @@ export default function CompactControls() {
         },
         {
           "$ref": "#/definitions/shared12"
-        },
-        {
-          "$ref": "#/definitions/shared13"
         }
       ],
       "description": "Icon, avatar, status or other visual before the label."
     },
-    "shared14": {
+    "shared13": {
       "type": "string",
       "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
     },
-    "shared15": {
+    "shared14": {
       "type": "string",
       "enum": [
         "default",
@@ -1203,13 +1199,14 @@ export default function CompactControls() {
           "description": "Supporting line, for a label that needs context."
         },
         "meta": {
-          "$ref": "#/definitions/shared3"
+          "type": "string",
+          "description": "Short extra text in lists, such as a person's role."
         },
         "leading": {
-          "$ref": "#/definitions/shared4"
+          "$ref": "#/definitions/shared3"
         },
         "shortcut": {
-          "$ref": "#/definitions/shared14"
+          "$ref": "#/definitions/shared13"
         },
         "isDisabled": {
           "type": "boolean",
@@ -1220,7 +1217,7 @@ export default function CompactControls() {
           "description": "With `isDisabled`, why the option cannot be chosen."
         },
         "tone": {
-          "$ref": "#/definitions/shared15"
+          "$ref": "#/definitions/shared14"
         },
         "keywords": {
           "type": "array",
@@ -1236,13 +1233,13 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared16": {
+    "shared15": {
       "type": "string",
       "const": "single",
       "description": "single picks one value; multiple toggles values and keeps the popover open.",
       "default": "single"
     },
-    "shared17": {
+    "shared16": {
       "anyOf": [
         {
           "type": "string"
@@ -1253,7 +1250,7 @@ export default function CompactControls() {
       ],
       "description": "Selected id or null in single mode; string[] in multiple mode."
     },
-    "shared18": {
+    "shared17": {
       "type": "array",
       "items": {
         "type": "string"

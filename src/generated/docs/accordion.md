@@ -41,7 +41,7 @@ every part through the Accordion style context.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | AccordionItem sections rendered inside the group. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultExpandedKeys` | `Iterable<Key>` |  | Initially expanded item ids when uncontrolled. |
 | `density` | `"default" \| "compact"` | `"default"` | Row height and type scale. `compact` fits property rails and dense panels. |
 | `expandedKeys` | `Iterable<Key>` |  | Controlled set of expanded item ids. |
@@ -212,7 +212,7 @@ const [keys, setKeys] = useState<Set<string>>(new Set(["general"]));
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

@@ -65,26 +65,76 @@
   --color-badge-info: var(--badge-info);
   --color-destructive-subtle-hover: var(--destructive-subtle-hover);
   --color-category-1: var(--category-1);
+  --color-category-1-dot: var(--category-1-dot);
   --color-badge-category-1: var(--badge-category-1);
   --color-category-2: var(--category-2);
+  --color-category-2-dot: var(--category-2-dot);
   --color-badge-category-2: var(--badge-category-2);
   --color-category-3: var(--category-3);
+  --color-category-3-dot: var(--category-3-dot);
   --color-badge-category-3: var(--badge-category-3);
   --color-category-4: var(--category-4);
+  --color-category-4-dot: var(--category-4-dot);
   --color-badge-category-4: var(--badge-category-4);
+  --color-category-5: var(--category-5);
+  --color-category-5-dot: var(--category-5-dot);
+  --color-badge-category-5: var(--badge-category-5);
+  --color-category-6: var(--category-6);
+  --color-category-6-dot: var(--category-6-dot);
+  --color-badge-category-6: var(--badge-category-6);
+  --color-category-7: var(--category-7);
+  --color-category-7-dot: var(--category-7-dot);
+  --color-badge-category-7: var(--badge-category-7);
+  --color-category-8: var(--category-8);
+  --color-category-8-dot: var(--category-8-dot);
+  --color-badge-category-8: var(--badge-category-8);
   --color-overlay: var(--overlay);
   --color-overlay-heavy: var(--overlay-heavy);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent-icon: var(--sidebar-accent-icon);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-chat: var(--chat);
   --color-chat-incoming: var(--chat-incoming);
   --color-chat-outgoing: var(--chat-outgoing);
+  --color-chat-outgoing-foreground: var(--chat-outgoing-foreground);
+  --color-chat-outgoing-secondary: var(--chat-outgoing-secondary);
+  --color-chat-outgoing-accent: var(--chat-outgoing-accent);
+  --color-chat-outgoing-well: var(--chat-outgoing-well);
+  --color-chat-success: var(--chat-success);
+  --color-chat-success-foreground: var(--chat-success-foreground);
+  --color-chat-success-secondary: var(--chat-success-secondary);
+  --color-chat-success-accent: var(--chat-success-accent);
+  --color-chat-success-well: var(--chat-success-well);
   --color-chat-incoming-border: var(--chat-incoming-border);
   --color-chat-outgoing-border: var(--chat-outgoing-border);
+  --color-avatar-red: var(--avatar-red);
+  --color-avatar-red-end: var(--avatar-red-end);
+  --color-avatar-red-foreground: var(--avatar-red-foreground);
+  --color-avatar-amber: var(--avatar-amber);
+  --color-avatar-amber-end: var(--avatar-amber-end);
+  --color-avatar-amber-foreground: var(--avatar-amber-foreground);
+  --color-avatar-lime: var(--avatar-lime);
+  --color-avatar-lime-end: var(--avatar-lime-end);
+  --color-avatar-lime-foreground: var(--avatar-lime-foreground);
+  --color-avatar-green: var(--avatar-green);
+  --color-avatar-green-end: var(--avatar-green-end);
+  --color-avatar-green-foreground: var(--avatar-green-foreground);
+  --color-avatar-cyan: var(--avatar-cyan);
+  --color-avatar-cyan-end: var(--avatar-cyan-end);
+  --color-avatar-cyan-foreground: var(--avatar-cyan-foreground);
+  --color-avatar-blue: var(--avatar-blue);
+  --color-avatar-blue-end: var(--avatar-blue-end);
+  --color-avatar-blue-foreground: var(--avatar-blue-foreground);
+  --color-avatar-violet: var(--avatar-violet);
+  --color-avatar-violet-end: var(--avatar-violet-end);
+  --color-avatar-violet-foreground: var(--avatar-violet-foreground);
+  --color-avatar-pink: var(--avatar-pink);
+  --color-avatar-pink-end: var(--avatar-pink-end);
+  --color-avatar-pink-foreground: var(--avatar-pink-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -194,6 +244,7 @@
   --radius-button-outer: calc(var(--radius-button) + 0.125rem);
   --radius-badge: var(--radius-badge);
   --radius-bubble: var(--radius-bubble);
+  --radius-frame: var(--radius-frame);
   --radius-sm: calc(var(--radius-control) - 0.125rem);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);
@@ -203,9 +254,13 @@
   --radius-4xl: 1.5rem;
 
   --shadow-card: var(--shadow-card);
+  --shadow-bubble: var(--shadow-bubble);
   --shadow-control-hover: var(--shadow-control-hover);
   --shadow-control-active: var(--shadow-control-active);
   --shadow-control-focus: var(--shadow-control-focus);
+  --shadow-button: var(--shadow-button);
+  --shadow-frame: var(--shadow-frame);
+  --shadow-sidebar-accent: var(--shadow-sidebar-accent);
   --shadow-popover: var(--shadow-popover);
   --shadow-dialog: var(--shadow-dialog);
 
@@ -214,11 +269,14 @@
   /* v1 heading family (Space Grotesk) → Inter. Deprecated: use font-sans. */
   --font-heading: var(--font-sans);
 
-  /* Type: 11 · 12 · 13 · 14 · 16 · 20 · 24 (2xs, xs, body, sm, base, xl, 2xl). 11px is the floor. */
+  /* Type: 11 · 12 · 13 · 14 · 15 · 16 · 20 · 24 (2xs, xs, body, sm, reading, base, xl, 2xl). 11px is the floor. */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
   --text-body: 0.8125rem;
   --text-body--line-height: 1.25rem;
+  /* Text people read rather than scan: messages, emails and the reply being written. */
+  --text-reading: 0.9375rem;
+  --text-reading--line-height: 1.5rem;
 
   --spacing-control: var(--size-control);
   --spacing-control-compact: var(--size-control-compact);

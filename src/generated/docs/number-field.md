@@ -42,7 +42,7 @@ Replaces the ERP's FormattedNumberInput.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `align` | `"start" \| "end"` | `"start"` | Right-align the number (amount columns). |
-| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. |
@@ -208,7 +208,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",

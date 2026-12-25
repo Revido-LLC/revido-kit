@@ -35,7 +35,7 @@ Read-only canonical JSON, with Markdown fallback for records awaiting backfill. 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Text ranges with comments, and what happens when one is opened. |
 | `markdown` | `string` | `""` | Markdown to show when there is no `value`. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
@@ -160,7 +160,7 @@ export default function DeliveryDecision() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "commentAnchors": {
       "type": "object",

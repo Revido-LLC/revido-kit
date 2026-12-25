@@ -57,7 +57,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"AccordionItem sections rendered inside the group."},
           "id": {"type":"string"},
@@ -126,7 +126,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Collapsible panel body rendered inside the accordion section."},
           "id": {"type":"string"}
@@ -198,7 +198,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string","description":"Stable id that links this item to `expandedKeys`."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"AccordionTrigger and AccordionContent rendered inside the section."},
           "isDisabled": {"type":"boolean"}
@@ -268,7 +268,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Trigger label or heading content for the accordion section."},
           "id": {"type":"string"},
@@ -353,7 +353,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root group. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "value": {
             "type": "object",
@@ -861,7 +861,7 @@ export const manifest: KitManifest = {
           "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -1003,7 +1003,7 @@ export const manifest: KitManifest = {
           "locale": {"type":"string","description":"BCP 47 locale override; defaults to KitProvider locale."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1114,7 +1114,7 @@ export const manifest: KitManifest = {
           "href": {"type":"string","description":"Optional destination URL; validated via `isSafeHref`. Unsafe schemes degrade to a non-interactive pill."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1159,6 +1159,57 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "AppFrame",
+      "slug": "app-frame",
+      "status": "beta",
+      "category": "layout",
+      "import": "@revido/kit",
+      "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.",
+      "whenToUse": ["Once per app, around every signed-in page."],
+      "whenNotToUse": ["A panel inside a page: use Card.","Sign-in and setup: use AuthLayout."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "sidebar": {"x-kit":"node","description":"App navigation at the starting side, normally a `Sidebar`."},
+          "children": {"x-kit":"node","description":"The page. It scrolls here, unless a child such as PageContent scrolls itself."},
+          "contentAs": {"type":"string","enum":["main","div"],"description":"`div` inside a page that already has a main landmark.","default":"main"},
+          "contentRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app.","description":"Ref of the scrolling content."},
+          "contentId": {"type":"string","description":"The content's `id`, for a skip link."},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["children"]
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
+      "slots": ["sidebar","children"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "app-frame/edge-to-edge",
+          "description": "The default look: the page fills everything beside the sidebar and scrolls on its own.",
+          "element": {"type":"AppFrame","props":{}},
+          "unsupported": "Prop sidebar is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop sidebar is not a literal or binding.","Example has no roots; it needs a Kit element tree."],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"contentRef","reason":"React refs point to mounted objects; wire them in the app."}
+      ]
+    },
+    {
       "name": "AttachmentCard",
       "slug": "attachment-card",
       "status": "beta",
@@ -1191,11 +1242,11 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "Sent file represented by this card or thumbnail."
           },
-          "typeLabel": {"type":"string","description":"File kind shown alongside the size. Pass a translation for non-English UIs."},
-          "openLabel": {"type":"string","description":"Accessible action name. Pass a translation for non-English UIs."},
+          "typeLabel": {"type":"string","description":"File kind shown alongside the size."},
+          "openLabel": {"type":"string","description":"Accessible action name."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1296,14 +1347,14 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "File represented by this chip."
           },
-          "openLabel": {"type":"string","description":"Accessible open name. Pass a translation for non-English UIs."},
-          "removeLabel": {"type":"string","description":"Accessible remove name. Pass a translation for non-English UIs."},
-          "removeButtonClassName": {"type":"string","description":"Extra classes for the remove control; the shared compact chip remove button is always applied."},
-          "retryLabel": {"type":"string","description":"Accessible retry name. Pass a translation for non-English UIs."},
+          "openLabel": {"type":"string","description":"Accessible open name."},
+          "removeLabel": {"type":"string","description":"Accessible remove name."},
+          "removeButtonClassName": {"type":"string","description":"Extra classes for the remove control; the shared remove button is always applied."},
+          "retryLabel": {"type":"string","description":"Accessible retry name."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1401,22 +1452,16 @@ export const manifest: KitManifest = {
           },
           "openLabel": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Accessible open name for each item. Pass a translation for non-English UIs."
+            "description": "Accessible open name for each item."
           },
           "variant": {"type":"string","enum":["chip","card"],"description":"Sent messages use cards; composer drafts keep compact chips.","default":"chip"},
           "maxVisible": {"type":"number","description":"Maximum visible cards before the count chip. Chip lists show all items."},
-          "moreLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Remaining-count chip. Pass a translation for non-English UIs."
-          },
-          "typeLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "File kind for cards. Pass a translation for non-English UIs."
-          },
+          "moreLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Remaining-count chip."},
+          "typeLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"File kind for cards."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1558,30 +1603,27 @@ export const manifest: KitManifest = {
           },
           "downloadHref": {"type":"string","description":"Download destination, when available."},
           "items": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"Files in navigation order."},
-          "typeLabel": {"type":"string","description":"File type text. Pass a translation for non-English UIs."},
-          "downloadLabel": {"type":"string","description":"Download action text. Pass a translation for non-English UIs.","default":"Download"},
-          "closeLabel": {"type":"string","description":"Close action name. Pass a translation for non-English UIs.","default":"Close"},
-          "openInNewTabLabel": {"type":"string","description":"PDF fallback link. Pass a translation for non-English UIs.","default":"Open in new tab"},
-          "loadingLabel": {"type":"string","description":"Loading region name. Pass a translation for non-English UIs.","default":"Loading preview"},
-          "unavailableLabel": {"type":"string","description":"Unavailable heading. Pass a translation for non-English UIs.","default":"Preview unavailable"},
-          "errorLabel": {"type":"string","description":"Error heading. Pass a translation for non-English UIs.","default":"Could not preview this file"},
-          "retryLabel": {"type":"string","description":"Retry action text. Pass a translation for non-English UIs.","default":"Retry"},
-          "truncatedLabel": {"type":"string","description":"Truncation note. Pass a translation for non-English UIs.","default":"Showing the first part of this file."},
-          "previousLabel": {"type":"string","description":"Previous file action. Pass a translation for non-English UIs.","default":"Previous file"},
-          "nextLabel": {"type":"string","description":"Next file action. Pass a translation for non-English UIs.","default":"Next file"},
-          "positionLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Current position label. Pass a translation for non-English UIs."
-          },
+          "typeLabel": {"type":"string","description":"File type text."},
+          "downloadLabel": {"type":"string","description":"Download action text.","default":"Download"},
+          "closeLabel": {"type":"string","description":"Close action name.","default":"Close"},
+          "openInNewTabLabel": {"type":"string","description":"PDF fallback link.","default":"Open in new tab"},
+          "loadingLabel": {"type":"string","description":"Loading region name.","default":"Loading preview"},
+          "unavailableLabel": {"type":"string","description":"Unavailable heading.","default":"Preview unavailable"},
+          "errorLabel": {"type":"string","description":"Error heading.","default":"Could not preview this file"},
+          "retryLabel": {"type":"string","description":"Retry action text.","default":"Retry"},
+          "truncatedLabel": {"type":"string","description":"Truncation note.","default":"Showing the first part of this file."},
+          "previousLabel": {"type":"string","description":"Previous file action.","default":"Previous file"},
+          "nextLabel": {"type":"string","description":"Next file action.","default":"Next file"},
+          "positionLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Current position label."},
           "sheetLabel": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Sheet tab name for unnamed sheets. Pass a translation for non-English UIs."
+            "description": "Sheet tab name for unnamed sheets."
           },
-          "sheetsLabel": {"type":"string","description":"Accessible sheet tab row name. Pass a translation for non-English UIs.","default":"Sheets"},
+          "sheetsLabel": {"type":"string","description":"Accessible sheet tab row name.","default":"Sheets"},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1692,7 +1734,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1732,7 +1774,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "Picture of a person (circle) or company (rounded square) with an initials fallback.",
+      "description": "Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.",
       "whenToUse": [
         "Assignees, authors, attendees and owners — `shape=\"person\"`.",
         "Clients and organisations — `shape=\"company\"`.",
@@ -1742,21 +1784,21 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "size": {
-            "type": "string",
-            "enum": ["xs","sm","md","lg","xl"],
-            "description": "16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size."
-          },
+          "size": {"type":"string","enum":["xs","sm","md","lg","xl","2xl"],"description":"16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size."},
           "shape": {"type":"string","enum":["person","company"],"description":"`person` (circle, default) or `company` (rounded square)."},
-          "src": {
-            "anyOf": [{"type":"string"},{"type":"null"}],
-            "description": "Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself."
+          "src": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Image URL. The initials show without it."},
+          "name": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Person or company: the initials and the accessible name."},
+          "color": {
+            "type": "string",
+            "enum": ["neutral","auto","amber","blue","cyan","green","lime","pink","red","violet"],
+            "description": "Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`."
           },
-          "name": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Person or company name: initials fallback, image alt and accessible name."},
+          "badge": {"x-kit":"node","description":"Small mark at the bottom end corner. Not shown in an AvatarGroup."},
+          "badgeLabel": {"type":"string","description":"What the badge says; without it the badge is decorative."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1766,22 +1808,27 @@ export const manifest: KitManifest = {
       "aria": true,
       "inherits": {
         "from": "Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes",
-        "count": 277,
+        "count": 276,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["children"],
+      "slots": ["badge","children"],
       "events": [],
       "actions": [],
       "candidates": [
         {
           "id": "avatar/sizes-and-shapes#md",
-          "description": "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
+          "description": "16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.",
           "element": {"type":"Avatar","props":{"name":"Ada Lovelace","size":"md"}}
         },
         {
           "id": "avatar/sizes-and-shapes#lg",
-          "description": "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
+          "description": "16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.",
           "element": {"type":"Avatar","props":{"name":"Acme Corp","shape":"company","size":"lg"}}
+        },
+        {
+          "id": "avatar/colored-initials#support",
+          "description": "`auto` always gives a name the same color. Set it for a whole app with the theme's `avatar.color`.",
+          "element": {"type":"Avatar","props":{"name":"Support","color":"blue"}}
         },
         {
           "id": "avatar/small-project-team",
@@ -1819,11 +1866,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "delayMs": {"type":"number","description":"Wait this long before showing the fallback, to avoid a flash on fast image loads (Radix-compatible)."},
+          "delayMs": {"type":"number","description":"Wait this long before showing the fallback, to avoid a flash."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1875,7 +1922,7 @@ export const manifest: KitManifest = {
           "max": {"type":"number","description":"Show at most this many avatars, then a \"+N\" chip."},
           "size": {
             "type": "string",
-            "enum": ["xs","sm","md","lg","xl"],
+            "enum": ["xs","sm","md","lg","xl","2xl"],
             "description": "Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`.",
             "default": "md"
           },
@@ -1883,7 +1930,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The `Avatar`s."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -1937,11 +1984,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "src": {"type":"string","description":"Address of the picture. While it loads, or if it fails, the fallback shows."},
+          "src": {"type":"string","description":"Image URL. The fallback shows while it loads or if it fails."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "alt": {"type":"string","default":""}
@@ -1982,37 +2029,52 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.",
-      "whenToUse": [
-        "Categories, tags and counts next to a title or in a table cell.",
-        "Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.",
-        "Using a status tone (success, warning, danger, info) to tell kinds apart: it reads as a state. Use category-1 to category-4.",
-        "A compact state that is not a work-item status (e.g. Draft, Overdue, Beta)."
-      ],
+      "description": "Small read-only label: a colored dot for what kind, a soft tint for what state.",
+      "whenToUse": ["What kind something is, with a category tone (dot).","What state it is in, with a status tone (tint)."],
       "whenNotToUse": [
-        "Work-item status (todo, in progress, done) — use StatusLabel (icon + text).",
-        "Actions — a Badge is not clickable; use a Button or a chip control.",
-        "Long text — keep it to one or two words."
+        "Work-item status: use StatusLabel.",
+        "Something to press or remove: use Chip.",
+        "Counts: use CountChip.",
+        "A status tone to tell kinds apart: it reads as a state."
       ],
       "props": {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["dot","outline","soft"]},{"type":"null"}],
-            "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label)."
+            "anyOf": [{"type":"string","enum":["dot","outline","plain","soft"]},{"type":"null"}],
+            "description": "`soft` (tint), `outline`, `dot` (ring + colored dot) or `plain` (dot without ring, for\ndense lists). Default `dot` for category tones, `soft` for status tones."
           },
           "tone": {
             "anyOf": [
-              {"type":"string","enum":["category-1","category-2","category-3","category-4","danger","info","neutral","primary","success","warning"]},
+              {
+                "type": "string",
+                "enum": [
+                  "category-1",
+                  "category-2",
+                  "category-3",
+                  "category-4",
+                  "category-5",
+                  "category-6",
+                  "category-7",
+                  "category-8",
+                  "danger",
+                  "info",
+                  "neutral",
+                  "primary",
+                  "success",
+                  "warning"
+                ]
+              },
               {"type":"null"}
             ],
-            "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
+            "description": "Status tones mean state. Category tones (`category-1` to `category-8`) mean kind: pick one per\nkind and keep it. Default `neutral`."
           },
-          "size": {"anyOf":[{"type":"string","enum":["md","sm"]},{"type":"null"}],"description":"`sm` 20px (dense tables), `md` 24px (default).","default":"md"},
+          "size": {"anyOf":[{"type":"string","enum":["md","sm"]},{"type":"null"}],"description":"`sm` 20px (dense tables), `md` 24px (default)."},
+          "icon": {"x-kit":"node","description":"Icon or tiny picture before the text. Replaces the dot. Decorative."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -2021,23 +2083,23 @@ export const manifest: KitManifest = {
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
-      "slots": ["children"],
+      "slots": ["icon","children"],
       "events": [],
       "actions": [],
       "candidates": [
         {
           "id": "badge/tones-variants#success",
-          "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
+          "description": "Soft is the default for a state.",
           "element": {"type":"Badge","props":{"tone":"success","children":"Paid"}}
         },
         {
           "id": "badge/tones-variants#outline",
-          "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
+          "description": "Soft is the default for a state.",
           "element": {"type":"Badge","props":{"tone":"warning","variant":"outline","children":"Due soon"}}
         },
         {
           "id": "badge/tones-variants#dot",
-          "description": "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
+          "description": "Soft is the default for a state.",
           "element": {"type":"Badge","props":{"tone":"danger","variant":"dot","children":"Overdue"}}
         },
         {
@@ -2045,7 +2107,17 @@ export const manifest: KitManifest = {
           "description": "md (24px) by default; sm (20px) in dense tables.",
           "element": {"type":"Badge","props":{"size":"sm","children":"Beta"}}
         },
-        {"id":"badge/sizes#soft","description":"md (24px) by default; sm (20px) in dense tables.","element":{"type":"Badge","props":{"children":"Beta"}}},
+        {"id":"badge/sizes#default","description":"md (24px) by default; sm (20px) in dense tables.","element":{"type":"Badge","props":{"children":"Beta"}}},
+        {
+          "id": "badge/category-tones#category-1",
+          "description": "Eight tones that say what kind something is. Pick one per kind and keep it; set your own in the theme with `colors.categories`.",
+          "element": {"type":"Badge","props":{"tone":"category-1","children":"Design"}}
+        },
+        {
+          "id": "badge/category-tones#plain",
+          "description": "Eight tones that say what kind something is. Pick one per kind and keep it; set your own in the theme with `colors.categories`.",
+          "element": {"type":"Badge","props":{"tone":"category-2","variant":"plain","size":"sm","children":"Research"}}
+        },
         {
           "id": "badge/in-a-row",
           "description": "A proposal row: title, client and a state badge.",
@@ -2053,16 +2125,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Element Check is outside the Kit catalog.",
-        "Element AlertTriangle is outside the Kit catalog.",
-        "Element Info is outside the Kit catalog.",
-        "Element Package is outside the Kit catalog.",
-        "Element Globe is outside the Kit catalog.",
-        "Element Scale is outside the Kit catalog.",
-        "Element PenLine is outside the Kit catalog.",
-        "Element Bell is outside the Kit catalog."
-      ],
+      "readinessReasons": ["Prop icon is not a literal or binding.","Element Bell is outside the Kit catalog."],
       "unsupported": [
         {
           "prop": "$inherits",
@@ -2106,7 +2169,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -2185,7 +2248,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -2274,7 +2337,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -2328,7 +2391,7 @@ export const manifest: KitManifest = {
           "isOpen": {"type":"boolean","description":"Controlled visibility. Defaults to `count > 0`."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -2417,7 +2480,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -2605,7 +2668,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -2709,7 +2772,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "errorMessage": {"type":"string","description":"Shown under the grid while the value is invalid."},
           "visibleMonths": {"type":"number","enum":[1,2,3],"description":"Months shown side by side (1–3). Default 1.","default":1},
@@ -2817,7 +2880,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -2910,7 +2973,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3025,7 +3088,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3091,7 +3154,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3206,7 +3269,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3312,7 +3375,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3394,7 +3457,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3515,7 +3578,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3733,7 +3796,7 @@ export const manifest: KitManifest = {
           "actions": {"x-kit":"node","description":"Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3810,7 +3873,7 @@ export const manifest: KitManifest = {
           "trailing": {"x-kit":"node","description":"Content placed after the main label in chat composer shell; use it for metadata or a secondary control."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -3865,7 +3928,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4035,7 +4098,7 @@ export const manifest: KitManifest = {
           "moreLabel": {"type":"string","description":"Text for the more control in the chat message actions; customize it for the surrounding action."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4096,7 +4159,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4111,13 +4174,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "chat-message-group/bubble-states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "element": {"type":"ChatMessageGroup","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "id": "chat-message-group/email-message/email-and-chat-in-one-timeline#chat-message-group",
+          "description": "The bubble is a chat message, the full-width layout is an email.",
+          "element": {
+            "type": "ChatMessageGroup",
+            "props": {"direction":"in","sender":"Mark de Boer"},
+            "children": [{"type":"ChatBubble","props":{"messageId":"1","sender":"Mark de Boer","time":"08:58","direction":"in","text":"Did you see my email?"}}]
+          }
         }
       ],
-      "readiness": "documented",
+      "readiness": "composable",
       "readinessReasons": [
         "Prop onOpen is not settable; use component events/actions.",
         "Prop messageIds is not a literal or binding.",
@@ -4170,7 +4236,7 @@ export const manifest: KitManifest = {
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself."},
           "className": {
             "type": "string",
-            "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "isOpen": {"type":"boolean"},
           "defaultOpen": {"type":"boolean"}
@@ -4249,7 +4315,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4298,7 +4364,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4375,7 +4441,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4437,7 +4503,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4496,7 +4562,7 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"Help text under the label (only with `children`)."},
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Visible label rendered to the right of the box."},
           "isSelected": {"type":"boolean","description":"Whether the box is checked (controlled)."},
@@ -4600,7 +4666,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"`Checkbox` elements, each with a `value`."},
           "orientation": {"type":"string","enum":["vertical","horizontal"],"description":"Lay the boxes out in a column (default) or a wrapping row.","default":"vertical"},
@@ -4733,7 +4799,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4818,6 +4884,71 @@ export const manifest: KitManifest = {
       "unsupported": []
     },
     {
+      "name": "Chip",
+      "slug": "chip",
+      "status": "beta",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "A person, tag or picked value that can be pressed or removed.",
+      "whenToUse": ["People or values in a list that can be removed."],
+      "whenNotToUse": ["A read-only label: use Badge.","A file: use AttachmentChip."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "leading": {"x-kit":"node","description":"Avatar, tiny picture or icon at the start. Decorative: the text names the chip."},
+          "removeLabel": {"type":"string","description":"Name of the remove button. Default \"Remove\" and the text."},
+          "isInvalid": {"type":"boolean","description":"Danger ring and icon, e.g. for a wrong address."},
+          "isDisabled": {"type":"boolean","description":"Dims the chip and stops its actions."},
+          "isSelected": {"type":"boolean","description":"Brand fill. With `onPress` the chip is a toggle."},
+          "children": {"x-kit":"node"},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":274,"note":"standard attributes are accepted but not listed"},
+      "slots": ["leading","children"],
+      "events": [
+        {"name":"onRemove","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onPress","payload":{"type":"object","properties":{},"additionalProperties":false}}
+      ],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {"isSelected":{"type":"boolean","description":"Brand fill. With `onPress` the chip is a toggle."}},
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "chip/people",
+          "description": "An avatar at the start, a remove button at the end.",
+          "element": {"type":"Chip","props":{}},
+          "unsupported": "Prop leading is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": [
+        "Prop leading is not a literal or binding.",
+        "Prop onRemove is not settable; use component events/actions.",
+        "Prop isSelected is not a literal or binding.",
+        "Parent example does not contain Chip."
+      ],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onRemove","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+      ]
+    },
+    {
       "name": "CitationMarker",
       "slug": "citation-marker",
       "status": "beta",
@@ -4835,7 +4966,7 @@ export const manifest: KitManifest = {
           "locator": {"type":"string","description":"Optional source location included in the accessible name."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -4884,7 +5015,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Body content rendered inside `CardContent` when expanded; unmounted when collapsed."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -4943,7 +5074,7 @@ export const manifest: KitManifest = {
           "presets": {"type":"array","items":{"type":"string"},"description":"Optional hex colors offered as quick picks inside the popover."},
           "className": {
             "type": "string",
-            "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "isDisabled": {"type":"boolean","description":"Disables the swatch trigger."},
           "size": {
@@ -4998,7 +5129,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered control."},
           "items": {
@@ -5092,7 +5223,7 @@ export const manifest: KitManifest = {
         "definitions": {
           "shared2": {"type":"string","description":"Visible text of the option, and its accessible name."},
           "shared3": {"type":"string","description":"Supporting line, for a label that needs context."},
-          "shared4": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+          "shared4": {"type":"string","description":"Short extra text in lists, such as a person's role."},
           "shared7": {
             "type": "string",
             "enum": [
@@ -5311,7 +5442,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -5374,7 +5505,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "value": {"type":"string"}
@@ -5461,7 +5592,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "value": {"type":"string"}
@@ -5542,7 +5673,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -5617,7 +5748,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "value": {"type":"string"}
@@ -5696,7 +5827,7 @@ export const manifest: KitManifest = {
           "defaultValue": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"array","items":{"type":"string"}}]},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "rel": {"type":"string"},
@@ -5897,7 +6028,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "disabled": {"type":"boolean"},
@@ -6001,7 +6132,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6098,7 +6229,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6173,7 +6304,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6279,7 +6410,7 @@ export const manifest: KitManifest = {
           "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -6371,6 +6502,62 @@ export const manifest: KitManifest = {
       "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
     },
     {
+      "name": "ComposerSurface",
+      "slug": "composer-surface",
+      "status": "beta",
+      "category": "layout",
+      "import": "@revido/kit",
+      "description": "The composer's sheet without an editor, for a prepared reply shown as text.",
+      "whenToUse": ["A prepared reply with Edit and Send."],
+      "whenNotToUse": ["Writing: use EditorComposer.","Other content: use Card."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {"x-kit":"node","description":"The text. A string becomes paragraphs at each empty line, as in the editor."},
+          "elevation": {"type":"string","enum":["flat","raised"],"description":"`raised` floats below a thread or on a page.","default":"flat"},
+          "header": {"x-kit":"node","description":"Above the text: a status line, then up to three rows such as recipients. Rows bring their own lines."},
+          "footer": {
+            "type": "object",
+            "properties": {"left":{"x-kit":"node"},"right":{"x-kit":"node"}},
+            "additionalProperties": false,
+            "description": "Quiet tools at the start and actions, such as Edit and Send, at the end."
+          },
+          "minHeight": {"type":"number","description":"Minimum text height in CSS pixels. Give EditorComposer the same.","default":64},
+          "maxHeight": {"type":"number","description":"Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same.","default":480},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["children"]
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
+      "slots": ["children","header"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "composer-surface/prepared-reply#reply",
+          "description": "Edit puts an EditorComposer with the same elevation and header in its place; the text does not move.",
+          "element": {"type":"ComposerSurface","props":{}},
+          "unsupported": "Prop header is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop header is not a literal or binding."],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+      ]
+    },
+    {
       "name": "ContextMenu",
       "slug": "context-menu",
       "status": "stable",
@@ -6388,7 +6575,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
@@ -6481,7 +6668,7 @@ export const manifest: KitManifest = {
           "estimatingLabel": {"type":"string","description":"Unknown-value text. Pass a translation for non-English UIs.","default":"Estimating…"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6553,8 +6740,8 @@ export const manifest: KitManifest = {
           },
           "width": {
             "type": "string",
-            "enum": ["readable","full"],
-            "description": "`readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels).",
+            "enum": ["readable","wide","full"],
+            "description": "`readable` centres a 36rem column; `wide` a 784px one, for customer threads and email; `full` uses the whole width (side panels).",
             "default": "readable"
           },
           "density": {
@@ -6594,7 +6781,7 @@ export const manifest: KitManifest = {
           "footer": {"x-kit":"node","description":"Composer or other fixed conversation control, aligned to the message column."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6682,7 +6869,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6835,7 +7022,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -6976,6 +7163,80 @@ export const manifest: KitManifest = {
       "unsupported": [{"prop":"scrollContainer","reason":"React refs point to mounted objects; wire them in the app."}]
     },
     {
+      "name": "ConversationRow",
+      "slug": "conversation-row",
+      "status": "beta",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "Inbox row for a ListView: who, when, about what, and the reply that waits.",
+      "whenToUse": ["Lists of conversations, tickets or emails."],
+      "whenNotToUse": ["Tasks and records with properties: use ListRow."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "title": {"x-kit":"node","description":"Who or what it is about."},
+          "preview": {"x-kit":"node","description":"Subject or last message. Without it the row says \"No subject\"."},
+          "time": {"x-kit":"node","description":"When it last changed, short: \"10:32\"."},
+          "leading": {"x-kit":"node","description":"A 40px avatar (`size=\"xl\"`). Give it to every row or to none."},
+          "reply": {
+            "type": "object",
+            "properties": {
+              "icon": {"x-kit":"node","description":"Small icon before the text."},
+              "text": {"x-kit":"node","description":"One line; it truncates."},
+              "value": {"x-kit":"node","description":"An amount at the end; it is never cut."}
+            },
+            "required": ["text"],
+            "additionalProperties": false,
+            "description": "Third line: a prepared answer or your last message."
+          },
+          "labels": {"x-kit":"node","description":"Small badges at the end of the second line."},
+          "owner": {"x-kit":"node","description":"A 20px avatar (`size=\"sm\"`) at the end of the last line."},
+          "actions": {"x-kit":"node","description":"One or two `quiet` `icon-sm` buttons, or one menu. Always visible on touch."},
+          "isUnread": {"type":"boolean","description":"Bold title and full-strength preview, and \"Unread\" for screen readers.","default":false},
+          "isWaiting": {"type":"boolean","description":"Bold title, and \"Waiting for a reply\" for screen readers.","default":false},
+          "density": {"type":"string","enum":["default","comfortable"],"description":"`comfortable` gives the preview a second line.","default":"default"},
+          "href": {"type":"string"},
+          "target": {"type":"string"},
+          "rel": {"type":"string"},
+          "id": {"anyOf":[{"type":"string"},{"type":"number"}]},
+          "value": {"x-kit-unsupported":"object is not a supported JSON type."},
+          "isDisabled": {"type":"boolean"}
+        },
+        "additionalProperties": false,
+        "required": ["title"]
+      },
+      "inherits": {
+        "from": "LinkDOMProps | GlobalDOMAttributes | GlobalDOMEvents | HoverEvents | PressEvents | GridListItemProps | StyleRenderProps | DOMRenderProps",
+        "count": 89,
+        "note": "standard attributes are accepted but not listed"
+      },
+      "slots": ["title","preview","time","leading","labels","owner","actions"],
+      "events": [],
+      "actions": [],
+      "state": {"type":"object","properties":{"value":{"x-kit-unsupported":"object is not a supported JSON type."}},"additionalProperties":false},
+      "candidates": [
+        {
+          "id": "conversation-row/inbox",
+          "description": "Unread, prepared and answered conversations. Point at a row, or select it, to see its actions.",
+          "element": {"type":"ConversationRow","props":{}},
+          "unsupported": "Prop items is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop items is not a literal or binding.","Prop id is not a literal or binding."],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"value","reason":"object is not a supported JSON type."}
+      ]
+    },
+    {
       "name": "CountChip",
       "slug": "count-chip",
       "status": "stable",
@@ -6991,16 +7252,11 @@ export const manifest: KitManifest = {
           "max": {"type":"number","description":"Largest value shown exactly. Default 99.","default":99},
           "tone": {
             "type": "string",
-            "enum": ["neutral","attention"],
-            "description": "`attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals.",
+            "enum": ["neutral","attention","quiet"],
+            "description": "`attention` is solid, for unread or needs action; `neutral` is a total; `quiet` a total as plain text.",
             "default": "neutral"
           },
-          "size": {
-            "type": "string",
-            "enum": ["md","sm"],
-            "description": "Control size for the count chip; choose a compact size in dense layouts or a larger size for touch targets.",
-            "default": "sm"
-          },
+          "size": {"type":"string","enum":["md","sm"],"description":"20px (`sm`, default) or 24px (`md`).","default":"sm"},
           "overlay": {"type":"boolean","description":"Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon.","default":false},
           "announce": {
             "type": "boolean",
@@ -7009,7 +7265,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -7025,7 +7281,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "count-chip/tones#count-chip",
-          "description": "Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).",
+          "description": "Neutral for a total, attention for what needs action, quiet for a total as plain text.",
           "element": {"type":"CountChip","props":{"count":12}}
         }
       ],
@@ -7058,7 +7314,7 @@ export const manifest: KitManifest = {
           "size": {"type":"string","enum":["lg","md","sm"],"description":"`sm` 16px wide (default, matches option rows), `md` 20px, `lg` 24px.","default":"sm"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -7105,7 +7361,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered control."},
           "isLoading": {"type":"boolean","description":"Shows a spinner in the input while async results load."},
@@ -7226,7 +7482,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered control."},
           "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
@@ -7383,7 +7639,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -7573,7 +7829,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -7589,7 +7845,25 @@ export const manifest: KitManifest = {
           },
           "shared3": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."},
           "shared4": {"anyOf":[{"type":"string"},{"$ref":"#/definitions/shared3"}]},
-          "shared8": {"type":"string","enum":["category-1","category-2","category-3","category-4","danger","info","neutral","primary","success","warning"]},
+          "shared8": {
+            "type": "string",
+            "enum": [
+              "category-1",
+              "category-2",
+              "category-3",
+              "category-4",
+              "category-5",
+              "category-6",
+              "category-7",
+              "category-8",
+              "danger",
+              "info",
+              "neutral",
+              "primary",
+              "success",
+              "warning"
+            ]
+          },
           "shared7": {
             "type": "object",
             "properties": {
@@ -7860,7 +8134,7 @@ export const manifest: KitManifest = {
           "footerDataAttributes": {"x-kit-unsupported":"DataTableDataAttributes has no expressible JSON fields.","description":"Domain metadata on the totals row."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "aria-label": {"type":"string"}
         },
@@ -8042,7 +8316,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered field."},
           "size": {
@@ -8165,7 +8439,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Placement classes for the control, such as a width."},
           "size": {
@@ -8325,12 +8599,18 @@ export const manifest: KitManifest = {
           },
           "columns": {
             "anyOf": [{"type":"number","const":1},{"type":"number","const":2},{"type":"number","const":3},{"type":"string","const":"auto"}],
-            "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
+            "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
             "default": "auto"
+          },
+          "layout": {
+            "type": "string",
+            "enum": ["stacked","inline"],
+            "description": "`stacked`: each term above its value. `inline`: terms in one column, values aligned in the next; `columns` does not apply.",
+            "default": "stacked"
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -8412,7 +8692,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "overlayClassName": {"type":"string","description":"Classes for the backdrop."}
         },
@@ -8491,7 +8771,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -8587,7 +8867,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -8673,7 +8953,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -8738,7 +9018,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -8803,7 +9083,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -8869,7 +9149,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-Heading"
           }
         },
@@ -9029,7 +9309,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Content stays mounted while collapsed, preserving draft edits."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string","description":"Element id, to link to the section."}
         },
@@ -9166,7 +9446,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -9179,7 +9459,7 @@ export const manifest: KitManifest = {
           "shared3": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
           "shared4": {"type":"string","description":"Visible text of the option, and its accessible name."},
           "shared5": {"type":"string","description":"Supporting line, for a label that needs context."},
-          "shared6": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+          "shared6": {"type":"string","description":"Short extra text in lists, such as a person's role."},
           "shared9": {
             "type": "string",
             "enum": [
@@ -9377,19 +9657,19 @@ export const manifest: KitManifest = {
       "category": "feedback",
       "import": "@revido/kit",
       "description": "Quiet localized draft persistence state and retry action alongside any controlled editor.",
-      "whenToUse": ["Autosaving drafts with useDraftSync or an app-owned persistence controller."],
+      "whenToUse": ["Autosaving drafts with useDraftSync or an app-owned persistence controller.","A prepared reply above a composer: `status=\"ready\"`."],
       "whenNotToUse": ["Message delivery receipts — use ChatBubble status."],
       "props": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["loading","saved","saving","offline","error","conflict"],
-            "description": "loading, saved, saving, offline, error or app-owned conflict."
+            "enum": ["loading","saved","saving","offline","error","conflict","ready"],
+            "description": "loading, saved, saving, offline, error or app-owned conflict; `ready` for a prepared reply that waits to be sent."
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -9403,6 +9683,11 @@ export const manifest: KitManifest = {
       "events": [{"name":"onRetry","payload":{"type":"object","properties":{},"additionalProperties":false}}],
       "actions": [],
       "candidates": [
+        {
+          "id": "draft-status/prepared-reply",
+          "description": "A reply was prepared and waits for a person: it says so, and that nothing was sent. Put it first in the `header` of an EditorComposer.",
+          "element": {"type":"DraftStatus","props":{"status":"ready"}}
+        },
         {
           "id": "draft-status/dutch",
           "description": "Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.",
@@ -9490,7 +9775,7 @@ export const manifest: KitManifest = {
           "inputRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app.","description":"Optional external ref to the textarea."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -9549,6 +9834,7 @@ export const manifest: KitManifest = {
         "Import from @revido/kit/editor and install its optional TipTap 3.30.5 peers."
       ],
       "whenNotToUse": [
+        "Showing an email someone received or sent: use EmailMessage. The email profile is for writing one.",
         "Single-line names (TextField or EditableTitle).",
         "Editing the JSON and Markdown independently: JSON preserves reference identities, media dimensions, marks and anchors; Markdown serves integrations, search, email and diffs.",
         "Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview."
@@ -9570,11 +9856,7 @@ export const manifest: KitManifest = {
             "x-kit-codec": "richDoc"
           },
           "defaultMarkdown": {"type":"string","description":"Starting text as Markdown, when uncontrolled."},
-          "variant": {
-            "type": "string",
-            "enum": ["inline","document","composer"],
-            "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
-          },
+          "variant": {"type":"string","enum":["inline","document","composer"],"description":"Surface: bare, document or composer."},
           "readOnly": {"type":"boolean","description":"The content can be read, not edited."},
           "placeholder": {"type":"string","description":"Hint shown while the editor is empty."},
           "templateHeadings": {
@@ -9664,11 +9946,7 @@ export const manifest: KitManifest = {
             },
             "description": "Menu copy and optional type filters, keyed by trigger character."
           },
-          "menuPlacement": {
-            "type": "string",
-            "enum": ["auto","top","bottom"],
-            "description": "Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable."
-          },
+          "menuPlacement": {"type":"string","enum":["auto","top","bottom"],"description":"Side on which menus open."},
           "menuAnchorRef": {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Composer shell used as the top edge when a suggestion menu opens above it."
@@ -9774,7 +10052,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -10899,6 +11177,10 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "header": {
+            "x-kit": "node",
+            "description": "Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall."
+          },
           "footer": {
             "type": "object",
             "properties": {"left":{"x-kit":"node"},"right":{"x-kit":"node"}},
@@ -10907,7 +11189,13 @@ export const manifest: KitManifest = {
           },
           "sendAction": {
             "type": "object",
-            "properties": {"isDisabled":{"type":"boolean"},"loading":{"type":"boolean"},"label":{"type":"string"},"describedBy":{"type":"string"}},
+            "properties": {
+              "isDisabled": {"type":"boolean"},
+              "loading": {"type":"boolean"},
+              "label": {"type":"string"},
+              "showLabel": {"type":"boolean"},
+              "describedBy": {"type":"string"}
+            },
             "additionalProperties": false,
             "description": "Send action. The button also calls `onSubmit` when this is omitted."
           },
@@ -10961,7 +11249,12 @@ export const manifest: KitManifest = {
             "description": "Shows a Plus button in the footer that opens a file picker; `accept` is passed to the input."
           },
           "size": {"type":"string","enum":["default","compact"],"description":"Compact uses smaller padding and a 28px send button.","default":"default"},
-          "elevation": {"type":"string","enum":["flat","raised"],"description":"`raised` deepens the resting shadow for a full-page composer.","default":"flat"},
+          "elevation": {
+            "type": "string",
+            "enum": ["flat","raised"],
+            "description": "`raised` floats below a thread or on a page: soft ring, wide shadow, rounder corners and reading-size text.",
+            "default": "flat"
+          },
           "hasDraft": {"type":"boolean","description":"Keep the compact editor expanded for a draft outside the document.","default":false},
           "storageKey": {"type":"string","description":"Persists a resized editor height under this key."},
           "minHeight": {"type":"number","description":"Minimum expanded editor height in CSS pixels.","default":64},
@@ -10987,11 +11280,7 @@ export const manifest: KitManifest = {
             "x-kit-codec": "richDoc"
           },
           "defaultMarkdown": {"type":"string","description":"Starting text as Markdown, when uncontrolled."},
-          "variant": {
-            "type": "string",
-            "enum": ["inline","document","composer"],
-            "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
-          },
+          "variant": {"type":"string","enum":["inline","document","composer"],"description":"Surface: bare, document or composer."},
           "readOnly": {"type":"boolean","description":"The content can be read, not edited."},
           "placeholder": {"type":"string","description":"Hint shown while the editor is empty."},
           "templateHeadings": {
@@ -11081,11 +11370,7 @@ export const manifest: KitManifest = {
             },
             "description": "Menu copy and optional type filters, keyed by trigger character."
           },
-          "menuPlacement": {
-            "type": "string",
-            "enum": ["auto","top","bottom"],
-            "description": "Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable."
-          },
+          "menuPlacement": {"type":"string","enum":["auto","top","bottom"],"description":"Side on which menus open."},
           "menuAnchorRef": {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Composer shell used as the top edge when a suggestion menu opens above it."
@@ -11191,7 +11476,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -11402,7 +11687,7 @@ export const manifest: KitManifest = {
         }
       },
       "aria": true,
-      "slots": [],
+      "slots": ["header"],
       "events": [
         {
           "name": "onOpenAttachment",
@@ -11680,7 +11965,7 @@ export const manifest: KitManifest = {
           "markdown": {"type":"string","description":"Markdown to show when there is no `value`.","default":""},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "commentAnchors": {
             "type": "object",
@@ -11982,6 +12267,305 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "EmailMessage",
+      "slug": "email-message",
+      "status": "beta",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread.",
+      "whenToUse": [
+        "Show received, sent or prepared email in a record, an inbox or a customer timeline.",
+        "EmailThread for a conversation with one subject, or a list of threads that open in place."
+      ],
+      "whenNotToUse": [
+        "Chat, WhatsApp and SMS: use ChatBubble in a ChatThread.",
+        "Sending email: use renderEmail from @revido/kit/email. Writing one: use the editor with the email profile."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "sender": {"type":"string","description":"Name of the sender, also for an email from the own team."},
+          "email": {"type":"string","description":"Email address of the sender."},
+          "avatarSrc": {"type":"string","description":"Picture of the sender; initials without one."},
+          "senderLabel": {"x-kit":"node","description":"Role beside the name, for example \"Team\". Text becomes a Badge."},
+          "to": {
+            "type": "array",
+            "items": {"$ref":"#/definitions/shared1"},
+            "description": "Recipients: the \"to me, Anna\" line sums them up, the details list them.",
+            "default": []
+          },
+          "cc": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"Copy recipients; the summary always mentions them.","default":[]},
+          "bcc": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"Blind copy recipients, for an email from the app.","default":[]},
+          "subject": {"type":"string","description":"Heading of an email on its own. In an EmailThread it shows in the details only."},
+          "details": {"x-kit":"node","description":"Own content for the recipient details, instead of the generated list."},
+          "time": {"type":"string","description":"Date and time, formatted by the app."},
+          "dateTime": {"type":"string","description":"ISO timestamp for `time`."},
+          "meta": {"x-kit":"node","description":"Status beside the date, such as \"Opened\" or a button. Changes are announced."},
+          "actions": {"x-kit":"node","description":"Icon buttons at the end of the open header, such as reply and more."},
+          "text": {"type":"string","description":"Plain text body: line breaks stay and http(s) addresses become links."},
+          "children": {"x-kit":"node","description":"Body instead of `text`: sanitised HTML in `<Prose density=\"compact\">`, a Skeleton or an error."},
+          "snippet": {"type":"string","description":"The line shown while collapsed."},
+          "quoted": {"x-kit":"node","description":"Earlier correspondence behind a \"…\" button. Rendered on first opening."},
+          "attachments": {
+            "anyOf": [
+              {"x-kit":"node"},
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {"type":"string","description":"Stable identity for list actions."},
+                    "name": {"type":"string","description":"File name shown in the chip."},
+                    "type": {"type":"string","description":"MIME type, used for the icon and the accessible description."},
+                    "size": {"type":"number","description":"Bytes."},
+                    "status": {
+                      "type": "string",
+                      "enum": ["uploading","ready","error"],
+                      "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+                    },
+                    "progress": {"type":"number","description":"0–100 while uploading."},
+                    "error": {"type":"string","description":"Explanation of an upload failure."},
+                    "href": {"type":"string","description":"Optional link to open or download the file (sent messages)."},
+                    "previewUrl": {"type":"string","description":"Optional image preview URL for a sent card or composer chip."}
+                  },
+                  "required": ["id","name","type","size"],
+                  "additionalProperties": false
+                }
+              }
+            ],
+            "description": "Files for the Kit's cards, or one element that shows them."
+          },
+          "footer": {"x-kit":"node","description":"Under the body: Reply and Forward, or Send and Edit on a draft."},
+          "unread": {"type":"boolean","description":"Not read yet: a stronger name and a dot. Starts open in an EmailThread.","default":false},
+          "status": {"type":"string","enum":["draft","sending","sent","failed"],"description":"Where an email from the app is on its way."},
+          "draftLabel": {"x-kit":"node","description":"Replaces \"Not sent\" on a draft. In a node, `<strong>` gets the brand color."},
+          "openLabel": {"type":"string","description":"Name of that action.","default":"Edit draft"},
+          "highlighted": {"type":"boolean","description":"Flash after a jump, and open when collapsed. The app clears it to replay.","default":false},
+          "isExpanded": {"type":"boolean","description":"Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is."},
+          "defaultExpanded": {"type":"boolean","description":"Open at first.","default":true},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["sender"],
+        "definitions": {
+          "shared2": {"type":"string","description":"Email address. Stands in for a missing name."},
+          "shared3": {"type":"boolean","description":"The person reading: the summary says \"me\"."},
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "email": {"$ref":"#/definitions/shared2"},
+              "name": {"type":"string","description":"Name of the person or mailbox."},
+              "isMe": {"$ref":"#/definitions/shared3"}
+            },
+            "required": ["email"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
+      "slots": ["senderLabel","details","meta","actions","children","quoted","attachments","footer","draftLabel"],
+      "events": [
+        {"name":"onQuotedExpandedChange","payload":{"type":"boolean"}},
+        {
+          "name": "onOpenAttachment",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "id": {"type":"string","description":"Stable identity for list actions."},
+              "name": {"type":"string","description":"File name shown in the chip."},
+              "type": {"type":"string","description":"MIME type, used for the icon and the accessible description."},
+              "size": {"type":"number","description":"Bytes."},
+              "status": {
+                "type": "string",
+                "enum": ["uploading","ready","error"],
+                "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+              },
+              "progress": {"type":"number","description":"0–100 while uploading."},
+              "error": {"type":"string","description":"Explanation of an upload failure."},
+              "href": {"type":"string","description":"Optional link to open or download the file (sent messages)."},
+              "previewUrl": {"type":"string","description":"Optional image preview URL for a sent card or composer chip."}
+            },
+            "required": ["id","name","type","size"],
+            "additionalProperties": false
+          }
+        },
+        {"name":"onRetry","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onOpen","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onExpandedChange","payload":{"type":"boolean"}}
+      ],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "isExpanded": {"type":"boolean","description":"Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is."}
+        },
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "email-message/thread",
+          "description": "The newest and unread emails are open, the others are one row each, and older ones fold into one line.",
+          "element": {
+            "type": "EmailThread",
+            "props": {"subject":"Delivery is late","time":"Today, 09:12"},
+            "children": [
+              {
+                "type": "EmailMessage",
+                "props": {"sender":"Anna Visser","senderLabel":"Team","email":"anna@example.com","time":"Yesterday","text":"The new delivery is confirmed for Friday."}
+              },
+              {
+                "type": "EmailMessage",
+                "props": {
+                  "unread": true,
+                  "sender": "Mark de Boer",
+                  "email": "mark@example.com",
+                  "to": [{"email":"support@example.com","isMe":true}],
+                  "cc": [{"email":"tom@example.com","name":"Tom"}],
+                  "time": "Today, 09:12",
+                  "text": "Friday works, but only before noon."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "email-message/email-and-chat-in-one-timeline#email-message",
+          "description": "The bubble is a chat message, the full-width layout is an email.",
+          "element": {
+            "type": "EmailMessage",
+            "props": {
+              "subject": "Friday, before noon please",
+              "sender": "Mark de Boer",
+              "email": "mark@example.com",
+              "time": "09:12",
+              "text": "Friday works, but only before noon."
+            }
+          }
+        }
+      ],
+      "readiness": "composable",
+      "readinessReasons": [
+        "Prop subject is not a literal or binding.",
+        "Prop onRetry is not settable; use component events/actions.",
+        "Prop text is not a literal or binding.",
+        "Parent example does not contain EmailMessage."
+      ],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onQuotedExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onOpenAttachment","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+      ]
+    },
+    {
+      "name": "EmailThread",
+      "slug": "email-thread",
+      "status": "beta",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older\nones folded into one quiet line.",
+      "whenToUse": ["Use EmailThread in EmailMessage."],
+      "whenNotToUse": ["Use EmailMessage for the full pattern."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "subject": {"type":"string","description":"Subject, shown as the heading."},
+          "meta": {"x-kit":"node","description":"Badge or status beside the subject. Changes are announced."},
+          "count": {"type":"number","description":"Number of emails."},
+          "sender": {"type":"string","description":"Who wrote last, shown while the thread is collapsed."},
+          "avatarSrc": {"type":"string","description":"Picture of that sender."},
+          "time": {"type":"string","description":"Last activity, formatted by the app."},
+          "dateTime": {"type":"string","description":"ISO timestamp for `time`."},
+          "unread": {"type":"boolean","description":"The collapsed thread has emails that are not read yet.","default":false},
+          "children": {
+            "x-kit": "node",
+            "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there."
+          },
+          "visibleCount": {
+            "type": "number",
+            "description": "Emails that stay in view at the end; two or more before them fold. An unread, highlighted or draft email never folds. `Infinity` shows all.",
+            "default": 3
+          },
+          "isExpanded": {"type":"boolean","description":"Controlled open state. Any expansion prop makes the whole thread collapse to one row; it needs a `subject`."},
+          "defaultExpanded": {"type":"boolean","description":"Open at first.","default":true},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
+      "slots": ["meta","children"],
+      "events": [{"name":"onExpandedChange","payload":{"type":"boolean"}}],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "isExpanded": {"type":"boolean","description":"Controlled open state. Any expansion prop makes the whole thread collapse to one row; it needs a `subject`."}
+        },
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "email-thread/thread",
+          "description": "The newest and unread emails are open, the others are one row each, and older ones fold into one line.",
+          "element": {
+            "type": "EmailThread",
+            "props": {"subject":"Delivery is late","time":"Today, 09:12"},
+            "children": [
+              {
+                "type": "EmailMessage",
+                "props": {"sender":"Anna Visser","senderLabel":"Team","email":"anna@example.com","time":"Yesterday","text":"The new delivery is confirmed for Friday."}
+              },
+              {
+                "type": "EmailMessage",
+                "props": {
+                  "unread": true,
+                  "sender": "Mark de Boer",
+                  "email": "mark@example.com",
+                  "to": [{"email":"support@example.com","isMe":true}],
+                  "cc": [{"email":"tom@example.com","name":"Tom"}],
+                  "time": "Today, 09:12",
+                  "text": "Friday works, but only before noon."
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "readiness": "composable",
+      "readinessReasons": [
+        "Prop subject is not a literal or binding.",
+        "Prop onRetry is not settable; use component events/actions.",
+        "Prop text is not a literal or binding.",
+        "Parent example does not contain EmailThread."
+      ],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+      ]
+    },
+    {
       "name": "EmptyState",
       "slug": "empty-state",
       "status": "stable",
@@ -12045,7 +12629,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -12094,7 +12678,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -12137,7 +12721,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string"},
           "className": {
             "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-FieldError"
           },
           "children": {"anyOf":[{"x-kit":"node"},{"$ref":"#/definitions/shared1"}]}
@@ -12189,7 +12773,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "form": {"type":"string"}
@@ -12238,7 +12822,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -12294,7 +12878,7 @@ export const manifest: KitManifest = {
           "maxPages": {"type":"number","description":"Most PDF pages the full viewer renders; the rest are summarized. Default 40.","default":40},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -12375,7 +12959,7 @@ export const manifest: KitManifest = {
           "actions": {"x-kit":"node","description":"Optional extra footer actions rendered between Close and Download."},
           "className": {
             "type": "string",
-            "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -12436,7 +13020,7 @@ export const manifest: KitManifest = {
                       "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms."},
                       "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
                       "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-                      "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+                      "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
                       "leading": {
                         "oneOf": [
                           {
@@ -12579,7 +13163,7 @@ export const manifest: KitManifest = {
           "isDisabled": {"type":"boolean","description":"Disable every trigger, chip and open picker while a query/mutation is pending.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "label": {"type":"string","description":"Trigger label. Default \"Filter\"."}
         },
@@ -12675,7 +13259,7 @@ export const manifest: KitManifest = {
                       "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms."},
                       "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
                       "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-                      "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+                      "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
                       "leading": {
                         "oneOf": [
                           {
@@ -12818,7 +13402,7 @@ export const manifest: KitManifest = {
           "isDisabled": {"type":"boolean","description":"Disable every trigger, chip and open picker while a query/mutation is pending.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "label": {"type":"string","description":"Text of the button.","default":"Filter"},
           "size": {
@@ -12916,7 +13500,7 @@ export const manifest: KitManifest = {
                       "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms."},
                       "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
                       "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-                      "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+                      "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
                       "leading": {
                         "oneOf": [
                           {
@@ -13059,7 +13643,7 @@ export const manifest: KitManifest = {
           "isDisabled": {"type":"boolean","description":"Disable every trigger, chip and open picker while a query/mutation is pending.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -13180,7 +13764,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -13284,7 +13868,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Button text."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -13358,7 +13942,7 @@ export const manifest: KitManifest = {
           "delay": {"type":"number","description":"Milliseconds before opening on hover; use the 400 ms default for record previews.","default":400},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -13443,7 +14027,7 @@ export const manifest: KitManifest = {
           "label": {"type":"string","description":"Accessible name for a standalone image. Omit beside visible text."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -13561,7 +14145,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -13631,7 +14215,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Content around the lightbox, usually {@link ImageViewerTrigger} buttons."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -13671,7 +14255,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -13716,7 +14300,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "disabled": {"type":"boolean"},
@@ -13772,7 +14356,7 @@ export const manifest: KitManifest = {
           "compact": {"type":"boolean","description":"Use the denser presentation of inline add row; enable it in narrow or information-dense layouts.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "isOpen": {"type":"boolean","description":"Controlled editor state, for a collection's section-header add action."},
           "hideTrigger": {"type":"boolean","description":"A section can own the trigger while this component owns the draft.","default":false}
@@ -13875,7 +14459,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -13944,7 +14528,7 @@ export const manifest: KitManifest = {
           "defaultValue": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"array","items":{"type":"string"}}]},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "rel": {"type":"string"},
@@ -14015,7 +14599,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14111,7 +14695,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14178,7 +14762,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14241,7 +14825,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Extra inline items next to the id (creator badge, bug count…)."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -14324,7 +14908,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -14384,7 +14968,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "An outline tag chip (\"Bug\", \"Portal\").",
+      "description": "A tag chip (\"Bug\", \"Portal\"): an outline, or the dot look for a category tone.",
       "whenToUse": ["Use KanbanCardTag in KanbanBoard."],
       "whenNotToUse": ["Use KanbanBoard for the full pattern."],
       "props": {
@@ -14392,15 +14976,34 @@ export const manifest: KitManifest = {
         "properties": {
           "tone": {
             "anyOf": [
-              {"type":"string","enum":["category-1","category-2","category-3","category-4","danger","info","neutral","primary","success","warning"]},
+              {
+                "type": "string",
+                "enum": [
+                  "category-1",
+                  "category-2",
+                  "category-3",
+                  "category-4",
+                  "category-5",
+                  "category-6",
+                  "category-7",
+                  "category-8",
+                  "danger",
+                  "info",
+                  "neutral",
+                  "primary",
+                  "success",
+                  "warning"
+                ]
+              },
               {"type":"null"}
             ],
-            "description": "Colour role. Defaults to `neutral`. Status tones (`neutral`, `primary`, `success`, `warning`,\n`danger`, `info`) mean state; category tones (`category-1`...`category-4`) mean kind and carry no\nstatus meaning. The Kit does not name the categories: the app picks one tone per kind and keeps\nit stable."
+            "description": "Status tones mean state. Category tones (`category-1` to `category-8`) mean kind: pick one per\nkind and keep it. Default `neutral`."
           },
+          "icon": {"x-kit":"node","description":"Icon or tiny picture before the text. Replaces the dot. Decorative."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14409,7 +15012,7 @@ export const manifest: KitManifest = {
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
-      "slots": ["children"],
+      "slots": ["icon","children"],
       "events": [],
       "actions": [],
       "candidates": [
@@ -14458,7 +15061,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14519,7 +15122,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14611,7 +15214,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The cards, or a `KanbanEmptyState`."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14734,7 +15337,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14787,7 +15390,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -14898,7 +15501,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Contents that use the scoped theme, including controls that open overlays."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -14949,7 +15552,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "form": {"type":"string"}
@@ -15012,7 +15615,7 @@ export const manifest: KitManifest = {
           "shortcut": {"type":"string","description":"Keyboard shortcut that opens the same thing, e.g. `\"mod+j\"` (platform-aware keycaps; hidden on touch)."},
           "className": {
             "type": "string",
-            "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "isDisabled": {"type":"boolean"},
@@ -15084,7 +15687,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "href": {"type":"string"},
@@ -15149,7 +15752,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "title": {"x-kit":"node","description":"Primary label (title)."},
           "subtitle": {"x-kit":"node","description":"Secondary meta under the title (id, client, due…)."},
@@ -15343,17 +15946,12 @@ export const manifest: KitManifest = {
           "leading": {"x-kit":"node","description":"Icon, avatar or other visual before the text."},
           "trailing": {"x-kit":"node","description":"Metadata or status after the text."},
           "supporting": {"x-kit":"node","description":"Extra line below the description."},
-          "density": {
-            "type": "string",
-            "enum": ["compact","comfortable"],
-            "description": "Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows.",
-            "default": "compact"
-          },
+          "density": {"type":"string","enum":["compact","comfortable"],"description":"`comfortable` uses larger text.","default":"compact"},
           "selected": {"type":"boolean","description":"Marks the current row."},
           "unread": {"type":"boolean","description":"Makes the title bold for something not seen yet."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -15426,7 +16024,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -15474,7 +16072,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
@@ -16090,7 +16688,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"MapMarker and MapRoute elements. They appear once the map does."},
           "className": {
             "type": "string",
-            "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -16183,7 +16781,7 @@ export const manifest: KitManifest = {
           "offset": {"type":"number","description":"Distance from the trigger in px. Default 6."},
           "className": {
             "type": "string",
-            "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
@@ -16379,7 +16977,7 @@ export const manifest: KitManifest = {
           "tone": {"type":"string","enum":["default","danger"],"description":"`danger` tints the item red (delete, remove, archive for good).","default":"default"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "href": {"type":"string"},
           "target": {"type":"string"},
@@ -16480,7 +17078,7 @@ export const manifest: KitManifest = {
           "value": {"x-kit-unsupported":"Unresolved generic T requires an app binding."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-MenuSection"
           }
         },
@@ -16577,7 +17175,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -16801,7 +17399,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -16901,7 +17499,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -16958,7 +17556,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17027,7 +17625,7 @@ export const manifest: KitManifest = {
           "identity": {"type":"string","enum":["shown","hidden","inline"],"description":"Kept for compatibility with existing group layouts.","default":"shown"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17131,7 +17729,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17204,7 +17802,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17336,7 +17934,7 @@ export const manifest: KitManifest = {
           "tooltip": {"type":"boolean","description":"Hover, keyboard and tap breakdown.","default":true},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17514,28 +18112,22 @@ export const manifest: KitManifest = {
             "description": "Visual treatment for the model picker; choose the variant that matches its context and emphasis.",
             "default": "ghost"
           },
-          "triggerLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Accessible trigger name. Pass a translation for non-English UIs."
-          },
-          "selectLabel": {"type":"string","description":"Fallback when no value matches. Pass a translation for non-English UIs.","default":"Select model"},
-          "searchLabel": {"type":"string","description":"Search label and placeholder. Pass a translation for non-English UIs.","default":"Search models"},
-          "emptyLabel": {"type":"string","description":"Empty search result. Pass a translation for non-English UIs.","default":"No models match"},
-          "loadingLabel": {"type":"string","description":"Loading status. Pass a translation for non-English UIs.","default":"Loading models…"},
-          "defaultLabel": {"type":"string","description":"Badge for the default model. Pass a translation for non-English UIs.","default":"Default"},
-          "contextLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats the context line. Pass a translation for non-English UIs."
-          },
+          "triggerLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Accessible trigger name."},
+          "selectLabel": {"type":"string","description":"Fallback when no value matches.","default":"Select model"},
+          "searchLabel": {"type":"string","description":"Search label and placeholder.","default":"Search models"},
+          "emptyLabel": {"type":"string","description":"Empty search result.","default":"No models match"},
+          "loadingLabel": {"type":"string","description":"Loading status.","default":"Loading models…"},
+          "defaultLabel": {"type":"string","description":"Badge for the default model.","default":"Default"},
+          "contextLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Formats the context line."},
           "priceLabel": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats the input/output prices. Pass a translation for non-English UIs."
+            "description": "Formats the input/output prices."
           },
-          "listLabel": {"type":"string","description":"Accessible name of the choice list. Pass a translation for non-English UIs.","default":"Models"},
+          "listLabel": {"type":"string","description":"Accessible name of the choice list.","default":"Models"},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17591,7 +18183,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "items": {
             "type": "array",
@@ -17600,7 +18192,25 @@ export const manifest: KitManifest = {
               "properties": {
                 "id": {"type":"string"},
                 "label": {"type":"string"},
-                "tone": {"type":"string","enum":["category-1","category-2","category-3","category-4","danger","info","neutral","primary","success","warning"]},
+                "tone": {
+                  "type": "string",
+                  "enum": [
+                    "category-1",
+                    "category-2",
+                    "category-3",
+                    "category-4",
+                    "category-5",
+                    "category-6",
+                    "category-7",
+                    "category-8",
+                    "danger",
+                    "info",
+                    "neutral",
+                    "primary",
+                    "success",
+                    "warning"
+                  ]
+                },
                 "description": {"type":"string"},
                 "keywords": {"type":"array","items":{"type":"string"}},
                 "isDisabled": {"type":"boolean"},
@@ -17623,18 +18233,8 @@ export const manifest: KitManifest = {
           "loadError": {"type":"string","description":"External async error; pair with onRetry when the application owns fetching."},
           "createLabel": {"type":"string","description":"Text of the create action, before what was typed.","default":"Create"},
           "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
-          "size": {
-            "type": "string",
-            "enum": ["sm","md","lg","compact"],
-            "description": "Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets.",
-            "default": "md"
-          },
-          "variant": {
-            "type": "string",
-            "enum": ["default","subtle","ghost"],
-            "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
-            "default": "default"
-          },
+          "size": {"type":"string","enum":["sm","md","lg","compact"],"description":"Control height; `sm` for dense layouts.","default":"md"},
+          "variant": {"type":"string","enum":["default","subtle","ghost"],"description":"Look of the field frame.","default":"default"},
           "shape": {
             "type": "string",
             "enum": ["control","button","pill"],
@@ -17757,7 +18357,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -17846,7 +18446,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered control."},
           "size": {
@@ -17944,7 +18544,7 @@ export const manifest: KitManifest = {
           "variant": {"type":"string","enum":["default","subtle","ghost"],"description":"Box surface.","default":"default"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -18001,7 +18601,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
           "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
           "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-          "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+          "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
           "leading": {
             "oneOf": [
               {
@@ -18360,11 +18960,7 @@ export const manifest: KitManifest = {
             ],
             "description": "Icon, avatar, status or other visual."
           },
-          "inheritColor": {
-            "type": "boolean",
-            "description": "Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent.",
-            "default": false
-          }
+          "inheritColor": {"type":"boolean","description":"Use the surrounding text colour.","default":false}
         },
         "additionalProperties": false
       },
@@ -18454,7 +19050,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -18558,7 +19154,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -18621,7 +19217,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The route's `Page`."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -18723,7 +19319,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Content that runs to the page's edges."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -18809,7 +19405,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -18891,7 +19487,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Content inside the page's side padding."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -19030,7 +19626,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -19147,7 +19743,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -19226,7 +19822,7 @@ export const manifest: KitManifest = {
           "defaultExpanded": {"type":"boolean","description":"Starts expanded, when uncontrolled.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -19291,7 +19887,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -19384,7 +19980,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -19467,7 +20063,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -19529,7 +20125,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -19591,7 +20187,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -19654,7 +20250,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-Heading"
           }
         },
@@ -19721,7 +20317,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "description": {"x-kit":"node","description":"One short sentence of help under the field."},
@@ -19858,7 +20454,7 @@ export const manifest: KitManifest = {
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself.","default":false},
           "className": {
             "type": "string",
-            "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "offset": {"type":"number","description":"The additional offset applied along the main axis between the element and its\nanchor element.","default":8},
           "placement": {
@@ -20024,7 +20620,7 @@ export const manifest: KitManifest = {
           "variant": {"type":"string","enum":["outline","ghost"],"description":"Bordered bar chip, or a chip-less ghost track inside a rail value.","default":"outline"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -20112,7 +20708,7 @@ export const manifest: KitManifest = {
           "caption": {"type":"string","description":"Short secondary caption shown inside `lg` dials or beneath `md`/`arc` values."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -20191,7 +20787,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -20247,7 +20843,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -20354,7 +20950,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The `PropertyField`s."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -20568,31 +21164,30 @@ export const manifest: KitManifest = {
           "searchable": {"type":"boolean","description":"Always show search, including small people lists. Filters labels, email keywords and role metadata."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
-          "selectionMode": {"anyOf":[{"$ref":"#/definitions/shared16"},{"type":"string","const":"multiple"}],"default":"single"},
-          "value": {"anyOf":[{"$ref":"#/definitions/shared17"},{"$ref":"#/definitions/shared18"}]}
+          "selectionMode": {"anyOf":[{"$ref":"#/definitions/shared15"},{"type":"string","const":"multiple"}],"default":"single"},
+          "value": {"anyOf":[{"$ref":"#/definitions/shared16"},{"$ref":"#/definitions/shared17"}]}
         },
         "additionalProperties": false,
         "required": ["label","options","value"],
         "anyOf": [
           {
             "type": "object",
-            "properties": {"selectionMode":{"$ref":"#/definitions/shared16"},"value":{"$ref":"#/definitions/shared17"}},
+            "properties": {"selectionMode":{"$ref":"#/definitions/shared15"},"value":{"$ref":"#/definitions/shared16"}},
             "required": ["label","options","value"],
             "additionalProperties": true
           },
           {
             "type": "object",
-            "properties": {"selectionMode":{"type":"string","const":"multiple"},"value":{"$ref":"#/definitions/shared18"}},
+            "properties": {"selectionMode":{"type":"string","const":"multiple"},"value":{"$ref":"#/definitions/shared17"}},
             "required": ["label","options","selectionMode","value"],
             "additionalProperties": true
           }
         ],
         "definitions": {
           "shared2": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
-          "shared3": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
-          "shared6": {
+          "shared5": {
             "type": "string",
             "enum": [
               "bell",
@@ -20625,77 +21220,77 @@ export const manifest: KitManifest = {
               "revido-assistant"
             ]
           },
-          "shared7": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]},
-          "shared5": {
+          "shared6": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]},
+          "shared4": {
             "type": "object",
-            "properties": {"kind":{"type":"string","const":"icon"},"icon":{"$ref":"#/definitions/shared6"},"tone":{"$ref":"#/definitions/shared7"}},
+            "properties": {"kind":{"type":"string","const":"icon"},"icon":{"$ref":"#/definitions/shared5"},"tone":{"$ref":"#/definitions/shared6"}},
             "required": ["kind","icon"],
             "additionalProperties": false
           },
-          "shared9": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
-          "shared8": {
+          "shared8": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
+          "shared7": {
             "type": "object",
-            "properties": {"kind":{"type":"string","const":"status"},"category":{"$ref":"#/definitions/shared9"},"color":{"type":"string"},"progress":{"type":"number"}},
+            "properties": {"kind":{"type":"string","const":"status"},"category":{"$ref":"#/definitions/shared8"},"color":{"type":"string"},"progress":{"type":"number"}},
             "required": ["kind","category"],
             "additionalProperties": false
           },
-          "shared10": {
+          "shared9": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"avatar"},"name":{"type":"string"},"src":{"type":"string"},"shape":{"type":"string","enum":["person","company"]}},
             "required": ["kind","name"],
             "additionalProperties": false
           },
-          "shared11": {
+          "shared10": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"color"},"color":{"type":"string"}},
             "required": ["kind","color"],
             "additionalProperties": false
           },
-          "shared12": {
+          "shared11": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"flag"},"country":{"type":"string"}},
             "required": ["kind","country"],
             "additionalProperties": false
           },
-          "shared13": {
+          "shared12": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"priority"},"level":{"type":"string","enum":["none","low","medium","high","urgent"]}},
             "required": ["kind","level"],
             "additionalProperties": false
           },
-          "shared4": {
+          "shared3": {
             "oneOf": [
-              {"$ref":"#/definitions/shared5"},
-              {"$ref":"#/definitions/shared8"},
+              {"$ref":"#/definitions/shared4"},
+              {"$ref":"#/definitions/shared7"},
+              {"$ref":"#/definitions/shared9"},
               {"$ref":"#/definitions/shared10"},
               {"$ref":"#/definitions/shared11"},
-              {"$ref":"#/definitions/shared12"},
-              {"$ref":"#/definitions/shared13"}
+              {"$ref":"#/definitions/shared12"}
             ],
             "description": "Icon, avatar, status or other visual before the label."
           },
-          "shared14": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
-          "shared15": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+          "shared13": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "shared14": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
           "shared1": {
             "type": "object",
             "properties": {
               "id": {"$ref":"#/definitions/shared2"},
               "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
               "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-              "meta": {"$ref":"#/definitions/shared3"},
-              "leading": {"$ref":"#/definitions/shared4"},
-              "shortcut": {"$ref":"#/definitions/shared14"},
+              "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
+              "leading": {"$ref":"#/definitions/shared3"},
+              "shortcut": {"$ref":"#/definitions/shared13"},
               "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
               "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
-              "tone": {"$ref":"#/definitions/shared15"},
+              "tone": {"$ref":"#/definitions/shared14"},
               "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."}
             },
             "required": ["id","label"],
             "additionalProperties": false
           },
-          "shared16": {"type":"string","const":"single","description":"single picks one value; multiple toggles values and keeps the popover open.","default":"single"},
-          "shared17": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Selected id or null in single mode; string[] in multiple mode."},
-          "shared18": {"type":"array","items":{"type":"string"},"description":"Selected ids in display order; the chip shows the first value and +N overflow."}
+          "shared15": {"type":"string","const":"single","description":"single picks one value; multiple toggles values and keeps the popover open.","default":"single"},
+          "shared16": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Selected id or null in single mode; string[] in multiple mode."},
+          "shared17": {"type":"array","items":{"type":"string"},"description":"Selected ids in display order; the chip shows the first value and +N overflow."}
         }
       },
       "slots": ["icon"],
@@ -20958,7 +21553,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -21008,7 +21603,7 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"Help text under the label (only with `children`)."},
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Visible label rendered to the right of the circle."},
           "disabled": {"type":"boolean","description":"Radix compatibility: prefer `isDisabled`."},
@@ -21091,7 +21686,7 @@ export const manifest: KitManifest = {
           "trailing": {"x-kit":"node","description":"After the title, at the end of the card: a price or a badge."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "value": {"type":"string"},
@@ -21149,7 +21744,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"`Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`)."},
           "value": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"The selected value (controlled)."},
@@ -21221,7 +21816,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"`Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`)."},
           "value": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"The selected value (controlled)."},
@@ -21325,7 +21920,7 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"Help text under the label (only with `children`)."},
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Visible label rendered to the right of the circle."},
           "disabled": {"type":"boolean","description":"Radix compatibility: prefer `isDisabled`."},
@@ -21391,7 +21986,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "errorMessage": {"type":"string","description":"Shown under the grid while the value is invalid."},
           "visibleMonths": {"type":"number","enum":[1,2,3],"description":"Months shown side by side (1–3). Default 1.","default":1},
@@ -21495,6 +22090,261 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "RecipientField",
+      "slug": "recipient-field",
+      "status": "beta",
+      "category": "forms",
+      "import": "@revido/kit",
+      "description": "One line of people with an e-mail address, as chips.",
+      "whenToUse": ["Use RecipientField in RecipientFields."],
+      "whenNotToUse": ["Use RecipientFields for the full pattern."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"People to suggest while typing."},
+          "variant": {"type":"string","enum":["field","plain"],"description":"`field` has a frame; `plain` is a row without one, for the top of a composer."},
+          "description": {"x-kit":"node","description":"Help under the field."},
+          "errorMessage": {"type":"string","description":"Error from the form."},
+          "placeholder": {"type":"string","description":"Hint in the empty input."},
+          "maxRecipients": {"type":"number","description":"Most recipients allowed; more stay in the input as text."},
+          "name": {"type":"string","description":"Form name: one entry per address."},
+          "isDisabled": {"type":"boolean","description":"Turns typing and changes off."},
+          "isReadOnly": {"type":"boolean","description":"Shows recipients without letting them change."},
+          "isRequired": {"type":"boolean","description":"At least one recipient."},
+          "className": {
+            "type": "string",
+            "description": "Placement classes. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "label": {"x-kit":"node","description":"Visible label. Omit only with an `aria-label`."},
+          "value": {
+            "type": "array",
+            "items": {"$ref":"#/definitions/shared1"},
+            "description": "The recipients. Wrong addresses stay in the list; check them with `isEmailAddress`."
+          },
+          "defaultValue": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"First recipients when uncontrolled."}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {"^aria-(label)$":{"type":"string"}},
+        "definitions": {
+          "shared1": {
+            "type": "object",
+            "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+            "required": ["email"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "aria": true,
+      "slots": ["description","label"],
+      "events": [
+        {
+          "name": "onSearch",
+          "payload": {
+            "type": "object",
+            "properties": {"text":{"type":"string"},"signal":{"x-kit-unsupported":"AbortSignal is a runtime object, not a JSON object."}},
+            "required": ["text","signal"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "onChange",
+          "payload": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+              "required": ["email"],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+              "required": ["email"],
+              "additionalProperties": false
+            },
+            "description": "The recipients. Wrong addresses stay in the list; check them with `isEmailAddress`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "recipient-field/composer-rows",
+          "description": "`variant=\"plain\"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc.",
+          "element": {"type":"RecipientField","props":{"variant":"field"}},
+          "unsupported": "Example requires local variables, functions or state."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop suggestions is not a literal or binding.","Prop value is not a literal or binding."],
+      "unsupported": [
+        {"prop":"onSearch.signal","reason":"AbortSignal is a runtime object, not a JSON object."},
+        {"prop":"onSearch","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+      ]
+    },
+    {
+      "name": "RecipientFields",
+      "slug": "recipient-fields",
+      "status": "beta",
+      "category": "forms",
+      "import": "@revido/kit",
+      "description": "To, Cc and Bcc of a message: people as chips, with suggestions, pasted lists and addresses that can be corrected.",
+      "whenToUse": ["The recipients of an e-mail or a shared document.","RecipientField on its own for one list of addresses."],
+      "whenNotToUse": ["Keywords — use TagField.","People from a fixed list — use MultiComboBox."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"People to suggest while typing."},
+          "variant": {
+            "type": "string",
+            "enum": ["field","plain"],
+            "description": "`field` has a frame; `plain` is a row without one, for the top of a composer.",
+            "default": "field"
+          },
+          "description": {"x-kit":"node","description":"Help under the field."},
+          "errorMessage": {"type":"string","description":"Error from the form."},
+          "placeholder": {"type":"string","description":"Hint in the empty input."},
+          "maxRecipients": {"type":"number","description":"Most recipients allowed; more stay in the input as text."},
+          "name": {"type":"string","description":"Form name: one entry per address."},
+          "isDisabled": {"type":"boolean","description":"Turns typing and changes off."},
+          "isReadOnly": {"type":"boolean","description":"Shows recipients without letting them change."},
+          "isRequired": {"type":"boolean","description":"At least one recipient."},
+          "className": {
+            "type": "string",
+            "description": "Placement classes. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "value": {
+            "type": "object",
+            "properties": {"to":{"$ref":"#/definitions/shared2"},"cc":{"$ref":"#/definitions/shared2"},"bcc":{"$ref":"#/definitions/shared2"}},
+            "required": ["to"],
+            "additionalProperties": false,
+            "description": "People per line."
+          },
+          "defaultValue": {
+            "type": "object",
+            "properties": {"to":{"$ref":"#/definitions/shared2"},"cc":{"$ref":"#/definitions/shared2"},"bcc":{"$ref":"#/definitions/shared2"}},
+            "required": ["to"],
+            "additionalProperties": false,
+            "description": "First people when uncontrolled."
+          },
+          "isCollapsible": {"type":"boolean","description":"Folds to one line such as \"Mark, Lisa and 3 more\" while not in use."}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {"^aria-(label)$":{"type":"string"}},
+        "definitions": {
+          "shared1": {
+            "type": "object",
+            "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+            "required": ["email"],
+            "additionalProperties": false
+          },
+          "shared2": {"type":"array","items":{"$ref":"#/definitions/shared1"}}
+        }
+      },
+      "aria": true,
+      "slots": ["description"],
+      "events": [
+        {
+          "name": "onSearch",
+          "payload": {
+            "type": "object",
+            "properties": {"text":{"type":"string"},"signal":{"x-kit-unsupported":"AbortSignal is a runtime object, not a JSON object."}},
+            "required": ["text","signal"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "onChange",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+                  "required": ["email"],
+                  "additionalProperties": false
+                }
+              },
+              "cc": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+                  "required": ["email"],
+                  "additionalProperties": false
+                }
+              },
+              "bcc": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+                  "required": ["email"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["to","cc","bcc"],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "object",
+            "properties": {"to":{"$ref":"#/definitions/shared1"},"cc":{"$ref":"#/definitions/shared1"},"bcc":{"$ref":"#/definitions/shared1"}},
+            "required": ["to"],
+            "additionalProperties": false,
+            "description": "People per line."
+          }
+        },
+        "additionalProperties": false,
+        "definitions": {
+          "shared2": {
+            "type": "object",
+            "properties": {"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
+            "required": ["email"],
+            "additionalProperties": false
+          },
+          "shared1": {"type":"array","items":{"$ref":"#/definitions/shared2"}}
+        }
+      },
+      "candidates": [
+        {
+          "id": "recipient-fields/composer-rows",
+          "description": "`variant=\"plain\"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc.",
+          "element": {"type":"RecipientFields","props":{"variant":"field","isCollapsible":false}},
+          "unsupported": "Example requires local variables, functions or state."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop suggestions is not a literal or binding.","Prop value is not a literal or binding."],
+      "unsupported": [
+        {"prop":"onSearch.signal","reason":"AbortSignal is a runtime object, not a JSON object."},
+        {"prop":"onSearch","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+      ]
+    },
+    {
       "name": "RecordCard",
       "slug": "record-card",
       "status": "beta",
@@ -21595,7 +22445,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -22380,7 +23230,7 @@ export const manifest: KitManifest = {
           "label": {"type":"string","description":"Accessible name of the list."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -22898,7 +23748,7 @@ export const manifest: KitManifest = {
           "error": {"type":"string","description":"Message shown instead when loading failed."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string","description":"Element id, for `aria-describedby`."}
         },
@@ -23297,7 +24147,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -23428,7 +24278,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Content stays mounted while collapsed, preserving draft edits."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string","description":"Element id, to link to the section."},
           "placement": {
@@ -23482,7 +24332,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "disabled": {"type":"boolean"}
@@ -23557,7 +24407,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "disabled": {"type":"boolean"}
@@ -23632,7 +24482,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "disabled": {"type":"boolean"}
@@ -23714,7 +24564,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -23970,7 +24820,7 @@ export const manifest: KitManifest = {
           "delay": {"type":"string","description":"CSS entrance delay; use with `animate-enter-stagger` on a parent for a sequence."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -24025,7 +24875,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -24104,7 +24954,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -24179,7 +25029,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -24233,7 +25083,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered control."},
           "size": {"type":"string","enum":["sm","md","lg","compact"],"description":"`md` 32px (default) or `compact` 28px for toolbars.","default":"md"},
@@ -24325,7 +25175,7 @@ export const manifest: KitManifest = {
               "properties": {
                 "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
                 "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-                "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+                "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
                 "leading": {
                   "oneOf": [
                     {
@@ -24445,7 +25295,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -24492,7 +25342,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "triggerClassName": {"type":"string","description":"Classes for the trigger button."},
           "items": {
@@ -24578,7 +25428,7 @@ export const manifest: KitManifest = {
         "definitions": {
           "shared2": {"type":"string","description":"Visible text of the option, and its accessible name."},
           "shared3": {"type":"string","description":"Supporting line, for a label that needs context."},
-          "shared4": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+          "shared4": {"type":"string","description":"Short extra text in lists, such as a person's role."},
           "shared7": {
             "type": "string",
             "enum": [
@@ -24749,7 +25599,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Text of the option."},
           "description": {"x-kit":"node","description":"Supporting line below the text."},
@@ -24909,7 +25759,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The section's `SelectItem`s."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -24955,7 +25805,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-Separator"
           },
           "orientation": {"type":"string","enum":["horizontal","vertical"],"description":"The orientation of the separator.","default":"horizontal"}
@@ -25055,7 +25905,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -25181,7 +26031,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -25292,7 +26142,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -25421,7 +26271,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "target": {"type":"string"},
@@ -25540,7 +26390,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -25638,7 +26488,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -25736,7 +26586,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -25835,7 +26685,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-Heading"
           }
         },
@@ -25936,7 +26786,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -25951,7 +26801,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26015,14 +26865,14 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "name": {"type":"string","description":"The signed-in person: initials, the visible name and the tooltip in the rail."},
+          "name": {"type":"string","description":"The signed-in person."},
           "description": {"x-kit":"node","description":"Optional second line under the name (company, role, email)."},
           "avatarSrc": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Optional picture; initials show without it."},
           "menu": {"x-kit":"node","description":"The `Menu` the row opens, above it (`placement=\"top start\"` by default)."},
-          "isPending": {"type":"boolean","description":"Something the menu started is on its way (sign-out): the row shows a spinner and is busy.","default":false},
+          "isPending": {"type":"boolean","description":"A menu action such as sign-out is running: shows a spinner.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -26071,7 +26921,7 @@ export const manifest: KitManifest = {
           "href": {"type":"string","description":"Navigate through the Kit router."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -26116,7 +26966,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -26131,7 +26981,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-content/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26197,7 +27047,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -26212,7 +27062,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-footer/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26275,11 +27125,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node","description":"Small group heading; becomes a hairline in the rail (still named for screen readers)."},
+          "label": {"x-kit":"node","description":"Small group heading; a hairline in the rail."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -26294,7 +27144,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-group/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26360,7 +27210,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -26375,7 +27225,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-header/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26441,22 +27291,23 @@ export const manifest: KitManifest = {
           "icon": {"x-kit":"node","description":"Leading 16px icon (required for a readable rail)."},
           "children": {"x-kit":"node","description":"The label; with `asChild`, the child element's own children."},
           "href": {"type":"string","description":"Destination (routed through KitProvider's navigate)."},
-          "isActive": {"type":"boolean","description":"Current item: tinted row, `aria-current=\"page\"` unless `aria-current` says otherwise."},
+          "isActive": {"type":"boolean","description":"Current item; also sets `aria-current`."},
           "badge": {"x-kit":"node","description":"Trailing count or status, hidden in the rail."},
           "badgeLabel": {"type":"string","description":"Accessible text for an icon-only badge, such as \"Pinned\"."},
-          "trailing": {"x-kit":"node","description":"Non-interactive trailing visual. Give it a label when it conveys information."},
+          "trailing": {"x-kit":"node","description":"Trailing visual, not a control."},
           "trailingLabel": {"type":"string","description":"Accessible name of `trailing`."},
-          "isDisabled": {"type":"boolean","description":"Disable navigation or the action while retaining its reason.","default":false},
+          "isDisabled": {"type":"boolean","description":"Not available now.","default":false},
           "disabledReason": {"type":"string","description":"With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip."},
-          "count": {"type":"number","description":"Needs-attention count; inline when expanded and positioned on the item corner in a rail."},
-          "tooltip": {"type":"string","description":"Plain-text label for the rail tooltip when `children` isn't a string."},
+          "count": {"type":"number","description":"What needs action, as a solid chip; on the icon in the rail."},
+          "countTone": {"type":"string","enum":["attention","quiet"],"description":"`quiet` is a plain total: text, solid on the current row, not in the rail."},
+          "tooltip": {"type":"string","description":"Rail tooltip when `children` isn't text."},
           "asChild": {
             "type": "boolean",
-            "description": "Render your own link (e.g. Next's `<Link>` for prefetching) with item\nstyles: `<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
+            "description": "Style your own router link as the item:\n`<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -26470,7 +27321,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-item/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26529,7 +27380,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "children": {"x-kit":"node","description":"The app: the `Sidebar` and the page beside it."},
-          "collapsed": {"type":"boolean","description":"Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load)."},
+          "collapsed": {"type":"boolean","description":"Controlled collapsed state. Keep it in a cookie to avoid a flash on load."},
           "defaultCollapsed": {"type":"boolean","description":"Starts as the icon rail, when uncontrolled.","default":false},
           "mobileOpen": {"type":"boolean","description":"Phone sheet open state, when the app controls it."},
           "defaultMobileOpen": {"type":"boolean","description":"Phone sheet starts open, when uncontrolled.","default":false}
@@ -26543,7 +27394,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-provider/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26606,13 +27457,13 @@ export const manifest: KitManifest = {
         "properties": {
           "icon": {"x-kit":"node","description":"Leading icon; the only visible part in the rail."},
           "label": {"type":"string","description":"Visible name of the section; its accessible name in the rail."},
-          "isActive": {"type":"boolean","description":"Highlights the header (e.g. the current page is inside the section)."},
+          "isActive": {"type":"boolean","description":"The current page is inside the section."},
           "expanded": {"type":"boolean","description":"Controlled expanded state."},
           "defaultExpanded": {"type":"boolean","description":"Starts expanded, when uncontrolled.","default":false},
-          "children": {"x-kit":"node","description":"Nested items (28px rows, 14px icons), shown indented under the header when expanded."},
+          "children": {"x-kit":"node","description":"Nested items, shown when expanded."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -26624,7 +27475,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-section/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26684,7 +27535,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -26695,7 +27546,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-toggle/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26755,7 +27606,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "label": {"type":"string","description":"Accessible name of the button.","default":"Open navigation"}
         },
@@ -26767,7 +27618,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "sidebar-trigger/rev-current-pinned-disabled-and-empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26825,13 +27676,13 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "variant": {"type":"string","enum":["block","list","table","card","stat"],"description":"Shape matching the loaded content.","default":"block"},
-          "rows": {"type":"number","description":"Number of placeholder rows for list/table presets.","default":3},
+          "variant": {"type":"string","enum":["block","list","conversations","table","card","stat"],"description":"Shape matching the loaded content.","default":"block"},
+          "rows": {"type":"number","description":"Number of placeholder rows for list, conversations and table presets.","default":3},
           "columns": {"type":"number","description":"Number of equally sized cells for the table preset.","default":4},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -26887,7 +27738,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "label": {"x-kit":"node","description":"Visible label above the track."},
           "showValue": {"type":"boolean","description":"Show the formatted value next to the label.","default":false},
@@ -26971,7 +27822,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"Single element receiving merged props; use it to avoid adding a wrapper around an interactive child."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27022,7 +27873,7 @@ export const manifest: KitManifest = {
                 "id": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
                 "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
                 "description": {"type":"string","description":"Supporting line, for a label that needs context."},
-                "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+                "meta": {"type":"string","description":"Short extra text in lists, such as a person's role."},
                 "leading": {
                   "oneOf": [
                     {
@@ -27147,7 +27998,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -27223,7 +28074,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27297,7 +28148,7 @@ export const manifest: KitManifest = {
           "menuDisabled": {"type":"boolean","description":"Disable only the options menu, including ArrowDown from the primary action.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27409,7 +28260,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27517,7 +28368,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27579,7 +28430,7 @@ export const manifest: KitManifest = {
           "href": {"type":"string","description":"Navigate through the Kit router when set."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "isDisabled": {"type":"boolean","description":"Turns the action off."}
         },
@@ -27644,7 +28495,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27747,7 +28598,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "name": {"type":"string"},
@@ -27803,7 +28654,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The status name, e.g. \"In review\"."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27885,7 +28736,7 @@ export const manifest: KitManifest = {
           "isDisabled": {"type":"boolean","description":"Disables step switching while preserving current step indication.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -27977,7 +28828,7 @@ export const manifest: KitManifest = {
           "currentStep": {"type":"string","description":"Id of the step the person is on."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28093,7 +28944,7 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"Help text under the label (only with `children`)."},
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"x-kit":"node","description":"Visible label rendered to the right of the track."},
           "isSelected": {"type":"boolean","description":"Whether the switch is on (controlled)."},
@@ -28261,7 +29112,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "href": {"type":"string"},
           "target": {"type":"string"},
@@ -28362,7 +29213,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28452,7 +29303,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28552,7 +29403,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28647,7 +29498,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28701,7 +29552,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28796,7 +29647,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28890,7 +29741,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -28983,7 +29834,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "overflow": {
             "type": "object",
@@ -29192,7 +30043,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]},
           "id": {"anyOf":[{"type":"string"},{"type":"number"}]}
@@ -29305,7 +30156,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]},
@@ -29407,8 +30258,8 @@ export const manifest: KitManifest = {
       "category": "forms",
       "import": "@revido/kit",
       "description": "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.",
-      "whenToUse": ["Keywords, labels or recipients the person types freely."],
-      "whenNotToUse": ["Choosing from a fixed list — use MultiComboBox.","One value — use TextField."],
+      "whenToUse": ["Keywords or labels the person types freely."],
+      "whenNotToUse": ["E-mail recipients — use RecipientField.","Choosing from a fixed list — use MultiComboBox.","One value — use TextField."],
       "props": {
         "type": "object",
         "properties": {
@@ -29429,7 +30280,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string","description":"Id of the text input; the label points at it."},
           "className": {
             "type": "string",
-            "description": "Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the field root. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -29487,7 +30338,7 @@ export const manifest: KitManifest = {
           "defaultValue": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"array","items":{"type":"string"}}]},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
           "rel": {"type":"string"},
@@ -29602,7 +30453,7 @@ export const manifest: KitManifest = {
           "defaultValue": {"type":"string"},
           "className": {
             "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-TextField"
           }
         },
@@ -29664,6 +30515,60 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "ThreadHeader",
+      "slug": "thread-header",
+      "status": "beta",
+      "category": "layout",
+      "import": "@revido/kit",
+      "description": "The top of a conversation or record pane: who it is, one quiet line, and its actions.",
+      "whenToUse": ["Above a thread, email or record beside a list."],
+      "whenNotToUse": ["The page itself: use PageHeader."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {"x-kit":"node","description":"Person, company or record. One line; it truncates."},
+          "description": {"x-kit":"node","description":"One quiet line, such as an address and a channel."},
+          "leading": {"x-kit":"node","description":"An avatar, shown at 36px."},
+          "labels": {"x-kit":"node","description":"Small badges after the title. One that does not fit beside the whole title is hidden."},
+          "actions": {"x-kit":"node","description":"Controls at the end, on one row: an owner picker and one more-menu."},
+          "backLabel": {"type":"string","description":"Name of the back button.","default":"Back"},
+          "backUntil": {"type":"string","enum":["md","lg"],"description":"Hide the back button from this width, where the list stands beside the thread."},
+          "headingLevel": {"type":"number","enum":[1,2,3,4,5,6],"description":"Heading level of the title.","default":2},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["title"]
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":274,"note":"standard attributes are accepted but not listed"},
+      "slots": ["title","description","leading","labels","actions"],
+      "events": [{"name":"onBack","payload":{"type":"object","properties":{},"additionalProperties":false}}],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "thread-header/owner-and-more",
+          "description": "An owner picker and one menu keep the header calm; everything else goes in the menu.",
+          "element": {"type":"ThreadHeader","props":{}},
+          "unsupported": "Prop leading is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop leading is not a literal or binding.","Prop title is not a literal or binding."],
+      "unsupported": [
+        {
+          "prop": "$inherits",
+          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
+        },
+        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onBack","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+      ]
+    },
+    {
       "name": "TierStepper",
       "slug": "tier-stepper",
       "status": "beta",
@@ -29694,7 +30599,7 @@ export const manifest: KitManifest = {
           "isDisabled": {"type":"boolean","description":"Turns the control off.","default":false},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -29740,7 +30645,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "controlClassName": {"type":"string","description":"Classes for the bordered field frame."},
           "size": {
@@ -29943,7 +30848,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -30147,7 +31052,7 @@ export const manifest: KitManifest = {
           "position": {"type":"string","enum":["top-left","top-right","bottom-left","bottom-right","top-center","bottom-center"],"default":"bottom-center"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -30190,7 +31095,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]},
           "orientation": {"type":"string","enum":["horizontal","vertical"],"description":"The orientation of the entire toolbar.","default":"horizontal"}
@@ -30252,7 +31157,7 @@ export const manifest: KitManifest = {
         "properties": {
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -30341,7 +31246,7 @@ export const manifest: KitManifest = {
           "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -30379,7 +31284,7 @@ export const manifest: KitManifest = {
           "label": {"type":"string","description":"Accessible name. Default \"Loading\"."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -30418,7 +31323,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -30501,7 +31406,7 @@ export const manifest: KitManifest = {
           },
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -30580,7 +31485,7 @@ export const manifest: KitManifest = {
           "assignee": {"x-kit":"node","description":"Footer right: assignee avatar."},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -30655,7 +31560,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -30795,7 +31700,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },
@@ -30889,7 +31794,7 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
-            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"}
         },

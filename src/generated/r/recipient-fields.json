@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recipient-fields",
+  "type": "registry:ui",
+  "title": "RecipientFields",
+  "description": "To, Cc and Bcc of a message: people as chips, with suggestions, pasted lists and addresses that can be corrected.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "tag-field",
+    "multi-combo-box"
+  ],
+  "files": [
+    {
+      "path": "components/recipient-fields.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-fields\n// Supply your own: contacts\nimport { RecipientFields, RecipientFieldsValue } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [people, setPeople] = useState<RecipientFieldsValue>({ to: [] });\n\n  return (\n    <RecipientFields variant=\"plain\" isCollapsible value={people} onChange={setPeople} suggestions={contacts} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/recipient-fields",
+    "import": "import { RecipientFields } from \"@revido/kit\";"
+  }
+}

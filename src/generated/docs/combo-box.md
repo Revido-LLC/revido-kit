@@ -37,7 +37,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` (required) | `SelectItems` |  | Options and/or sections (same shape as Select). |
-| `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -148,7 +148,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -393,7 +393,7 @@ Usage fragment · Supply the application values shown below.
     },
     "shared4": {
       "type": "string",
-      "description": "Compact list-only metadata, such as a person's project or organization role."
+      "description": "Short extra text in lists, such as a person's role."
     },
     "shared7": {
       "type": "string",

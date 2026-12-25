@@ -98,6 +98,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | chat/chat-thread | `1 new message`; `Chat messages`; `Could not load older messages. Try again.`; `Jump to latest`; `Load older messages`; `Loading older messages…`; `{count} new messages` |
 | chat/chat | `1 new message`; `Media unavailable`; `Message attachments`; `Not sent`; `Open {name}`; `Reply to {sender}: {text}`; `Retry`; `Retry sending message`; `This message was deleted`; `Unsupported message`; `delivered`; `edited`; `failed`; `read`; `sending`; `sent`; `{count} new messages`; `{emoji}, {count} reactions`; `{sender}, {time}: {text}`; `{sender}, {time}: {text}, {status}`; `{sender}: {text}, {status}` |
 | chat/group-chat-messages | `Today`; `Yesterday` |
+| chip/chip | `Backspace`; `Invalid`; `Remove`; `Remove {name}` |
 | citation-marker/citation-marker | `Source {number}: {title}` |
 | color-picker/color-picker | `Hex`; `Hue`; `Preset colors`; `Saturation and brightness`; `Use {color}` |
 | combo-chart/combo-chart | `Category`; `Combo chart`; `No data to display`; `{name} data` |
@@ -105,6 +106,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | command/command | `Command palette`; `Loading…` |
 | context-meter/context-meter | `Context used`; `Estimating…` |
 | conversation-empty/conversation-empty | `Suggestions` |
+| conversation-row/conversation-row | `No subject`; `Unread`; `Waiting for a reply` |
 | conversation/conversation-outline | `Your messages`; `Your questions` |
 | conversation/conversation | `Conversation`; `Jump to latest` |
 | currency-field/currency-field | `Enter a number without a minus sign.`; `Enter a valid amount.`; `Enter a whole number, without decimals.`; `Enter an amount.`; `Enter {max} or less.`; `Enter {min} or more.`; `Use at most {count} decimal.`; `Use at most {count} decimals.` |
@@ -116,8 +118,10 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | dialog/dialog | `Cancel` |
 | disclosure/disclosure | `No {label} yet`; `items`; `{count} items` |
 | display-options/display-options | `Ascending`; `Ascending — click for descending`; `Descending`; `Descending — click for ascending`; `Display`; `Display options`; `Display properties`; `Grouping`; `Layout`; `No grouping`; `Ordering`; `Reset to default`; `Show empty groups`; `{label}, customised` |
-| draft-status/draft-status | `Loading draft…`; `Not saved · retry`; `Offline · retrying`; `Retry`; `Saved`; `Saving…` |
+| draft-status/draft-status | `Loading draft…`; `Not saved · retry`; `Not sent yet`; `Offline · retrying`; `Reply ready`; `Retry`; `Saved`; `Saving…` |
 | editable-title/editable-title | `Edit {label}`; `Enter`; `Name…` |
+| email-message/email-message | `Attachments`; `Couldn't send`; `Date`; `Edit draft`; `Email from {sender}`; `From`; `Hide quoted text`; `Not sent`; `Retry`; `Sending…`; `Sent`; `Show details`; `Show quoted text`; `Subject`; `Unread`; `Unsent email from {sender}`; `bcc {recipients}`; `cc {recipients}`; `me`; `sending`; `sent`; `to {recipients}`; `{name} and {count} more` |
+| email-message/email-thread | `1 message`; `Last activity: {time}`; `Unread`; `{count} earlier messages`; `{count} messages` |
 | file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{label} errors` |
 | file-preview/file-preview-dialog | `Download`; `Download the file to open it on your device.`; `Loading preview…`; `Preview isn't available for {type} files`; `Preview unavailable` |
 | file-preview/file-preview | `1 page`; `Archive`; `File`; `Fit to view`; `Fit to width`; `Loading preview…`; `Open in new tab`; `PDF`; `Page {page} of {total}`; `Presentation`; `Showing {shown} of {total} pages. Download the file to see the rest.`; `Spreadsheet`; `Zoom in`; `Zoom out`; `{count} pages` |
@@ -138,10 +142,11 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | message/message | `+{count} more`; `Attachments`; `Copied`; `Copy`; `Couldn't copy`; `Edit`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.` |
 | meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
 | model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
-| multi-combobox/multi-combobox | `Backspace`; `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
+| multi-combobox/multi-combobox | `Backspace`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
 | number-field/number-field | `Decrease {label}`; `Increase {label}` |
 | one-time-code-field/one-time-code-field | `Backspace`; `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
+| option/use-remote-options | `Could not load options` |
 | page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
 | page/page-header | `Back`; `More page actions`; `Your questions` |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
@@ -152,6 +157,9 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | progress-ring/progress-ring | `Progress` |
 | property/property-link | `Add link`; `Edit {label}`; `Enter`; `https://…` |
 | property/property-select | `Choose {label}`; `No options found.`; `None`; `Search {label}`; `Search…`; `Select…` |
+| recipient-field/recipient-chip | `Not a valid address`; `Remove` |
+| recipient-field/recipient-fields | `Add {field}`; `Bcc`; `Cc`; `Recipients`; `To`; `and {count} more`; `{count} in Bcc` |
+| recipient-field/recipient-line | `Actions for {name}`; `Backspace`; `Copy address`; `Edit`; `Enter`; `Loading options`; `Move to {field}`; `Press Enter to edit, or Space for more actions`; `Recipients`; `Remove`; `Tab`; `You can add up to {count} recipients`; `{address} is already added`; `{address} is already in {field}`; `{count} addresses are not valid`; `{count} addresses were already added`; `{count} recipients added`; `{name} added`; `{name} added, not a valid address`; `{name} moved to {field}`; `{name} removed`; `“{address}” is not a valid email address` |
 | record-drawer/comment-visibility-badge | `Internal`; `Internal because the parent comment is internal`; `Internal — click to share with the client`; `Internal — only the team can see this comment`; `Shared`; `Shared — click to make internal` |
 | record-drawer/record-actions | `Couldn't save.`; `Couldn't save. Try again.`; `Retry`; `{label} completed` |
 | record-drawer/record-comments-layout | `Activity`; `Activity filter`; `Activity filters`; `All`; `Comment stream`; `Comments`; `Fields`; `Hide changes`; `Jump to latest`; `New`; `Record activity`; `Show {count} earlier update`; `Show {count} earlier updates`; `Status`; `and {count} more change`; `and {count} more changes`; `comment`; `event`; `{count} more replies`; `{kind} {date}` |
@@ -175,7 +183,8 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | step-dots/step-dots | `Step {current} of {total}`; `Steps` |
 | steps/steps | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
 | tabs/tabs | `Enter`; `More`; `More sections` |
-| tag-field/tag-field | `Backspace`; `Enter`; `Remove {tag}`; `Tab` |
+| tag-field/tag-field | `Remove {tag}` |
+| thread-header/thread-header | `Back` |
 | tier-stepper/tier-stepper | `Decrease {label}`; `Increase {label}` |
 | timeline/timeline | `Activity`; `Earlier`; `Show less`; `Show {count} more`; `Time unavailable` |
 | top-progress-bar/top-progress-bar | `Loading` |

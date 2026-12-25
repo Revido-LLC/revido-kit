@@ -33,22 +33,22 @@ offers several models; a fixed model needs only a text label.
 | `models` (required) | `ModelOption[]` |  | Choices in display order. |
 | `onChange` (required) | `(id: string) => void` |  | Called with the selected model ID. |
 | `value` (required) | `string` |  | Selected model ID. |
-| `contextLabel` | `((amount: string) => string)` | `` (amount) => `${amount} context` `` | Formats the context line. Pass a translation for non-English UIs. |
-| `defaultLabel` | `string` | `"Default"` | Badge for the default model. Pass a translation for non-English UIs. |
+| `contextLabel` | `((amount: string) => string)` | `` (amount) => `${amount} context` `` | Formats the context line. |
+| `defaultLabel` | `string` | `"Default"` | Badge for the default model. |
 | `defaultModel` | `string` |  | Model ID marked as the default choice. |
 | `disabled` | `boolean` | `false` | Disables opening and selection. |
-| `emptyLabel` | `string` | `"No models match"` | Empty search result. Pass a translation for non-English UIs. |
-| `listLabel` | `string` | `"Models"` | Accessible name of the choice list. Pass a translation for non-English UIs. |
+| `emptyLabel` | `string` | `"No models match"` | Empty search result. |
+| `listLabel` | `string` | `"Models"` | Accessible name of the choice list. |
 | `loading` | `boolean` | `false` | Shows a skeleton inside the picker. |
-| `loadingLabel` | `string` | `"Loading models…"` | Loading status. Pass a translation for non-English UIs. |
-| `priceLabel` | `((input: string, output: string) => string)` | `` (input, output) => `$${input} / $${output} per M` `` | Formats the input/output prices. Pass a translation for non-English UIs. |
-| `searchLabel` | `string` | `"Search models"` | Search label and placeholder. Pass a translation for non-English UIs. |
-| `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. Pass a translation for non-English UIs. |
+| `loadingLabel` | `string` | `"Loading models…"` | Loading status. |
+| `priceLabel` | `((input: string, output: string) => string)` | `` (input, output) => `$${input} / $${output} per M` `` | Formats the input/output prices. |
+| `searchLabel` | `string` | `"Search models"` | Search label and placeholder. |
+| `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. |
 | `size` | `ControlSize` | `"sm"` | Small toolbar or standard trigger. |
-| `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. Pass a translation for non-English UIs. |
+| `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. |
 | `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the model picker; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -257,44 +257,44 @@ Usage fragment · Supply the application values shown below.
     },
     "triggerLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Accessible trigger name. Pass a translation for non-English UIs."
+      "description": "Accessible trigger name."
     },
     "selectLabel": {
       "type": "string",
-      "description": "Fallback when no value matches. Pass a translation for non-English UIs.",
+      "description": "Fallback when no value matches.",
       "default": "Select model"
     },
     "searchLabel": {
       "type": "string",
-      "description": "Search label and placeholder. Pass a translation for non-English UIs.",
+      "description": "Search label and placeholder.",
       "default": "Search models"
     },
     "emptyLabel": {
       "type": "string",
-      "description": "Empty search result. Pass a translation for non-English UIs.",
+      "description": "Empty search result.",
       "default": "No models match"
     },
     "loadingLabel": {
       "type": "string",
-      "description": "Loading status. Pass a translation for non-English UIs.",
+      "description": "Loading status.",
       "default": "Loading models…"
     },
     "defaultLabel": {
       "type": "string",
-      "description": "Badge for the default model. Pass a translation for non-English UIs.",
+      "description": "Badge for the default model.",
       "default": "Default"
     },
     "contextLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Formats the context line. Pass a translation for non-English UIs."
+      "description": "Formats the context line."
     },
     "priceLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Formats the input/output prices. Pass a translation for non-English UIs."
+      "description": "Formats the input/output prices."
     },
     "listLabel": {
       "type": "string",
-      "description": "Accessible name of the choice list. Pass a translation for non-English UIs.",
+      "description": "Accessible name of the choice list.",
       "default": "Models"
     },
     "children": {
@@ -302,7 +302,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

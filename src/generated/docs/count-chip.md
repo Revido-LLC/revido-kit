@@ -32,15 +32,15 @@ Not for status labels (use Badge) or metrics (use StatCard).
 | `announce` | `boolean` | `false` | Keep the number in the accessible name (e.g. inside a tab). Otherwise it is decorative and the label carries it. |
 | `max` | `number` | `99` | Largest value shown exactly. Default 99. |
 | `overlay` | `boolean` | `false` | Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon. |
-| `size` | `"md" \| "sm"` | `"sm"` | Control size for the count chip; choose a compact size in dense layouts or a larger size for touch targets. |
-| `tone` | `"neutral" \| "attention"` | `"neutral"` | `attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `size` | `"md" \| "sm"` | `"sm"` | 20px (`sm`, default) or 24px (`md`). |
+| `tone` | `"neutral" \| "attention" \| "quiet"` | `"neutral"` | `attention` is solid, for unread or needs action; `neutral` is a total; `quiet` a total as plain text. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Tones
 
-Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).
+Neutral for a total, attention for what needs action, quiet for a total as plain text.
 
 Usage fragment · Supply the application values shown below.
 
@@ -51,7 +51,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Icon overlay
 
-Shows icon overlay with CountChip. Use it for counts beside a label (tabs, nav, section headers).
+An unread total on the corner of an icon.
 
 Usage fragment · Supply the application values shown below.
 
@@ -97,9 +97,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "neutral",
-        "attention"
+        "attention",
+        "quiet"
       ],
-      "description": "`attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals.",
+      "description": "`attention` is solid, for unread or needs action; `neutral` is a total; `quiet` a total as plain text.",
       "default": "neutral"
     },
     "size": {
@@ -108,7 +109,7 @@ Usage fragment · Supply the application values shown below.
         "md",
         "sm"
       ],
-      "description": "Control size for the count chip; choose a compact size in dense layouts or a larger size for touch targets.",
+      "description": "20px (`sm`, default) or 24px (`md`).",
       "default": "sm"
     },
     "overlay": {
@@ -123,7 +124,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -139,7 +140,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `count-chip/tones#count-chip` — Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).
+- `count-chip/tones#count-chip` — Neutral for a total, attention for what needs action, quiet for a total as plain text.
 
 ## Unsupported props
 

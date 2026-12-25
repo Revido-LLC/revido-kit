@@ -39,20 +39,21 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
 | `attachAction` | `{ onFiles: (files: File[]) => void; accept?: string; multiple?: boolean; label?: string; isDisabled?: boolean; }` |  | Shows a Plus button in the footer that opens a file picker; `accept` is passed to the input. |
 | `attachments` | `{ items: readonly AttachmentItem[]; onRemove?: ((id: string) => void); onRetry?: ((id: string) => void); }` |  | Files attached to the draft, shown above the editor. Removing one calls `onRemove`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges, with callbacks for selected text and a pressed range. |
 | `containerRef` | `Ref<HTMLDivElement>` |  | Ref to the composer shell element. `ref` itself reaches the editor handle. |
 | `defaultMarkdown` | `string` |  | Starting text as Markdown, when uncontrolled. |
 | `dropLabel` | `string` | `"Drop files to attach"` | Polite drag overlay. Pass a translation for non-English UIs. |
-| `elevation` | `"flat" \| "raised"` | `"flat"` | `raised` deepens the resting shadow for a full-page composer. |
+| `elevation` | `"flat" \| "raised"` | `"flat"` | `raised` floats below a thread or on a page: soft ring, wide shadow, rounder corners and reading-size text. |
 | `extraSlashCommands` | `SlashCommand[]` |  | The app's own slash commands, added to the Kit's. |
 | `footer` | `{ left?: ReactNode; right?: ReactNode; }` |  | Toolbar slots for model choice and context usage. |
 | `hasDraft` | `boolean` | `false` | Keep the compact editor expanded for a draft outside the document. |
+| `header` | `ReactNode` |  | Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
 | `maxHeight` | `number` | `480` | Maximum expanded editor height in CSS pixels. |
 | `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
-| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. |
+| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Side on which menus open. |
 | `minHeight` | `number` | `64` | Minimum expanded editor height in CSS pixels. |
 | `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Called after each edit with the document as JSON and as Markdown; save it here. |
 | `onOpenAttachment` | `((item: AttachmentItem) => void)` |  | Open a draft file in an application-owned preview. |
@@ -65,7 +66,7 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `readOnly` | `boolean` |  | The content can be read, not edited. |
 | `resizeLabel` | `string` | `"Resize composer"` | Resize handle name. Pass a translation for non-English UIs. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
-| `sendAction` | `{ onPress: () => void; isDisabled?: boolean; loading?: boolean; label?: string; describedBy?: string; }` |  | Send action. The button also calls `onSubmit` when this is omitted. |
+| `sendAction` | `{ onPress: () => void; isDisabled?: boolean; loading?: boolean; label?: string; showLabel?: boolean; describedBy?: string; }` |  | Send action. The button also calls `onSubmit` when this is omitted. |
 | `sendLabel` | `string` | `"Send comment"` | Accessible send name. Pass a translation for non-English UIs. |
 | `size` | `"default" \| "compact"` | `"default"` | Compact uses smaller padding and a 28px send button. |
 | `slashCommands` | `boolean` | `true` | Keep the built-in formatting / menu in editors that use it. |
@@ -80,7 +81,7 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
 | `triggerMenus` | `Record<string, ReferenceTriggerMenu>` |  | Menu copy and optional type filters, keyed by trigger character. |
 | `value` | `RichDoc` |  | The document, when the app controls it. |
-| `variant` | `"inline" \| "document" \| "composer"` |  | Visual treatment for the editor; choose the variant that matches its context and emphasis. |
+| `variant` | `"inline" \| "document" \| "composer"` |  | Surface: bare, document or composer. |
 
 ## Examples
 
@@ -155,12 +156,18 @@ export default function ProjectComment() {
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/editor`
 
+- Slots: `header`
+
 ### Props schema
 
 ```json
 {
   "type": "object",
   "properties": {
+    "header": {
+      "x-kit": "node",
+      "description": "Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall."
+    },
     "footer": {
       "type": "object",
       "properties": {
@@ -185,6 +192,9 @@ export default function ProjectComment() {
         },
         "label": {
           "type": "string"
+        },
+        "showLabel": {
+          "type": "boolean"
         },
         "describedBy": {
           "type": "string"
@@ -311,7 +321,7 @@ export default function ProjectComment() {
         "flat",
         "raised"
       ],
-      "description": "`raised` deepens the resting shadow for a full-page composer.",
+      "description": "`raised` floats below a thread or on a page: soft ring, wide shadow, rounder corners and reading-size text.",
       "default": "flat"
     },
     "hasDraft": {
@@ -392,7 +402,7 @@ export default function ProjectComment() {
         "document",
         "composer"
       ],
-      "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
+      "description": "Surface: bare, document or composer."
     },
     "readOnly": {
       "type": "boolean",
@@ -576,7 +586,7 @@ export default function ProjectComment() {
         "top",
         "bottom"
       ],
-      "description": "Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable."
+      "description": "Side on which menus open."
     },
     "menuAnchorRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -824,7 +834,7 @@ export default function ProjectComment() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

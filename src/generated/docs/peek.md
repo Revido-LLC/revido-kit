@@ -46,7 +46,7 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
 | `children` | `ReactNode` |  | The panel's content. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` | Starts expanded, when uncontrolled. |
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
@@ -174,7 +174,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -38,7 +38,7 @@ each edge that hides more, and keeps the selected choice in view.
 | `onChange` (required) | `(value: T) => void` |  | Called with the value of the option the person picks. |
 | `options` (required) | `readonly SegmentedControlOption<T>[]` |  | The choices, in order. |
 | `value` (required) | `T` |  | Value of the selected option. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `emphasis` | `"neutral" \| "primary"` | `"neutral"` | Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. |
 | `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
 | `iconOnly` | `boolean` | `false` | Shows only the icons; each label becomes the accessible name and a tooltip. |
@@ -159,7 +159,7 @@ Usage fragment · Supply the application values shown below.
           },
           "meta": {
             "type": "string",
-            "description": "Compact list-only metadata, such as a person's project or organization role."
+            "description": "Short extra text in lists, such as a person's role."
           },
           "leading": {
             "oneOf": [
@@ -416,7 +416,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

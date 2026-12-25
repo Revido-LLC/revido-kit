@@ -29,7 +29,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 | `title` (required) | `ReactNode` |  | First line of the row. |
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
 | `data-slot` | `string` |  | Replaces the `data-slot` marker, for Kit slot styling only. |
-| `density` | `"compact" \| "comfortable"` | `"compact"` | Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows. |
+| `density` | `"compact" \| "comfortable"` | `"compact"` | `comfortable` uses larger text. |
 | `description` | `ReactNode` |  | Line below the title. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
@@ -48,7 +48,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 | `trailing` | `ReactNode` |  | Metadata or status after the text. |
 | `unread` | `boolean` |  | Makes the title bold for something not seen yet. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -202,7 +202,7 @@ Usage fragment · Supply the application values shown below.
         "compact",
         "comfortable"
       ],
-      "description": "Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows.",
+      "description": "`comfortable` uses larger text.",
       "default": "compact"
     },
     "selected": {
@@ -215,7 +215,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

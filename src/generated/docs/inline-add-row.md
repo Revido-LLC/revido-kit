@@ -33,7 +33,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `compact` | `boolean` | `false` | Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. |
 | `fullFormLabel` | `string` | `"Open full form"` | Accessible name of the full form button. |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
@@ -133,7 +133,7 @@ const [open, setOpen] = useState(false);
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean",

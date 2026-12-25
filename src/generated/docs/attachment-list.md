@@ -27,17 +27,17 @@ A wrapping row of draft chips or sent file cards. Use chips beneath a composer a
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` (required) | `readonly AttachmentItem[]` |  | Files in display order. An empty list renders nothing. |
-| `aria-label` | `string` | `"Attachments"` | Accessible list name. Pass a translation for non-English UIs. |
+| `aria-label` | `string` | `"Attachments"` | Accessible list name. |
 | `maxVisible` | `number` |  | Maximum visible cards before the count chip. Chip lists show all items. |
-| `moreLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Remaining-count chip. Pass a translation for non-English UIs. |
+| `moreLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Remaining-count chip. |
 | `onOpen` | `((item: AttachmentItem) => void)` |  | Open any item in an application-owned preview. |
 | `onRemove` | `((id: string) => void)` |  | Remove a draft file by ID. Omit for read-only messages. |
 | `onRetry` | `((id: string) => void)` |  | Retry a failed upload by ID. |
-| `openLabel` | `((item: AttachmentItem) => string)` | `` (item) => `Open ${item.name}` `` | Accessible open name for each item. Pass a translation for non-English UIs. |
-| `typeLabel` | `((item: AttachmentItem) => string)` | `derived from the MIME type and extension` | File kind for cards. Pass a translation for non-English UIs. |
+| `openLabel` | `((item: AttachmentItem) => string)` | `` (item) => `Open ${item.name}` `` | Accessible open name for each item. |
+| `typeLabel` | `((item: AttachmentItem) => string)` | `derived from the MIME type and extension` | File kind for cards. |
 | `variant` | `"chip" \| "card"` | `"chip"` | Sent messages use cards; composer drafts keep compact chips. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) for the complete composition.
 
@@ -142,7 +142,7 @@ Usage fragment · Supply the application values shown below.
     },
     "openLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Accessible open name for each item. Pass a translation for non-English UIs."
+      "description": "Accessible open name for each item."
     },
     "variant": {
       "type": "string",
@@ -159,18 +159,18 @@ Usage fragment · Supply the application values shown below.
     },
     "moreLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Remaining-count chip. Pass a translation for non-English UIs."
+      "description": "Remaining-count chip."
     },
     "typeLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "File kind for cards. Pass a translation for non-English UIs."
+      "description": "File kind for cards."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -27,41 +27,26 @@ Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `label` | `string` | `"Open navigation"` | Accessible name of the button. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
-### List page
+### Edge to edge
 
 Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of Sidebar.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-// app shell, once
-<PageProvider>
-  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
-  <PageContent>{children}</PageContent>
-</PageProvider>
-
-// a page
-<Page>
-  <PageHeader
-    title="Deals"
-    count={deals.length}
-    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
-    primaryAction={{ label: "New deal", onPress: openNewDeal }}
-  />
-  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
-    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
-    <FilterButton fields={fields} value={filters} onChange={setFilters} />
-  </ViewToolbar>
-  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
-  <DealList deals={deals} />
-</Page>
+<SidebarProvider>
+  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+    <PageContent>{children}</PageContent>
+  </AppFrame>
+</SidebarProvider>
 ```
 
 ## Tokens
@@ -78,7 +63,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -96,7 +81,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "label": {
       "type": "string",
@@ -110,4 +95,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-trigger/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar-trigger/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.

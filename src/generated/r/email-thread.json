@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "email-thread",
+  "type": "registry:ui",
+  "title": "EmailThread",
+  "description": "An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older\nones folded into one quiet line.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "chat-bubble",
+    "chat-thread",
+    "message-preview",
+    "attachment-list",
+    "description-list"
+  ],
+  "files": [
+    {
+      "path": "components/email-thread.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-thread\nimport { EmailThread, EmailMessage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n      <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n      <EmailMessage unread sender=\"Mark de Boer\" email=\"mark@example.com\"\n        to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n        time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n    </EmailThread>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/email-thread",
+    "import": "import { EmailThread } from \"@revido/kit\";"
+  }
+}

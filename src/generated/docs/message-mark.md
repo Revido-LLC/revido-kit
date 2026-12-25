@@ -33,7 +33,7 @@ custom avatar is needed; omit it when the author already has a visual mark.
 | `inline` | `boolean` | `false` | Compact mark for an inline author line. |
 | `tone` | `"neutral" \| "brand"` | `"neutral"` | `brand` uses the Kit's primary tint for an assistant with a product identity. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
@@ -152,7 +152,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

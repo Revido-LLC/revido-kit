@@ -36,7 +36,7 @@ One choice or action. Its visual meaning is independent of the control.
 | `isDisabled` | `boolean` |  | The option cannot be chosen now. |
 | `keywords` | `string[]` |  | Extra search terms, such as synonyms. |
 | `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the label. |
-| `meta` | `string` |  | Compact list-only metadata, such as a person's project or organization role. |
+| `meta` | `string` |  | Short extra text in lists, such as a person's role. |
 | `shortcut` | `string` |  | Shows a keyboard shortcut; the app registers the shortcut itself. |
 | `tone` | `"default" \| "danger"` |  | Colour by intent: `danger` for a destructive action. |
 
@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
     },
     "meta": {
       "type": "string",
-      "description": "Compact list-only metadata, such as a person's project or organization role."
+      "description": "Short extra text in lists, such as a person's role."
     },
     "leading": {
       "oneOf": [

@@ -1,7 +1,7 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
-import { Button, KitProvider, RecipientField, RecipientFields, type Recipient, type RecipientFieldsValue } from "../../src";
+import { Button, ComposerSurface, KitProvider, RecipientField, RecipientFields, type Recipient, type RecipientFieldsValue } from "../../src";
 
 const params = new URLSearchParams(location.search);
 const PEOPLE: Recipient[] = [
@@ -14,7 +14,7 @@ const many = (count: number): Recipient[] => Array.from({ length: count }, (_, i
   ? { email: `a.rather.long.mailbox.name.for.person.${index + 1}@department.subdomain.example.com` }
   : { ...PEOPLE[index % 4]!, name: `${PEOPLE[index % 4]!.name} ${index + 1}`, email: `person${index + 1}@example.com` });
 
-/** `?count=8&variant=plain&wrong&cc=2&bcc=1&fold&rtl&dark&max=3&one&search`: every state the tests and pictures need. */
+/** `?count=8&variant=plain&wrong&cc=2&bcc=1&fold&rtl&dark&max=3&one&search&composer`: every state the tests and pictures need. */
 function Recipients() {
   const to = many(Number(params.get("count") ?? 0));
   if (params.has("wrong")) to.push({ email: "mark@example" });
@@ -34,6 +34,9 @@ function Recipients() {
       ? { onSearch: async (text: string) => { await new Promise((done) => setTimeout(done, 150)); return PEOPLE.filter(({ name, email }) => `${name} ${email}`.toLowerCase().includes(text.toLowerCase())); } }
       : { suggestions: PEOPLE }),
   };
+  const fields = params.has("one")
+    ? <RecipientField {...shared} label="Send to" name="people" value={value.to} onChange={(next) => setValue({ ...value, to: next })} />
+    : <RecipientFields {...shared} name="message" isCollapsible={params.has("fold")} value={value} onChange={setValue} />;
   return (
     <form
       className="flex min-h-screen flex-col items-start gap-4 bg-background p-4 text-foreground"
@@ -42,9 +45,7 @@ function Recipients() {
     >
       <Button type="button" variant="secondary">Before</Button>
       <div className="w-full max-w-(--size-step-160)">
-        {params.has("one")
-          ? <RecipientField {...shared} label="Send to" name="people" value={value.to} onChange={(next) => setValue({ ...value, to: next })} />
-          : <RecipientFields {...shared} name="message" isCollapsible={params.has("fold")} value={value} onChange={setValue} />}
+        {params.has("composer") ? <ComposerSurface className="w-full" elevation="raised" header={fields}>Thank you for the visit.</ComposerSurface> : fields}
       </div>
       <Button type="submit">Send</Button>
       <output data-testid="sent">{sent}</output>

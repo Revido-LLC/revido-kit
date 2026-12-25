@@ -165,17 +165,19 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   ];
   const bubbleLine = { light: inMode(chat.border, "light", 0), dark: inMode(chat.border, "dark", 0) };
   const d = DENSITY[theme.density];
-  const page = n(surface.page);
-  const canvas = n(surface.canvas);
+  const page = n(surface.page.light);
+  const darkPage = n(surface.page.dark);
+  const canvas = n(surface.canvas.light);
+  const darkCanvas = n(surface.canvas.dark);
   /** The named backgrounds a theme can give to a part: the token of each and its value per mode. */
   type Source = Record<Mode | "token", string>;
   const surfaces: Record<SurfaceName, Source> = {
-    page: { token: "background", light: page, dark: n(950) },
-    canvas: { token: "background-canvas", light: canvas, dark: n(975) },
+    page: { token: "background", light: page, dark: darkPage },
+    canvas: { token: "background-canvas", light: canvas, dark: darkCanvas },
     raised: { token: "background-raised", light: n(0), dark: n(900) },
     sunken: { token: "background-sunken", light: n(100), dark: n(975) },
     // Lighter than the brand tint of small parts, which still has to show on top of it.
-    brand: { token: "background-brand", light: `color-mix(in srgb, ${a(500)} 7%, ${n(0)})`, dark: `color-mix(in srgb, ${a(500)} 18%, ${n(950)})` },
+    brand: { token: "background-brand", light: `color-mix(in srgb, ${a(500)} 7%, ${n(0)})`, dark: `color-mix(in srgb, ${a(500)} 18%, ${darkPage})` },
   };
   const brandTint: [string, string] = [a(500, 0.1), a(500, 0.2)];
   /** The current sidebar item: its fill, its text and its icon, in light and dark. */
@@ -249,9 +251,9 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
 
   const tokens: TokenDef[] = [
     // ── Surfaces ───────────────────────────────────────────────────────────
-    color("background", "color.background.default", page, n(950),
+    color("background", "color.background.default", page, darkPage,
       "Main content surface (the inset panel). Default page background."),
-    color("background-canvas", "color.background.canvas", canvas, n(975),
+    color("background-canvas", "color.background.canvas", canvas, darkCanvas,
       "App shell behind the inset panel: sidebar and outer frame."),
     color("background-raised", "color.background.raised", n(0), n(900),
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
@@ -326,11 +328,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // composite it over the page surface so the glyph cannot show through.
     color("badge-neutral", "color.badge.neutral",
       `color-mix(in srgb, ${n(1000)} 11%, ${page})`,
-      `color-mix(in srgb, ${n(0)} 14%, ${n(950)})`,
+      `color-mix(in srgb, ${n(0)} 14%, ${darkPage})`,
       "Opaque neutral soft badge surface, including overlaid counts."),
     color("badge-primary", "color.badge.primary",
       `color-mix(in srgb, ${a(500)} 10%, ${page})`,
-      `color-mix(in srgb, ${a(500)} 20%, ${n(950)})`,
+      `color-mix(in srgb, ${a(500)} 20%, ${darkPage})`,
       "Opaque primary soft badge surface, including notification counts."),
   ];
 
@@ -353,7 +355,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
         `Text on a solid ${role} fill.`),
       color(`badge-${role === "destructive" ? "danger" : role}`, `color.badge.${role === "destructive" ? "danger" : role}`,
         `color-mix(in srgb, ${hued(0.6, 0.15, spec.hue)} 10%, ${page})`,
-        `color-mix(in srgb, ${hued(0.65, 0.15, spec.hue)} 18%, ${n(950)})`,
+        `color-mix(in srgb, ${hued(0.65, 0.15, spec.hue)} 18%, ${darkPage})`,
         `Opaque ${role} soft badge surface, including overlaid counts.`),
     );
   }
@@ -373,7 +375,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
         `Category ${n1} text and icons on its badge, a card or the page (AA). Says what KIND a chip is, never a status.`),
       color(`category-${n1}-dot`, `color.category.${n1}.dot`, light.dot, dark.dot,
         `Category ${n1} dot, 3:1 or better on a card, the page and a selected row.`),
-      color(`badge-category-${n1}`, `color.badge.category.${n1}`, tint(light.tint, page), tint(dark.tint, n(950)),
+      color(`badge-category-${n1}`, `color.badge.category.${n1}`, tint(light.tint, page), tint(dark.tint, darkPage),
         `Opaque category ${n1} soft badge surface.`),
     );
   }
@@ -478,6 +480,9 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "shadow-bubble", path: "shadow.bubble", type: "shadow",
       light: inMode(chat.incoming, "light", "sunken") === "raised" ? shadow(theme, [[1, 1, 0, 0.25, 8], [1, 3, 0, 0.25, 5]], elevation.card) : FLAT_SHADOW, dark: FLAT_SHADOW,
       description: "Lift of a white received bubble on a tinted chat surface, scaled by the theme's shadow.card. Flat for gray bubbles and in dark mode." },
+    { name: "shadow-track", path: "shadow.track", type: "shadow",
+      light: FLAT_SHADOW, dark: `inset 0 0 0 1px ${white(8)}`,
+      description: "Thin line inside the recessed track of tabs and segmented controls. Dark only, where the track is barely darker than the page." },
     { name: "shadow-control-hover", path: "shadow.control.hover", type: "shadow",
       light: hoverShadow("light", (faded) => `0 1px 2px 0 ${a(500, faded(0.1))}, 0 0 0 2px ${a(500, faded(0.14))}`),
       dark: hoverShadow("dark", (faded) => `0 1px 2px 0 ${oklch(0, 0, 0, faded(0.32))}, 0 0 0 2px ${a(400, faded(0.22))}`),

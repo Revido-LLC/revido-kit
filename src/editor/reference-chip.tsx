@@ -21,6 +21,8 @@ export function ReferenceChip({ attrs, sources = [], editable = false, onNavigat
   const href = isSafeRichUrl(target) ? target : undefined;
   const className = cn(
     recordChipClassName,
+    // Part of the sentence, so its letters are as large as the text around it.
+    "[font-size:inherit]",
     href && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
   );
   const content = source?.renderChip?.(attrs) ?? attrs.label;

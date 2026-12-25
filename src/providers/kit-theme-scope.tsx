@@ -47,7 +47,7 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   const flat = "0 0 #0000";
   return {
     ...categories, ...initials, "--avatar-tint": "0%",
-    "--frame-inset": "0rem", "--radius-frame": "0rem", "--shadow-frame": flat, "--shadow-button": flat, "--shadow-sidebar-accent": flat,
+    "--frame-inset": "0rem", "--radius-frame": "0rem", "--shadow-frame": flat, "--shadow-button": flat, "--shadow-sidebar-accent": flat, "--shadow-track": flat,
     "--sidebar-accent-icon": variables["--sidebar-accent-foreground"],
     "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
     ...FOLLOWING, ...variables,

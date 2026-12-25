@@ -26,7 +26,7 @@ export const revidoTheme: Theme = {
   radius: { control: 6, card: 8, dialog: 10, button: 9999, badge: 9999 },
   shadow: { card: 1, hover: 1, button: 0 },
   border: { subtle: 1, default: 1, strong: 1, input: 1 },
-  surface: { page: 25, canvas: 75 },
+  surface: { page: { light: 25, dark: 950 }, canvas: { light: 75, dark: 975 } },
   frame: { inset: 0, radius: 16 },
   chat: { surface: "page", incoming: { light: "sunken", dark: "raised" }, outgoing: "brand-solid", border: 0, radius: 20 },
   sidebar: { surface: "canvas", current: "neutral", marker: 0 },
@@ -60,7 +60,7 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
  * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { outgoing: "brand", radius: 12 }, sidebar: { surface: "brand" } })
  * @example createTheme({ name: "acme", colors: { categories: ["#7C3AED", "#0D9488", "#DB2777"] } })
- * @example createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8 }, sidebar: { current: "raised" }, avatar: { color: "auto" } })
+ * @example createTheme({ name: "acme", surface: { page: { light: 0, dark: 925 } }, frame: { inset: 8 }, sidebar: { current: "raised" }, avatar: { color: "auto" } })
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
   for (const [part, value] of Object.entries(overrides)) {
@@ -75,7 +75,10 @@ export function createTheme(overrides: ThemeOverrides): Theme {
     radius: merged(revidoTheme.radius, overrides.radius),
     shadow: merged(revidoTheme.shadow, overrides.shadow),
     border: merged(revidoTheme.border, overrides.border),
-    surface: merged(revidoTheme.surface, overrides.surface),
+    surface: {
+      page: steps(revidoTheme.surface.page, overrides.surface?.page),
+      canvas: steps(revidoTheme.surface.canvas, overrides.surface?.canvas),
+    },
     frame: merged(revidoTheme.frame, overrides.frame),
     chat: chatLook(overrides.chat),
     sidebar: merged(revidoTheme.sidebar, overrides.sidebar),
@@ -99,6 +102,11 @@ function chatLook(overrides: ThemeInput["chat"]): Theme["chat"] {
   return { ...chat, incoming };
 }
 
+/** Gray steps per mode. One number is the light step: the dark ones have other numbers. */
+function steps<T extends { light: number; dark: number }>(base: T, own: T["light"] | Partial<T> | undefined): T {
+  return merged(base, typeof own === "object" && own !== null ? own : ({ light: own } as Partial<T>));
+}
+
 /** `overrides` over `base`; an undefined value, such as an unset app setting, keeps the default. */
 function merged<T extends object>(base: T, overrides: Partial<NoInfer<T>> | undefined): T {
   return { ...base, ...Object.fromEntries(Object.entries(overrides ?? {}).filter(([, value]) => value !== undefined)) };
@@ -112,6 +120,8 @@ export function inMode<T extends string | number>(value: PerMode<T>, mode: Mode,
 const HEX = /^#(?:[\da-f]{3}|[\da-f]{6})$/i;
 const PAGE_STEPS = [0, 25, 50];
 const SURFACE_STEPS = [...PAGE_STEPS, 75, 100];
+const DARK_PAGE_STEPS = [925, 950];
+const DARK_SURFACE_STEPS = [...DARK_PAGE_STEPS, 975, 1000];
 const SURFACE_NAMES: readonly SurfaceName[] = ["page", "canvas", "raised", "sunken", "brand"];
 const OUTGOING_NAMES: readonly OutgoingName[] = [...SURFACE_NAMES, "brand-solid"];
 
@@ -152,8 +162,14 @@ function checkLook({ name, colors, radius, shadow, border, surface, frame, chat,
   perMode(amount)("shadow.hover", shadow.hover);
   perMode(amount)("shadow.button", shadow.button);
   for (const [key, value] of Object.entries(border)) perMode(amount)(`border.${key}`, value);
-  oneOf(PAGE_STEPS)("surface.page", surface.page);
-  oneOf(SURFACE_STEPS)("surface.canvas", surface.canvas);
+  const perModeSteps = (light: readonly number[], dark: readonly number[]): Check => (path, value) => {
+    for (const [mode, each] of Object.entries(value as object)) {
+      if (mode !== "light" && mode !== "dark") refuse(path, value, "one light step or { light, dark }");
+      oneOf(mode === "light" ? light : dark)(`${path}.${mode}`, each);
+    }
+  };
+  perModeSteps(PAGE_STEPS, DARK_PAGE_STEPS)("surface.page", surface.page);
+  perModeSteps(SURFACE_STEPS, DARK_SURFACE_STEPS)("surface.canvas", surface.canvas);
   amount("frame.inset", frame.inset);
   amount("frame.radius", frame.radius);
   for (const key of ["surface", "incoming"] as const) surfaceName(`chat.${key}`, chat[key]);

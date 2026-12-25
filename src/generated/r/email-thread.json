@@ -18,7 +18,7 @@
     {
       "path": "components/email-thread.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-thread\nimport { EmailThread, EmailMessage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n      <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n      <EmailMessage unread sender=\"Mark de Boer\" email=\"mark@example.com\"\n        to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n        time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n    </EmailThread>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-thread\n// Supply your own: thread, EmailQuote, EmailBody\nimport { EmailThread, Badge, EmailMessage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n      {thread.emails.map((email) => (\n        <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}\n          quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n          <EmailBody id={email.id} />\n        </EmailMessage>\n      ))}\n    </EmailThread>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -81,20 +81,21 @@
 /*
  * A row's actions (ConversationRow): hidden at rest where a mouse can hover, shown while the row is hovered,
  * has visible keyboard focus or has one of their menus open. A selected row at rest keeps its time and labels.
- * `data-focus-visible`, not `:focus-visible`: a browser also matches that one after some clicks.
+ * `data-focus-visible` and `-within` on the row, not `:focus-visible`: a browser also matches that one after some clicks.
+ * The row says it for everything inside: a Button does not mark its own focus.
  * On touch neither state applies: they simply show.
  * The hidden actions stay in the page, so the keyboard and screen readers always reach them.
  */
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
-    &:is([data-slot="conversation-row"]:not(:hover, [data-focus-visible]):not(:has([data-focus-visible], [aria-expanded="true"])) *) {
+    &:is([data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) *) {
       @slot;
     }
   }
 }
 @custom-variant row-actions-shown {
   @media (hover: hover) and (pointer: fine) {
-    &:is([data-slot="conversation-row"]:is(:hover, [data-focus-visible]) *, [data-slot="conversation-row"]:has([data-focus-visible], [aria-expanded="true"]) *) {
+    &:is([data-slot="conversation-row"]:is(:hover, [data-focus-visible], [data-focus-visible-within]) *, [data-slot="conversation-row"]:has([aria-expanded="true"]) *) {
       @slot;
     }
   }

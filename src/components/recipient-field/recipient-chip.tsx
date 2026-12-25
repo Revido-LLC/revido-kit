@@ -1,14 +1,14 @@
 "use client";
 
-import { TriangleAlert, X } from "lucide-react";
+import { CircleAlert, X } from "lucide-react";
 import type { MouseEvent, ReactNode } from "react";
 import { useDrag } from "react-aria";
 import { Button as AriaButton, Tag } from "react-aria-components";
+import { chipSurface, chipText, pressableFill, thingBody, thingFrame, thingLeading, thingSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
-import { chipRemoveButton } from "../../lib/surface-styles";
+import { chipRemoveButton, focusRing, interactiveMotion } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Avatar } from "../avatar/avatar";
-import { badgeVariants } from "../badge/badge";
 import { isEmailAddress, recipientName, type Recipient } from "./recipients";
 
 export interface RecipientChipProps {
@@ -23,7 +23,7 @@ export interface RecipientChipProps {
   onDoubleClick?: () => void;
 }
 
-/** One recipient. The only place that styles recipient chips. @internal */
+/** One recipient. It looks like Chip, whose styles it shares, and is a Tag for the keyboard. @internal */
 export function RecipientChip({ id, recipient, isDisabled, isRemovable, drag, className, ...events }: RecipientChipProps) {
   const t = useKitMessages();
   const { email } = recipient;
@@ -39,31 +39,35 @@ export function RecipientChip({ id, recipient, isDisabled, isRemovable, drag, cl
       data-slot="recipient-field-chip"
       data-invalid={isValid ? undefined : ""}
       className={cn(
-        badgeVariants(isValid ? undefined : { variant: "outline", tone: "danger" }),
-        "h-(--size-step-7) max-w-full shrink select-none gap-1.5 rounded-pill ps-1 pe-1.5 text-body text-foreground outline-none focus:bg-background-active focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-        !isValid && "border-destructive ps-2",
-        !isRemovable && "pe-2.5",
+        thingFrame,
+        thingSize.md,
+        isValid ? chipSurface.ring : chipSurface.invalid,
+        !isDisabled && pressableFill.self,
+        interactiveMotion,
+        focusRing,
+        "select-none",
         className,
       )}
     >
-      <ChipContent drag={drag}>
-        {isValid
-          ? <Avatar size="sm" name={name} src={recipient.avatarSrc} aria-hidden />
-          : <TriangleAlert aria-hidden className="size-(--size-step-3-5) text-destructive" />}
-        <span className="min-w-0 truncate">{name}</span>
+      <ChipContent drag={drag} className={cn(thingBody, isRemovable && "pe-1 pointer-coarse:pe-2.5")}>
+        <span data-slot="chip-leading" aria-hidden className={thingLeading}>
+          {isValid ? <Avatar size="sm" name={name} src={recipient.avatarSrc} /> : <CircleAlert className="text-destructive" />}
+        </span>
+        <span data-slot="chip-label" className={chipText}>{name}</span>
       </ChipContent>
       {isRemovable ? (
         // A finger opens the menu of the chip, which has Remove: this target is too small for it.
-        <AriaButton slot="remove" aria-label={t("Remove")} className={cn(chipRemoveButton, "pointer-coarse:hidden")}>
-          <X aria-hidden />
-        </AriaButton>
+        // Not a tab stop of its own: on the keyboard Delete does the same on the chip.
+        <span className="flex shrink-0 pe-0.75 pointer-coarse:hidden">
+          <AriaButton slot="remove" excludeFromTabOrder aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton>
+        </span>
       ) : null}
     </Tag>
   );
 }
 
 /** The part of the chip a mouse can drag. The keyboard and touch have "Move to" in the menu instead. */
-function ChipContent({ drag, children }: { drag?: RecipientChipProps["drag"]; children: ReactNode }) {
+function ChipContent({ drag, className, children }: { drag?: RecipientChipProps["drag"]; className: string; children: ReactNode }) {
   const { dragProps } = useDrag({
     isDisabled: !drag,
     // Leaves out the keyboard drag mode, which would take Enter from the chip.
@@ -71,5 +75,5 @@ function ChipContent({ drag, children }: { drag?: RecipientChipProps["drag"]; ch
     getItems: () => [{ [drag!.type]: String(drag!.index) }],
     getAllowedDropOperations: () => ["move"],
   });
-  return <span {...(drag ? dragProps : {})} className="flex min-w-0 items-center gap-1.5">{children}</span>;
+  return <span {...(drag ? dragProps : {})} className={className}>{children}</span>;
 }

@@ -9,8 +9,9 @@ DisclosurePanel.
 - Live docs: https://kit.revido.co/components/accordion-content
 
 The panel of an {@link AccordionItem}, built on React Aria's
-DisclosurePanel. It stays mounted while collapsed (hidden by React Aria), so
-drafts and scroll state survive a toggle. Visibility and the button link are
+DisclosurePanel. It opens and closes with a smooth height and stays mounted
+while collapsed (hidden by React Aria), so drafts and scroll state survive a
+toggle. `className` goes to the padded body. Visibility and the button link are
 wired by React Aria from the surrounding Disclosure.
 
 ## When to use

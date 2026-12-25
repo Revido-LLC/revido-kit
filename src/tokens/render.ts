@@ -102,6 +102,7 @@ ${colors.join("\n")}
 
   --shadow-card: var(--shadow-card);
   --shadow-bubble: var(--shadow-bubble);
+  --shadow-track: var(--shadow-track);
   --shadow-control-hover: var(--shadow-control-hover);
   --shadow-control-active: var(--shadow-control-active);
   --shadow-control-focus: var(--shadow-control-focus);

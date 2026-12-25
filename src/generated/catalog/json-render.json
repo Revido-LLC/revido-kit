@@ -4435,7 +4435,7 @@
           },
           "children": {
             "x-kit": "node",
-            "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed."
+            "description": "Body content rendered inside `CardContent` when expanded; unmounted once collapsed."
           },
           "className": {
             "type": "string",
@@ -12999,6 +12999,14 @@
             "type": "string",
             "description": "Picture of the sender; initials without one."
           },
+          "avatarShape": {
+            "type": "string",
+            "enum": [
+              "person",
+              "company"
+            ],
+            "description": "`company` is a square with round corners."
+          },
           "senderLabel": {
             "x-kit": "node",
             "description": "Role beside the name, for example \"Team\". Text becomes a Badge."
@@ -13259,6 +13267,14 @@
           "avatarSrc": {
             "type": "string",
             "description": "Picture of that sender."
+          },
+          "avatarShape": {
+            "type": "string",
+            "enum": [
+              "person",
+              "company"
+            ],
+            "description": "`company` is a square with round corners."
           },
           "time": {
             "type": "string",
@@ -28530,6 +28546,15 @@
       "props": {
         "type": "object",
         "properties": {
+          "itemSize": {
+            "type": "string",
+            "enum": [
+              "md",
+              "lg"
+            ],
+            "description": "Item height in the whole sidebar: `lg` uses the list row height.",
+            "default": "md"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -28646,15 +28671,6 @@
       "props": {
         "type": "object",
         "properties": {
-          "size": {
-            "type": "string",
-            "enum": [
-              "md",
-              "lg"
-            ],
-            "description": "Item height: `lg` uses the list row height.",
-            "default": "md"
-          },
           "children": {
             "x-kit": "node"
           },

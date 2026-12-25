@@ -30,6 +30,7 @@ Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `avatarShape` | `AvatarShape` |  | `company` is a square with round corners. |
 | `avatarSrc` | `string` |  | Picture of that sender. |
 | `children` | `ReactNode` |  | EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around EmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there. |
 | `count` | `number` | `the emails given, without drafts` | Number of emails. |
@@ -47,18 +48,20 @@ Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both
 
 ## Examples
 
-### Thread
+### List of threads
 
-The newest and unread emails are open, the others are one row each, and older ones fold into one line.
+Each thread is one row and opens in place. The content is rendered on first opening, so a component in it can load the body and show a skeleton or an error.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EmailThread subject="Delivery is late" time="Today, 09:12">
-  <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@example.com" time="Yesterday" text="The new delivery is confirmed for Friday." />
-  <EmailMessage unread sender="Mark de Boer" email="mark@example.com"
-    to={[{ email: "support@example.com", isMe: true }]} cc={[{ email: "tom@example.com", name: "Tom" }]}
-    time="Today, 09:12" text="Friday works, but only before noon." />
+<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
+  {thread.emails.map((email) => (
+    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}
+      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>
+      <EmailBody id={email.id} />
+    </EmailMessage>
+  ))}
 </EmailThread>
 ```
 
@@ -112,6 +115,14 @@ Usage fragment · Supply the application values shown below.
     "avatarSrc": {
       "type": "string",
       "description": "Picture of that sender."
+    },
+    "avatarShape": {
+      "type": "string",
+      "enum": [
+        "person",
+        "company"
+      ],
+      "description": "`company` is a square with round corners."
     },
     "time": {
       "type": "string",

@@ -1,10 +1,11 @@
 "use client";
 
-import { useContext, useEffect, useId, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useId, useMemo, useReducer, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria";
 import {
   ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, type Key,
 } from "react-aria-components";
+import { useAfterPress } from "../../hooks/use-after-press";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, touchText } from "../../lib/control-styles";
@@ -94,6 +95,7 @@ export function RecipientLine({
   const pointer = useRef("");
   // Where focus goes once the value and the menu have changed: a chip, or the input behind the last one.
   const nextFocus = useRef<number | null>(null);
+  const [settling, settle] = useReducer((count: number) => count + 1, 0);
 
   const editedIndex = editing && value[editing.index] === editing.original ? editing.index : -1;
   const others = editedIndex < 0 ? value : value.filter((_, index) => index !== editedIndex);
@@ -153,6 +155,8 @@ export function RecipientLine({
     },
   });
 
+  const afterPress = useAfterPress();
+
   const query = draft.trim();
   const latestSearch = useRef(onSearch);
   latestSearch.current = onSearch;
@@ -190,12 +194,18 @@ export function RecipientLine({
   function focusChip(index: number) {
     (chips()[index] ?? inputRef.current)?.focus();
   }
-  // Runs after the effects of the tag list, in which React Aria moves focus when a chip goes away.
+  const settledBy = useRef(0);
   useEffect(() => {
     if (nextFocus.current === null || menuIndex !== null) return;
+    const toInput = nextFocus.current >= items.length;
+    // React Aria shows a changed list of chips one render later, so a chip has to wait; a few renders at most. The
+    // input must not wait: the focus of a chip that disappears would go to the chip next to it.
+    if (!toInput && chips().length !== items.length && settling < settledBy.current + 5) return settle();
+    settledBy.current = settling;
     const index = nextFocus.current;
     nextFocus.current = null;
-    focusChip(index);
+    if (toInput) inputRef.current?.focus();
+    else focusChip(index);
   });
 
   // A tall list scrolls inside the field: the input, behind the last chip, stays in view.
@@ -328,7 +338,7 @@ export function RecipientLine({
     </TagGroup>
   ) : null;
 
-  const rowPadding = plain ? "pt-1.5 pb-1.25" : "p-px";
+  const rowPadding = plain ? "pt-1.5 pb-1.25" : "p-0.5";
   const helpText = notice && notice !== error ? notice : error ? undefined : description;
   const describedBy = [error && `${id}-error`, helpText && `${id}-help`].filter(Boolean).join(" ") || undefined;
 
@@ -366,12 +376,13 @@ export function RecipientLine({
       className={cn(
         plain ? "text-body" : cn(controlMultilineVariants(), error && "border-destructive"),
         "flex min-w-0 flex-1 items-start gap-1.5",
-        !plain && "p-px",
+        !plain && "p-0",
         plain && isDisabled && "opacity-50",
         isDropTarget && "rounded-control bg-background-selected",
       )}
     >
-      <div ref={scrollRef} className={cn("flex max-h-(--size-step-48) min-w-0 flex-1 flex-wrap items-center gap-1 overflow-y-auto scrollbar-subtle", rowPadding)}>
+      {/* The padding keeps the edge and the focus ring of a chip as wide as the row inside the part that scrolls. */}
+      <div ref={scrollRef} className={cn("flex max-h-(--size-step-48) min-w-0 flex-1 flex-wrap items-center gap-1 overflow-y-auto scrollbar-subtle", rowPadding, "px-0.5")}>
         {chipList}
         {/* Apart from the chips: React Aria would read those as options of the list. */}
         <AriaComboBox<Option, "multiple">
@@ -393,7 +404,7 @@ export function RecipientLine({
           isRequired={isRequired && !value.length}
           isInvalid={!!error}
           onBlur={(event) => {
-            if (editing && !draft.trim() && event.target.ownerDocument.activeElement !== event.target) finishEmptyEdit();
+            if (editing && !draft.trim() && event.target.ownerDocument.activeElement !== event.target) afterPress(finishEmptyEdit);
             onBlur(event);
           }}
         >

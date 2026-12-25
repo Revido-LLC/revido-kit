@@ -13,6 +13,7 @@ import { Button } from "../button/button";
 import { DescriptionList } from "../description-list/description-list";
 import { Icon } from "../icon/icon";
 import { Tooltip } from "../tooltip/tooltip";
+import type { AvatarShape } from "../avatar/avatar";
 import { EMAIL_SUBJECT, EmailRow, EmailThreadContext, isSurfaceClick, useExpansion } from "./email-row";
 
 /** `draft` is a prepared email that has not been sent. Leave the status out for a received email. */
@@ -37,6 +38,8 @@ export interface EmailMessageProps extends Omit<HTMLAttributes<HTMLElement>, "ch
   email?: string;
   /** Picture of the sender; initials without one. */
   avatarSrc?: string;
+  /** `company` is a square with round corners. */
+  avatarShape?: AvatarShape;
   /** Role beside the name, for example "Team". Text becomes a Badge. */
   senderLabel?: ReactNode;
   /** Recipients: the "to me, Anna" line sums them up, the details list them. */
@@ -135,7 +138,7 @@ function EmailBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
  * The Kit does not parse or sanitise email HTML: pass clean content as `children`.
  */
 export function EmailMessage({
-  sender, email, avatarSrc, senderLabel, to = [], cc = [], bcc = [], subject, details, time, dateTime, meta, actions,
+  sender, email, avatarSrc, avatarShape, senderLabel, to = [], cc = [], bcc = [], subject, details, time, dateTime, meta, actions,
   text, children, snippet, quoted, onQuotedExpandedChange, attachments, onOpenAttachment, footer, unread = false, status, draftLabel,
   onRetry, onOpen, openLabel, highlighted = false, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props
 }: EmailMessageProps) {
@@ -195,7 +198,7 @@ export function EmailMessage({
     <EmailRow
       ref={headerRef}
       className={collapsible ? "cursor-pointer" : undefined}
-      avatar={{ name: sender, src: avatarSrc }}
+      avatar={{ name: sender, src: avatarSrc, shape: avatarShape }}
       title={sender}
       strong={unread}
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-content` : undefined, describedBy: !expanded && preview ? `${id}-snippet` : undefined } : undefined}

@@ -101,6 +101,8 @@ test("the keyboard shows and reaches a row's actions, and a screen reader hears 
   await expect.poll(() => opacity(page, "Tom Okafor")).toBe("1");
   await page.keyboard.press("ArrowRight");
   await expect(row(page, "Tom Okafor").getByRole("button", { name: "Snooze" })).toBeFocused();
+  // Past the fade: right after the key press they are still visible either way.
+  await page.waitForTimeout(400);
   await expect.poll(() => opacity(page, "Tom Okafor")).toBe("1");
 });
 

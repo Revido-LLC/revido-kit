@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
+import { useAfterPress } from "./use-after-press";
 
 export interface UseTokenDraftOptions {
   /** Turns text into tokens. Returns the text that could not be used and has to stay in the input. */
@@ -27,13 +28,16 @@ export function useTokenDraft({ onCommit, isFinished, readPaste, onBackspace }: 
   const [draft, setDraft] = useState("");
   // The newest text, for a blur or key that comes in the same tick as a change.
   const latest = useRef("");
+  const latestCommit = useRef(onCommit);
+  latestCommit.current = onCommit;
+  const afterPress = useAfterPress();
 
   function change(text: string) {
     latest.current = text;
     setDraft(text);
   }
   function commit(text = latest.current) {
-    change(text.trim() ? onCommit(text) : "");
+    change(text.trim() ? latestCommit.current(text) : "");
   }
 
   return {
@@ -84,7 +88,7 @@ export function useTokenDraft({ onCommit, isFinished, readPaste, onBackspace }: 
     },
     /** Leaving the field. Switching to another window keeps the text: the person is still typing. */
     onBlur(event: { target: Element }) {
-      if (event.target.ownerDocument.activeElement !== event.target && latest.current.trim()) commit();
+      if (event.target.ownerDocument.activeElement !== event.target && latest.current.trim()) afterPress(() => commit());
     },
   };
 }

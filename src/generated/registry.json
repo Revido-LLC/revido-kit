@@ -188,7 +188,7 @@
       "category": "layout",
       "status": "beta",
       "description": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel.",
-      "docs": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel. It stays mounted while collapsed (hidden by React Aria), so\ndrafts and scroll state survive a toggle. Visibility and the button link are\nwired by React Aria from the surrounding Disclosure.",
+      "docs": "The panel of an {@link AccordionItem}, built on React Aria's\nDisclosurePanel. It opens and closes with a smooth height and stays mounted\nwhile collapsed (hidden by React Aria), so drafts and scroll state survive a\ntoggle. `className` goes to the padded body. Visibility and the button link are\nwired by React Aria from the surrounding Disclosure.",
       "whenToUse": [
         "Use AccordionContent when composing Accordion.",
         "Secondary detail that can hide: settings groups, filters, FAQs, property sections.",
@@ -7024,7 +7024,7 @@
       "category": "layout",
       "status": "beta",
       "description": "Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.",
-      "docs": "A Card whose body can be expanded or collapsed from a trailing header chevron.\nWhen collapsed, the body unmounts so hidden controls are removed from the tab order.",
+      "docs": "A Card whose body can be expanded or collapsed from a trailing header chevron.\nIt opens and closes with a smooth height. Once collapsed, the body unmounts, so its state starts fresh next time.",
       "whenToUse": [
         "Dashboard or detail sections that start open but can be tucked away to reduce vertical scroll.",
         "Secondary settings or checklists where a header summary badge communicates status while collapsed."
@@ -7099,7 +7099,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed.",
+          "description": "Body content rendered inside `CardContent` when expanded; unmounted once collapsed.",
           "source": "kit"
         },
         {
@@ -12174,7 +12174,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
-      "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:\nnone). CSS, not a motion spring: React Aria unmounts it the moment it closes,\nso the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
+      "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, a short fade and zoom both ways (reduced motion:\nnone). The page takes clicks again the moment it closes, while the dialog still fades. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
       "whenToUse": [
         "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
         "Content that needs the user's full attention.",
@@ -12921,7 +12921,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.",
-      "docs": "A collapsible record section with a count and independent header actions.\nContent stays mounted and hidden when collapsed. Use compact density for\nproperty rails; use Tabs for switching views rather than collapsing them.\nSection inset pads the header and panel for a section at the panel edge; use\ninset=\"none\" when the disclosure sits inside padded content or inside another\ndisclosure, so the container owns the inline padding and levels do not stack.\nThe chevron aligns to the title's first line, so a wrapped title keeps it at the top.\nHeight motion runs under KitProvider's LazyMotion and respects reduced motion.\nCount zero starts collapsed unless defaultExpanded/isExpanded is supplied.\nAn untouched, implicitly collapsed empty section opens when its first item arrives;\nuser toggles and controlled state always win. Adding to an empty section opens\nits body so inline drafts are visible. When expanded, default density renders a\nstacked compact EmptyState with a secondary add button; compact density renders\none muted rail line. Pass emptyState=null while an inline draft owns the body.",
+      "docs": "A collapsible record section with a count and independent header actions.\nContent stays mounted and hidden when collapsed. Use compact density for\nproperty rails; use Tabs for switching views rather than collapsing them.\nSection inset pads the header and panel for a section at the panel edge; use\ninset=\"none\" when the disclosure sits inside padded content or inside another\ndisclosure, so the container owns the inline padding and levels do not stack.\nThe chevron aligns to the title's first line, so a wrapped title keeps it at the top.\nIt opens and closes with a smooth height, and at once under reduced motion.\nCount zero starts collapsed unless defaultExpanded/isExpanded is supplied.\nAn untouched, implicitly collapsed empty section opens when its first item arrives;\nuser toggles and controlled state always win. Adding to an empty section opens\nits body so inline drafts are visible. When expanded, default density renders a\nstacked compact EmptyState with a secondary add button; compact density renders\none muted rail line. Pass emptyState=null while an inline draft owns the body.",
       "whenToUse": [
         "Child lists: pass count including zero and addAction for creation.",
         "Compact groups in a record's property rail; omit count for groups of fields.",
@@ -14799,6 +14799,13 @@
           "source": "kit"
         },
         {
+          "name": "avatarShape",
+          "type": "AvatarShape",
+          "required": false,
+          "description": "`company` is a square with round corners.",
+          "source": "kit"
+        },
+        {
           "name": "avatarSrc",
           "type": "string",
           "required": false,
@@ -15055,12 +15062,19 @@
       "source": "src/components/email-message/email-message.examples.tsx",
       "examples": [
         {
-          "name": "Thread",
-          "description": "The newest and unread emails are open, the others are one row each, and older ones fold into one line.",
-          "code": "<EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n  <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n  <EmailMessage unread sender=\"Mark de Boer\" email=\"mark@example.com\"\n    to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n    time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n</EmailThread>"
+          "name": "List of threads",
+          "description": "Each thread is one row and opens in place. The content is rendered on first opening, so a component in it can load the body and show a skeleton or an error.",
+          "code": "<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n  {thread.emails.map((email) => (\n    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}\n      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n      <EmailBody id={email.id} />\n    </EmailMessage>\n  ))}\n</EmailThread>"
         }
       ],
       "props": [
+        {
+          "name": "avatarShape",
+          "type": "AvatarShape",
+          "required": false,
+          "description": "`company` is a square with round corners.",
+          "source": "kit"
+        },
         {
           "name": "avatarSrc",
           "type": "string",
@@ -34519,6 +34533,14 @@
       ],
       "props": [
         {
+          "name": "itemSize",
+          "type": "\"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Item height in the whole sidebar: `lg` uses the list row height.",
+          "source": "kit"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": false,
@@ -34777,14 +34799,6 @@
         }
       ],
       "props": [
-        {
-          "name": "size",
-          "type": "\"md\" | \"lg\"",
-          "required": false,
-          "default": "\"md\"",
-          "description": "Item height: `lg` uses the list row height.",
-          "source": "kit"
-        },
         {
           "name": "children",
           "type": "ReactNode",

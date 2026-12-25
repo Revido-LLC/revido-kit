@@ -14,7 +14,7 @@ Section inset pads the header and panel for a section at the panel edge; use
 inset="none" when the disclosure sits inside padded content or inside another
 disclosure, so the container owns the inline padding and levels do not stack.
 The chevron aligns to the title's first line, so a wrapped title keeps it at the top.
-Height motion runs under KitProvider's LazyMotion and respects reduced motion.
+It opens and closes with a smooth height, and at once under reduced motion.
 Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
 An untouched, implicitly collapsed empty section opens when its first item arrives;
 user toggles and controlled state always win. Adding to an empty section opens

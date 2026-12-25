@@ -138,7 +138,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
             </Tag>}
           </TagList>
         </TagGroup>}</ComboBoxValue> : null}
-        <Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1")}
+        <Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1 text-ellipsis")}
           onKeyDown={(event) => {
             if (event.key === "Backspace" && !query && keys.length && !locked) {
               event.preventDefault(); change(keys.slice(0, -1));

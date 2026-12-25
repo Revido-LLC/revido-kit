@@ -4,7 +4,7 @@ import { createContext, useState, type MouseEvent, type ReactNode, type RefObjec
 import { Button as AriaButton } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { focusRing } from "../../lib/surface-styles";
-import { Avatar } from "../avatar/avatar";
+import { Avatar, type AvatarShape } from "../avatar/avatar";
 
 /** Subject heading: 22px on a 28px line, a little heavier than the names under it. */
 export const EMAIL_SUBJECT = "text-[1.375rem] leading-7 font-[650] tracking-tight text-foreground";
@@ -46,7 +46,7 @@ export function isSurfaceClick(event: MouseEvent<HTMLElement>): boolean {
 
 export interface EmailRowProps {
   ref?: RefObject<HTMLDivElement | null>;
-  avatar?: { name: string; src?: string };
+  avatar?: { name: string; src?: string; shape?: AvatarShape };
   /** The sender, or the subject of a thread. */
   title: string;
   heading?: boolean;
@@ -76,7 +76,7 @@ export function EmailRow({ ref, avatar, title, heading, size = "sm", strong, tog
   const label = toggle ? <AriaButton dir="auto" aria-expanded={toggle.expanded} aria-controls={toggle.controls} aria-describedby={toggle.describedBy} data-slot="email-toggle" onPress={toggle.onPress} className={cn(titleClass, "block max-w-full cursor-pointer rounded-sm", focusRing)}>{title}</AriaButton>
     : <span dir="auto" className={cn(titleClass, "block")}>{title}</span>;
   return <div ref={ref} data-slot="email-header" className={cn("flex min-w-0 gap-3 @md/email:gap-3.5", className)}>
-    {avatar ? <Avatar name={avatar.name} src={avatar.src} size="xl" aria-hidden /> : null}
+    {avatar ? <Avatar name={avatar.name} src={avatar.src} shape={avatar.shape} size="xl" aria-hidden /> : null}
     <div className="flex min-w-0 flex-1 flex-wrap content-start items-center gap-x-3">
       {/* The name keeps 80px: a longer date goes to a line of its own. */}
       <div className="order-1 flex min-w-0 flex-1 basis-(--size-step-20) items-center gap-x-2">

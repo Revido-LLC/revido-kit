@@ -252,6 +252,7 @@
   --radius-badge: 9999px;
   --shadow-card: 0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%);
   --shadow-bubble: 0 0 #0000;
+  --shadow-track: 0 0 #0000;
   --shadow-control-hover: 0 1px 2px 0 oklch(0.548 0.205 269.41 / 10%), 0 0 0 2px oklch(0.548 0.205 269.41 / 14%);
   --shadow-control-active: inset 0 1px 2px 0 oklch(0.48 0.2065 269.41 / 14%), 0 0 0 2px oklch(0.548 0.205 269.41 / 24%);
   --shadow-control-focus: 0 1px 2px 0 oklch(0.548 0.205 269.41 / 12%);
@@ -511,6 +512,7 @@
   --control-hover: var(--gray-850); /* deprecated → --background-hover */
   --shadow-card: 0 0 #0000;
   --shadow-bubble: 0 0 #0000;
+  --shadow-track: inset 0 0 0 1px oklch(1 0 75 / 8%);
   --shadow-control-hover: 0 1px 2px 0 oklch(0 0 0 / 32%), 0 0 0 2px oklch(0.68 0.1826 269.41 / 22%);
   --shadow-control-active: inset 0 1px 2px 0 oklch(0 0 0 / 45%), 0 0 0 2px oklch(0.68 0.1826 269.41 / 34%);
   --shadow-control-focus: 0 1px 2px 0 oklch(0 0 0 / 32%);

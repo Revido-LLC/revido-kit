@@ -36,15 +36,15 @@
 - **CardHeader — composable:** No declared agent action or target adapter.
 - **CardTitle — composable:** No declared agent action or target adapter.
 - **ChatBubble — composable:** No declared agent action or target adapter.
-- **ChatComposerShell — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop messageIds is not a literal or binding.; Parent example does not contain ChatComposerShell.; Element Header is outside the Kit catalog.; Prop attachments is not a literal or binding.
-- **ChatDaySeparator — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop messageIds is not a literal or binding.; Parent example does not contain ChatDaySeparator.; Element Header is outside the Kit catalog.; Prop attachments is not a literal or binding.
+- **ChatComposerShell — documented:** No valid candidate tree: Parent example does not contain ChatComposerShell.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatDaySeparator — documented:** No valid candidate tree: Parent example does not contain ChatDaySeparator.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
 - **ChatMessageActions — documented:** No valid candidate tree: Prop actions is not a literal or binding.; Prop onReply is not settable; use component events/actions.
-- **ChatMessageGroup — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop messageIds is not a literal or binding.; Parent example does not contain ChatMessageGroup.; Element Header is outside the Kit catalog.; Prop attachments is not a literal or binding.
+- **ChatMessageGroup — documented:** No valid candidate tree: Parent example does not contain ChatMessageGroup.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
 - **ChatReactionPicker — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop triggerRef is not a literal or binding.
 - **ChatReplyPreview — composable:** No declared agent action or target adapter.
-- **ChatSystemNotice — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop messageIds is not a literal or binding.; Parent example does not contain ChatSystemNotice.; Element Header is outside the Kit catalog.; Prop attachments is not a literal or binding.
-- **ChatThread — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop messageIds is not a literal or binding.; Parent example does not contain ChatThread.; Element Header is outside the Kit catalog.; Prop attachments is not a literal or binding.
-- **ChatUnreadDivider — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop messageIds is not a literal or binding.; Parent example does not contain ChatUnreadDivider.; Element Header is outside the Kit catalog.; Prop attachments is not a literal or binding.
+- **ChatSystemNotice — documented:** No valid candidate tree: Parent example does not contain ChatSystemNotice.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatThread — composable:** No declared agent action or target adapter.
+- **ChatUnreadDivider — documented:** No valid candidate tree: Parent example does not contain ChatUnreadDivider.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
 - **Checkbox — composable:** No declared agent action or target adapter.
 - **CheckboxGroup — composable:** No declared agent action or target adapter.
 - **CheckboxIndicator — composable:** No declared agent action or target adapter.

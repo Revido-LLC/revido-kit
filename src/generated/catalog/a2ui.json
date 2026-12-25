@@ -2694,7 +2694,7 @@
         },
         "sender": {
           "type": "string",
-          "description": "Sender name shown by chat bubble; provide it when a message needs attribution."
+          "description": "Sender name, read out with the message."
         },
         "time": {
           "type": "string",
@@ -2711,7 +2711,7 @@
             "in",
             "out"
           ],
-          "description": "Incoming or outgoing alignment for chat bubble; set it from the message author."
+          "description": "Received (`in`) or sent (`out`)."
         },
         "position": {
           "type": "string",
@@ -2721,7 +2721,7 @@
             "middle",
             "last"
           ],
-          "description": "Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run.",
+          "description": "Place in a run of messages from one sender.",
           "default": "single"
         },
         "text": {
@@ -2754,15 +2754,15 @@
         },
         "header": {
           "x-kit": "node",
-          "description": "Content above the body of chat bubble; provide it when the message needs a heading or context."
+          "description": "Heading or context above the text."
         },
         "footer": {
           "x-kit": "node",
-          "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."
+          "description": "Content below the text. A draft puts it below the bubble."
         },
         "media": {
           "x-kit": "node",
-          "description": "Media attachment type shown by chat bubble; provide it when the message includes an attachment."
+          "description": "Your own media above the text; use `attachments` for photos and files."
         },
         "highlighted": {
           "type": "boolean",
@@ -2795,7 +2795,7 @@
         },
         "edited": {
           "type": "boolean",
-          "description": "Mark chat bubble as edited; enable it after a message revision."
+          "description": "Show \"edited\" beside the time."
         },
         "quote": {
           "type": "object",
@@ -2816,7 +2816,7 @@
             "text"
           ],
           "additionalProperties": false,
-          "description": "Quoted message preview in chat bubble; provide it when the message replies to another item."
+          "description": "The message this one answers."
         },
         "reactions": {
           "type": "array",
@@ -2839,7 +2839,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Reaction data shown by chat bubble; provide it when users have reacted to the message.",
+          "description": "Reactions under the bubble.",
           "default": []
         },
         "attachments": {
@@ -2952,11 +2952,11 @@
         },
         "deleted": {
           "type": "boolean",
-          "description": "Show the deleted-message treatment in chat bubble; enable it when content has been removed."
+          "description": "Say that the message was deleted."
         },
         "unsupported": {
           "type": "boolean",
-          "description": "Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered."
+          "description": "Say that this kind of message cannot be shown."
         },
         "actions": {
           "x-kit": "node",
@@ -2988,7 +2988,7 @@
         },
         "leading": {
           "x-kit": "node",
-          "description": "Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier."
+          "description": "Controls before the editor, such as attach."
         },
         "editor": {
           "x-kit": "node",
@@ -3305,15 +3305,15 @@
             "in",
             "out"
           ],
-          "description": "Incoming or outgoing alignment for chat message group; set it from the message author."
+          "description": "Received (`in`) or sent (`out`)."
         },
         "sender": {
           "type": "string",
-          "description": "Sender name shown by chat message group; provide it when a message needs attribution."
+          "description": "Sender name above received messages."
         },
         "avatarSrc": {
           "type": "string",
-          "description": "Sender avatar URL in chat message group; provide it when a sender image is available."
+          "description": "Sender photo URL; initials without it."
         },
         "showSender": {
           "type": "boolean",
@@ -3560,7 +3560,7 @@
       "properties": {
         "count": {
           "type": "number",
-          "description": "Numeric total shown by chat unread divider; provide it when users need the size of the associated set."
+          "description": "Number of unread messages."
         },
         "children": {
           "x-kit": "node"

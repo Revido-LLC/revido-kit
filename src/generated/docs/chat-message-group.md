@@ -27,9 +27,9 @@ Consecutive bubbles, with an incoming avatar/name or outgoing origin once. Syste
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `direction` (required) | `"in" \| "out"` |  | Incoming or outgoing alignment for chat message group; set it from the message author. |
-| `sender` (required) | `string` |  | Sender name shown by chat message group; provide it when a message needs attribution. |
-| `avatarSrc` | `string` |  | Sender avatar URL in chat message group; provide it when a sender image is available. |
+| `direction` (required) | `"in" \| "out"` |  | Received (`in`) or sent (`out`). |
+| `sender` (required) | `string` |  | Sender name above received messages. |
+| `avatarSrc` | `string` |  | Sender photo URL; initials without it. |
 | `originLabel` | `ReactNode` |  | Consumer-owned attribution shown once above outgoing groups, e.g. You · via phone. |
 | `showSender` | `boolean` | `true` | Hide avatar and sender for 1:1 threads; article names remain available to assistive technology. |
 | `children` | `ReactNode` |  |  |
@@ -94,15 +94,15 @@ Usage fragment · Supply the application values shown below.
         "in",
         "out"
       ],
-      "description": "Incoming or outgoing alignment for chat message group; set it from the message author."
+      "description": "Received (`in`) or sent (`out`)."
     },
     "sender": {
       "type": "string",
-      "description": "Sender name shown by chat message group; provide it when a message needs attribution."
+      "description": "Sender name above received messages."
     },
     "avatarSrc": {
       "type": "string",
-      "description": "Sender avatar URL in chat message group; provide it when a sender image is available."
+      "description": "Sender photo URL; initials without it."
     },
     "showSender": {
       "type": "boolean",
@@ -135,7 +135,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-message-group/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-message-group/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatMessageGroup.)
 
 ## Unsupported props
 

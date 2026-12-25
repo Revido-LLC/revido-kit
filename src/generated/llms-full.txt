@@ -8461,36 +8461,36 @@ The look is the same for every channel; show where a conversation comes from in 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `direction` (required) | `"in" \| "out"` |  | Incoming or outgoing alignment for chat bubble; set it from the message author. |
+| `direction` (required) | `"in" \| "out"` |  | Received (`in`) or sent (`out`). |
 | `messageId` (required) | `string` |  | Stable identity shared with ChatThread.messageIds and quoted replies. |
-| `sender` (required) | `string` |  | Sender name shown by chat bubble; provide it when a message needs attribution. |
+| `sender` (required) | `string` |  | Sender name, read out with the message. |
 | `accent` | `boolean` | `false` | One inset accent for the currently relevant message; never adds a second border. |
 | `actions` | `ReactNode` |  | Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls. |
 | `attachments` | `readonly ChatAttachment[]` | `[]` | At most four images per bubble; documents and player slots follow the grid. |
 | `bodyClassName` | `string` |  | Rich body composition hook; plain text has no paragraph margins or minimum height. |
 | `children` | `ReactNode` |  | Rich body, e.g. EditorReadOnly. Supply text or aria-label as its accessible summary. |
 | `dateTime` | `string` |  | Machine-readable ISO timestamp for the time element. |
-| `deleted` | `boolean` |  | Show the deleted-message treatment in chat bubble; enable it when content has been removed. |
+| `deleted` | `boolean` |  | Say that the message was deleted. |
 | `draftLabel` | `ReactNode` | `"Not sent"` | Draft only: says that it was not sent. Text or a node. |
-| `edited` | `boolean` |  | Mark chat bubble as edited; enable it after a message revision. |
-| `footer` | `ReactNode` |  | Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble. |
-| `header` | `ReactNode` |  | Content above the body of chat bubble; provide it when the message needs a heading or context. |
+| `edited` | `boolean` |  | Show "edited" beside the time. |
+| `footer` | `ReactNode` |  | Content below the text. A draft puts it below the bubble. |
+| `header` | `ReactNode` |  | Heading or context above the text. |
 | `highlighted` | `boolean` |  | Consumer clears this after a quoted-message jump to replay the flash. |
-| `media` | `ReactNode` |  | Media attachment type shown by chat bubble; provide it when the message includes an attachment. |
+| `media` | `ReactNode` |  | Your own media above the text; use `attachments` for photos and files. |
 | `onOpen` | `(() => void)` |  | Draft only: makes the text a button, for example to edit it. |
-| `onQuoteClick` | `((messageId: string) => void)` |  | Handle quote Click from the chat bubble; provide it when the application needs to respond to that interaction. |
+| `onQuoteClick` | `((messageId: string) => void)` |  | Go to the quoted message. |
 | `onReactionClick` | `((reaction: ChatReaction) => void)` |  | Fallback callback for reaction chips without their own onPress. |
-| `onRetry` | `(() => void)` |  | Handle retry from the chat bubble; provide it when the application needs to respond to that interaction. |
+| `onRetry` | `(() => void)` |  | Send a failed message again. |
 | `openLabel` | `string` |  | Draft only: name of that button. |
-| `position` | `ChatBubblePosition` | `"single"` | Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run. |
-| `quote` | `ChatQuote` |  | Quoted message preview in chat bubble; provide it when the message replies to another item. |
-| `reactions` | `readonly ChatReaction[]` | `[]` | Reaction data shown by chat bubble; provide it when users have reacted to the message. |
+| `position` | `ChatBubblePosition` | `"single"` | Place in a run of messages from one sender. |
+| `quote` | `ChatQuote` |  | The message this one answers. |
+| `reactions` | `readonly ChatReaction[]` | `[]` | Reactions under the bubble. |
 | `selected` | `boolean` |  | Visual selection state; consumers own multi-select behavior. |
 | `status` | `ChatDeliveryStatus \| "draft"` |  | Delivery state shown beside the time. `draft` is a prepared message that has not been sent. |
 | `text` | `string` | `""` | Plain text: preserves line breaks and safely linkifies HTTP(S) URLs. |
 | `time` | `string` | `""` | Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft. |
 | `tone` | `"primary" \| "success" \| "neutral"` | `"primary"` | Semantic outgoing tone, independent of transport. Incoming bubbles stay neutral. |
-| `unsupported` | `boolean` |  | Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. |
+| `unsupported` | `boolean` |  | Say that this kind of message cannot be shown. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
@@ -8547,7 +8547,7 @@ Usage fragment · Supply the application values shown below.
     },
     "sender": {
       "type": "string",
-      "description": "Sender name shown by chat bubble; provide it when a message needs attribution."
+      "description": "Sender name, read out with the message."
     },
     "time": {
       "type": "string",
@@ -8564,7 +8564,7 @@ Usage fragment · Supply the application values shown below.
         "in",
         "out"
       ],
-      "description": "Incoming or outgoing alignment for chat bubble; set it from the message author."
+      "description": "Received (`in`) or sent (`out`)."
     },
     "position": {
       "type": "string",
@@ -8574,7 +8574,7 @@ Usage fragment · Supply the application values shown below.
         "middle",
         "last"
       ],
-      "description": "Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run.",
+      "description": "Place in a run of messages from one sender.",
       "default": "single"
     },
     "text": {
@@ -8607,15 +8607,15 @@ Usage fragment · Supply the application values shown below.
     },
     "header": {
       "x-kit": "node",
-      "description": "Content above the body of chat bubble; provide it when the message needs a heading or context."
+      "description": "Heading or context above the text."
     },
     "footer": {
       "x-kit": "node",
-      "description": "Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."
+      "description": "Content below the text. A draft puts it below the bubble."
     },
     "media": {
       "x-kit": "node",
-      "description": "Media attachment type shown by chat bubble; provide it when the message includes an attachment."
+      "description": "Your own media above the text; use `attachments` for photos and files."
     },
     "highlighted": {
       "type": "boolean",
@@ -8648,7 +8648,7 @@ Usage fragment · Supply the application values shown below.
     },
     "edited": {
       "type": "boolean",
-      "description": "Mark chat bubble as edited; enable it after a message revision."
+      "description": "Show \"edited\" beside the time."
     },
     "quote": {
       "type": "object",
@@ -8669,7 +8669,7 @@ Usage fragment · Supply the application values shown below.
         "text"
       ],
       "additionalProperties": false,
-      "description": "Quoted message preview in chat bubble; provide it when the message replies to another item."
+      "description": "The message this one answers."
     },
     "reactions": {
       "type": "array",
@@ -8692,7 +8692,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Reaction data shown by chat bubble; provide it when users have reacted to the message.",
+      "description": "Reactions under the bubble.",
       "default": []
     },
     "attachments": {
@@ -8805,11 +8805,11 @@ Usage fragment · Supply the application values shown below.
     },
     "deleted": {
       "type": "boolean",
-      "description": "Show the deleted-message treatment in chat bubble; enable it when content has been removed."
+      "description": "Say that the message was deleted."
     },
     "unsupported": {
       "type": "boolean",
-      "description": "Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered."
+      "description": "Say that this kind of message cannot be shown."
     },
     "actions": {
       "x-kit": "node",
@@ -8886,6 +8886,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `chat-bubble/bubble-states` — Delivery states, retry, missing content and an unsent reply.
 - `chat-bubble/mixed-thread-nederlands` — Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
 
 ## Unsupported props
@@ -8932,7 +8933,7 @@ Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply acc
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `editor` (required) | `ReactNode` |  | Editor node placed in chat composer shell; provide it when composing a new message. |
-| `leading` | `ReactNode` |  | Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier. |
+| `leading` | `ReactNode` |  | Controls before the editor, such as attach. |
 | `top` | `ReactNode` |  | Reply/edit preview above the composer controls. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in chat composer shell; use it for metadata or a secondary control. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -8991,7 +8992,7 @@ Usage fragment · Supply the application values shown below.
     },
     "leading": {
       "x-kit": "node",
-      "description": "Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier."
+      "description": "Controls before the editor, such as attach."
     },
     "editor": {
       "x-kit": "node",
@@ -9019,7 +9020,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-composer-shell/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-composer-shell/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatComposerShell.)
 
 ## Unsupported props
 
@@ -9130,7 +9131,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-day-separator/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-day-separator/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatDaySeparator.)
 
 ## Unsupported props
 
@@ -9562,9 +9563,9 @@ Consecutive bubbles, with an incoming avatar/name or outgoing origin once. Syste
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `direction` (required) | `"in" \| "out"` |  | Incoming or outgoing alignment for chat message group; set it from the message author. |
-| `sender` (required) | `string` |  | Sender name shown by chat message group; provide it when a message needs attribution. |
-| `avatarSrc` | `string` |  | Sender avatar URL in chat message group; provide it when a sender image is available. |
+| `direction` (required) | `"in" \| "out"` |  | Received (`in`) or sent (`out`). |
+| `sender` (required) | `string` |  | Sender name above received messages. |
+| `avatarSrc` | `string` |  | Sender photo URL; initials without it. |
 | `originLabel` | `ReactNode` |  | Consumer-owned attribution shown once above outgoing groups, e.g. You · via phone. |
 | `showSender` | `boolean` | `true` | Hide avatar and sender for 1:1 threads; article names remain available to assistive technology. |
 | `children` | `ReactNode` |  |  |
@@ -9629,15 +9630,15 @@ Usage fragment · Supply the application values shown below.
         "in",
         "out"
       ],
-      "description": "Incoming or outgoing alignment for chat message group; set it from the message author."
+      "description": "Received (`in`) or sent (`out`)."
     },
     "sender": {
       "type": "string",
-      "description": "Sender name shown by chat message group; provide it when a message needs attribution."
+      "description": "Sender name above received messages."
     },
     "avatarSrc": {
       "type": "string",
-      "description": "Sender avatar URL in chat message group; provide it when a sender image is available."
+      "description": "Sender photo URL; initials without it."
     },
     "showSender": {
       "type": "boolean",
@@ -9670,7 +9671,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-message-group/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-message-group/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatMessageGroup.)
 
 ## Unsupported props
 
@@ -10166,7 +10167,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-system-notice/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-system-notice/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatSystemNotice.)
 
 ## Unsupported props
 
@@ -10190,15 +10191,15 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ## When to use
 
-- Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.
-- A prepared reply that was not sent: ChatBubble status="draft", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.
-- Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing "brand" is a soft tint instead of the full brand color.
+- Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.
+- Unsent reply: ChatBubble status="draft" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.
+- Look: theme.chat; outgoing "brand" is a soft tint.
 - Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.
 - Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.
 - Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.
 - Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.
 - All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.
-- Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.
+- Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.
 - The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages.
 
 ## When not to use
@@ -10230,14 +10231,13 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 
 ### Bubble states
 
-Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.
+Delivery states, retry, missing content and an unsent reply.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatThread messageIds={["m1", "m2"]} className="h-(--size-step-72)">
+<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
   <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="Your order is on its way." status="read" />
-  <ChatBubble messageId="m2" sender="You" direction="out" status="draft" text="Prepared reply" onOpen={edit} openLabel="Edit reply" footer={<Button size="sm" onPress={send}>Send</Button>} />
 </ChatThread>
 ```
 
@@ -10270,12 +10270,11 @@ Usage fragment · Supply the application values shown below.
 
 ### Two channels
 
-One look for every channel. The app shows where the conversation comes from in its header.
+One look for every channel; the app header names it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Header icon={channel.icon} title={customer.name} subtitle={channel.name} />
 <ChatThread variant="direct" messageIds={messages.map(m => m.id)}>…</ChatThread>
 ```
 
@@ -10311,7 +10310,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -10391,7 +10390,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-thread/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-thread/bubble-states` — Delivery states, retry, missing content and an unsent reply.
 
 ## Unsupported props
 
@@ -10431,7 +10430,7 @@ Unread boundary. Count is a snapshot from the consumer's read cursor, independen
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `count` (required) | `number` |  | Numeric total shown by chat unread divider; provide it when users need the size of the associated set. |
+| `count` (required) | `number` |  | Number of unread messages. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -10485,7 +10484,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "count": {
       "type": "number",
-      "description": "Numeric total shown by chat unread divider; provide it when users need the size of the associated set."
+      "description": "Number of unread messages."
     },
     "children": {
       "x-kit": "node"
@@ -10508,7 +10507,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-unread-divider/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-unread-divider/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatUnreadDivider.)
 
 ## Unsupported props
 

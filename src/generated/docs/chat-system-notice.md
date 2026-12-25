@@ -96,7 +96,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-system-notice/bubble-states` — Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent. (documented: Prop onOpen is not settable; use component events/actions.)
+- `chat-system-notice/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatSystemNotice.)
 
 ## Unsupported props
 

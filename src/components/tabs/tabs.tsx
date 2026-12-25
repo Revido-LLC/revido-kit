@@ -177,11 +177,12 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
  * React Aria ignores a click whose press it did not see begin, and stops the link from opening too. That is a press
  * begun on the server-rendered tab and ended after hydration. It gets the click of assistive technology instead,
  * which React Aria takes as a whole press, so selection, the app's router and modifier keys work as always.
- * The click of a button or link inside a tab is not the tab's. A Kit `Button` there needs its own passed on.
+ * The click of a button or link inside a tab is not the tab's. A Kit `Button` there needs its own passed on,
+ * unless it is disabled: React Aria would then hand the click to the tab.
  */
 function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
   const control = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
-  if (!control?.matches(`${SEGMENT_SELECTOR}, button[data-slot="button"]`) || !event.isTrusted || event.detail === 0) return;
+  if (!control?.matches(`${SEGMENT_SELECTOR}, button[data-slot="button"]:not([aria-disabled="true"])`) || !event.isTrusted || event.detail === 0) return;
   event.preventDefault();
   event.stopPropagation();
   const { altKey, ctrlKey, metaKey, shiftKey } = event;
@@ -274,7 +275,7 @@ export function TabList<T extends object>({ className, children, items, overflow
         }
       }
       // If that tab folds at once, React Aria is left without a tab stop. Later folds are its own to handle.
-      if (next.includes(earlyFocus.current!)) {
+      if (next.includes(earlyFocus.current!) && state!.selectionManager.focusedKey === earlyFocus.current) {
         state!.selectionManager.setFocused(false);
         state!.selectionManager.setFocusedKey(selectedKey ?? null);
       }

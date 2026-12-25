@@ -183,4 +183,15 @@ test.describe("link tabs on a server-rendered page", () => {
     expect(await visits(page)).toEqual([]);
     await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
   });
+
+  test("a press on a disabled Kit button inside a tab begun before hydration does nothing", async ({ page }) => {
+    await page.goto("/tabs-hydration.html?buttons&disabled");
+    await page.getByRole("button", { name: "kit" }).hover();
+    await page.mouse.down();
+    await hydrate(page);
+    await page.mouse.up();
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.buttonPresses)).toEqual([]);
+    expect(await visits(page)).toEqual([]);
+  });
 });

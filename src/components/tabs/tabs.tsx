@@ -49,6 +49,9 @@ const OverflowContext = createContext<{
   select: (key: Key) => void;
   collapsed: Key[];
   setCollapsed: (keys: Key[]) => void;
+  /** A folded tab held in the strip until it gets the click of the press that ended on its place. */
+  pressedKey: string | null;
+  setPressedKey: (key: string | null) => void;
   triggerRef: RefObject<HTMLDivElement | null>;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
@@ -82,6 +85,7 @@ export function Tabs({ size = "md", variant = "primary", className, selectedKey,
   const [uncontrolledKey, setUncontrolledKey] = useState(defaultSelectedKey);
   const [collapsed, setCollapsedKeys] = useState<Key[]>([]);
   const [isOpen, setOpen] = useState(false);
+  const [pressedKey, setPressedKey] = useState<string | null>(null);
   const [panels, setPanels] = useState<ReadonlySet<Key>>(() => new Set());
   const registerPanel = useCallback((id: Key) => {
     setPanels((current) => new Set(current).add(id));
@@ -98,7 +102,7 @@ export function Tabs({ size = "md", variant = "primary", className, selectedKey,
   const setCollapsed = useCallback((keys: Key[]) => {
     setCollapsedKeys((previous) => previous.length === keys.length && previous.every((value, index) => value === keys[index]) ? previous : keys);
   }, []);
-  const overflow = useMemo(() => ({ selectedKey: key, select, collapsed, setCollapsed, triggerRef, isOpen, setOpen, panels, registerPanel }), [key, select, collapsed, setCollapsed, isOpen, panels, registerPanel]);
+  const overflow = useMemo(() => ({ selectedKey: key, select, collapsed, setCollapsed, pressedKey, setPressedKey, triggerRef, isOpen, setOpen, panels, registerPanel }), [key, select, collapsed, setCollapsed, pressedKey, isOpen, panels, registerPanel]);
   return (
     <SizeContext.Provider value={{ size, variant }}>
       <OverflowContext.Provider value={overflow}>
@@ -177,15 +181,49 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
  * React Aria ignores a click whose press it did not see begin, and stops the link from opening too. That is a press
  * begun on the server-rendered tab and ended after hydration. It gets the click of assistive technology instead,
  * which React Aria takes as a whole press, so selection, the app's router and modifier keys work as always.
- * The click of a button or link inside a tab is not the tab's.
  */
+function sendVirtualClick(element: Element, { altKey, ctrlKey, metaKey, shiftKey }: Pick<MouseEvent, "altKey" | "ctrlKey" | "metaKey" | "shiftKey">) {
+  element.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
+}
+
+/** The click of a button or link inside a tab is not the tab's. A Kit `Button` there needs its own passed on. */
 function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
-  const tab = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
-  if (!tab?.matches(SEGMENT_SELECTOR) || !event.isTrusted || event.detail === 0) return;
+  const control = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
+  if (!control?.matches(`${SEGMENT_SELECTOR}, button[data-slot="button"]`) || !event.isTrusted || event.detail === 0) return;
   event.preventDefault();
   event.stopPropagation();
-  const { altKey, ctrlKey, metaKey, shiftKey } = event;
-  tab.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
+  sendVirtualClick(control, event);
+}
+
+/**
+ * A tab can fold into More while a press begun before hydration is still on it. The release then lands on whatever
+ * took its place, with a click or without one. `onFolded` gets the tab that was under such a release. Any press the
+ * page sees begin, or a touch that turns into a scroll, ends the watch.
+ */
+function watchFoldedPress(foldedTabAt: (x: number, y: number) => string | undefined, onFolded: (key: string, event: MouseEvent) => void) {
+  const types = ["pointerdown", "pointercancel", "pointerup", "click"];
+  let found = false;
+  const stop = () => types.forEach((type) => window.removeEventListener(type, watch, true));
+  function watch(event: Event) {
+    if (event.type === "pointerdown" || event.type === "pointercancel") return stop();
+    const release = event as MouseEvent;
+    const click = release.type === "click";
+    if (!release.isTrusted || release.button !== 0 || (click && release.detail === 0)) return;
+    if (!found) {
+      const key = foldedTabAt(release.clientX, release.clientY);
+      if (key === undefined) return;
+      found = true;
+      onFolded(key, release);
+    }
+    // The click of this release belongs to the folded tab, not to More.
+    if (click) {
+      release.preventDefault();
+      release.stopPropagation();
+      stop();
+    }
+  }
+  types.forEach((type) => window.addEventListener(type, watch, true));
+  return stop;
 }
 
 /**
@@ -202,17 +240,20 @@ export function TabList<T extends object>({ className, children, items, overflow
   const availableWidth = useRef(0);
   // Never reset: only a press begun before hydration goes unseen, and any later press proves that one is over.
   const sawPressBegin = useRef(false);
+  // Where the server-rendered tabs were, in viewport coordinates, and the release that ended on a folded one.
+  const serverBoxes = useRef<Map<string, DOMRect>>(undefined);
+  const foldedRelease = useRef<MouseEvent>(undefined);
   const menuId = useId();
   const { size, variant } = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
-  const { triggerRef, isOpen, setOpen, setCollapsed } = context;
+  const { triggerRef, isOpen, setOpen, setCollapsed, pressedKey, setPressedKey } = context;
   const state = useContext(TabListStateContext);
   const selectedKey = context.selectedKey ?? state?.selectedKey;
   const tabs = useMemo(() => tabElements(typeof children === "function" ? Array.from(items ?? [], children) : children), [children, items]);
   const explicit = useMemo(() => overflow?.items ?? [], [overflow?.items]);
   // React Aria builds collections in a hidden tree before rendering the DOM.
   // Collapse state lives above both trees so they register the same tab keys.
-  const collapsed = tabs.filter((tab) => context.collapsed.includes(tab.props.id!) && tab.props.id !== selectedKey);
+  const collapsed = tabs.filter((tab) => context.collapsed.includes(tab.props.id!) && tab.props.id !== selectedKey && String(tab.props.id) !== pressedKey);
   const menuItems: Array<TabOverflowItem & { tab?: TabProps }> = [
     ...collapsed.map((tab) => ({
       ...Object.fromEntries(Object.entries(tab.props).filter(([name]) => name.startsWith("data-"))),
@@ -240,6 +281,21 @@ export function TabList<T extends object>({ className, children, items, overflow
     state.selectionManager.setFocusedKey(key);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
   }, []);
+
+  useEffect(() => watchFoldedPress(
+    (x, y) => [...serverBoxes.current ?? []].find(([key, box]) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+      && ![...trackRef.current!.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].some((tab) => tab.dataset.key === key))?.[0],
+    (key, event) => { foldedRelease.current = event; setPressedKey(key); },
+  ), [setPressedKey]);
+
+  // The folded tab is back in the strip for the render after its press: it gets the click there, then may fold again.
+  useEffect(() => {
+    const tab = pressedKey !== null && [...trackRef.current?.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR) ?? []].find((item) => item.dataset.key === pressedKey);
+    if (!tab || !foldedRelease.current) return;
+    sendVirtualClick(tab, foldedRelease.current);
+    foldedRelease.current = undefined;
+    setPressedKey(null);
+  });
 
   useEffect(() => {
     const list = trackRef.current;
@@ -270,6 +326,8 @@ export function TabList<T extends object>({ className, children, items, overflow
           total -= widths.current.get(tab.props.id!)! + gap;
         }
       }
+      // The first time, these are still the server's tabs.
+      serverBoxes.current ??= new Map(Array.from(segments, (segment) => [segment.dataset.key!, segment.getBoundingClientRect()]));
       setCollapsed(next);
     }
     measure();

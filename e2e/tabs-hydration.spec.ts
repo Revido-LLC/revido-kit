@@ -10,6 +10,11 @@ const hydrate = async (page: Page) => {
   await expect(strip(page).locator('[role=tab][tabindex="0"]')).toHaveCount(1);
 };
 
+/** Room for every tab of the three, so none folds into More on an iPhone either. */
+const WIDE = { width: 800, height: 600 };
+
+const NO_WEBKIT_CTRL = "WebKit on Linux opens no new tab for a Control-click React Aria passes on, hydrated page or not.";
+
 test.describe("link tabs on a server-rendered page", () => {
   test.use({ hasTouch: true });
   const messages: string[] = [];
@@ -69,6 +74,7 @@ test.describe("link tabs on a server-rendered page", () => {
 
   for (const [name, id] of [["native", "issues"], ["kit", "files"]] as const) {
     test(`a ${name} button inside a plain tab gets its press, the tab does not`, async ({ page }) => {
+      await page.setViewportSize(WIDE);
       await page.goto("/tabs-hydration.html?buttons");
       await hydrate(page);
       const button = page.getByRole("button", { name });
@@ -81,6 +87,7 @@ test.describe("link tabs on a server-rendered page", () => {
   }
 
   test("a press on a button inside a tab begun before hydration is not the tab's", async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await page.goto("/tabs-hydration.html?buttons");
     await page.getByRole("button", { name: "native" }).hover();
     await page.mouse.down();
@@ -143,7 +150,8 @@ test.describe("link tabs on a server-rendered page", () => {
   });
 
   for (const how of ["ControlOrMeta", "middle"] as const) {
-    test(`a ${how} press begun before hydration opens a new tab and leaves the page`, async ({ page, context }) => {
+    test(`a ${how} press begun before hydration opens a new tab and leaves the page`, async ({ page, context, browserName }) => {
+      test.skip(how === "ControlOrMeta" && browserName === "webkit", NO_WEBKIT_CTRL);
       await page.goto("/tabs-hydration.html");
       await tab(page, "issues").hover();
       const button = how === "middle" ? "middle" : "left";
@@ -158,4 +166,95 @@ test.describe("link tabs on a server-rendered page", () => {
       await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
     });
   }
+
+  test.describe("on a phone-wide strip of twenty", () => {
+    test.use({ viewport: { width: 393, height: 659 } });
+    const exact = (page: Page, name: string) => strip(page).getByRole("tab", { name, exact: true });
+
+    /** Hydrates and waits for the tab to fold. The strip has no focus target while a folded tab keeps its focus. */
+    const fold = async (page: Page, name: string) => {
+      await page.evaluate(() => window.hydrate());
+      await expect(exact(page, name)).toHaveCount(0);
+    };
+    /** Holds the mouse on a tab of the server-rendered strip while the page hydrates and the tab folds into More. */
+    const pressThroughFolding = async (page: Page, name: string, button: "left" | "middle" = "left") => {
+      await exact(page, name).hover();
+      await page.mouse.down({ button });
+      await fold(page, name);
+      await page.mouse.up({ button });
+    };
+
+    // `s8` is still on screen before hydration; `s16` has to be scrolled to.
+    for (const [query, name] of [["many", "s8"], ["many", "s16"], ["many&strict", "s8"], ["many&plain", "s8"]] as const) {
+      test(`a press on a tab that folds into More navigates once, ${query} ${name}`, async ({ page }) => {
+        await page.goto(`/tabs-hydration.html?${query}`);
+        await pressThroughFolding(page, name);
+        await expect(exact(page, name)).toHaveAttribute("aria-selected", "true");
+        await expect(page.getByRole("tabpanel")).toHaveText(`${name} panel`);
+        expect(await visits(page)).toEqual([`/${name}`]);
+        await expect(page.getByRole("menu")).toHaveCount(0);
+      });
+    }
+
+    test("a touch on a tab that folds into More navigates once", async ({ page, context, browserName }) => {
+      test.skip(browserName !== "chromium", "Only Chromium can hold a finger down.");
+      await page.goto("/tabs-hydration.html?many");
+      const { x, y, width, height } = (await exact(page, "s8").boundingBox())!;
+      const cdp = await context.newCDPSession(page);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: x + width / 2, y: y + height / 2 }] });
+      await fold(page, "s8");
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await expect(exact(page, "s8")).toHaveAttribute("aria-selected", "true");
+      expect(await visits(page)).toEqual(["/s8"]);
+      await expect(page.getByRole("menu")).toHaveCount(0);
+    });
+
+    test("a press on a folding tab released elsewhere does not count, and More then opens", async ({ page }) => {
+      await page.goto("/tabs-hydration.html?many");
+      await exact(page, "s8").hover();
+      await page.mouse.down();
+      await fold(page, "s8");
+      await page.mouse.move(5, 400);
+      await page.mouse.up();
+      await tab(page, "More sections").click();
+      await expect(page.getByRole("menuitem", { name: "s8", exact: true })).toBeVisible();
+      expect(await visits(page)).toEqual([]);
+    });
+
+    test("a press where a folded tab was, begun after hydration, is not that tab's", async ({ page }) => {
+      await page.goto("/tabs-hydration.html?many");
+      const { x, y, width, height } = (await exact(page, "s7").boundingBox())!;
+      await hydrate(page);
+      await expect(exact(page, "s7")).toHaveCount(0);
+      await page.mouse.click(x + width / 2, y + height / 2);
+      await expect(page.getByRole("menu")).toBeVisible();
+      expect(await visits(page)).toEqual([]);
+    });
+
+    test("a ControlOrMeta press on a folding tab opens a new tab and leaves the page", async ({ page, context, browserName }) => {
+      test.skip(browserName === "webkit", NO_WEBKIT_CTRL);
+      await page.goto("/tabs-hydration.html?many");
+      await page.keyboard.down("ControlOrMeta");
+      const opened = context.waitForEvent("page");
+      await pressThroughFolding(page, "s8");
+      await (await opened).waitForURL("**/s8");
+      await page.keyboard.up("ControlOrMeta");
+      expect(await visits(page)).toEqual([]);
+      await expect(exact(page, "overview")).toHaveAttribute("aria-selected", "true");
+    });
+  });
+
+  test("a press on a Kit button inside a tab begun before hydration acts once, and is not the tab's", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await page.goto("/tabs-hydration.html?buttons");
+    await page.getByRole("button", { name: "kit" }).hover();
+    await page.mouse.down();
+    await hydrate(page);
+    await page.mouse.up();
+    await expect.poll(() => page.evaluate(() => window.buttonPresses)).toEqual(["files"]);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.buttonPresses)).toEqual(["files"]);
+    expect(await visits(page)).toEqual([]);
+    await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
+  });
 });

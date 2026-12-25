@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 // A DatePicker with a display format reads the same before and after focus, keeps its calendar button at the far end,
 // and a field with units keeps them inside its frame (right-aligned numbers included), in light and dark.

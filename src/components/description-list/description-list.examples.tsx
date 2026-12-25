@@ -10,7 +10,7 @@ import { DescriptionList } from "./description-list";
 const CONNECTION = [
   { term: "Organisation", details: "Revido Studio B.V." },
   { term: "Status", details: <Badge tone="success">Connected</Badge> },
-  { term: "Connected by", details: "rodrig@revido.io" },
+  { term: "Connected by", details: "sam@example.com" },
   { term: "Last synced", details: "24 Nov 2026, 09:12" },
 ] as const;
 
@@ -91,7 +91,7 @@ export const { meta, examples } = defineExamples(
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "rodrig@revido.io" },
+        { term: "Connected by", details: "sam@example.com" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />

@@ -4,13 +4,13 @@ export type ChartTone = 1 | 2 | 3 | 4 | 5;
 
 export const CHART_TONE_CLASS: Record<
   ChartTone,
-  { solid: string; muted: string; stroke: string; text: string }
+  { solid: string; stroke: string; text: string }
 > = {
-  1: { solid: "bg-chart-1", muted: "bg-chart-1/45", stroke: "stroke-chart-1", text: "text-chart-1" },
-  2: { solid: "bg-chart-2", muted: "bg-chart-2/45", stroke: "stroke-chart-2", text: "text-chart-2" },
-  3: { solid: "bg-chart-3", muted: "bg-chart-3/45", stroke: "stroke-chart-3", text: "text-chart-3" },
-  4: { solid: "bg-chart-4", muted: "bg-chart-4/45", stroke: "stroke-chart-4", text: "text-chart-4" },
-  5: { solid: "bg-chart-5", muted: "bg-chart-5/45", stroke: "stroke-chart-5", text: "text-chart-5" },
+  1: { solid: "bg-chart-1", stroke: "stroke-chart-1", text: "text-chart-1" },
+  2: { solid: "bg-chart-2", stroke: "stroke-chart-2", text: "text-chart-2" },
+  3: { solid: "bg-chart-3", stroke: "stroke-chart-3", text: "text-chart-3" },
+  4: { solid: "bg-chart-4", stroke: "stroke-chart-4", text: "text-chart-4" },
+  5: { solid: "bg-chart-5", stroke: "stroke-chart-5", text: "text-chart-5" },
 };
 
 /** A series' tone: the one it names, else by order (1, 2, … capped at 5). */

@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.33.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.36.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -2271,6 +2271,15 @@
     "Calendar": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "default": "md"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -4615,7 +4624,7 @@
         },
         "highlight": {
           "type": "string",
-          "description": "Category label to emphasize. Defaults to none."
+          "description": "Category to emphasize with a band behind it. Defaults to none."
         },
         "interactiveLegend": {
           "type": "boolean",
@@ -5951,6 +5960,21 @@
           },
           "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
         },
+        "countryNames": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/definitions/shared1"
+            }
+          ],
+          "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
+        },
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -5965,7 +5989,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "$ref": "#/definitions/shared1"
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -5991,7 +6015,197 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      },
       "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
+    },
+    "CurrencyField": {
+      "type": "object",
+      "properties": {
+        "className": {
+          "type": "string",
+          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        },
+        "controlClassName": {
+          "type": "string",
+          "description": "Classes for the bordered control."
+        },
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Without one, pass `aria-label`."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the field."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`."
+        },
+        "defaultValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The initial amount (uncontrolled)."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code such as `\"EUR\"`. Shows its symbol on the side the locale writes it and sets the number of decimals."
+        },
+        "decimals": {
+          "type": "number",
+          "description": "Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0."
+        },
+        "separators": {
+          "type": "object",
+          "properties": {
+            "decimal": {
+              "type": "string",
+              "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+            },
+            "group": {
+              "type": "string",
+              "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+            }
+          },
+          "additionalProperties": false,
+          "description": "The characters amounts are written with, such as `{ decimal: \",\", group: \" \" }`. Default: the locale's. Set them for a language the browser has no number data for."
+        },
+        "startAdornment": {
+          "x-kit": "node",
+          "description": "A unit before the amount. Replaces the currency symbol."
+        },
+        "endAdornment": {
+          "x-kit": "node",
+          "description": "A unit after the amount, such as `Lekë`. Replaces the currency symbol."
+        },
+        "minValue": {
+          "type": "number",
+          "description": "Lowest amount; lower is an error, never corrected. Below 0 allows a minus sign.",
+          "default": 0
+        },
+        "maxValue": {
+          "type": "number",
+          "description": "Highest amount; higher is an error, never corrected."
+        },
+        "isRequired": {
+          "type": "boolean",
+          "description": "An empty field is an error once it is left or its form is submitted."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables the input and leaves it out of its form."
+        },
+        "isReadOnly": {
+          "type": "boolean",
+          "description": "Shows the amount without allowing edits."
+        },
+        "isInvalid": {
+          "type": "boolean",
+          "description": "Forces the invalid state (server errors). The field shows its own errors when it is left or its form is submitted, never mid-typing."
+        },
+        "name": {
+          "type": "string",
+          "description": "Form field name; the form receives the plain number (`12500.5`), or an empty string."
+        },
+        "form": {
+          "type": "string",
+          "description": "Id of the form the field belongs to when it is outside of it."
+        },
+        "id": {
+          "type": "string",
+          "description": "Id of the text input."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown while the field is empty, such as `\"0\"`."
+        },
+        "inputMode": {
+          "type": "string",
+          "enum": [
+            "numeric",
+            "decimal",
+            "text"
+          ],
+          "description": "Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key."
+        },
+        "autoFocus": {
+          "type": "boolean",
+          "description": "Moves focus to the input on mount."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch.",
+          "default": "md"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "subtle",
+            "ghost"
+          ],
+          "description": "Visual treatment; choose the variant that matches its context and emphasis.",
+          "default": "default"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "control",
+            "pill"
+          ],
+          "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+          "default": "control"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "description": "Aligns the amount; `end` for columns of amounts.",
+          "default": "start"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number."
     },
     "CursorPagination": {
       "type": "object",
@@ -6981,7 +7195,7 @@
             "lg",
             "compact"
           ],
-          "description": "`md` 32px (default) or `compact` 28px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "default": "md"
         },
         "variant": {
@@ -7107,7 +7321,7 @@
             "lg",
             "compact"
           ],
-          "description": "Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "default": "md"
         },
         "variant": {
@@ -11932,7 +12146,7 @@
         },
         "blob": {
           "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent."
         },
         "text": {
           "type": "string",
@@ -11944,7 +12158,7 @@
         },
         "maxPages": {
           "type": "number",
-          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
           "default": 40
         },
         "className": {
@@ -11961,7 +12175,7 @@
         "src",
         "name"
       ],
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text."
     },
     "FilePreviewDialog": {
       "type": "object",
@@ -13308,7 +13522,7 @@
         },
         "highlight": {
           "type": "string",
-          "description": "Category label to emphasize. Defaults to none."
+          "description": "Category to emphasize with a band behind it. Defaults to none."
         },
         "children": {
           "x-kit": "node"
@@ -15378,6 +15592,532 @@
       },
       "description": "Work-item list (GridList) with 36px rows and trailing property slots."
     },
+    "MapArea": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The corners in order. The shape closes itself, so the first corner does not have to be repeated."
+        },
+        "label": {
+          "type": "string",
+          "description": "Name of the area, drawn inside it and announced to screen readers."
+        },
+        "tone": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
+          "default": 1
+        },
+        "isSelected": {
+          "type": "boolean",
+          "description": "Draws a heavier outline and fill, and brings the name to the front.",
+          "default": false
+        },
+        "showLabel": {
+          "type": "boolean",
+          "description": "Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus.",
+          "default": true
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "points",
+        "label"
+      ],
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do."
+    },
+    "MapAreaEditor": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/shared1"
+          },
+          "description": "The corners in order, or an empty array to start a new area. The shape closes itself."
+        },
+        "label": {
+          "type": "string",
+          "description": "What is being drawn, for screen readers, e.g. \"Delivery zone North\"."
+        },
+        "tone": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "description": "Colour of the area, from 1 to 8.",
+          "default": 1
+        },
+        "others": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique among the others."
+              },
+              "label": {
+                "type": "string",
+                "description": "Name drawn inside the area."
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                },
+                "description": "The corners in order."
+              },
+              "tone": {
+                "type": "number",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "description": "Colour from 1 to 8."
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "points"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
+          "default": []
+        },
+        "defaultCenter": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "$ref": "#/definitions/shared2"
+            },
+            "lng": {
+              "$ref": "#/definitions/shared3"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false,
+          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Shows the area without letting anyone change it.",
+          "default": false
+        },
+        "gestures": {
+          "type": "string",
+          "enum": [
+            "cooperative",
+            "greedy"
+          ],
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "label"
+      ],
+      "definitions": {
+        "shared2": {
+          "type": "number",
+          "description": "Degrees north of the equator, from -90 to 90."
+        },
+        "shared3": {
+          "type": "number",
+          "description": "Degrees east of Greenwich, from -180 to 180."
+        },
+        "shared1": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "$ref": "#/definitions/shared2"
+            },
+            "lng": {
+              "$ref": "#/definitions/shared3"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard."
+    },
+    "MapMarker": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "description": "Degrees north of the equator, from -90 to 90."
+            },
+            "lng": {
+              "type": "number",
+              "description": "Degrees east of Greenwich, from -180 to 180."
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false,
+          "description": "Where the tip of the pin stands."
+        },
+        "label": {
+          "type": "string",
+          "description": "Name of the place. Announced to screen readers, and shown above the pin while it is selected."
+        },
+        "number": {
+          "type": "number",
+          "description": "Number inside the pin, such as the order of a stop. It is announced before the label."
+        },
+        "icon": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Icon inside the pin when there is no number."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "primary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
+          "default": "primary"
+        },
+        "isSelected": {
+          "type": "boolean",
+          "description": "Shows the label, enlarges the pin and brings it to the front.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "label"
+      ],
+      "description": "A pin on a MapView, optionally numbered."
+    },
+    "MapPinPicker": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "What is being placed, for screen readers, e.g. \"Entrance of the building\"."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "description": "Degrees north of the equator, from -90 to 90."
+                },
+                "lng": {
+                  "type": "number",
+                  "description": "Degrees east of Greenwich, from -180 to 180."
+                }
+              },
+              "required": [
+                "lat",
+                "lng"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The chosen point, or null while there is none."
+        },
+        "defaultCenter": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "description": "Degrees north of the equator, from -90 to 90."
+            },
+            "lng": {
+              "type": "number",
+              "description": "Degrees east of Greenwich, from -180 to 180."
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false,
+          "description": "Where the map starts while there is no point."
+        },
+        "defaultZoom": {
+          "type": "number",
+          "description": "Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address.",
+          "default": 12
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Shows the point without letting anyone move it.",
+          "default": false
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value",
+        "defaultCenter"
+      ],
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do."
+    },
+    "MapProvider": {
+      "type": "object",
+      "properties": {
+        "apiKey": {
+          "type": "string",
+          "description": "Browser key for the Google Maps JavaScript API. Every visitor can read it, so restrict it to that one API and to\nyour own addresses. Without a key, maps show a designed \"not set up\" state and request nothing."
+        },
+        "mapId": {
+          "type": "string",
+          "description": "Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "apiKey",
+        "mapId",
+        "children"
+      ],
+      "description": "Gives every map below it one Google Maps key and map ID."
+    },
+    "MapRoute": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "description": "Degrees north of the equator, from -90 to 90."
+                  },
+                  "lng": {
+                    "type": "number",
+                    "description": "Degrees east of Greenwich, from -180 to 180."
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lng"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "description": "The line to draw: points in order, or the encoded polyline that Google's routing services return."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "neutral"
+          ],
+          "description": "`primary` for the route in use, `neutral` for one that is done or only offered.",
+          "default": "primary"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "description": "A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic."
+    },
+    "MapSplit": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "x-kit": "node",
+          "description": "The list side, usually a ListView of the same places the map shows. It scrolls on its own."
+        },
+        "map": {
+          "x-kit": "node",
+          "description": "The map side, usually one MapView."
+        },
+        "listLabel": {
+          "type": "string",
+          "description": "Name of the list, for the switch and for screen readers."
+        },
+        "mapLabel": {
+          "type": "string",
+          "description": "Name of the map, for the switch and for screen readers."
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "list",
+            "map"
+          ],
+          "description": "Which side small screens show. Leave it out to let the component remember it."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "map",
+        "listLabel",
+        "mapLabel"
+      ],
+      "description": "A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do."
+    },
+    "MapView": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "What the map shows, for screen readers, e.g. \"Today's deliveries\"."
+        },
+        "fitTo": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Degrees north of the equator, from -90 to 90."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Degrees east of Greenwich, from -180 to 180."
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, or its size does before anyone moved it, so it never jumps while someone looks around. A \"Fit to view\" button brings them back."
+        },
+        "defaultCenter": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "description": "Degrees north of the equator, from -90 to 90."
+            },
+            "lng": {
+              "type": "number",
+              "description": "Degrees east of Greenwich, from -180 to 180."
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false,
+          "description": "Where the map starts when there is nothing to fit."
+        },
+        "defaultZoom": {
+          "type": "number",
+          "description": "Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building).",
+          "default": 12
+        },
+        "gestures": {
+          "type": "string",
+          "enum": [
+            "cooperative",
+            "greedy"
+          ],
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+          "default": "cooperative"
+        },
+        "showTraffic": {
+          "type": "boolean",
+          "description": "Draw live traffic on the roads.",
+          "default": false
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "MapMarker and MapRoute elements. They appear once the map does."
+        },
+        "className": {
+          "type": "string",
+          "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "defaultCenter"
+      ],
+      "description": "A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do."
+    },
     "Menu": {
       "type": "object",
       "properties": {
@@ -17004,6 +17744,21 @@
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
+        "separators": {
+          "type": "object",
+          "properties": {
+            "decimal": {
+              "type": "string",
+              "description": "Between the whole part and the decimals, such as `,` in `3,80`."
+            },
+            "group": {
+              "type": "string",
+              "description": "Between groups of thousands, such as `.` in `12.500`. A space is written as a no-break space."
+            }
+          },
+          "additionalProperties": false,
+          "description": "The characters numbers are written with, such as `{ decimal: \",\", group: \".\" }`. Default: the locale's. Set them\nfor a language the browser has no number data for (Chromium then quietly uses English), such as Albanian."
+        },
         "inputMode": {
           "type": "string",
           "enum": [
@@ -17034,7 +17789,7 @@
             "lg",
             "compact"
           ],
-          "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides.",
           "default": "md"
         },
         "variant": {
@@ -17058,7 +17813,7 @@
         },
         "showStepper": {
           "type": "boolean",
-          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
           "default": false
         },
         "placeholder": {
@@ -18733,7 +19488,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "$ref": "#/definitions/shared1"
             }
           ],
           "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -18764,6 +19519,21 @@
             "type": "string"
           },
           "description": "Countries pinned above the rest of the list, in this order."
+        },
+        "countryNames": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/definitions/shared1"
+            }
+          ],
+          "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
         },
         "validate": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -18804,7 +19574,7 @@
             "md",
             "lg"
           ],
-          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in.",
           "default": "md"
         },
         "variant": {
@@ -18823,6 +19593,11 @@
       "patternProperties": {
         "^aria-(label)$": {
           "type": "string"
+        }
+      },
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       },
       "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164."
@@ -20507,6 +21282,15 @@
     "RangeCalendar": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "default": "md"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -21086,7 +21870,7 @@
         },
         "composer": {
           "x-kit": "node",
-          "description": "Composer node placed in record comment stream; provide it when users can add a comment."
+          "description": "The comment composer, below the stream."
         },
         "filter": {
           "type": "string",
@@ -21096,7 +21880,7 @@
             "status",
             "fields"
           ],
-          "description": "Current comment filter in record comment stream; set it when showing a subset of activity."
+          "description": "The filter, when the app controls it."
         },
         "pinned": {
           "type": "object",
@@ -21109,11 +21893,11 @@
             }
           },
           "additionalProperties": false,
-          "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream."
+          "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest."
         },
         "virtualizeAfter": {
           "type": "number",
-          "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+          "description": "The list is virtualized above this many items.",
           "default": 100
         },
         "timeUnavailableLabel": {
@@ -27701,7 +28485,7 @@
             "lg",
             "compact"
           ],
-          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high.",
           "default": "md"
         },
         "granularity": {
@@ -27712,6 +28496,10 @@
             "second"
           ],
           "description": "Which segments show: hour only, hour and minute (default), or hour, minute and second."
+        },
+        "shouldForceLeadingZeros": {
+          "type": "boolean",
+          "description": "Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides."
         },
         "id": {
           "type": "string"

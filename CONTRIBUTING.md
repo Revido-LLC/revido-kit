@@ -11,10 +11,16 @@ src/components/<name>/
   <name>.tsx            # the component(s)
   <name>.examples.tsx   # REQUIRED — meta + examples (drives the hub, docs, llms.txt)
   <name>.test.tsx       # behaviour tests (jsdom: `// @vitest-environment jsdom`)
+  <slug>.guide.md       # optional: set-up that fits no prop or example; added to the component's docs page and llms-full.txt
   index.ts              # public exports of this folder only
 ```
 
 Register the folder once in `src/components/index.ts` (`export * from "./<name>";`).
+
+`src/editor/` and `src/map/` are optional package entries (`/editor`, `/map`) with their own flat
+folder. The same rules and guard tests apply. Nothing outside `src/map/` may import it, it needs no
+map package, and no type it publishes may need Google's types. Its examples run without a key;
+`src/map/__fixtures__/fake-google-maps.ts` stands in for Google in tests, which never call Google.
 
 ## Implementation
 
@@ -75,8 +81,8 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   and `scroll-ps`/`scroll-pe`. Use `insetInlineStart`/`insetInlineEnd` in
   inline styles. Physical left/right is reserved for real viewport or chart
   coordinates, with an adjacent `// direction-exception: <reason>` comment.
-- **Motion**: menus/popovers use CSS (`entering:animate-in exiting:animate-out
-  fade-in-0 zoom-in-95` from tw-animate-css, `duration-(--duration-base)`).
+- **Motion**: menus/popovers use `popoverMotion` from `src/lib/overlay.ts` (CSS from
+  tw-animate-css, switched off for reduced motion) with `duration-(--duration-base)`.
   Sheets, dialogs and the peek panel may use `motion/react` with `springs` from
   `src/motion.ts` (always respect reduced motion).
 - `className` merges last via `cn()` from `src/lib/cn.ts`. Accept `ref` as a prop

@@ -101,7 +101,7 @@ A combined navigation and header scene for checking keyboard order on the page a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
 ### Rev page focus order
@@ -111,7 +111,7 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ### Inline accessory at 320px
@@ -138,7 +138,7 @@ Usage fragment · Supply the application values shown below.
 
 - `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
 - `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
-- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 

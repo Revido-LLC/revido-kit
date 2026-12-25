@@ -16,7 +16,7 @@
     {
       "path": "components/record-section.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-section\nimport { RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordSection title=\"Tasks\" count={tasks.length} addAction={{ label: \"Add task\", onPress: addTask }}>{taskList}</RecordSection>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-section\n// Supply your own: tasks, addTask, taskList\nimport { RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordSection title=\"Tasks\" count={tasks.length} addAction={{ label: \"Add task\", onPress: addTask }}>{taskList}</RecordSection>\n  );\n}\n"
     }
   ],
   "meta": {

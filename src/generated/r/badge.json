@@ -15,7 +15,7 @@
     {
       "path": "components/badge.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/badge\nimport { Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Badge tone=\"success\">Paid</Badge>\n    <Badge tone=\"warning\" variant=\"outline\">Due soon</Badge>\n    <Badge tone=\"danger\" variant=\"dot\">Overdue</Badge>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/badge\nimport { Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Badge tone=\"success\">Paid</Badge>\n      <Badge tone=\"warning\" variant=\"outline\">Due soon</Badge>\n      <Badge tone=\"danger\" variant=\"dot\">Overdue</Badge>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -199,6 +199,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `notice/tones` — Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
+- `notice/separate-inline-action` — Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/review-action` — Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
 - `notice/strong-page-level` — Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.
 

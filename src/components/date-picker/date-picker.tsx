@@ -1,6 +1,6 @@
 "use client";
 
-import { useKitMessages } from "../../providers/kit-messages";
+import { useKitMessages, useKitTranslation } from "../../providers/kit-messages";
 import { CalendarDays } from "lucide-react";
 import { useContext, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import {
@@ -10,7 +10,6 @@ import {
   DateInput,
   DatePicker as AriaDatePicker,
   DateRangePicker as AriaDateRangePicker,
-  DateSegment,
   Dialog,
   Group,
   Popover,
@@ -21,9 +20,10 @@ import {
   type DateValue,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, controlVariants, type ControlShape } from "../../lib/control-styles";
+import { useDateText, type DateTextPart } from "../../lib/date-names";
+import { controlAffordanceVariants, controlTouchAffordance, controlVariants, type ControlShape } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
-import { kitLayerStyle, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, popoverMotion, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
@@ -38,14 +38,7 @@ import {
   type FieldSize,
 } from "../field/field";
 import { displayField, displayLayout, formatDisplayDate, type DisplayFormat } from "./format-display-date";
-
-const segmentClassName = cn(
-  "rounded-sm px-0.5 tabular-nums text-foreground outline-none caret-transparent",
-  "type-literal:px-0 type-literal:text-foreground-tertiary",
-  "placeholder-shown:text-foreground-tertiary",
-  "focus:bg-primary focus:text-primary-foreground",
-  "disabled:text-foreground-quaternary",
-);
+import { KitDateSegment } from "./date-segment";
 
 /**
  * The editable segments of a formatted field, laid out like the display text.
@@ -56,51 +49,63 @@ const segmentClassName = cn(
  * and the screen-reader names stay React Aria's. The locale's own literals are dropped; the format's separators
  * sit between the segments. DateInput calls this once per segment, so only the first renders all of them.
  */
-function FormattedSegments({ segment, format, locale }: {
+function FormattedSegments({ segment, layout, text, className }: {
   segment: DateSegmentProps["segment"];
-  format: Exclude<DisplayFormat, "numeric">;
-  locale: string;
+  /** Fields and separators in display order. */
+  layout: readonly DateTextPart[];
+  /** How a filled field reads; the typed digits by default. */
+  text?: (field: "day" | "month" | "year", value: number) => string;
+  className?: string;
 }) {
   const state = useContext(DateFieldStateContext);
   const segments = state?.segments ?? [];
-  const types = new Set(segments.map((entry) => entry.type));
-  // Timestamps (time of day) and non-Gregorian eras keep React Aria's own layout.
-  const supported = ["day", "month", "year", "literal"];
-  if (!state || [...types].some((type) => !supported.includes(type)) || !["day", "month", "year"].every((type) => types.has(type as "day"))) {
-    return <DateSegment segment={segment} className={segmentClassName} />;
-  }
+  const isDatePart = (type: string) => type === "day" || type === "month" || type === "year";
+  const last = segments.reduce((found, entry, index) => isDatePart(entry.type) ? index : found, -1);
+  const dateSegments = segments.slice(0, last + 1);
+  // A time of day follows the date in React Aria's own layout; the display formats have no time.
+  const rest = segments.slice(last + 1).filter((entry, index, list) => entry.type !== "literal" || index < list.length - 1);
+  // Non-Gregorian eras keep React Aria's own layout.
+  const supported = dateSegments.every((entry) => isDatePart(entry.type) || entry.type === "literal")
+    && dateSegments.filter((entry) => isDatePart(entry.type)).length === 3 && rest.every((entry) => entry.type !== "era");
+  if (!state || !supported || (text && rest.length > 0)) return <KitDateSegment segment={segment} />;
   if (segments[0] !== segment) return null;
   return (
     <>
-      {displayLayout(format).map((part) => {
-        if (part === " " || part === ", ") {
-          return <span key={part} aria-hidden data-slot="date-separator" className="whitespace-pre text-foreground-tertiary">{part}</span>;
+      {layout.map((part, index) => {
+        if (part.type === "literal") {
+          return <span key={index} aria-hidden data-slot="date-separator" className="whitespace-pre text-foreground-tertiary">{part.value}</span>;
         }
-        const entry = segments.find((candidate) => candidate.type === part)!;
-        const text = entry.isPlaceholder || entry.value == null ? entry.text : displayField(part, entry.value, format, locale);
-        // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan, 2027") not as spaced chips.
-        return <DateSegment key={part} segment={entry} className={cn(segmentClassName, "px-0")}>{text}</DateSegment>;
+        const field = part.type as "day" | "month" | "year";
+        const entry = dateSegments.find((candidate) => candidate.type === field)!;
+        return <KitDateSegment key={field} segment={entry} className={className}>{entry.isPlaceholder || entry.value == null || !text ? entry.text : text(field, entry.value)}</KitDateSegment>;
       })}
+      {rest.map((entry, index) => <KitDateSegment key={`time-${index}`} segment={entry} />)}
     </>
   );
 }
 
 function Segments({ slot, className, format }: { slot?: "start" | "end"; className?: string; format?: DisplayFormat }) {
   const { locale } = useLocale();
+  const dateText = useDateText();
   const formatted = format && format !== "numeric" ? format : null;
   return (
     <DateInput slot={slot} className={cn("flex min-w-0 items-center", className)}>
       {(segment) => formatted
-        ? <FormattedSegments segment={segment} format={formatted} locale={locale} />
-        : <DateSegment segment={segment} className={segmentClassName} />}
+        // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan, 2027") not as spaced chips.
+        ? <FormattedSegments segment={segment} layout={displayLayout(formatted)} text={(field, value) => displayField(field, value, formatted, locale, dateText)} className="px-0" />
+        : dateText.numericPattern ? <FormattedSegments segment={segment} layout={dateText.numericPattern} />
+        : <KitDateSegment segment={segment} />}
     </DateInput>
   );
 }
 
-function CalendarButton({ shape }: { shape?: ControlShape }) {
+function CalendarButton({ shape, size }: { shape?: ControlShape; size?: FieldSize }) {
+  const translate = useKitTranslation();
+  const label = translate("Calendar");
   return (
     <AriaButton
-      className={cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active")}
+      {...(label === undefined ? {} : { "aria-label": label })}
+      className={cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active", size === "lg" && controlTouchAffordance)}
     >
       <CalendarDays aria-hidden />
     </AriaButton>
@@ -111,7 +116,8 @@ function CalendarButton({ shape }: { shape?: ControlShape }) {
 // Clear / Done footer never paints outside the card in short or crowded viewports.
 const popoverClassName = cn(
   "z-popover max-w-(--popover-viewport-max) overflow-y-auto overflow-x-auto overscroll-contain rounded-card border border-border-subtle bg-popover p-3 text-popover-foreground shadow-popover outline-none scrollbar-subtle",
-  "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
+  popoverMotion,
+  "duration-(--duration-base)",
 );
 
 /** Smallest popover width, in px, that fits two months beside the quick ranges (two 16rem months plus presets). */
@@ -183,7 +189,7 @@ export interface DatePickerProps<T extends DateValue>
   className?: string;
   /** Classes for the bordered field. */
   controlClassName?: string;
-  /** `md` 32px (default) or `compact` 28px. */
+  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
@@ -213,10 +219,17 @@ export interface DatePickerProps<T extends DateValue>
  * `@internationalized/date` objects; `minValue`, `maxValue` and
  * `isDateUnavailable` constrain both typing and the calendar.
  *
+ * For a language the browser has no data for, translate the month and weekday lists,
+ * the pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the
+ * Kit's messages.
+ *
  * Use for single dates in forms and filters (due date, invoice date). For a
  * period use DateRangePicker; for an always-visible month use Calendar.
  * For local timestamps use parseDateTime with granularity="minute" and the
  * numeric display format; timestamp/timezone conversion stays in the app.
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function DatePicker<T extends DateValue>({
   ref,
@@ -240,6 +253,8 @@ export function DatePicker<T extends DateValue>({
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
   const { locale } = useLocale();
+  const dateText = useDateText();
+  const calendarSize = size === "lg" ? "lg" : "md";
   return (
     <AriaDatePicker<T> {...props} ref={ref} data-slot="date-picker" data-variant={variant} className={cn(fieldStyles.root, className)}>
       {({ state }) => {
@@ -248,20 +263,20 @@ export function DatePicker<T extends DateValue>({
             {variant === "ghost" ? <GhostDateCommit isOpen={state.isOpen} value={state.value} isInvalid={state.isInvalid} onCommit={onCommit} /> : null}
             {label ? <FieldLabel>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value == null} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
-              {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
+              {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               {/* flex-1 keeps the calendar button at the far end however wide the field is. */}
               <div data-slot="date-segments" className="flex min-w-0 flex-1 items-center">
                 <Segments format={displayFormat} />
               </div>
               {suffix}
-              <CalendarButton shape={shape} />
+              <CalendarButton shape={shape} size={size} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
             <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
-                <Calendar />
+                <Calendar size={calendarSize} />
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
             </Popover>
@@ -279,7 +294,7 @@ export interface DateRangePickerProps<T extends DateValue>
   className?: string;
   /** Placement classes for the control in date range picker; use them when the surrounding layout needs a width. */
   controlClassName?: string;
-  /** Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets. */
+  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
@@ -302,6 +317,9 @@ export interface DateRangePickerProps<T extends DateValue>
  * Start and end date segments in one field with a range-calendar popover.
  * Use for periods (reporting ranges, leave, sprint dates).
  * Phones show one month with quick ranges above; larger forms show two months.
+ *
+ * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+ * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
 export function DateRangePicker<T extends DateValue>({
   ref,
@@ -323,10 +341,14 @@ export function DateRangePicker<T extends DateValue>({
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
   const { locale } = useLocale();
+  const dateText = useDateText();
+  const calendarSize = size === "lg" ? "lg" : "md";
   const viewportNarrow = useMediaQuery("(max-width: 639px)");
   // Two months and the quick ranges need a wide popover: a narrow drawer gets one month instead of a clipped pair.
   const modalWidth = useModalWidth();
-  const narrow = viewportNarrow || (modalWidth !== undefined && modalWidth < TWO_MONTH_MIN_WIDTH);
+  // With 44px days two months need more than a portrait tablet.
+  const touchNarrow = useMediaQuery("(max-width: 863px) and (pointer: coarse)") && size === "lg";
+  const narrow = viewportNarrow || touchNarrow || (modalWidth !== undefined && modalWidth < TWO_MONTH_MIN_WIDTH);
   return (
     <AriaDateRangePicker<T>
       {...props}
@@ -340,7 +362,7 @@ export function DateRangePicker<T extends DateValue>({
           <>
             {label ? <FieldLabel>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value?.start == null || state.value.end == null} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
-              {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
+              {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               {/* flex-1 keeps the calendar button at the far end however wide the field is. */}
               <div data-slot="date-segments" className="flex min-w-0 flex-1 items-center">
@@ -350,7 +372,7 @@ export function DateRangePicker<T extends DateValue>({
                 </span>
                 <Segments slot="end" format={displayFormat} />
               </div>
-              <CalendarButton shape={shape} />
+              <CalendarButton shape={shape} size={size} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
             <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
@@ -360,7 +382,7 @@ export function DateRangePicker<T extends DateValue>({
                   <div role="group" aria-label={t("End date")}><DateField slot="end"><FieldLabel>{t("End")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                 </div> : null}
                 {/* One month keeps rail popovers within phone viewports; forms retain their two-month layout. */}
-                {variant === "ghost" ? <RangeCalendar /> : <RangeCalendar visibleMonths={narrow ? 1 : 2} presets />}
+                {variant === "ghost" ? <RangeCalendar size={calendarSize} /> : <RangeCalendar size={calendarSize} visibleMonths={narrow ? 1 : 2} presets />}
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
             </Popover>

@@ -19,7 +19,7 @@
     {
       "path": "components/work-item-list.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-item-list\nimport { WorkItemList, WorkItemRow, PropertySelect, ProgressPill, InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/work-item-list\n// Supply your own: task, openTask, renameTask, statusProps, quickIconControls, createTask\nimport { WorkItemList, WorkItemRow, PropertySelect, ProgressPill, InlineAddRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
     }
   ],
   "meta": {

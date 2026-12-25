@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./test";
 
 /** A self-padded Card owns its padding: composed with CardHeader, CardContent and CardFooter, the content is inset once, never twice. */
 const PAD = { sm: 12, md: 16, lg: 24 } as const;

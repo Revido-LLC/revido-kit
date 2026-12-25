@@ -17,7 +17,7 @@
     {
       "path": "components/checklist-progress.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/checklist-progress\nimport { ChecklistProgress, Callout, Checklist } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" collapsible defaultExpanded={false} title=\"Ready for QA Review — 2 to go\" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n      <Checklist items={requirements} grouped />\n    </Callout>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/checklist-progress\n// Supply your own: requirements\nimport { ChecklistProgress, Callout, getChecklistSummary, Checklist } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" collapsible defaultExpanded={false} title=\"Ready for QA Review — 2 to go\" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n      <Checklist items={requirements} grouped />\n    </Callout>\n  );\n}\n"
     }
   ],
   "meta": {

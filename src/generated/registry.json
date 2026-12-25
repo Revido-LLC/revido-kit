@@ -3586,7 +3586,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
-      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nFor a language the browser has no names for (it then shows \"M12\" or English),\ntranslate the month and weekday lists in the Kit's messages.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Inline date picking where the calendar is the main input (scheduling, availability).",
         "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."
@@ -3718,6 +3718,14 @@
           "required": false,
           "default": "true",
           "description": "The \"Today\" button and selection summary under the grid. Default true.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "CalendarSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
           "source": "kit"
         },
         {
@@ -7401,7 +7409,7 @@
           "name": "highlight",
           "type": "string",
           "required": false,
-          "description": "Category label to emphasize. Defaults to none.",
+          "description": "Category to emphasize with a band behind it. Defaults to none.",
           "source": "kit"
         },
         {
@@ -9594,6 +9602,13 @@
           "source": "kit"
         },
         {
+          "name": "countryNames",
+          "type": "CountryNames",
+          "required": false,
+          "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name.",
+          "source": "kit"
+        },
+        {
           "name": "defaultValue",
           "type": "string",
           "required": false,
@@ -9776,6 +9791,333 @@
           "default": "'native'",
           "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "currency-field",
+      "component": "CurrencyField",
+      "category": "forms",
+      "status": "beta",
+      "description": "Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.",
+      "docs": "An amount of money, or of any unit, as whole numbers or with decimals. Groups digits while someone types without\nmoving their caret, reports a `number | null` on every edit, and selects its content on focus so a new amount\nreplaces the old one. Pasted amounts (`12 500`, `12.500,00`) are read by the locale's rules.\n\nIt never guesses: a minus, too many decimals or a text it cannot read stays as typed, reports `null`, shows an\nerror and blocks its native form, instead of becoming another number. A form with `noValidate`, such as one of React\nHook Form, only sees the `null`: let it check `refusal`, the second argument of `onChange`.\n\nUse for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to\nshow an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).",
+      "whenToUse": [
+        "Prices, totals, budgets and wages a person types or pastes.",
+        "Whole amounts with a plain unit (`endAdornment=\"Lekë\"`), also in a language the browser has no number data for (`separators`)."
+      ],
+      "whenNotToUse": [
+        "Quantities with − / + buttons, hours or percentages — use NumberField.",
+        "Showing an amount — use Amount."
+      ],
+      "keyboard": [
+        "Tab — focus and select the amount, so typing replaces it",
+        "Backspace / Delete — remove a digit; group separators are stepped over"
+      ],
+      "tokens": [
+        "background-control",
+        "input",
+        "ring",
+        "destructive",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "NumberField",
+        "Amount",
+        "PhoneField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "currency": {
+          "type": "select",
+          "options": [
+            "EUR",
+            "USD",
+            "GBP",
+            "JPY"
+          ],
+          "default": "EUR"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "readOnly": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/currency-field/currency-field.examples.tsx",
+      "examples": [
+        {
+          "name": "Reports while typing",
+          "description": "`onChange` gets a `number | null` on every edit, so totals next to the field stay right. The symbol, its side and the decimals follow the currency and the locale.",
+          "code": "const [price, setPrice] = useState<number | null>(12500);\n<CurrencyField label=\"Monthly price\" currency=\"EUR\" value={price} onChange={setPrice} />"
+        },
+        {
+          "name": "Plain unit and own separators",
+          "description": "Whole amounts with a unit in words. `separators` states how numbers are written when the browser has no data for the language; pasting `12.500,00` or `12 500` gives 12500.",
+          "code": "<CurrencyField label=\"Price\" endAdornment=\"Lekë\" separators={{ decimal: \",\", group: \" \" }}\n  size=\"lg\" value={price} onChange={setPrice} />"
+        },
+        {
+          "name": "In a form",
+          "description": "With `name` a native form receives the plain number and waits while a text is refused. With React Hook Form spread `field` in a `Controller` and let its rule check `refusal`, because a refused text reports `null`. The field names the reason itself; an error moves the focus to the input.",
+          "code": "const refusal = useRef<CurrencyFieldRefusal | null>(null);\n\n<Controller name=\"deposit\" control={control}\n  rules={{ validate: (value) => value !== null && refusal.current === null }}\n  render={({ field, fieldState }) => (\n    <CurrencyField {...field} label=\"Deposit\" currency=\"EUR\" isRequired isInvalid={fieldState.invalid}\n      onChange={(value, details) => {\n        refusal.current = details.refusal;\n        field.onChange(value);\n      }} />\n  )} />"
+        },
+        {
+          "name": "Locales and states",
+          "description": "The same amount in two locales, then invalid, disabled and read-only.",
+          "code": "<CurrencyField aria-label=\"Amount\" currency=\"EUR\" isInvalid errorMessage=\"Higher than the budget.\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Aligns the amount; `end` for columns of amounts.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the input when there is no visible label.",
+          "source": "kit"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Moves focus to the input on mount.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "controlClassName",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the bordered control.",
+          "source": "kit"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "ISO 4217 code such as `\"EUR\"`. Shows its symbol on the side the locale writes it and sets the number of decimals.",
+          "source": "kit"
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "required": false,
+          "description": "Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "description": "The initial amount (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the field.",
+          "source": "kit"
+        },
+        {
+          "name": "endAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A unit after the amount, such as `Lekë`. Replaces the currency symbol.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string | ((validation: CurrencyFieldValidation) => ReactNode)",
+          "required": false,
+          "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages.",
+          "source": "kit"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "Id of the form the field belongs to when it is outside of it.",
+          "source": "kit"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Id of the text input.",
+          "source": "kit"
+        },
+        {
+          "name": "inputMode",
+          "type": "\"numeric\" | \"decimal\" | \"text\"",
+          "required": false,
+          "description": "Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the input and leaves it out of its form.",
+          "source": "kit"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Forces the invalid state (server errors). The field shows its own errors when it is left or its form is submitted, never mid-typing.",
+          "source": "kit"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the amount without allowing edits.",
+          "source": "kit"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "An empty field is an error once it is left or its form is submitted.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label. Without one, pass `aria-label`.",
+          "source": "kit"
+        },
+        {
+          "name": "maxValue",
+          "type": "number",
+          "required": false,
+          "description": "Highest amount; higher is an error, never corrected.",
+          "source": "kit"
+        },
+        {
+          "name": "minValue",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "Lowest amount; lower is an error, never corrected. Below 0 allows a minus sign.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name; the form receives the plain number (`12500.5`), or an empty string.",
+          "source": "kit"
+        },
+        {
+          "name": "onBlur",
+          "type": "((event: FocusEvent<HTMLInputElement, Element>) => void)",
+          "required": false,
+          "description": "Called when the input loses the focus.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: number, details: CurrencyFieldChangeDetails) => void)",
+          "required": false,
+          "description": "Called on every edit that changes the number, not only when the field is left. `null` when empty or refused.",
+          "source": "kit"
+        },
+        {
+          "name": "onFocus",
+          "type": "((event: FocusEvent<HTMLInputElement, Element>) => void)",
+          "required": false,
+          "description": "Called when the input gets the focus; its content is selected.",
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint shown while the field is empty, such as `\"0\"`.",
+          "source": "kit"
+        },
+        {
+          "name": "separators",
+          "type": "NumberSeparators",
+          "required": false,
+          "description": "The characters amounts are written with, such as `{ decimal: \",\", group: \" \" }`. Default: the locale's. Set them for a language the browser has no number data for.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "ControlShape",
+          "required": false,
+          "default": "\"control\"",
+          "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px for touch.",
+          "source": "kit"
+        },
+        {
+          "name": "startAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A unit before the amount. Replaces the currency symbol.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "The amount (controlled); `null` when empty. A refused text is `null` too and stays: to clear it, change the `key`.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Visual treatment; choose the variant that matches its context and emphasis.",
+          "source": "kit"
         }
       ]
     },
@@ -10566,7 +10908,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -10744,7 +11086,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` 32px (default) or `compact` 28px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "source": "kit"
         },
         {
@@ -10869,7 +11211,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Start and end date segments in one field with a range-calendar popover.",
-      "docs": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months.",
+      "docs": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Use DateRangePicker when composing DatePicker.",
         "Dates in forms and filters (due date, invoice date).",
@@ -10979,7 +11321,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
           "source": "kit"
         },
         {
@@ -11128,7 +11470,7 @@
         {
           "name": "In a settings card",
           "description": "Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"rodrig@revido.io\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"sam@example.com\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
         },
         {
           "name": "Columns in a narrow container",
@@ -12188,7 +12530,7 @@
         {
           "name": "Default vs customised",
           "description": "The dot and cobalt tint say the view no longer matches its defaults.",
-          "code": "<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
+          "code": "<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
         },
         {
           "name": "In the view toolbar",
@@ -14226,8 +14568,8 @@
       "component": "FilePreview",
       "category": "data-display",
       "status": "stable",
-      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
-      "docs": "In-app file previewer: PDFs as clean fit-to-width pages (pdf.js, loaded only when a PDF is shown — no browser\nviewer chrome, works on iOS), images fitted with click-to-zoom, native video/audio, and text. Fills its parent;\nput it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).",
+      "description": "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
+      "docs": "In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;\nput it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).\n\nPDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every\nbrowser and on phones) the app installs pdf.js and calls `setPdfLoader` once.",
       "whenToUse": [
         "Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."
       ],
@@ -14236,7 +14578,8 @@
         "Editing documents."
       ],
       "keyboard": [
-        "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons."
+        "Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.",
+        "Without a PDF loader the browser's own viewer handles keys inside its frame."
       ],
       "tokens": [
         "background-raised",
@@ -14268,7 +14611,7 @@
         },
         {
           "name": "PDF in a dialog body",
-          "description": "Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.",
+          "description": "Shows a PDF from its bytes in a dialog. Use it with setPdfLoader so every browser, phones included, gets the same viewer.",
           "code": "<DialogBody>\n  <div className=\"flex h-[80vh] flex-col\">\n    <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n  </div>\n</DialogBody>"
         },
         {
@@ -14296,7 +14639,7 @@
           "name": "blob",
           "type": "Blob",
           "required": false,
-          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent.",
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs, never opened from `src`; text files read it when `text` is absent.",
           "source": "kit"
         },
         {
@@ -14311,7 +14654,7 @@
           "type": "number",
           "required": false,
           "default": "40",
-          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "description": "Most PDF pages the full viewer renders; the rest are summarized. Default 40.",
           "source": "kit"
         },
         {
@@ -14343,7 +14686,7 @@
       "category": "overlays",
       "status": "beta",
       "description": "Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.",
-      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).",
+      "docs": "Spotlight modal wrapping `FilePreview` with a file-type badge, metadata subtitle,\nloading/error states, unsupported-type fallback, and a download footer action.\n\nUse when clicking a file row or attachment should open an in-app preview without\nleaving the page. Not for inline previews inside a pane (use `FilePreview` directly).\nPDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FilePreview`.",
       "whenToUse": [
         "Opening a project file, attachment, or signed PDF in a focused modal without leaving the list."
       ],
@@ -14609,7 +14952,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "The full pattern on live data. Applied filters show as chips under the bar; a changed sort or display turns its button cobalt; Reset view appears once anything differs from the defaults.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         },
         {
           "name": "Nothing applied",
@@ -14729,7 +15072,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows FilterButton in the FilterBar pattern. Use it when composing that part of FilterBar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [
@@ -14833,7 +15176,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows FilterChips in the FilterBar pattern. Use it when composing that part of FilterBar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [
@@ -14975,7 +15318,7 @@
           "name": "highlight",
           "type": "string",
           "required": false,
-          "description": "Category label to emphasize. Defaults to none.",
+          "description": "Category to emphasize with a band behind it. Defaults to none.",
           "source": "kit"
         },
         {
@@ -18789,6 +19132,846 @@
       ]
     },
     {
+      "slug": "map-area",
+      "component": "MapArea",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.",
+      "docs": "A filled shape with an outline and a name on a MapView, such as a delivery zone. Areas without `onPress` let every\npress through to the map. To let people draw or change an area, use MapAreaEditor.",
+      "whenToUse": [
+        "Show areas on a map: delivery zones, service areas, sales regions.",
+        "Let someone choose one of several areas, with onPress and isSelected."
+      ],
+      "whenNotToUse": [
+        "Drawing or changing an area: use MapAreaEditor",
+        "One place: use MapMarker",
+        "A driven line: use MapRoute"
+      ],
+      "keyboard": [
+        "Tab: moves to the names of areas that have onPress; arrow keys move between them, as Google Maps does",
+        "Enter / Space: press the focused area"
+      ],
+      "tokens": [
+        "chart-cat-1",
+        "background-raised",
+        "popover",
+        "ring",
+        "size-step-12"
+      ],
+      "related": [
+        "MapAreaEditor",
+        "MapView",
+        "MapMarker"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-area.examples.tsx",
+      "examples": [
+        {
+          "name": "Delivery zones",
+          "description": "One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map.",
+          "code": "<MapView label=\"Delivery zones\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n  {zones.map((zone) => (\n    <MapArea key={zone.id} points={zone.points} label={zone.label} tone={zone.tone} />\n  ))}\n</MapView>"
+        },
+        {
+          "name": "Choose an area",
+          "description": "With onPress the shape and its name are one button. isSelected draws a heavier outline and is announced.",
+          "code": "<MapView label=\"Choose a delivery zone\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n  {zones.map((zone) => (\n    <MapArea\n      key={zone.id}\n      points={zone.points}\n      label={zone.label}\n      tone={zone.tone}\n      isSelected={zone.id === selectedId}\n      onPress={() => setSelectedId(zone.id)}\n    />\n  ))}\n</MapView>"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the area, drawn inside it and announced to screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "points",
+          "type": "readonly LatLng[]",
+          "required": true,
+          "description": "The corners in order. The shape closes itself, so the first corner does not have to be repeated.",
+          "source": "kit"
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws a heavier outline and fill, and brings the name to the front.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Makes the area a button: its shape can be pressed, and its name is the button for keyboards and screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapAreaTone",
+          "required": false,
+          "default": "1",
+          "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-area-editor",
+      "component": "MapAreaEditor",
+      "importPath": "@revido/kit/map",
+      "category": "forms",
+      "status": "beta",
+      "description": "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.",
+      "docs": "Lets someone draw an area on a map and change it, with a finger, a mouse or the keyboard: tap to add corners, drag\nthem, and tap the small handle in the middle of a side to add a corner there. It has its own MapView and undo. It\nfills a flex or grid parent; give that parent a height of 32rem or more, so the map keeps its size when the buttons\nwrap on a phone. Use it for delivery zones and service areas; to only show areas, use MapView with MapArea.",
+      "whenToUse": [
+        "Drawing a delivery zone, a service area or a region",
+        "Changing the border of an area next to its neighbours"
+      ],
+      "whenNotToUse": [
+        "Showing areas without changing them: use MapView with MapArea",
+        "Choosing one exact point: use MapPinPicker"
+      ],
+      "keyboard": [
+        "Tab: moves through the map, the corners and the middle handles in the order of the outline",
+        "Arrow keys: move the focused corner by 10 pixels; with Shift by 50",
+        "Enter / Space on a corner: select it; on a middle handle: add a corner there",
+        "Delete / Backspace: remove the focused corner",
+        "Escape: clear the selection",
+        "“Start with a square” draws the first four corners without a pointer"
+      ],
+      "tokens": [
+        "chart-cat-1",
+        "background-raised",
+        "background-control",
+        "destructive",
+        "ring",
+        "size-step-12"
+      ],
+      "related": [
+        "MapArea",
+        "MapPinPicker",
+        "MapView"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Delivery zone North"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/map/map-area-editor.examples.tsx",
+      "examples": [
+        {
+          "name": "New area",
+          "description": "An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-128) min-w-0\">\n    <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "Next to other areas",
+          "description": "`others` shows the neighbouring zones for reference. Presses go through them to the map.",
+          "code": "<MapAreaEditor\n  label=\"Delivery zone North\"\n  value={points}\n  onChange={setPoints}\n  tone={1}\n  others={[{ id: \"south\", label: \"South\", points: south, tone: 2 }]}\n/>"
+        },
+        {
+          "name": "Check before saving",
+          "description": "`onChange` also passes on an outline that is not finished or crosses itself. `areaProblem` says what is wrong; the server should check it too.",
+          "code": "<MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} />\n<Button disabled={areaProblem(points) !== null} onPress={save}>Save zone</Button>"
+        },
+        {
+          "name": "Disabled",
+          "description": "Shows the area; nobody can change it.",
+          "code": "<MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} isDisabled />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being drawn, for screen readers, e.g. \"Delivery zone North\".",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(points: LatLng[]) => void",
+          "required": true,
+          "description": "Called once for every finished change, with corners rounded to 6 decimals (about 10 cm). An unfinished or crossing\noutline is passed on too: check it with `areaProblem` before you save.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "readonly LatLng[]",
+          "required": true,
+          "description": "The corners in order, or an empty array to start a new area. The shape closes itself.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultCenter",
+          "type": "LatLng",
+          "required": false,
+          "description": "Where the map starts while there are no corners. Without it, the map starts at `others`.",
+          "source": "kit"
+        },
+        {
+          "name": "gestures",
+          "type": "\"cooperative\" | \"greedy\"",
+          "required": false,
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the area without letting anyone change it.",
+          "source": "kit"
+        },
+        {
+          "name": "others",
+          "type": "readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]",
+          "required": false,
+          "default": "[]",
+          "description": "Areas shown for reference, such as the neighbouring zones. They cannot be changed here.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapAreaTone",
+          "required": false,
+          "default": "1",
+          "description": "Colour of the area, from 1 to 8.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-marker",
+      "component": "MapMarker",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A pin on a MapView, optionally numbered.",
+      "docs": "A pin on a MapView, optionally numbered. With `onPress` it is a button with a target of at least 48 px that answers\nEnter and Space; Tab reaches the markers and arrow keys move between them, the way Google Maps works everywhere.",
+      "whenToUse": [
+        "Use MapMarker when composing MapView.",
+        "Show where records are: the stops of a day, a customer's address, a service area.",
+        "Draw a planned route, with a number on every stop."
+      ],
+      "whenNotToUse": [
+        "Use MapView for the complete pattern rather than MapMarker alone.",
+        "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
+        "An address as text only — use AddressFields or a link to the maps app.",
+        "Turn-by-turn navigation — open the maps app on the device."
+      ],
+      "keyboard": [
+        "Tab — moves to the map, its zoom and fit buttons, and every marker with onPress",
+        "Arrow keys — move the map while it has focus; + and - zoom",
+        "Enter / Space — press the focused marker or button"
+      ],
+      "tokens": [
+        "background-sunken",
+        "background-raised",
+        "background-control",
+        "primary",
+        "foreground-tertiary",
+        "radius-control",
+        "size-step-12"
+      ],
+      "related": [
+        "MapSplit",
+        "MapPinPicker",
+        "EmptyState",
+        "AddressFields"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-view.examples.tsx",
+      "examples": [
+        {
+          "name": "One address",
+          "description": "One point in `fitTo` opens the map at street level. Without `onPress` the marker is a picture, not a button. It needs a key to draw the map.",
+          "code": "<div className=\"flex h-(--size-step-80)\">\n  <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>\n    <MapMarker position={address.position} label={address.name} />\n  </MapView>\n</div>"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the place. Announced to screen readers, and shown above the pin while it is selected.",
+          "source": "kit"
+        },
+        {
+          "name": "position",
+          "type": "LatLng",
+          "required": true,
+          "description": "Where the tip of the pin stands.",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "LucideIcon",
+          "required": false,
+          "description": "Icon inside the pin when there is no number.",
+          "source": "kit"
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the label, enlarges the pin and brings it to the front.",
+          "source": "kit"
+        },
+        {
+          "name": "number",
+          "type": "number",
+          "required": false,
+          "description": "Number inside the pin, such as the order of a stop. It is announced before the label.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Makes the marker a button. Without it the marker is only a picture.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "MapMarkerTone",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-pin-picker",
+      "component": "MapPinPicker",
+      "importPath": "@revido/kit/map",
+      "category": "forms",
+      "status": "beta",
+      "description": "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "docs": "Lets someone choose one exact point on a map: with a tap, with the arrow keys, from the device's location or from the\ncenter of the map. It fills a flex or grid parent; give that parent a height of 30rem or more, so the map keeps its\nsize when the buttons wrap on a phone. Use it where a street address is not exact enough, such as an entrance or a\nloading dock. To show a place without changing it, use MapView with a MapMarker.",
+      "whenToUse": [
+        "Set an exact point that a street address cannot give, such as an entrance or a loading dock.",
+        "Correct a point that was found from an address."
+      ],
+      "whenNotToUse": [
+        "A postal address — use AddressFields.",
+        "Places that nobody changes — use MapView with MapMarker."
+      ],
+      "keyboard": [
+        "Arrow keys — move the focused point by 10 pixels",
+        "Shift + arrow keys — move it by 50 pixels",
+        "Enter / Space — center the map on the focused point"
+      ],
+      "tokens": [
+        "background-sunken",
+        "primary",
+        "background-raised",
+        "ring"
+      ],
+      "related": [
+        "MapView",
+        "AddressFields"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Entrance of the building"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/map/map-pin-picker.examples.tsx",
+      "examples": [
+        {
+          "name": "Empty",
+          "description": "No point yet: the map starts at defaultCenter. The parent gives the height; 30rem leaves room for the map and wrapped buttons on a phone.",
+          "code": "<MapProvider apiKey={mapsKey} mapId={mapId}>\n  <div className=\"flex h-(--size-step-120) min-w-0\">\n    <MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={{ lat: 52.3702, lng: 4.8952 }} />\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "Placed",
+          "description": "Opens at the point, close enough to read street names.",
+          "code": "<MapPinPicker label=\"Entrance of the building\" value={{ lat: 52.3731, lng: 4.8926 }} onChange={setPoint} defaultCenter={city} />"
+        },
+        {
+          "name": "Disabled",
+          "description": "Shows the point; nobody can move it.",
+          "code": "<MapPinPicker label=\"Entrance of the building\" value={point} onChange={setPoint} defaultCenter={city} isDisabled />"
+        },
+        {
+          "name": "With device location",
+          "description": "onLocate adds the button. Reject when the position is unavailable or not allowed, and the picker says so.",
+          "code": "<MapPinPicker\n  label=\"Entrance of the building\"\n  value={point}\n  onChange={setPoint}\n  defaultCenter={city}\n  onLocate={() => new Promise((resolve, reject) => {\n    navigator.geolocation.getCurrentPosition(\n      ({ coords }) => resolve({ lat: coords.latitude, lng: coords.longitude }),\n      reject,\n      { enableHighAccuracy: true, timeout: 10_000 },\n    );\n  })}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "defaultCenter",
+          "type": "LatLng",
+          "required": true,
+          "description": "Where the map starts while there is no point.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being placed, for screen readers, e.g. \"Entrance of the building\".",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: LatLng) => void",
+          "required": true,
+          "description": "Called with every new point, rounded to 6 decimals (about 10 cm).",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "LatLng | null",
+          "required": true,
+          "description": "The chosen point, or null while there is none.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "MapArea and MapRoute elements shown for reference, such as delivery zones. Without `onPress`, a press on them sets the point.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultZoom",
+          "type": "number",
+          "required": false,
+          "default": "12",
+          "description": "Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the point without letting anyone move it.",
+          "source": "kit"
+        },
+        {
+          "name": "onLocate",
+          "type": "(() => Promise<LatLng>)",
+          "required": false,
+          "description": "Adds a \"Use my location\" button. Resolve with the device's position; reject when it is unavailable.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-provider",
+      "component": "MapProvider",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Gives every map below it one Google Maps key and map ID.",
+      "docs": "Gives every map below it one Google Maps key and map ID. Google's code is loaded once, when the first map appears,\nin the language of the Kit locale; pages without a map download nothing.",
+      "whenToUse": [
+        "Use MapProvider when composing MapView.",
+        "Show where records are: the stops of a day, a customer's address, a service area.",
+        "Draw a planned route, with a number on every stop."
+      ],
+      "whenNotToUse": [
+        "Use MapView for the complete pattern rather than MapProvider alone.",
+        "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
+        "An address as text only — use AddressFields or a link to the maps app.",
+        "Turn-by-turn navigation — open the maps app on the device."
+      ],
+      "keyboard": [
+        "Tab — moves to the map, its zoom and fit buttons, and every marker with onPress",
+        "Arrow keys — move the map while it has focus; + and - zoom",
+        "Enter / Space — press the focused marker or button"
+      ],
+      "tokens": [
+        "background-sunken",
+        "background-raised",
+        "background-control",
+        "primary",
+        "foreground-tertiary",
+        "radius-control",
+        "size-step-12"
+      ],
+      "related": [
+        "MapSplit",
+        "MapPinPicker",
+        "EmptyState",
+        "AddressFields"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-view.examples.tsx",
+      "examples": [
+        {
+          "name": "Without a key",
+          "description": "With `apiKey` undefined nothing is requested from Google, and the map's own space says it is not set up yet. The rest of the page keeps working, also in tests and on a new developer's computer.",
+          "code": "<MapProvider apiKey={undefined} mapId={googleMapId}>\n  <div className=\"flex h-(--size-step-80)\">\n    <MapView label=\"Service area\" defaultCenter={{ lat: 52.0907, lng: 5.1214 }} />\n  </div>\n</MapProvider>"
+        }
+      ],
+      "props": [
+        {
+          "name": "apiKey",
+          "type": "string | undefined",
+          "required": true,
+          "description": "Browser key for the Google Maps JavaScript API. Every visitor can read it, so restrict it to that one API and to\nyour own addresses. Without a key, maps show a designed \"not set up\" state and request nothing.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map.",
+          "source": "kit"
+        },
+        {
+          "name": "mapId",
+          "type": "string",
+          "required": true,
+          "description": "Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-route",
+      "component": "MapRoute",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic.",
+      "docs": "A driven route on a MapView: a solid line with a light edge, so it stays readable on roads and on live traffic.\nIt says nothing to screen readers; give the distance, time and stops as text next to the map.",
+      "whenToUse": [
+        "Use MapRoute when composing MapView.",
+        "Show where records are: the stops of a day, a customer's address, a service area.",
+        "Draw a planned route, with a number on every stop."
+      ],
+      "whenNotToUse": [
+        "Use MapView for the complete pattern rather than MapRoute alone.",
+        "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
+        "An address as text only — use AddressFields or a link to the maps app.",
+        "Turn-by-turn navigation — open the maps app on the device."
+      ],
+      "keyboard": [
+        "Tab — moves to the map, its zoom and fit buttons, and every marker with onPress",
+        "Arrow keys — move the map while it has focus; + and - zoom",
+        "Enter / Space — press the focused marker or button"
+      ],
+      "tokens": [
+        "background-sunken",
+        "background-raised",
+        "background-control",
+        "primary",
+        "foreground-tertiary",
+        "radius-control",
+        "size-step-12"
+      ],
+      "related": [
+        "MapSplit",
+        "MapPinPicker",
+        "EmptyState",
+        "AddressFields"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-view.examples.tsx",
+      "examples": [
+        {
+          "name": "Delivery day",
+          "description": "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
+          "code": "<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>\n  <div className=\"flex h-(--size-step-128)\">\n    <MapView label=\"Today's deliveries\" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>\n      <MapRoute path={encodedPolyline} />\n      <MapMarker position={depot} label=\"Start: depot\" icon={Home} tone=\"neutral\" />\n      {stops.map((stop, index) => (\n        <MapMarker\n          key={stop.id}\n          position={stop.position}\n          label={stop.name}\n          number={index + 1}\n          isSelected={stop.id === selectedId}\n          onPress={() => setSelectedId(stop.id)}\n        />\n      ))}\n      <MapMarker position={garage} label=\"End: garage\" icon={Flag} tone=\"neutral\" />\n    </MapView>\n  </div>\n</MapProvider>"
+        }
+      ],
+      "props": [
+        {
+          "name": "path",
+          "type": "string | readonly LatLng[]",
+          "required": true,
+          "description": "The line to draw: points in order, or the encoded polyline that Google's routing services return.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"neutral\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "`primary` for the route in use, `neutral` for one that is done or only offered.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-split",
+      "component": "MapSplit",
+      "importPath": "@revido/kit/map",
+      "category": "layout",
+      "status": "beta",
+      "description": "A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "docs": "A list and a map of the same places. From 1024 px they stand side by side; below that a switch shows one at a time,\nand the other keeps its state. It fills a flex or grid parent; give that parent a height, so the list scrolls inside\nit. A map is created only once its side is shown, so Google does not charge for a map nobody opened.\n\nUse it for the stops of a day or the addresses of a team. For a map alone, use MapView.",
+      "whenToUse": [
+        "Plan or follow a day of stops: the order in a list, the places on a map.",
+        "Let people find a record by name or by where it is."
+      ],
+      "whenNotToUse": [
+        "A map alone — use MapView.",
+        "Two panes that are not a list and a map — use ResizablePanelGroup."
+      ],
+      "keyboard": [
+        "← / → — move between the list and map choices of the switch on small screens",
+        "Enter / Space — show the focused choice",
+        "Tab — from the switch into the side that is shown; the hidden side is skipped"
+      ],
+      "tokens": [
+        "background-inset",
+        "background-raised",
+        "radius-pill",
+        "size-step-12"
+      ],
+      "related": [
+        "MapView",
+        "ListView",
+        "SegmentedControl"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-split.examples.tsx",
+      "examples": [
+        {
+          "name": "Reorder a delivery day",
+          "description": "Eighteen stops. `onReorder` on the ListView changes the order, and the markers and the route follow because both sides read the same array. The live map needs a key; the list works without one.",
+          "code": "const numbered = stops.map((stop, index) => ({ ...stop, number: index + 1 }));\n\n<div className=\"flex h-(--size-step-160)\">\n  <MapSplit\n    listLabel=\"Stops\"\n    mapLabel=\"Map\"\n    list={\n      <ListView\n        aria-label=\"Stops in driving order\"\n        items={numbered}\n        selectionMode=\"none\"\n        onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}\n      >\n        {(stop) => (\n          <ListRow\n            id={stop.id}\n            title={stop.name}\n            subtitle={stop.area}\n            leading={{ kind: \"icon\", icon: <span className=\"text-xs font-semibold tabular-nums\">{stop.number}</span> }}\n          />\n        )}\n      </ListView>\n    }\n    map={\n      <MapView label=\"Route of the day\" defaultCenter={depot} fitTo={stops.map((stop) => stop.position)}>\n        <MapRoute path={stops.map((stop) => stop.position)} />\n        {numbered.map((stop) => (\n          <MapMarker key={stop.id} position={stop.position} label={stop.name} number={stop.number} />\n        ))}\n      </MapView>\n    }\n  />\n</div>"
+        },
+        {
+          "name": "Open a row on the map",
+          "description": "Control `view` to show the map when someone presses a row on a phone. On a wide screen both sides are already there, so only the selected marker changes. The live map needs a key.",
+          "code": "const [view, setView] = useState<\"list\" | \"map\">(\"list\");\n\n<MapSplit\n  listLabel=\"Addresses\"\n  mapLabel=\"Map\"\n  view={view}\n  onViewChange={setView}\n  list={\n    <ListView\n      aria-label=\"Addresses\"\n      items={addresses}\n      selectionMode=\"none\"\n      onAction={(key) => {\n        setSelectedId(String(key));\n        setView(\"map\");\n      }}\n    >\n      {(address) => <ListRow id={address.id} title={address.name} />}\n    </ListView>\n  }\n  map={\n    <MapView label=\"Addresses on the map\" defaultCenter={center} fitTo={addresses.map((address) => address.position)}>\n      {addresses.map((address) => (\n        <MapMarker\n          key={address.id}\n          position={address.position}\n          label={address.name}\n          isSelected={address.id === selectedId}\n          onPress={() => setSelectedId(address.id)}\n        />\n      ))}\n    </MapView>\n  }\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "list",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The list side, usually a ListView of the same places the map shows. It scrolls on its own.",
+          "source": "kit"
+        },
+        {
+          "name": "listLabel",
+          "type": "string",
+          "required": true,
+          "description": "Name of the list, for the switch and for screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "map",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The map side, usually one MapView.",
+          "source": "kit"
+        },
+        {
+          "name": "mapLabel",
+          "type": "string",
+          "required": true,
+          "description": "Name of the map, for the switch and for screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "onViewChange",
+          "type": "((view: \"list\" | \"map\") => void)",
+          "required": false,
+          "description": "Called when someone switches sides.",
+          "source": "kit"
+        },
+        {
+          "name": "view",
+          "type": "\"list\" | \"map\"",
+          "required": false,
+          "description": "Which side small screens show. Leave it out to let the component remember it.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "map-view",
+      "component": "MapView",
+      "importPath": "@revido/kit/map",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",
+      "docs": "A Google map that fills a flex or grid parent; give that parent a height (elsewhere it is 16rem high). It follows the\nKit's light or dark mode and language, and shows its own loading, offline, failed and not-set-up states in the same\nspace, so the page never moves.\n\nThe map is created the first time it is actually visible, and closed maps are reused, because Google charges for\nevery map created. Google's logo and terms stay visible, as its terms require.",
+      "whenToUse": [
+        "Show where records are: the stops of a day, a customer's address, a service area.",
+        "Draw a planned route, with a number on every stop."
+      ],
+      "whenNotToUse": [
+        "A list of the same places next to the map — use MapSplit.",
+        "Choosing a point on the map — use MapPinPicker.",
+        "An address as text only — use AddressFields or a link to the maps app.",
+        "Turn-by-turn navigation — open the maps app on the device."
+      ],
+      "keyboard": [
+        "Tab — moves to the map, its zoom and fit buttons, and every marker with onPress",
+        "Arrow keys — move the map while it has focus; + and - zoom",
+        "Enter / Space — press the focused marker or button"
+      ],
+      "tokens": [
+        "background-sunken",
+        "background-raised",
+        "background-control",
+        "primary",
+        "foreground-tertiary",
+        "radius-control",
+        "size-step-12"
+      ],
+      "related": [
+        "MapSplit",
+        "MapPinPicker",
+        "EmptyState",
+        "AddressFields"
+      ],
+      "subcomponents": [
+        "MapProvider",
+        "MapMarker",
+        "MapRoute"
+      ],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/map/map-view.examples.tsx",
+      "examples": [
+        {
+          "name": "Delivery day",
+          "description": "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
+          "code": "<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>\n  <div className=\"flex h-(--size-step-128)\">\n    <MapView label=\"Today's deliveries\" defaultCenter={depot} fitTo={[depot, ...stops.map((stop) => stop.position), garage]} showTraffic>\n      <MapRoute path={encodedPolyline} />\n      <MapMarker position={depot} label=\"Start: depot\" icon={Home} tone=\"neutral\" />\n      {stops.map((stop, index) => (\n        <MapMarker\n          key={stop.id}\n          position={stop.position}\n          label={stop.name}\n          number={index + 1}\n          isSelected={stop.id === selectedId}\n          onPress={() => setSelectedId(stop.id)}\n        />\n      ))}\n      <MapMarker position={garage} label=\"End: garage\" icon={Flag} tone=\"neutral\" />\n    </MapView>\n  </div>\n</MapProvider>"
+        },
+        {
+          "name": "One address",
+          "description": "One point in `fitTo` opens the map at street level. Without `onPress` the marker is a picture, not a button. It needs a key to draw the map.",
+          "code": "<div className=\"flex h-(--size-step-80)\">\n  <MapView label={`Map of ${address.name}`} defaultCenter={address.position} fitTo={[address.position]}>\n    <MapMarker position={address.position} label={address.name} />\n  </MapView>\n</div>"
+        },
+        {
+          "name": "Without a key",
+          "description": "With `apiKey` undefined nothing is requested from Google, and the map's own space says it is not set up yet. The rest of the page keeps working, also in tests and on a new developer's computer.",
+          "code": "<MapProvider apiKey={undefined} mapId={googleMapId}>\n  <div className=\"flex h-(--size-step-80)\">\n    <MapView label=\"Service area\" defaultCenter={{ lat: 52.0907, lng: 5.1214 }} />\n  </div>\n</MapProvider>"
+        }
+      ],
+      "props": [
+        {
+          "name": "defaultCenter",
+          "type": "LatLng",
+          "required": true,
+          "description": "Where the map starts when there is nothing to fit.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What the map shows, for screen readers, e.g. \"Today's deliveries\".",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "MapMarker and MapRoute elements. They appear once the map does.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes for the frame, such as a corner radius. Size it through its parent. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultZoom",
+          "type": "number",
+          "required": false,
+          "default": "12",
+          "description": "Zoom to start with when there is nothing to fit, from 0 (the world) to 21 (a building).",
+          "source": "kit"
+        },
+        {
+          "name": "fitTo",
+          "type": "readonly LatLng[]",
+          "required": false,
+          "description": "Points to bring into view: one shows its street, several show them all. The map moves again only when the points\nchange, or its size does before anyone moved it, so it never jumps while someone looks around. A \"Fit to view\" button brings them back.",
+          "source": "kit"
+        },
+        {
+          "name": "gestures",
+          "type": "\"cooperative\" | \"greedy\"",
+          "required": false,
+          "default": "\"cooperative\"",
+          "description": "`cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only\nwhere the map fills the screen and there is no page to scroll.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "((at: LatLng) => void)",
+          "required": false,
+          "description": "Called with the place someone pressed on the map itself, not on a marker.",
+          "source": "kit"
+        },
+        {
+          "name": "showTraffic",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draw live traffic on the roads.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "menu",
       "component": "Menu",
       "category": "overlays",
@@ -21351,7 +22534,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
-      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
+      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows\nand buttons follow the step: a typed 15 stays 15. Tabular numerals.\n\n`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not\nallow are rounded when the field loses focus.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
         "ERP rates, capacity, estimates, billing and time entry."
@@ -21373,6 +22556,7 @@
         "size-control"
       ],
       "related": [
+        "CurrencyField",
         "Slider",
         "Input"
       ],
@@ -21382,7 +22566,8 @@
           "type": "select",
           "options": [
             "md",
-            "compact"
+            "compact",
+            "lg"
           ],
           "default": "md"
         },
@@ -21441,8 +22626,8 @@
         },
         {
           "name": "Quantity with stepper",
-          "description": "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-          "code": "<NumberField label=\"Seats\" showStepper minValue={1} maxValue={50} />"
+          "description": "− / + buttons for small quantities. `size=\"lg\"` puts a 44px button on each side for touch. `separators` states how numbers are written for a language the browser has no data for, so `3,80` stays 3.8.",
+          "code": "<NumberField label=\"Seats\" showStepper minValue={1} maxValue={50} />\n<NumberField label=\"Weight\" endAdornment=\"kg\" size=\"lg\" align=\"end\" showStepper step={0.5}\n  separators={{ decimal: \",\", group: \".\" }} />"
         },
         {
           "name": "Percentage and validation",
@@ -21521,6 +22706,13 @@
           "source": "kit"
         },
         {
+          "name": "separators",
+          "type": "NumberSeparators",
+          "required": false,
+          "description": "The characters numbers are written with, such as `{ decimal: \",\", group: \".\" }`. Default: the locale's. Set them\nfor a language the browser has no number data for (Chromium then quietly uses English), such as Albanian.",
+          "source": "kit"
+        },
+        {
           "name": "shape",
           "type": "ControlShape",
           "required": false,
@@ -21533,7 +22725,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
           "source": "kit"
         },
         {
@@ -21541,7 +22733,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides.",
           "source": "kit"
         },
         {
@@ -21655,13 +22847,6 @@
           "type": "((value: number) => void)",
           "required": false,
           "description": "Handler that is called when the value changes.",
-          "source": "react-aria"
-        },
-        {
-          "name": "render",
-          "type": "DOMRenderFunction<\"div\", NumberFieldRenderProps>",
-          "required": false,
-          "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
         },
         {
@@ -22020,7 +23205,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Reuse the same marks in rows and summaries, so a value looks the same everywhere.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -22103,7 +23288,6 @@
       "status": "stable",
       "description": "Shared option row anatomy.",
       "docs": "Shared option row anatomy. Interactive parents own focus and selection;\nthis renderer owns all leading, label, shortcut and selection metrics.\nCustom lists can use textSlots for React Aria or ordinary spans otherwise.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use OptionItemContent when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -22284,7 +23468,6 @@
       "status": "stable",
       "description": "The same decorative 16px leading box in lists, selected values and chips.",
       "docs": "The same decorative 16px leading box in lists, selected values and chips.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use OptionLeadingContent when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -22326,7 +23509,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -22870,12 +24053,12 @@
         {
           "name": "Page header with sidebar",
           "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         },
         {
           "name": "Rev page focus order",
           "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
         },
         {
           "name": "Inline accessory at 320px",
@@ -24213,6 +25396,13 @@
           "source": "kit"
         },
         {
+          "name": "countryNames",
+          "type": "CountryNames",
+          "required": false,
+          "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders.",
+          "source": "kit"
+        },
+        {
           "name": "defaultCountry",
           "type": "PhoneFieldCountry",
           "required": false,
@@ -24323,7 +25513,7 @@
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
           "default": "\"md\"",
-          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. On touch screens the text of `lg` is 16px, so iPhones do not zoom in.",
           "source": "kit"
         },
         {
@@ -24688,7 +25878,6 @@
       "status": "stable",
       "description": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
       "docs": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
-      "isTypeOnly": true,
       "whenToUse": [
         "Use PriorityIcon when composing Option.",
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
@@ -24730,7 +25919,7 @@
         {
           "name": "Option marks outside a picker",
           "description": "Shows PriorityIcon in the Option pattern. Use it when composing that part of Option.",
-          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
+          "code": "<OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n<OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n<OptionLeadingContent leading={{ kind: \"avatar\", name: \"Priya Nair\" }} />\n<PriorityIcon level=\"high\" />\n<PropertySelect label=\"Status\" value=\"todo\" onChange={setStatus} options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />"
         }
       ],
       "props": [
@@ -27298,7 +28487,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).",
-      "docs": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.",
+      "docs": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Use RangeCalendar when composing Calendar.",
         "Inline date picking where the calendar is the main input (scheduling, availability).",
@@ -27371,6 +28560,14 @@
           "required": false,
           "default": "true",
           "description": "The \"Today\" button and selection summary under the grid. Default true.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "CalendarSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
           "source": "kit"
         },
         {
@@ -27689,7 +28886,7 @@
         {
           "name": "Record inside another panel",
           "description": "Shows RecordCommentStream in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         }
       ],
       "props": [
@@ -27697,7 +28894,7 @@
           "name": "composer",
           "type": "ReactNode",
           "required": true,
-          "description": "Composer node placed in record comment stream; provide it when users can add a comment.",
+          "description": "The comment composer, below the stream.",
           "source": "kit"
         },
         {
@@ -27711,21 +28908,21 @@
           "name": "filter",
           "type": "StreamFilter",
           "required": false,
-          "description": "Current comment filter in record comment stream; set it when showing a subset of activity.",
+          "description": "The filter, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onFilterChange",
           "type": "((filter: StreamFilter) => void)",
           "required": false,
-          "description": "Handle filter Change from the record comment stream; provide it when the application needs to respond to that interaction.",
+          "description": "Called when someone picks another filter.",
           "source": "kit"
         },
         {
           "name": "pinned",
           "type": "{ first?: boolean; latest?: number; }",
           "required": false,
-          "description": "Pinned comment content in record comment stream; provide it when important context must stay above the stream.",
+          "description": "What stays visible while the rest is collapsed: the first item, and how many of the latest.",
           "source": "kit"
         },
         {
@@ -27758,7 +28955,7 @@
           "type": "number",
           "required": false,
           "default": "100",
-          "description": "Item-count threshold for virtualizing record comment stream; lower it when a long activity stream needs efficient rendering.",
+          "description": "The list is virtualized above this many items.",
           "source": "kit"
         }
       ],
@@ -27818,7 +29015,7 @@
         {
           "name": "Decision with checklist",
           "description": "Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={{ label: \"Submit for QA\", onPress: submitForQa }} />}>{description}</RecordDrawer>"
         }
       ],
       "props": [
@@ -27977,7 +29174,7 @@
         {
           "name": "Decision with checklist",
           "description": "Callout feedback and explicit readiness share the drawer banner gutter.",
-          "code": "<RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={{ label: \"Submit for QA\", onPress: submitForQa }} />}>{description}</RecordDrawer>"
         },
         {
           "name": "Comment visibility",
@@ -27987,7 +29184,7 @@
         {
           "name": "Record inside another panel",
           "description": "Set embedded when the surface around it already owns focus and closing.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         },
         {
           "name": "Rename in place",
@@ -28623,7 +29820,7 @@
         {
           "name": "Record inside another panel",
           "description": "Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.",
-          "code": "<RecordDrawer embedded isOpen recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\" }} />\n</RecordDrawer>"
+          "code": "<RecordDrawer embedded isOpen onOpenChange={setOpen} recordType=\"feature\" title=\"Client portal launch\">\n  <RecordPropertyBarEnd>5 of 8 tasks done</RecordPropertyBarEnd>\n  <RecordSection title=\"Scope\">Invoices, files and updates in one place.</RecordSection>\n  <RecordDecisionBar tone=\"info\" message=\"Harbor Studio approved the design.\" />\n  <RecordCommentStream items={[]} composer=\"Comments open when the build starts.\" />\n  <RecordFooter primary={{ label: \"Start build\", onPress: startBuild }} />\n</RecordDrawer>"
         }
       ],
       "props": [
@@ -32454,7 +33651,7 @@
         {
           "name": "Page header with sidebar",
           "description": "Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         }
       ],
       "props": [
@@ -33130,7 +34327,7 @@
         {
           "name": "In the view toolbar",
           "description": "Change the order and watch the list and the button follow.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n</Toolbar>"
         },
         {
           "name": "Sort clients",
@@ -36412,7 +37609,7 @@
       "category": "forms",
       "status": "beta",
       "description": "A labelled time-of-day field with editable hour, minute and second segments.",
-      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.",
+      "docs": "A time-of-day field with editable hour, minute and optional second segments,\na visible label and help/error rows. 32px, 6px radius.\n\nUse for a clock time in a form (opening hours, an appointment, a reminder).\nSegment names (\"hour\", \"minute\") follow the locale. For a language the browser\ndoes not know, translate `Hour`, `Minute`, `Second` and `AM/PM` in the Kit's messages.\nFor a date with a time use DatePicker with `granularity`; for a duration use\nNumberField with a unit.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "A clock time in a form: opening hours, an appointment, a reminder.",
         "Editing just the time part of a value the app owns."
@@ -36535,11 +37732,18 @@
           "source": "kit"
         },
         {
+          "name": "shouldForceLeadingZeros",
+          "type": "boolean",
+          "required": false,
+          "description": "Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px.",
+          "description": "`md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high.",
           "source": "kit"
         },
         {
@@ -37078,7 +38282,7 @@
         {
           "name": "View controls",
           "description": "Filter, sort and display controls with active chips and Reset view.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n  <ToolbarSeparator />\n  <DisplayOptions … />\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>"
         },
         {
           "name": "Filter bar",
@@ -37176,7 +38380,7 @@
         {
           "name": "View toolbar (filter · sort · display · reset)",
           "description": "Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
         }
       ],
       "props": [

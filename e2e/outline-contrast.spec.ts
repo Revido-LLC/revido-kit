@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./test";
 
 /**
  * The outline lines are meaning-bearing graphics with no text beside them (WCAG 1.4.11, 3:1).

@@ -18,7 +18,7 @@
     {
       "path": "components/attachment-chip.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-chip\nimport { AttachmentChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-chip\n// Supply your own: file, removeFile\nimport { AttachmentChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
     }
   ],
   "meta": {

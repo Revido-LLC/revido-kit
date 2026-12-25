@@ -44,7 +44,7 @@ Shows RecordDecisionBar in the RecordDrawer pattern. Use it when composing that 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={{ label: "Submit for QA", onPress: submitForQa }} />}>{description}</RecordDrawer>
 ```
 
 ## Tokens

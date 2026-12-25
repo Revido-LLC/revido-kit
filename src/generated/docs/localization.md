@@ -30,6 +30,34 @@ KitRenderer's `renderPlaceholder(type, diagnostics)` replaces the entire fallbac
 <KitRenderer spec={spec} renderPlaceholder={() => <p role="status">Deze inhoud is niet beschikbaar.</p>} />
 ```
 
+## Languages the browser does not know
+
+Browsers have no data for some languages, and then quietly use English or codes: Chromium has none for Albanian (`sq`), Icelandic (`is`) or Macedonian (`mk`). An app in such a language supplies three things itself.
+
+- **Numbers:** `separators={{ decimal: ",", group: " " }}` on NumberField and CurrencyField.
+- **Countries:** `countryNames={{ AL: "Shqipëri" }}`, or a function, on PhoneField and CountrySelect.
+- **Dates and times:** message keys. They only take effect once translated; until then the browser's and React Aria's own words are used. A list has its names in the order of the key, separated by commas; a list with a name missing is ignored.
+
+```tsx
+const sq = {
+  "January, February, March, April, May, June, July, August, September, October, November, December":
+    "janar, shkurt, mars, prill, maj, qershor, korrik, gusht, shtator, tetor, nëntor, dhjetor",
+  "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec": "jan, shk, mar, pri, maj, qer, kor, gus, sht, tet, nën, dhj",
+  "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday": "e hënë, e martë, e mërkurë, e enjte, e premte, e shtunë, e diel",
+  "Mon, Tue, Wed, Thu, Fri, Sat, Sun": "Hën, Mar, Mër, Enj, Pre, Sht, Die",
+  "{month}/{day}/{year}": "{day}.{month}.{year}", // order and separators of a typed date
+  "{month} {year}": "{month} {year}", // calendar title
+  "{weekday}, {month} {day}, {year}": "{weekday}, {day} {month} {year}", // spoken name of a day
+  "{weekday}, {month} {day}": "{weekday}, {day} {month}", // summary under the calendar
+  "Previous": "Mbrapa", "Next": "Para", "Calendar": "Kalendari",
+  "Day": "Dita", "Month": "Muaji", "Year": "Viti", "Hour": "Ora", "Minute": "Minuta", "Second": "Sekonda",
+} satisfies KitMessages;
+```
+
+`dd`, `mm` and `yyyy` are the placeholders of an empty date, `Empty` its spoken value, and `Today, {date}`, `{date} selected`, `Today, {date} selected`, `First available date` and `Last available date` complete the spoken name of a day. `Increase {label}` and `Decrease {label}` name NumberField's buttons. The month names are Gregorian; other calendars keep the browser's names.
+
+React Aria's live announcements (the month after paging, the chosen date) and its hints for selecting a range cannot be replaced and stay in the languages it ships.
+
 ## Every message key
 
 This table is generated from the source by `pnpm build`; do not edit it.
@@ -63,7 +91,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
 | button/button | `(opens in a new tab)`; `Enter` |
 | button/hold-to-confirm-button | `Press and hold for {seconds} seconds to confirm.` |
-| calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `Last 30 days`; `Last 7 days`; `Last month`; `Later years`; `Next year`; `Pick an end date`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Year to date`; `{count} day`; `{count} days` |
+| calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `First available date`; `Last 30 days`; `Last 7 days`; `Last available date`; `Last month`; `Later years`; `Next`; `Next year`; `Pick an end date`; `Previous`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Today, {date}`; `Today, {date} selected`; `Year to date`; `{count} day`; `{count} days`; `{date} selected` |
 | callout/callout | `Dismiss message`; `Hide details`; `Show details` |
 | callout/checklist | `Add`; `Blocked`; `Done`; `Missing`; `Open`; `Optional`; `Requirements`; `Requirements ready`; `Show {count} more requirements`; `To do`; `{action} {label}`; `{count} done` |
 | card/collapsible-card | `Hide details`; `Show details` |
@@ -82,9 +110,11 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | conversation-empty/conversation-empty | `Suggestions` |
 | conversation/conversation-outline | `Your messages`; `Your questions` |
 | conversation/conversation | `Conversation`; `Jump to latest` |
+| currency-field/currency-field | `Enter a number without a minus sign.`; `Enter a valid amount.`; `Enter a whole number, without decimals.`; `Enter an amount.`; `Enter {max} or less.`; `Enter {min} or more.`; `Use at most {count} decimal.`; `Use at most {count} decimals.` |
 | data-grid/data-grid | `Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.`; `Cancel`; `Checked`; `Could not save`; `Editing disabled`; `Enter`; `Loading {label}`; `No records`; `Open`; `Open row {row}`; `Read only`; `Record`; `Resize {label}`; `Retry`; `Save`; `Saving {column}, row {row}`; `Select all rows`; `Select row {row}`; `Tab`; `Unchecked`; `{column}, row {row}`; `{column}, row {row} could not be saved`; `{column}, row {row} saved`; `{column}, row {row}: {error}`; `{label} columns` |
 | data-table/data-table | `Loading`; `Loading {label}`; `No rows`; `Select {row}` |
-| date-picker/date-picker | `Add date`; `Add dates`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |
+| date-picker/date-picker | `Add date`; `Add dates`; `Calendar`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |
+| date-picker/date-segment | `AM/PM`; `Day`; `Empty`; `Hour`; `Minute`; `Month`; `Second`; `Year`; `dd`; `mm`; `yyyy` |
 | description-list/description-list | `None` |
 | dialog/dialog | `Cancel` |
 | disclosure/disclosure | `No {label} yet`; `items`; `{count} items` |
@@ -93,7 +123,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editable-title/editable-title | `Edit {label}`; `Enter`; `Name…` |
 | file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{label} errors` |
 | file-preview/file-preview-dialog | `Download`; `Download the file to open it on your device.`; `Loading preview…`; `Preview isn't available for {type} files`; `Preview unavailable` |
-| file-preview/file-preview | `1 page`; `Archive`; `File`; `Fit to view`; `Fit to width`; `Loading preview…`; `PDF`; `Page {page} of {total}`; `Presentation`; `Showing {shown} of {total} pages. Download the file to see the rest.`; `Spreadsheet`; `Zoom in`; `Zoom out`; `{count} pages` |
+| file-preview/file-preview | `1 page`; `Archive`; `File`; `Fit to view`; `Fit to width`; `Loading preview…`; `Open in new tab`; `PDF`; `Page {page} of {total}`; `Presentation`; `Showing {shown} of {total} pages. Download the file to see the rest.`; `Spreadsheet`; `Zoom in`; `Zoom out`; `{count} pages` |
 | filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Backspace`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
 | grouped-bar-chart/grouped-bar-chart | `Category`; `Grouped bar chart`; `No data to display`; `{name} data` |
 | hover-card/hover-card | `Preview` |
@@ -111,6 +141,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
 | model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
 | multi-combobox/multi-combobox | `Backspace`; `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
+| number-field/number-field | `Decrease {label}`; `Increase {label}` |
 | one-time-code-field/one-time-code-field | `Backspace`; `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
 | page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
@@ -178,6 +209,14 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editor/text-style-controls | `Default`; `Font`; `Font size`; `Highlight color`; `Text color` |
 | editor/types | `Basic blocks`; `Lists`; `Other` |
 | editor/video-field | `Cancel`; `Embed video`; `Enter`; `Use a YouTube, Vimeo, or Loom URL.`; `Video URL`; `https://…` |
+| map/google-loader | `failed` |
+| map/map-area-editor | `Add a corner between corners {from} and {to}`; `Arrow keys move this corner, Delete removes it.`; `Backspace`; `Clear`; `Corner {index} of {total}`; `Drag a corner to move it, or tap the map to add one.`; `Drag the corner or use the arrow keys to move it.`; `Enter`; `Enter adds a corner here.`; `Remove corner`; `Start with a square`; `Tab`; `Tap the map to add the first corner.`; `Tap the map to add the next corner.`; `The outline crosses itself`; `This area has {count} corners, the most it can have.`; `Undo` |
+| map/map-pin-picker | `Couldn't find your location. Tap the map instead.`; `Tap the map or use the arrow keys to move the point.`; `Tap the map to set the point.`; `Use my location`; `Use the center of the map` |
+| map/map-provider | `failed` |
+| map/map-split | `List or map` |
+| map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out`; `failed` |
+| map/types | `failed` |
+| lib/date-names | `Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec`; `January, February, March, April, May, June, July, August, September, October, November, December`; `Mon, Tue, Wed, Thu, Fri, Sat, Sun`; `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`; `{month} {year}`; `{month}/{day}/{year}`; `{weekday}, {month} {day}`; `{weekday}, {month} {day}, {year}` |
 <!-- /generated:messages -->
 
 ## Existing overrides retained

@@ -55,6 +55,20 @@ function literalPreviews(source: string): Map<string, string> {
   return result;
 }
 
+/** A literal prop value; `{ label: "Save", onPress: save }` counts without its handlers, which a spec cannot hold. */
+function literalProp(node: ts.Expression): ReturnType<typeof literalValue> {
+  if (!ts.isObjectLiteralExpression(node)) return literalValue(node);
+  const value: Record<string, unknown> = {};
+  for (const property of node.properties) {
+    if (!ts.isPropertyAssignment(property) || !(ts.isIdentifier(property.name) || ts.isStringLiteral(property.name))) return literalValue(node);
+    if (/^on[A-Z]/.test(property.name.text) && ts.isIdentifier(property.initializer)) continue;
+    const literal = literalValue(property.initializer);
+    if (!literal.ok) return literal;
+    value[property.name.text] = literal.value;
+  }
+  return { ok: true, value };
+}
+
 /** Parse copyable examples; never run demo hooks, callbacks or app imports. */
 export function candidatesFromExample(componentSlug: string, example: Pick<RegistryExample, "name" | "description" | "code">, name: string, defaults: Record<string, unknown>, known: Set<string>): Candidate[] {
   const id = `${componentSlug}/${slug(example.name).replace(/[^a-z0-9-]+/g, "-")}`;
@@ -82,12 +96,12 @@ export function candidatesFromExample(componentSlug: string, example: Pick<Regis
       if (ts.isJsxSpreadAttribute(attr)) { reason ||= "Spread props require application code."; continue; }
       const key = attr.name.getText(file);
       // Controlled examples show where the new value goes; a spec binds the value itself, so the setter is not part of it.
-      if (key === "onChange" && attr.initializer && ts.isJsxExpression(attr.initializer) && attr.initializer.expression && ts.isIdentifier(attr.initializer.expression)) continue;
+      if (/^on(Open)?Change$/.test(key) && attr.initializer && ts.isJsxExpression(attr.initializer) && attr.initializer.expression && ts.isIdentifier(attr.initializer.expression)) continue;
       if (blockedPropReason(key)) { reason ||= `Prop ${key} is not settable; use component events/actions.`; continue; }
       if (!attr.initializer) props[key] = true;
       else if (ts.isStringLiteral(attr.initializer)) props[key] = attr.initializer.text;
       else if (ts.isJsxExpression(attr.initializer) && attr.initializer.expression) {
-        const literal = literalValue(attr.initializer.expression);
+        const literal = literalProp(attr.initializer.expression);
         if (literal.ok) props[key] = literal.value;
         else reason ||= `Prop ${key} is not a literal or binding.`;
       }

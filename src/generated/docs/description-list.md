@@ -58,7 +58,7 @@ Usage fragment · Supply the application values shown below.
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "rodrig@revido.io" },
+        { term: "Connected by", details: "sam@example.com" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />
@@ -95,7 +95,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `text-body`
 - `text-xs`
 

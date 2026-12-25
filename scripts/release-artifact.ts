@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
-const allowed = /^package\/(?:package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(?:agent-actions|components|compose|theming)\.md|dist\/.+\.(?:js|d\.ts|css|json|md|txt)|eslint\/(?:index|restrictions|restyle|no-kit-restyle)\.(?:js|d\.ts)|fonts\/(?:InterVariable(?:-Italic)?\.woff2|LICENSE\.txt))$/;
+/** Every file the package may contain. `smoke.ts` checks it on pull requests, so a new file is caught before a release. */
+export const allowedArtifactPath = /^package\/(?:package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(?:agent-actions|components|compose|email|pdf|theming)\.md|dist\/.+\.(?:js|d\.ts|css|json|md|txt)|eslint\/(?:index|restrictions|restyle|no-kit-restyle)\.(?:js|d\.ts)|fonts\/(?:InterVariable(?:-Italic)?\.woff2|LICENSE\.txt))$/;
 const text = (b: Buffer) => b.toString('utf8').replace(/\0.*$/s, '');
 
 /** Verify an immutable tarball without extracting archive-controlled paths. */
@@ -23,7 +24,7 @@ export async function verifyReleaseArtifact(input: {tarball: string; expectedSha
     if (!Number.isFinite(stored) || stored !== checksum) throw new Error('Invalid tar checksum');
     const name = text(header.subarray(0,100)), prefix = text(header.subarray(345,500));
     const path = prefix ? `${prefix}/${name}` : name;
-    if (!allowed.test(path) || path.split('/').some(part => part === '..' || part === '.' || part === '')) throw new Error('Unexpected artifact path');
+    if (!allowedArtifactPath.test(path) || path.split('/').some(part => part === '..' || part === '.' || part === '')) throw new Error(`Unexpected artifact path: ${JSON.stringify(path)}`);
     const type = header[156];
     if (type !== 0 && type !== 48) throw new Error('Unsupported archive entry type');
     if (files.has(path)) throw new Error('Duplicate artifact path');

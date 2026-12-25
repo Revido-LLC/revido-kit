@@ -34,6 +34,8 @@ import type { ManifestComponent } from "../src/manifest/types";
 import { READINESS_GAPS } from "../src/manifest/readiness-gaps";
 import { kitMessageKeys } from "../src/lib/messages";
 import { messageUsage } from "./message-usage";
+import { commonSources, exampleComponent, importSources } from "./example-component";
+import { readableJson } from "./readable-json";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = resolve(root, "src");
@@ -140,8 +142,8 @@ interface LoadedExamples {
 
 // ─── Discovery ──────────────────────────────────────────────────────────
 
-/** `src/components/<dir>/<file>.examples.tsx`, absolute, sorted. */
-export function discoverExampleFiles(includeEditor = false): string[] {
+/** `src/components/<dir>/<file>.examples.tsx`, plus the optional editor and map entries when asked for. Absolute, sorted. */
+export function discoverExampleFiles(includeOptional = false): string[] {
   if (!existsSync(COMPONENTS)) return [];
   const components = readdirSync(COMPONENTS, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -151,14 +153,17 @@ export function discoverExampleFiles(includeEditor = false): string[] {
         .map((f) => join(COMPONENTS, d.name, f)),
     )
     .sort();
+  if (!includeOptional) return components;
   const editor = resolve(SRC, "editor/editor.examples.tsx");
-  return includeEditor && existsSync(editor) ? [...components, editor].sort() : components;
+  const map = resolve(SRC, "map");
+  const maps = existsSync(map) ? readdirSync(map).filter((f) => f.endsWith(".examples.tsx")).map((f) => join(map, f)) : [];
+  return [...components, ...(existsSync(editor) ? [editor] : []), ...maps].sort();
 }
 
 /** Imports every examples file (tsx / vitest compile them on the fly). */
-export async function loadExamples(includeEditor = false): Promise<LoadedExamples[]> {
+export async function loadExamples(includeOptional = false): Promise<LoadedExamples[]> {
   const loaded: LoadedExamples[] = [];
-  for (const file of discoverExampleFiles(includeEditor)) {
+  for (const file of discoverExampleFiles(includeOptional)) {
     const mod = (await import(pathToFileURL(file).href)) as { meta?: ExamplesMeta; examples?: Example[] };
     const rel = relative(root, file);
     if (!mod.meta || !Array.isArray(mod.examples)) {
@@ -192,9 +197,9 @@ export function toSlug(component: string): string {
 
 /** Resolve package entries by source directory, including nested editor blocks. */
 export function componentImportPath(source: string): string {
-  return source.replace(/\\/g, "/").startsWith("src/editor/")
-    ? "@revido/kit/editor"
-    : "@revido/kit";
+  const path = source.replace(/\\/g, "/");
+  if (path.startsWith("src/editor/")) return "@revido/kit/editor";
+  return path.startsWith("src/map/") ? "@revido/kit/map" : "@revido/kit";
 }
 
 // ─── Props via the TypeScript compiler API ──────────────────────────────
@@ -212,8 +217,8 @@ function entryFiles(): string[] {
         .map((d) => join(COMPONENTS, d.name, "index.ts"))
         .sort()
     : [];
-  const editor = resolve(SRC, "editor/index.ts");
-  return [resolve(SRC, "index.ts"), ...folders, ...(existsSync(editor) ? [editor] : [])];
+  const optional = ["editor/index.ts", "map/index.ts"].map((entry) => resolve(SRC, entry)).filter((entry) => existsSync(entry));
+  return [resolve(SRC, "index.ts"), ...folders, ...optional];
 }
 
 function createProgram(rootNames: string[]): ts.Program {
@@ -295,9 +300,10 @@ export interface ComponentTypeInfo {
 
 /**
  * Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). Optional
- * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test).
+ * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test), and
+ * publicPaths receives the entry an app imports each public name from.
  */
-export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void): Map<string, ComponentTypeInfo> {
+export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void, publicPaths?: Map<string, string>): Map<string, ComponentTypeInfo> {
   const entries = entryFiles();
   const program = createProgram(entries);
   const checker = program.getTypeChecker();
@@ -307,7 +313,11 @@ export function extractComponentTypes(names: string[], onExpansion?: (component:
     const file = program.getSourceFile(entry);
     const moduleSymbol = file && checker.getSymbolAtLocation(file);
     if (!moduleSymbol) continue;
-    for (const s of checker.getExportsOfModule(moduleSymbol)) if (!exportsByName.has(s.name)) exportsByName.set(s.name, s);
+    for (const s of checker.getExportsOfModule(moduleSymbol)) {
+      if (!exportsByName.has(s.name)) exportsByName.set(s.name, s);
+      const source = relative(root, entry).replace(/\\/g, "/");
+      if (/^src\/(?:(?:editor|map)\/)?index\.ts$/.test(source) && !publicPaths?.has(s.name)) publicPaths?.set(s.name, componentImportPath(source));
+    }
   }
   for (const name of names) {
     let symbol = exportsByName.get(name);
@@ -478,23 +488,6 @@ function cell(text: string | undefined): string {
   return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 }
 
-/**
- * Import lines for a registry example: the item's own component first, then every other Kit component the
- * example renders (JSX tags and `={Name}` references), grouped by entry point in order of first use.
- */
-export function exampleImports(c: Pick<RegistryComponent, "component" | "isTypeOnly" | "importPath">, code: string, kitImportPaths: ReadonlyMap<string, string>): string {
-  const own = c.importPath ?? "@revido/kit";
-  const byPath = new Map<string, string[]>([[own, [c.isTypeOnly ? `type ${c.component}` : c.component]]]);
-  for (const [, name] of code.matchAll(/(?:<|=\{)([A-Z]\w*)\b/g)) {
-    const path = kitImportPaths.get(name!);
-    if (!path || name === c.component) continue;
-    const names = byPath.get(path) ?? [];
-    if (!names.includes(name!)) names.push(name!);
-    byPath.set(path, names);
-  }
-  return [...byPath].map(([path, names]) => `import { ${names.join(", ")} } from "${path}";\n`).join("");
-}
-
 /** One inline code span; text with backticks (template literals) gets a double-backtick fence. */
 function codeCell(text: string): string {
   return text.includes("`") ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``;
@@ -523,6 +516,15 @@ function readRecipe(file: string, recipeFile?: string): string | undefined {
   return recipe;
 }
 
+/**
+ * Optional `<slug>.guide.md` next to the examples, for set-up that does not fit a prop or an example. It reaches the
+ * Markdown docs only, never the package's code, so it may name packages that the Kit itself must not mention.
+ */
+function readGuide(c: RegistryComponent): string | undefined {
+  const path = resolve(root, dirname(c.source), `${c.slug}.guide.md`);
+  return existsSync(path) ? readFileSync(path, "utf8").trim() : undefined;
+}
+
 function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
   c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
   const lines: string[] = [];
@@ -540,6 +542,8 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
   list("When to use", c.whenToUse);
   list("When not to use", c.whenNotToUse);
   list("Keyboard", c.keyboard);
+  const guide = readGuide(c);
+  if (guide) lines.push(guide, "");
   if (c.props.length) {
     lines.push("## Props", "", "| Prop | Type | Default | Description |", "|---|---|---|---|");
     for (const p of c.props) {
@@ -770,10 +774,11 @@ function renderPicker(components: RegistryComponent[]): string {
 
 /** Renders every generated docs file: path (relative to src/generated) → content. */
 export async function renderAllDocs(): Promise<Record<string, string>> {
-  // Editor examples belong to the hub; core export coverage stays independent
-  // of the optional TipTap entry and its peers.
+  // Editor and map examples belong to the hub; core export coverage stays
+  // independent of these optional entries and of the TipTap peers.
   const loaded = await loadExamples(true);
-  const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])]);
+  const publicPaths = new Map<string, string>();
+  const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])], undefined, publicPaths);
   const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));
 
   const roots: RegistryComponent[] = loaded.map(({ file, meta, examples }) => {
@@ -789,7 +794,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         status: meta.status,
         description: meta.description,
         docs: info?.docs,
-        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
+        // Not the parent's: `Option` is a type, its part `PriorityIcon` is a component.
+        isTypeOnly: info?.isTypeOnly ? true : undefined,
         whenToUse: meta.whenToUse ?? [],
         whenNotToUse: meta.whenNotToUse ?? [],
         keyboard: meta.keyboard ?? [],
@@ -824,7 +830,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         slug: toSlug(name),
         description,
         docs: info?.docs,
-        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
+        // Not the parent's: `Option` is a type, its part `PriorityIcon` is a component.
+        isTypeOnly: info?.isTypeOnly ? true : undefined,
         whenToUse: [`Use ${name} when composing ${parent.component}.`, ...parent.whenToUse],
         whenNotToUse: [`Use ${parent.component} for the complete pattern rather than ${name} alone.`, ...parent.whenNotToUse],
         subcomponents: [],
@@ -890,10 +897,14 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   ];
 
   /** shadcn-compatible private registry items (`@revido/kit/r.json`). */
-  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido/kit"] as const)));
+  const exampleSources = new Map(roots.map(({ source }) => [source, importSources(readFileSync(resolve(root, source), "utf8"), (name) => publicPaths.get(name))] as const));
+  // What other example files import, for code that names a hook or an icon its own file does not use.
+  const sharedSources = commonSources([...exampleSources.values()]);
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
-      const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
+      const example = c.examples[0]?.code ?? `<${c.component} />`;
+      // The example file knows its packages (React, icons, dates); every other Kit name has one public entry.
+      const sources = new Map([...sharedSources, ...publicPaths, ...(exampleSources.get(c.source) ?? [])]);
       const item = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
         name: c.slug,
@@ -908,10 +919,11 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: c.examples.find(item => item.recipe)?.recipe ?? `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
-              .split("\n")
-              .map((line) => `    ${line}`)
-              .join("\n")}\n  );\n}\n`,
+            content: c.examples.find(item => item.recipe)?.recipe ?? exampleComponent(example, {
+              header: `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n`,
+              own: { name: c.component, path: c.importPath ?? "@revido/kit", isTypeOnly: c.isTypeOnly },
+              sources,
+            }),
           },
         ],
         meta: {
@@ -956,7 +968,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     "agent-readiness.md": readinessReport,
     // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
     "manifest.json": `${JSON.stringify(manifest)}\n`,
-    "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\nexport const manifest: KitManifest = JSON.parse(${JSON.stringify(JSON.stringify(manifest))}) as KitManifest;\n`,
+    "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\n// Readable on purpose: package scanners report one long line of JSON as obfuscated code.\nexport const manifest: KitManifest = ${readableJson(manifest)};\n`,
     "catalog/json-render.json": `${JSON.stringify(catalogs.jsonRender, null, 2)}\n`,
     "catalog/a2ui.json": `${JSON.stringify(catalogs.a2ui, null, 2)}\n`,
     "registry.json": `${JSON.stringify(registry, null, 2)}\n`,

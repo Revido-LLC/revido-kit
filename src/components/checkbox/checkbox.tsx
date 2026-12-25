@@ -50,9 +50,9 @@ export function checkboxBoxClassName({
             : cn(
                 "border-input",
                 pressed
-                  ? "border-primary/75 bg-background-active shadow-control-active"
+                  ? "border-input-active bg-background-active shadow-control-active"
                   : hovered
-                    ? "border-primary/45 bg-background-hover shadow-control-hover"
+                    ? "border-input-hover bg-background-hover shadow-control-hover"
                     : undefined,
               ),
         ),

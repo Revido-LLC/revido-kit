@@ -21,13 +21,13 @@
     {
       "path": "components/option-item-content.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/option-item-content\nimport { type OptionItemContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"In progress\" leading={statusOption(\"active\", \"In progress\", \"in-progress\").leading} presentation=\"value\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/option-item-content\nimport { OptionItemContent, statusOption } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"In progress\" leading={statusOption(\"active\", \"In progress\", \"in-progress\").leading} presentation=\"value\" />\n  );\n}\n"
     }
   ],
   "meta": {
     "category": "data-display",
     "status": "stable",
     "docs": "https://kit.revido.co/components/option-item-content",
-    "import": "import { type OptionItemContent } from \"@revido/kit\";"
+    "import": "import { OptionItemContent } from \"@revido/kit\";"
   }
 }

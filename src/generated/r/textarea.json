@@ -15,7 +15,7 @@
     {
       "path": "components/textarea.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/textarea\nimport { Textarea, Label } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Label htmlFor=\"notes\">Notes</Label>\n    <Textarea id=\"notes\" placeholder=\"Add a note…\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/textarea\nimport { Textarea, Label } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Label htmlFor=\"notes\">Notes</Label>\n      <Textarea id=\"notes\" placeholder=\"Add a note…\" />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

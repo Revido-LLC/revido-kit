@@ -3,6 +3,17 @@ import { cn } from "./cn";
 import { surfaceTier } from "./surface-styles";
 
 /**
+ * The short fade and zoom of every floating layer. Reduced motion is switched off per state: a plain
+ * `motion-reduce:animate-none` loses to `entering:animate-in`, which also carries an attribute selector.
+ * @internal
+ */
+export const popoverMotion = cn(
+  "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
+  "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+  "motion-reduce:entering:animate-none motion-reduce:exiting:animate-none",
+);
+
+/**
  * Shared surface for floating layers (Popover, Menu, ContextMenu, Breadcrumb
  * overflow): popover background, 6px radius, popover shadow, `z-popover`, and
  * a short CSS fade/zoom that slides away from the trigger.
@@ -10,11 +21,10 @@ import { surfaceTier } from "./surface-styles";
  */
 export const popoverSurface = cn(
   `z-popover rounded-control border border-border ${surfaceTier.popover} text-body text-popover-foreground shadow-popover outline-none`,
-  "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
-  "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+  popoverMotion,
   "placement-bottom:slide-in-from-top-1 placement-top:slide-in-from-bottom-1",
   "placement-left:slide-in-from-right-1 placement-right:slide-in-from-left-1",
-  "duration-(--duration-base) ease-standard motion-reduce:animate-none",
+  "duration-(--duration-base) ease-standard",
 );
 
 /**

@@ -15,7 +15,7 @@
     {
       "path": "components/top-progress-bar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/top-progress-bar\nimport { TopProgressBar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"fixed inset-x-0 top-0 z-toast\"><TopProgressBar active={isNavigating} /></div>\n    // Next.js root layout:\n    <NextTopProgressBar />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/top-progress-bar\n// Supply your own: isNavigating, NextTopProgressBar\nimport { TopProgressBar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <div className=\"fixed inset-x-0 top-0 z-toast\"><TopProgressBar active={isNavigating} /></div>\n      {/* Next.js root layout: */}\n      <NextTopProgressBar />\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

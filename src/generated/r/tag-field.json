@@ -16,7 +16,7 @@
     {
       "path": "components/tag-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tag-field\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/tag-field\n// Supply your own: keywords, setKeywords\nimport { TagField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TagField label=\"Keywords\" value={keywords} onChange={setKeywords} />\n  );\n}\n"
     }
   ],
   "meta": {

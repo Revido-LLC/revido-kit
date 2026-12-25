@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 /**
  * `<Button reloadDocument>` must leave the browser to navigate. Only a real browser can prove that the Kit router

@@ -8,6 +8,7 @@
     "@revido/kit"
   ],
   "registryDependencies": [
+    "currency-field",
     "slider",
     "input"
   ],
@@ -15,7 +16,7 @@
     {
       "path": "components/number-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/number-field\nimport { NumberField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/number-field\n// Supply your own: amount, setAmount\nimport { NumberField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
     }
   ],
   "meta": {

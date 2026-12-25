@@ -18,7 +18,7 @@
     {
       "path": "components/attachment-list.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-list\nimport { AttachmentList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentList variant=\"card\" items={message.attachments} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-list\n// Supply your own: message\nimport { AttachmentList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentList variant=\"card\" items={message.attachments} />\n  );\n}\n"
     }
   ],
   "meta": {

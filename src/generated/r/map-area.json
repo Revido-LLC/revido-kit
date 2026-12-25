@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-area",
+  "type": "registry:ui",
+  "title": "MapArea",
+  "description": "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "map-area-editor",
+    "map-view",
+    "map-marker"
+  ],
+  "files": [
+    {
+      "path": "components/map-area.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area\n// Supply your own: center, zones\nimport { MapArea, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapView label=\"Delivery zones\" defaultCenter={center} fitTo={zones.flatMap((zone) => zone.points)}>\n      {zones.map((zone) => (\n        <MapArea key={zone.id} points={zone.points} label={zone.label} tone={zone.tone} />\n      ))}\n    </MapView>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/map-area",
+    "import": "import { MapArea } from \"@revido/kit/map\";"
+  }
+}

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./test";
 
 /**
  * Layer order can only be proven in a real render: a popover that portals to the page root

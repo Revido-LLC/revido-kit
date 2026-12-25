@@ -1,9 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
+import { googleTypesIn, pdfPackageFields, pdfPackageMentions } from "../scripts/build-package";
 import {
   COLOR_UTILS,
   PALETTE,
@@ -108,12 +110,86 @@ describe("Kit package manifest", () => {
     }
   });
 
+  it("ships maps as an optional subpath that needs no package and no Google types", () => {
+    expect(source["./map"]).toBe("./src/map/index.ts");
+    expect(published["./map"]).toEqual({ types: "./dist/map/index.d.ts", default: "./dist/map/index.js" });
+    const installed = Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies, ...pkg.peerDependenciesMeta });
+    expect(installed.filter((name) => /google|maps?\b|leaflet|mapbox|maplibre|vis\.gl/i.test(name))).toEqual([]);
+    expect(Object.keys(pkg.devDependencies)).toContain("@types/google.maps");
+  });
+
+  it("finds a published map type that would need Google's types, through every file it reaches", () => {
+    const dist = mkdtempSync(join(tmpdir(), "kit-map-types-"));
+    try {
+      mkdirSync(join(dist, "map"));
+      writeFileSync(join(dist, "map/index.d.ts"), 'export { MapView } from "./view.js";\n');
+      writeFileSync(join(dist, "map/view.d.ts"), '/** Shows google.maps.Map to people. */\nimport type { Inner } from "../inner.js";\nexport declare function MapView(props: Inner): void;\n');
+      writeFileSync(join(dist, "inner.d.ts"), "export type Inner = { zoom: number };\n");
+      // Not reachable from the entry, so consumers never load it.
+      writeFileSync(join(dist, "map/loader.d.ts"), '/// <reference types="google.maps" />\nexport declare const map: google.maps.Map;\n');
+      expect(googleTypesIn(dist, "map/index.d.ts")).toEqual([]);
+      writeFileSync(join(dist, "inner.d.ts"), "export type Inner = { map: google.maps.Map };\n");
+      expect(googleTypesIn(dist, "map/index.d.ts")).toEqual(["inner.d.ts"]);
+      writeFileSync(join(dist, "inner.d.ts"), '/// <reference types="google.maps" />\nexport type Inner = { zoom: number };\n');
+      expect(googleTypesIn(dist, "map/index.d.ts")).toEqual(["inner.d.ts"]);
+    } finally { rmSync(dist, { recursive: true, force: true }); }
+  });
+
+  it("leaves pdf.js to the apps that preview PDFs: only devDependencies, comments and docs mention it", () => {
+    expect(pkg.devDependencies).toHaveProperty("pdfjs-dist");
+    expect(pdfPackageFields(pkg)).toEqual([]);
+    // dist holds what src compiles to; build:package runs the same check on dist itself, and smoke on the tarball.
+    for (const dir of ["src", "eslint"]) expect(pdfPackageMentions(resolve(KIT, dir)), dir).toEqual([]);
+  });
+
+  it("finds pdf.js wherever a package manager or a scanner would", () => {
+    expect(pdfPackageFields({
+      dependencies: { "pdfjs-dist": "6" }, optionalDependencies: { "pdfjs-dist": "6" }, peerDependencies: { "pdfjs-dist": "6" },
+      peerDependenciesMeta: { "pdfjs-dist": { optional: true } }, devDependencies: { "pdfjs-dist": "6" }, name: "x",
+    })).toEqual(["dependencies", "optionalDependencies", "peerDependencies", "peerDependenciesMeta"]);
+    const dist = mkdtempSync(join(tmpdir(), "kit-pdf-"));
+    try {
+      mkdirSync(join(dist, "generated/docs"), { recursive: true });
+      const files = {
+        "comment.js": '// needs pdfjs-dist\nexport const url = "https://x.test"; /* pdfjs-dist */\n',
+        "comment.d.ts": "/** The `pdfjs-dist` module. */\nexport type A = 1;\n",
+        "dynamic.js": 'export const load = () => import("pdfjs-dist");\n',
+        "types.d.ts": 'export type Lib = typeof import("pdfjs-dist");\n',
+        "url.js": 'export const at = "https://cdn.test/pdfjs-dist"; // cdn\n',
+        "generated/manifest.json": '{"needs":"pdfjs-dist"}',
+        "generated/docs/file-preview.md": "npm install pdfjs-dist",
+        "generated/docs/index.json": '{"md":"pdfjs-dist"}',
+        "generated/search-index.json": '["pdfjs-dist"]',
+        "generated/llms-full.txt": "pdfjs-dist",
+      };
+      for (const [file, text] of Object.entries(files)) writeFileSync(join(dist, file), text);
+      expect(pdfPackageMentions(dist).sort()).toEqual(["dynamic.js", "generated/manifest.json", "types.d.ts", "url.js"]);
+    } finally { rmSync(dist, { recursive: true, force: true }); }
+  });
+
+  it("documents one loader: the code the smoke app builds with", () => {
+    const loader = readFileSync(resolve(KIT, "smoke/shared/pdf-loader.ts"), "utf8").trim();
+    for (const file of ["README.md", "skills/revido-kit/references/pdf.md", "src/components/file-preview/file-preview.guide.md", "playground/src/pdf-loader.ts", "site/src/features/catalog/pdf-loader.ts"]) {
+      expect(readFileSync(resolve(KIT, file), "utf8"), file).toContain(loader);
+    }
+  });
+
   it("keeps the lint dependencies optional for apps that do not use ESLint", () => {
     for (const peer of ["eslint", "eslint-plugin-better-tailwindcss"] as const) {
       expect(pkg.peerDependencies[peer]).toMatch(/^\^/);
       expect(pkg.peerDependenciesMeta[peer]).toEqual({ optional: true });
-      expect(pkg.devDependencies[peer]).toBe(pkg.peerDependencies[peer]);
+      expect(pkg.peerDependencies[peer].split(" || ")).toContain(pkg.devDependencies[peer]);
     }
+  });
+
+  it("installs next to the ESLint and Motion versions a new app gets, and the ones before", () => {
+    expect(pkg.peerDependencies.eslint.split(" || ")).toEqual(["^9", "^10"]);
+    expect(pkg.peerDependencies.motion.split(" || ")).toEqual(["^14.0.0", "^15.0.0"]);
+    // The unit tests run on the older version of each; the smoke test installs both.
+    const fixture = (name: string) => JSON.parse(readFileSync(new URL(`../smoke/${name}/package.json`, import.meta.url), "utf8"));
+    expect(pkg.devDependencies.eslint).toBe("^9");
+    expect(fixture("next").devDependencies.eslint).toMatch(/^10\./);
+    expect([fixture("next"), fixture("vite")].map((app) => app.dependencies.motion.split(".")[0]).sort()).toEqual(["14", "15"]);
   });
 
   it("has no workspace-only version ranges in what consumers install", () => {

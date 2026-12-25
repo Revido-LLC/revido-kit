@@ -383,7 +383,7 @@ describe("PropertyToggle", () => {
     const toggle = () => screen.getByRole("button", { name: "Billable" });
     expect(toggle()).toHaveClass("aria-disabled:hover:border-border", "aria-disabled:hover:bg-transparent");
     rerender(<PropertyToggle label="Billable" isSelected isDisabled disabledReason="Only finance can change billing" onChange={() => {}} />);
-    expect(toggle()).toHaveClass("aria-disabled:hover:border-primary/45", "aria-disabled:hover:bg-primary-subtle");
+    expect(toggle()).toHaveClass("aria-disabled:hover:border-input-hover", "aria-disabled:hover:bg-primary-subtle");
     expect(toggle()).not.toHaveClass("aria-disabled:hover:bg-transparent");
     rerender(<PropertyToggle label="Billable" isSelected onChange={() => {}} />);
     expect(toggle().className).not.toMatch(/aria-disabled:hover:/);

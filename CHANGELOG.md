@@ -1,5 +1,106 @@
 # @revido/kit
 
+## 0.36.0
+
+### Minor Changes
+
+- 56246c3: The Kit installs and builds in a new Next.js app.
+
+  - ESLint 10 and Motion 15 are accepted, next to ESLint 9 and Motion 14. `npm install @revido/kit` no longer fails with ERESOLVE in a new app.
+  - `revido init` adds `@import "tailwindcss"` before the Kit import when no stylesheet loads Tailwind, and adds the Kit import to the stylesheet that does load it. When several do, it names them, changes nothing and exits with an error. It warns when Tailwind is not in `package.json`, and when the stylesheet still has Tailwind 3 directives.
+  - Calendar, RangeCalendar, DatePicker, DateRangePicker and TimeField: the docs show the `<Suspense>` wrapper that Next.js needs with `cacheComponents`. The components did not change.
+  - The README lists what needs TipTap: `/editor`, `/examples` and some of the `/examples/*` paths.
+
+- 289de94: The Kit no longer installs pdf.js. **If your app previews PDFs with `FilePreview` or `FilePreviewDialog`, install `pdfjs-dist` and add the loader below** to keep the viewer you have today. Other apps have nothing to do, and their install gets smaller.
+
+  Install pdf.js in the app:
+
+  ```bash
+  npm install pdfjs-dist
+  ```
+
+  Add this file, with the import of the worker exactly as written:
+
+  ```ts
+  // pdf-loader.ts
+  "use client";
+
+  import { setPdfLoader } from "@revido/kit";
+
+  setPdfLoader(async () => {
+    const [pdfjs, worker] = await Promise.all([
+      import("pdfjs-dist"),
+      // @ts-expect-error pdf.js ships this file without types
+      import("pdfjs-dist/build/pdf.worker.min.mjs"),
+    ]);
+    return { pdfjs, worker };
+  });
+  ```
+
+  Import it once from a client module that runs before a preview opens: the component that shows previews, or the
+  client component that holds your providers. In Next.js that module needs `"use client"`; importing the file from a
+  server component only does nothing for the browser.
+
+  ```tsx
+  "use client";
+
+  import "./pdf-loader";
+  ```
+
+  Without the loader PDFs still open, in the browser's own viewer:
+
+  - Browsers without a PDF viewer, such as most Android phones, show the download button. Safari on iPhone and iPad may show only the first page.
+  - A page with a Content-Security-Policy needs `frame-src 'self' blob:`; if the frame is blocked, the download button is shown.
+  - `maxPages` and the Kit's zoom buttons apply only with the loader.
+
+  New export: `setPdfLoader`, with the types `PdfLoader`, `PdfModules`, `PdfDocument`, `PdfLoadingTask`, `PdfPage` and `PdfViewport`.
+
+- 5041ce1: Safer amounts and emails, recipes that compile, and a package that is easier to inspect.
+
+  - CurrencyField and NumberField: the point of a shortened currency name is no longer read as a decimal separator. Pasting `kr.500` or `Rs.500` gave 0.5; it now gives 500. `500 kr.` is read too, and so are `NOK. 500` and `S/.500`. A paste that can mean two amounts, such as `USD.500` (500 or 0.5), is refused instead of guessed; `$.50` stays 0.5. An amount pasted into one that keeps its decimals is refused too: `7.00` and `.500` gave 700,500. A NumberField in metres no longer reads `5 mm` as 5. Both read `¥1,234` where the locale writes `￥`. A separator typed after the decimals no longer makes the amount larger: `5.50` and a comma gave 550, and is now refused. Decimals in Sindhi are no longer read ten times too large, and an accounting amount with one bracket is refused instead of read as positive. CurrencyField reads `1.234.567,50` typed key by key in English, and `1,234,567.50` in German. Enter writes such an amount the field's way before the form is sent. A NumberField with compact notation keeps 1234, shown as `1.2K`, when it is left; it became 1.2.
+  - `@revido/kit/email`: an object from parsed JSON can no longer pass for markup that is already escaped. `EmailHtml` is now marked with a symbol instead of `kind`, so it does not survive `JSON.stringify`: render an email before you queue it. Values from parsed JSON that are not text no longer make an email throw. `emailParagraphs` no longer adds "…" to text with emoji that fits.
+  - `revido add-recipe`: every recipe is now valid code. Before, 66 of the 301 did not compile, such as `button`, `select` and `currency-field`. Recipes import the hooks, icons and Kit functions they use, and name the values you have to supply on the first lines. The docs of `OptionItemContent`, `OptionLeadingContent` and `PriorityIcon` no longer import them as types.
+  - The component manifest in `@revido/kit/manifest` is published as readable lines instead of one line of 1.3 MB, which package scanners can report as obfuscated code. The data is the same.
+  - `tw-animate-css` is updated to 1.5.0; installing the Kit no longer warns that it is not maintained.
+
+### Patch Changes
+
+- 57998b7: ComboChart and GroupedBarChart: bars have the same colour as their series in the legend and the tooltip. Before, they were drawn at 45% of it. `highlight` now puts a band behind the category instead of making the other bars paler. Lines in ComboChart have a thin outline in the page colour, so they stay readable where they cross a bar.
+- a3ff956: NextTopProgressBar: no more hydration warning when a full-width Peek, or a Sheet, is open while the page loads. The bar is added after hydration; the page behind the drawer is still `inert` from the first frame.
+- 76c4dac: `RecordDrawer`'s rail is exactly a third of the drawer again until its 22rem cap; a rounded percentage left it a fraction of a pixel short, and the title above it ends where the rail begins on wide drawers too. In the editor's `@` menu, a filter chosen by a type word (such as `deal acme`) now scrolls clear of the More control instead of being hidden under it. That row also measures right-to-left languages correctly.
+- Popover, Menu, Tooltip, Select, ComboBox and the date pickers no longer fade and zoom for people who turned motion off. The rule for it was missing, or lost to the opening animation. Copied examples for Toolbar, SortMenu, DisplayOptions, RecordDrawer and options now show every required prop.
+- 0541d71: SetupChecklist: on phones the button of a step goes under its text, which now gets the full width. Wider screens are unchanged.
+- Tabs: a press on a tab right after a server-rendered page loads is no longer lost. The tabs keep their elements when React takes over the page, and a press that began just before that moment selects the tab or opens its link once. A tab that had focus before that moment is where the arrow keys start.
+
+## 0.35.0
+
+### Minor Changes
+
+- 54b6160: One layout for every transactional email, at `@revido/kit/email`.
+
+  - `renderEmail` returns the complete HTML and `renderEmailText` its plain-text alternative, with a dark mode and a phone layout. Pass `reference` to show a record's ID in internal emails.
+  - Blocks for the body: `emailText`, `emailParagraphs`, `emailActions`, `emailDetails`, `emailSection`, `emailNotice`, `emailList`, `emailItems`, `emailStats`, `emailImage`, `emailLink` and `emailFallbackLink`.
+  - Everything put into a block or an `emailHtml` template is escaped, and only absolute http(s) addresses become links.
+  - `emailPalette` has the opaque light and dark colors. `emailColors` is unchanged.
+
+  The entry has no dependencies and does not load React, so servers can use it.
+
+## 0.34.0
+
+### Minor Changes
+
+- 3c01ef3: New CurrencyField for amounts in a currency or a plain unit: it groups digits while typing, keeps the caret in place, reports a `number | null` on every edit and reads pasted amounts by the locale's rules. A minus or decimals it does not accept stay visible and block the form instead of becoming another number.
+- 8f2a3a1: Dark theme: borders of inputs, outline buttons, checkboxes and radios now have at least 3:1 contrast on every surface, and placeholders and other tertiary text at least 4.5:1. New tokens `input-hover` and `input-active` colour the border of a hovered and a pressed control. In the light theme only the hover border of radios, radio cards and progress pills changes, from grey to a brand tint.
+
+  An app that overrides `--primary` by hand should also set `--input-hover` and `--input-active`. Saved theme snapshots without them get a matching tint inside `KitThemeScope`.
+
+- 3c01ef3: Calendar, RangeCalendar, DatePicker, DateRangePicker and TimeField: month and weekday names, the date pattern, segment names, "Previous" and "Next" can be translated through the Kit's messages, for languages the browser does not know. Calendars have a `size`; at `lg`, days, arrows, the calendar button and time segments are at least 44px on touch screens. TimeField documents `shouldForceLeadingZeros` for two-digit hours.
+- b152184: Add maps in an optional entry, `@revido/kit/map`. `MapProvider` takes your Google Maps key and map ID, `MapView` shows the map with `MapMarker`, `MapRoute` and live traffic, `MapPinPicker` lets someone choose one exact point, also with areas shown for reference, and `MapSplit` puts a list next to a map, or one at a time behind a switch on small screens. No extra package is needed, and apps that do not import the entry ship none of it. Without a key, maps show a "not set up" state, and `useMapStatus` tells you when a map cannot be shown. The components are beta.
+- 923f5b9: Add areas to `@revido/kit/map`. `MapArea` draws a named, coloured shape on a `MapView`, such as a delivery zone, and can be a button. `MapAreaEditor` lets people draw and change an area with a finger, a mouse or the keyboard, with undo. `areaProblem` says whether an outline has too few corners or crosses itself, and `maxAreaCorners` is the limit of 100 corners. The components are beta and need no extra package.
+- 3c01ef3: NumberField: `3,80` is no longer read as 380. New `separators` prop for languages the browser has no number data for. A typed or given value is no longer moved to the nearest `step`; only the arrows and buttons use the step. At `size="lg"` the − / + buttons are 44px, one on each side, and their names can be translated through the Kit's messages. Decimals typed in a whole-number field are now rounded when the field is left; before, the separator was dropped. NumberField no longer takes `render`, which it passed on to React Aria before.
+- 3c01ef3: PhoneField and CountrySelect: new `countryNames` prop for languages the browser has no country names for. PhoneField shows the whole dialling code in every size. Text in `lg` fields is 16px on touch screens, so iPhones do not zoom in.
+- 484fb0d: Sheet: the overlay no longer stays invisible on touch screens with reduced motion, or when an input takes the focus as the sheet opens.
+
 ## 0.33.0
 
 ### Minor Changes
@@ -8,6 +109,7 @@
 
   - AuthLayout accepts `headingLevel`. Use 2–6 to show the layout inside another page: it then renders a `div` with that heading level, so the page keeps one main landmark and one h1.
   - The PropertyField example for a plain input shows how to name the input with `htmlFor` and `id`.
+
 - 71e7794: Fixes from a full review of the Kit, and an easier Kit for coding agents.
 
   **Fixed**

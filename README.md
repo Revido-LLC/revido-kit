@@ -21,8 +21,13 @@ For a working Next.js project, use the [public starter template](https://github.
 It includes a projects table, an edit drawer, and a repo-local guide for coding agents.
 The [quickstart](https://kit.revido.co/docs) covers CSS, fonts, and providers for existing apps.
 
-Peers are React 19, `lucide-react`, `motion` and Tailwind CSS v4. Next.js is optional
-and needed only for `/next`; TipTap is optional and needed only for `/editor`.
+Peers are React 19, `lucide-react`, `motion` 14 or 15 and Tailwind CSS v4. Next.js is optional
+and needed only for `/next`. TipTap is optional: `/editor` needs it, and so do `/examples`
+and the `/examples/*` paths that show the editor or a component built on it (Editor,
+Conversation, Message, ModelPicker, PageHeader, PropertyEditor, the RecordDrawer family
+and their parts).
+`/map` shows Google Maps and needs no extra package, only a key; see [Maps](#maps).
+Apps that preview PDFs should also install pdf.js; see [PDF previews](#pdf-previews).
 The Kit pins React Aria; do not install a second copy.
 
 ## Develop and release
@@ -104,6 +109,89 @@ Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
 Card, `cn`…) from the root; interactive ones are client components already.
 
+### Next.js Cache Components
+
+New Next.js apps have `cacheComponents: true`. `next build` then stops with "unstable value
+`Date.now()`" or "`new Date()`" on a page that shows a Calendar, RangeCalendar, DatePicker,
+DateRangePicker or TimeField: React Aria reads the current date while it renders, also when
+you pass a value. Wrap the component in `<Suspense>`, with a fallback of the same size so
+nothing moves when it appears:
+
+```tsx
+import { Suspense } from "react";
+import { DatePicker, Skeleton } from "@revido/kit";
+
+<Suspense fallback={<Skeleton className="h-14" />}>
+  <DatePicker label="Due date" />
+</Suspense>
+```
+
+`h-14` fits a labelled field, `h-82 w-64` a one-month Calendar. `Message`, `MessageGroup`,
+`Timeline` and `groupChatMessages` compare their dates with the current time: wrap them the same
+way, or pass `now`. `WorkSteps` and the activity in `RecordCommentStream` read the time too and take
+no `now`, so wrap those.
+
+## PDF previews
+
+`FilePreview` and `FilePreviewDialog` show PDFs in the browser's own viewer. For the Kit's full viewer (clean
+fit-to-width pages, zoom, a page limit, the same on every browser and on phones) the app supplies pdf.js. The Kit does
+not install it, because it is large and only apps that preview PDFs need it.
+
+Install pdf.js in the app:
+
+```bash
+npm install pdfjs-dist
+```
+
+Add this file, with the import of the worker exactly as written:
+
+```ts
+// pdf-loader.ts
+"use client";
+
+import { setPdfLoader } from "@revido/kit";
+
+setPdfLoader(async () => {
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    // @ts-expect-error pdf.js ships this file without types
+    import("pdfjs-dist/build/pdf.worker.min.mjs"),
+  ]);
+  return { pdfjs, worker };
+});
+```
+
+Import it once from a client module that runs before a preview opens: the component that shows previews, or the
+client component that holds your providers. In Next.js that module needs `"use client"`; importing the file from a
+server component only does nothing for the browser.
+
+```tsx
+"use client";
+
+import "./pdf-loader";
+```
+
+pdf.js is downloaded when the first PDF is shown, not before. The loader can be set before or after a preview opens, and
+more than once: an open preview switches to the full viewer, and one that already renders pages is left alone.
+
+Without a loader, a PDF opens in the browser's own viewer, in a frame named after the file, with a link that opens it
+in a new tab. Differences from the full viewer:
+
+- `maxPages` and the Kit's zoom buttons do not apply; the browser's own controls do.
+- **Phones.** Where the browser has no PDF viewer (`navigator.pdfViewerEnabled` is not `true`, as on most Android
+  phones) the `fallback` is shown, which in `FilePreviewDialog` is the download button. Safari on iPhone and iPad is
+  known to show only the first page of a framed PDF; the new-tab link shows them all. Set the loader if your users open
+  PDFs on phones.
+- **Content-Security-Policy.** The frame loads a `blob:` URL, so a page with a policy needs
+  `frame-src 'self' blob:` (or `blob:` in `child-src` or `default-src` when there is no `frame-src`). If the policy
+  blocks the frame, the `fallback` is shown instead. Chromium shows the PDF even with `object-src 'none'`; Safari may
+  apply the page's `object-src` to it, so test Safari if you use one. The full viewer uses no frame and needs neither.
+- **Keyboard.** Keys pressed inside the browser's viewer belong to it, so Escape closes a dialog only when the focus is
+  outside the frame.
+
+The Kit always passes the file's bytes (`blob`) to the browser as `application/pdf`, so a file that is really a web page
+cannot run in your app. `src` is never opened for a PDF: without `blob`, the `fallback` is shown.
+
 ## Page frame
 
 Build every screen from the `Page` family so titles, actions, toolbars and spacing sit in the same place:
@@ -131,7 +219,7 @@ with real names when the route has ids). Without a `PageProvider`, `PageHeader` 
 
 ## Lint
 
-Install the optional ESLint peers in your app:
+Install the optional ESLint peers in your app. The preset works on ESLint 9 and 10:
 
 ```bash
 pnpm add -D eslint eslint-plugin-better-tailwindcss
@@ -410,6 +498,59 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 `ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
 
 `ResponsivePanel` keeps inline content in the document on larger screens and owns focus containment, restoration and the named dialog on phones. The application decides whether dismissal is allowed and retains its controlled draft. Use the existing `ChatComposerShell` for editor/action layout inside it; use `Sheet` for content that is always modal.
+
+## Maps
+
+`@revido/kit/map` shows Google Maps with Kit markers, routes, areas, a picker for one exact point and a list-and-map layout.
+It is a separate entry: apps that do not import it ship none of it, and no Google or map
+package is needed. Google's own code loads with the first page that has a map on it, also when that
+map is still hidden behind a switch or a tab.
+
+1. In the Google Cloud console, turn on the **Maps JavaScript API** and create an API key for the browser.
+2. Every visitor can read this key, so limit what it can do:
+   - restrict it to the **Maps JavaScript API** only;
+   - restrict it to your own website addresses, including the ones you test on;
+   - set a daily limit on map loads, so a mistake or misuse cannot run up a large bill.
+3. Create a **map ID** (type JavaScript). Markers need one. The Kit always draws image tiles, so raster and vector both work. Its map style may follow light and dark mode.
+4. Put one `MapProvider` around the part of the app that shows maps:
+
+```tsx
+import { MapMarker, MapProvider, MapView } from "@revido/kit/map";
+
+<MapProvider apiKey={googleMapsKey} mapId={googleMapId}>
+  <div className="flex h-(--size-step-96)">
+    <MapView label="Delivery address" defaultCenter={address} fitTo={[address]}>
+      <MapMarker position={address} label="Market Street 60" />
+    </MapView>
+  </div>
+</MapProvider>
+```
+
+Give the parent of a map a height of at least 16rem. In a lower one the bottom of the map is cut off, and Google's terms
+ask that its logo there stays visible.
+
+Read the key and the map ID from your app's settings, not from the source code. Without a key
+the map says that it is not set up yet and requests nothing, so the page still works. Google
+charges for each map it creates: the Kit creates one only when it becomes visible, and uses
+closed maps again. If your app has a Content-Security-Policy, follow
+[Google's guide](https://developers.google.com/maps/documentation/javascript/content-security-policy)
+for what to allow.
+
+| Part | Use for |
+|---|---|
+| `MapProvider` | The key and map ID for every map below it |
+| `MapView` | The map itself, with zoom buttons, live traffic and `fitTo` to bring points into view |
+| `MapMarker` | A pin, with an optional number or icon; a button when it has `onPress` |
+| `MapRoute` | A line through points, or along an encoded polyline from a routing service |
+| `MapArea` | A named shape, such as a delivery zone; a button when it has `onPress` |
+| `MapAreaEditor` | Drawing and changing one area with a finger, a mouse or the keyboard |
+| `MapPinPicker` | Choosing one exact point by tap, arrow keys, device location or map center |
+| `MapSplit` | A list next to a map, or one at a time behind a switch on small screens |
+| `useMapStatus` | Knowing when a map cannot be shown, so you can offer something else |
+
+All of them are beta: their API may still change.
+
+Before you save an area, check it with `areaProblem(points)`: it returns `"too-few"`, `"crossing"` or `null`.
 
 ## Phone numbers
 

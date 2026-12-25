@@ -35,7 +35,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 |---|---|---|---|
 | `data` (required) | `readonly GroupedBarChartCategory[]` |  | Categories in axis order. Each holds one value per series `id`. |
 | `series` (required) | `readonly GroupedBarChartSeries[]` |  | Two or more series drawn side-by-side within each category. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category group is activated (bar or category label). |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
@@ -115,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 - `--chart-1` — Chart series 1 (sequential cobalt). (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--chart-2` — Chart series 2 (sequential cobalt). (oklch(0.79 0.1055 269.41) / dark oklch(0.875 0.0607 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
@@ -211,7 +211,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "children": {
       "x-kit": "node"

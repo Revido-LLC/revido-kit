@@ -17,7 +17,7 @@
     {
       "path": "components/toolbar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton … />\n      <SortMenu … />\n      <ToolbarSeparator />\n      <DisplayOptions … />\n    </Toolbar>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toolbar\n// Supply your own: fields, filters, setFilters, sorts, sort, DEFAULT_SORT, setSort, layouts, orderings, display, DEFAULT_DISPLAY, setDisplay\nimport { Toolbar, FilterButton, SortMenu, ToolbarSeparator, DisplayOptions } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n      <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n      <ToolbarSeparator />\n      <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n    </Toolbar>\n  );\n}\n"
     }
   ],
   "meta": {

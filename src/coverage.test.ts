@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { loadExamples, renderAllDocs, type Registry } from "../scripts/build-docs";
 import * as kit from "./index";
 import * as editor from "./editor/index";
+import * as map from "./map/index";
 
 /**
  * Every Kit component ships a co-located `*.examples.tsx` (see CONTRIBUTING.md).
@@ -46,7 +47,7 @@ describe("Kit export coverage", () => {
   // every examples module (4.4 s). The hook gets the same headroom as the full docs render below.
   beforeAll(async () => {
     publicExportNames();
-    await loadExamples();
+    await loadExamples(true);
   }, 120_000);
 
   it("recognizes public type exports without accepting an unknown API", () => {
@@ -72,7 +73,7 @@ describe("Kit export coverage", () => {
     expect(entries.size).toBe(registry.components.length);
     const { EditorAgentTarget: _adapter, ...editorComponents } = editor;
     expect(typeof _adapter).toBe("function");
-    const missing = Object.entries({ ...kit, ...editorComponents })
+    const missing = Object.entries({ ...kit, ...editorComponents, ...map })
       .filter(([name, value]) => /^[A-Z]/.test(name) && isComponent(value))
       .map(([name]) => name)
       .filter((name) => !entries.has(name));
@@ -116,7 +117,7 @@ describe("Kit export coverage", () => {
   });
 
   it("every examples file has named examples with code", async () => {
-    for (const { meta, examples } of await loadExamples()) {
+    for (const { meta, examples } of await loadExamples(true)) {
       expect(examples.length, meta.component).toBeGreaterThan(0);
       const names = examples.map((e) => e.name);
       expect(new Set(names).size, `${meta.component}: duplicate example names`).toBe(names.length);

@@ -49,8 +49,8 @@ export const interactiveRow = [
 export const interactiveChip = [
   "inline-flex items-center gap-1.5 rounded-control border border-border bg-background-raised text-foreground",
   interactiveMotion,
-  "hover:border-primary/45 hover:bg-background-hover hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-primary/45 [&:hover:not(:focus):not(:disabled):not([data-disabled])]:bg-background-hover [&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
+  "hover:border-input-hover hover:bg-background-hover hover:shadow-control-hover",
+  "[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-input-hover [&:hover:not(:focus):not(:disabled):not([data-disabled])]:bg-background-hover [&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
   "active:border-primary/70 active:bg-background-active active:shadow-control-active",
   "pressed:border-primary/70 pressed:bg-background-active pressed:shadow-control-active",
   "[&:active:not(:disabled):not([data-disabled])]:border-primary/70 [&:active:not(:disabled):not([data-disabled])]:bg-background-active [&:active:not(:disabled):not([data-disabled])]:shadow-control-active",

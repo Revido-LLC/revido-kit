@@ -18,7 +18,7 @@
     {
       "path": "components/record-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-provider\nimport { RecordProvider, RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-provider\n// Supply your own: loadSummaries, loadDetail, recordRefs\nimport { RecordProvider, RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -17,7 +17,7 @@ test('event classification rejects privileged unknown events and isolates forks'
   assert.equal(classifyEvent({eventName:'push',repository:repo,ref:'refs/heads/staging'}),'trusted');
   assert.equal(classifyEvent({eventName:'push',repository:repo,ref:'refs/heads/other'}),'blocked');
 });
-const prJobs = ['changes', 'pr-kit-static', 'pr-kit-test', 'pr-kit-smoke'];
+const prJobs = ['changes', 'pr-kit-static', 'pr-kit-test', 'pr-kit-smoke', 'pr-kit-e2e'];
 test('pull-request jobs use credential-free hosted runners and never touch private ones', () => {
   for (const name of prJobs) {
     const body = job(name);
@@ -39,21 +39,26 @@ test('pull requests keep every Kit check, now split across parallel jobs', () =>
   for (const name of ['pr-kit-static','package']) assert.match(job(name),/pnpm check:generated/,name);
   for (const command of ['pnpm typecheck','pnpm --filter @revido-kit/playground build']) assert.ok(job('pr-kit-static').includes(command),command);
   assert.match(job('pr-kit-smoke'),/pnpm smoke/);
-  // The unit tests are sharded; every shard in the command must be in the matrix or tests silently go unrun.
+  // Both test jobs are sharded; every shard in the command must be in the matrix or tests silently go unrun.
   const test = job('pr-kit-test');
   // Sharding calls vitest directly (pnpm rejects --shard), so `pnpm test` must stay plain `vitest run`.
   assert.equal(pkg.scripts.test,'vitest run');
-  const total = Number(/pnpm exec vitest run --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/.exec(test)?.[1]);
-  const shards = (/shard: \[([^\]]+)\]/.exec(test)?.[1] ?? '').split(',').map(Number);
-  assert.ok(total >= 2);
-  assert.deepEqual(shards,Array.from({length:total},(_, i)=>i+1));
-  assert.match(test,/fail-fast: false/);
+  const e2e = job('pr-kit-e2e');
+  for (const [body, command] of [[test,/pnpm exec vitest run --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/],[e2e,/pnpm exec playwright test -c e2e\/playwright\.config\.ts --forbid-only --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/]]) {
+    const total = Number(command.exec(body)?.[1]);
+    const shards = (/shard: \[([^\]]+)\]/.exec(body)?.[1] ?? '').split(',').map(Number);
+    assert.ok(total >= 2);
+    assert.deepEqual(shards,Array.from({length:total},(_, i)=>i+1));
+    assert.match(body,/fail-fast: false/);
+  }
+  // Every browser test runs: a list of files once left new ones out unnoticed.
+  assert.match(read('e2e/playwright.config.ts'),/testMatch: "\*\.spec\.ts"/);
 });
 test('browser jobs use the Playwright image that matches the pinned Playwright version', () => {
   const version = (pkg.devDependencies ?? {})['@playwright/test'];
   assert.match(version,/^\d+\.\d+\.\d+$/);
   assert.equal(JSON.parse(read('site/package.json')).devDependencies['@playwright/test'],version);
-  for (const name of ['pr-kit-smoke','site']) {
+  for (const name of ['pr-kit-smoke','pr-kit-e2e','site']) {
     const body = job(name);
     assert.ok(body.includes(`image: mcr.microsoft.com/playwright:v${version}-noble`),`${name} image tracks Playwright ${version}`);
     assert.match(body,/runs-on: ubuntu-24\.04/,name);
@@ -123,10 +128,10 @@ test('required gate passes only when every job this change needs passed', () => 
   // Only the aggregate script itself: the gate step that follows it is YAML, not shell.
   const gate = job('kit-checks').split('        run: |\n')[1].split('\n      - name:')[0].split('\n').map(x => x.trimStart()).join('\n');
   const S = 'success', K = 'skipped', F = 'failure';
-  // [name, event, changes, needKit, needSite, trusted, contract, static, test, smoke, site, expected exit status]
-  const push = (name, trusted, contract, st, te, sm, site, status) => [name,'push',K,'','',trusted,contract,st,te,sm,site,status];
-  const pr = (name, changes, needKit, needSite, st, te, sm, site, status, trusted = K, contract = K) => [name,'pull_request',changes,needKit,needSite,trusted,contract,st,te,sm,site,status];
-  for (const [name, event, changes, needKit, needSite, trusted, contract, st, te, sm, site, status] of [
+  // [name, event, changes, needKit, needSite, trusted, contract, static, test, smoke, site, expected exit status, e2e]
+  const push = (name, trusted, contract, st, te, sm, site, status, e2e = K) => [name,'push',K,'','',trusted,contract,st,te,sm,site,status,e2e];
+  const pr = (name, changes, needKit, needSite, st, te, sm, site, status, trusted = K, contract = K, e2e = needKit === 'true' ? S : K) => [name,'pull_request',changes,needKit,needSite,trusted,contract,st,te,sm,site,status,e2e];
+  for (const [name, event, changes, needKit, needSite, trusted, contract, st, te, sm, site, status, e2e] of [
     push('push passes on the trusted runner', S, S, K, K, K, S, 0),
     push('push passes without the opt-in contract job', S, K, K, K, K, S, 0),
     push('push fails when the trusted job fails', F, K, K, K, K, S, 1),
@@ -135,6 +140,9 @@ test('required gate passes only when every job this change needs passed', () => 
     push('push fails when the site is skipped', S, K, K, K, K, K, 1),
     push('push fails if a PR-only job ran', S, K, S, K, K, S, 1),
     push('push fails if the trusted job was skipped', K, K, K, K, K, S, 1),
+    push('push fails if the PR-only browser job ran', S, K, K, K, K, S, 1, S),
+    pr('PR touching the Kit fails when a browser test fails', S, 'true', 'true', S, S, S, S, 1, K, K, F),
+    pr('PR touching the Kit fails if the browser tests were skipped', S, 'true', 'true', S, S, S, S, 1, K, K, K),
     pr('PR touching the Kit passes when everything passes', S, 'true', 'true', S, S, S, S, 0),
     pr('PR touching the Kit fails when a test shard fails', S, 'true', 'true', S, F, S, S, 1),
     pr('PR touching the Kit fails when smoke fails', S, 'true', 'true', S, S, F, S, 1),
@@ -149,14 +157,14 @@ test('required gate passes only when every job this change needs passed', () => 
     pr('docs-only PR passes with everything skipped', S, 'false', 'false', K, K, K, K, 0),
     pr('a job that was not needed may still pass', S, 'false', 'false', S, K, K, K, 0),
     pr('a job that was not needed still fails the gate if it fails', S, 'false', 'false', F, K, K, K, 1),
-    ['dispatched checks pass when everything passes','workflow_dispatch',S,'true','true',K,K,S,S,S,S,0],
-    ['dispatched checks fail when a shard fails','workflow_dispatch',S,'true','true',K,K,S,F,S,S,1],
+    ['dispatched checks pass when everything passes','workflow_dispatch',S,'true','true',K,K,S,S,S,S,0,S],
+    ['dispatched checks fail when a shard fails','workflow_dispatch',S,'true','true',K,K,S,F,S,S,1,S],
     pr('PR fails when change detection fails', F, 'true', 'true', S, S, S, S, 1),
     pr('PR fails when change detection was skipped', K, 'true', 'true', S, S, S, S, 1),
     pr('PR fails if a push-only job ran', S, 'true', 'true', S, S, S, S, 1, S),
     pr('PR fails if the contract job ran', S, 'true', 'true', S, S, S, S, 1, K, S),
   ]) {
-    const result = spawnSync('sh',['-c',gate],{env:{...process.env,EVENT:event,CHANGES_RESULT:changes,NEED_KIT:needKit,NEED_SITE:needSite,TRUSTED_RESULT:trusted,CONTRACT_RESULT:contract,STATIC_RESULT:st,TEST_RESULT:te,SMOKE_RESULT:sm,SITE_RESULT:site}});
+    const result = spawnSync('sh',['-c',gate],{env:{...process.env,EVENT:event,CHANGES_RESULT:changes,NEED_KIT:needKit,NEED_SITE:needSite,TRUSTED_RESULT:trusted,CONTRACT_RESULT:contract,STATIC_RESULT:st,TEST_RESULT:te,SMOKE_RESULT:sm,E2E_RESULT:e2e,SITE_RESULT:site}});
     assert.equal(result.status,status,name);
   }
 });

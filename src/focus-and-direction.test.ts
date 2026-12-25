@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const sources = ["components", "editor", "agent", "compose", "lib"].flatMap((dir) =>
+const sources = ["components", "editor", "map", "agent", "compose", "lib"].flatMap((dir) =>
   readdirSync(resolve(__dirname, dir), { recursive: true, encoding: "utf8" })
     .filter((file) => /\.tsx?$/.test(file) && !/\.(test|examples|recipe|demo)\./.test(file))
     .map((file) => ({ file: `${dir}/${file}`, source: readFileSync(resolve(__dirname, dir, file), "utf8") })));

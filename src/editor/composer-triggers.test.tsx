@@ -103,6 +103,31 @@ describe("composer triggers", () => {
     fireEvent.click(more);
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
   });
+  it("scrolls a type-word filter clear of the More control, so the selection is never hidden", async () => {
+    const ids = ["all", "people", "clients", "projects", "deals", "proposals", "work", "meetings", "docs"];
+    const isRow = (element: Element) => element.classList.contains("overflow-x-auto") && !!element.querySelector("[data-filter-id]");
+    const index = (element: Element) => ids.indexOf((element as HTMLElement).dataset.filterId ?? "");
+    const mock = (proto: object, name: string, value: (element: HTMLElement) => number | undefined) => {
+      const native = Object.getOwnPropertyDescriptor(proto, name)!.get!;
+      vi.spyOn(proto as Record<string, number>, name, "get").mockImplementation(function (this: HTMLElement) { return value(this) ?? native.call(this); });
+    };
+    mock(Element.prototype, "clientWidth", (element) => isRow(element) ? 320 : undefined);
+    mock(Element.prototype, "scrollWidth", (element) => isRow(element) ? 650 : undefined);
+    mock(HTMLElement.prototype, "offsetLeft", (element) => index(element) < 0 ? undefined : index(element) * 65);
+    const nativeRect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (isRow(this)) return new DOMRect(0, 0, 320, 32);
+      return index(this) < 0 ? nativeRect.call(this) : new DOMRect(index(this) * 65 - this.parentElement!.scrollLeft, 0, 60, 30);
+    });
+    // Deals ends at 320, exactly the row's edge: in view, but under the 56px More control.
+    setup(); type("@deal acme");
+    await screen.findByRole("option", { name: "Acme retainer" });
+    const deals = screen.getByRole("button", { name: "Deals", hidden: true });
+    expect(deals).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "More filters" })).toBeInTheDocument();
+    await waitFor(() => expect(deals).not.toHaveClass("invisible"));
+    expect(deals.parentElement!.scrollLeft).toBe(56);
+  });
   it("uses the type word and falls back to All for Deal Room", async () => {
     setup(); type("@deal acme");
     await screen.findByRole("option", { name: "Acme retainer" });

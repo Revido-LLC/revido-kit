@@ -156,7 +156,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
@@ -320,6 +320,8 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `disclosure/questions-for-the-client` — Add a count so people know how much is inside before they open the section.
+- `disclosure/expanded-empty-main` — Default density stacks the compact icon, title and secondary action.
+- `disclosure/expanded-empty-rail` — Compact density keeps the rail's muted inline message.
 
 ## Unsupported props
 

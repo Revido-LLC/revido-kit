@@ -35,7 +35,7 @@ category tooltips.
 | `data` (required) | `readonly ComboChartCategory[]` |  | Categories in axis order. Each holds one numeric value per series `id`. |
 | `series` (required) | `readonly ComboChartSeries[]` |  | Series definitions rendered as bars, lines, or both on a shared Y-axis. |
 | `deltaFormat` | `((current: number, previous: number, seriesId: string) => string)` |  | Optional delta formatter shown beside each series value in the category tooltip. |
-| `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
+| `highlight` | `string` |  | Category to emphasize with a band behind it. Defaults to none. |
 | `interactiveLegend` | `boolean` | `true` | Allows clicking legend items to toggle series visibility (keeps at least one visible). |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category column is activated. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, tooltip values, and accessible table cells. |
@@ -117,8 +117,8 @@ Usage fragment · Supply the application values shown below.
 - `--chart-2` — Chart series 2 (sequential cobalt). (oklch(0.79 0.1055 269.41) / dark oklch(0.875 0.0607 269.41))
 - `--chart-3` — Chart series 3 (sequential cobalt). (oklch(0.41 0.2006 269.41) / dark oklch(0.48 0.2065 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
-- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--border-strong` — Emphasised separators: hovered cards, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
@@ -222,7 +222,7 @@ Usage fragment · Supply the application values shown below.
     },
     "highlight": {
       "type": "string",
-      "description": "Category label to emphasize. Defaults to none."
+      "description": "Category to emphasize with a band behind it. Defaults to none."
     },
     "interactiveLegend": {
       "type": "boolean",

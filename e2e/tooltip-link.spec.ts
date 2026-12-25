@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 // A Tooltip around a link-style Button must open on hover and keyboard focus, and React Aria must not warn that the
 // trigger is not focusable. The Button forms that render an <a> used to drop the props the Tooltip injects. "Plain"

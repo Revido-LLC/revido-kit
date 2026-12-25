@@ -2,10 +2,12 @@
 
 import { ChevronDown } from "lucide-react";
 import {
-  Children, Fragment, createContext, isValidElement, useCallback, useContext,
-  useEffect, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactElement, type ReactNode, type Ref, type RefObject, type SyntheticEvent,
+  Children, Fragment, createContext, isValidElement, memo, useCallback, useContext,
+  useEffect, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode, type Ref, type RefObject, type SyntheticEvent,
 } from "react";
 import {
+  CollectionRendererContext,
+  DefaultCollectionRenderer,
   Tab as AriaTab,
   TabList as AriaTabList,
   TabPanel as AriaTabPanel,
@@ -33,6 +35,15 @@ const SizeContext = createContext<{ size: TabsSize; variant: "primary" | "second
 const secondaryTabStyles = "rounded-none font-normal border-b-2 border-transparent selected:border-foreground group-data-pill/segments:selected:border-transparent hover:not-selected:bg-transparent selected:bg-transparent selected:font-medium selected:shadow-none";
 const SEGMENT_SELECTOR = '[data-slot="tab"]';
 const MORE_KEY = "__kit_tabs_more__";
+/**
+ * Renders the tabs again only for a new collection. Right after hydration React Aria empties the collection it
+ * built for the server render in place and renders once more before it has the next one. That removed every tab
+ * and added a new one, so a press begun on a tab at that moment never became a click.
+ */
+const tabRenderer: typeof DefaultCollectionRenderer = {
+  ...DefaultCollectionRenderer,
+  CollectionRoot: memo(DefaultCollectionRenderer.CollectionRoot, (previous, next) => previous.collection === next.collection),
+};
 const OverflowContext = createContext<{
   selectedKey: Key | null | undefined;
   select: (key: Key) => void;
@@ -163,6 +174,21 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
 }
 
 /**
+ * React Aria ignores a click whose press it did not see begin, and stops the link from opening too. That is a press
+ * begun on the server-rendered tab and ended after hydration. It gets the click of assistive technology instead,
+ * which React Aria takes as a whole press, so selection, the app's router and modifier keys work as always.
+ * The click of a button or link inside a tab is not the tab's.
+ */
+function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
+  const tab = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
+  if (!tab?.matches(SEGMENT_SELECTOR) || !event.isTrusted || event.detail === 0) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const { altKey, ctrlKey, metaKey, shiftKey } = event;
+  tab.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
+}
+
+/**
  * The track holding the `Tab`s. Needs an `aria-label`. The selected pill (or
  * secondary underline) slides between tabs via `segment-indicator`.
  * Up to ~7 primary sections; the rest go in More. Use direct Tab children (or
@@ -174,6 +200,8 @@ export function TabList<T extends object>({ className, children, items, overflow
   const measureRef = useRef<HTMLSpanElement>(null);
   const widths = useRef(new Map<Key, number>());
   const availableWidth = useRef(0);
+  // Never reset: only a press begun before hydration goes unseen, and any later press proves that one is over.
+  const sawPressBegin = useRef(false);
   const menuId = useId();
   const { size, variant } = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
@@ -201,6 +229,17 @@ export function TabList<T extends object>({ className, children, items, overflow
   const showMore = menuItems.length > 0;
   const visibleTabs = tabs.filter((tab) => !collapsed.includes(tab));
   const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [size, variant]);
+
+  // React Aria did not see a tab get focus before hydration, so the arrow keys would start from the selected tab.
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (!state || !trackRef.current?.contains(focused)) return;
+    const key = [...state.collection.getKeys()].find((item) => String(item) === (focused as HTMLElement).dataset.key);
+    if (key === undefined) return;
+    state.selectionManager.setFocused(true);
+    state.selectionManager.setFocusedKey(key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
+  }, []);
 
   useEffect(() => {
     const list = trackRef.current;
@@ -262,45 +301,47 @@ export function TabList<T extends object>({ className, children, items, overflow
     // The wrapper is the pill's offset parent. The pill is a sibling before the
     // track: React Aria's TabList only renders collection items as children.
     // `data-pill` tells the tabs (via `group-data-pill`) the pill now paints the raised surface.
-    <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} className="group/segments relative isolate w-fit min-w-0 max-w-full">
+    <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} onPointerDownCapture={() => { sawPressBegin.current = true; }} onClickCapture={(event) => { if (!sawPressBegin.current) completeEarlyPress(event); }} className="group/segments relative isolate w-fit min-w-0 max-w-full">
       <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-(--size-step-0-5)! rounded-none bg-foreground shadow-none" : undefined} />
-      <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(variant === "secondary" ? "inline-flex w-fit max-w-full items-center gap-0.5 border-b border-border-subtle" : segmentStyles.track, className)} {...props}>
-        {visibleTabs}
-        {showMore ? (
-          <Tab
-            key={moreKey}
-            id={moreKey}
-            ref={triggerRef}
-            aria-label={accessibleName}
-            data-overflow-trigger="true"
-            onClickCapture={(event) => {
-              if (cancelDisabledPress(event)) return;
-              event.preventDefault();
-              event.stopPropagation();
-              setOpen(!isOpen);
-            }}
-            render={(domProps) => (
-              <div
-                {...domProps as ComponentPropsWithRef<"div">}
-                aria-haspopup="menu"
-                aria-expanded={isOpen}
-                aria-controls={isOpen ? menuId : undefined}
-                onKeyDownCapture={(event) => {
-                  if (cancelDisabledPress(event)) return;
-                  if (["Enter", " ", "ArrowDown"].includes(event.key)) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    setOpen(true);
-                  }
-                }}
-              />
-            )}
-          >
-            {moreLabel}<ChevronDown aria-hidden="true" />
-            {menuItems.some((item) => item.badge) ? <OverflowDot /> : null}
-          </Tab>
-        ) : null}
-      </AriaTabList>
+      <CollectionRendererContext.Provider value={tabRenderer}>
+        <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(variant === "secondary" ? "inline-flex w-fit max-w-full items-center gap-0.5 border-b border-border-subtle" : segmentStyles.track, className)} {...props}>
+          {visibleTabs}
+          {showMore ? (
+            <Tab
+              key={moreKey}
+              id={moreKey}
+              ref={triggerRef}
+              aria-label={accessibleName}
+              data-overflow-trigger="true"
+              onClickCapture={(event) => {
+                if (cancelDisabledPress(event)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                setOpen(!isOpen);
+              }}
+              render={(domProps) => (
+                <div
+                  {...domProps as ComponentPropsWithRef<"div">}
+                  aria-haspopup="menu"
+                  aria-expanded={isOpen}
+                  aria-controls={isOpen ? menuId : undefined}
+                  onKeyDownCapture={(event) => {
+                    if (cancelDisabledPress(event)) return;
+                    if (["Enter", " ", "ArrowDown"].includes(event.key)) {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setOpen(true);
+                    }
+                  }}
+                />
+              )}
+            >
+              {moreLabel}<ChevronDown aria-hidden="true" />
+              {menuItems.some((item) => item.badge) ? <OverflowDot /> : null}
+            </Tab>
+          ) : null}
+        </AriaTabList>
+      </CollectionRendererContext.Provider>
       {!showMore ? (
         <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size],
         // position-exception: hidden measurement element overlays no visible content

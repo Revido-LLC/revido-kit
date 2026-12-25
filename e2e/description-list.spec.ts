@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 /**
  * DescriptionList's layout can only be proven in a real render: a container query that Tailwind drops, or a long value

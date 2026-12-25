@@ -13,10 +13,17 @@ optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
 `@internationalized/date` objects; `minValue`, `maxValue` and
 `isDateUnavailable` constrain both typing and the calendar.
 
+For a language the browser has no data for, translate the month and weekday lists,
+the pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the
+Kit's messages.
+
 Use for single dates in forms and filters (due date, invoice date). For a
 period use DateRangePicker; for an always-visible month use Calendar.
 For local timestamps use parseDateTime with granularity="minute" and the
 numeric display format; timestamp/timezone conversion stays in the app.
+
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
+current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
 
 ## When to use
 
@@ -51,7 +58,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
 | `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. |
-| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
+| `size` | `ControlSize` | `"md"` | `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. |
 | `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
@@ -172,7 +179,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
@@ -214,7 +221,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "`md` 32px (default) or `compact` 28px.",
+      "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
       "default": "md"
     },
     "variant": {

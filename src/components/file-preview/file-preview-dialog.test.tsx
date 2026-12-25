@@ -50,10 +50,10 @@ describe("FilePreviewDialog", () => {
     );
 
     expect(screen.getByText("Signed PDF")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Download" })).toHaveAttribute(
-      "href",
-      "/api/contracts/1/pdf",
-    );
+    // Without bytes to show, the body offers the download as well as the footer.
+    const links = screen.getAllByRole("link", { name: "Download" });
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link).toHaveAttribute("href", "/api/contracts/1/pdf");
   });
 
   it("renders loading skeleton and error notice states", () => {

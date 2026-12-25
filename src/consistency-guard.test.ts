@@ -13,7 +13,7 @@ const componentFiles = (dir: string): string[] => readdirSync(resolve(__dirname,
 describe("input family contract", () => {
   const members = [
     "input/input", "input/text-field", "textarea/textarea", "select/select", "combobox/combobox",
-    "multi-combobox/multi-combobox", "date-picker/date-picker", "number-field/number-field", "one-time-code-field/one-time-code-field",
+    "multi-combobox/multi-combobox", "date-picker/date-picker", "number-field/number-field", "currency-field/currency-field", "one-time-code-field/one-time-code-field",
     "search-field/search-field", "color-picker/color-picker", "model-picker/model-picker",
     "property/property-number", "property/property-select", "property/property-link",
     "property/property-editor", "property/property-toggle", "editable-title/editable-title",
@@ -120,7 +120,7 @@ describe("surface tier contract", () => {
 describe("motion contract", () => {
   it("allows initially hidden motion only in interaction-mounted overlays with an explanation", () => {
     const allowed = new Set(["popover", "menu", "dialog", "sheet", "toast", "tooltip"]);
-    for (const path of componentFiles("components")) {
+    for (const path of [...componentFiles("components"), ...componentFiles("map")]) {
       const text = source(path);
       for (const match of text.matchAll(/initial=\{\{\s*opacity:\s*0\s*\}\}/g)) {
         const preceding = text.slice(Math.max(0, match.index - 100), match.index);
@@ -128,8 +128,18 @@ describe("motion contract", () => {
       }
     }
   });
-  it("reveals hover affordances on keyboard focus and keeps one ring and disabled opacity", () => {
+  it("never fades a React Aria overlay through inline opacity, which React Aria restores to 0 on touch", () => {
     for (const path of componentFiles("components")) {
+      const text = source(path);
+      for (const [, name] of text.matchAll(/const (\w+) = m\.create\((?:ModalOverlay|Modal|Popover|Tooltip)\)/g)) {
+        for (const [tag] of text.matchAll(new RegExp(`<${name}\\b[\\s\\S]*?\\n\\s*>`, "g"))) {
+          expect(tag, path).not.toMatch(/(?:initial|animate|exit)=\{\{[^}]*\bopacity:/);
+        }
+      }
+    }
+  });
+  it("reveals hover affordances on keyboard focus and keeps one ring and disabled opacity", () => {
+    for (const path of [...componentFiles("components"), ...componentFiles("map")]) {
       const text = source(path);
       for (const line of text.split("\n")) {
         if (line.includes("opacity-0") && /(?:group-hover|hover:opacity-100)/.test(line)) {

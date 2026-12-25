@@ -418,8 +418,19 @@ Runtime export gaps: none.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## CurrencyField
+
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onFocus.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
+- `onFocus` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
+- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## CursorPagination
 
@@ -911,6 +922,32 @@ Runtime export gaps: none.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## MapArea
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapAreaEditor
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapMarker
+
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapPinPicker
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onLocate` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapSplit
+
+- `onViewChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## MapView
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## Menu
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -1095,6 +1132,7 @@ Runtime export gaps: none.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
 - `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `validate` — Function/render prop requires application code; it is not a literal or binding.
 - `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.

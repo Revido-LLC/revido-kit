@@ -21,8 +21,8 @@ function files(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) {
-      // Generated output, token tables and the editor's CSS-property codec hold names, not classes.
-      if (!["generated", "__snapshots__", "tokens"].includes(name) && !p.endsWith(join("editor", "codec"))) files(p, out);
+      // Generated output, token tables, email markup and the editor's CSS-property codec hold names, not classes.
+      if (!["generated", "__snapshots__", "tokens", "email"].includes(name) && !p.endsWith(join("editor", "codec"))) files(p, out);
     } else if (/\.tsx?$/.test(name) && !/\.(test|spec|examples?)\.tsx?$/.test(name) && !name.endsWith(".d.ts")) out.push(p);
   }
   return out;

@@ -41,6 +41,7 @@ import * as conversationEmptyExamples from "../components/conversation-empty/con
 import * as countChipExamples from "../components/count-chip/count-chip.examples";
 import * as countryFlagExamples from "../components/country-flag/country-flag.examples";
 import * as countrySelectExamples from "../components/country-select/country-select.examples";
+import * as currencyFieldExamples from "../components/currency-field/currency-field.examples";
 import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
@@ -74,6 +75,11 @@ import * as launcherButtonExamples from "../components/launcher-button/launcher-
 import * as linkExamples from "../components/link/link.examples";
 import * as listRowButtonExamples from "../components/list-view/list-row-button.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
+import * as mapAreaExamples from "../map/map-area.examples";
+import * as mapAreaEditorExamples from "../map/map-area-editor.examples";
+import * as mapPinPickerExamples from "../map/map-pin-picker.examples";
+import * as mapSplitExamples from "../map/map-split.examples";
+import * as mapViewExamples from "../map/map-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
 import * as messageExamples from "../components/message/message.examples";
 import * as messagePreviewExamples from "../components/message-preview/message-preview.examples";
@@ -237,6 +243,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "count-chip": countChipExamples,
   "country-flag": countryFlagExamples,
   "country-select": countrySelectExamples,
+  "currency-field": currencyFieldExamples,
   "data-grid": dataGridExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
@@ -302,6 +309,14 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "list-view": listViewExamples,
   "list-row": subcomponentExamples(listViewExamples.meta, listViewExamples.examples, "ListRow"),
   "list-row-group": subcomponentExamples(listViewExamples.meta, listViewExamples.examples, "ListRowGroup"),
+  "map-area": mapAreaExamples,
+  "map-area-editor": mapAreaEditorExamples,
+  "map-pin-picker": mapPinPickerExamples,
+  "map-split": mapSplitExamples,
+  "map-view": mapViewExamples,
+  "map-provider": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapProvider"),
+  "map-marker": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapMarker"),
+  "map-route": subcomponentExamples(mapViewExamples.meta, mapViewExamples.examples, "MapRoute"),
   "menu": menuExamples,
   "menu-trigger": subcomponentExamples(menuExamples.meta, menuExamples.examples, "MenuTrigger"),
   "menu-item": subcomponentExamples(menuExamples.meta, menuExamples.examples, "MenuItem"),

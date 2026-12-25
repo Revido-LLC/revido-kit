@@ -16,7 +16,7 @@
     {
       "path": "components/sort-menu.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sort-menu\nimport { SortMenu } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sort-menu\n// Supply your own: options, sort, DEFAULT_SORT, setSort\nimport { SortMenu } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  );\n}\n"
     }
   ],
   "meta": {

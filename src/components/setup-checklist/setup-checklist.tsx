@@ -117,15 +117,20 @@ export function SetupChecklist({
           const pendingItems = !step.done && step.pending?.length ? step.pending : [];
           const visiblePending = pendingItems.slice(0, visibleLimit);
           const more = pendingItems.length - visiblePending.length;
+          const hasAction = !step.done && !!step.actionLabel;
 
           return (
             <li
               key={step.id}
               data-slot="setup-checklist-step"
               data-done={step.done ? "true" : "false"}
-              className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
+              className={cn(
+                "flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0",
+                // On phones a button beside the text would leave it a narrow column.
+                hasAction && "flex-col sm:flex-row",
+              )}
             >
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <div className={cn("flex min-w-0 flex-col gap-1", hasAction ? "w-full sm:flex-1" : "flex-1")}>
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <Icon
                     as={step.done ? CircleCheck : Circle}
@@ -133,6 +138,7 @@ export function SetupChecklist({
                   />
                   <span
                     className={cn(
+                      "min-w-0 break-words",
                       step.done ? "text-foreground-secondary" : "text-foreground",
                     )}
                   >
@@ -162,17 +168,19 @@ export function SetupChecklist({
                   </div>
                 ) : null}
               </div>
-              <div className="flex flex-auto flex-wrap items-center justify-end gap-2 sm:flex-none">
+              <div className="flex max-w-full flex-none items-center">
                 {step.done ? (
                   <Badge variant="soft" tone="success" size="sm">
                     {resolvedDoneLabel}
                   </Badge>
-                ) : step.actionLabel ? (
+                ) : hasAction ? (
                   <Button
                     href={step.href}
                     onPress={step.onAction}
                     size="sm"
                     variant={step.id === nextId ? "primary" : "secondary"}
+                    // A label longer than a phone's row wraps instead of running off the card.
+                    className="max-sm:h-auto max-sm:min-h-control-compact max-sm:shrink max-sm:py-1 max-sm:whitespace-normal"
                   >
                     {step.actionLabel}
                   </Button>

@@ -190,7 +190,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
         <RecordHeader hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
         {banner ? <div data-slot="record-banner" className="shrink-0 flex flex-col gap-2 px-6 pt-3 empty:hidden">{banner}</div> : null}
         <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto scrollbar-subtle">
-          <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-[minmax(0,1fr)_min(33.3333%,22rem)]" : "min-h-full"}>
+          <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] @[66rem]:grid-cols-[minmax(0,1fr)_22rem]" : "min-h-full"}>
             <div data-slot="record-main" className="min-w-0 @[44rem]:overflow-y-auto scrollbar-subtle">
               {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
               <RecordSectionPlacementContext.Provider value="main"><div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{children}</div></RecordSectionPlacementContext.Provider>

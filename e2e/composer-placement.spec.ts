@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, waitForFont } from "./test";
 
 const sizes = [[1440, 900], [1440, 600], [800, 867], [375, 812], [375, 500], [812, 375]] as const;
 const rows: { name: string; width: number; height: number; visual: number; surface: string; side: "top" | "bottom" }[] = [
@@ -116,6 +116,7 @@ test("coarse pointer rows are 44px and long names keep their full accessible nam
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
   await page.goto(`${test.info().project.use.baseURL}/?composer-placement=conversation`);
+  await waitForFont(page);
   const textbox = page.getByRole("textbox", { name: "Rev message" });
   await textbox.click(); await page.keyboard.insertText("@");
   const option = page.getByRole("option", { name: "Person 0 with a long full name that should truncate in the menu, Full summary for Person 0 that also needs truncation" });
@@ -124,27 +125,44 @@ test("coarse pointer rows are 44px and long names keep their full accessible nam
   await context.close();
 });
 
-test("the narrow @ filter row fades until scrolled and reveals a type-word selection", async ({ page }) => {
+for (const direction of ["ltr", "rtl"] as const) test(`the narrow @ filter row fades until scrolled and reveals a type-word selection (${direction})`, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/?composer-placement=conversation");
+  await page.goto(`/?composer-placement=conversation${direction === "rtl" ? "&rtl" : ""}`);
   const textbox = page.getByRole("textbox", { name: "Rev message" });
   await textbox.click(); await page.keyboard.insertText("@");
   const filters = page.getByRole("group", { name: "Filter by type" });
   const strip = filters.locator(".overflow-x-auto");
-  await expect(filters.locator('span[aria-hidden="true"]')).toBeVisible();
-  await strip.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
-  await expect(filters.locator('span[aria-hidden="true"]')).toHaveCount(0);
+  // The row's end fades under a More control; no filter word may show cut off beneath it.
+  const more = filters.getByRole("button", { name: "More filters" });
+  await expect(more).toBeVisible();
+  await expect(strip).toHaveCSS("direction", direction);
+  // Distances from the row's start edge, so both directions are checked alike.
+  const row = await filters.evaluate((group, isRtl) => {
+    const edge = group.getBoundingClientRect();
+    const more = group.querySelector('[aria-label="More filters"]')!.getBoundingClientRect();
+    return {
+      more: isRtl ? edge.right - more.right : more.left - edge.left,
+      words: [...group.querySelectorAll(".overflow-x-auto > button")].filter((button) => getComputedStyle(button).visibility === "visible").map((button) => { const box = button.getBoundingClientRect(); return isRtl ? edge.right - box.left : box.right - edge.left; }),
+    };
+  }, direction === "rtl");
+  expect(row.words.length).toBeGreaterThan(1);
+  expect(Math.max(...row.words)).toBeLessThanOrEqual(row.more);
+  await strip.evaluate((element, isRtl) => { element.scrollLeft = isRtl ? -element.scrollWidth : element.scrollWidth; }, direction === "rtl");
+  await expect(more).toHaveCount(0);
   await textbox.press("Escape");
   await expect(page.locator('[data-slot="editor-suggestion-menu"]')).toHaveCount(0);
-  await textbox.fill("");
+  await textbox.press("Backspace");
   await expect(textbox).toBeEmpty();
   await page.keyboard.insertText("@deal acme");
   const deals = filters.getByRole("button", { name: "Deals" });
   await expect(deals).toHaveAttribute("aria-pressed", "true");
-  const visible = await deals.evaluate((button) => {
+  await expect(deals).toBeVisible();
+  const visible = await deals.evaluate((button, isRtl) => {
     const selected = button.getBoundingClientRect();
     const strip = button.parentElement!.getBoundingClientRect();
-    return selected.left >= strip.left && selected.right <= strip.right;
-  });
+    const more = button.closest('[role="group"]')!.querySelector('[aria-label="More filters"]')?.getBoundingClientRect();
+    return isRtl ? selected.right <= strip.right && selected.left >= Math.max(strip.left, more?.right ?? -Infinity)
+      : selected.left >= strip.left && selected.right <= Math.min(strip.right, more?.left ?? Infinity);
+  }, direction === "rtl");
   expect(visible).toBe(true);
 });

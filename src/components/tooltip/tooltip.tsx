@@ -9,7 +9,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
 
 export interface TooltipProps {
   /** One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. */
@@ -86,9 +86,8 @@ export function Tooltip({
         className={cn(
           `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
           size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
-          "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
-          "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
-          "duration-(--duration-fast) ease-standard motion-reduce:animate-none",
+          popoverMotion,
+          "duration-(--duration-fast) ease-standard",
           className,
         )}
       >

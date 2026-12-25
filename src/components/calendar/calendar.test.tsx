@@ -3,6 +3,7 @@ import { getLocalTimeZone, parseDate, today } from "@internationalized/date";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KitMessagesProvider } from "../../providers/kit-messages";
 import { Calendar, RangeCalendar } from "./calendar";
 import { meta } from "./calendar.examples";
 
@@ -294,5 +295,51 @@ describe("RangeCalendar", () => {
       expect(cell).toHaveClass("invisible");
       expect(cell).not.toHaveClass("bg-primary-subtle");
     }
+  });
+});
+
+describe("Calendar in a language the browser does not know", () => {
+  const messages = {
+    "January, February, March, April, May, June, July, August, September, October, November, December": "janar, shkurt, mars, prill, maj, qershor, korrik, gusht, shtator, tetor, nëntor, dhjetor",
+    "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec": "jan, shk, mar, pri, maj, qer, kor, gus, sht, tet, nën, dhj",
+    "Mon, Tue, Wed, Thu, Fri, Sat, Sun": "Hën, Mar, Mër, Enj, Pre, Sht, Die",
+    "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday": "e hënë, e martë, e mërkurë, e enjte, e premte, e shtunë, e diel",
+    "{weekday}, {month} {day}, {year}": "{weekday}, {day} {month} {year}",
+    "{date} selected": "{date}, zgjedhur",
+    "Previous": "Mbrapa",
+    "Next": "Para",
+  };
+  const show = (calendar: React.ReactNode) => render(<I18nProvider locale="en-US"><KitMessagesProvider messages={messages}>{calendar}</KitMessagesProvider></I18nProvider>);
+
+  it("shows and announces the app's months, weekdays and arrows", () => {
+    show(<Calendar aria-label="Data" defaultValue={parseDate("2026-10-10")} />);
+    expect(weekdays()).toEqual(["Die", "Hën", "Mar", "Mër", "Enj", "Pre", "Sht"]);
+    expect(document.querySelector("header")).toHaveTextContent("tetor 2026");
+    expect(screen.getByRole("grid")).toHaveAccessibleName("Data, tetor 2026");
+    expect(screen.getByRole("button", { name: "e mërkurë, 14 tetor 2026" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "e shtunë, 10 tetor 2026, zgjedhur" })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Para" })[0]!);
+    expect(document.querySelector("header")).toHaveTextContent("nëntor 2026");
+    expect(screen.getAllByRole("button", { name: "Mbrapa" })).toHaveLength(1);
+    // Nothing is left of the browser's words, hidden text included. React Aria's live announcer sits outside.
+    expect(document.querySelector("[data-slot=calendar]")!.outerHTML).not.toMatch(/November|October|Next|Previous|Saturday/);
+    fireEvent.click(screen.getByRole("button", { name: /nëntor/, expanded: false }));
+    expect(document.querySelector("[data-slot=calendar-months]")).toHaveTextContent("janshkmarpri");
+  });
+
+  it("names both months of a range calendar", () => {
+    show(<RangeCalendar aria-label="Periudha" visibleMonths={2} defaultFocusedValue={parseDate("2026-10-10")} />);
+    expect(screen.getAllByRole("grid").map((grid) => grid.getAttribute("aria-label"))).toEqual(["Periudha, tetor 2026", "Periudha, nëntor 2026"]);
+    expect(document.querySelector("[data-slot=range-calendar]")!.outerHTML).not.toMatch(/November|October/);
+  });
+
+  it("gives every target 44px on touch at size lg only", () => {
+    const { rerender } = render(<Calendar aria-label="Date" size="lg" />);
+    const targets = () => Array.from(document.querySelectorAll("header button, [data-slot=calendar-cell], footer button"));
+    const large = (node: Element) => /pointer-coarse:(?:h|size)-\(--size-step-11\)/.test(node.className);
+    expect(targets().length).toBeGreaterThan(30);
+    expect(targets().every(large)).toBe(true);
+    rerender(<Calendar aria-label="Date" />);
+    expect(targets().some(large)).toBe(false);
   });
 });

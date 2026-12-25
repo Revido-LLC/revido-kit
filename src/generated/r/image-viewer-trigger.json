@@ -15,7 +15,7 @@
     {
       "path": "components/image-viewer-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/image-viewer-trigger\nimport { ImageViewerTrigger, ImageViewer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    const items = [\n      { src: \"/photos/lobby.jpg\", alt: \"The lobby\", caption: \"The lobby at dusk\" },\n      { src: \"/photos/roof.jpg\", alt: \"Roof terrace\" },\n    ];\n    \n    <ImageViewer items={items}>\n      <ImageViewerTrigger>Open gallery</ImageViewerTrigger>\n    </ImageViewer>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/image-viewer-trigger\nimport { ImageViewerTrigger, ImageViewer } from \"@revido/kit\";\n\nexport function Example() {\n  const items = [\n    { src: \"/photos/lobby.jpg\", alt: \"The lobby\", caption: \"The lobby at dusk\" },\n    { src: \"/photos/roof.jpg\", alt: \"Roof terrace\" },\n  ];\n\n  return (\n    <ImageViewer items={items}>\n      <ImageViewerTrigger>Open gallery</ImageViewerTrigger>\n    </ImageViewer>\n  );\n}\n"
     }
   ],
   "meta": {

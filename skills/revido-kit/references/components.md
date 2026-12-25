@@ -23,6 +23,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **ColorPicker**: Choosing a brand color in a theme builder. Not for: Named categories — use Select.
 - **ComboBox**: Picking one record from a long or searchable list (clients, people, projects). Not for: Short fixed lists — use Select.
 - **CountrySelect**: Any standalone country field: customs country of origin, shipping destinations, filters. Not for: A postal address: AddressFields has its own country picker with the same flags and changes the form to the country.
+- **CurrencyField**: Prices, totals, budgets and wages a person types or pastes. Not for: Quantities with − / + buttons, hours or percentages — use NumberField.
 - **DatePicker**: Dates in forms and filters (due date, invoice date). Not for: An always-visible month — use Calendar.
 - **EditableTitle**: Record names in peek / sheet headers. Not for: Ordinary form fields — use TextField.
 - **Editor** (`@revido/kit/editor`): Record descriptions, documents, and comment composers. Not for: Single-line names (TextField or EditableTitle).
@@ -30,6 +31,8 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **FileDropZone**: Collect attachments or import files before application-owned upload. Not for: Upload progress and existing attachments need a separate file list.
 - **Input**: New forms: TextField (label, description, error wired by React Aria). Not for: Numbers with steppers or currency — use NumberField.
 - **Label**: Naming a form control — every input needs a visible label or an aria-label. Not for: Section titles or headings — use heading text styles.
+- **MapAreaEditor** (`@revido/kit/map`): Drawing a delivery zone, a service area or a region. Not for: Showing areas without changing them: use MapView with MapArea.
+- **MapPinPicker** (`@revido/kit/map`): Set an exact point that a street address cannot give, such as an entrance or a loading dock. Not for: A postal address — use AddressFields.
 - **ModelPicker**: A conversation can switch between available AI models. Not for: Only one model is available; show its name as text.
 - **MultiComboBox**: Pick several tags, people or linked records from a searchable collection. Not for: One selection — use ComboBox.
 - **NumberField**: Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages. Not for: IDs, phone numbers, postcodes — use a text input.
@@ -80,6 +83,8 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **InlineStatus**: Measurement coverage and quiet status inside a Meter caption. Not for: Standalone categories — use Badge.
 - **Kbd**: Shortcuts in tooltips, menus, the command palette and the ? help sheet. Not for: Code or values — use `<code>`.
 - **ListView**: Issue / task / lead lists with inline status and assignee. Not for: Dense multi-column data — use DataTable.
+- **MapArea** (`@revido/kit/map`): Show areas on a map: delivery zones, service areas, sales regions. Not for: Drawing or changing an area: use MapAreaEditor.
+- **MapView** (`@revido/kit/map`): Show where records are: the stops of a day, a customer's address, a service area. Not for: A list of the same places next to the map — use MapSplit.
 - **Message**: Show a user turn or assistant reply in a conversation transcript. Not for: Before the first words of a reply, use TypingIndicator.
 - **MessagePreview**: Review a prepared reply before an explicit action. Not for: Sent chat messages: use ChatBubble.
 - **Meter**: Known progress against a positive maximum. Not for: Unknown scope — show No scope yet.
@@ -161,6 +166,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **KanbanBoard**: Workflow boards with a status lane per column, inside Page bleed fill. Not for: Tables or grouped task lists.
 - **KitProvider**: Wrap the application once before rendering Kit controls. Not for: Individual controls should consume the existing provider instead of creating another root.
 - **KitThemeScope**: Show a themed preview or embed a differently themed app in an existing page. Not for: For an app-wide theme, set theme variables and mode on the document.
+- **MapSplit** (`@revido/kit/map`): Plan or follow a day of stops: the order in a list, the places on a map. Not for: A map alone — use MapView.
 - **Page**: Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>. Not for: A second h1 in the body — the bar's title is the page's only h1.
 - **PageHeader**: A page needs its title and actions in the shared PageBar. Not for: A second body heading that repeats the bar title.
 - **PropertyGrid**: RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects. Not for: Page layout — use Page.

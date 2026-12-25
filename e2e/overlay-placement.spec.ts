@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./test";
 
 // Floating layers opened inside a right Sheet are portaled into its fixed panel. They must flip/shift to stay inside the
 // viewport AND the panel, and cap their width to the space available (a 544px Filter popover in a 480px drawer, a

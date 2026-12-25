@@ -117,6 +117,8 @@
   --border-strong: oklch(0.13 0.0044 75 / 26%);
   --border-graphic: var(--gray-500);
   --input: oklch(0.13 0.0044 75 / 15%);
+  --input-hover: oklch(0.548 0.205 269.41 / 45%);
+  --input-active: oklch(0.548 0.205 269.41 / 75%);
   --ring: var(--brand-500);
   --primary: var(--brand-500);
   --primary-foreground: var(--gray-0);
@@ -314,15 +316,17 @@
   --background-secondary: var(--gray-975); /* deprecated → --background-sunken */
   --foreground: var(--gray-100);
   --foreground-secondary: var(--gray-300);
-  --foreground-tertiary: var(--gray-450);
+  --foreground-tertiary: var(--gray-400);
   --foreground-quaternary: var(--gray-600);
   --foreground-on-accent: var(--gray-0);
-  --muted-foreground: var(--gray-450);
+  --muted-foreground: var(--gray-400);
   --border: oklch(1 0 75 / 8%);
   --border-subtle: oklch(1 0 75 / 5.5%);
   --border-strong: oklch(1 0 75 / 24%);
   --border-graphic: var(--gray-600);
-  --input: oklch(1 0 75 / 12%);
+  --input: oklch(1 0 75 / 42%);
+  --input-hover: oklch(0.68 0.168 269.41 / 80%);
+  --input-active: var(--brand-400);
   --ring: var(--brand-400);
   --primary: var(--brand-500);
   --primary-foreground: var(--gray-0);

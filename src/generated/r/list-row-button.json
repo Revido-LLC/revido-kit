@@ -15,7 +15,7 @@
     {
       "path": "components/list-row-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/list-row-button\nimport { ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/list-row-button\n// Supply your own: excerpt, time, open\nimport { ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
     }
   ],
   "meta": {

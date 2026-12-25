@@ -73,11 +73,11 @@ export function PropertyToggle({ label, icon, isSelected, defaultPressed = false
           controlHeight[size],
           "gap-1.5 px-2 text-xs leading-4 font-normal",
           selected
-            ? "border-primary/45 bg-primary-subtle text-primary-text hover:border-primary/45 hover:bg-primary-subtle aria-pressed:bg-primary-subtle aria-pressed:text-primary-text"
+            ? "border-input-hover bg-primary-subtle text-primary-text hover:border-input-hover hover:bg-primary-subtle aria-pressed:bg-primary-subtle aria-pressed:text-primary-text"
             : "border-border bg-transparent text-foreground-secondary hover:bg-background-hover hover:text-foreground",
           // A reasoned toggle keeps its resting fill and border on hover.
           explained && (selected
-            ? "aria-disabled:hover:border-primary/45 aria-disabled:hover:bg-primary-subtle"
+            ? "aria-disabled:hover:border-input-hover aria-disabled:hover:bg-primary-subtle"
             : "aria-disabled:hover:border-border aria-disabled:hover:bg-transparent"),
           isDisabled && "opacity-50",
         )}

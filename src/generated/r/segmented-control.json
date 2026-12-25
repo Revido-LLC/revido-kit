@@ -16,7 +16,7 @@
     {
       "path": "components/segmented-control.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/segmented-control\nimport { SegmentedControl } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { value: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]} />\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/segmented-control\n// Supply your own: view, setView\nimport { SegmentedControl } from \"@revido/kit\";\nimport { LayoutGrid, List } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { value: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]} />\n  );\n}\n"
     }
   ],
   "meta": {

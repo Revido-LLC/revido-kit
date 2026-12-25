@@ -11,6 +11,8 @@ description: Use when building, editing, or composing React UI screens, forms, d
 
 - **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
 
+- **Email:** transactional emails use `renderEmail` from `@revido/kit/email`, see [references/email.md](references/email.md).
+
 ## Look It Up Before You Write
 
 The installed package documents itself, for its exact version. Never guess a component name or prop:
@@ -37,6 +39,8 @@ Use the Kit primitive and semantic props directly instead of custom wrappers, SV
 | Circular or half-circle quota dial | `<ProgressRing value={72} shape="circle" \| "arc" valueText="..." caption="..." />` | Hand-rolled `<svg>`, `valueFormatter` callbacks |
 | Linear multi-segment or target bar | `<Meter />`; table cell chip: `<ProgressPill />` | Custom CSS progress `<div>` |
 | Joined input prefix/suffix or copy button | `<TextField prefix="https://" suffix=".revido.co" copyable />` | Flex wrapper `<div>` + `<Input>` + manual copy handler |
+| Places on a map | `<MapView>` with `<MapMarker>` and `<MapRoute>` inside `<MapProvider>`; areas such as delivery zones: `<MapArea>`, drawn by people: `<MapAreaEditor>`; list next to it: `<MapSplit>`; choose one exact point: `<MapPinPicker>` (all from `@revido/kit/map`) | A Google Maps package, an embedded `<iframe>`, an API key in the source |
+| PDF, image or file preview | `<FilePreview>` or `<FilePreviewDialog>` with the bytes in `blob`; for PDFs, install pdf.js and call `setPdfLoader` once, see [references/pdf.md](references/pdf.md) | A hand-written `<iframe>`, a PDF viewer package, `workerSrc` |
 | Release / feature pill with safe link | `<AnnouncementBadge lead="New" title="..." icon="sparkles" href="/changelog" />` | Raw `<a>` + nested `<Badge>` |
 | Onboarding / carousel dot or line indicator | `<StepDots count={4} variant="dots" \| "lines" framed />` (`<AgentStepDots>` for `stepDots.goTo`) | Custom button dot rows |
 | Layered halo icon marker | `<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />` | `className="ring-4"` on `IconTile` |
@@ -70,7 +74,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.33.0",
+  "kitVersion": "0.36.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -99,7 +103,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 - **No `react-hook-form` assumptions.** Kit fields are React Aria: `onChange` delivers the typed value (string, boolean, `DateValue`, id), selects and tabs fire `onSelectionChange`, and state is controlled through `value`/`onChange` - not `register()` refs or `fieldState`.
 - **No Google Fonts Inter.** Google Fonts and Fontsource drop Inter's `cv11`/`ss01`. Use `revidoFont` from `@revido/kit/next/font` in Next.js, or `@revido/kit/css/fonts.css` elsewhere.
 - **State props.** Most components use React Aria names (`isDisabled`, `isOpen`, `isPending`). `Button`, `Checkbox`, `RadioGroup`, `Switch` and `Slider` take `disabled`; `Button` and `DataTable` take `loading`. Check the component page.
-- **Correct subpaths.** `@revido/kit` (UI), `@revido/kit/agent`, `@revido/kit/compose`, `@revido/kit/editor`, `@revido/kit/next` (client adapter), `@revido/kit/next/font` (server font), `@revido/kit/tokens`, `@revido/kit/manifest`, `@revido/kit/eslint`.
+- **Correct subpaths.** `@revido/kit` (UI), `@revido/kit/agent`, `@revido/kit/compose`, `@revido/kit/editor`, `@revido/kit/map` (Google Maps), `@revido/kit/next` (client adapter), `@revido/kit/next/font` (server font), `@revido/kit/tokens`, `@revido/kit/manifest`, `@revido/kit/eslint`.
 
 ## Verification Gate
 
@@ -113,4 +117,5 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 - [Choose a component](references/components.md) - every component, when to use it and when not to.
 - [Compose (`@revido/kit/compose`)](references/compose.md) - `PageSpec` JSON, validation, rendering and adapters.
 - [Agent actions (`@revido/kit/agent`)](references/agent-actions.md) - `defineAgentActions`, `useAgentTarget`, command validation and readiness.
+- [PDF previews](references/pdf.md) - the loader code for the full viewer, and what happens without it.
 - [Theming](references/theming.md) - `createTheme`, `KitThemeScope`, token CSS, fonts and dark mode.

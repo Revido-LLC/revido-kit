@@ -19,7 +19,7 @@
     {
       "path": "components/conversation-outline-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-outline-button\nimport { ConversationOutlineButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ConversationOutlineButton items={questions} scrollContainer={scrollRef} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-outline-button\n// Supply your own: questions, scrollRef\nimport { ConversationOutlineButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ConversationOutlineButton items={questions} scrollContainer={scrollRef} />\n  );\n}\n"
     }
   ],
   "meta": {

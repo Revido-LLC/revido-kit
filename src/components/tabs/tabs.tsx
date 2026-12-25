@@ -177,15 +177,16 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
  * React Aria ignores a click whose press it did not see begin, and stops the link from opening too. That is a press
  * begun on the server-rendered tab and ended after hydration. It gets the click of assistive technology instead,
  * which React Aria takes as a whole press, so selection, the app's router and modifier keys work as always.
- * The click of a button or link inside a tab is not the tab's.
+ * The click of a button or link inside a tab is not the tab's. A Kit `Button` there needs its own passed on,
+ * unless it is disabled: React Aria would then hand the click to the tab.
  */
 function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
-  const tab = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
-  if (!tab?.matches(SEGMENT_SELECTOR) || !event.isTrusted || event.detail === 0) return;
+  const control = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
+  if (!control?.matches(`${SEGMENT_SELECTOR}, button[data-slot="button"]:not([aria-disabled="true"])`) || !event.isTrusted || event.detail === 0) return;
   event.preventDefault();
   event.stopPropagation();
   const { altKey, ctrlKey, metaKey, shiftKey } = event;
-  tab.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
+  control.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
 }
 
 /**
@@ -202,6 +203,8 @@ export function TabList<T extends object>({ className, children, items, overflow
   const availableWidth = useRef(0);
   // Never reset: only a press begun before hydration goes unseen, and any later press proves that one is over.
   const sawPressBegin = useRef(false);
+  // The tab that had focus from before mount, until the strip is first measured.
+  const earlyFocus = useRef<Key>(undefined);
   const menuId = useId();
   const { size, variant } = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
@@ -236,6 +239,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     if (!state || !trackRef.current?.contains(focused)) return;
     const key = [...state.collection.getKeys()].find((item) => String(item) === (focused as HTMLElement).dataset.key);
     if (key === undefined) return;
+    earlyFocus.current = key;
     state.selectionManager.setFocused(true);
     state.selectionManager.setFocusedKey(key);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
@@ -270,6 +274,12 @@ export function TabList<T extends object>({ className, children, items, overflow
           total -= widths.current.get(tab.props.id!)! + gap;
         }
       }
+      // If that tab folds at once, React Aria is left without a tab stop. Later folds are its own to handle.
+      if (next.includes(earlyFocus.current!) && state!.selectionManager.focusedKey === earlyFocus.current) {
+        state!.selectionManager.setFocused(false);
+        state!.selectionManager.setFocusedKey(selectedKey ?? null);
+      }
+      earlyFocus.current = undefined;
       setCollapsed(next);
     }
     measure();
